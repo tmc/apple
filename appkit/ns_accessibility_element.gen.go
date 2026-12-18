@@ -676,8 +676,12 @@ func NewNSAccessibilityElement() NSAccessibilityElement {
 	return rv
 }
 
-// Deprecated: use NewNSAccessibilityElement instead.
-var NewAccessibilityElement = NewNSAccessibilityElement
+// Deprecated: Use [NewNSAccessibilityElement] instead.
+//
+//go:fix inline
+func NewAccessibilityElement() NSAccessibilityElement {
+	return NewNSAccessibilityElement()
+}
 
 // Adds a child to the accessibility element in the accessibility hierarchy.
 //

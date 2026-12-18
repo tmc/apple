@@ -49,12 +49,14 @@ func (sc SSInflightCAMetalLayerIntervalStatsClass) Alloc() SSInflightCAMetalLaye
 //   - [SSInflightCAMetalLayerIntervalStats._checkAggregationForGroupNameWithMeasuredValuesLabelAccumulatedErrors]
 //   - [SSInflightCAMetalLayerIntervalStats._checkCollisionExistingLabel]
 //   - [SSInflightCAMetalLayerIntervalStats._checkFrameStatsAggregationExistingLabelAccumulatedErrors]
+//   - [SSInflightCAMetalLayerIntervalStats._checkGPTkAggregationExistingGroupNameLabel]
 //   - [SSInflightCAMetalLayerIntervalStats._checkLatenessAggregationExistingGroupNameLabel]
 //   - [SSInflightCAMetalLayerIntervalStats._checkPresentedFramesAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats._checkSkippedFramesAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats._ingestLateClientPresentAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats._ingestLatePresentOnGlassAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats._ingestPresentedFramesAggregation]
+//   - [SSInflightCAMetalLayerIntervalStats._ingestPresentedGPTkAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats._ingestSkippedFramesAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats._missingGroupErrorLabel]
 //   - [SSInflightCAMetalLayerIntervalStats._missingGroupMeasuredValueErrorGroupNameLabel]
@@ -70,6 +72,10 @@ func (sc SSInflightCAMetalLayerIntervalStatsClass) Alloc() SSInflightCAMetalLaye
 //   - [SSInflightCAMetalLayerIntervalStats.ParentSession]
 //   - [SSInflightCAMetalLayerIntervalStats.PresentedFrameStatsAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats.SetPresentedFrameStatsAggregation]
+//   - [SSInflightCAMetalLayerIntervalStats.PresentedGPTkStatsAggregation]
+//   - [SSInflightCAMetalLayerIntervalStats.SetPresentedGPTkStatsAggregation]
+//   - [SSInflightCAMetalLayerIntervalStats.ShaderCompilerStats]
+//   - [SSInflightCAMetalLayerIntervalStats.SetShaderCompilerStats]
 //   - [SSInflightCAMetalLayerIntervalStats.SkippedFrameStatsAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats.SetSkippedFrameStatsAggregation]
 //   - [SSInflightCAMetalLayerIntervalStats.TimebaseRatio]
@@ -93,12 +99,14 @@ var _ ISSInflightCAMetalLayerIntervalStats = SSInflightCAMetalLayerIntervalStats
 //   - [ISSInflightCAMetalLayerIntervalStats._checkAggregationForGroupNameWithMeasuredValuesLabelAccumulatedErrors]
 //   - [ISSInflightCAMetalLayerIntervalStats._checkCollisionExistingLabel]
 //   - [ISSInflightCAMetalLayerIntervalStats._checkFrameStatsAggregationExistingLabelAccumulatedErrors]
+//   - [ISSInflightCAMetalLayerIntervalStats._checkGPTkAggregationExistingGroupNameLabel]
 //   - [ISSInflightCAMetalLayerIntervalStats._checkLatenessAggregationExistingGroupNameLabel]
 //   - [ISSInflightCAMetalLayerIntervalStats._checkPresentedFramesAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats._checkSkippedFramesAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats._ingestLateClientPresentAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats._ingestLatePresentOnGlassAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats._ingestPresentedFramesAggregation]
+//   - [ISSInflightCAMetalLayerIntervalStats._ingestPresentedGPTkAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats._ingestSkippedFramesAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats._missingGroupErrorLabel]
 //   - [ISSInflightCAMetalLayerIntervalStats._missingGroupMeasuredValueErrorGroupNameLabel]
@@ -114,6 +122,10 @@ var _ ISSInflightCAMetalLayerIntervalStats = SSInflightCAMetalLayerIntervalStats
 //   - [ISSInflightCAMetalLayerIntervalStats.ParentSession]
 //   - [ISSInflightCAMetalLayerIntervalStats.PresentedFrameStatsAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats.SetPresentedFrameStatsAggregation]
+//   - [ISSInflightCAMetalLayerIntervalStats.PresentedGPTkStatsAggregation]
+//   - [ISSInflightCAMetalLayerIntervalStats.SetPresentedGPTkStatsAggregation]
+//   - [ISSInflightCAMetalLayerIntervalStats.ShaderCompilerStats]
+//   - [ISSInflightCAMetalLayerIntervalStats.SetShaderCompilerStats]
 //   - [ISSInflightCAMetalLayerIntervalStats.SkippedFrameStatsAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats.SetSkippedFrameStatsAggregation]
 //   - [ISSInflightCAMetalLayerIntervalStats.TimebaseRatio]
@@ -126,12 +138,14 @@ type ISSInflightCAMetalLayerIntervalStats interface {
 	_checkAggregationForGroupNameWithMeasuredValuesLabelAccumulatedErrors(aggregation objectivec.IObject, name objectivec.IObject, values objectivec.IObject, label objectivec.IObject, errors objectivec.IObject)
 	_checkCollisionExistingLabel(collision objectivec.IObject, existing objectivec.IObject, label objectivec.IObject) objectivec.IObject
 	_checkFrameStatsAggregationExistingLabelAccumulatedErrors(aggregation objectivec.IObject, existing objectivec.IObject, label objectivec.IObject, errors objectivec.IObject)
+	_checkGPTkAggregationExistingGroupNameLabel(aggregation objectivec.IObject, existing objectivec.IObject, name objectivec.IObject, label objectivec.IObject) objectivec.IObject
 	_checkLatenessAggregationExistingGroupNameLabel(aggregation objectivec.IObject, existing objectivec.IObject, name objectivec.IObject, label objectivec.IObject) objectivec.IObject
 	_checkPresentedFramesAggregation(aggregation objectivec.IObject) objectivec.IObject
 	_checkSkippedFramesAggregation(aggregation objectivec.IObject) objectivec.IObject
 	_ingestLateClientPresentAggregation(aggregation objectivec.IObject) objectivec.IObject
 	_ingestLatePresentOnGlassAggregation(aggregation objectivec.IObject) objectivec.IObject
 	_ingestPresentedFramesAggregation(aggregation objectivec.IObject) objectivec.IObject
+	_ingestPresentedGPTkAggregation(aggregation objectivec.IObject) objectivec.IObject
 	_ingestSkippedFramesAggregation(aggregation objectivec.IObject) objectivec.IObject
 	_missingGroupErrorLabel(error_ objectivec.IObject, label objectivec.IObject) objectivec.IObject
 	_missingGroupMeasuredValueErrorGroupNameLabel(error_ objectivec.IObject, name objectivec.IObject, label objectivec.IObject) objectivec.IObject
@@ -147,6 +161,10 @@ type ISSInflightCAMetalLayerIntervalStats interface {
 	ParentSession() ISSCAMetalLayerSession
 	PresentedFrameStatsAggregation() ISignpostAggregation
 	SetPresentedFrameStatsAggregation(value ISignpostAggregation)
+	PresentedGPTkStatsAggregation() ISignpostAggregation
+	SetPresentedGPTkStatsAggregation(value ISignpostAggregation)
+	ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler
+	SetShaderCompilerStats(value ISSCAMetalLayerFrameStatsShaderCompiler)
 	SkippedFrameStatsAggregation() ISignpostAggregation
 	SetSkippedFrameStatsAggregation(value ISignpostAggregation)
 	TimebaseRatio() float64
@@ -235,6 +253,24 @@ func (s SSInflightCAMetalLayerIntervalStats) CheckFrameStatsAggregationExistingL
 // CanCheckFrameStatsAggregationExistingLabelAccumulatedErrors reports whether the receiver responds to the private selector _checkFrameStatsAggregation:existing:label:accumulatedErrors:.
 func (s SSInflightCAMetalLayerIntervalStats) CanCheckFrameStatsAggregationExistingLabelAccumulatedErrors() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_checkFrameStatsAggregation:existing:label:accumulatedErrors:"))
+}
+func (s SSInflightCAMetalLayerIntervalStats) _checkGPTkAggregationExistingGroupNameLabel(aggregation objectivec.IObject, existing objectivec.IObject, name objectivec.IObject, label objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_checkGPTkAggregation:existing:groupName:label:"), aggregation, existing, name, label)
+	return objectivec.Object{ID: rv}
+}
+
+// CheckGPTkAggregationExistingGroupNameLabel is an exported wrapper for the private method _checkGPTkAggregationExistingGroupNameLabel.
+func (s SSInflightCAMetalLayerIntervalStats) CheckGPTkAggregationExistingGroupNameLabel(aggregation objectivec.IObject, existing objectivec.IObject, name objectivec.IObject, label objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_checkGPTkAggregation:existing:groupName:label:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_checkGPTkAggregation:existing:groupName:label:"}
+		return nil, err
+	}
+	return s._checkGPTkAggregationExistingGroupNameLabel(aggregation, existing, name, label), nil
+}
+
+// CanCheckGPTkAggregationExistingGroupNameLabel reports whether the receiver responds to the private selector _checkGPTkAggregation:existing:groupName:label:.
+func (s SSInflightCAMetalLayerIntervalStats) CanCheckGPTkAggregationExistingGroupNameLabel() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_checkGPTkAggregation:existing:groupName:label:"))
 }
 func (s SSInflightCAMetalLayerIntervalStats) _checkLatenessAggregationExistingGroupNameLabel(aggregation objectivec.IObject, existing objectivec.IObject, name objectivec.IObject, label objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_checkLatenessAggregation:existing:groupName:label:"), aggregation, existing, name, label)
@@ -344,6 +380,24 @@ func (s SSInflightCAMetalLayerIntervalStats) IngestPresentedFramesAggregation(ag
 func (s SSInflightCAMetalLayerIntervalStats) CanIngestPresentedFramesAggregation() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_ingestPresentedFramesAggregation:"))
 }
+func (s SSInflightCAMetalLayerIntervalStats) _ingestPresentedGPTkAggregation(aggregation objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_ingestPresentedGPTkAggregation:"), aggregation)
+	return objectivec.Object{ID: rv}
+}
+
+// IngestPresentedGPTkAggregation is an exported wrapper for the private method _ingestPresentedGPTkAggregation.
+func (s SSInflightCAMetalLayerIntervalStats) IngestPresentedGPTkAggregation(aggregation objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_ingestPresentedGPTkAggregation:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_ingestPresentedGPTkAggregation:"}
+		return nil, err
+	}
+	return s._ingestPresentedGPTkAggregation(aggregation), nil
+}
+
+// CanIngestPresentedGPTkAggregation reports whether the receiver responds to the private selector _ingestPresentedGPTkAggregation:.
+func (s SSInflightCAMetalLayerIntervalStats) CanIngestPresentedGPTkAggregation() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_ingestPresentedGPTkAggregation:"))
+}
 func (s SSInflightCAMetalLayerIntervalStats) _ingestSkippedFramesAggregation(aggregation objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_ingestSkippedFramesAggregation:"), aggregation)
 	return objectivec.Object{ID: rv}
@@ -452,6 +506,20 @@ func (s SSInflightCAMetalLayerIntervalStats) PresentedFrameStatsAggregation() IS
 }
 func (s SSInflightCAMetalLayerIntervalStats) SetPresentedFrameStatsAggregation(value ISignpostAggregation) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPresentedFrameStatsAggregation:"), value)
+}
+func (s SSInflightCAMetalLayerIntervalStats) PresentedGPTkStatsAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("presentedGPTkStatsAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SSInflightCAMetalLayerIntervalStats) SetPresentedGPTkStatsAggregation(value ISignpostAggregation) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPresentedGPTkStatsAggregation:"), value)
+}
+func (s SSInflightCAMetalLayerIntervalStats) ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("shaderCompilerStats"))
+	return SSCAMetalLayerFrameStatsShaderCompilerFromID(objc.ID(rv))
+}
+func (s SSInflightCAMetalLayerIntervalStats) SetShaderCompilerStats(value ISSCAMetalLayerFrameStatsShaderCompiler) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setShaderCompilerStats:"), value)
 }
 func (s SSInflightCAMetalLayerIntervalStats) SkippedFrameStatsAggregation() ISignpostAggregation {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("skippedFrameStatsAggregation"))

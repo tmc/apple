@@ -213,8 +213,12 @@ func NewNSMapTable() NSMapTable {
 	return rv
 }
 
-// Deprecated: use NewNSMapTable instead.
-var NewMapTable = NewNSMapTable
+// Deprecated: Use [NewNSMapTable] instead.
+//
+//go:fix inline
+func NewMapTable() NSMapTable {
+	return NewNSMapTable()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSMapTable/init(coder:)
 func NewNSMapTableWithCoder(coder INSCoder) NSMapTable {
@@ -223,8 +227,12 @@ func NewNSMapTableWithCoder(coder INSCoder) NSMapTable {
 	return NSMapTableFromID(rv)
 }
 
-// Deprecated: use NewNSMapTableWithCoder instead.
-var NewMapTableWithCoder = NewNSMapTableWithCoder
+// Deprecated: Use [NewNSMapTableWithCoder] instead.
+//
+//go:fix inline
+func NewMapTableWithCoder(coder INSCoder) NSMapTable {
+	return NewNSMapTableWithCoder(coder)
+}
 
 // Returns a map table, initialized with the given options.
 //
@@ -252,8 +260,12 @@ func NewNSMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctio
 	return NSMapTableFromID(rv)
 }
 
-// Deprecated: use NewNSMapTableWithKeyOptionsValueOptionsCapacity instead.
-var NewMapTableWithKeyOptionsValueOptionsCapacity = NewNSMapTableWithKeyOptionsValueOptionsCapacity
+// Deprecated: Use [NewNSMapTableWithKeyOptionsValueOptionsCapacity] instead.
+//
+//go:fix inline
+func NewMapTableWithKeyOptionsValueOptionsCapacity(keyOptions NSPointerFunctionsOptions, valueOptions NSPointerFunctionsOptions, initialCapacity uint) NSMapTable {
+	return NewNSMapTableWithKeyOptionsValueOptionsCapacity(keyOptions, valueOptions, initialCapacity)
+}
 
 // Returns a map table, initialized with the given functions.
 //
@@ -275,8 +287,12 @@ func NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFuncti
 	return NSMapTableFromID(rv)
 }
 
-// Deprecated: use NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity instead.
-var NewMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity = NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity
+// Deprecated: Use [NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity] instead.
+//
+//go:fix inline
+func NewMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions INSPointerFunctions, valueFunctions INSPointerFunctions, initialCapacity uint) NSMapTable {
+	return NewNSMapTableWithKeyPointerFunctionsValuePointerFunctionsCapacity(keyFunctions, valueFunctions, initialCapacity)
+}
 
 // Returns a map table, initialized with the given options.
 //

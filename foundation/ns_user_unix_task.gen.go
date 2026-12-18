@@ -148,8 +148,12 @@ func NewNSUserUnixTask() NSUserUnixTask {
 	return rv
 }
 
-// Deprecated: use NewNSUserUnixTask instead.
-var NewUserUnixTask = NewNSUserUnixTask
+// Deprecated: Use [NewNSUserUnixTask] instead.
+//
+//go:fix inline
+func NewUserUnixTask() NSUserUnixTask {
+	return NewNSUserUnixTask()
+}
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -174,7 +178,6 @@ func NewNSUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 	instance := getNSUserUnixTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSUserUnixTask{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -183,8 +186,12 @@ func NewNSUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
 	return NSUserUnixTaskFromID(rv), nil
 }
 
-// Deprecated: use NewNSUserUnixTaskWithURLError instead.
-var NewUserUnixTaskWithURLError = NewNSUserUnixTaskWithURLError
+// Deprecated: Use [NewNSUserUnixTaskWithURLError] instead.
+//
+//go:fix inline
+func NewUserUnixTaskWithURLError(url INSURL) (NSUserUnixTask, error) {
+	return NewNSUserUnixTaskWithURLError(url)
+}
 
 // Execute the unix script with the specified arguments.
 //

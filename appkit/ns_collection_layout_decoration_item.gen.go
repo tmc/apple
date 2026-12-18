@@ -124,8 +124,12 @@ func NewNSCollectionLayoutDecorationItem() NSCollectionLayoutDecorationItem {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutDecorationItem instead.
-var NewCollectionLayoutDecorationItem = NewNSCollectionLayoutDecorationItem
+// Deprecated: Use [NewNSCollectionLayoutDecorationItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDecorationItem() NSCollectionLayoutDecorationItem {
+	return NewNSCollectionLayoutDecorationItem()
+}
 
 // Creates an item of the specified size.
 //
@@ -135,8 +139,12 @@ func NewNSCollectionLayoutDecorationItemWithLayoutSize(layoutSize INSCollectionL
 	return NSCollectionLayoutDecorationItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutDecorationItemWithLayoutSize instead.
-var NewCollectionLayoutDecorationItemWithLayoutSize = NewNSCollectionLayoutDecorationItemWithLayoutSize
+// Deprecated: Use [NewNSCollectionLayoutDecorationItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDecorationItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutDecorationItem {
+	return NewNSCollectionLayoutDecorationItemWithLayoutSize(layoutSize)
+}
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
@@ -147,8 +155,12 @@ func NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutS
 	return NSCollectionLayoutDecorationItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems instead.
-var NewCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems = NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems
+// Deprecated: Use [NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutDecorationItem {
+	return NewNSCollectionLayoutDecorationItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
+}
 
 // Creates a section background with a string to identify the element kind.
 //

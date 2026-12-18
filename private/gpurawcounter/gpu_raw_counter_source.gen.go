@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -224,7 +225,6 @@ func (g GPURawCounterSource) DrainRingBufferAtIndexDataSizeError(index uint32, s
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("drainRingBufferAtIndex:dataSize:error:"), index, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -238,7 +238,8 @@ func (g GPURawCounterSource) IsEnabled() bool {
 	return rv
 }
 func (g GPURawCounterSource) PollCountersAtBufferIndexWithBlock(index uint32, block VoidHandler) bool {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:"), index, _block1)
 	return rv
 }
@@ -248,7 +249,6 @@ func (g GPURawCounterSource) PollCountersAtBufferIndexWithBlockError(index uint3
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:error:"), index, objc.ID(_block1), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -269,7 +269,6 @@ func (g GPURawCounterSource) PostProcessRawDataWithRingBufferIndexSourceSourceSi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("postProcessRawDataWithRingBufferIndex:source:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), index, source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -289,7 +288,6 @@ func (g GPURawCounterSource) PostProcessRawDataWithRingBufferSourceSourceSizeSou
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("postProcessRawDataWithRingBufferSource:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -309,7 +307,6 @@ func (g GPURawCounterSource) PostProcessRawDataWithSourceSourceSizeSourceReadOut
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("postProcessRawDataWithSource:sourceSize:sourceRead:output:outputSize:outputWritten:isLast:error:"), source, size, unsafe.Pointer(&read), output, size2, unsafe.Pointer(&written), last, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -327,7 +324,6 @@ func (g GPURawCounterSource) RequestCountersFirstErrorIndexError(counters object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("requestCounters:firstErrorIndex:error:"), counters, unsafe.Pointer(&index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -345,7 +341,6 @@ func (g GPURawCounterSource) RequestTriggersFirstErrorIndexError(triggers object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("requestTriggers:firstErrorIndex:error:"), triggers, unsafe.Pointer(&index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -364,7 +359,6 @@ func (g GPURawCounterSource) RingBufferInfoAtIndexBaseSizeDataOffsetDataSizeErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -393,7 +387,6 @@ func (g GPURawCounterSource) SetEnabledError(enabled bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("setEnabled:error:"), enabled, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -446,14 +439,10 @@ func (g GPURawCounterSource) Superclass() objc.Class {
 // PollCountersAtBufferIndexWithBlockSync is a synchronous wrapper around [GPURawCounterSource.PollCountersAtBufferIndexWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GPURawCounterSource) PollCountersAtBufferIndexWithBlockSync(ctx context.Context, index uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.PollCountersAtBufferIndexWithBlock(index, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

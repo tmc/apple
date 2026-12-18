@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -173,7 +174,8 @@ func NewTKSmartCardUserInteraction() TKSmartCardUserInteraction {
 // [TKError.Code]: https://developer.apple.com/documentation/CryptoTokenKit/TKError/Code
 // [TKErrorDomain]: https://developer.apple.com/documentation/CryptoTokenKit/TKErrorDomain
 func (t TKSmartCardUserInteraction) RunWithReply(reply BoolErrorHandler) {
-	_block0, _ := NewBoolErrorBlock(reply)
+	_block0, _cleanup0 := NewBoolErrorBlock(reply)
+	defer _cleanup0()
 	objc.Send[struct{}](t.ID, objc.Sel("runWithReply:"), _block0)
 }
 
@@ -234,14 +236,22 @@ func (t TKSmartCardUserInteraction) RunWithReplySync(ctx context.Context) (bool,
 		val bool
 		err error
 	}
-	done := make(chan result, 1)
-	t.RunWithReply(func(val bool, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return false, ctx.Err()
+	t.RunWithReply(func(val bool, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return _res.val, _res.err
 }

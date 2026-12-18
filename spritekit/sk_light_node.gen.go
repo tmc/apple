@@ -175,8 +175,12 @@ func NewSKLightNode() SKLightNode {
 	return rv
 }
 
-// Deprecated: use NewSKLightNode instead.
-var NewLightNode = NewSKLightNode
+// Deprecated: Use [NewSKLightNode] instead.
+//
+//go:fix inline
+func NewLightNode() SKLightNode {
+	return NewSKLightNode()
+}
 
 // Called when a node is initialized from an .sks file.
 //
@@ -187,8 +191,12 @@ func NewSKLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
 	return SKLightNodeFromID(rv)
 }
 
-// Deprecated: use NewSKLightNodeWithCoder instead.
-var NewLightNodeWithCoder = NewSKLightNodeWithCoder
+// Deprecated: Use [NewSKLightNodeWithCoder] instead.
+//
+//go:fix inline
+func NewLightNodeWithCoder(aDecoder foundation.INSCoder) SKLightNode {
+	return NewSKLightNodeWithCoder(aDecoder)
+}
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -213,15 +221,18 @@ func NewSKLightNodeWithFileNamed(filename string) SKLightNode {
 	return SKLightNodeFromID(rv)
 }
 
-// Deprecated: use NewSKLightNodeWithFileNamed instead.
-var NewLightNodeWithFileNamed = NewSKLightNodeWithFileNamed
+// Deprecated: Use [NewSKLightNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewLightNodeWithFileNamed(filename string) SKLightNode {
+	return NewSKLightNodeWithFileNamed(filename)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLightNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKLightNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SKLightNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -230,8 +241,12 @@ func NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKLightNodeFromID(rv), nil
 }
 
-// Deprecated: use NewSKLightNodeWithFileNamedSecurelyWithClassesAndError instead.
-var NewLightNodeWithFileNamedSecurelyWithClassesAndError = NewSKLightNodeWithFileNamedSecurelyWithClassesAndError
+// Deprecated: Use [NewSKLightNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewLightNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKLightNode, error) {
+	return NewSKLightNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
 
 // A Boolean value that indicates whether the node is casting light.
 //

@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -50,12 +51,15 @@ func (vc VMUTaskMemoryScannerClass) Alloc() VMUTaskMemoryScanner {
 //
 //   - [VMUTaskMemoryScanner._addSpecialNodesFromTask]
 //   - [VMUTaskMemoryScanner._addThreadNodesFromTask]
+//   - [VMUTaskMemoryScanner._attemptIdentifySwiftMetadataBlocks]
 //   - [VMUTaskMemoryScanner._buildRegionFirstBlockIndexOnPageArrays]
 //   - [VMUTaskMemoryScanner._cachedVariantForGenericInfoVariantKey]
 //   - [VMUTaskMemoryScanner._callRemoteMallocEnumeratorsErrorBlock]
 //   - [VMUTaskMemoryScanner._destroyLinearClassInfos]
 //   - [VMUTaskMemoryScanner._findMarkedAbandonedBlocks]
 //   - [VMUTaskMemoryScanner._findSwiftClassesInExclaveCore]
+//   - [VMUTaskMemoryScanner._generateMetadataClassInfoIsaIndexes]
+//   - [VMUTaskMemoryScanner._identifyAdditionalSwiftMetadataBlocks]
 //   - [VMUTaskMemoryScanner._identifyAllocations]
 //   - [VMUTaskMemoryScanner._identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable]
 //   - [VMUTaskMemoryScanner._identifyNonObjectsPointedToByTypedIvars]
@@ -71,6 +75,7 @@ func (vc VMUTaskMemoryScannerClass) Alloc() VMUTaskMemoryScanner {
 //   - [VMUTaskMemoryScanner._initializeRegionMallocBlockCounts]
 //   - [VMUTaskMemoryScanner._lengthOfMappedFileOfRegion]
 //   - [VMUTaskMemoryScanner._nodeForAddressCheckMaxInteriorOffset]
+//   - [VMUTaskMemoryScanner._nodeIsPossibleSwiftMetadataHeapBlock]
 //   - [VMUTaskMemoryScanner._rangeOfClassStructureForPossibleUnrealizedSwiftClassWithIsa]
 //   - [VMUTaskMemoryScanner._readonlyRegionRanges]
 //   - [VMUTaskMemoryScanner._recursivelyIdentifySwiftAsyncTaskSlabsContainerRangeRemoteBlockMappedBlockAsyncTaskSlabMetadataIsaNestingLevel]
@@ -124,7 +129,6 @@ func (vc VMUTaskMemoryScannerClass) Alloc() VMUTaskMemoryScanner {
 //   - [VMUTaskMemoryScanner.MallocEnumerationShouldFail]
 //   - [VMUTaskMemoryScanner.SetMallocEnumerationShouldFail]
 //   - [VMUTaskMemoryScanner.MallocNodeCount]
-//   - [VMUTaskMemoryScanner.MapDyldSharedCacheFromTargetWithRegions]
 //   - [VMUTaskMemoryScanner.MaxInteriorOffset]
 //   - [VMUTaskMemoryScanner.SetMaxInteriorOffset]
 //   - [VMUTaskMemoryScanner.MemoryCache]
@@ -154,6 +158,7 @@ func (vc VMUTaskMemoryScannerClass) Alloc() VMUTaskMemoryScanner {
 //   - [VMUTaskMemoryScanner.ScanningMask]
 //   - [VMUTaskMemoryScanner.SetScanningMask]
 //   - [VMUTaskMemoryScanner.SetClassStructureFieldScanValueAtSourceAddressToCorrectedAddress]
+//   - [VMUTaskMemoryScanner.SetDyldSharedCacheMemoryMappingOverridesWithRegions]
 //   - [VMUTaskMemoryScanner.SetNodeScanningLogger]
 //   - [VMUTaskMemoryScanner.SetReferenceScanningLogger]
 //   - [VMUTaskMemoryScanner.ShortLabelForNode]
@@ -161,6 +166,7 @@ func (vc VMUTaskMemoryScannerClass) Alloc() VMUTaskMemoryScanner {
 //   - [VMUTaskMemoryScanner.SetShowRawClassNames]
 //   - [VMUTaskMemoryScanner.SuspendTimeContinuous]
 //   - [VMUTaskMemoryScanner.Task]
+//   - [VMUTaskMemoryScanner.ThreadCount]
 //   - [VMUTaskMemoryScanner.UnmapAllRegions]
 //   - [VMUTaskMemoryScanner.ValidateAddressRangeForSwiftRemoteMirrorAllowUnusedSplitLibs]
 //   - [VMUTaskMemoryScanner.VmPageSize]
@@ -198,12 +204,15 @@ var _ IVMUTaskMemoryScanner = VMUTaskMemoryScanner{}
 //
 //   - [IVMUTaskMemoryScanner._addSpecialNodesFromTask]
 //   - [IVMUTaskMemoryScanner._addThreadNodesFromTask]
+//   - [IVMUTaskMemoryScanner._attemptIdentifySwiftMetadataBlocks]
 //   - [IVMUTaskMemoryScanner._buildRegionFirstBlockIndexOnPageArrays]
 //   - [IVMUTaskMemoryScanner._cachedVariantForGenericInfoVariantKey]
 //   - [IVMUTaskMemoryScanner._callRemoteMallocEnumeratorsErrorBlock]
 //   - [IVMUTaskMemoryScanner._destroyLinearClassInfos]
 //   - [IVMUTaskMemoryScanner._findMarkedAbandonedBlocks]
 //   - [IVMUTaskMemoryScanner._findSwiftClassesInExclaveCore]
+//   - [IVMUTaskMemoryScanner._generateMetadataClassInfoIsaIndexes]
+//   - [IVMUTaskMemoryScanner._identifyAdditionalSwiftMetadataBlocks]
 //   - [IVMUTaskMemoryScanner._identifyAllocations]
 //   - [IVMUTaskMemoryScanner._identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable]
 //   - [IVMUTaskMemoryScanner._identifyNonObjectsPointedToByTypedIvars]
@@ -219,6 +228,7 @@ var _ IVMUTaskMemoryScanner = VMUTaskMemoryScanner{}
 //   - [IVMUTaskMemoryScanner._initializeRegionMallocBlockCounts]
 //   - [IVMUTaskMemoryScanner._lengthOfMappedFileOfRegion]
 //   - [IVMUTaskMemoryScanner._nodeForAddressCheckMaxInteriorOffset]
+//   - [IVMUTaskMemoryScanner._nodeIsPossibleSwiftMetadataHeapBlock]
 //   - [IVMUTaskMemoryScanner._rangeOfClassStructureForPossibleUnrealizedSwiftClassWithIsa]
 //   - [IVMUTaskMemoryScanner._readonlyRegionRanges]
 //   - [IVMUTaskMemoryScanner._recursivelyIdentifySwiftAsyncTaskSlabsContainerRangeRemoteBlockMappedBlockAsyncTaskSlabMetadataIsaNestingLevel]
@@ -272,7 +282,6 @@ var _ IVMUTaskMemoryScanner = VMUTaskMemoryScanner{}
 //   - [IVMUTaskMemoryScanner.MallocEnumerationShouldFail]
 //   - [IVMUTaskMemoryScanner.SetMallocEnumerationShouldFail]
 //   - [IVMUTaskMemoryScanner.MallocNodeCount]
-//   - [IVMUTaskMemoryScanner.MapDyldSharedCacheFromTargetWithRegions]
 //   - [IVMUTaskMemoryScanner.MaxInteriorOffset]
 //   - [IVMUTaskMemoryScanner.SetMaxInteriorOffset]
 //   - [IVMUTaskMemoryScanner.MemoryCache]
@@ -302,6 +311,7 @@ var _ IVMUTaskMemoryScanner = VMUTaskMemoryScanner{}
 //   - [IVMUTaskMemoryScanner.ScanningMask]
 //   - [IVMUTaskMemoryScanner.SetScanningMask]
 //   - [IVMUTaskMemoryScanner.SetClassStructureFieldScanValueAtSourceAddressToCorrectedAddress]
+//   - [IVMUTaskMemoryScanner.SetDyldSharedCacheMemoryMappingOverridesWithRegions]
 //   - [IVMUTaskMemoryScanner.SetNodeScanningLogger]
 //   - [IVMUTaskMemoryScanner.SetReferenceScanningLogger]
 //   - [IVMUTaskMemoryScanner.ShortLabelForNode]
@@ -309,6 +319,7 @@ var _ IVMUTaskMemoryScanner = VMUTaskMemoryScanner{}
 //   - [IVMUTaskMemoryScanner.SetShowRawClassNames]
 //   - [IVMUTaskMemoryScanner.SuspendTimeContinuous]
 //   - [IVMUTaskMemoryScanner.Task]
+//   - [IVMUTaskMemoryScanner.ThreadCount]
 //   - [IVMUTaskMemoryScanner.UnmapAllRegions]
 //   - [IVMUTaskMemoryScanner.ValidateAddressRangeForSwiftRemoteMirrorAllowUnusedSplitLibs]
 //   - [IVMUTaskMemoryScanner.VmPageSize]
@@ -335,12 +346,15 @@ type IVMUTaskMemoryScanner interface {
 
 	_addSpecialNodesFromTask()
 	_addThreadNodesFromTask()
+	_attemptIdentifySwiftMetadataBlocks()
 	_buildRegionFirstBlockIndexOnPageArrays()
 	_cachedVariantForGenericInfoVariantKey(info objectivec.IObject, key uint64) objectivec.IObject
 	_callRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ *objc.ID, block VoidHandler) bool
 	_destroyLinearClassInfos()
 	_findMarkedAbandonedBlocks()
 	_findSwiftClassesInExclaveCore()
+	_generateMetadataClassInfoIsaIndexes()
+	_identifyAdditionalSwiftMetadataBlocks()
 	_identifyAllocations()
 	_identifyAttributeGraphAllocationsIfPreciseIdentificationIsUnavailable()
 	_identifyNonObjectsPointedToByTypedIvars()
@@ -356,6 +370,7 @@ type IVMUTaskMemoryScanner interface {
 	_initializeRegionMallocBlockCounts()
 	_lengthOfMappedFileOfRegion(region objectivec.IObject) uint64
 	_nodeForAddressCheckMaxInteriorOffset(address uint64, offset bool) uint32
+	_nodeIsPossibleSwiftMetadataHeapBlock(block uint32) bool
 	_rangeOfClassStructureForPossibleUnrealizedSwiftClassWithIsa(isa uint64) VMURange
 	_readonlyRegionRanges() objectivec.IObject
 	_recursivelyIdentifySwiftAsyncTaskSlabsContainerRangeRemoteBlockMappedBlockAsyncTaskSlabMetadataIsaNestingLevel(slabs uint64, range_ VMURange, block uint64, block2 unsafe.Pointer, isa uint64, level uint32) objectivec.IObject
@@ -409,7 +424,6 @@ type IVMUTaskMemoryScanner interface {
 	MallocEnumerationShouldFail() bool
 	SetMallocEnumerationShouldFail(value bool)
 	MallocNodeCount() uint32
-	MapDyldSharedCacheFromTargetWithRegions(regions objectivec.IObject)
 	MaxInteriorOffset() uint64
 	SetMaxInteriorOffset(value uint64)
 	MemoryCache() IVMUTaskMemoryCache
@@ -439,6 +453,7 @@ type IVMUTaskMemoryScanner interface {
 	ScanningMask() uint32
 	SetScanningMask(value uint32)
 	SetClassStructureFieldScanValueAtSourceAddressToCorrectedAddress(address unsafe.Pointer, address2 unsafe.Pointer)
+	SetDyldSharedCacheMemoryMappingOverridesWithRegions(regions objectivec.IObject)
 	SetNodeScanningLogger(logger VoidHandler)
 	SetReferenceScanningLogger(logger VoidHandler)
 	ShortLabelForNode(node uint32) objectivec.IObject
@@ -446,6 +461,7 @@ type IVMUTaskMemoryScanner interface {
 	SetShowRawClassNames(value bool)
 	SuspendTimeContinuous() uint64
 	Task() uint32
+	ThreadCount() uint32
 	UnmapAllRegions()
 	ValidateAddressRangeForSwiftRemoteMirrorAllowUnusedSplitLibs(mirror VMURange, libs bool) *VMURegionNode
 	VmPageSize() uint32
@@ -495,7 +511,6 @@ func NewVMUTaskMemoryScannerFullyWithTaskError(task uint32) (VMUTaskMemoryScanne
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFullyWithTask:error:"), task, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUTaskMemoryScanner{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -580,6 +595,24 @@ func (v VMUTaskMemoryScanner) AddThreadNodesFromTask() error {
 func (v VMUTaskMemoryScanner) CanAddThreadNodesFromTask() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_addThreadNodesFromTask"))
 }
+func (v VMUTaskMemoryScanner) _attemptIdentifySwiftMetadataBlocks() {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_attemptIdentifySwiftMetadataBlocks"))
+}
+
+// AttemptIdentifySwiftMetadataBlocks is an exported wrapper for the private method _attemptIdentifySwiftMetadataBlocks.
+func (v VMUTaskMemoryScanner) AttemptIdentifySwiftMetadataBlocks() error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_attemptIdentifySwiftMetadataBlocks")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_attemptIdentifySwiftMetadataBlocks"}
+		return err
+	}
+	v._attemptIdentifySwiftMetadataBlocks()
+	return nil
+}
+
+// CanAttemptIdentifySwiftMetadataBlocks reports whether the receiver responds to the private selector _attemptIdentifySwiftMetadataBlocks.
+func (v VMUTaskMemoryScanner) CanAttemptIdentifySwiftMetadataBlocks() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_attemptIdentifySwiftMetadataBlocks"))
+}
 func (v VMUTaskMemoryScanner) _buildRegionFirstBlockIndexOnPageArrays() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_buildRegionFirstBlockIndexOnPageArrays"))
 }
@@ -617,7 +650,8 @@ func (v VMUTaskMemoryScanner) CanCachedVariantForGenericInfoVariantKey() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_cachedVariantForGenericInfo:variantKey:"))
 }
 func (v VMUTaskMemoryScanner) _callRemoteMallocEnumeratorsErrorBlock(enumerators uint32, error_ *objc.ID, block VoidHandler) bool {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_callRemoteMallocEnumerators:error:block:"), enumerators, error_, _block2)
 	return rv
 }
@@ -688,6 +722,42 @@ func (v VMUTaskMemoryScanner) FindSwiftClassesInExclaveCore() error {
 // CanFindSwiftClassesInExclaveCore reports whether the receiver responds to the private selector _findSwiftClassesInExclaveCore.
 func (v VMUTaskMemoryScanner) CanFindSwiftClassesInExclaveCore() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_findSwiftClassesInExclaveCore"))
+}
+func (v VMUTaskMemoryScanner) _generateMetadataClassInfoIsaIndexes() {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_generateMetadataClassInfoIsaIndexes"))
+}
+
+// GenerateMetadataClassInfoIsaIndexes is an exported wrapper for the private method _generateMetadataClassInfoIsaIndexes.
+func (v VMUTaskMemoryScanner) GenerateMetadataClassInfoIsaIndexes() error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_generateMetadataClassInfoIsaIndexes")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_generateMetadataClassInfoIsaIndexes"}
+		return err
+	}
+	v._generateMetadataClassInfoIsaIndexes()
+	return nil
+}
+
+// CanGenerateMetadataClassInfoIsaIndexes reports whether the receiver responds to the private selector _generateMetadataClassInfoIsaIndexes.
+func (v VMUTaskMemoryScanner) CanGenerateMetadataClassInfoIsaIndexes() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_generateMetadataClassInfoIsaIndexes"))
+}
+func (v VMUTaskMemoryScanner) _identifyAdditionalSwiftMetadataBlocks() {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyAdditionalSwiftMetadataBlocks"))
+}
+
+// IdentifyAdditionalSwiftMetadataBlocks is an exported wrapper for the private method _identifyAdditionalSwiftMetadataBlocks.
+func (v VMUTaskMemoryScanner) IdentifyAdditionalSwiftMetadataBlocks() error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_identifyAdditionalSwiftMetadataBlocks")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_identifyAdditionalSwiftMetadataBlocks"}
+		return err
+	}
+	v._identifyAdditionalSwiftMetadataBlocks()
+	return nil
+}
+
+// CanIdentifyAdditionalSwiftMetadataBlocks reports whether the receiver responds to the private selector _identifyAdditionalSwiftMetadataBlocks.
+func (v VMUTaskMemoryScanner) CanIdentifyAdditionalSwiftMetadataBlocks() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_identifyAdditionalSwiftMetadataBlocks"))
 }
 func (v VMUTaskMemoryScanner) _identifyAllocations() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyAllocations"))
@@ -945,6 +1015,24 @@ func (v VMUTaskMemoryScanner) NodeForAddressCheckMaxInteriorOffset(address uint6
 func (v VMUTaskMemoryScanner) CanNodeForAddressCheckMaxInteriorOffset() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_nodeForAddress:checkMaxInteriorOffset:"))
 }
+func (v VMUTaskMemoryScanner) _nodeIsPossibleSwiftMetadataHeapBlock(block uint32) bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_nodeIsPossibleSwiftMetadataHeapBlock:"), block)
+	return rv
+}
+
+// NodeIsPossibleSwiftMetadataHeapBlock is an exported wrapper for the private method _nodeIsPossibleSwiftMetadataHeapBlock.
+func (v VMUTaskMemoryScanner) NodeIsPossibleSwiftMetadataHeapBlock(block uint32) (bool, error) {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_nodeIsPossibleSwiftMetadataHeapBlock:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_nodeIsPossibleSwiftMetadataHeapBlock:"}
+		return false, err
+	}
+	return v._nodeIsPossibleSwiftMetadataHeapBlock(block), nil
+}
+
+// CanNodeIsPossibleSwiftMetadataHeapBlock reports whether the receiver responds to the private selector _nodeIsPossibleSwiftMetadataHeapBlock:.
+func (v VMUTaskMemoryScanner) CanNodeIsPossibleSwiftMetadataHeapBlock() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_nodeIsPossibleSwiftMetadataHeapBlock:"))
+}
 func (v VMUTaskMemoryScanner) _rangeOfClassStructureForPossibleUnrealizedSwiftClassWithIsa(isa uint64) VMURange {
 	rv := objc.SendIfResponds[VMURange](v.ID, objc.Sel("_rangeOfClassStructureForPossibleUnrealizedSwiftClassWithIsa:"), isa)
 	return VMURange(rv)
@@ -1018,7 +1106,8 @@ func (v VMUTaskMemoryScanner) CanRegisterVariantForGenericInfoVariantKey() bool 
 	return objc.RespondsToSelector(v.ID, objc.Sel("_registerVariant:forGenericInfo:variantKey:"))
 }
 func (v VMUTaskMemoryScanner) _removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorder(nodes *uint32, count uint32, recorder VoidHandler) uint32 {
-	_block2, _ := NewVoidBlock(recorder)
+	_block2, _cleanup2 := NewVoidBlock(recorder)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("_removeFalsePositiveLeakedVMregionsFromNodes:nodeCount:recorder:"), nodes, count, _block2)
 	return rv
 }
@@ -1145,7 +1234,8 @@ func (v VMUTaskMemoryScanner) CanUpdateLinearClassInfos() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_updateLinearClassInfos"))
 }
 func (v VMUTaskMemoryScanner) _withOrderedNodeMapper(mapper VoidHandler) {
-	_block0, _ := NewVoidBlock(mapper)
+	_block0, _cleanup0 := NewVoidBlock(mapper)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_withOrderedNodeMapper:"), _block0)
 }
 
@@ -1164,7 +1254,8 @@ func (v VMUTaskMemoryScanner) CanWithOrderedNodeMapper() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_withOrderedNodeMapper:"))
 }
 func (v VMUTaskMemoryScanner) _withReaderBlockForHeapEnumeration(enumeration VoidHandler) {
-	_block0, _ := NewVoidBlock(enumeration)
+	_block0, _cleanup0 := NewVoidBlock(enumeration)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_withReaderBlockForHeapEnumeration:"), _block0)
 }
 
@@ -1186,7 +1277,6 @@ func (v VMUTaskMemoryScanner) AddAllNodesFromTaskWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("addAllNodesFromTaskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1205,7 +1295,6 @@ func (v VMUTaskMemoryScanner) AddMallocNodesFromTaskWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("addMallocNodesFromTaskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1221,7 +1310,6 @@ func (v VMUTaskMemoryScanner) AddRootNodesFromTaskWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("addRootNodesFromTaskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1256,27 +1344,32 @@ func (v VMUTaskMemoryScanner) DoesTargetProcessHaveObjCPatches() bool {
 	return rv
 }
 func (v VMUTaskMemoryScanner) EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateMarkedObjects:withBlock:"), objects, _block1)
 	return rv
 }
 func (v VMUTaskMemoryScanner) EnumerateNodesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
 	return rv
 }
 func (v VMUTaskMemoryScanner) EnumerateObjectsWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateObjectsWithBlock:"), _block0)
 	return rv
 }
 func (v VMUTaskMemoryScanner) EnumerateReferencesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateReferencesWithBlock:"), _block0)
 	return rv
 }
 func (v VMUTaskMemoryScanner) EnumerateRegionsWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateRegionsWithBlock:"), _block0)
 	return rv
 }
@@ -1295,9 +1388,6 @@ func (v VMUTaskMemoryScanner) LabelForNode(node uint32) objectivec.IObject {
 func (v VMUTaskMemoryScanner) LedgerValueForKeyKeyExists(key objectivec.IObject, exists *bool) uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("ledgerValueForKey:keyExists:"), key, exists)
 	return rv
-}
-func (v VMUTaskMemoryScanner) MapDyldSharedCacheFromTargetWithRegions(regions objectivec.IObject) {
-	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mapDyldSharedCacheFromTargetWithRegions:"), regions)
 }
 func (v VMUTaskMemoryScanner) NodeForAddress(address uint64) uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("nodeForAddress:"), address)
@@ -1318,18 +1408,24 @@ func (v VMUTaskMemoryScanner) RefineTypesWithOverlay(overlay objectivec.IObject)
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("refineTypesWithOverlay:"), overlay)
 }
 func (v VMUTaskMemoryScanner) ScanNodesWithReferenceRecorder(recorder VoidHandler) {
-	_block0, _ := NewVoidBlock(recorder)
+	_block0, _cleanup0 := NewVoidBlock(recorder)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("scanNodesWithReferenceRecorder:"), _block0)
 }
 func (v VMUTaskMemoryScanner) SetClassStructureFieldScanValueAtSourceAddressToCorrectedAddress(address unsafe.Pointer, address2 unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setClassStructureFieldScanValueAtSourceAddress:toCorrectedAddress:"), address, address2)
 }
+func (v VMUTaskMemoryScanner) SetDyldSharedCacheMemoryMappingOverridesWithRegions(regions objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setDyldSharedCacheMemoryMappingOverridesWithRegions:"), regions)
+}
 func (v VMUTaskMemoryScanner) SetNodeScanningLogger(logger VoidHandler) {
-	_block0, _ := NewVoidBlock(logger)
+	_block0, _cleanup0 := NewVoidBlock(logger)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setNodeScanningLogger:"), _block0)
 }
 func (v VMUTaskMemoryScanner) SetReferenceScanningLogger(logger VoidHandler) {
-	_block0, _ := NewVoidBlock(logger)
+	_block0, _cleanup0 := NewVoidBlock(logger)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setReferenceScanningLogger:"), _block0)
 }
 func (v VMUTaskMemoryScanner) ShortLabelForNode(node uint32) objectivec.IObject {
@@ -1352,7 +1448,8 @@ func (v VMUTaskMemoryScanner) VmuVMRegionForNode(node uint32) objectivec.IObject
 	return objectivec.Object{ID: rv}
 }
 func (v VMUTaskMemoryScanner) WithContentForNodeBlock(node uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("withContentForNode:block:"), node, _block1)
 }
 func (v VMUTaskMemoryScanner) ZoneNameForIndex(index uint32) objectivec.IObject {
@@ -1367,7 +1464,6 @@ func (v VMUTaskMemoryScanner) InitFullyWithTaskError(task uint32) (VMUTaskMemory
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initFullyWithTask:error:"), task, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUTaskMemoryScanner{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VMUTaskMemoryScannerFromID(rv), nil
@@ -1573,6 +1669,10 @@ func (v VMUTaskMemoryScanner) Task() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("task"))
 	return rv
 }
+func (v VMUTaskMemoryScanner) ThreadCount() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("threadCount"))
+	return rv
+}
 func (v VMUTaskMemoryScanner) VmPageSize() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("vmPageSize"))
 	return rv
@@ -1589,194 +1689,142 @@ func (v VMUTaskMemoryScanner) ZoneCount() uint32 {
 // _callRemoteMallocEnumeratorsErrorBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner._callRemoteMallocEnumeratorsErrorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) _callRemoteMallocEnumeratorsErrorBlockSync(ctx context.Context, enumerators uint32, error_ *objc.ID) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._callRemoteMallocEnumeratorsErrorBlock(enumerators, error_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorderSync is a synchronous wrapper around [VMUTaskMemoryScanner._removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorder].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) _removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorderSync(ctx context.Context, nodes *uint32, count uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorder(nodes, count, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _withOrderedNodeMapperSync is a synchronous wrapper around [VMUTaskMemoryScanner._withOrderedNodeMapper].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) _withOrderedNodeMapperSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._withOrderedNodeMapper(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _withReaderBlockForHeapEnumerationSync is a synchronous wrapper around [VMUTaskMemoryScanner._withReaderBlockForHeapEnumeration].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) _withReaderBlockForHeapEnumerationSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._withReaderBlockForHeapEnumeration(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateMarkedObjectsWithBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner.EnumerateMarkedObjectsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) EnumerateMarkedObjectsWithBlockSync(ctx context.Context, objects unsafe.Pointer) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateMarkedObjectsWithBlock(objects, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateNodesWithBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner.EnumerateNodesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) EnumerateNodesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateNodesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateObjectsWithBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner.EnumerateObjectsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) EnumerateObjectsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateObjectsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateReferencesWithBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner.EnumerateReferencesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) EnumerateReferencesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateReferencesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateRegionsWithBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner.EnumerateRegionsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) EnumerateRegionsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateRegionsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ScanNodesWithReferenceRecorderSync is a synchronous wrapper around [VMUTaskMemoryScanner.ScanNodesWithReferenceRecorder].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) ScanNodesWithReferenceRecorderSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.ScanNodesWithReferenceRecorder(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetNodeScanningLoggerSync is a synchronous wrapper around [VMUTaskMemoryScanner.SetNodeScanningLogger].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) SetNodeScanningLoggerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.SetNodeScanningLogger(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetReferenceScanningLoggerSync is a synchronous wrapper around [VMUTaskMemoryScanner.SetReferenceScanningLogger].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) SetReferenceScanningLoggerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.SetReferenceScanningLogger(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WithContentForNodeBlockSync is a synchronous wrapper around [VMUTaskMemoryScanner.WithContentForNodeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryScanner) WithContentForNodeBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.WithContentForNodeBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

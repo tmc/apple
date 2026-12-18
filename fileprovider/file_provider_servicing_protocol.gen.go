@@ -68,7 +68,8 @@ func NSFileProviderServicingObjectFromID(id objc.ID) NSFileProviderServicingObje
 // [NSFileProviderService]: https://developer.apple.com/documentation/Foundation/NSFileProviderService
 // [getFileProviderServicesForItem(at:completionHandler:)]: https://developer.apple.com/documentation/Foundation/FileManager/getFileProviderServicesForItem(at:completionHandler:)
 func (o NSFileProviderServicingObject) SupportedServiceSourcesForItemIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler ErrorHandler) foundation.Progress {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("supportedServiceSourcesForItemIdentifier:completionHandler:"), itemIdentifier, _block1)
 	return foundation.NSProgressFromID(rv)
 }

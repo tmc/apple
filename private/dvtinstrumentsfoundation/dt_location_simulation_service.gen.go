@@ -53,17 +53,16 @@ func (dc DTLocationSimulationServiceClass) Alloc() DTLocationSimulationService {
 //   - [DTLocationSimulationService.Hash]
 //   - [DTLocationSimulationService.Superclass]
 type DTLocationSimulationService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTLocationSimulationServiceFromID constructs a [DTLocationSimulationService] from an objc.ID.
 func DTLocationSimulationServiceFromID(id objc.ID) DTLocationSimulationService {
-	return DTLocationSimulationService{objectivec.Object{ID: id}}
+	return DTLocationSimulationService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTLocationSimulationService embeds objectivec.Object because the parent type is
-// unavailable, but IDTLocationSimulationService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTLocationSimulationService implements IDTLocationSimulationService.
+var _ IDTLocationSimulationService = DTLocationSimulationService{}
 
 // An interface definition for the [DTLocationSimulationService] class.
 //

@@ -204,8 +204,12 @@ func NewSKFieldNode() SKFieldNode {
 	return rv
 }
 
-// Deprecated: use NewSKFieldNode instead.
-var NewFieldNode = NewSKFieldNode
+// Deprecated: Use [NewSKFieldNode] instead.
+//
+//go:fix inline
+func NewFieldNode() SKFieldNode {
+	return NewSKFieldNode()
+}
 
 // Called when a node is initialized from an .sks file.
 //
@@ -216,8 +220,12 @@ func NewSKFieldNodeWithCoder(aDecoder foundation.INSCoder) SKFieldNode {
 	return SKFieldNodeFromID(rv)
 }
 
-// Deprecated: use NewSKFieldNodeWithCoder instead.
-var NewFieldNodeWithCoder = NewSKFieldNodeWithCoder
+// Deprecated: Use [NewSKFieldNodeWithCoder] instead.
+//
+//go:fix inline
+func NewFieldNodeWithCoder(aDecoder foundation.INSCoder) SKFieldNode {
+	return NewSKFieldNodeWithCoder(aDecoder)
+}
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -242,15 +250,18 @@ func NewSKFieldNodeWithFileNamed(filename string) SKFieldNode {
 	return SKFieldNodeFromID(rv)
 }
 
-// Deprecated: use NewSKFieldNodeWithFileNamed instead.
-var NewFieldNodeWithFileNamed = NewSKFieldNodeWithFileNamed
+// Deprecated: Use [NewSKFieldNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewFieldNodeWithFileNamed(filename string) SKFieldNode {
+	return NewSKFieldNodeWithFileNamed(filename)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKFieldNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKFieldNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SKFieldNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -259,8 +270,12 @@ func NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKFieldNodeFromID(rv), nil
 }
 
-// Deprecated: use NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError instead.
-var NewFieldNodeWithFileNamedSecurelyWithClassesAndError = NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError
+// Deprecated: Use [NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewFieldNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKFieldNode, error) {
+	return NewSKFieldNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
 
 // Creates a field node that applies a force that resists the motion of
 // physics bodies.

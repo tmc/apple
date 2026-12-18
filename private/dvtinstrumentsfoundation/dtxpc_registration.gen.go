@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -116,7 +117,8 @@ func NewDTXPCRegistration() DTXPCRegistration {
 }
 
 func (d DTXPCRegistration) SetOneshotHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setOneshotHandler:"), _block0)
 }
 
@@ -152,14 +154,10 @@ func (d DTXPCRegistration) SetXpcObject(value objectivec.Object) {
 // SetOneshotHandlerSync is a synchronous wrapper around [DTXPCRegistration.SetOneshotHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTXPCRegistration) SetOneshotHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetOneshotHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

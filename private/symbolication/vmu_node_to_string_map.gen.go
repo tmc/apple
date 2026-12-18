@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -151,7 +152,8 @@ func (v VMUNodeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMUNodeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
-	_block0, _ := NewVoidBlock(strings)
+	_block0, _cleanup0 := NewVoidBlock(strings)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
 }
 func (v VMUNodeToStringMap) ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject) {
@@ -181,14 +183,10 @@ func (_VMUNodeToStringMapClass VMUNodeToStringMapClass) SupportsSecureCoding() b
 // EnumerateHexAddressesInStringsSync is a synchronous wrapper around [VMUNodeToStringMap.EnumerateHexAddressesInStrings].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUNodeToStringMap) EnumerateHexAddressesInStringsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateHexAddressesInStrings(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

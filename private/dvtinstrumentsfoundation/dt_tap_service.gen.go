@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -64,17 +65,16 @@ func (dc DTTapServiceClass) Alloc() DTTapService {
 //   - [DTTapService.Hash]
 //   - [DTTapService.Superclass]
 type DTTapService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTTapServiceFromID constructs a [DTTapService] from an objc.ID.
 func DTTapServiceFromID(id objc.ID) DTTapService {
-	return DTTapService{objectivec.Object{ID: id}}
+	return DTTapService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTTapService embeds objectivec.Object because the parent type is
-// unavailable, but IDTTapService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTTapService implements IDTTapService.
+var _ IDTTapService = DTTapService{}
 
 // An interface definition for the [DTTapService] class.
 //
@@ -155,7 +155,8 @@ func (d DTTapService) HandleBulkData(data objectivec.IObject) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleBulkData:"), data)
 }
 func (d DTTapService) HandleBulkDataSizeDestructor(data unsafe.Pointer, size uint64, destructor VoidHandler) {
-	_block2, _ := NewVoidBlock(destructor)
+	_block2, _cleanup2 := NewVoidBlock(destructor)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleBulkData:size:destructor:"), data, size, _block2)
 }
 func (d DTTapService) MessageReceived(received objectivec.IObject) {
@@ -211,14 +212,10 @@ func (d DTTapService) Superclass() objc.Class {
 // HandleBulkDataSizeDestructorSync is a synchronous wrapper around [DTTapService.HandleBulkDataSizeDestructor].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTTapService) HandleBulkDataSizeDestructorSync(ctx context.Context, data unsafe.Pointer, size uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.HandleBulkDataSizeDestructor(data, size, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

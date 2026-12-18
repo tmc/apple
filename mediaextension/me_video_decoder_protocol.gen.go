@@ -105,7 +105,8 @@ func MEVideoDecoderObjectFromID(id objc.ID) MEVideoDecoderObject {
 // [VTDecompressionSession]: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSession
 // [kVTVideoDecoderUnknownErr]: https://developer.apple.com/documentation/VideoToolbox/kVTVideoDecoderUnknownErr
 func (o MEVideoDecoderObject) DecodeFrameFromSampleBufferOptionsCompletionHandler(sampleBuffer coremedia.CMSampleBufferRef, options IMEDecodeFrameOptions, completionHandler CVImageBufferRefMEDecodeFrameStatusErrorHandler) {
-	_block2, _ := NewCVImageBufferRefMEDecodeFrameStatusErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewCVImageBufferRefMEDecodeFrameStatusErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("decodeFrameFromSampleBuffer:options:completionHandler:"), sampleBuffer, options, _block2)
 }
 

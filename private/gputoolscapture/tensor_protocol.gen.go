@@ -14,6 +14,9 @@ import (
 type MTLTensor interface {
 	objectivec.IObject
 
+	// AuxiliaryPlanes protocol.
+	AuxiliaryPlanes() objectivec.IObject
+
 	// Buffer protocol.
 	Buffer() objectivec.IObject
 
@@ -29,8 +32,14 @@ type MTLTensor interface {
 	// GetBytesStridesFromSliceOriginSliceDimensions protocol.
 	GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject)
 
+	// GetBytesStridesFromSliceOriginSliceDimensionsPlane protocol.
+	GetBytesStridesFromSliceOriginSliceDimensionsPlane(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64)
+
 	// GpuResourceID protocol.
 	GpuResourceID() metal.MTLResourceID
+
+	// ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides protocol.
+	ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, plane int64, bytes unsafe.Pointer, strides objectivec.IObject)
 
 	// ReplaceSliceOriginSliceDimensionsWithBytesStrides protocol.
 	ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject)
@@ -59,6 +68,10 @@ func MTLTensorObjectFromID(id objc.ID) MTLTensorObject {
 	}
 }
 
+func (o MTLTensorObject) AuxiliaryPlanes() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("auxiliaryPlanes"))
+	return objectivec.Object{ID: rv}
+}
 func (o MTLTensorObject) Buffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("buffer"))
 	return objectivec.Object{ID: rv}
@@ -78,9 +91,15 @@ func (o MTLTensorObject) Dimensions() objectivec.IObject {
 func (o MTLTensorObject) GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:"), bytes, strides, origin, dimensions)
 }
+func (o MTLTensorObject) GetBytesStridesFromSliceOriginSliceDimensionsPlane(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:plane:"), bytes, strides, origin, dimensions, plane)
+}
 func (o MTLTensorObject) GpuResourceID() metal.MTLResourceID {
 	rv := objc.SendIfResponds[metal.MTLResourceID](o.ID, objc.Sel("gpuResourceID"))
 	return rv
+}
+func (o MTLTensorObject) ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, plane int64, bytes unsafe.Pointer, strides objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:plane:withBytes:strides:"), origin, dimensions, plane, bytes, strides)
 }
 func (o MTLTensorObject) ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:withBytes:strides:"), origin, dimensions, bytes, strides)

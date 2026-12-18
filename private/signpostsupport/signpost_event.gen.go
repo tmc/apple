@@ -67,6 +67,8 @@ func (sc SignpostEventClass) Alloc() SignpostEvent {
 //   - [SignpostEvent._stringArgumentWithName]
 //   - [SignpostEvent._totalSkyLightCompositeCount]
 //   - [SignpostEvent.Set_totalSkyLightCompositeCount]
+//   - [SignpostEvent.BootUUID]
+//   - [SignpostEvent.SetBootUUID]
 //   - [SignpostEvent.CopyWithTypeMachContinuousTime]
 //   - [SignpostEvent.EventType]
 //   - [SignpostEvent.SetEventType]
@@ -84,6 +86,8 @@ func (sc SignpostEventClass) Alloc() SignpostEvent {
 //   - [SignpostEvent.MetadataSegmentsWithPlaceholderTokenKeyValue]
 //   - [SignpostEvent.Metrics]
 //   - [SignpostEvent.OppositeEventForIntervalWithDeltaSeconds]
+//   - [SignpostEvent.OsActivityId]
+//   - [SignpostEvent.SetOsActivityId]
 //   - [SignpostEvent.OverridesBeginTime]
 //   - [SignpostEvent.OverridesEmitTime]
 //   - [SignpostEvent.OverridesEndTime]
@@ -112,6 +116,8 @@ func (sc SignpostEventClass) Alloc() SignpostEvent {
 //   - [SignpostEvent.SetSenderImagePath]
 //   - [SignpostEvent.SenderImageUUID]
 //   - [SignpostEvent.SetSenderImageUUID]
+//   - [SignpostEvent.SizeBytes]
+//   - [SignpostEvent.SetSizeBytes]
 //   - [SignpostEvent.StackFrames]
 //   - [SignpostEvent.SetStackFrames]
 //   - [SignpostEvent.ThreadID]
@@ -160,6 +166,8 @@ var _ ISignpostEvent = SignpostEvent{}
 //   - [ISignpostEvent._stringArgumentWithName]
 //   - [ISignpostEvent._totalSkyLightCompositeCount]
 //   - [ISignpostEvent.Set_totalSkyLightCompositeCount]
+//   - [ISignpostEvent.BootUUID]
+//   - [ISignpostEvent.SetBootUUID]
 //   - [ISignpostEvent.CopyWithTypeMachContinuousTime]
 //   - [ISignpostEvent.EventType]
 //   - [ISignpostEvent.SetEventType]
@@ -177,6 +185,8 @@ var _ ISignpostEvent = SignpostEvent{}
 //   - [ISignpostEvent.MetadataSegmentsWithPlaceholderTokenKeyValue]
 //   - [ISignpostEvent.Metrics]
 //   - [ISignpostEvent.OppositeEventForIntervalWithDeltaSeconds]
+//   - [ISignpostEvent.OsActivityId]
+//   - [ISignpostEvent.SetOsActivityId]
 //   - [ISignpostEvent.OverridesBeginTime]
 //   - [ISignpostEvent.OverridesEmitTime]
 //   - [ISignpostEvent.OverridesEndTime]
@@ -205,6 +215,8 @@ var _ ISignpostEvent = SignpostEvent{}
 //   - [ISignpostEvent.SetSenderImagePath]
 //   - [ISignpostEvent.SenderImageUUID]
 //   - [ISignpostEvent.SetSenderImageUUID]
+//   - [ISignpostEvent.SizeBytes]
+//   - [ISignpostEvent.SetSizeBytes]
 //   - [ISignpostEvent.StackFrames]
 //   - [ISignpostEvent.SetStackFrames]
 //   - [ISignpostEvent.ThreadID]
@@ -242,6 +254,8 @@ type ISignpostEvent interface {
 	_stringArgumentWithName(name objectivec.IObject) objectivec.IObject
 	_totalSkyLightCompositeCount() uint64
 	Set_totalSkyLightCompositeCount(value uint64)
+	BootUUID() foundation.NSUUID
+	SetBootUUID(value foundation.NSUUID)
 	CopyWithTypeMachContinuousTime(type_ uint64, time uint64) objectivec.IObject
 	EventType() uint64
 	SetEventType(value uint64)
@@ -259,6 +273,8 @@ type ISignpostEvent interface {
 	MetadataSegmentsWithPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) objectivec.IObject
 	Metrics() ISignpostMetrics
 	OppositeEventForIntervalWithDeltaSeconds(seconds float64) objectivec.IObject
+	OsActivityId() foundation.NSNumber
+	SetOsActivityId(value foundation.NSNumber)
 	OverridesBeginTime() bool
 	OverridesEmitTime() bool
 	OverridesEndTime() bool
@@ -287,6 +303,8 @@ type ISignpostEvent interface {
 	SetSenderImagePath(value string)
 	SenderImageUUID() foundation.NSUUID
 	SetSenderImageUUID(value foundation.NSUUID)
+	SizeBytes() foundation.NSNumber
+	SetSizeBytes(value foundation.NSNumber)
 	StackFrames() foundation.INSArray
 	SetStackFrames(value foundation.INSArray)
 	ThreadID() uint64
@@ -767,6 +785,13 @@ func (s SignpostEvent) TotalSkyLightCompositeCount() (uint64, error) {
 func (s SignpostEvent) Set_totalSkyLightCompositeCount(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_totalSkyLightCompositeCount:"), value)
 }
+func (s SignpostEvent) BootUUID() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bootUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
+}
+func (s SignpostEvent) SetBootUUID(value foundation.NSUUID) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setBootUUID:"), value)
+}
 func (s SignpostEvent) EventType() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("eventType"))
 	return rv
@@ -813,6 +838,13 @@ func (s SignpostEvent) SetMetadataSegments(value foundation.INSArray) {
 func (s SignpostEvent) Metrics() ISignpostMetrics {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metrics"))
 	return SignpostMetricsFromID(objc.ID(rv))
+}
+func (s SignpostEvent) OsActivityId() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("osActivityId"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostEvent) SetOsActivityId(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOsActivityId:"), value)
 }
 func (s SignpostEvent) OverridesBeginTime() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("overridesBeginTime"))
@@ -911,6 +943,13 @@ func (s SignpostEvent) SenderImageUUID() foundation.NSUUID {
 }
 func (s SignpostEvent) SetSenderImageUUID(value foundation.NSUUID) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSenderImageUUID:"), value)
+}
+func (s SignpostEvent) SizeBytes() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sizeBytes"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostEvent) SetSizeBytes(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSizeBytes:"), value)
 }
 func (s SignpostEvent) StackFrames() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("stackFrames"))

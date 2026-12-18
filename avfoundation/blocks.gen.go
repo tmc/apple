@@ -697,7 +697,7 @@ func NewAVMutableMovieTrackErrorBlock(handler AVMutableMovieTrackErrorHandler) (
 	return objc.ID(block), func() { block.Release() }
 }
 
-// AVMutableVideoCompositionErrorHandler handles A callback the system invokes with the created video composition, or an error if a failure occurs.
+// AVMutableVideoCompositionErrorHandler handles A block the system calls when it finishes creating the new video composition.
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:
@@ -768,7 +768,7 @@ func NewAVTimedMetadataGroupArrayErrorBlock(handler AVTimedMetadataGroupArrayErr
 	return objc.ID(block), func() { block.Release() }
 }
 
-// AVVideoCompositionErrorHandler handles A block the system calls when it finishes creating the new video composition.
+// AVVideoCompositionErrorHandler handles A callback the system invokes with the created video composition, or an error if a failure occurs.
 // The error can be type-asserted to *foundation.NSError for Domain, Code, and UserInfo.
 //
 // Used by:

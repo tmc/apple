@@ -84,17 +84,16 @@ func (dc DTGPUServiceClass) Alloc() DTGPUService {
 //   - [DTGPUService.Hash]
 //   - [DTGPUService.Superclass]
 type DTGPUService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTGPUServiceFromID constructs a [DTGPUService] from an objc.ID.
 func DTGPUServiceFromID(id objc.ID) DTGPUService {
-	return DTGPUService{objectivec.Object{ID: id}}
+	return DTGPUService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTGPUService embeds objectivec.Object because the parent type is
-// unavailable, but IDTGPUService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTGPUService implements IDTGPUService.
+var _ IDTGPUService = DTGPUService{}
 
 // An interface definition for the [DTGPUService] class.
 //

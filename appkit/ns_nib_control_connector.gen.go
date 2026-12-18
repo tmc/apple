@@ -84,5 +84,9 @@ func NewNSNibControlConnector() NSNibControlConnector {
 	return rv
 }
 
-// Deprecated: use NewNSNibControlConnector instead.
-var NewNibControlConnector = NewNSNibControlConnector
+// Deprecated: Use [NewNSNibControlConnector] instead.
+//
+//go:fix inline
+func NewNibControlConnector() NSNibControlConnector {
+	return NewNSNibControlConnector()
+}

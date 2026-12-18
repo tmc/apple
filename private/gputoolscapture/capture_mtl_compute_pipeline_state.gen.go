@@ -55,6 +55,7 @@ func (cc CaptureMTLComputePipelineStateClass) Alloc() CaptureMTLComputePipelineS
 //   - [CaptureMTLComputePipelineState.Descriptor]
 //   - [CaptureMTLComputePipelineState.SetDescriptor]
 //   - [CaptureMTLComputePipelineState.Device]
+//   - [CaptureMTLComputePipelineState.ForwardProgressUsage]
 //   - [CaptureMTLComputePipelineState.Function]
 //   - [CaptureMTLComputePipelineState.SetFunction]
 //   - [CaptureMTLComputePipelineState.FunctionHandleMap]
@@ -63,6 +64,8 @@ func (cc CaptureMTLComputePipelineStateClass) Alloc() CaptureMTLComputePipelineS
 //   - [CaptureMTLComputePipelineState.FunctionHandleWithName]
 //   - [CaptureMTLComputePipelineState.FunctionReflectionWithFunctionDescriptor]
 //   - [CaptureMTLComputePipelineState.GetComputeKernelTelemetryID]
+//   - [CaptureMTLComputePipelineState.GlobalConstantsBase]
+//   - [CaptureMTLComputePipelineState.GlobalConstantsSize]
 //   - [CaptureMTLComputePipelineState.GpuAddress]
 //   - [CaptureMTLComputePipelineState.GpuHandle]
 //   - [CaptureMTLComputePipelineState.GpuResourceID]
@@ -123,6 +126,7 @@ var _ ICaptureMTLComputePipelineState = CaptureMTLComputePipelineState{}
 //   - [ICaptureMTLComputePipelineState.Descriptor]
 //   - [ICaptureMTLComputePipelineState.SetDescriptor]
 //   - [ICaptureMTLComputePipelineState.Device]
+//   - [ICaptureMTLComputePipelineState.ForwardProgressUsage]
 //   - [ICaptureMTLComputePipelineState.Function]
 //   - [ICaptureMTLComputePipelineState.SetFunction]
 //   - [ICaptureMTLComputePipelineState.FunctionHandleMap]
@@ -131,6 +135,8 @@ var _ ICaptureMTLComputePipelineState = CaptureMTLComputePipelineState{}
 //   - [ICaptureMTLComputePipelineState.FunctionHandleWithName]
 //   - [ICaptureMTLComputePipelineState.FunctionReflectionWithFunctionDescriptor]
 //   - [ICaptureMTLComputePipelineState.GetComputeKernelTelemetryID]
+//   - [ICaptureMTLComputePipelineState.GlobalConstantsBase]
+//   - [ICaptureMTLComputePipelineState.GlobalConstantsSize]
 //   - [ICaptureMTLComputePipelineState.GpuAddress]
 //   - [ICaptureMTLComputePipelineState.GpuHandle]
 //   - [ICaptureMTLComputePipelineState.GpuResourceID]
@@ -180,6 +186,7 @@ type ICaptureMTLComputePipelineState interface {
 	Descriptor() metal.MTLComputePipelineDescriptor
 	SetDescriptor(value metal.MTLComputePipelineDescriptor)
 	Device() unsafe.Pointer
+	ForwardProgressUsage() int64
 	Function() unsafe.Pointer
 	SetFunction(value unsafe.Pointer)
 	FunctionHandleMap() objectivec.IObject
@@ -188,6 +195,8 @@ type ICaptureMTLComputePipelineState interface {
 	FunctionHandleWithName(name objectivec.IObject) objectivec.IObject
 	FunctionReflectionWithFunctionDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	GetComputeKernelTelemetryID() uint32
+	GlobalConstantsBase() uint64
+	GlobalConstantsSize() uint64
 	GpuAddress() uint64
 	GpuHandle() uint64
 	GpuResourceID() metal.MTLResourceID
@@ -346,7 +355,6 @@ func (c CaptureMTLComputePipelineState) NewComputePipelineStateWithAdditionalBin
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:error:"), functions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -356,7 +364,6 @@ func (c CaptureMTLComputePipelineState) NewComputePipelineStateWithAdditionalBin
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:"), functions, unsafe.Pointer(indices), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -366,7 +373,6 @@ func (c CaptureMTLComputePipelineState) NewComputePipelineStateWithBinaryFunctio
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithBinaryFunctions:error:"), functions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -454,12 +460,24 @@ func (c CaptureMTLComputePipelineState) Device() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("device"))
 	return rv
 }
+func (c CaptureMTLComputePipelineState) ForwardProgressUsage() int64 {
+	rv := objc.SendIfResponds[int64](c.ID, objc.Sel("forwardProgressUsage"))
+	return rv
+}
 func (c CaptureMTLComputePipelineState) Function() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("function"))
 	return rv
 }
 func (c CaptureMTLComputePipelineState) SetFunction(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setFunction:"), value)
+}
+func (c CaptureMTLComputePipelineState) GlobalConstantsBase() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("globalConstantsBase"))
+	return rv
+}
+func (c CaptureMTLComputePipelineState) GlobalConstantsSize() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("globalConstantsSize"))
+	return rv
 }
 func (c CaptureMTLComputePipelineState) GpuAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("gpuAddress"))

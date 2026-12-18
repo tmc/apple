@@ -116,8 +116,12 @@ func NewNSScrubberProportionalLayout() NSScrubberProportionalLayout {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberProportionalLayout instead.
-var NewScrubberProportionalLayout = NewNSScrubberProportionalLayout
+// Deprecated: Use [NewNSScrubberProportionalLayout] instead.
+//
+//go:fix inline
+func NewScrubberProportionalLayout() NSScrubberProportionalLayout {
+	return NewNSScrubberProportionalLayout()
+}
 
 // Initializes and returns a newly allocated proprotional layout object from a
 // storyboard or nib file.
@@ -133,8 +137,12 @@ func NewNSScrubberProportionalLayoutWithCoder(coder foundation.INSCoder) NSScrub
 	return NSScrubberProportionalLayoutFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberProportionalLayoutWithCoder instead.
-var NewScrubberProportionalLayoutWithCoder = NewNSScrubberProportionalLayoutWithCoder
+// Deprecated: Use [NewNSScrubberProportionalLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberProportionalLayoutWithCoder(coder foundation.INSCoder) NSScrubberProportionalLayout {
+	return NewNSScrubberProportionalLayoutWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated proportional layout, configured
 // to display the given number of items.
@@ -152,8 +160,12 @@ func NewNSScrubberProportionalLayoutWithNumberOfVisibleItems(numberOfVisibleItem
 	return NSScrubberProportionalLayoutFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberProportionalLayoutWithNumberOfVisibleItems instead.
-var NewScrubberProportionalLayoutWithNumberOfVisibleItems = NewNSScrubberProportionalLayoutWithNumberOfVisibleItems
+// Deprecated: Use [NewNSScrubberProportionalLayoutWithNumberOfVisibleItems] instead.
+//
+//go:fix inline
+func NewScrubberProportionalLayoutWithNumberOfVisibleItems(numberOfVisibleItems int) NSScrubberProportionalLayout {
+	return NewNSScrubberProportionalLayoutWithNumberOfVisibleItems(numberOfVisibleItems)
+}
 
 // Initializes and returns a newly allocated proportional layout, configured
 // to display the given number of items.

@@ -236,8 +236,12 @@ func NewNSColorWell() NSColorWell {
 	return rv
 }
 
-// Deprecated: use NewNSColorWell instead.
-var NewColorWell = NewNSColorWell
+// Deprecated: Use [NewNSColorWell] instead.
+//
+//go:fix inline
+func NewColorWell() NSColorWell {
+	return NewNSColorWell()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -248,8 +252,12 @@ func NewNSColorWellWithCoder(coder foundation.INSCoder) NSColorWell {
 	return NSColorWellFromID(rv)
 }
 
-// Deprecated: use NewNSColorWellWithCoder instead.
-var NewColorWellWithCoder = NewNSColorWellWithCoder
+// Deprecated: Use [NewNSColorWellWithCoder] instead.
+//
+//go:fix inline
+func NewColorWellWithCoder(coder foundation.INSCoder) NSColorWell {
+	return NewNSColorWellWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -277,8 +285,12 @@ func NewNSColorWellWithFrame(frameRect corefoundation.CGRect) NSColorWell {
 	return NSColorWellFromID(rv)
 }
 
-// Deprecated: use NewNSColorWellWithFrame instead.
-var NewColorWellWithFrame = NewNSColorWellWithFrame
+// Deprecated: Use [NewNSColorWellWithFrame] instead.
+//
+//go:fix inline
+func NewColorWellWithFrame(frameRect corefoundation.CGRect) NSColorWell {
+	return NewNSColorWellWithFrame(frameRect)
+}
 
 // Creates a color well that adopts the specified appearance style.
 //
@@ -297,8 +309,12 @@ func NewNSColorWellWithStyle(style NSColorWellStyle) NSColorWell {
 	return NSColorWellFromID(rv)
 }
 
-// Deprecated: use NewNSColorWellWithStyle instead.
-var NewColorWellWithStyle = NewNSColorWellWithStyle
+// Deprecated: Use [NewNSColorWellWithStyle] instead.
+//
+//go:fix inline
+func NewColorWellWithStyle(style NSColorWellStyle) NSColorWell {
+	return NewNSColorWellWithStyle(style)
+}
 
 // Changes the currently selected color to the color of the specified object.
 //

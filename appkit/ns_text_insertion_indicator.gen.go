@@ -161,8 +161,12 @@ func NewNSTextInsertionIndicator() NSTextInsertionIndicator {
 	return rv
 }
 
-// Deprecated: use NewNSTextInsertionIndicator instead.
-var NewTextInsertionIndicator = NewNSTextInsertionIndicator
+// Deprecated: Use [NewNSTextInsertionIndicator] instead.
+//
+//go:fix inline
+func NewTextInsertionIndicator() NSTextInsertionIndicator {
+	return NewNSTextInsertionIndicator()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -179,8 +183,12 @@ func NewNSTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInser
 	return NSTextInsertionIndicatorFromID(rv)
 }
 
-// Deprecated: use NewNSTextInsertionIndicatorWithCoder instead.
-var NewTextInsertionIndicatorWithCoder = NewNSTextInsertionIndicatorWithCoder
+// Deprecated: Use [NewNSTextInsertionIndicatorWithCoder] instead.
+//
+//go:fix inline
+func NewTextInsertionIndicatorWithCoder(coder foundation.INSCoder) NSTextInsertionIndicator {
+	return NewNSTextInsertionIndicatorWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -204,8 +212,12 @@ func NewNSTextInsertionIndicatorWithFrame(frameRect corefoundation.CGRect) NSTex
 	return NSTextInsertionIndicatorFromID(rv)
 }
 
-// Deprecated: use NewNSTextInsertionIndicatorWithFrame instead.
-var NewTextInsertionIndicatorWithFrame = NewNSTextInsertionIndicatorWithFrame
+// Deprecated: Use [NewNSTextInsertionIndicatorWithFrame] instead.
+//
+//go:fix inline
+func NewTextInsertionIndicatorWithFrame(frameRect corefoundation.CGRect) NSTextInsertionIndicator {
+	return NewNSTextInsertionIndicatorWithFrame(frameRect)
+}
 
 // The color of this indicator.
 //

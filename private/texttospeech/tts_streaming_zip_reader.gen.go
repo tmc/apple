@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,7 +118,8 @@ func NewTTSStreamingZipReaderWithPathAndPassword(path objectivec.IObject, passwo
 }
 
 func (t TTSStreamingZipReader) EnumerateFiles(files VoidHandler) bool {
-	_block0, _ := NewVoidBlock(files)
+	_block0, _cleanup0 := NewVoidBlock(files)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("enumerateFiles:"), _block0)
 	return rv
 }
@@ -144,14 +146,10 @@ func (t TTSStreamingZipReader) SetZipPath(value string) {
 // EnumerateFilesSync is a synchronous wrapper around [TTSStreamingZipReader.EnumerateFiles].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSStreamingZipReader) EnumerateFilesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.EnumerateFiles(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

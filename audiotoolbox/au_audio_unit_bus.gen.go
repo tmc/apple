@@ -139,8 +139,8 @@ type IAUAudioUnitBus interface {
 	// An array of audio channel layout tags.
 	SupportedChannelLayoutTags() []foundation.NSNumber
 	// Information about latency in the audio unit’s processing context.
-	ContextPresentationLatency() foundation.NSTimeInterval
-	SetContextPresentationLatency(value foundation.NSTimeInterval)
+	ContextPresentationLatency() foundation.TimeInterval
+	SetContextPresentationLatency(value foundation.TimeInterval)
 	ShouldAllocateBuffer() bool
 	SetShouldAllocateBuffer(value bool)
 
@@ -209,7 +209,6 @@ func NewAUAudioUnitBusWithFormatError(format objectivec.IObject) (AUAudioUnitBus
 	instance := getAUAudioUnitBusClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFormat:error:"), format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnitBus{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -250,7 +249,6 @@ func (a AUAudioUnitBus) SetFormatError(format objectivec.IObject) (bool, error) 
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("setFormat:error:"), format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -288,7 +286,6 @@ func (a AUAudioUnitBus) InitWithFormatError(format objectivec.IObject) (AUAudioU
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithFormat:error:"), format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnitBus{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AUAudioUnitBusFromID(rv), nil
@@ -429,11 +426,11 @@ func (a AUAudioUnitBus) SupportedChannelLayoutTags() []foundation.NSNumber {
 // `kAudioUnitProperty_PresentationLatency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitBus/contextPresentationLatency
-func (a AUAudioUnitBus) ContextPresentationLatency() foundation.NSTimeInterval {
+func (a AUAudioUnitBus) ContextPresentationLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("contextPresentationLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AUAudioUnitBus) SetContextPresentationLatency(value foundation.NSTimeInterval) {
+func (a AUAudioUnitBus) SetContextPresentationLatency(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setContextPresentationLatency:"), value)
 }
 

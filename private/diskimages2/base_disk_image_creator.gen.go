@@ -149,8 +149,8 @@ type IBaseDiskImageCreator interface {
 	// Topic: Methods
 
 	URL() foundation.NSURL
-	BlockSize() uint32
-	SetBlockSize(value uint32)
+	BlockSize() uint64
+	SetBlockSize(value uint64)
 	Certificate() string
 	SetCertificate(value string)
 	CreateEmptyImageWithError() (objectivec.IObject, error)
@@ -218,7 +218,6 @@ func NewBaseDiskImageCreatorWithURLDefaultFormatError(url foundation.NSURL, form
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return BaseDiskImageCreator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -231,7 +230,6 @@ func (b BaseDiskImageCreator) CreateEmptyImageWithError() (objectivec.IObject, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("createEmptyImageWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -241,7 +239,6 @@ func (b BaseDiskImageCreator) EjectWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("ejectWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -254,7 +251,6 @@ func (b BaseDiskImageCreator) FormatImageWithCreateParamsError(params objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("formatImageWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -264,7 +260,6 @@ func (b BaseDiskImageCreator) NewAttachWithCreateParamsError(params objectivec.I
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("newAttachWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -274,7 +269,6 @@ func (b BaseDiskImageCreator) NewMKDIDeviceWithError() (objectivec.IObject, erro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("newMKDIDeviceWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -284,7 +278,6 @@ func (b BaseDiskImageCreator) PartitionDiskWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("partitionDiskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -300,7 +293,6 @@ func (b BaseDiskImageCreator) InitWithURLDefaultFormatError(url foundation.NSURL
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return BaseDiskImageCreator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return BaseDiskImageCreatorFromID(rv), nil
@@ -326,11 +318,11 @@ func (b BaseDiskImageCreator) URL() foundation.NSURL {
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("URL"))
 	return foundation.NSURLFromID(objc.ID(rv))
 }
-func (b BaseDiskImageCreator) BlockSize() uint32 {
-	rv := objc.SendIfResponds[uint32](b.ID, objc.Sel("blockSize"))
+func (b BaseDiskImageCreator) BlockSize() uint64 {
+	rv := objc.SendIfResponds[uint64](b.ID, objc.Sel("blockSize"))
 	return rv
 }
-func (b BaseDiskImageCreator) SetBlockSize(value uint32) {
+func (b BaseDiskImageCreator) SetBlockSize(value uint64) {
 	objc.SendIfResponds[struct{}](b.ID, objc.Sel("setBlockSize:"), value)
 }
 func (b BaseDiskImageCreator) Certificate() string {

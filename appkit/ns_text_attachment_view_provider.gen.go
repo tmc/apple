@@ -172,8 +172,12 @@ func NewNSTextAttachmentViewProvider() NSTextAttachmentViewProvider {
 	return rv
 }
 
-// Deprecated: use NewNSTextAttachmentViewProvider instead.
-var NewTextAttachmentViewProvider = NewNSTextAttachmentViewProvider
+// Deprecated: Use [NewNSTextAttachmentViewProvider] instead.
+//
+//go:fix inline
+func NewTextAttachmentViewProvider() NSTextAttachmentViewProvider {
+	return NewNSTextAttachmentViewProvider()
+}
 
 // Creates a new text attachment view whose content starts at the location you
 // provide.
@@ -193,8 +197,12 @@ func NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManage
 	return NSTextAttachmentViewProviderFromID(rv)
 }
 
-// Deprecated: use NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation instead.
-var NewTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation = NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation
+// Deprecated: Use [NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation] instead.
+//
+//go:fix inline
+func NewTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation(textAttachment INSTextAttachment, parentView INSView, textLayoutManager INSTextLayoutManager, location NSTextLocation) NSTextAttachmentViewProvider {
+	return NewNSTextAttachmentViewProviderWithTextAttachmentParentViewTextLayoutManagerLocation(textAttachment, parentView, textLayoutManager, location)
+}
 
 // Creates a new text attachment view whose content starts at the location you
 // provide.

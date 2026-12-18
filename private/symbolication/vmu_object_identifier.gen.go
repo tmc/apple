@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -69,6 +70,7 @@ func (vc VMUObjectIdentifierClass) Alloc() VMUObjectIdentifier {
 //   - [VMUObjectIdentifier.AddressOfSymbolInLibrary]
 //   - [VMUObjectIdentifier.AutoreleasePoolPageLayout]
 //   - [VMUObjectIdentifier.BuildIsaToObjectLabelHandlerMap]
+//   - [VMUObjectIdentifier.BuildOriginalMetaclassMap]
 //   - [VMUObjectIdentifier.ClassInfoForCFTypeInstanceLengthRemoteAddress]
 //   - [VMUObjectIdentifier.ClassInfoForMemoryLength]
 //   - [VMUObjectIdentifier.ClassInfoForMemoryLengthRemoteAddress]
@@ -120,6 +122,7 @@ func (vc VMUObjectIdentifierClass) Alloc() VMUObjectIdentifier {
 //   - [VMUObjectIdentifier.LabelForNSConcreteHashTableLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelForNSDateLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelForNSDictionaryLengthRemoteAddress]
+//   - [VMUObjectIdentifier.LabelForNSIndirectTaggedPointerStringLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelForNSInlineDataLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelForNSNumberLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelForNSPathStore2LengthRemoteAddress]
@@ -146,17 +149,21 @@ func (vc VMUObjectIdentifierClass) Alloc() VMUObjectIdentifier {
 //   - [VMUObjectIdentifier.LabelForSwiftDictionaryStorageLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelForSwiftSetStorageLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelForSwiftStringStorageLengthRemoteAddress]
+//   - [VMUObjectIdentifier.LabelForSwiftStringStorageLengthRemoteAddressPrintDetail]
+//   - [VMUObjectIdentifier.LabelForSwiftStringStorageAtRemoteAddressPrintDetail]
 //   - [VMUObjectIdentifier.LabelForTaggedPointer]
 //   - [VMUObjectIdentifier.LabelFor_NSActivityAssertionLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelFor_RBSAssertionDescriptorLengthRemoteAddress]
 //   - [VMUObjectIdentifier.LabelFor__NSMallocBlock__LengthRemoteAddress]
 //   - [VMUObjectIdentifier.LibobjcSymbolOwner]
+//   - [VMUObjectIdentifier.LibswiftCoreSymbolOwner]
 //   - [VMUObjectIdentifier.LoadSwiftReflectionLibraries]
 //   - [VMUObjectIdentifier.ModuleNameToBinaryPathDict]
 //   - [VMUObjectIdentifier.NoLabelForOSXPCObjectLengthRemoteAddress]
 //   - [VMUObjectIdentifier.ObjcABI]
 //   - [VMUObjectIdentifier.ObjectContentLevel]
 //   - [VMUObjectIdentifier.SetObjectContentLevel]
+//   - [VMUObjectIdentifier.OriginalMetaclassForObjCClassWithIsa]
 //   - [VMUObjectIdentifier.OsMajorMinorVersionString]
 //   - [VMUObjectIdentifier.ReadonlyRegionRanges]
 //   - [VMUObjectIdentifier.SetReadonlyRegionRanges]
@@ -221,6 +228,7 @@ var _ IVMUObjectIdentifier = VMUObjectIdentifier{}
 //   - [IVMUObjectIdentifier.AddressOfSymbolInLibrary]
 //   - [IVMUObjectIdentifier.AutoreleasePoolPageLayout]
 //   - [IVMUObjectIdentifier.BuildIsaToObjectLabelHandlerMap]
+//   - [IVMUObjectIdentifier.BuildOriginalMetaclassMap]
 //   - [IVMUObjectIdentifier.ClassInfoForCFTypeInstanceLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.ClassInfoForMemoryLength]
 //   - [IVMUObjectIdentifier.ClassInfoForMemoryLengthRemoteAddress]
@@ -272,6 +280,7 @@ var _ IVMUObjectIdentifier = VMUObjectIdentifier{}
 //   - [IVMUObjectIdentifier.LabelForNSConcreteHashTableLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelForNSDateLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelForNSDictionaryLengthRemoteAddress]
+//   - [IVMUObjectIdentifier.LabelForNSIndirectTaggedPointerStringLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelForNSInlineDataLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelForNSNumberLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelForNSPathStore2LengthRemoteAddress]
@@ -298,17 +307,21 @@ var _ IVMUObjectIdentifier = VMUObjectIdentifier{}
 //   - [IVMUObjectIdentifier.LabelForSwiftDictionaryStorageLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelForSwiftSetStorageLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelForSwiftStringStorageLengthRemoteAddress]
+//   - [IVMUObjectIdentifier.LabelForSwiftStringStorageLengthRemoteAddressPrintDetail]
+//   - [IVMUObjectIdentifier.LabelForSwiftStringStorageAtRemoteAddressPrintDetail]
 //   - [IVMUObjectIdentifier.LabelForTaggedPointer]
 //   - [IVMUObjectIdentifier.LabelFor_NSActivityAssertionLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelFor_RBSAssertionDescriptorLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LabelFor__NSMallocBlock__LengthRemoteAddress]
 //   - [IVMUObjectIdentifier.LibobjcSymbolOwner]
+//   - [IVMUObjectIdentifier.LibswiftCoreSymbolOwner]
 //   - [IVMUObjectIdentifier.LoadSwiftReflectionLibraries]
 //   - [IVMUObjectIdentifier.ModuleNameToBinaryPathDict]
 //   - [IVMUObjectIdentifier.NoLabelForOSXPCObjectLengthRemoteAddress]
 //   - [IVMUObjectIdentifier.ObjcABI]
 //   - [IVMUObjectIdentifier.ObjectContentLevel]
 //   - [IVMUObjectIdentifier.SetObjectContentLevel]
+//   - [IVMUObjectIdentifier.OriginalMetaclassForObjCClassWithIsa]
 //   - [IVMUObjectIdentifier.OsMajorMinorVersionString]
 //   - [IVMUObjectIdentifier.ReadonlyRegionRanges]
 //   - [IVMUObjectIdentifier.SetReadonlyRegionRanges]
@@ -362,6 +375,7 @@ type IVMUObjectIdentifier interface {
 	AddressOfSymbolInLibrary(symbol string, library string) uint64
 	AutoreleasePoolPageLayout() *VMUAutoreleasePoolPageLayout
 	BuildIsaToObjectLabelHandlerMap()
+	BuildOriginalMetaclassMap()
 	ClassInfoForCFTypeInstanceLengthRemoteAddress(instance unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	ClassInfoForMemoryLength(memory unsafe.Pointer, length uint64) objectivec.IObject
 	ClassInfoForMemoryLengthRemoteAddress(memory unsafe.Pointer, length uint64, address uint64) objectivec.IObject
@@ -413,6 +427,7 @@ type IVMUObjectIdentifier interface {
 	LabelForNSConcreteHashTableLengthRemoteAddress(table unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelForNSDateLengthRemoteAddress(nSDate unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelForNSDictionaryLengthRemoteAddress(nSDictionary unsafe.Pointer, length uint64, address uint64) objectivec.IObject
+	LabelForNSIndirectTaggedPointerStringLengthRemoteAddress(string_ unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelForNSInlineDataLengthRemoteAddress(data unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelForNSNumberLengthRemoteAddress(nSNumber unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelForNSPathStore2LengthRemoteAddress(store2 unsafe.Pointer, length uint64, address uint64) objectivec.IObject
@@ -439,17 +454,21 @@ type IVMUObjectIdentifier interface {
 	LabelForSwiftDictionaryStorageLengthRemoteAddress(storage unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelForSwiftSetStorageLengthRemoteAddress(storage unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelForSwiftStringStorageLengthRemoteAddress(storage unsafe.Pointer, length uint64, address uint64) objectivec.IObject
+	LabelForSwiftStringStorageLengthRemoteAddressPrintDetail(storage unsafe.Pointer, length uint64, address uint64, detail bool) objectivec.IObject
+	LabelForSwiftStringStorageAtRemoteAddressPrintDetail(address uint64, detail bool) objectivec.IObject
 	LabelForTaggedPointer(pointer unsafe.Pointer) objectivec.IObject
 	LabelFor_NSActivityAssertionLengthRemoteAddress(assertion unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelFor_RBSAssertionDescriptorLengthRemoteAddress(descriptor unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LabelFor__NSMallocBlock__LengthRemoteAddress(block__ unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	LibobjcSymbolOwner() CSTypeRef
+	LibswiftCoreSymbolOwner() CSTypeRef
 	LoadSwiftReflectionLibraries()
 	ModuleNameToBinaryPathDict() foundation.INSDictionary
 	NoLabelForOSXPCObjectLengthRemoteAddress(oSXPCObject unsafe.Pointer, length uint64, address uint64) objectivec.IObject
 	ObjcABI() uint32
 	ObjectContentLevel() uint32
 	SetObjectContentLevel(value uint32)
+	OriginalMetaclassForObjCClassWithIsa(isa uint64) uint64
 	OsMajorMinorVersionString() objectivec.IObject
 	ReadonlyRegionRanges() IVMURangeArray
 	SetReadonlyRegionRanges(value IVMURangeArray)
@@ -816,6 +835,9 @@ func (v VMUObjectIdentifier) AddressOfSymbolInLibrary(symbol string, library str
 func (v VMUObjectIdentifier) BuildIsaToObjectLabelHandlerMap() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("buildIsaToObjectLabelHandlerMap"))
 }
+func (v VMUObjectIdentifier) BuildOriginalMetaclassMap() {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("buildOriginalMetaclassMap"))
+}
 func (v VMUObjectIdentifier) ClassInfoForCFTypeInstanceLengthRemoteAddress(instance unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("classInfoForCFTypeInstance:length:remoteAddress:"), instance, length, address)
 	return objectivec.Object{ID: rv}
@@ -868,11 +890,13 @@ func (v VMUObjectIdentifier) Destroy_libSwiftRemoteMirror() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("destroy_libSwiftRemoteMirror"))
 }
 func (v VMUObjectIdentifier) EnumerateAllClassInfosWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateAllClassInfosWithBlock:"), _block0)
 }
 func (v VMUObjectIdentifier) EnumerateRealizedClassInfosWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateRealizedClassInfosWithBlock:"), _block0)
 }
 func (v VMUObjectIdentifier) FindCFTypes() {
@@ -942,7 +966,8 @@ func (v VMUObjectIdentifier) LabelForMallocBlock(block VMURange) objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (v VMUObjectIdentifier) LabelForMallocBlockUsingHandlerBlock(block VMURange, block2 VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block2)
+	_block1, _cleanup1 := NewVoidBlock(block2)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("labelForMallocBlock:usingHandlerBlock:"), block, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -1000,6 +1025,10 @@ func (v VMUObjectIdentifier) LabelForNSDateLengthRemoteAddress(nSDate unsafe.Poi
 }
 func (v VMUObjectIdentifier) LabelForNSDictionaryLengthRemoteAddress(nSDictionary unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("labelForNSDictionary:length:remoteAddress:"), nSDictionary, length, address)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUObjectIdentifier) LabelForNSIndirectTaggedPointerStringLengthRemoteAddress(string_ unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("labelForNSIndirectTaggedPointerString:length:remoteAddress:"), string_, length, address)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUObjectIdentifier) LabelForNSInlineDataLengthRemoteAddress(data unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
@@ -1106,6 +1135,14 @@ func (v VMUObjectIdentifier) LabelForSwiftStringStorageLengthRemoteAddress(stora
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("labelForSwiftStringStorage:length:remoteAddress:"), storage, length, address)
 	return objectivec.Object{ID: rv}
 }
+func (v VMUObjectIdentifier) LabelForSwiftStringStorageLengthRemoteAddressPrintDetail(storage unsafe.Pointer, length uint64, address uint64, detail bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("labelForSwiftStringStorage:length:remoteAddress:printDetail:"), storage, length, address, detail)
+	return objectivec.Object{ID: rv}
+}
+func (v VMUObjectIdentifier) LabelForSwiftStringStorageAtRemoteAddressPrintDetail(address uint64, detail bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("labelForSwiftStringStorageAtRemoteAddress:printDetail:"), address, detail)
+	return objectivec.Object{ID: rv}
+}
 func (v VMUObjectIdentifier) LabelForTaggedPointer(pointer unsafe.Pointer) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("labelForTaggedPointer:"), pointer)
 	return objectivec.Object{ID: rv}
@@ -1128,6 +1165,10 @@ func (v VMUObjectIdentifier) LoadSwiftReflectionLibraries() {
 func (v VMUObjectIdentifier) NoLabelForOSXPCObjectLengthRemoteAddress(oSXPCObject unsafe.Pointer, length uint64, address uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("noLabelForOSXPCObject:length:remoteAddress:"), oSXPCObject, length, address)
 	return objectivec.Object{ID: rv}
+}
+func (v VMUObjectIdentifier) OriginalMetaclassForObjCClassWithIsa(isa uint64) uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("originalMetaclassForObjCClassWithIsa:"), isa)
+	return rv
 }
 func (v VMUObjectIdentifier) OsMajorMinorVersionString() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("osMajorMinorVersionString"))
@@ -1187,6 +1228,10 @@ func (v VMUObjectIdentifier) HasSwiftReflection() bool {
 }
 func (v VMUObjectIdentifier) LibobjcSymbolOwner() CSTypeRef {
 	rv := objc.SendIfResponds[CSTypeRef](v.ID, objc.Sel("libobjcSymbolOwner"))
+	return CSTypeRef(rv)
+}
+func (v VMUObjectIdentifier) LibswiftCoreSymbolOwner() CSTypeRef {
+	rv := objc.SendIfResponds[CSTypeRef](v.ID, objc.Sel("libswiftCoreSymbolOwner"))
 	return CSTypeRef(rv)
 }
 func (v VMUObjectIdentifier) ModuleNameToBinaryPathDict() foundation.INSDictionary {
@@ -1270,44 +1315,32 @@ func (v VMUObjectIdentifier) VmuTask() IVMUTask {
 // EnumerateAllClassInfosWithBlockSync is a synchronous wrapper around [VMUObjectIdentifier.EnumerateAllClassInfosWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUObjectIdentifier) EnumerateAllClassInfosWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateAllClassInfosWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateRealizedClassInfosWithBlockSync is a synchronous wrapper around [VMUObjectIdentifier.EnumerateRealizedClassInfosWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUObjectIdentifier) EnumerateRealizedClassInfosWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateRealizedClassInfosWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // LabelForMallocBlockUsingHandlerBlockSync is a synchronous wrapper around [VMUObjectIdentifier.LabelForMallocBlockUsingHandlerBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUObjectIdentifier) LabelForMallocBlockUsingHandlerBlockSync(ctx context.Context, block VMURange) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.LabelForMallocBlockUsingHandlerBlock(block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

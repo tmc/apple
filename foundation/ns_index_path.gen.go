@@ -199,8 +199,12 @@ func NewNSIndexPath() NSIndexPath {
 	return rv
 }
 
-// Deprecated: use NewNSIndexPath instead.
-var NewIndexPath = NewNSIndexPath
+// Deprecated: Use [NewNSIndexPath] instead.
+//
+//go:fix inline
+func NewIndexPath() NSIndexPath {
+	return NewNSIndexPath()
+}
 
 // Initializes an index path with the indexes of a specific item and section
 // in a collection view.
@@ -224,8 +228,12 @@ func NewNSIndexPathForItemInSection(item int, section int) NSIndexPath {
 	return NSIndexPathFromID(rv)
 }
 
-// Deprecated: use NewNSIndexPathForItemInSection instead.
-var NewIndexPathForItemInSection = NewNSIndexPathForItemInSection
+// Deprecated: Use [NewNSIndexPathForItemInSection] instead.
+//
+//go:fix inline
+func NewIndexPathForItemInSection(item int, section int) NSIndexPath {
+	return NewNSIndexPathForItemInSection(item, section)
+}
 
 // Initializes an index path with the indexes of a specific row and section in
 // a table view.
@@ -249,8 +257,12 @@ func NewNSIndexPathForRowInSection(row int, section int) NSIndexPath {
 	return NSIndexPathFromID(rv)
 }
 
-// Deprecated: use NewNSIndexPathForRowInSection instead.
-var NewIndexPathForRowInSection = NewNSIndexPathForRowInSection
+// Deprecated: Use [NewNSIndexPathForRowInSection] instead.
+//
+//go:fix inline
+func NewIndexPathForRowInSection(row int, section int) NSIndexPath {
+	return NewNSIndexPathForRowInSection(row, section)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSIndexPath/init(coder:)
 func NewNSIndexPathWithCoder(coder INSCoder) NSIndexPath {
@@ -259,8 +271,12 @@ func NewNSIndexPathWithCoder(coder INSCoder) NSIndexPath {
 	return NSIndexPathFromID(rv)
 }
 
-// Deprecated: use NewNSIndexPathWithCoder instead.
-var NewIndexPathWithCoder = NewNSIndexPathWithCoder
+// Deprecated: Use [NewNSIndexPathWithCoder] instead.
+//
+//go:fix inline
+func NewIndexPathWithCoder(coder INSCoder) NSIndexPath {
+	return NewNSIndexPathWithCoder(coder)
+}
 
 // Initializes an index path with a single node.
 //
@@ -278,8 +294,12 @@ func NewNSIndexPathWithIndex(index uint) NSIndexPath {
 	return NSIndexPathFromID(rv)
 }
 
-// Deprecated: use NewNSIndexPathWithIndex instead.
-var NewIndexPathWithIndex = NewNSIndexPathWithIndex
+// Deprecated: Use [NewNSIndexPathWithIndex] instead.
+//
+//go:fix inline
+func NewIndexPathWithIndex(index uint) NSIndexPath {
+	return NewNSIndexPathWithIndex(index)
+}
 
 // Initializes an index path with the given nodes and length.
 //
@@ -302,8 +322,12 @@ func NewNSIndexPathWithIndexesLength(indexes uint, length uint) NSIndexPath {
 	return NSIndexPathFromID(rv)
 }
 
-// Deprecated: use NewNSIndexPathWithIndexesLength instead.
-var NewIndexPathWithIndexesLength = NewNSIndexPathWithIndexesLength
+// Deprecated: Use [NewNSIndexPathWithIndexesLength] instead.
+//
+//go:fix inline
+func NewIndexPathWithIndexesLength(indexes uint, length uint) NSIndexPath {
+	return NewNSIndexPathWithIndexesLength(indexes, length)
+}
 
 // Initializes an index path with a single node.
 //

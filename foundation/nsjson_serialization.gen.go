@@ -135,7 +135,6 @@ func (_JSONSerializationClass JSONSerializationClass) JSONObjectWithDataOptionsE
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_JSONSerializationClass.class), objc.Sel("JSONObjectWithData:options:error:"), data, opt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -171,7 +170,6 @@ func (_JSONSerializationClass JSONSerializationClass) JSONObjectWithStreamOption
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_JSONSerializationClass.class), objc.Sel("JSONObjectWithStream:options:error:"), stream, opt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -210,7 +208,6 @@ func (_JSONSerializationClass JSONSerializationClass) DataWithJSONObjectOptionsE
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_JSONSerializationClass.class), objc.Sel("dataWithJSONObject:options:error:"), obj, opt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -244,7 +241,6 @@ func (_JSONSerializationClass JSONSerializationClass) WriteJSONObjectToStreamOpt
 	var errorPtr objc.ID
 	rv := objc.Send[int](objc.ID(_JSONSerializationClass.class), objc.Sel("writeJSONObject:toStream:options:error:"), obj, stream, opt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, NSErrorFrom(errorPtr)
 	}
 	return rv, nil

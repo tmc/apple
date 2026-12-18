@@ -93,7 +93,8 @@ func (o WKUIDelegateObject) WebViewDidClose(webView IWKWebView) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUIDelegate/webView(_:runJavaScriptAlertPanelWithMessage:initiatedByFrame:completionHandler:)
 func (o WKUIDelegateObject) WebViewRunJavaScriptAlertPanelWithMessageInitiatedByFrameCompletionHandler(webView IWKWebView, message string, frame IWKFrameInfo, completionHandler VoidHandler) {
-	_block3, _ := NewVoidBlock(completionHandler)
+	_block3, _cleanup3 := NewVoidBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:runJavaScriptAlertPanelWithMessage:initiatedByFrame:completionHandler:"), webView, objc.String(message), frame, _block3)
 }
 
@@ -118,7 +119,8 @@ func (o WKUIDelegateObject) WebViewRunJavaScriptAlertPanelWithMessageInitiatedBy
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUIDelegate/webView(_:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:completionHandler:)
 func (o WKUIDelegateObject) WebViewRunJavaScriptConfirmPanelWithMessageInitiatedByFrameCompletionHandler(webView IWKWebView, message string, frame IWKFrameInfo, completionHandler BoolHandler) {
-	_block3, _ := NewBoolBlock(completionHandler)
+	_block3, _cleanup3 := NewBoolBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:runJavaScriptConfirmPanelWithMessage:initiatedByFrame:completionHandler:"), webView, objc.String(message), frame, _block3)
 }
 
@@ -145,7 +147,8 @@ func (o WKUIDelegateObject) WebViewRunJavaScriptConfirmPanelWithMessageInitiated
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUIDelegate/webView(_:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:)
 func (o WKUIDelegateObject) WebViewRunJavaScriptTextInputPanelWithPromptDefaultTextInitiatedByFrameCompletionHandler(webView IWKWebView, prompt string, defaultText string, frame IWKFrameInfo, completionHandler StringHandler) {
-	_block4, _ := NewStringBlock(completionHandler)
+	_block4, _cleanup4 := NewStringBlock(completionHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:runJavaScriptTextInputPanelWithPrompt:defaultText:initiatedByFrame:completionHandler:"), webView, objc.String(prompt), objc.String(defaultText), frame, _block4)
 }
 
@@ -180,7 +183,8 @@ func (o WKUIDelegateObject) WebViewRunJavaScriptTextInputPanelWithPromptDefaultT
 // [About Lockdown Mode]: https://support.apple.com/en-us/HT212650
 // [WKDialogResult]: https://developer.apple.com/documentation/WebKit/WKDialogResult
 func (o WKUIDelegateObject) WebViewShowLockdownModeFirstUseMessageCompletionHandler(webView IWKWebView, message string, completionHandler WKDialogResultHandler) {
-	_block2, _ := NewWKDialogResultBlock(completionHandler)
+	_block2, _cleanup2 := NewWKDialogResultBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:showLockdownModeFirstUseMessage:completionHandler:"), webView, objc.String(message), _block2)
 }
 
@@ -207,7 +211,8 @@ func (o WKUIDelegateObject) WebViewShowLockdownModeFirstUseMessageCompletionHand
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUIDelegate/webView(_:runOpenPanelWith:initiatedByFrame:completionHandler:)
 func (o WKUIDelegateObject) WebViewRunOpenPanelWithParametersInitiatedByFrameCompletionHandler(webView IWKWebView, parameters IWKOpenPanelParameters, frame IWKFrameInfo, completionHandler NSURLArrayHandler) {
-	_block3, _ := NewNSURLArrayBlock(completionHandler)
+	_block3, _cleanup3 := NewNSURLArrayBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:runOpenPanelWithParameters:initiatedByFrame:completionHandler:"), webView, parameters, frame, _block3)
 }
 
@@ -230,7 +235,8 @@ func (o WKUIDelegateObject) WebViewRunOpenPanelWithParametersInitiatedByFrameCom
 //
 // [UIContextMenuConfiguration]: https://developer.apple.com/documentation/UIKit/UIContextMenuConfiguration
 func (o WKUIDelegateObject) WebViewContextMenuConfigurationForElementCompletionHandler(webView IWKWebView, elementInfo *uintptr, completionHandler UIContextMenuConfigurationHandler) {
-	_block2, _ := NewUIContextMenuConfigurationBlock(completionHandler)
+	_block2, _cleanup2 := NewUIContextMenuConfigurationBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:contextMenuConfigurationForElement:completionHandler:"), webView, elementInfo, _block2)
 }
 
@@ -310,7 +316,8 @@ func (o WKUIDelegateObject) WebViewWillPresentEditMenuWithAnimator(webView IWKWe
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUIDelegate/webView(_:requestDeviceOrientationAndMotionPermissionFor:initiatedByFrame:decisionHandler:)
 func (o WKUIDelegateObject) WebViewRequestDeviceOrientationAndMotionPermissionForOriginInitiatedByFrameDecisionHandler(webView IWKWebView, origin IWKSecurityOrigin, frame IWKFrameInfo, decisionHandler WKPermissionDecisionHandler) {
-	_block3, _ := NewWKPermissionDecisionBlock(decisionHandler)
+	_block3, _cleanup3 := NewWKPermissionDecisionBlock(decisionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:requestDeviceOrientationAndMotionPermissionForOrigin:initiatedByFrame:decisionHandler:"), webView, origin, frame, _block3)
 }
 
@@ -337,7 +344,8 @@ func (o WKUIDelegateObject) WebViewRequestDeviceOrientationAndMotionPermissionFo
 //
 // See: https://developer.apple.com/documentation/WebKit/WKUIDelegate/webView(_:requestMediaCapturePermissionFor:initiatedByFrame:type:decisionHandler:)
 func (o WKUIDelegateObject) WebViewRequestMediaCapturePermissionForOriginInitiatedByFrameTypeDecisionHandler(webView IWKWebView, origin IWKSecurityOrigin, frame IWKFrameInfo, type_ WKMediaCaptureType, decisionHandler WKPermissionDecisionHandler) {
-	_block4, _ := NewWKPermissionDecisionBlock(decisionHandler)
+	_block4, _cleanup4 := NewWKPermissionDecisionBlock(decisionHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:requestMediaCapturePermissionForOrigin:initiatedByFrame:type:decisionHandler:"), webView, origin, frame, type_, _block4)
 }
 

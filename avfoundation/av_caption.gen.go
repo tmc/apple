@@ -182,8 +182,12 @@ func NewAVCaption() AVCaption {
 	return rv
 }
 
-// Deprecated: use NewAVCaption instead.
-var NewCaption = NewAVCaption
+// Deprecated: Use [NewAVCaption] instead.
+//
+//go:fix inline
+func NewCaption() AVCaption {
+	return NewAVCaption()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(coder:)
 func NewAVCaptionWithCoder(coder foundation.INSCoder) AVCaption {
@@ -192,8 +196,12 @@ func NewAVCaptionWithCoder(coder foundation.INSCoder) AVCaption {
 	return AVCaptionFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionWithCoder instead.
-var NewCaptionWithCoder = NewAVCaptionWithCoder
+// Deprecated: Use [NewAVCaptionWithCoder] instead.
+//
+//go:fix inline
+func NewCaptionWithCoder(coder foundation.INSCoder) AVCaption {
+	return NewAVCaptionWithCoder(coder)
+}
 
 // Creates a caption that contains text and a time range.
 //
@@ -208,8 +216,12 @@ func NewAVCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange)
 	return AVCaptionFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionWithTextTimeRange instead.
-var NewCaptionWithTextTimeRange = NewAVCaptionWithTextTimeRange
+// Deprecated: Use [NewAVCaptionWithTextTimeRange] instead.
+//
+//go:fix inline
+func NewCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVCaption {
+	return NewAVCaptionWithTextTimeRange(text, timeRange)
+}
 
 // Creates a caption that contains text and a time range.
 //

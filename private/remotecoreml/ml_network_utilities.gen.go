@@ -86,7 +86,8 @@ func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) ConfigureTLS(tls objecti
 	objc.SendIfResponds[struct{}](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("configureTLS:"), tls)
 }
 func (_MLNetworkUtilitiesClass MLNetworkUtilitiesClass) CreateSecureConnectionParameterUseUDP(parameter VoidHandler, udp bool) objectivec.IObject {
-	_block0, _ := NewVoidBlock(parameter)
+	_block0, _cleanup0 := NewVoidBlock(parameter)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_MLNetworkUtilitiesClass.class), objc.Sel("createSecureConnectionParameter:useUDP:"), _block0, udp)
 	return objectivec.Object{ID: rv}
 }

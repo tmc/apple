@@ -67,8 +67,7 @@ func (ic ICCameraDeviceClass) Alloc() ICCameraDevice {
 // # Taking Pictures
 //
 //   - [ICCameraDevice.TetheredCaptureEnabled]: A Boolean value indicating whether tethered capture is enabled on the camera.
-//   - [ICCameraDevice.PtpEventHandler]: A closure for handling PTP event packets.
-//   - [ICCameraDevice.SetPtpEventHandler]
+//   - [ICCameraDevice.SetPtpEventHandler]: A closure for handling PTP event packets.
 //   - [ICCameraDevice.RequestTakePicture]: Captures a new image using the camera.
 //   - [ICCameraDevice.RequestSendPTPCommandOutDataSendCommandDelegateDidSendCommandSelectorContextInfo]: Sends a Picture Transfer Protocol (PTP) command to a camera asynchronously.
 //   - [ICCameraDevice.RequestSendPTPCommandOutDataCompletion]: Sends a Picture Transfer Protocol (PTP) command to a camera asynchronously.
@@ -140,8 +139,7 @@ func ICCameraDeviceFromID(id objc.ID) ICCameraDevice {
 // # Taking Pictures
 //
 //   - [IICCameraDevice.TetheredCaptureEnabled]: A Boolean value indicating whether tethered capture is enabled on the camera.
-//   - [IICCameraDevice.PtpEventHandler]: A closure for handling PTP event packets.
-//   - [IICCameraDevice.SetPtpEventHandler]
+//   - [IICCameraDevice.SetPtpEventHandler]: A closure for handling PTP event packets.
 //   - [IICCameraDevice.RequestTakePicture]: Captures a new image using the camera.
 //   - [IICCameraDevice.RequestSendPTPCommandOutDataSendCommandDelegateDidSendCommandSelectorContextInfo]: Sends a Picture Transfer Protocol (PTP) command to a camera asynchronously.
 //   - [IICCameraDevice.RequestSendPTPCommandOutDataCompletion]: Sends a Picture Transfer Protocol (PTP) command to a camera asynchronously.
@@ -212,7 +210,6 @@ type IICCameraDevice interface {
 	// A Boolean value indicating whether tethered capture is enabled on the camera.
 	TetheredCaptureEnabled() bool
 	// A closure for handling PTP event packets.
-	PtpEventHandler() DataHandler
 	SetPtpEventHandler(value DataHandler)
 	// Captures a new image using the camera.
 	RequestTakePicture()
@@ -384,7 +381,8 @@ func (c ICCameraDevice) RequestSendPTPCommandOutDataSendCommandDelegateDidSendCo
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/requestSendPTPCommand(_:outData:completion:)
 func (c ICCameraDevice) RequestSendPTPCommandOutDataCompletion(ptpCommand foundation.NSData, ptpData foundation.NSData, completion DataDataErrorHandler) {
-	_block2, _ := NewDataDataErrorBlock(completion)
+	_block2, _cleanup2 := NewDataDataErrorBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("requestSendPTPCommand:outData:completion:"), ptpCommand, ptpData, _block2)
 }
 
@@ -472,11 +470,6 @@ func (c ICCameraDevice) TetheredCaptureEnabled() bool {
 // called, if present. If both are set, only the handler is called.
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraDevice/ptpEventHandler
-func (c ICCameraDevice) PtpEventHandler() DataHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("ptpEventHandler"))
-	_ = rv
-	return nil
-}
 func (c ICCameraDevice) SetPtpEventHandler(value DataHandler) {
 	block, cleanup := NewDataBlock(value)
 	defer cleanup()

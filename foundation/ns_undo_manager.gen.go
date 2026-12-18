@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -1046,14 +1047,17 @@ func (u UndoManager) RedoActionIsDiscardable() bool {
 // RegisterUndoWithTargetHandlerSync is a synchronous wrapper around [UndoManager.RegisterUndoWithTargetHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u UndoManager) RegisterUndoWithTargetHandlerSync(ctx context.Context, target objectivec.IObject) (objectivec.IObject, error) {
-	done := make(chan objectivec.IObject, 1)
-	u.RegisterUndoWithTargetHandler(target, func(val objectivec.IObject) {
-		done <- val
+	done := objcresult.New(func(r *objectivec.IObject) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	u.RegisterUndoWithTargetHandler(target, func(val objectivec.IObject) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }

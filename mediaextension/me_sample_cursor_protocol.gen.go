@@ -96,7 +96,8 @@ func MESampleCursorObjectFromID(id objc.ID) MESampleCursorObject {
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MESampleCursor/stepInDecodeOrder(by:completionHandler:)
 func (o MESampleCursorObject) StepInDecodeOrderByCountCompletionHandler(stepCount int64, completionHandler int64_tErrorHandler) {
-	_block1, _ := Newint64_tErrorBlock(completionHandler)
+	_block1, _cleanup1 := Newint64_tErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("stepInDecodeOrderByCount:completionHandler:"), stepCount, _block1)
 }
 
@@ -120,7 +121,8 @@ func (o MESampleCursorObject) StepInDecodeOrderByCountCompletionHandler(stepCoun
 //
 // [stepInDecodeOrder(byCount:)]: https://developer.apple.com/documentation/AVFoundation/AVSampleCursor/stepInDecodeOrder(byCount:)
 func (o MESampleCursorObject) StepInPresentationOrderByCountCompletionHandler(stepCount int64, completionHandler int64_tErrorHandler) {
-	_block1, _ := Newint64_tErrorBlock(completionHandler)
+	_block1, _cleanup1 := Newint64_tErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("stepInPresentationOrderByCount:completionHandler:"), stepCount, _block1)
 }
 
@@ -336,7 +338,8 @@ func (o MESampleCursorObject) SampleLocationReturningError() (IMESampleLocation,
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MESampleCursor/loadSampleBufferContainingSamples(to:completionHandler:)
 func (o MESampleCursorObject) LoadSampleBufferContainingSamplesToEndCursorCompletionHandler(endSampleCursor MESampleCursor, completionHandler CMSampleBufferRefErrorHandler) {
-	_block1, _ := NewCMSampleBufferRefErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCMSampleBufferRefErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("loadSampleBufferContainingSamplesToEndCursor:completionHandler:"), endSampleCursor, _block1)
 }
 

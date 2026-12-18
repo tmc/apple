@@ -331,8 +331,12 @@ func NewNSSet() NSSet {
 	return rv
 }
 
-// Deprecated: use NewNSSet instead.
-var NewSet = NewNSSet
+// Deprecated: Use [NewNSSet] instead.
+//
+//go:fix inline
+func NewSet() NSSet {
+	return NewNSSet()
+}
 
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
@@ -355,8 +359,12 @@ func NewNSSetWithArray(array []objectivec.IObject) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithArray instead.
-var NewSetWithArray = NewNSSetWithArray
+// Deprecated: Use [NewNSSetWithArray] instead.
+//
+//go:fix inline
+func NewSetWithArray(array []objectivec.IObject) NSSet {
+	return NewNSSetWithArray(array)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(coder:)
 func NewNSSetWithCoder(coder INSCoder) NSSet {
@@ -365,8 +373,12 @@ func NewNSSetWithCoder(coder INSCoder) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithCoder instead.
-var NewSetWithCoder = NewNSSetWithCoder
+// Deprecated: Use [NewNSSetWithCoder] instead.
+//
+//go:fix inline
+func NewSetWithCoder(coder INSCoder) NSSet {
+	return NewNSSetWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPath:)
 func NewNSSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
@@ -374,8 +386,12 @@ func NewNSSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithCollectionViewIndexPath instead.
-var NewSetWithCollectionViewIndexPath = NewNSSetWithCollectionViewIndexPath
+// Deprecated: Use [NewNSSetWithCollectionViewIndexPath] instead.
+//
+//go:fix inline
+func NewSetWithCollectionViewIndexPath(indexPath objectivec.IObject) NSSet {
+	return NewNSSetWithCollectionViewIndexPath(indexPath)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSSet/init(collectionViewIndexPaths:)
 func NewNSSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSSet {
@@ -383,8 +399,12 @@ func NewNSSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithCollectionViewIndexPaths instead.
-var NewSetWithCollectionViewIndexPaths = NewNSSetWithCollectionViewIndexPaths
+// Deprecated: Use [NewNSSetWithCollectionViewIndexPaths] instead.
+//
+//go:fix inline
+func NewSetWithCollectionViewIndexPaths(indexPaths []objc.ID) NSSet {
+	return NewNSSetWithCollectionViewIndexPaths(indexPaths)
+}
 
 // Creates and returns a set that contains a single given object.
 //
@@ -403,8 +423,12 @@ func NewNSSetWithObject(object objectivec.IObject) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithObject instead.
-var NewSetWithObject = NewNSSetWithObject
+// Deprecated: Use [NewNSSetWithObject] instead.
+//
+//go:fix inline
+func NewSetWithObject(object objectivec.IObject) NSSet {
+	return NewNSSetWithObject(object)
+}
 
 // Initializes a newly allocated set with members taken from the specified
 // list of objects.
@@ -433,8 +457,12 @@ func NewNSSetWithObjects(firstObj objectivec.IObject) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithObjects instead.
-var NewSetWithObjects = NewNSSetWithObjects
+// Deprecated: Use [NewNSSetWithObjects] instead.
+//
+//go:fix inline
+func NewSetWithObjects(firstObj objectivec.IObject) NSSet {
+	return NewNSSetWithObjects(firstObj)
+}
 
 // Initializes a newly allocated set and adds to it objects from another given
 // set.
@@ -454,8 +482,12 @@ func NewNSSetWithSet(set INSSet) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithSet instead.
-var NewSetWithSet = NewNSSetWithSet
+// Deprecated: Use [NewNSSetWithSet] instead.
+//
+//go:fix inline
+func NewSetWithSet(set INSSet) NSSet {
+	return NewNSSetWithSet(set)
+}
 
 // Initializes a newly allocated set and adds to it members of another given
 // set.
@@ -496,8 +528,12 @@ func NewNSSetWithSetCopyItems(set INSSet, flag bool) NSSet {
 	return NSSetFromID(rv)
 }
 
-// Deprecated: use NewNSSetWithSetCopyItems instead.
-var NewSetWithSetCopyItems = NewNSSetWithSetCopyItems
+// Deprecated: Use [NewNSSetWithSetCopyItems] instead.
+//
+//go:fix inline
+func NewSetWithSetCopyItems(set INSSet, flag bool) NSSet {
+	return NewNSSetWithSetCopyItems(set, flag)
+}
 
 // Returns a new set formed by adding a given object to the receiving set.
 //

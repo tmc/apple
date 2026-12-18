@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -239,7 +240,8 @@ func (g GTFutureCapture) CanWaitForDependencies_REQUIRESLOCK() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_waitForDependencies_REQUIRESLOCK"))
 }
 func (g GTFutureCapture) AddResultHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("addResultHandler:"), _block0)
 }
 func (g GTFutureCapture) BoolResult() bool {
@@ -258,11 +260,13 @@ func (g GTFutureCapture) NotifyGroup(group objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyGroup:"), group)
 }
 func (g GTFutureCapture) NotifyOnQueueHandler(queue objectivec.IObject, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("notifyOnQueue:handler:"), queue, _block1)
 }
 func (g GTFutureCapture) RequestResult(result VoidHandler) {
-	_block0, _ := NewVoidBlock(result)
+	_block0, _cleanup0 := NewVoidBlock(result)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("requestResult:"), _block0)
 }
 func (g GTFutureCapture) ResolveWithFuture(future objectivec.IObject) {
@@ -309,44 +313,32 @@ func (_GTFutureCaptureClass GTFutureCaptureClass) LogPerformance() bool {
 // AddResultHandlerSync is a synchronous wrapper around [GTFutureCapture.AddResultHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTFutureCapture) AddResultHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.AddResultHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // NotifyOnQueueHandlerSync is a synchronous wrapper around [GTFutureCapture.NotifyOnQueueHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTFutureCapture) NotifyOnQueueHandlerSync(ctx context.Context, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.NotifyOnQueueHandler(queue, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RequestResultSync is a synchronous wrapper around [GTFutureCapture.RequestResult].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTFutureCapture) RequestResultSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.RequestResult(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

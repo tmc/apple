@@ -80,18 +80,30 @@ func NewGTShaderProfilerStreamDataForMetadata() GTShaderProfilerStreamDataForMet
 
 func NewGTShaderProfilerStreamDataForMetadataWithCoder(coder objectivec.IObject) GTShaderProfilerStreamDataForMetadata {
 	instance := getGTShaderProfilerStreamDataForMetadataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamDataForMetadata{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTShaderProfilerStreamDataForMetadataFromID(rv)
 }
 
 func NewGTShaderProfilerStreamDataForMetadataWithNewFileFormatV2Support(v2Support bool) GTShaderProfilerStreamDataForMetadata {
 	instance := getGTShaderProfilerStreamDataForMetadataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNewFileFormatV2Support:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamDataForMetadata{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return GTShaderProfilerStreamDataForMetadataFromID(rv)
 }
 
 func NewGTShaderProfilerStreamDataForMetadataWithPreSiBundle(bundle objectivec.IObject) GTShaderProfilerStreamDataForMetadata {
 	instance := getGTShaderProfilerStreamDataForMetadataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPreSiBundle:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamDataForMetadata{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPreSiBundle:"), bundle)
 	return GTShaderProfilerStreamDataForMetadataFromID(rv)
 }

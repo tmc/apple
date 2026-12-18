@@ -180,8 +180,12 @@ func NewNSAccessibilityCustomRotor() NSAccessibilityCustomRotor {
 	return rv
 }
 
-// Deprecated: use NewNSAccessibilityCustomRotor instead.
-var NewAccessibilityCustomRotor = NewNSAccessibilityCustomRotor
+// Deprecated: Use [NewNSAccessibilityCustomRotor] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotor() NSAccessibilityCustomRotor {
+	return NewNSAccessibilityCustomRotor()
+}
 
 // Creates a custom rotor with the specified label and item search delegate.
 //
@@ -192,8 +196,12 @@ func NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate(label string, item
 	return NSAccessibilityCustomRotorFromID(rv)
 }
 
-// Deprecated: use NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate instead.
-var NewAccessibilityCustomRotorWithLabelItemSearchDelegate = NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate
+// Deprecated: Use [NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorWithLabelItemSearchDelegate(label string, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
+	return NewNSAccessibilityCustomRotorWithLabelItemSearchDelegate(label, itemSearchDelegate)
+}
 
 // Creates a custom rotor with the specified rotor type and item search
 // delegate.
@@ -205,8 +213,12 @@ func NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate(rotorType NSAc
 	return NSAccessibilityCustomRotorFromID(rv)
 }
 
-// Deprecated: use NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate instead.
-var NewAccessibilityCustomRotorWithRotorTypeItemSearchDelegate = NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate
+// Deprecated: Use [NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorWithRotorTypeItemSearchDelegate(rotorType NSAccessibilityCustomRotorType, itemSearchDelegate NSAccessibilityCustomRotorItemSearchDelegate) NSAccessibilityCustomRotor {
+	return NewNSAccessibilityCustomRotorWithRotorTypeItemSearchDelegate(rotorType, itemSearchDelegate)
+}
 
 // Creates a custom rotor with the specified label and item search delegate.
 //

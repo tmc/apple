@@ -167,7 +167,6 @@ func (f VNFeaturePrintObservation) ComputeDistanceToFeaturePrintObservationError
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("computeDistance:toFeaturePrintObservation:error:"), unsafe.Pointer(&outDistance), featurePrint, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

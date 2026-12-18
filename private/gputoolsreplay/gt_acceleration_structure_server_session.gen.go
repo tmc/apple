@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -113,8 +114,10 @@ func (g GTAccelerationStructureServerSession) ReceiveData(data objectivec.IObjec
 }
 
 func (_GTAccelerationStructureServerSessionClass GTAccelerationStructureServerSessionClass) SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client *GTMTLReplayClient, index uint64, id objectivec.IObject, transport objectivec.IObject, handler ErrorHandler, key uint64, handler2 ErrorHandler) {
-	_block4, _ := NewErrorBlock(handler)
-	_block6, _ := NewErrorBlock(handler2)
+	_block4, _cleanup4 := NewErrorBlock(handler)
+	defer _cleanup4()
+	_block6, _cleanup6 := NewErrorBlock(handler2)
+	defer _cleanup6()
 	objc.SendIfResponds[struct{}](objc.ID(_GTAccelerationStructureServerSessionClass.class), objc.Sel("sessionWithReplayClient:functionIndex:requestID:transport:dataHandler:accelerationStructureKey:completionHandler:"), client, index, id, transport, _block4, key, _block6)
 }
 
@@ -136,14 +139,19 @@ func (g GTAccelerationStructureServerSession) SetSessionID(value uint64) {
 // SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKey is a synchronous wrapper around [GTAccelerationStructureServerSession.SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (gc GTAccelerationStructureServerSessionClass) SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKey(ctx context.Context, client *GTMTLReplayClient, index uint64, id objectivec.IObject, transport objectivec.IObject, handler ErrorHandler, key uint64) error {
-	done := make(chan error, 1)
-	gc.SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client, index, id, transport, handler, key, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	gc.SessionWithReplayClientFunctionIndexRequestIDTransportDataHandlerAccelerationStructureKeyCompletionHandler(client, index, id, transport, handler, key, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

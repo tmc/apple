@@ -179,8 +179,12 @@ func NewNSPredicate() NSPredicate {
 	return rv
 }
 
-// Deprecated: use NewNSPredicate instead.
-var NewPredicate = NewNSPredicate
+// Deprecated: Use [NewNSPredicate] instead.
+//
+//go:fix inline
+func NewPredicate() NSPredicate {
+	return NewNSPredicate()
+}
 
 // Creates a predicate with a metadata query string.
 //
@@ -199,8 +203,12 @@ func NewNSPredicateFromMetadataQueryString(queryString string) NSPredicate {
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateFromMetadataQueryString instead.
-var NewPredicateFromMetadataQueryString = NewNSPredicateFromMetadataQueryString
+// Deprecated: Use [NewNSPredicateFromMetadataQueryString] instead.
+//
+//go:fix inline
+func NewPredicateFromMetadataQueryString(queryString string) NSPredicate {
+	return NewNSPredicateFromMetadataQueryString(queryString)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSPredicate/init(coder:)
 func NewNSPredicateWithCoder(coder INSCoder) NSPredicate {
@@ -209,8 +217,12 @@ func NewNSPredicateWithCoder(coder INSCoder) NSPredicate {
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateWithCoder instead.
-var NewPredicateWithCoder = NewNSPredicateWithCoder
+// Deprecated: Use [NewNSPredicateWithCoder] instead.
+//
+//go:fix inline
+func NewPredicateWithCoder(coder INSCoder) NSPredicate {
+	return NewNSPredicateWithCoder(coder)
+}
 
 // Creates a predicate by substituting the values in a specified array into a
 // format string and parsing the result.
@@ -238,8 +250,12 @@ func NewNSPredicateWithFormatArgumentArray(predicateFormat string, arguments INS
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateWithFormatArgumentArray instead.
-var NewPredicateWithFormatArgumentArray = NewNSPredicateWithFormatArgumentArray
+// Deprecated: Use [NewNSPredicateWithFormatArgumentArray] instead.
+//
+//go:fix inline
+func NewPredicateWithFormatArgumentArray(predicateFormat string, arguments INSArray) NSPredicate {
+	return NewNSPredicateWithFormatArgumentArray(predicateFormat, arguments)
+}
 
 // Creates a predicate by substituting the values in an argument list into a
 // format string and parsing the result.
@@ -267,8 +283,12 @@ func NewNSPredicateWithFormatArguments(predicateFormat string, argList kernel.Va
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateWithFormatArguments instead.
-var NewPredicateWithFormatArguments = NewNSPredicateWithFormatArguments
+// Deprecated: Use [NewNSPredicateWithFormatArguments] instead.
+//
+//go:fix inline
+func NewPredicateWithFormatArguments(predicateFormat string, argList kernel.VaList) NSPredicate {
+	return NewNSPredicateWithFormatArguments(predicateFormat, argList)
+}
 
 // Creates and returns a predicate that always evaluates to a specified
 // Boolean value.
@@ -285,8 +305,12 @@ func NewNSPredicateWithValue(value bool) NSPredicate {
 	return NSPredicateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateWithValue instead.
-var NewPredicateWithValue = NewNSPredicateWithValue
+// Deprecated: Use [NewNSPredicateWithValue] instead.
+//
+//go:fix inline
+func NewPredicateWithValue(value bool) NSPredicate {
+	return NewNSPredicateWithValue(value)
+}
 
 // Returns a copy of the predicate and substitutes the predicates variables
 // with specified values from a specified substitution variables dictionary.
@@ -379,7 +403,6 @@ func (p NSPredicate) AllowEvaluationWithValidatorError(validator NSPredicateVali
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("allowEvaluationWithValidator:error:"), validator, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -797,6 +797,10 @@ type INSLayoutManager interface {
 	// Returns an array of rectangles and, by reference, the number of such rectangles, that define the region in the given container enclosing the given glyph range.
 	RectArrayForGlyphRangeWithinSelectedGlyphRangeInTextContainerRectCount(glyphRange foundation.NSRange, selGlyphRange foundation.NSRange, container INSTextContainer, rectCount *uint) foundation.NSRectArray
 	EncodeWithCoder(coder foundation.INSCoder)
+	// Inserts the given glyphs into the glyph cache and maps them to the specified characters.
+	InsertGlyphsLengthForStartingGlyphAtIndexCharacterIndex(glyphs NSGlyph, length uint, glyphIndex uint, charIndex uint)
+	// Sets a custom attribute value for a given glyph.
+	SetIntAttributeValueForGlyphAtIndex(attributeTag int, val int, glyphIndex uint)
 }
 
 // Init initializes the instance.
@@ -818,8 +822,12 @@ func NewNSLayoutManager() NSLayoutManager {
 	return rv
 }
 
-// Deprecated: use NewNSLayoutManager instead.
-var NewLayoutManager = NewNSLayoutManager
+// Deprecated: Use [NewNSLayoutManager] instead.
+//
+//go:fix inline
+func NewLayoutManager() NSLayoutManager {
+	return NewNSLayoutManager()
+}
 
 // Creates a layout manager from data in an unarchiver.
 //
@@ -834,8 +842,12 @@ func NewNSLayoutManagerWithCoder(coder foundation.INSCoder) NSLayoutManager {
 	return NSLayoutManagerFromID(rv)
 }
 
-// Deprecated: use NewNSLayoutManagerWithCoder instead.
-var NewLayoutManagerWithCoder = NewNSLayoutManagerWithCoder
+// Deprecated: Use [NewNSLayoutManagerWithCoder] instead.
+//
+//go:fix inline
+func NewLayoutManagerWithCoder(coder foundation.INSCoder) NSLayoutManager {
+	return NewNSLayoutManagerWithCoder(coder)
+}
 
 // Creates a layout manager from data in an unarchiver.
 //
@@ -1120,13 +1132,15 @@ func (l NSLayoutManager) InvalidateGlyphsForCharacterRangeChangeInLengthActualCh
 // # Discussion
 //
 // This method has the same effect as
-// [NSLayoutManager.InvalidateLayoutForCharacterRangeIsSoftActualCharacterRange]
-// with `flag` set to false.
+// [invalidateLayout(forCharacterRange:isSoft:actualCharacterRange:)] with
+// `flag` set to false.
 //
 // This method only invalidates information; it performs no glyph generation
 // or layout. You should rarely need to invoke this method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutManager/invalidateLayout(forCharacterRange:actualCharacterRange:)
+//
+// [invalidateLayout(forCharacterRange:isSoft:actualCharacterRange:)]: https://developer.apple.com/documentation/AppKit/NSLayoutManager/invalidateLayout(forCharacterRange:isSoft:actualCharacterRange:)
 func (l NSLayoutManager) InvalidateLayoutForCharacterRangeActualCharacterRange(charRange foundation.NSRange, actualCharRange foundation.NSRangePointer) {
 	objc.Send[struct{}](l.ID, objc.Sel("invalidateLayoutForCharacterRange:actualCharacterRange:"), charRange, actualCharRange)
 }
@@ -2507,7 +2521,7 @@ func (l NSLayoutManager) DrawUnderlineForGlyphRangeUnderlineTypeBaselineOffsetLi
 // particular background color for a background color attribute, a selected or
 // marked range highlight, a block decoration, or any other rectangle fill
 // needed by that method. As with
-// [NSLayoutManager.ShowPackedGlyphsLengthGlyphRangeAtPointFontColorPrintingAdjustment],
+// [showPackedGlyphs:length:glyphRange:atPoint:font:color:printingAdjustment:],
 // the `charRange` and `color` parameters are passed in merely for
 // informational purposes; the color is already set in the graphics state. If
 // for any reason you modify it, you must restore it before returning from
@@ -2530,6 +2544,7 @@ func (l NSLayoutManager) DrawUnderlineForGlyphRangeUnderlineTypeBaselineOffsetLi
 //
 // [NSCompositeCopy]: https://developer.apple.com/documentation/AppKit/NSCompositeCopy
 // [NSCompositeSourceOver]: https://developer.apple.com/documentation/AppKit/NSCompositeSourceOver
+// [showPackedGlyphs:length:glyphRange:atPoint:font:color:printingAdjustment:]: https://developer.apple.com/documentation/AppKit/NSLayoutManager/showPackedGlyphs:length:glyphRange:atPoint:font:color:printingAdjustment:
 func (l NSLayoutManager) FillBackgroundRectArrayCountForCharacterRangeColor(rectArray []corefoundation.CGRect, rectCount uint, charRange foundation.NSRange, color INSColor) {
 	objc.Send[struct{}](l.ID, objc.Sel("fillBackgroundRectArray:count:forCharacterRange:color:"), objc.CArray(rectArray), rectCount, charRange, color)
 }
@@ -3304,6 +3319,47 @@ func (l NSLayoutManager) RectArrayForGlyphRangeWithinSelectedGlyphRangeInTextCon
 }
 func (l NSLayoutManager) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](l.ID, objc.Sel("encodeWithCoder:"), coder)
+}
+
+// Inserts the given glyphs into the glyph cache and maps them to the
+// specified characters.
+//
+// glyphs: The glyphs to insert.
+//
+// length: Number of glyphs to insert.
+//
+// glyphIndex: Location in the glyph cache to begin inserting glyphs.
+//
+// charIndex: Index of first character to be mapped.
+//
+// # Discussion
+//
+// This is a bulk insert method for the glyph cache.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSGlyphStorage/insertGlyphs(_:length:forStartingGlyphAt:characterIndex:)
+func (l NSLayoutManager) InsertGlyphsLengthForStartingGlyphAtIndexCharacterIndex(glyphs NSGlyph, length uint, glyphIndex uint, charIndex uint) {
+	objc.Send[struct{}](l.ID, objc.Sel("insertGlyphs:length:forStartingGlyphAtIndex:characterIndex:"), glyphs, length, glyphIndex, charIndex)
+}
+
+// Sets a custom attribute value for a given glyph.
+//
+// attributeTag: The custom attribute.
+//
+// val: The new attribute value.
+//
+// glyphIndex: Index of the glyph whose attribute is set.
+//
+// # Discussion
+//
+// Custom attributes are glyph attributes such as [NSGlyphInscription] or
+// attributes defined by subclasses. Subclasses that define their own custom
+// attributes must override this method and provide their own storage for the
+// attribute values. Nonnegative tags are reserved; you can define your own
+// attributes with negative tags and set values using this method.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSGlyphStorage/setIntAttribute(_:value:forGlyphAt:)
+func (l NSLayoutManager) SetIntAttributeValueForGlyphAtIndex(attributeTag int, val int, glyphIndex uint) {
+	objc.Send[struct{}](l.ID, objc.Sel("setIntAttribute:value:forGlyphAtIndex:"), attributeTag, val, glyphIndex)
 }
 
 // The layout manager’s delegate.

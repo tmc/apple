@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -169,7 +170,6 @@ func NewSNAudioFileAnalyzerWithURLError(url foundation.NSURL) (SNAudioFileAnalyz
 	instance := getSNAudioFileAnalyzerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SNAudioFileAnalyzer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -194,7 +194,6 @@ func (a SNAudioFileAnalyzer) InitWithURLError(url foundation.NSURL) (SNAudioFile
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SNAudioFileAnalyzer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SNAudioFileAnalyzerFromID(rv), nil
@@ -218,7 +217,6 @@ func (a SNAudioFileAnalyzer) AddRequestWithObserverError(request SNRequest, obse
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("addRequest:withObserver:error:"), request, observer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -280,7 +278,8 @@ func (a SNAudioFileAnalyzer) Analyze() {
 //
 // See: https://developer.apple.com/documentation/SoundAnalysis/SNAudioFileAnalyzer/analyze(completionHandler:)
 func (a SNAudioFileAnalyzer) AnalyzeWithCompletionHandler(completionHandler BoolHandler) {
-	_block0, _ := NewBoolBlock(completionHandler)
+	_block0, _cleanup0 := NewBoolBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("analyzeWithCompletionHandler:"), _block0)
 }
 
@@ -301,14 +300,17 @@ func (a SNAudioFileAnalyzer) CancelAnalysis() {
 // AnalyzeSync is a synchronous wrapper around [SNAudioFileAnalyzer.AnalyzeWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a SNAudioFileAnalyzer) AnalyzeSync(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	a.AnalyzeWithCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	a.AnalyzeWithCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

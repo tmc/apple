@@ -138,7 +138,6 @@ func NewDIImageInfoParamsWithExistingParamsError(params IDIImageInfoParams) (DII
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIImageInfoParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -156,7 +155,6 @@ func NewDIImageInfoParamsWithURLError(url foundation.NSURL) (DIImageInfoParams, 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIImageInfoParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -169,7 +167,6 @@ func (d DIImageInfoParams) RetrieveWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("retrieveWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -182,7 +179,6 @@ func (d DIImageInfoParams) InitWithExistingParamsError(params IDIImageInfoParams
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIImageInfoParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIImageInfoParamsFromID(rv), nil

@@ -11,6 +11,9 @@ import (
 type GTMioTraceDurationProvider interface {
 	objectivec.IObject
 
+	// EnumerateKicksForEncoderCallback protocol.
+	EnumerateKicksForEncoderCallback(encoder uint32, callback Uint64Uint64Uint16Handler)
+
 	// KickDurationForEncoder protocol.
 	KickDurationForEncoder(encoder uint32) uint64
 
@@ -35,6 +38,11 @@ func GTMioTraceDurationProviderObjectFromID(id objc.ID) GTMioTraceDurationProvid
 	}
 }
 
+func (o GTMioTraceDurationProviderObject) EnumerateKicksForEncoderCallback(encoder uint32, callback Uint64Uint64Uint16Handler) {
+	_block1, _cleanup1 := NewUint64Uint64Uint16Block(callback)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("enumerateKicksForEncoder:callback:"), encoder, objc.ID(_block1))
+}
 func (o GTMioTraceDurationProviderObject) KickDurationForEncoder(encoder uint32) uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("kickDurationForEncoder:"), encoder)
 	return rv

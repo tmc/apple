@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -206,8 +207,12 @@ func NewAVContentKeySession() AVContentKeySession {
 	return rv
 }
 
-// Deprecated: use NewAVContentKeySession instead.
-var NewContentKeySession = NewAVContentKeySession
+// Deprecated: Use [NewAVContentKeySession] instead.
+//
+//go:fix inline
+func NewContentKeySession() AVContentKeySession {
+	return NewAVContentKeySession()
+}
 
 // Creates a content key session to manage a collection of content decryption
 // keys.
@@ -233,8 +238,12 @@ func NewAVContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContent
 	return AVContentKeySessionFromID(rv)
 }
 
-// Deprecated: use NewAVContentKeySessionWithKeySystem instead.
-var NewContentKeySessionWithKeySystem = NewAVContentKeySessionWithKeySystem
+// Deprecated: Use [NewAVContentKeySessionWithKeySystem] instead.
+//
+//go:fix inline
+func NewContentKeySessionWithKeySystem(keySystem AVContentKeySystem) AVContentKeySession {
+	return NewAVContentKeySessionWithKeySystem(keySystem)
+}
 
 // Creates a content key session to manage a collection of content decryption
 // keys; points to a directory that stores abnormal session termination
@@ -265,8 +274,12 @@ func NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem AVConten
 	return AVContentKeySessionFromID(rv)
 }
 
-// Deprecated: use NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL instead.
-var NewContentKeySessionWithKeySystemStorageDirectoryAtURL = NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL
+// Deprecated: Use [NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL] instead.
+//
+//go:fix inline
+func NewContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem AVContentKeySystem, storageURL foundation.NSURL) AVContentKeySession {
+	return NewAVContentKeySessionWithKeySystemStorageDirectoryAtURL(keySystem, storageURL)
+}
 
 // Sets the session’s delegate object and the dispatch queue on which to
 // call the delegate’s methods.
@@ -543,16 +556,26 @@ func (c AVContentKeySession) MakeSecureTokenForExpirationDateOfPersistableConten
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.MakeSecureTokenForExpirationDateOfPersistableContentKeyCompletionHandler(persistableContentKeyData, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.MakeSecureTokenForExpirationDateOfPersistableContentKeyCompletionHandler(persistableContentKeyData, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // InvalidatePersistableContentKeyOptions is a synchronous wrapper around [AVContentKeySession.InvalidatePersistableContentKeyOptionsCompletionHandler].
@@ -562,16 +585,26 @@ func (c AVContentKeySession) InvalidatePersistableContentKeyOptions(ctx context.
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.InvalidatePersistableContentKeyOptionsCompletionHandler(persistableContentKeyData, options, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.InvalidatePersistableContentKeyOptionsCompletionHandler(persistableContentKeyData, options, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // InvalidateAllPersistableContentKeysForAppOptions is a synchronous wrapper around [AVContentKeySession.InvalidateAllPersistableContentKeysForAppOptionsCompletionHandler].
@@ -581,14 +614,24 @@ func (c AVContentKeySession) InvalidateAllPersistableContentKeysForAppOptions(ct
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.InvalidateAllPersistableContentKeysForAppOptionsCompletionHandler(appIdentifier, options, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.InvalidateAllPersistableContentKeysForAppOptionsCompletionHandler(appIdentifier, options, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

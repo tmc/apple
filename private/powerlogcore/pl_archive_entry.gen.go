@@ -225,6 +225,16 @@ func NewPLArchiveEntryWithEntryKeyWithDate(key objectivec.IObject, date objectiv
 	return PLArchiveEntryFromID(rv)
 }
 
+func NewPLArchiveEntryWithEntryKeyWithDateCapacity(key objectivec.IObject, date objectivec.IObject, capacity uint64) PLArchiveEntry {
+	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withDate:capacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withDate:capacity:"), key, date, capacity)
+	return PLArchiveEntryFromID(rv)
+}
+
 func NewPLArchiveEntryWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
 	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withRawData:")) {

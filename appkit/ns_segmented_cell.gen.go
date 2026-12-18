@@ -273,8 +273,12 @@ func NewNSSegmentedCell() NSSegmentedCell {
 	return rv
 }
 
-// Deprecated: use NewNSSegmentedCell instead.
-var NewSegmentedCell = NewNSSegmentedCell
+// Deprecated: Use [NewNSSegmentedCell] instead.
+//
+//go:fix inline
+func NewSegmentedCell() NSSegmentedCell {
+	return NewNSSegmentedCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -298,8 +302,12 @@ func NewNSSegmentedCellImageCell(image INSImage) NSSegmentedCell {
 	return NSSegmentedCellFromID(rv)
 }
 
-// Deprecated: use NewNSSegmentedCellImageCell instead.
-var NewSegmentedCellImageCell = NewNSSegmentedCellImageCell
+// Deprecated: Use [NewNSSegmentedCellImageCell] instead.
+//
+//go:fix inline
+func NewSegmentedCellImageCell(image INSImage) NSSegmentedCell {
+	return NewNSSegmentedCellImageCell(image)
+}
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -326,8 +334,12 @@ func NewNSSegmentedCellTextCell(string_ string) NSSegmentedCell {
 	return NSSegmentedCellFromID(rv)
 }
 
-// Deprecated: use NewNSSegmentedCellTextCell instead.
-var NewSegmentedCellTextCell = NewNSSegmentedCellTextCell
+// Deprecated: Use [NewNSSegmentedCellTextCell] instead.
+//
+//go:fix inline
+func NewSegmentedCellTextCell(string_ string) NSSegmentedCell {
+	return NewNSSegmentedCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSSegmentedCellWithCoder(coder foundation.INSCoder) NSSegmentedCell {
@@ -336,8 +348,12 @@ func NewNSSegmentedCellWithCoder(coder foundation.INSCoder) NSSegmentedCell {
 	return NSSegmentedCellFromID(rv)
 }
 
-// Deprecated: use NewNSSegmentedCellWithCoder instead.
-var NewSegmentedCellWithCoder = NewNSSegmentedCellWithCoder
+// Deprecated: Use [NewNSSegmentedCellWithCoder] instead.
+//
+//go:fix inline
+func NewSegmentedCellWithCoder(coder foundation.INSCoder) NSSegmentedCell {
+	return NewNSSegmentedCellWithCoder(coder)
+}
 
 // Sets the selection state of the specified segment.
 //

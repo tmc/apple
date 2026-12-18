@@ -39,10 +39,14 @@ func GTBulkDataServiceObjectFromID(id objc.ID) GTBulkDataServiceObject {
 }
 
 func (o GTBulkDataServiceObject) DownloadDataUsingTransferOptionsChunkHandler(data uint64, options objectivec.IObject, handler DataBoolErrorHandler) {
-	_block2, _ := NewDataBoolErrorBlock(handler)
+	_block2, _cleanup2 := NewDataBoolErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("downloadData:usingTransferOptions:chunkHandler:"), data, options, _block2)
 }
 func (o GTBulkDataServiceObject) NewUploadWithDescriptorError(descriptor objectivec.IObject) (uint64, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newUploadWithDescriptor:error:")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "newUploadWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[uint64](o.ID, objc.Sel("newUploadWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return 0, err
@@ -50,6 +54,9 @@ func (o GTBulkDataServiceObject) NewUploadWithDescriptorError(descriptor objecti
 	return rv, nil
 }
 func (o GTBulkDataServiceObject) UploadChunkForHandleIsFinalChunkError(chunk objectivec.IObject, handle uint64, chunk2 bool) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("uploadChunk:forHandle:isFinalChunk:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "uploadChunk:forHandle:isFinalChunk:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("uploadChunk:forHandle:isFinalChunk:error:"), chunk, handle, chunk2)
 	if err != nil {
 		return false, err

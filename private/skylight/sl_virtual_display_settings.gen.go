@@ -115,7 +115,6 @@ func NewSLVirtualDisplaySettingsWithNativeModePreferredModeOptionalModesRotation
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNativeMode:preferredMode:optionalModes:rotations:error:"), mode, mode2, modes, rotations, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SLVirtualDisplaySettings{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -132,7 +131,6 @@ func (s SLVirtualDisplaySettings) InitWithNativeModePreferredModeOptionalModesRo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithNativeMode:preferredMode:optionalModes:rotations:error:"), mode, mode2, modes, rotations, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SLVirtualDisplaySettings{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SLVirtualDisplaySettingsFromID(rv), nil

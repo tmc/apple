@@ -137,7 +137,6 @@ func (_DTKPKDebugCodesClass DTKPKDebugCodesClass) CodesFromURLError(url foundati
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTKPKDebugCodesClass.class), objc.Sel("codesFromURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

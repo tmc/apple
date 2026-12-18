@@ -228,8 +228,12 @@ func NewAVPlayerItemAccessLogEvent() AVPlayerItemAccessLogEvent {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemAccessLogEvent instead.
-var NewPlayerItemAccessLogEvent = NewAVPlayerItemAccessLogEvent
+// Deprecated: Use [NewAVPlayerItemAccessLogEvent] instead.
+//
+//go:fix inline
+func NewPlayerItemAccessLogEvent() AVPlayerItemAccessLogEvent {
+	return NewAVPlayerItemAccessLogEvent()
+}
 
 // The URI of the playback item.
 //

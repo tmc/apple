@@ -142,8 +142,12 @@ func NewAVMetadataObject() AVMetadataObject {
 	return rv
 }
 
-// Deprecated: use NewAVMetadataObject instead.
-var NewMetadataObject = NewAVMetadataObject
+// Deprecated: Use [NewAVMetadataObject] instead.
+//
+//go:fix inline
+func NewMetadataObject() AVMetadataObject {
+	return NewAVMetadataObject()
+}
 
 // The bounding rectangle associated with the metadata.
 //

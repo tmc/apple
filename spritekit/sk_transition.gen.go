@@ -128,8 +128,12 @@ func NewSKTransition() SKTransition {
 	return rv
 }
 
-// Deprecated: use NewSKTransition instead.
-var NewTransition = NewSKTransition
+// Deprecated: Use [NewSKTransition] instead.
+//
+//go:fix inline
+func NewTransition() SKTransition {
+	return NewSKTransition()
+}
 
 // Creates a transition that uses a Core Image filter to perform the
 // transition.
@@ -156,8 +160,12 @@ func NewSKTransitionWithCIFilterDuration(filter *coreimage.CIFilter, sec foundat
 	return SKTransitionFromID(rv)
 }
 
-// Deprecated: use NewSKTransitionWithCIFilterDuration instead.
-var NewTransitionWithCIFilterDuration = NewSKTransitionWithCIFilterDuration
+// Deprecated: Use [NewSKTransitionWithCIFilterDuration] instead.
+//
+//go:fix inline
+func NewTransitionWithCIFilterDuration(filter *coreimage.CIFilter, sec foundation.NSTimeInterval) SKTransition {
+	return NewSKTransitionWithCIFilterDuration(filter, sec)
+}
 
 // Creates a cross fade transition.
 //

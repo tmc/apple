@@ -159,7 +159,6 @@ func (d DTKPKTraceFileAggregator) StopKtraceSessionWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("stopKtraceSessionWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -131,8 +131,12 @@ func NewNSController() NSController {
 	return rv
 }
 
-// Deprecated: use NewNSController instead.
-var NewController = NewNSController
+// Deprecated: Use [NewNSController] instead.
+//
+//go:fix inline
+func NewController() NSController {
+	return NewNSController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSController/init(coder:)
 func NewNSControllerWithCoder(coder foundation.INSCoder) NSController {
@@ -141,8 +145,12 @@ func NewNSControllerWithCoder(coder foundation.INSCoder) NSController {
 	return NSControllerFromID(rv)
 }
 
-// Deprecated: use NewNSControllerWithCoder instead.
-var NewControllerWithCoder = NewNSControllerWithCoder
+// Deprecated: Use [NewNSControllerWithCoder] instead.
+//
+//go:fix inline
+func NewControllerWithCoder(coder foundation.INSCoder) NSController {
+	return NewNSControllerWithCoder(coder)
+}
 
 // Invoked to inform the receiver that `editor` has uncommitted changes that
 // can affect the receiver.
@@ -252,7 +260,6 @@ func (c NSController) CommitEditingAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("commitEditingAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -144,16 +145,19 @@ func (p PLCFNotificationOperatorComposition) ListenForNotifications(notification
 var _plcfnotificationoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLCFNotificationOperatorComposition) SetOperatorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLCFNotificationOperatorComposition) InitWithOperatorForNotificationRequireStateWithBlock(operator objectivec.IObject, notification objectivec.IObject, state bool, block VoidHandler) PLCFNotificationOperatorComposition {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[PLCFNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotification:requireState:withBlock:"), operator, notification, state, _block3)
 	return rv
 }
 func (p PLCFNotificationOperatorComposition) InitWithWorkQueueForNotificationRequireStateWithBlock(queue objectivec.IObject, notification objectivec.IObject, state bool, block VoidHandler) PLCFNotificationOperatorComposition {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[PLCFNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotification:requireState:withBlock:"), queue, notification, state, _block3)
 	return rv
 }
@@ -204,44 +208,10 @@ func (p PLCFNotificationOperatorComposition) SetWorkQueue(value objectivec.Objec
 // SetOperatorBlockSync is a synchronous wrapper around [PLCFNotificationOperatorComposition.SetOperatorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCFNotificationOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetOperatorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithOperatorForNotificationRequireStateWithBlockSync is a synchronous wrapper around [PLCFNotificationOperatorComposition.InitWithOperatorForNotificationRequireStateWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLCFNotificationOperatorComposition) InitWithOperatorForNotificationRequireStateWithBlockSync(ctx context.Context, operator objectivec.IObject, notification objectivec.IObject, state bool) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorForNotificationRequireStateWithBlock(operator, notification, state, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithWorkQueueForNotificationRequireStateWithBlockSync is a synchronous wrapper around [PLCFNotificationOperatorComposition.InitWithWorkQueueForNotificationRequireStateWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLCFNotificationOperatorComposition) InitWithWorkQueueForNotificationRequireStateWithBlockSync(ctx context.Context, queue objectivec.IObject, notification objectivec.IObject, state bool) error {
-	done := make(chan struct{}, 1)
-	p.InitWithWorkQueueForNotificationRequireStateWithBlock(queue, notification, state, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

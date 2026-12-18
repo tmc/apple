@@ -148,8 +148,12 @@ func NewAVMediaSelectionGroup() AVMediaSelectionGroup {
 	return rv
 }
 
-// Deprecated: use NewAVMediaSelectionGroup instead.
-var NewMediaSelectionGroup = NewAVMediaSelectionGroup
+// Deprecated: Use [NewAVMediaSelectionGroup] instead.
+//
+//go:fix inline
+func NewMediaSelectionGroup() AVMediaSelectionGroup {
+	return NewAVMediaSelectionGroup()
+}
 
 // Returns the media selection options that match the given property list.
 //

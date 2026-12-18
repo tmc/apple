@@ -280,10 +280,12 @@ const (
 	SCStreamErrorFailedToStartMicrophoneCapture SCStreamErrorCode = -3820
 	// SCStreamErrorFailedToStopAudioCapture: An error message that indicates an audio stream failed to stop.
 	SCStreamErrorFailedToStopAudioCapture SCStreamErrorCode = -3819
+	SCStreamErrorInsufficientStorage      SCStreamErrorCode = -3822
 	// SCStreamErrorInternalError: An error message that indicates a stream can’t start due to a failure in ScreenCaptureKit’s internals.
 	SCStreamErrorInternalError SCStreamErrorCode = -3811
 	// SCStreamErrorInvalidParameter: An error message that indicates an operation failed because of an invalid parameter value.
-	SCStreamErrorInvalidParameter SCStreamErrorCode = -3812
+	SCStreamErrorInvalidParameter      SCStreamErrorCode = -3812
+	SCStreamErrorMissingBackgroundMode SCStreamErrorCode = -3824
 	// SCStreamErrorMissingEntitlements: An error message that indicates missing entitlements in your app.
 	SCStreamErrorMissingEntitlements SCStreamErrorCode = -3803
 	// SCStreamErrorNoCaptureSource: An error message that indicates a stream doesn’t have a source to capture.
@@ -292,6 +294,7 @@ const (
 	SCStreamErrorNoDisplayList SCStreamErrorCode = -3814
 	// SCStreamErrorNoWindowList: An error message that indicates a stream doesn’t have windows available.
 	SCStreamErrorNoWindowList SCStreamErrorCode = -3813
+	SCStreamErrorNotSupported SCStreamErrorCode = -3823
 	// SCStreamErrorRemovingStream: An error message that indicates a stream wasn’t removed.
 	SCStreamErrorRemovingStream SCStreamErrorCode = -3816
 	// SCStreamErrorSystemStoppedStream: An error message that indicates the system stopped the stream.
@@ -326,10 +329,14 @@ func (e SCStreamErrorCode) String() string {
 		return "SCStreamErrorFailedToStartMicrophoneCapture"
 	case SCStreamErrorFailedToStopAudioCapture:
 		return "SCStreamErrorFailedToStopAudioCapture"
+	case SCStreamErrorInsufficientStorage:
+		return "SCStreamErrorInsufficientStorage"
 	case SCStreamErrorInternalError:
 		return "SCStreamErrorInternalError"
 	case SCStreamErrorInvalidParameter:
 		return "SCStreamErrorInvalidParameter"
+	case SCStreamErrorMissingBackgroundMode:
+		return "SCStreamErrorMissingBackgroundMode"
 	case SCStreamErrorMissingEntitlements:
 		return "SCStreamErrorMissingEntitlements"
 	case SCStreamErrorNoCaptureSource:
@@ -338,6 +345,8 @@ func (e SCStreamErrorCode) String() string {
 		return "SCStreamErrorNoDisplayList"
 	case SCStreamErrorNoWindowList:
 		return "SCStreamErrorNoWindowList"
+	case SCStreamErrorNotSupported:
+		return "SCStreamErrorNotSupported"
 	case SCStreamErrorRemovingStream:
 		return "SCStreamErrorRemovingStream"
 	case SCStreamErrorSystemStoppedStream:

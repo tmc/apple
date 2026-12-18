@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/appkit"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -197,7 +198,8 @@ func (r LARight) InitWithRequirement(requirement ILAAuthenticationRequirement) L
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/authorize(localizedReason:completion:)
 func (r LARight) AuthorizeWithLocalizedReasonCompletion(localizedReason string, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](r.ID, objc.Sel("authorizeWithLocalizedReason:completion:"), objc.String(localizedReason), _block1)
 }
 
@@ -207,7 +209,8 @@ func (r LARight) AuthorizeWithLocalizedReasonCompletion(localizedReason string, 
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/authorize(localizedReason:in:completion:)
 func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason string, presentationContext appkit.NSWindow, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](r.ID, objc.Sel("authorizeWithLocalizedReason:inPresentationContext:completion:"), objc.String(localizedReason), presentationContext, _block2)
 }
 
@@ -217,7 +220,8 @@ func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletion(loc
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/deauthorize(completion:)
 func (r LARight) DeauthorizeWithCompletion(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](r.ID, objc.Sel("deauthorizeWithCompletion:"), _block0)
 }
 
@@ -231,7 +235,8 @@ func (r LARight) DeauthorizeWithCompletion(handler VoidHandler) {
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/checkCanAuthorize(completion:)
 func (r LARight) CheckCanAuthorizeWithCompletion(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](r.ID, objc.Sel("checkCanAuthorizeWithCompletion:"), _block0)
 }
 
@@ -257,59 +262,70 @@ func (r LARight) State() LARightState {
 // AuthorizeWithLocalizedReasonCompletionSync is a synchronous wrapper around [LARight.AuthorizeWithLocalizedReasonCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r LARight) AuthorizeWithLocalizedReasonCompletionSync(ctx context.Context, localizedReason string) error {
-	done := make(chan error, 1)
-	r.AuthorizeWithLocalizedReasonCompletion(localizedReason, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.AuthorizeWithLocalizedReasonCompletion(localizedReason, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // AuthorizeWithLocalizedReasonInPresentationContextCompletionSync is a synchronous wrapper around [LARight.AuthorizeWithLocalizedReasonInPresentationContextCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletionSync(ctx context.Context, localizedReason string, presentationContext appkit.NSWindow) error {
-	done := make(chan error, 1)
-	r.AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason, presentationContext, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason, presentationContext, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // Deauthorize is a synchronous wrapper around [LARight.DeauthorizeWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r LARight) Deauthorize(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	r.DeauthorizeWithCompletion(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // CheckCanAuthorize is a synchronous wrapper around [LARight.CheckCanAuthorizeWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r LARight) CheckCanAuthorize(ctx context.Context) error {
-	done := make(chan error, 1)
-	r.CheckCanAuthorizeWithCompletion(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.CheckCanAuthorizeWithCompletion(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

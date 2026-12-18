@@ -134,8 +134,12 @@ func NewNSCreateCommand() NSCreateCommand {
 	return rv
 }
 
-// Deprecated: use NewNSCreateCommand instead.
-var NewCreateCommand = NewNSCreateCommand
+// Deprecated: Use [NewNSCreateCommand] instead.
+//
+//go:fix inline
+func NewCreateCommand() NSCreateCommand {
+	return NewNSCreateCommand()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
 func NewNSCreateCommandWithCoder(inCoder INSCoder) NSCreateCommand {
@@ -144,8 +148,12 @@ func NewNSCreateCommandWithCoder(inCoder INSCoder) NSCreateCommand {
 	return NSCreateCommandFromID(rv)
 }
 
-// Deprecated: use NewNSCreateCommandWithCoder instead.
-var NewCreateCommandWithCoder = NewNSCreateCommandWithCoder
+// Deprecated: Use [NewNSCreateCommandWithCoder] instead.
+//
+//go:fix inline
+func NewCreateCommandWithCoder(inCoder INSCoder) NSCreateCommand {
+	return NewNSCreateCommandWithCoder(inCoder)
+}
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -168,8 +176,12 @@ func NewNSCreateCommandWithCommandDescription(commandDef INSScriptCommandDescrip
 	return NSCreateCommandFromID(rv)
 }
 
-// Deprecated: use NewNSCreateCommandWithCommandDescription instead.
-var NewCreateCommandWithCommandDescription = NewNSCreateCommandWithCommandDescription
+// Deprecated: Use [NewNSCreateCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewCreateCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCreateCommand {
+	return NewNSCreateCommandWithCommandDescription(commandDef)
+}
 
 // Returns the class description for the class that is to be created.
 //

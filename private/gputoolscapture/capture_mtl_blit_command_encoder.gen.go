@@ -49,6 +49,7 @@ func (cc CaptureMTLBlitCommandEncoderClass) Alloc() CaptureMTLBlitCommandEncoder
 //   - [CaptureMTLBlitCommandEncoder.BarrierAfterQueueStagesBeforeStages]
 //   - [CaptureMTLBlitCommandEncoder.GetBaseObject]
 //   - [CaptureMTLBlitCommandEncoder.CopyFromBufferSourceOffsetToBufferDestinationOffsetSize]
+//   - [CaptureMTLBlitCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane]
 //   - [CaptureMTLBlitCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions]
 //   - [CaptureMTLBlitCommandEncoder.CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount]
 //   - [CaptureMTLBlitCommandEncoder.CopyFromTextureToTexture]
@@ -107,6 +108,7 @@ var _ ICaptureMTLBlitCommandEncoder = CaptureMTLBlitCommandEncoder{}
 //   - [ICaptureMTLBlitCommandEncoder.BarrierAfterQueueStagesBeforeStages]
 //   - [ICaptureMTLBlitCommandEncoder.GetBaseObject]
 //   - [ICaptureMTLBlitCommandEncoder.CopyFromBufferSourceOffsetToBufferDestinationOffsetSize]
+//   - [ICaptureMTLBlitCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane]
 //   - [ICaptureMTLBlitCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions]
 //   - [ICaptureMTLBlitCommandEncoder.CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount]
 //   - [ICaptureMTLBlitCommandEncoder.CopyFromTextureToTexture]
@@ -154,6 +156,7 @@ type ICaptureMTLBlitCommandEncoder interface {
 	BarrierAfterQueueStagesBeforeStages(stages uint64, stages2 uint64)
 	GetBaseObject() unsafe.Pointer
 	CopyFromBufferSourceOffsetToBufferDestinationOffsetSize(buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, size uint64)
+	CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject, plane2 int64)
 	CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject)
 	CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount(texture objectivec.IObject, slice uint64, level uint64, texture2 objectivec.IObject, slice2 uint64, level2 uint64, count uint64, count2 uint64)
 	CopyFromTextureToTexture(texture objectivec.IObject, texture2 objectivec.IObject)
@@ -229,6 +232,9 @@ func (c CaptureMTLBlitCommandEncoder) BarrierAfterQueueStagesBeforeStages(stages
 }
 func (c CaptureMTLBlitCommandEncoder) CopyFromBufferSourceOffsetToBufferDestinationOffsetSize(buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, size uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
+}
+func (c CaptureMTLBlitCommandEncoder) CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject, plane2 int64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:"), tensor, origin, dimensions, plane, tensor2, origin2, dimensions2, plane2)
 }
 func (c CaptureMTLBlitCommandEncoder) CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:toTensor:destinationOrigin:destinationDimensions:"), tensor, origin, dimensions, tensor2, origin2, dimensions2)

@@ -112,9 +112,12 @@ type NSTextStorageDelegateConfig struct {
 
 // NewNSTextStorageDelegate creates an Objective-C object implementing the [NSTextStorageDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSTextStorageDelegateObject] satisfies the [NSTextStorageDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -123,70 +126,66 @@ type NSTextStorageDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstextstoragedelegate
 func NewNSTextStorageDelegate(config NSTextStorageDelegateConfig) NSTextStorageDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSTextStorageDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.TextStorageWillProcessEditingRangeChangeInLength != nil {
-		fn := config.TextStorageWillProcessEditingRangeChangeInLength
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("textStorage:willProcessEditing:range:changeInLength:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, textStorageID objc.ID, editedMask NSTextStorageEditActions, editedRange foundation.NSRange, delta int) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSTextStorageDelegate", "textStorage:willProcessEditing:range:changeInLength:")
-					}
-				}()
-				textStorage := NSTextStorageFromID(textStorageID)
-				fn(textStorage, editedMask, editedRange, delta)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.TextStorageDidProcessEditingRangeChangeInLength != nil {
-		fn := config.TextStorageDidProcessEditingRangeChangeInLength
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("textStorage:didProcessEditing:range:changeInLength:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, textStorageID objc.ID, editedMask NSTextStorageEditActions, editedRange foundation.NSRange, delta int) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSTextStorageDelegate", "textStorage:didProcessEditing:range:changeInLength:")
-					}
-				}()
-				textStorage := NSTextStorageFromID(textStorageID)
-				fn(textStorage, editedMask, editedRange, delta)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSTextStorageDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSTextStorageDelegate.New(&config, []bool{
+		config.TextStorageWillProcessEditingRangeChangeInLength != nil,
+		config.TextStorageDidProcessEditingRangeChangeInLength != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSTextStorageDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSTextStorageDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTextStorageDelegateObjectFromID(instance)
 }
+
+// delegateClassNSTextStorageDelegate holds the Objective-C classes behind
+// [NewNSTextStorageDelegate]. Its methods are shared by every object and find the
+// object's [NSTextStorageDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSTextStorageDelegate = objc.NewDelegateClass("NSTextStorageDelegate",
+	objc.DelegateMethod{
+		Selector: "textStorage:willProcessEditing:range:changeInLength:",
+		Fn: func(self objc.ID, _cmd objc.SEL, textStorageID objc.ID, editedMask NSTextStorageEditActions, editedRange foundation.NSRange, delta int) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextStorageDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TextStorageWillProcessEditingRangeChangeInLength == nil {
+				return
+			}
+			fn := _delegateConfig.TextStorageWillProcessEditingRangeChangeInLength
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSTextStorageDelegate", "textStorage:willProcessEditing:range:changeInLength:")
+				}
+			}()
+			textStorage := NSTextStorageFromID(textStorageID)
+			fn(textStorage, editedMask, editedRange, delta)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "textStorage:didProcessEditing:range:changeInLength:",
+		Fn: func(self objc.ID, _cmd objc.SEL, textStorageID objc.ID, editedMask NSTextStorageEditActions, editedRange foundation.NSRange, delta int) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTextStorageDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TextStorageDidProcessEditingRangeChangeInLength == nil {
+				return
+			}
+			fn := _delegateConfig.TextStorageDidProcessEditingRangeChangeInLength
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSTextStorageDelegate", "textStorage:didProcessEditing:range:changeInLength:")
+				}
+			}()
+			textStorage := NSTextStorageFromID(textStorageID)
+			fn(textStorage, editedMask, editedRange, delta)
+			_delegateDone = true
+		},
+	},
+)

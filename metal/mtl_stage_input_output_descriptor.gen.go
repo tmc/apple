@@ -138,8 +138,12 @@ func NewMTLStageInputOutputDescriptor() MTLStageInputOutputDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLStageInputOutputDescriptor instead.
-var NewStageInputOutputDescriptor = NewMTLStageInputOutputDescriptor
+// Deprecated: Use [NewMTLStageInputOutputDescriptor] instead.
+//
+//go:fix inline
+func NewStageInputOutputDescriptor() MTLStageInputOutputDescriptor {
+	return NewMTLStageInputOutputDescriptor()
+}
 
 // Resets the default state for the descriptor.
 //

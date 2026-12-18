@@ -291,8 +291,12 @@ func NewNSTableColumn() NSTableColumn {
 	return rv
 }
 
-// Deprecated: use NewNSTableColumn instead.
-var NewTableColumn = NewNSTableColumn
+// Deprecated: Use [NewNSTableColumn] instead.
+//
+//go:fix inline
+func NewTableColumn() NSTableColumn {
+	return NewNSTableColumn()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTableColumn/init(coder:)
 func NewNSTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
@@ -301,8 +305,12 @@ func NewNSTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
 	return NSTableColumnFromID(rv)
 }
 
-// Deprecated: use NewNSTableColumnWithCoder instead.
-var NewTableColumnWithCoder = NewNSTableColumnWithCoder
+// Deprecated: Use [NewNSTableColumnWithCoder] instead.
+//
+//go:fix inline
+func NewTableColumnWithCoder(coder foundation.INSCoder) NSTableColumn {
+	return NewNSTableColumnWithCoder(coder)
+}
 
 // Initializes a newly created table column with a string identifier.
 //
@@ -327,8 +335,12 @@ func NewNSTableColumnWithIdentifier(identifier NSUserInterfaceItemIdentifier) NS
 	return NSTableColumnFromID(rv)
 }
 
-// Deprecated: use NewNSTableColumnWithIdentifier instead.
-var NewTableColumnWithIdentifier = NewNSTableColumnWithIdentifier
+// Deprecated: Use [NewNSTableColumnWithIdentifier] instead.
+//
+//go:fix inline
+func NewTableColumnWithIdentifier(identifier NSUserInterfaceItemIdentifier) NSTableColumn {
+	return NewNSTableColumnWithIdentifier(identifier)
+}
 
 // Initializes a newly created table column with a string identifier.
 //

@@ -123,12 +123,20 @@ func NewGTMioShaderExecutionHistoryLoopNode() GTMioShaderExecutionHistoryLoopNod
 
 func NewGTMioShaderExecutionHistoryLoopNodeWithLoopInstructionBeginEndLoopCountCurrentLoopIndexBinaryParent(begin uint32, end uint32, count uint32, index uint32, binary objectivec.IObject, parent objectivec.IObject) GTMioShaderExecutionHistoryLoopNode {
 	instance := getGTMioShaderExecutionHistoryLoopNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLoopInstructionBegin:end:loopCount:currentLoopIndex:binary:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryLoopNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLoopInstructionBegin:end:loopCount:currentLoopIndex:binary:parent:"), begin, end, count, index, binary, parent)
 	return GTMioShaderExecutionHistoryLoopNodeFromID(rv)
 }
 
 func NewGTMioShaderExecutionHistoryLoopNodeWithTypeParent(type_ uint32, parent objectivec.IObject) GTMioShaderExecutionHistoryLoopNode {
 	instance := getGTMioShaderExecutionHistoryLoopNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryLoopNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:parent:"), type_, parent)
 	return GTMioShaderExecutionHistoryLoopNodeFromID(rv)
 }

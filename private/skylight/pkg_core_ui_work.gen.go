@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -94,40 +95,34 @@ func NewPKGCoreUIWork() PKGCoreUIWork {
 }
 
 func (p PKGCoreUIWork) SetMainThreadWork(work VoidHandler) {
-	_block0, _ := NewVoidBlock(work)
+	_block0, _cleanup0 := NewVoidBlock(work)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMainThreadWork:"), _block0)
 }
 func (p PKGCoreUIWork) SetRendererWork(work VoidHandler) {
-	_block0, _ := NewVoidBlock(work)
+	_block0, _cleanup0 := NewVoidBlock(work)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setRendererWork:"), _block0)
 }
 
 // SetMainThreadWorkSync is a synchronous wrapper around [PKGCoreUIWork.SetMainThreadWork].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PKGCoreUIWork) SetMainThreadWorkSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetMainThreadWork(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetRendererWorkSync is a synchronous wrapper around [PKGCoreUIWork.SetRendererWork].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PKGCoreUIWork) SetRendererWorkSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetRendererWork(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

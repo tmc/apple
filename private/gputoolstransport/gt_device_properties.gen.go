@@ -64,6 +64,8 @@ func (gc GTDevicePropertiesClass) Alloc() GTDeviceProperties {
 //   - [GTDeviceProperties.SetIsUIBuild]
 //   - [GTDeviceProperties.LocationID]
 //   - [GTDeviceProperties.SetLocationID]
+//   - [GTDeviceProperties.MarketingName]
+//   - [GTDeviceProperties.SetMarketingName]
 //   - [GTDeviceProperties.MobileDeviceMinimumVersion]
 //   - [GTDeviceProperties.SetMobileDeviceMinimumVersion]
 //   - [GTDeviceProperties.OsInstallEnvironment]
@@ -122,6 +124,8 @@ var _ IGTDeviceProperties = GTDeviceProperties{}
 //   - [IGTDeviceProperties.SetIsUIBuild]
 //   - [IGTDeviceProperties.LocationID]
 //   - [IGTDeviceProperties.SetLocationID]
+//   - [IGTDeviceProperties.MarketingName]
+//   - [IGTDeviceProperties.SetMarketingName]
 //   - [IGTDeviceProperties.MobileDeviceMinimumVersion]
 //   - [IGTDeviceProperties.SetMobileDeviceMinimumVersion]
 //   - [IGTDeviceProperties.OsInstallEnvironment]
@@ -169,6 +173,8 @@ type IGTDeviceProperties interface {
 	SetIsUIBuild(value bool)
 	LocationID() uint64
 	SetLocationID(value uint64)
+	MarketingName() string
+	SetMarketingName(value string)
 	MobileDeviceMinimumVersion() string
 	SetMobileDeviceMinimumVersion(value string)
 	OsInstallEnvironment() bool
@@ -330,6 +336,13 @@ func (g GTDeviceProperties) LocationID() uint64 {
 }
 func (g GTDeviceProperties) SetLocationID(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setLocationID:"), value)
+}
+func (g GTDeviceProperties) MarketingName() string {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("marketingName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (g GTDeviceProperties) SetMarketingName(value string) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMarketingName:"), objc.String(value))
 }
 func (g GTDeviceProperties) MobileDeviceMinimumVersion() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mobileDeviceMinimumVersion"))

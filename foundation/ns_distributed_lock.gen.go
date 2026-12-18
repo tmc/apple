@@ -162,8 +162,12 @@ func NewNSDistributedLock() NSDistributedLock {
 	return rv
 }
 
-// Deprecated: use NewNSDistributedLock instead.
-var NewDistributedLock = NewNSDistributedLock
+// Deprecated: Use [NewNSDistributedLock] instead.
+//
+//go:fix inline
+func NewDistributedLock() NSDistributedLock {
+	return NewNSDistributedLock()
+}
 
 // Initializes an [NSDistributedLock] object to use as the lock the
 // file-system entry specified by a given path.
@@ -189,8 +193,12 @@ func NewNSDistributedLockWithPath(path string) NSDistributedLock {
 	return NSDistributedLockFromID(rv)
 }
 
-// Deprecated: use NewNSDistributedLockWithPath instead.
-var NewDistributedLockWithPath = NewNSDistributedLockWithPath
+// Deprecated: Use [NewNSDistributedLockWithPath] instead.
+//
+//go:fix inline
+func NewDistributedLockWithPath(path string) NSDistributedLock {
+	return NewNSDistributedLockWithPath(path)
+}
 
 // Initializes an [NSDistributedLock] object to use as the lock the
 // file-system entry specified by a given path.

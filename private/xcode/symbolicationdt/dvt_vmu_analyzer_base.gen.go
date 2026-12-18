@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -106,6 +107,10 @@ func NewDvtVMUAnalyzerBase() DvtVMUAnalyzerBase {
 
 func NewDvtVMUAnalyzerBaseWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAnalyzerBase {
 	instance := getDvtVMUAnalyzerBaseClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUAnalyzerBase{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUAnalyzerBaseFromID(rv)
 }
@@ -114,14 +119,14 @@ func (d DvtVMUAnalyzerBase) AnalysisSummaryWithError() (objectivec.IObject, erro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("analysisSummaryWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (d DvtVMUAnalyzerBase) FullAnalysisWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fullAnalysisWithBlock:"), _block0)
 }
 func (d DvtVMUAnalyzerBase) InitWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUAnalyzerBase {
@@ -142,14 +147,10 @@ func (d DvtVMUAnalyzerBase) AnalyzerName() objectivec.IObject {
 // FullAnalysisWithBlockSync is a synchronous wrapper around [DvtVMUAnalyzerBase.FullAnalysisWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUAnalyzerBase) FullAnalysisWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.FullAnalysisWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

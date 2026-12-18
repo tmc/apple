@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -145,29 +146,39 @@ func (_SFSpeechLanguageModelClass SFSpeechLanguageModelClass) PrepareCustomLangu
 // PrepareCustomLanguageModelForUrlConfigurationCompletionSync is a synchronous wrapper around [SFSpeechLanguageModel.PrepareCustomLanguageModelForUrlConfigurationCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc SFSpeechLanguageModelClass) PrepareCustomLanguageModelForUrlConfigurationCompletionSync(ctx context.Context, asset foundation.NSURL, configuration ISFSpeechLanguageModelConfiguration) error {
-	done := make(chan error, 1)
-	sc.PrepareCustomLanguageModelForUrlConfigurationCompletion(asset, configuration, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	sc.PrepareCustomLanguageModelForUrlConfigurationCompletion(asset, configuration, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletionSync is a synchronous wrapper around [SFSpeechLanguageModel.PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc SFSpeechLanguageModelClass) PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletionSync(ctx context.Context, asset foundation.NSURL, configuration ISFSpeechLanguageModelConfiguration, ignoresCache bool) error {
-	done := make(chan error, 1)
-	sc.PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion(asset, configuration, ignoresCache, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	sc.PrepareCustomLanguageModelForUrlConfigurationIgnoresCacheCompletion(asset, configuration, ignoresCache, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

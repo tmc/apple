@@ -159,8 +159,12 @@ func NewNSNotificationQueueWithNotificationCenter(notificationCenter INSNotifica
 	return NotificationQueueFromID(rv)
 }
 
-// Deprecated: use NewNSNotificationQueueWithNotificationCenter instead.
-var NewNotificationQueueWithNotificationCenter = NewNSNotificationQueueWithNotificationCenter
+// Deprecated: Use [NewNSNotificationQueueWithNotificationCenter] instead.
+//
+//go:fix inline
+func NewNotificationQueueWithNotificationCenter(notificationCenter INSNotificationCenter) NotificationQueue {
+	return NewNSNotificationQueueWithNotificationCenter(notificationCenter)
+}
 
 // Initializes and returns a notification queue for the specified notification
 // center.

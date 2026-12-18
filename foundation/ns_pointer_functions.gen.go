@@ -144,8 +144,12 @@ func NewNSPointerFunctions() NSPointerFunctions {
 	return rv
 }
 
-// Deprecated: use NewNSPointerFunctions instead.
-var NewPointerFunctions = NewNSPointerFunctions
+// Deprecated: Use [NewNSPointerFunctions] instead.
+//
+//go:fix inline
+func NewPointerFunctions() NSPointerFunctions {
+	return NewNSPointerFunctions()
+}
 
 // Returns an [NSPointerFunctions] object initialized with the given options.
 //
@@ -162,8 +166,12 @@ func NewNSPointerFunctionsWithOptions(options NSPointerFunctionsOptions) NSPoint
 	return NSPointerFunctionsFromID(rv)
 }
 
-// Deprecated: use NewNSPointerFunctionsWithOptions instead.
-var NewPointerFunctionsWithOptions = NewNSPointerFunctionsWithOptions
+// Deprecated: Use [NewNSPointerFunctionsWithOptions] instead.
+//
+//go:fix inline
+func NewPointerFunctionsWithOptions(options NSPointerFunctionsOptions) NSPointerFunctions {
+	return NewNSPointerFunctionsWithOptions(options)
+}
 
 // Returns an [NSPointerFunctions] object initialized with the given options.
 //

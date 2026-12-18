@@ -311,7 +311,7 @@ func TryAudioDeviceCreateIOProcIDWithBlock(outIOProcID *AudioDeviceIOProcID, inD
 		inIOBlock((*coreaudiotypes.AudioTimeStamp)(blockArg0), (*coreaudiotypes.AudioBufferList)(blockArg1), (*coreaudiotypes.AudioTimeStamp)(blockArg2), (*coreaudiotypes.AudioBufferList)(blockArg3), (*coreaudiotypes.AudioTimeStamp)(blockArg4))
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _audioDeviceCreateIOProcIDWithBlock(outIOProcID, inDevice, uintptr(inDispatchQueue.Handle()), _block0), nil
 }
 
@@ -1418,7 +1418,7 @@ func TryAudioObjectAddPropertyListenerBlock(inObjectID AudioObjectID, inAddress 
 		inListener(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _audioObjectAddPropertyListenerBlock(inObjectID, inAddress, uintptr(inDispatchQueue.Handle()), _block0), nil
 }
 
@@ -1595,7 +1595,7 @@ func TryAudioObjectRemovePropertyListenerBlock(inObjectID AudioObjectID, inAddre
 		inListener(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _audioObjectRemovePropertyListenerBlock(inObjectID, inAddress, uintptr(inDispatchQueue.Handle()), _block0), nil
 }
 

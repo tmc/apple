@@ -120,8 +120,12 @@ func NewNSMetadataQueryResultGroup() NSMetadataQueryResultGroup {
 	return rv
 }
 
-// Deprecated: use NewNSMetadataQueryResultGroup instead.
-var NewMetadataQueryResultGroup = NewNSMetadataQueryResultGroup
+// Deprecated: Use [NewNSMetadataQueryResultGroup] instead.
+//
+//go:fix inline
+func NewMetadataQueryResultGroup() NSMetadataQueryResultGroup {
+	return NewNSMetadataQueryResultGroup()
+}
 
 // Returns the query result at a specific index.
 //

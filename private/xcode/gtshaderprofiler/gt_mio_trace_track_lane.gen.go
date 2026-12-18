@@ -107,6 +107,10 @@ func NewGTMioTraceTrackLane() GTMioTraceTrackLane {
 
 func NewGTMioTraceTrackLaneWithId(id int32) GTMioTraceTrackLane {
 	instance := getGTMioTraceTrackLaneClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithId:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceTrackLane{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithId:"), id)
 	return GTMioTraceTrackLaneFromID(rv)
 }

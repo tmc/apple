@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -470,29 +471,38 @@ func (p NSPersistentContainer) LoadPersistentStores(ctx context.Context) (*NSPer
 		val *NSPersistentStoreDescription
 		err error
 	}
-	done := make(chan result, 1)
-	p.LoadPersistentStoresWithCompletionHandler(func(val *NSPersistentStoreDescription, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	p.LoadPersistentStoresWithCompletionHandler(func(val *NSPersistentStoreDescription, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // PerformBackgroundTaskSync is a synchronous wrapper around [NSPersistentContainer.PerformBackgroundTask].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NSPersistentContainer) PerformBackgroundTaskSync(ctx context.Context) (*NSManagedObjectContext, error) {
-	done := make(chan *NSManagedObjectContext, 1)
-	p.PerformBackgroundTask(func(val *NSManagedObjectContext) {
-		done <- val
+	done := objcresult.New(func(val *NSManagedObjectContext) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	p.PerformBackgroundTask(func(val *NSManagedObjectContext) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

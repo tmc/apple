@@ -66,7 +66,8 @@ func WKWebExtensionControllerDelegateObjectFromID(id objc.ID) WKWebExtensionCont
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionControllerDelegate/webExtensionController(_:connectUsing:for:completionHandler:)
 func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerConnectUsingMessagePortForExtensionContextCompletionHandler(controller IWKWebExtensionController, port IWKWebExtensionMessagePort, extensionContext IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block3, _ := NewErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webExtensionController:connectUsingMessagePort:forExtensionContext:completionHandler:"), controller, port, extensionContext, _block3)
 }
 
@@ -133,7 +134,8 @@ func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerFocusedWin
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionControllerDelegate/webExtensionController(_:openNewTabUsing:for:completionHandler:)
 func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerOpenNewTabUsingConfigurationForExtensionContextCompletionHandler(controller IWKWebExtensionController, configuration IWKWebExtensionTabConfiguration, extensionContext IWKWebExtensionContext, completionHandler WKWebExtensionTabErrorHandler) {
-	_block3, _ := NewWKWebExtensionTabErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewWKWebExtensionTabErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webExtensionController:openNewTabUsingConfiguration:forExtensionContext:completionHandler:"), controller, configuration, extensionContext, _block3)
 }
 
@@ -159,7 +161,8 @@ func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerOpenNewTab
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionControllerDelegate/webExtensionController(_:openNewWindowUsing:for:completionHandler:)
 func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerOpenNewWindowUsingConfigurationForExtensionContextCompletionHandler(controller IWKWebExtensionController, configuration IWKWebExtensionWindowConfiguration, extensionContext IWKWebExtensionContext, completionHandler WKWebExtensionWindowErrorHandler) {
-	_block3, _ := NewWKWebExtensionWindowErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewWKWebExtensionWindowErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webExtensionController:openNewWindowUsingConfiguration:forExtensionContext:completionHandler:"), controller, configuration, extensionContext, _block3)
 }
 
@@ -185,7 +188,8 @@ func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerOpenNewWin
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionControllerDelegate/webExtensionController(_:openOptionsPageFor:completionHandler:)
 func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerOpenOptionsPageForExtensionContextCompletionHandler(controller IWKWebExtensionController, extensionContext IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("webExtensionController:openOptionsPageForExtensionContext:completionHandler:"), controller, extensionContext, _block2)
 }
 
@@ -245,7 +249,8 @@ func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerOpenWindow
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionControllerDelegate/webExtensionController(_:presentActionPopup:for:completionHandler:)
 func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerPresentPopupForActionForExtensionContextCompletionHandler(controller IWKWebExtensionController, action IWKWebExtensionAction, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block3, _ := NewErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webExtensionController:presentPopupForAction:forExtensionContext:completionHandler:"), controller, action, context, _block3)
 }
 
@@ -274,7 +279,8 @@ func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerPresentPop
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionControllerDelegate/webExtensionController(_:sendMessage:toApplicationWithIdentifier:for:replyHandler:)
 func (o WKWebExtensionControllerDelegateObject) WebExtensionControllerSendMessageToApplicationWithIdentifierForExtensionContextReplyHandler(controller IWKWebExtensionController, message objectivec.IObject, applicationIdentifier string, extensionContext IWKWebExtensionContext, replyHandler ObjectErrorHandler) {
-	_block4, _ := NewObjectErrorBlock(replyHandler)
+	_block4, _cleanup4 := NewObjectErrorBlock(replyHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](o.ID, objc.Sel("webExtensionController:sendMessage:toApplicationWithIdentifier:forExtensionContext:replyHandler:"), controller, message, objc.String(applicationIdentifier), extensionContext, _block4)
 }
 

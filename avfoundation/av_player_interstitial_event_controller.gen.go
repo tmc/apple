@@ -139,8 +139,12 @@ func NewAVPlayerInterstitialEventController() AVPlayerInterstitialEventControlle
 	return rv
 }
 
-// Deprecated: use NewAVPlayerInterstitialEventController instead.
-var NewPlayerInterstitialEventController = NewAVPlayerInterstitialEventController
+// Deprecated: Use [NewAVPlayerInterstitialEventController] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventController() AVPlayerInterstitialEventController {
+	return NewAVPlayerInterstitialEventController()
+}
 
 // Creates an event controller with a player item.
 //
@@ -154,8 +158,12 @@ func NewAVPlayerInterstitialEventControllerWithPrimaryPlayer(primaryPlayer IAVPl
 	return AVPlayerInterstitialEventControllerFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerInterstitialEventControllerWithPrimaryPlayer instead.
-var NewPlayerInterstitialEventControllerWithPrimaryPlayer = NewAVPlayerInterstitialEventControllerWithPrimaryPlayer
+// Deprecated: Use [NewAVPlayerInterstitialEventControllerWithPrimaryPlayer] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventControllerWithPrimaryPlayer(primaryPlayer IAVPlayer) AVPlayerInterstitialEventController {
+	return NewAVPlayerInterstitialEventControllerWithPrimaryPlayer(primaryPlayer)
+}
 
 // Cancels the playback of all currently playing and scheduled interstitial
 // events, and resumes playback of primary content.

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -80,7 +81,9 @@ func (gc GTMioShaderBinaryDataClass) Alloc() GTMioShaderBinaryData {
 //   - [GTMioShaderBinaryData.EnumeratePipelineStatesWithProgramTypeEnumerator]
 //   - [GTMioShaderBinaryData.EnumerateTraces]
 //   - [GTMioShaderBinaryData.FullPathIndexForFilePath]
+//   - [GTMioShaderBinaryData.GetNeuralAcceleratorMetadata]
 //   - [GTMioShaderBinaryData.HasRaytracing]
+//   - [GTMioShaderBinaryData.HighRegisterCount]
 //   - [GTMioShaderBinaryData.Index]
 //   - [GTMioShaderBinaryData.InstructionCostScopeScopeIdentifierCost]
 //   - [GTMioShaderBinaryData.InstructionCosts]
@@ -163,7 +166,9 @@ var _ IGTMioShaderBinaryData = GTMioShaderBinaryData{}
 //   - [IGTMioShaderBinaryData.EnumeratePipelineStatesWithProgramTypeEnumerator]
 //   - [IGTMioShaderBinaryData.EnumerateTraces]
 //   - [IGTMioShaderBinaryData.FullPathIndexForFilePath]
+//   - [IGTMioShaderBinaryData.GetNeuralAcceleratorMetadata]
 //   - [IGTMioShaderBinaryData.HasRaytracing]
+//   - [IGTMioShaderBinaryData.HighRegisterCount]
 //   - [IGTMioShaderBinaryData.Index]
 //   - [IGTMioShaderBinaryData.InstructionCostScopeScopeIdentifierCost]
 //   - [IGTMioShaderBinaryData.InstructionCosts]
@@ -235,7 +240,9 @@ type IGTMioShaderBinaryData interface {
 	EnumeratePipelineStatesWithProgramTypeEnumerator(type_ uint16, enumerator VoidHandler)
 	EnumerateTraces(traces VoidHandler)
 	FullPathIndexForFilePath(path objectivec.IObject) uint32
+	GetNeuralAcceleratorMetadata(metadata uint32) GTMioNeuralAcceleratorMetadata
 	HasRaytracing() bool
+	HighRegisterCount() int32
 	Index() uint64
 	InstructionCostScopeScopeIdentifierCost(cost uint32, scope uint16, identifier uint64, cost2 *GTMioCostInfo) bool
 	InstructionCosts() *GTMioCostInfo
@@ -292,6 +299,10 @@ func NewGTMioShaderBinaryData() GTMioShaderBinaryData {
 
 func NewGTMioShaderBinaryDataWithBinaryDataParentIndex(data unsafe.Pointer, parent objectivec.IObject, index uint64) GTMioShaderBinaryData {
 	instance := getGTMioShaderBinaryDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBinaryData:parent:index:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderBinaryData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBinaryData:parent:index:"), data, parent, index)
 	return GTMioShaderBinaryDataFromID(rv)
 }
@@ -345,47 +356,65 @@ func (g GTMioShaderBinaryData) DebugStringForStringIndex(index uint32) objective
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioShaderBinaryData) EnumerateBinaryRangesForFileLineEnumerator(file uint32, line uint32, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForFile:line:enumerator:"), file, line, _block2)
 }
 func (g GTMioShaderBinaryData) EnumerateDrawsWithProgramTypeEnumerator(type_ uint16, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsWithProgramType:enumerator:"), type_, _block1)
 }
 func (g GTMioShaderBinaryData) EnumerateEncoderCosts(costs VoidHandler) {
-	_block0, _ := NewVoidBlock(costs)
+	_block0, _cleanup0 := NewVoidBlock(costs)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateEncoderCosts:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumerateEntryPoints(points VoidHandler) {
-	_block0, _ := NewVoidBlock(points)
+	_block0, _cleanup0 := NewVoidBlock(points)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateEntryPoints:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumerateInstructionsForBinaryRangeEnumerator(range_ uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForBinaryRange:enumerator:"), range_, _block1)
 }
 func (g GTMioShaderBinaryData) EnumerateLinesForFileEnumerator(file uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateLinesForFile:enumerator:"), file, _block1)
 }
 func (g GTMioShaderBinaryData) EnumeratePerDrawCosts(costs VoidHandler) {
-	_block0, _ := NewVoidBlock(costs)
+	_block0, _cleanup0 := NewVoidBlock(costs)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePerDrawCosts:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumeratePipelineStateCosts(costs VoidHandler) {
-	_block0, _ := NewVoidBlock(costs)
+	_block0, _cleanup0 := NewVoidBlock(costs)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePipelineStateCosts:"), _block0)
 }
 func (g GTMioShaderBinaryData) EnumeratePipelineStatesWithProgramTypeEnumerator(type_ uint16, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePipelineStatesWithProgramType:enumerator:"), type_, _block1)
 }
 func (g GTMioShaderBinaryData) EnumerateTraces(traces VoidHandler) {
-	_block0, _ := NewVoidBlock(traces)
+	_block0, _cleanup0 := NewVoidBlock(traces)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateTraces:"), _block0)
 }
 func (g GTMioShaderBinaryData) FullPathIndexForFilePath(path objectivec.IObject) uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("fullPathIndexForFilePath:"), path)
+	return rv
+}
+func (g GTMioShaderBinaryData) GetNeuralAcceleratorMetadata(metadata uint32) GTMioNeuralAcceleratorMetadata {
+	rv := objc.SendIfResponds[GTMioNeuralAcceleratorMetadata](g.ID, objc.Sel("getNeuralAcceleratorMetadata:"), metadata)
+	return GTMioNeuralAcceleratorMetadata(rv)
+}
+func (g GTMioShaderBinaryData) HighRegisterCount() int32 {
+	rv := objc.SendIfResponds[int32](g.ID, objc.Sel("highRegisterCount"))
 	return rv
 }
 func (g GTMioShaderBinaryData) InstructionCostScopeScopeIdentifierCost(cost uint32, scope uint16, identifier uint64, cost2 *GTMioCostInfo) bool {
@@ -569,149 +598,109 @@ func (g GTMioShaderBinaryData) UsedInDylib() bool {
 // EnumerateBinaryRangesForFileLineEnumeratorSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumerateBinaryRangesForFileLineEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumerateBinaryRangesForFileLineEnumeratorSync(ctx context.Context, file uint32, line uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinaryRangesForFileLineEnumerator(file, line, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDrawsWithProgramTypeEnumeratorSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumerateDrawsWithProgramTypeEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumerateDrawsWithProgramTypeEnumeratorSync(ctx context.Context, type_ uint16) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateDrawsWithProgramTypeEnumerator(type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEncoderCostsSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumerateEncoderCosts].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumerateEncoderCostsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateEncoderCosts(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEntryPointsSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumerateEntryPoints].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumerateEntryPointsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateEntryPoints(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateInstructionsForBinaryRangeEnumeratorSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumerateInstructionsForBinaryRangeEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumerateInstructionsForBinaryRangeEnumeratorSync(ctx context.Context, range_ uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateInstructionsForBinaryRangeEnumerator(range_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateLinesForFileEnumeratorSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumerateLinesForFileEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumerateLinesForFileEnumeratorSync(ctx context.Context, file uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateLinesForFileEnumerator(file, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumeratePerDrawCostsSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumeratePerDrawCosts].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumeratePerDrawCostsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumeratePerDrawCosts(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumeratePipelineStateCostsSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumeratePipelineStateCosts].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumeratePipelineStateCostsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumeratePipelineStateCosts(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumeratePipelineStatesWithProgramTypeEnumeratorSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumeratePipelineStatesWithProgramTypeEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumeratePipelineStatesWithProgramTypeEnumeratorSync(ctx context.Context, type_ uint16) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumeratePipelineStatesWithProgramTypeEnumerator(type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateTracesSync is a synchronous wrapper around [GTMioShaderBinaryData.EnumerateTraces].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderBinaryData) EnumerateTracesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateTraces(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -113,7 +113,6 @@ func NewVMUCallTreeRootWithBacktraceWithCallGraphFileFileHeaderTopFunctionsListB
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCallGraphFile:fileHeader:topFunctionsList:binaryImagesList:error:"), file, unsafe.Pointer(header), unsafe.Pointer(list), unsafe.Pointer(list2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUCallTreeRootWithBacktrace{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

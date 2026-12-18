@@ -165,7 +165,8 @@ func (o MTLFunctionSPIObject) ReflectionWithOptionsBinaryArchives(options uint64
 	return objectivec.Object{ID: rv}
 }
 func (o MTLFunctionSPIObject) ReflectionWithOptionsCompletionHandler(options uint64, handler MTLFunctionReflectionHandler) {
-	_block1, _ := NewMTLFunctionReflectionBlock(handler)
+	_block1, _cleanup1 := NewMTLFunctionReflectionBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("reflectionWithOptions:completionHandler:"), options, _block1)
 }
 func (o MTLFunctionSPIObject) ReflectionWithOptionsPipelineLibrary(options uint64, library objectivec.IObject) objectivec.IObject {

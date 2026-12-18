@@ -305,8 +305,12 @@ func NewNSFont() NSFont {
 	return rv
 }
 
-// Deprecated: use NewNSFont instead.
-var NewFont = NewNSFont
+// Deprecated: Use [NewNSFont] instead.
+//
+//go:fix inline
+func NewFont() NSFont {
+	return NewNSFont()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSFont/init(coder:)
 func NewNSFontWithCoder(coder foundation.INSCoder) NSFont {
@@ -315,8 +319,12 @@ func NewNSFontWithCoder(coder foundation.INSCoder) NSFont {
 	return NSFontFromID(rv)
 }
 
-// Deprecated: use NewNSFontWithCoder instead.
-var NewFontWithCoder = NewNSFontWithCoder
+// Deprecated: Use [NewNSFontWithCoder] instead.
+//
+//go:fix inline
+func NewFontWithCoder(coder foundation.INSCoder) NSFont {
+	return NewNSFontWithCoder(coder)
+}
 
 // Returns a font object for the specified font descriptor and font size.
 //
@@ -339,8 +347,12 @@ func NewNSFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize floa
 	return NSFontFromID(rv)
 }
 
-// Deprecated: use NewNSFontWithDescriptorSize instead.
-var NewFontWithDescriptorSize = NewNSFontWithDescriptorSize
+// Deprecated: Use [NewNSFontWithDescriptorSize] instead.
+//
+//go:fix inline
+func NewFontWithDescriptorSize(fontDescriptor INSFontDescriptor, fontSize float64) NSFont {
+	return NewNSFontWithDescriptorSize(fontDescriptor, fontSize)
+}
 
 // Returns a font object for the specified font descriptor and text transform.
 //
@@ -364,8 +376,12 @@ func NewNSFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, text
 	return NSFontFromID(rv)
 }
 
-// Deprecated: use NewNSFontWithDescriptorTextTransform instead.
-var NewFontWithDescriptorTextTransform = NewNSFontWithDescriptorTextTransform
+// Deprecated: Use [NewNSFontWithDescriptorTextTransform] instead.
+//
+//go:fix inline
+func NewFontWithDescriptorTextTransform(fontDescriptor INSFontDescriptor, textTransform foundation.NSAffineTransform) NSFont {
+	return NewNSFontWithDescriptorTextTransform(fontDescriptor, textTransform)
+}
 
 // Returns a font object for the specified font name and matrix.
 //
@@ -396,8 +412,12 @@ func NewNSFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
 	return NSFontFromID(rv)
 }
 
-// Deprecated: use NewNSFontWithNameMatrix instead.
-var NewFontWithNameMatrix = NewNSFontWithNameMatrix
+// Deprecated: Use [NewNSFontWithNameMatrix] instead.
+//
+//go:fix inline
+func NewFontWithNameMatrix(fontName string, fontMatrix *float64) NSFont {
+	return NewNSFontWithNameMatrix(fontName, fontMatrix)
+}
 
 // Creates a font object for the specified font name and font size.
 //
@@ -429,8 +449,12 @@ func NewNSFontWithNameSize(fontName string, fontSize float64) NSFont {
 	return NSFontFromID(rv)
 }
 
-// Deprecated: use NewNSFontWithNameSize instead.
-var NewFontWithNameSize = NewNSFontWithNameSize
+// Deprecated: Use [NewNSFontWithNameSize] instead.
+//
+//go:fix inline
+func NewFontWithNameSize(fontName string, fontSize float64) NSFont {
+	return NewNSFontWithNameSize(fontName, fontSize)
+}
 
 // Sets this font as the font for the current graphics context.
 //

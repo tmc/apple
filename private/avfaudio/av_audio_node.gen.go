@@ -3,10 +3,13 @@
 package avfaudio
 
 import (
+	"context"
+	"errors"
 	"unsafe"
 
 	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -25,6 +28,8 @@ import (
 //   - [AVAudioNode.DestinationForMixerBus]
 //   - [AVAudioNode.DidAttachToEngine]
 //   - [AVAudioNode.DidDetachFromEngineError]
+//   - [AVAudioNode.InstallTapOnBusBufferSizeFormatErrorBlock]
+//   - [AVAudioNode.Lock]
 //   - [AVAudioNode.Obstruction]
 //   - [AVAudioNode.Occlusion]
 //   - [AVAudioNode.Pan]
@@ -33,12 +38,12 @@ import (
 //   - [AVAudioNode.RenderingAlgorithm]
 //   - [AVAudioNode.ResetImpl]
 //   - [AVAudioNode.ReverbBlend]
-//   - [AVAudioNode.SetInputFormatForBus]
+//   - [AVAudioNode.SetInputFormatForBusError]
 //   - [AVAudioNode.SetNumberOfInputs]
 //   - [AVAudioNode.SetNumberOfOutputs]
 //   - [AVAudioNode.SetObstruction]
 //   - [AVAudioNode.SetOcclusion]
-//   - [AVAudioNode.SetOutputFormatForBus]
+//   - [AVAudioNode.SetOutputFormatForBusError]
 //   - [AVAudioNode.SetPan]
 //   - [AVAudioNode.SetPointSourceInHeadMode]
 //   - [AVAudioNode.SetRate]
@@ -50,6 +55,7 @@ import (
 //   - [AVAudioNode.Volume]
 //   - [AVAudioNode.InitWithImpl]
 //   - [AVAudioNode.Impl]
+//   - [AVAudioNode.InstallTapOnBusBufferSizeFormatErrorBlockSync]
 type AVAudioNode struct {
 	publicapi.AVAudioNode
 }
@@ -78,11 +84,24 @@ func (a AVAudioNode) DidDetachFromEngineError(engine objectivec.IObject) error {
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("didDetachFromEngine:error:"), engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
 
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioNode) InstallTapOnBusBufferSizeFormatErrorBlock(bus uint64, size uint32, format objectivec.IObject, error_ *objc.ID, block VoidHandler) bool {
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("installTapOnBus:bufferSize:format:error:block:"), bus, size, format, error_, _block4)
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioNode) Lock() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("lock"))
+	return objectivec.Object{ID: rv}
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -134,9 +153,17 @@ func (a AVAudioNode) ReverbBlend() float32 {
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
-func (a AVAudioNode) SetInputFormatForBus(format objectivec.IObject, bus uint64) bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setInputFormat:forBus:"), format, bus)
-	return rv
+func (a AVAudioNode) SetInputFormatForBusError(format objectivec.IObject, bus uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setInputFormat:forBus:error:"), format, bus, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("setInputFormat:forBus:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -160,9 +187,17 @@ func (a AVAudioNode) SetOcclusion(occlusion float32) {
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
-func (a AVAudioNode) SetOutputFormatForBus(format objectivec.IObject, bus uint64) bool {
-	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setOutputFormat:forBus:"), format, bus)
-	return rv
+func (a AVAudioNode) SetOutputFormatForBusError(format objectivec.IObject, bus uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setOutputFormat:forBus:error:"), format, bus, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("setOutputFormat:forBus:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -222,4 +257,17 @@ func (a AVAudioNode) InitWithImpl(impl unsafe.Pointer) publicapi.AVAudioNode {
 func (a AVAudioNode) Impl() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](a.ID, objc.Sel("impl"))
 	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// InstallTapOnBusBufferSizeFormatErrorBlockSync is a synchronous wrapper around [AVAudioNode.InstallTapOnBusBufferSizeFormatErrorBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (a AVAudioNode) InstallTapOnBusBufferSizeFormatErrorBlockSync(ctx context.Context, bus uint64, size uint32, format objectivec.IObject, error_ *objc.ID) error {
+	done := objcresult.New(func(*struct{}) {})
+	a.InstallTapOnBusBufferSizeFormatErrorBlock(bus, size, format, error_, func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

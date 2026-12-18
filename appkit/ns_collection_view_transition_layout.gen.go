@@ -147,8 +147,12 @@ func NewNSCollectionViewTransitionLayout() NSCollectionViewTransitionLayout {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionViewTransitionLayout instead.
-var NewCollectionViewTransitionLayout = NewNSCollectionViewTransitionLayout
+// Deprecated: Use [NewNSCollectionViewTransitionLayout] instead.
+//
+//go:fix inline
+func NewCollectionViewTransitionLayout() NSCollectionViewTransitionLayout {
+	return NewNSCollectionViewTransitionLayout()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCollectionViewLayout/init(coder:)
 func NewNSCollectionViewTransitionLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewTransitionLayout {
@@ -157,8 +161,12 @@ func NewNSCollectionViewTransitionLayoutWithCoder(coder foundation.INSCoder) NSC
 	return NSCollectionViewTransitionLayoutFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionViewTransitionLayoutWithCoder instead.
-var NewCollectionViewTransitionLayoutWithCoder = NewNSCollectionViewTransitionLayoutWithCoder
+// Deprecated: Use [NewNSCollectionViewTransitionLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewTransitionLayoutWithCoder(coder foundation.INSCoder) NSCollectionViewTransitionLayout {
+	return NewNSCollectionViewTransitionLayoutWithCoder(coder)
+}
 
 // Initializes and returns the transition layout object.
 //
@@ -186,8 +194,12 @@ func NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout(currentLayou
 	return NSCollectionViewTransitionLayoutFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout instead.
-var NewCollectionViewTransitionLayoutWithCurrentLayoutNextLayout = NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout
+// Deprecated: Use [NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout] instead.
+//
+//go:fix inline
+func NewCollectionViewTransitionLayoutWithCurrentLayoutNextLayout(currentLayout INSCollectionViewLayout, newLayout INSCollectionViewLayout) NSCollectionViewTransitionLayout {
+	return NewNSCollectionViewTransitionLayoutWithCurrentLayoutNextLayout(currentLayout, newLayout)
+}
 
 // Initializes and returns the transition layout object.
 //

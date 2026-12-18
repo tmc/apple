@@ -4,8 +4,11 @@ package corelocation
 
 import (
 	"fmt"
+	"math"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -98,6 +101,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the CoreLocation C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the CoreLocation C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the CoreLocation symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -124,22 +141,29 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _cLLocationCoordinate2DIsValid func(coord CLLocationCoordinate2D) bool
+var _cLLocationCoordinate2DIsValidSymbol uintptr
 var _cLLocationCoordinate2DIsValidErr error
 
 // TryCLLocationCoordinate2DIsValid is like [CLLocationCoordinate2DIsValid] but returns an error
 // instead of panicking if CLLocationCoordinate2DIsValid is unavailable at run time.
 func TryCLLocationCoordinate2DIsValid(coord CLLocationCoordinate2D) (bool, error) {
-	if _cLLocationCoordinate2DIsValid == nil {
+	if _cLLocationCoordinate2DIsValidSymbol == 0 {
 		return false, symbolCallError("CLLocationCoordinate2DIsValid", "10.7", _cLLocationCoordinate2DIsValidErr)
 	}
-	return _cLLocationCoordinate2DIsValid(coord), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_hfa0 := *(*[2]float64)(unsafe.Pointer(&coord))
+	_args[0] = uintptr(math.Float64bits(_hfa0[0]))
+	_args[1] = uintptr(math.Float64bits(_hfa0[1]))
+	_r1, _, _ := appleffi.Call(_cLLocationCoordinate2DIsValidSymbol, 2, &_args, 0x3)
+	return byte(_r1) != 0, nil
 }
 
 // CLLocationCoordinate2DIsValid returns a Boolean value indicating whether the specified coordinate is valid.
 //
 // It panics if CLLocationCoordinate2DIsValid is unavailable at run time;
 // use [TryCLLocationCoordinate2DIsValid] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationCoordinate2DIsValid(_:)
 func CLLocationCoordinate2DIsValid(coord CLLocationCoordinate2D) bool {
@@ -150,22 +174,29 @@ func CLLocationCoordinate2DIsValid(coord CLLocationCoordinate2D) bool {
 	return result
 }
 
-var _cLLocationCoordinate2DMake func(latitude CLLocationDegrees, longitude CLLocationDegrees) CLLocationCoordinate2D
+var _cLLocationCoordinate2DMakeSymbol uintptr
 var _cLLocationCoordinate2DMakeErr error
 
 // TryCLLocationCoordinate2DMake is like [CLLocationCoordinate2DMake] but returns an error
 // instead of panicking if CLLocationCoordinate2DMake is unavailable at run time.
 func TryCLLocationCoordinate2DMake(latitude CLLocationDegrees, longitude CLLocationDegrees) (CLLocationCoordinate2D, error) {
-	if _cLLocationCoordinate2DMake == nil {
+	if _cLLocationCoordinate2DMakeSymbol == 0 {
 		return CLLocationCoordinate2D{}, symbolCallError("CLLocationCoordinate2DMake", "10.7", _cLLocationCoordinate2DMakeErr)
 	}
-	return _cLLocationCoordinate2DMake(latitude, longitude), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(math.Float64bits(float64(latitude)))
+	_args[1] = uintptr(math.Float64bits(float64(longitude)))
+	_f1, _f2, _, _ := appleffi.CallFloat4(_cLLocationCoordinate2DMakeSymbol, 2, &_args, 0x3)
+	_ret := [2]float64{math.Float64frombits(uint64(_f1)), math.Float64frombits(uint64(_f2))}
+	return *(*CLLocationCoordinate2D)(unsafe.Pointer(&_ret)), nil
 }
 
 // CLLocationCoordinate2DMake formats a latitude and longitude value into a coordinate data structure format.
 //
 // It panics if CLLocationCoordinate2DMake is unavailable at run time;
 // use [TryCLLocationCoordinate2DMake] to get an error instead.
+//
+// Introduced in macOS 10.7.
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationCoordinate2DMake(_:_:)
 func CLLocationCoordinate2DMake(latitude CLLocationDegrees, longitude CLLocationDegrees) CLLocationCoordinate2D {
@@ -180,6 +211,6 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_cLLocationCoordinate2DIsValid, &_cLLocationCoordinate2DIsValidErr, frameworkHandle, "CLLocationCoordinate2DIsValid", "10.7")
-	registerFunc(&_cLLocationCoordinate2DMake, &_cLLocationCoordinate2DMakeErr, frameworkHandle, "CLLocationCoordinate2DMake", "10.7")
+	registerSymbol(&_cLLocationCoordinate2DIsValidSymbol, &_cLLocationCoordinate2DIsValidErr, frameworkHandle, "CLLocationCoordinate2DIsValid", "10.7")
+	registerSymbol(&_cLLocationCoordinate2DMakeSymbol, &_cLLocationCoordinate2DMakeErr, frameworkHandle, "CLLocationCoordinate2DMake", "10.7")
 }

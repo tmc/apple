@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -201,22 +202,26 @@ func (e ETTask) Evaluate(evaluate objectivec.IObject) objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (e ETTask) FitNumberOfBatchesOutputNamesBatchCallback(fit objectivec.IObject, batches uint32, names objectivec.IObject, callback VoidHandler) bool {
-	_block3, _ := NewVoidBlock(callback)
+	_block3, _cleanup3 := NewVoidBlock(callback)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("fit:numberOfBatches:outputNames:batchCallback:"), fit, batches, names, _block3)
 	return rv
 }
 func (e ETTask) FitNumberOfBatchesWithProgress(fit objectivec.IObject, batches uint32, progress VoidHandler) float32 {
-	_block2, _ := NewVoidBlock(progress)
+	_block2, _cleanup2 := NewVoidBlock(progress)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[float32](e.ID, objc.Sel("fit:numberOfBatches:withProgress:"), fit, batches, _block2)
 	return rv
 }
 func (e ETTask) FitNumberOfEpochsOutputNamesBatchCallback(fit objectivec.IObject, epochs int32, names objectivec.IObject, callback VoidHandler) bool {
-	_block3, _ := NewVoidBlock(callback)
+	_block3, _cleanup3 := NewVoidBlock(callback)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("fit:numberOfEpochs:outputNames:batchCallback:"), fit, epochs, names, _block3)
 	return rv
 }
 func (e ETTask) FitNumberOfEpochsWithProgress(fit objectivec.IObject, epochs int32, progress VoidHandler) float32 {
-	_block2, _ := NewVoidBlock(progress)
+	_block2, _cleanup2 := NewVoidBlock(progress)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[float32](e.ID, objc.Sel("fit:numberOfEpochs:withProgress:"), fit, epochs, _block2)
 	return rv
 }
@@ -224,7 +229,6 @@ func (e ETTask) MoveToGPUError(gpu int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("moveToGPU:error:"), gpu, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -234,12 +238,14 @@ func (e ETTask) MoveToGPUError(gpu int32) (bool, error) {
 
 }
 func (e ETTask) RunBatchesNumberOfBatchesOutputNamesBatchCallback(batches objectivec.IObject, batches2 uint32, names objectivec.IObject, callback VoidHandler) bool {
-	_block3, _ := NewVoidBlock(callback)
+	_block3, _cleanup3 := NewVoidBlock(callback)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("runBatches:numberOfBatches:outputNames:batchCallback:"), batches, batches2, names, _block3)
 	return rv
 }
 func (e ETTask) RunInferenceOutputNamesBatchCallback(inference objectivec.IObject, names objectivec.IObject, callback VoidHandler) bool {
-	_block2, _ := NewVoidBlock(callback)
+	_block2, _cleanup2 := NewVoidBlock(callback)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("runInference:outputNames:batchCallback:"), inference, names, _block2)
 	return rv
 }
@@ -298,89 +304,65 @@ func (e ETTask) SetOptimizer(value IETOptimizerDef) {
 // FitNumberOfBatchesOutputNamesBatchCallbackSync is a synchronous wrapper around [ETTask.FitNumberOfBatchesOutputNamesBatchCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e ETTask) FitNumberOfBatchesOutputNamesBatchCallbackSync(ctx context.Context, fit objectivec.IObject, batches uint32, names objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.FitNumberOfBatchesOutputNamesBatchCallback(fit, batches, names, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FitNumberOfBatchesWithProgressSync is a synchronous wrapper around [ETTask.FitNumberOfBatchesWithProgress].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e ETTask) FitNumberOfBatchesWithProgressSync(ctx context.Context, fit objectivec.IObject, batches uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.FitNumberOfBatchesWithProgress(fit, batches, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FitNumberOfEpochsOutputNamesBatchCallbackSync is a synchronous wrapper around [ETTask.FitNumberOfEpochsOutputNamesBatchCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e ETTask) FitNumberOfEpochsOutputNamesBatchCallbackSync(ctx context.Context, fit objectivec.IObject, epochs int32, names objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.FitNumberOfEpochsOutputNamesBatchCallback(fit, epochs, names, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FitNumberOfEpochsWithProgressSync is a synchronous wrapper around [ETTask.FitNumberOfEpochsWithProgress].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e ETTask) FitNumberOfEpochsWithProgressSync(ctx context.Context, fit objectivec.IObject, epochs int32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.FitNumberOfEpochsWithProgress(fit, epochs, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RunBatchesNumberOfBatchesOutputNamesBatchCallbackSync is a synchronous wrapper around [ETTask.RunBatchesNumberOfBatchesOutputNamesBatchCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e ETTask) RunBatchesNumberOfBatchesOutputNamesBatchCallbackSync(ctx context.Context, batches objectivec.IObject, batches2 uint32, names objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.RunBatchesNumberOfBatchesOutputNamesBatchCallback(batches, batches2, names, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RunInferenceOutputNamesBatchCallbackSync is a synchronous wrapper around [ETTask.RunInferenceOutputNamesBatchCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e ETTask) RunInferenceOutputNamesBatchCallbackSync(ctx context.Context, inference objectivec.IObject, names objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.RunInferenceOutputNamesBatchCallback(inference, names, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

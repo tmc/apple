@@ -6,7 +6,9 @@
 //
 //   - [PTTraceConfig]
 //   - [PTPassiveTraceConfig]
+//   - [PTPassiveCollectionConfig]
 //   - [PTTraceSession]
+//   - [PTPassiveDataSourceConfig]
 //   - [PTGlobalStateChangeMonitor]
 //   - [PTPassiveTraceArchiveHandle]
 package performancetrace

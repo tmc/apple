@@ -241,8 +241,12 @@ func NewNSRulerMarker() NSRulerMarker {
 	return rv
 }
 
-// Deprecated: use NewNSRulerMarker instead.
-var NewRulerMarker = NewNSRulerMarker
+// Deprecated: Use [NewNSRulerMarker] instead.
+//
+//go:fix inline
+func NewRulerMarker() NSRulerMarker {
+	return NewNSRulerMarker()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSRulerMarker/init(coder:)
 func NewNSRulerMarkerWithCoder(coder foundation.INSCoder) NSRulerMarker {
@@ -251,8 +255,12 @@ func NewNSRulerMarkerWithCoder(coder foundation.INSCoder) NSRulerMarker {
 	return NSRulerMarkerFromID(rv)
 }
 
-// Deprecated: use NewNSRulerMarkerWithCoder instead.
-var NewRulerMarkerWithCoder = NewNSRulerMarkerWithCoder
+// Deprecated: Use [NewNSRulerMarkerWithCoder] instead.
+//
+//go:fix inline
+func NewRulerMarkerWithCoder(coder foundation.INSCoder) NSRulerMarker {
+	return NewNSRulerMarkerWithCoder(coder)
+}
 
 // Initializes a newly allocated ruler marker, associating it with (but not
 // adding it to) a specified ruler view and assigning the attributes provided.
@@ -300,8 +308,12 @@ func NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin(ruler INSRulerV
 	return NSRulerMarkerFromID(rv)
 }
 
-// Deprecated: use NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin instead.
-var NewRulerMarkerWithRulerViewMarkerLocationImageImageOrigin = NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin
+// Deprecated: Use [NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin] instead.
+//
+//go:fix inline
+func NewRulerMarkerWithRulerViewMarkerLocationImageImageOrigin(ruler INSRulerView, location float64, image INSImage, imageOrigin corefoundation.CGPoint) NSRulerMarker {
+	return NewNSRulerMarkerWithRulerViewMarkerLocationImageImageOrigin(ruler, location, image, imageOrigin)
+}
 
 // Initializes a newly allocated ruler marker, associating it with (but not
 // adding it to) a specified ruler view and assigning the attributes provided.

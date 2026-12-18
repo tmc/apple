@@ -3648,61 +3648,30 @@ func (e NSFontItalicTraitConstants) String() string {
 	}
 }
 
-type NSFontPanelFaceModeMaskConstants uint32
-
 const (
 	// NSFontPanelAllEffectsModeMask: Display all the effects user interface items.
-	NSFontPanelAllEffectsModeMask NSFontPanelFaceModeMaskConstants = 0xfff00
+	NSFontPanelAllEffectsModeMask uint32 = 0xfff00
 	// NSFontPanelAllModesMask: Display all the available adornments.
-	NSFontPanelAllModesMask NSFontPanelFaceModeMaskConstants = 0xffffffff
+	NSFontPanelAllModesMask uint32 = 0xffffffff
 	// NSFontPanelCollectionModeMask: Display the font collections column.
-	NSFontPanelCollectionModeMask NSFontPanelFaceModeMaskConstants = 4
+	NSFontPanelCollectionModeMask uint32 = 4
 	// NSFontPanelDocumentColorEffectModeMask: Display the document color button.
-	NSFontPanelDocumentColorEffectModeMask NSFontPanelFaceModeMaskConstants = 2048
+	NSFontPanelDocumentColorEffectModeMask uint32 = 2048
 	// NSFontPanelFaceModeMask: Display the typeface column.
-	NSFontPanelFaceModeMask NSFontPanelFaceModeMaskConstants = 1
+	NSFontPanelFaceModeMask uint32 = 1
 	// NSFontPanelShadowEffectModeMask: Display the shadow effects button.
-	NSFontPanelShadowEffectModeMask NSFontPanelFaceModeMaskConstants = 4096
+	NSFontPanelShadowEffectModeMask uint32 = 4096
 	// NSFontPanelSizeModeMask: Display the font size column.
-	NSFontPanelSizeModeMask NSFontPanelFaceModeMaskConstants = 2
+	NSFontPanelSizeModeMask uint32 = 2
 	// NSFontPanelStandardModesMask: Display the standard default font panel—that is, including the collections, typeface, and size columns.
-	NSFontPanelStandardModesMask NSFontPanelFaceModeMaskConstants = 0xffff
+	NSFontPanelStandardModesMask uint32 = 0xffff
 	// NSFontPanelStrikethroughEffectModeMask: Display the strike-through popup menu.
-	NSFontPanelStrikethroughEffectModeMask NSFontPanelFaceModeMaskConstants = 512
+	NSFontPanelStrikethroughEffectModeMask uint32 = 512
 	// NSFontPanelTextColorEffectModeMask: Display the text color button.
-	NSFontPanelTextColorEffectModeMask NSFontPanelFaceModeMaskConstants = 1024
+	NSFontPanelTextColorEffectModeMask uint32 = 1024
 	// NSFontPanelUnderlineEffectModeMask: Display the underline popup menu.
-	NSFontPanelUnderlineEffectModeMask NSFontPanelFaceModeMaskConstants = 256
+	NSFontPanelUnderlineEffectModeMask uint32 = 256
 )
-
-func (e NSFontPanelFaceModeMaskConstants) String() string {
-	switch e {
-	case NSFontPanelAllEffectsModeMask:
-		return "NSFontPanelAllEffectsModeMask"
-	case NSFontPanelAllModesMask:
-		return "NSFontPanelAllModesMask"
-	case NSFontPanelCollectionModeMask:
-		return "NSFontPanelCollectionModeMask"
-	case NSFontPanelDocumentColorEffectModeMask:
-		return "NSFontPanelDocumentColorEffectModeMask"
-	case NSFontPanelFaceModeMask:
-		return "NSFontPanelFaceModeMask"
-	case NSFontPanelShadowEffectModeMask:
-		return "NSFontPanelShadowEffectModeMask"
-	case NSFontPanelSizeModeMask:
-		return "NSFontPanelSizeModeMask"
-	case NSFontPanelStandardModesMask:
-		return "NSFontPanelStandardModesMask"
-	case NSFontPanelStrikethroughEffectModeMask:
-		return "NSFontPanelStrikethroughEffectModeMask"
-	case NSFontPanelTextColorEffectModeMask:
-		return "NSFontPanelTextColorEffectModeMask"
-	case NSFontPanelUnderlineEffectModeMask:
-		return "NSFontPanelUnderlineEffectModeMask"
-	default:
-		return fmt.Sprintf("NSFontPanelFaceModeMaskConstants(%d)", e)
-	}
-}
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontPanel/ModeMask
 type NSFontPanelModeMask uint

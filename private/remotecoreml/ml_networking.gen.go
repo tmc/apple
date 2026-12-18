@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -162,7 +163,8 @@ func NewMLNetworkingListener(listener objectivec.IObject) MLNetworking {
 }
 
 func (m MLNetworking) ReceiveLoop(loop VoidHandler) {
-	_block0, _ := NewVoidBlock(loop)
+	_block0, _cleanup0 := NewVoidBlock(loop)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("receiveLoop:"), _block0)
 }
 func (m MLNetworking) RestartConnection() {
@@ -175,14 +177,16 @@ func (m MLNetworking) SendData(data objectivec.IObject) {
 var _mlnetworking_setlistenerreceivedatacallback_p0_key byte
 
 func (m MLNetworking) SetListenerReceiveDataCallBack(back VoidHandler) {
-	_block0, _ := NewVoidBlock(back)
+	_block0, _cleanup0 := NewVoidBlock(back)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setListenerReceiveDataCallBack:"), _block0)
 }
 
 var _mlnetworking_setreceivedatacallback_p0_key byte
 
 func (m MLNetworking) SetReceiveDataCallBack(back VoidHandler) {
-	_block0, _ := NewVoidBlock(back)
+	_block0, _cleanup0 := NewVoidBlock(back)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setReceiveDataCallBack:"), _block0)
 }
 func (m MLNetworking) StartConnection() {
@@ -239,44 +243,32 @@ func (m MLNetworking) Q() objectivec.Object {
 // ReceiveLoopSync is a synchronous wrapper around [MLNetworking.ReceiveLoop].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLNetworking) ReceiveLoopSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.ReceiveLoop(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetListenerReceiveDataCallBackSync is a synchronous wrapper around [MLNetworking.SetListenerReceiveDataCallBack].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLNetworking) SetListenerReceiveDataCallBackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetListenerReceiveDataCallBack(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetReceiveDataCallBackSync is a synchronous wrapper around [MLNetworking.SetReceiveDataCallBack].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLNetworking) SetReceiveDataCallBackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetReceiveDataCallBack(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

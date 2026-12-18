@@ -165,18 +165,30 @@ func NewGTMioKVDataStore() GTMioKVDataStore {
 
 func NewGTMioKVDataStoreWithBlockCompression(compression bool) GTMioKVDataStore {
 	instance := getGTMioKVDataStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBlockCompression:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioKVDataStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlockCompression:"), compression)
 	return GTMioKVDataStoreFromID(rv)
 }
 
 func NewGTMioKVDataStoreWithData(data objectivec.IObject) GTMioKVDataStore {
 	instance := getGTMioKVDataStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioKVDataStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return GTMioKVDataStoreFromID(rv)
 }
 
 func NewGTMioKVDataStoreWithURL(url foundation.NSURL) GTMioKVDataStore {
 	instance := getGTMioKVDataStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioKVDataStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return GTMioKVDataStoreFromID(rv)
 }

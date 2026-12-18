@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -379,7 +380,8 @@ func (f NEFilterDataProvider) HandleOutboundDataCompleteForFlow(flow INEFilterFl
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterDataProvider) ApplySettingsCompletionHandler(settings INEFilterSettings, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("applySettings:completionHandler:"), settings, _block1)
 }
 
@@ -419,14 +421,19 @@ func (f NEFilterDataProvider) UpdateFlowUsingVerdictForDirection(flow INEFilterS
 // ApplySettings is a synchronous wrapper around [NEFilterDataProvider.ApplySettingsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NEFilterDataProvider) ApplySettings(ctx context.Context, settings INEFilterSettings) error {
-	done := make(chan error, 1)
-	f.ApplySettingsCompletionHandler(settings, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.ApplySettingsCompletionHandler(settings, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

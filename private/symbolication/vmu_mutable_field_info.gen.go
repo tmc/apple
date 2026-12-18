@@ -196,7 +196,6 @@ func NewVMUMutableFieldInfoWithSerializerClassMapVersionError(serializer objecti
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUMutableFieldInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -214,7 +213,6 @@ func NewVMUMutableFieldInfoWithSerializerClassMapVersionReturnedDestinationLayou
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUMutableFieldInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -227,7 +225,8 @@ func (v VMUMutableFieldInfo) AddSubField(field objectivec.IObject) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addSubField:"), field)
 }
 func (v VMUMutableFieldInfo) MutateTypeFieldsRecursivelyWithBlockParentOffset(block VoidHandler, offset uint32) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:parentOffset:"), _block0, offset)
 }
 func (v VMUMutableFieldInfo) ReplaceFieldRecursivelyAtOffsetWithField(recursively objectivec.IObject, offset uint32, field objectivec.IObject) bool {

@@ -47,6 +47,10 @@ func (cc CLPCUserClientClass) Alloc() CLPCUserClient {
 
 // # Methods
 //
+//   - [CLPCUserClient.GetDeviceOrientationMode]
+//   - [CLPCUserClient.GetDeviceThermalMode]
+//   - [CLPCUserClient.IsInAssistantMode]
+//   - [CLPCUserClient.IsInCameraMode]
 //   - [CLPCUserClient.IsInContextualPowerMode]
 //   - [CLPCUserClient.IsInDockMode]
 //   - [CLPCUserClient.IsInGameMode]
@@ -56,7 +60,11 @@ func (cc CLPCUserClientClass) Alloc() CLPCUserClient {
 //   - [CLPCUserClient.IsInSustainableMode]
 //   - [CLPCUserClient.IsInTaskingMode]
 //   - [CLPCUserClient.ReportingObfuscationData]
+//   - [CLPCUserClient.SetAssistantModeOptionsError]
+//   - [CLPCUserClient.SetCameraModeOptionsError]
 //   - [CLPCUserClient.SetContextualPowerModeOptionsError]
+//   - [CLPCUserClient.SetDeviceOrientationModeError]
+//   - [CLPCUserClient.SetDeviceThermalModeError]
 //   - [CLPCUserClient.SetDockModeOptionsError]
 //   - [CLPCUserClient.SetGameModeOptionsError]
 //   - [CLPCUserClient.SetGameModeOnProcessTargetProcessOptionsError]
@@ -84,6 +92,10 @@ var _ ICLPCUserClient = CLPCUserClient{}
 //
 // # Methods
 //
+//   - [ICLPCUserClient.GetDeviceOrientationMode]
+//   - [ICLPCUserClient.GetDeviceThermalMode]
+//   - [ICLPCUserClient.IsInAssistantMode]
+//   - [ICLPCUserClient.IsInCameraMode]
 //   - [ICLPCUserClient.IsInContextualPowerMode]
 //   - [ICLPCUserClient.IsInDockMode]
 //   - [ICLPCUserClient.IsInGameMode]
@@ -93,7 +105,11 @@ var _ ICLPCUserClient = CLPCUserClient{}
 //   - [ICLPCUserClient.IsInSustainableMode]
 //   - [ICLPCUserClient.IsInTaskingMode]
 //   - [ICLPCUserClient.ReportingObfuscationData]
+//   - [ICLPCUserClient.SetAssistantModeOptionsError]
+//   - [ICLPCUserClient.SetCameraModeOptionsError]
 //   - [ICLPCUserClient.SetContextualPowerModeOptionsError]
+//   - [ICLPCUserClient.SetDeviceOrientationModeError]
+//   - [ICLPCUserClient.SetDeviceThermalModeError]
 //   - [ICLPCUserClient.SetDockModeOptionsError]
 //   - [ICLPCUserClient.SetGameModeOptionsError]
 //   - [ICLPCUserClient.SetGameModeOnProcessTargetProcessOptionsError]
@@ -110,6 +126,10 @@ type ICLPCUserClient interface {
 
 	// Topic: Methods
 
+	GetDeviceOrientationMode(mode *objc.ID) uint64
+	GetDeviceThermalMode(mode *objc.ID) uint64
+	IsInAssistantMode(mode *objc.ID) uint64
+	IsInCameraMode(mode *objc.ID) uint64
 	IsInContextualPowerMode(mode *objc.ID) uint64
 	IsInDockMode(mode *objc.ID) uint64
 	IsInGameMode(mode *objc.ID) uint64
@@ -119,7 +139,11 @@ type ICLPCUserClient interface {
 	IsInSustainableMode(mode *objc.ID) uint64
 	IsInTaskingMode(mode *objc.ID) uint64
 	ReportingObfuscationData(data *objc.ID) objectivec.IObject
+	SetAssistantModeOptionsError(mode bool, options uint64) (bool, error)
+	SetCameraModeOptionsError(mode bool, options uint64) (bool, error)
 	SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error)
+	SetDeviceOrientationModeError(mode uint64) (bool, error)
+	SetDeviceThermalModeError(mode uint64) (bool, error)
 	SetDockModeOptionsError(mode bool, options uint64) (bool, error)
 	SetGameModeOptionsError(mode bool, options uint64) (bool, error)
 	SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int32, options uint64) (bool, error)
@@ -162,6 +186,22 @@ func NewCLPCUserClientWithValue(init_ *objc.ID) CLPCUserClient {
 	return CLPCUserClientFromID(rv)
 }
 
+func (c CLPCUserClient) GetDeviceOrientationMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("getDeviceOrientationMode:"), unsafe.Pointer(mode))
+	return rv
+}
+func (c CLPCUserClient) GetDeviceThermalMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("getDeviceThermalMode:"), unsafe.Pointer(mode))
+	return rv
+}
+func (c CLPCUserClient) IsInAssistantMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInAssistantMode:"), unsafe.Pointer(mode))
+	return rv
+}
+func (c CLPCUserClient) IsInCameraMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInCameraMode:"), unsafe.Pointer(mode))
+	return rv
+}
 func (c CLPCUserClient) IsInContextualPowerMode(mode *objc.ID) uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isInContextualPowerMode:"), unsafe.Pointer(mode))
 	return rv
@@ -198,11 +238,34 @@ func (c CLPCUserClient) ReportingObfuscationData(data *objc.ID) objectivec.IObje
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("reportingObfuscationData:"), unsafe.Pointer(data))
 	return objectivec.Object{ID: rv}
 }
+func (c CLPCUserClient) SetAssistantModeOptionsError(mode bool, options uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setAssistantMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("setAssistantMode:options:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (c CLPCUserClient) SetCameraModeOptionsError(mode bool, options uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setCameraMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("setCameraMode:options:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
 func (c CLPCUserClient) SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setContextualPowerMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -211,11 +274,34 @@ func (c CLPCUserClient) SetContextualPowerModeOptionsError(mode bool, options ui
 	return rv, nil
 
 }
+func (c CLPCUserClient) SetDeviceOrientationModeError(mode uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setDeviceOrientationMode:error:"), mode, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("setDeviceOrientationMode:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (c CLPCUserClient) SetDeviceThermalModeError(mode uint64) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setDeviceThermalMode:error:"), mode, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("setDeviceThermalMode:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
 func (c CLPCUserClient) SetDockModeOptionsError(mode bool, options uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setDockMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -228,7 +314,6 @@ func (c CLPCUserClient) SetGameModeOptionsError(mode bool, options uint64) (bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setGameMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -241,7 +326,6 @@ func (c CLPCUserClient) SetGameModeOnProcessTargetProcessOptionsError(process bo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setGameModeOnProcess:targetProcess:options:error:"), process, process2, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -254,7 +338,6 @@ func (c CLPCUserClient) SetHotInPocketModeOptionsError(mode bool, options uint64
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setHotInPocketMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -267,7 +350,6 @@ func (c CLPCUserClient) SetIntelligentBatteryLifeModeOptionsError(mode bool, opt
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setIntelligentBatteryLifeMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -280,7 +362,6 @@ func (c CLPCUserClient) SetLowPowerModeOptionsError(mode bool, options uint64) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setLowPowerMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -293,7 +374,6 @@ func (c CLPCUserClient) SetPowerTargetToTargetWattsWithReasonCodeError(target ui
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setPowerTarget:toTargetWatts:withReasonCode:error:"), target, watts, code, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -306,7 +386,6 @@ func (c CLPCUserClient) SetSustainableModeOptionsError(mode bool, options uint64
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setSustainableMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -319,7 +398,6 @@ func (c CLPCUserClient) SetTaskingModeOptionsError(mode bool, options uint64) (b
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setTaskingMode:options:error:"), mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -332,7 +410,6 @@ func (c CLPCUserClient) SetWorkloadPowerBudgetOptionsError(budget float32, optio
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setWorkloadPowerBudget:options:error:"), budget, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

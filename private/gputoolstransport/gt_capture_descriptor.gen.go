@@ -45,6 +45,8 @@ func (gc GTCaptureDescriptorClass) Alloc() GTCaptureDescriptor {
 
 // # Methods
 //
+//   - [GTCaptureDescriptor.CountMetalFXHistory]
+//   - [GTCaptureDescriptor.SetCountMetalFXHistory]
 //   - [GTCaptureDescriptor.IgnoreUnusedResources]
 //   - [GTCaptureDescriptor.SetIgnoreUnusedResources]
 //   - [GTCaptureDescriptor.IncludeBacktrace]
@@ -79,6 +81,8 @@ var _ IGTCaptureDescriptor = GTCaptureDescriptor{}
 //
 // # Methods
 //
+//   - [IGTCaptureDescriptor.CountMetalFXHistory]
+//   - [IGTCaptureDescriptor.SetCountMetalFXHistory]
 //   - [IGTCaptureDescriptor.IgnoreUnusedResources]
 //   - [IGTCaptureDescriptor.SetIgnoreUnusedResources]
 //   - [IGTCaptureDescriptor.IncludeBacktrace]
@@ -102,6 +106,8 @@ type IGTCaptureDescriptor interface {
 
 	// Topic: Methods
 
+	CountMetalFXHistory() uint64
+	SetCountMetalFXHistory(value uint64)
 	IgnoreUnusedResources() bool
 	SetIgnoreUnusedResources(value bool)
 	IncludeBacktrace() bool
@@ -161,6 +167,13 @@ func NewGTCaptureDescriptorWithRequestID(id uint64) GTCaptureDescriptor {
 	return GTCaptureDescriptorFromID(rv)
 }
 
+func (g GTCaptureDescriptor) CountMetalFXHistory() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("countMetalFXHistory"))
+	return rv
+}
+func (g GTCaptureDescriptor) SetCountMetalFXHistory(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCountMetalFXHistory:"), value)
+}
 func (g GTCaptureDescriptor) IgnoreUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("ignoreUnusedResources"))
 	return rv

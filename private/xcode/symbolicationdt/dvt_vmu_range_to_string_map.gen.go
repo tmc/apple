@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -137,6 +138,10 @@ func NewDvtVMURangeToStringMap() DvtVMURangeToStringMap {
 
 func NewDvtVMURangeToStringMapWithCoder(coder objectivec.IObject) DvtVMURangeToStringMap {
 	instance := getDvtVMURangeToStringMapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMURangeToStringMap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMURangeToStringMapFromID(rv)
 }
@@ -149,11 +154,13 @@ func (d DvtVMURangeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMURangeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
-	_block0, _ := NewVoidBlock(strings)
+	_block0, _cleanup0 := NewVoidBlock(strings)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
 }
 func (d DvtVMURangeToStringMap) EnumerateRanges(ranges VoidHandler) {
-	_block0, _ := NewVoidBlock(ranges)
+	_block0, _cleanup0 := NewVoidBlock(ranges)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateRanges:"), _block0)
 }
 func (d DvtVMURangeToStringMap) IndexForStringInsertIfMissing(string_ objectivec.IObject, missing bool) uint32 {
@@ -202,29 +209,21 @@ func (_DvtVMURangeToStringMapClass DvtVMURangeToStringMapClass) SupportsSecureCo
 // EnumerateHexAddressesInStringsSync is a synchronous wrapper around [DvtVMURangeToStringMap.EnumerateHexAddressesInStrings].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMURangeToStringMap) EnumerateHexAddressesInStringsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateHexAddressesInStrings(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateRangesSync is a synchronous wrapper around [DvtVMURangeToStringMap.EnumerateRanges].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMURangeToStringMap) EnumerateRangesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateRanges(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

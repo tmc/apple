@@ -339,8 +339,12 @@ func NewNSData() NSData {
 	return rv
 }
 
-// Deprecated: use NewNSData instead.
-var NewData = NewNSData
+// Deprecated: Use [NewNSData] instead.
+//
+//go:fix inline
+func NewData() NSData {
+	return NewNSData()
+}
 
 // Initializes a data object with the given Base64 encoded data.
 //
@@ -370,8 +374,12 @@ func NewNSDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBas
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithBase64EncodedDataOptions instead.
-var NewDataWithBase64EncodedDataOptions = NewNSDataWithBase64EncodedDataOptions
+// Deprecated: Use [NewNSDataWithBase64EncodedDataOptions] instead.
+//
+//go:fix inline
+func NewDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSData {
+	return NewNSDataWithBase64EncodedDataOptions(base64Data, options)
+}
 
 // Initializes a data object with the given Base64 encoded string.
 //
@@ -401,8 +409,12 @@ func NewNSDataWithBase64EncodedStringOptions(base64String string, options NSData
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithBase64EncodedStringOptions instead.
-var NewDataWithBase64EncodedStringOptions = NewNSDataWithBase64EncodedStringOptions
+// Deprecated: Use [NewNSDataWithBase64EncodedStringOptions] instead.
+//
+//go:fix inline
+func NewDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSData {
+	return NewNSDataWithBase64EncodedStringOptions(base64String, options)
+}
 
 // Initializes a data object initialized with the given Base64 encoded string.
 //
@@ -428,8 +440,12 @@ func NewNSDataWithBase64Encoding(base64String string) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithBase64Encoding instead.
-var NewDataWithBase64Encoding = NewNSDataWithBase64Encoding
+// Deprecated: Use [NewNSDataWithBase64Encoding] instead.
+//
+//go:fix inline
+func NewDataWithBase64Encoding(base64String string) NSData {
+	return NewNSDataWithBase64Encoding(base64String)
+}
 
 // Initializes a data object filled with a given number of bytes copied from a
 // given buffer.
@@ -447,8 +463,12 @@ func NewNSDataWithBytesLength(bytes []byte) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithBytesLength instead.
-var NewDataWithBytesLength = NewNSDataWithBytesLength
+// Deprecated: Use [NewNSDataWithBytesLength] instead.
+//
+//go:fix inline
+func NewDataWithBytesLength(bytes []byte) NSData {
+	return NewNSDataWithBytesLength(bytes)
+}
 
 // Initializes a data object filled with a given number of bytes of data from
 // a given buffer.
@@ -478,8 +498,12 @@ func NewNSDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithBytesNoCopyLength instead.
-var NewDataWithBytesNoCopyLength = NewNSDataWithBytesNoCopyLength
+// Deprecated: Use [NewNSDataWithBytesNoCopyLength] instead.
+//
+//go:fix inline
+func NewDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSData {
+	return NewNSDataWithBytesNoCopyLength(bytes, length)
+}
 
 // Initializes a newly allocated data object by adding the given number of
 // bytes from the given buffer.
@@ -500,8 +524,12 @@ func NewNSDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uin
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithBytesNoCopyLengthFreeWhenDone instead.
-var NewDataWithBytesNoCopyLengthFreeWhenDone = NewNSDataWithBytesNoCopyLengthFreeWhenDone
+// Deprecated: Use [NewNSDataWithBytesNoCopyLengthFreeWhenDone] instead.
+//
+//go:fix inline
+func NewDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSData {
+	return NewNSDataWithBytesNoCopyLengthFreeWhenDone(bytes, length, b)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)
 func NewNSDataWithCoder(coder INSCoder) NSData {
@@ -510,8 +538,12 @@ func NewNSDataWithCoder(coder INSCoder) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithCoder instead.
-var NewDataWithCoder = NewNSDataWithCoder
+// Deprecated: Use [NewNSDataWithCoder] instead.
+//
+//go:fix inline
+func NewDataWithCoder(coder INSCoder) NSData {
+	return NewNSDataWithCoder(coder)
+}
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -534,8 +566,12 @@ func NewNSDataWithContentsOfFile(path string) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithContentsOfFile instead.
-var NewDataWithContentsOfFile = NewNSDataWithContentsOfFile
+// Deprecated: Use [NewNSDataWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfFile(path string) NSData {
+	return NewNSDataWithContentsOfFile(path)
+}
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -559,7 +595,6 @@ func NewNSDataWithContentsOfFileOptionsError(path string, readOptionsMask NSData
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:options:error:"), objc.String(path), readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -568,8 +603,12 @@ func NewNSDataWithContentsOfFileOptionsError(path string, readOptionsMask NSData
 	return NSDataFromID(rv), nil
 }
 
-// Deprecated: use NewNSDataWithContentsOfFileOptionsError instead.
-var NewDataWithContentsOfFileOptionsError = NewNSDataWithContentsOfFileOptionsError
+// Deprecated: Use [NewNSDataWithContentsOfFileOptionsError] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSData, error) {
+	return NewNSDataWithContentsOfFileOptionsError(path, readOptionsMask)
+}
 
 // Initializes a data object with the contents of the mapped file specified by
 // a given path.
@@ -588,8 +627,12 @@ func NewNSDataWithContentsOfMappedFile(path string) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithContentsOfMappedFile instead.
-var NewDataWithContentsOfMappedFile = NewNSDataWithContentsOfMappedFile
+// Deprecated: Use [NewNSDataWithContentsOfMappedFile] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfMappedFile(path string) NSData {
+	return NewNSDataWithContentsOfMappedFile(path)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:)
 func NewNSDataWithContentsOfURL(url INSURL) NSData {
@@ -598,8 +641,12 @@ func NewNSDataWithContentsOfURL(url INSURL) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithContentsOfURL instead.
-var NewDataWithContentsOfURL = NewNSDataWithContentsOfURL
+// Deprecated: Use [NewNSDataWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfURL(url INSURL) NSData {
+	return NewNSDataWithContentsOfURL(url)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:options:)
 func NewNSDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSData, error) {
@@ -607,7 +654,6 @@ func NewNSDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataRe
 	instance := getNSDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -616,8 +662,12 @@ func NewNSDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataRe
 	return NSDataFromID(rv), nil
 }
 
-// Deprecated: use NewNSDataWithContentsOfURLOptionsError instead.
-var NewDataWithContentsOfURLOptionsError = NewNSDataWithContentsOfURLOptionsError
+// Deprecated: Use [NewNSDataWithContentsOfURLOptionsError] instead.
+//
+//go:fix inline
+func NewDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSData, error) {
+	return NewNSDataWithContentsOfURLOptionsError(url, readOptionsMask)
+}
 
 // Initializes a data object with the contents of another data object.
 //
@@ -634,8 +684,12 @@ func NewNSDataWithData(data INSData) NSData {
 	return NSDataFromID(rv)
 }
 
-// Deprecated: use NewNSDataWithData instead.
-var NewDataWithData = NewNSDataWithData
+// Deprecated: Use [NewNSDataWithData] instead.
+//
+//go:fix inline
+func NewDataWithData(data INSData) NSData {
+	return NewNSDataWithData(data)
+}
 
 // Initializes a data object filled with a given number of bytes copied from a
 // given buffer.
@@ -792,7 +846,6 @@ func (d NSData) InitWithContentsOfFileOptionsError(path string, readOptionsMask 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithContentsOfFile:options:error:"), objc.String(path), readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -852,7 +905,6 @@ func (d NSData) WriteToFileOptionsError(path string, writeOptionsMask NSDataWrit
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("writeToFile:options:error:"), objc.String(path), writeOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -923,7 +975,6 @@ func (d NSData) WriteToURLOptionsError(url INSURL, writeOptionsMask NSDataWritin
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("writeToURL:options:error:"), url, writeOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1211,7 +1262,6 @@ func (d NSData) CompressedDataUsingAlgorithmError(algorithm NSDataCompressionAlg
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("compressedDataUsingAlgorithm:error:"), algorithm, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -1243,7 +1293,6 @@ func (d NSData) DecompressedDataUsingAlgorithmError(algorithm NSDataCompressionA
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("decompressedDataUsingAlgorithm:error:"), algorithm, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -1261,7 +1310,6 @@ func (d NSData) InitWithContentsOfURLOptionsError(url INSURL, readOptionsMask NS
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -1396,7 +1444,6 @@ func (_NSDataClass NSDataClass) DataWithContentsOfFileOptionsError(path string, 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSDataClass.class), objc.Sel("dataWithContentsOfFile:options:error:"), objc.String(path), readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -1414,7 +1461,6 @@ func (_NSDataClass NSDataClass) DataWithContentsOfURLOptionsError(url INSURL, re
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSDataClass.class), objc.Sel("dataWithContentsOfURL:options:error:"), url, readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil

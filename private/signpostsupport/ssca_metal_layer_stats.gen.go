@@ -46,10 +46,10 @@ func (sc SSCAMetalLayerStatsClass) Alloc() SSCAMetalLayerStats {
 
 // # Methods
 //
-//   - [SSCAMetalLayerStats._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate]
+//   - [SSCAMetalLayerStats._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate]
 //   - [SSCAMetalLayerStats._dropOverallIntervals]
 //   - [SSCAMetalLayerStats._initEmpty]
-//   - [SSCAMetalLayerStats._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation]
+//   - [SSCAMetalLayerStats._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats]
 //   - [SSCAMetalLayerStats.AccumulateFinishedInFlightStats]
 //   - [SSCAMetalLayerStats.AccumulateNewStats]
 //   - [SSCAMetalLayerStats.ActiveSeconds]
@@ -78,6 +78,10 @@ func (sc SSCAMetalLayerStatsClass) Alloc() SSCAMetalLayerStats {
 //   - [SSCAMetalLayerStats.PresentedFrameStats]
 //   - [SSCAMetalLayerStats.PresentedFrameStatsAggregation]
 //   - [SSCAMetalLayerStats.SetPresentedFrameStatsAggregation]
+//   - [SSCAMetalLayerStats.PresentedGPTkStatsAggregation]
+//   - [SSCAMetalLayerStats.SetPresentedGPTkStatsAggregation]
+//   - [SSCAMetalLayerStats.ShaderCompilerStats]
+//   - [SSCAMetalLayerStats.SetShaderCompilerStats]
 //   - [SSCAMetalLayerStats.SkippedFrameStats]
 //   - [SSCAMetalLayerStats.SkippedFrameStatsAggregation]
 //   - [SSCAMetalLayerStats.SetSkippedFrameStatsAggregation]
@@ -111,10 +115,10 @@ var _ ISSCAMetalLayerStats = SSCAMetalLayerStats{}
 //
 // # Methods
 //
-//   - [ISSCAMetalLayerStats._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate]
+//   - [ISSCAMetalLayerStats._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate]
 //   - [ISSCAMetalLayerStats._dropOverallIntervals]
 //   - [ISSCAMetalLayerStats._initEmpty]
-//   - [ISSCAMetalLayerStats._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation]
+//   - [ISSCAMetalLayerStats._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats]
 //   - [ISSCAMetalLayerStats.AccumulateFinishedInFlightStats]
 //   - [ISSCAMetalLayerStats.AccumulateNewStats]
 //   - [ISSCAMetalLayerStats.ActiveSeconds]
@@ -143,6 +147,10 @@ var _ ISSCAMetalLayerStats = SSCAMetalLayerStats{}
 //   - [ISSCAMetalLayerStats.PresentedFrameStats]
 //   - [ISSCAMetalLayerStats.PresentedFrameStatsAggregation]
 //   - [ISSCAMetalLayerStats.SetPresentedFrameStatsAggregation]
+//   - [ISSCAMetalLayerStats.PresentedGPTkStatsAggregation]
+//   - [ISSCAMetalLayerStats.SetPresentedGPTkStatsAggregation]
+//   - [ISSCAMetalLayerStats.ShaderCompilerStats]
+//   - [ISSCAMetalLayerStats.SetShaderCompilerStats]
 //   - [ISSCAMetalLayerStats.SkippedFrameStats]
 //   - [ISSCAMetalLayerStats.SkippedFrameStatsAggregation]
 //   - [ISSCAMetalLayerStats.SetSkippedFrameStatsAggregation]
@@ -165,10 +173,10 @@ type ISSCAMetalLayerStats interface {
 
 	// Topic: Methods
 
-	_accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject
+	_accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject, stats objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject
 	_dropOverallIntervals()
 	_initEmpty(empty float64) objectivec.IObject
-	_updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject)
+	_updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject, aggregation5 objectivec.IObject, stats objectivec.IObject)
 	AccumulateFinishedInFlightStats(stats objectivec.IObject) objectivec.IObject
 	AccumulateNewStats(stats objectivec.IObject) objectivec.IObject
 	ActiveSeconds() float64
@@ -197,6 +205,10 @@ type ISSCAMetalLayerStats interface {
 	PresentedFrameStats() ISSCAMetalLayerFrameStats
 	PresentedFrameStatsAggregation() ISignpostAggregation
 	SetPresentedFrameStatsAggregation(value ISignpostAggregation)
+	PresentedGPTkStatsAggregation() ISignpostAggregation
+	SetPresentedGPTkStatsAggregation(value ISignpostAggregation)
+	ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler
+	SetShaderCompilerStats(value ISSCAMetalLayerFrameStatsShaderCompiler)
 	SkippedFrameStats() ISSCAMetalLayerFrameStats
 	SkippedFrameStatsAggregation() ISignpostAggregation
 	SetSkippedFrameStatsAggregation(value ISignpostAggregation)
@@ -245,23 +257,23 @@ func NewSSCAMetalLayerStatsWithInFlightStats(stats objectivec.IObject) SSCAMetal
 	return SSCAMetalLayerStatsFromID(rv)
 }
 
-func (s SSCAMetalLayerStats) _accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"), aggregations, aggregation, aggregation2, aggregation3, mct, mct2, date, date2)
+func (s SSCAMetalLayerStats) _accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject, stats objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"), aggregations, aggregation, aggregation2, aggregation3, aggregation4, stats, mct, mct2, date, date2)
 	return objectivec.Object{ID: rv}
 }
 
-// AccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate is an exported wrapper for the private method _accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate.
-func (s SSCAMetalLayerStats) AccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"}
+// AccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate is an exported wrapper for the private method _accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate.
+func (s SSCAMetalLayerStats) AccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations objectivec.IObject, aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject, stats objectivec.IObject, mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"}
 		return nil, err
 	}
-	return s._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations, aggregation, aggregation2, aggregation3, mct, mct2, date, date2), nil
+	return s._accumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate(aggregations, aggregation, aggregation2, aggregation3, aggregation4, stats, mct, mct2, date, date2), nil
 }
 
-// CanAccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate reports whether the receiver responds to the private selector _accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:.
-func (s SSCAMetalLayerStats) CanAccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"))
+// CanAccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate reports whether the receiver responds to the private selector _accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:.
+func (s SSCAMetalLayerStats) CanAccumulateNewAggregationsSkippedFrameStatsAggregationLateClientPresentStatsAggregationLatePresentOnGlassStatsAggregationPresentedGPTkStatsAggregationShaderCompilerStatsIntervalBeginMCTIntervalEndMCTIntervalBeginDateIntervalEndDate() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_accumulateNewAggregations:skippedFrameStatsAggregation:lateClientPresentStatsAggregation:latePresentOnGlassStatsAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:intervalBeginMCT:intervalEndMCT:intervalBeginDate:intervalEndDate:"))
 }
 func (s SSCAMetalLayerStats) _dropOverallIntervals() {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_dropOverallIntervals"))
@@ -299,23 +311,23 @@ func (s SSCAMetalLayerStats) InitEmpty(empty float64) (objectivec.IObject, error
 func (s SSCAMetalLayerStats) CanInitEmpty() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initEmpty:"))
 }
-func (s SSCAMetalLayerStats) _updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject) {
-	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:"), aggregation, aggregation2, aggregation3, aggregation4)
+func (s SSCAMetalLayerStats) _updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject, aggregation5 objectivec.IObject, stats objectivec.IObject) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:"), aggregation, aggregation2, aggregation3, aggregation4, aggregation5, stats)
 }
 
-// UpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation is an exported wrapper for the private method _updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation.
-func (s SSCAMetalLayerStats) UpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject) error {
-	if !objc.RespondsToSelector(s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:"}
+// UpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats is an exported wrapper for the private method _updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats.
+func (s SSCAMetalLayerStats) UpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats(aggregation objectivec.IObject, aggregation2 objectivec.IObject, aggregation3 objectivec.IObject, aggregation4 objectivec.IObject, aggregation5 objectivec.IObject, stats objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:"}
 		return err
 	}
-	s._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation(aggregation, aggregation2, aggregation3, aggregation4)
+	s._updateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats(aggregation, aggregation2, aggregation3, aggregation4, aggregation5, stats)
 	return nil
 }
 
-// CanUpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation reports whether the receiver responds to the private selector _updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:.
-func (s SSCAMetalLayerStats) CanUpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregation() bool {
-	return objc.RespondsToSelector(s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:"))
+// CanUpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats reports whether the receiver responds to the private selector _updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:.
+func (s SSCAMetalLayerStats) CanUpdateStatsWithPresentedFrameStatsAggregationSkippedAggregationLateClientPresentAggregationLateOnGlassPresentAggregationPresentedGPTkStatsAggregationShaderCompilerStats() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_updateStatsWithPresentedFrameStatsAggregation:skippedAggregation:lateClientPresentAggregation:lateOnGlassPresentAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:"))
 }
 func (s SSCAMetalLayerStats) AccumulateFinishedInFlightStats(stats objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("accumulateFinishedInFlightStats:"), stats)
@@ -457,6 +469,20 @@ func (s SSCAMetalLayerStats) PresentedFrameStatsAggregation() ISignpostAggregati
 }
 func (s SSCAMetalLayerStats) SetPresentedFrameStatsAggregation(value ISignpostAggregation) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPresentedFrameStatsAggregation:"), value)
+}
+func (s SSCAMetalLayerStats) PresentedGPTkStatsAggregation() ISignpostAggregation {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("presentedGPTkStatsAggregation"))
+	return SignpostAggregationFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SetPresentedGPTkStatsAggregation(value ISignpostAggregation) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setPresentedGPTkStatsAggregation:"), value)
+}
+func (s SSCAMetalLayerStats) ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("shaderCompilerStats"))
+	return SSCAMetalLayerFrameStatsShaderCompilerFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerStats) SetShaderCompilerStats(value ISSCAMetalLayerFrameStatsShaderCompiler) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setShaderCompilerStats:"), value)
 }
 func (s SSCAMetalLayerStats) SkippedFrameStats() ISSCAMetalLayerFrameStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("skippedFrameStats"))

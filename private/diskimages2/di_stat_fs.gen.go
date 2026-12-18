@@ -131,7 +131,6 @@ func NewDIStatFSWithFileDescriptorError(descriptor int32) (DIStatFS, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIStatFS{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -154,7 +153,6 @@ func (d DIStatFS) InitWithFileDescriptorError(descriptor int32) (DIStatFS, error
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithFileDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIStatFS{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIStatFSFromID(rv), nil

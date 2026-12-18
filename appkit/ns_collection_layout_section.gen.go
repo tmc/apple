@@ -195,8 +195,12 @@ func NewNSCollectionLayoutSection() NSCollectionLayoutSection {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutSection instead.
-var NewCollectionLayoutSection = NewNSCollectionLayoutSection
+// Deprecated: Use [NewNSCollectionLayoutSection] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSection() NSCollectionLayoutSection {
+	return NewNSCollectionLayoutSection()
+}
 
 // Creates a section containing the specified group.
 //
@@ -206,8 +210,12 @@ func NewNSCollectionLayoutSectionWithGroup(group INSCollectionLayoutGroup) NSCol
 	return NSCollectionLayoutSectionFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutSectionWithGroup instead.
-var NewCollectionLayoutSectionWithGroup = NewNSCollectionLayoutSectionWithGroup
+// Deprecated: Use [NewNSCollectionLayoutSectionWithGroup] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSectionWithGroup(group INSCollectionLayoutGroup) NSCollectionLayoutSection {
+	return NewNSCollectionLayoutSectionWithGroup(group)
+}
 
 // The section’s scrolling behavior in relation to the main layout axis.
 //

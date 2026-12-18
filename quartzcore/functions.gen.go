@@ -99,6 +99,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the QuartzCore C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the QuartzCore C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the QuartzCore symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -142,61 +156,11 @@ func TryCACurrentMediaTime() (corefoundation.CFTimeInterval, error) {
 // It panics if CACurrentMediaTime is unavailable at run time;
 // use [TryCACurrentMediaTime] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CACurrentMediaTime()
 func CACurrentMediaTime() corefoundation.CFTimeInterval {
 	result, callErr := TryCACurrentMediaTime()
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cAFrameRateRangeIsEqualToRange func(range_ CAFrameRateRange, other CAFrameRateRange) bool
-var _cAFrameRateRangeIsEqualToRangeErr error
-
-// TryCAFrameRateRangeIsEqualToRange is like [CAFrameRateRangeIsEqualToRange] but returns an error
-// instead of panicking if CAFrameRateRangeIsEqualToRange is unavailable at run time.
-func TryCAFrameRateRangeIsEqualToRange(range_ CAFrameRateRange, other CAFrameRateRange) (bool, error) {
-	if _cAFrameRateRangeIsEqualToRange == nil {
-		return false, symbolCallError("CAFrameRateRangeIsEqualToRange", "12.0", _cAFrameRateRangeIsEqualToRangeErr)
-	}
-	return _cAFrameRateRangeIsEqualToRange(range_, other), nil
-}
-
-// CAFrameRateRangeIsEqualToRange.
-//
-// It panics if CAFrameRateRangeIsEqualToRange is unavailable at run time;
-// use [TryCAFrameRateRangeIsEqualToRange] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/QuartzCore/CAFrameRateRangeIsEqualToRange
-func CAFrameRateRangeIsEqualToRange(range_ CAFrameRateRange, other CAFrameRateRange) bool {
-	result, callErr := TryCAFrameRateRangeIsEqualToRange(range_, other)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cAFrameRateRangeMake func(minimum float32, maximum float32, preferred float32) CAFrameRateRange
-var _cAFrameRateRangeMakeErr error
-
-// TryCAFrameRateRangeMake is like [CAFrameRateRangeMake] but returns an error
-// instead of panicking if CAFrameRateRangeMake is unavailable at run time.
-func TryCAFrameRateRangeMake(minimum float32, maximum float32, preferred float32) (CAFrameRateRange, error) {
-	if _cAFrameRateRangeMake == nil {
-		return CAFrameRateRange{}, symbolCallError("CAFrameRateRangeMake", "12.0", _cAFrameRateRangeMakeErr)
-	}
-	return _cAFrameRateRangeMake(minimum, maximum, preferred), nil
-}
-
-// CAFrameRateRangeMake.
-//
-// It panics if CAFrameRateRangeMake is unavailable at run time;
-// use [TryCAFrameRateRangeMake] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/QuartzCore/CAFrameRateRangeMake
-func CAFrameRateRangeMake(minimum float32, maximum float32, preferred float32) CAFrameRateRange {
-	result, callErr := TryCAFrameRateRangeMake(minimum, maximum, preferred)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -219,6 +183,8 @@ func TryCATransform3DConcat(a CATransform3D, b CATransform3D) (CATransform3D, er
 //
 // It panics if CATransform3DConcat is unavailable at run time;
 // use [TryCATransform3DConcat] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DConcat(_:_:)
 func CATransform3DConcat(a CATransform3D, b CATransform3D) CATransform3D {
@@ -246,6 +212,8 @@ func TryCATransform3DEqualToTransform(a CATransform3D, b CATransform3D) (bool, e
 // It panics if CATransform3DEqualToTransform is unavailable at run time;
 // use [TryCATransform3DEqualToTransform] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DEqualToTransform(_:_:)
 func CATransform3DEqualToTransform(a CATransform3D, b CATransform3D) bool {
 	result, callErr := TryCATransform3DEqualToTransform(a, b)
@@ -271,6 +239,8 @@ func TryCATransform3DGetAffineTransform(t CATransform3D) (corefoundation.CGAffin
 //
 // It panics if CATransform3DGetAffineTransform is unavailable at run time;
 // use [TryCATransform3DGetAffineTransform] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DGetAffineTransform(_:)
 func CATransform3DGetAffineTransform(t CATransform3D) corefoundation.CGAffineTransform {
@@ -298,6 +268,8 @@ func TryCATransform3DInvert(t CATransform3D) (CATransform3D, error) {
 // It panics if CATransform3DInvert is unavailable at run time;
 // use [TryCATransform3DInvert] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DInvert(_:)
 func CATransform3DInvert(t CATransform3D) CATransform3D {
 	result, callErr := TryCATransform3DInvert(t)
@@ -323,6 +295,8 @@ func TryCATransform3DIsAffine(t CATransform3D) (bool, error) {
 //
 // It panics if CATransform3DIsAffine is unavailable at run time;
 // use [TryCATransform3DIsAffine] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DIsAffine(_:)
 func CATransform3DIsAffine(t CATransform3D) bool {
@@ -350,6 +324,8 @@ func TryCATransform3DIsIdentity(t CATransform3D) (bool, error) {
 // It panics if CATransform3DIsIdentity is unavailable at run time;
 // use [TryCATransform3DIsIdentity] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DIsIdentity(_:)
 func CATransform3DIsIdentity(t CATransform3D) bool {
 	result, callErr := TryCATransform3DIsIdentity(t)
@@ -375,6 +351,8 @@ func TryCATransform3DMakeAffineTransform(m corefoundation.CGAffineTransform) (CA
 //
 // It panics if CATransform3DMakeAffineTransform is unavailable at run time;
 // use [TryCATransform3DMakeAffineTransform] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DMakeAffineTransform(_:)
 func CATransform3DMakeAffineTransform(m corefoundation.CGAffineTransform) CATransform3D {
@@ -402,6 +380,8 @@ func TryCATransform3DMakeRotation(angle float64, x float64, y float64, z float64
 // It panics if CATransform3DMakeRotation is unavailable at run time;
 // use [TryCATransform3DMakeRotation] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DMakeRotation(_:_:_:_:)
 func CATransform3DMakeRotation(angle float64, x float64, y float64, z float64) CATransform3D {
 	result, callErr := TryCATransform3DMakeRotation(angle, x, y, z)
@@ -427,6 +407,8 @@ func TryCATransform3DMakeScale(sx float64, sy float64, sz float64) (CATransform3
 //
 // It panics if CATransform3DMakeScale is unavailable at run time;
 // use [TryCATransform3DMakeScale] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DMakeScale(_:_:_:)
 func CATransform3DMakeScale(sx float64, sy float64, sz float64) CATransform3D {
@@ -454,6 +436,8 @@ func TryCATransform3DMakeTranslation(tx float64, ty float64, tz float64) (CATran
 // It panics if CATransform3DMakeTranslation is unavailable at run time;
 // use [TryCATransform3DMakeTranslation] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DMakeTranslation(_:_:_:)
 func CATransform3DMakeTranslation(tx float64, ty float64, tz float64) CATransform3D {
 	result, callErr := TryCATransform3DMakeTranslation(tx, ty, tz)
@@ -479,6 +463,8 @@ func TryCATransform3DRotate(t CATransform3D, angle float64, x float64, y float64
 //
 // It panics if CATransform3DRotate is unavailable at run time;
 // use [TryCATransform3DRotate] to get an error instead.
+//
+// Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DRotate(_:_:_:_:_:)
 func CATransform3DRotate(t CATransform3D, angle float64, x float64, y float64, z float64) CATransform3D {
@@ -506,6 +492,8 @@ func TryCATransform3DScale(t CATransform3D, sx float64, sy float64, sz float64) 
 // It panics if CATransform3DScale is unavailable at run time;
 // use [TryCATransform3DScale] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DScale(_:_:_:_:)
 func CATransform3DScale(t CATransform3D, sx float64, sy float64, sz float64) CATransform3D {
 	result, callErr := TryCATransform3DScale(t, sx, sy, sz)
@@ -532,6 +520,8 @@ func TryCATransform3DTranslate(t CATransform3D, tx float64, ty float64, tz float
 // It panics if CATransform3DTranslate is unavailable at run time;
 // use [TryCATransform3DTranslate] to get an error instead.
 //
+// Introduced in macOS 10.5.
+//
 // See: https://developer.apple.com/documentation/QuartzCore/CATransform3DTranslate(_:_:_:_:)
 func CATransform3DTranslate(t CATransform3D, tx float64, ty float64, tz float64) CATransform3D {
 	result, callErr := TryCATransform3DTranslate(t, tx, ty, tz)
@@ -546,8 +536,6 @@ func init() {
 		return
 	}
 	registerFunc(&_cACurrentMediaTime, &_cACurrentMediaTimeErr, frameworkHandle, "CACurrentMediaTime", "10.5")
-	registerFunc(&_cAFrameRateRangeIsEqualToRange, &_cAFrameRateRangeIsEqualToRangeErr, frameworkHandle, "CAFrameRateRangeIsEqualToRange", "12.0")
-	registerFunc(&_cAFrameRateRangeMake, &_cAFrameRateRangeMakeErr, frameworkHandle, "CAFrameRateRangeMake", "12.0")
 	registerFunc(&_cATransform3DConcat, &_cATransform3DConcatErr, frameworkHandle, "CATransform3DConcat", "10.5")
 	registerFunc(&_cATransform3DEqualToTransform, &_cATransform3DEqualToTransformErr, frameworkHandle, "CATransform3DEqualToTransform", "10.5")
 	registerFunc(&_cATransform3DGetAffineTransform, &_cATransform3DGetAffineTransformErr, frameworkHandle, "CATransform3DGetAffineTransform", "10.5")

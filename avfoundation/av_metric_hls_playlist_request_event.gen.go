@@ -106,8 +106,12 @@ func NewAVMetricHLSPlaylistRequestEvent() AVMetricHLSPlaylistRequestEvent {
 	return rv
 }
 
-// Deprecated: use NewAVMetricHLSPlaylistRequestEvent instead.
-var NewMetricHLSPlaylistRequestEvent = NewAVMetricHLSPlaylistRequestEvent
+// Deprecated: Use [NewAVMetricHLSPlaylistRequestEvent] instead.
+//
+//go:fix inline
+func NewMetricHLSPlaylistRequestEvent() AVMetricHLSPlaylistRequestEvent {
+	return NewAVMetricHLSPlaylistRequestEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricHLSPlaylistRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSPlaylistRequestEvent {
@@ -116,8 +120,12 @@ func NewAVMetricHLSPlaylistRequestEventWithCoder(coder foundation.INSCoder) AVMe
 	return AVMetricHLSPlaylistRequestEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricHLSPlaylistRequestEventWithCoder instead.
-var NewMetricHLSPlaylistRequestEventWithCoder = NewAVMetricHLSPlaylistRequestEventWithCoder
+// Deprecated: Use [NewAVMetricHLSPlaylistRequestEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricHLSPlaylistRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSPlaylistRequestEvent {
+	return NewAVMetricHLSPlaylistRequestEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSPlaylistRequestEvent/isMultivariantPlaylist
 func (m AVMetricHLSPlaylistRequestEvent) IsMultivariantPlaylist() bool {

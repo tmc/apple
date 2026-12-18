@@ -109,8 +109,12 @@ func NewAVDelegatingPlaybackCoordinatorBufferingCommand() AVDelegatingPlaybackCo
 	return rv
 }
 
-// Deprecated: use NewAVDelegatingPlaybackCoordinatorBufferingCommand instead.
-var NewDelegatingPlaybackCoordinatorBufferingCommand = NewAVDelegatingPlaybackCoordinatorBufferingCommand
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorBufferingCommand] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinatorBufferingCommand() AVDelegatingPlaybackCoordinatorBufferingCommand {
+	return NewAVDelegatingPlaybackCoordinatorBufferingCommand()
+}
 
 // The rate at which the coordinator expects the current item to play.
 //

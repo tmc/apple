@@ -252,8 +252,12 @@ func NewNSHashTable() NSHashTable {
 	return rv
 }
 
-// Deprecated: use NewNSHashTable instead.
-var NewHashTable = NewNSHashTable
+// Deprecated: Use [NewNSHashTable] instead.
+//
+//go:fix inline
+func NewHashTable() NSHashTable {
+	return NewNSHashTable()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSHashTable/init(coder:)
 func NewNSHashTableWithCoder(coder INSCoder) NSHashTable {
@@ -262,8 +266,12 @@ func NewNSHashTableWithCoder(coder INSCoder) NSHashTable {
 	return NSHashTableFromID(rv)
 }
 
-// Deprecated: use NewNSHashTableWithCoder instead.
-var NewHashTableWithCoder = NewNSHashTableWithCoder
+// Deprecated: Use [NewNSHashTableWithCoder] instead.
+//
+//go:fix inline
+func NewHashTableWithCoder(coder INSCoder) NSHashTable {
+	return NewNSHashTableWithCoder(coder)
+}
 
 // Returns a hash table initialized with the given attributes.
 //
@@ -284,8 +292,12 @@ func NewNSHashTableWithOptionsCapacity(options NSPointerFunctionsOptions, initia
 	return NSHashTableFromID(rv)
 }
 
-// Deprecated: use NewNSHashTableWithOptionsCapacity instead.
-var NewHashTableWithOptionsCapacity = NewNSHashTableWithOptionsCapacity
+// Deprecated: Use [NewNSHashTableWithOptionsCapacity] instead.
+//
+//go:fix inline
+func NewHashTableWithOptionsCapacity(options NSPointerFunctionsOptions, initialCapacity uint) NSHashTable {
+	return NewNSHashTableWithOptionsCapacity(options, initialCapacity)
+}
 
 // Returns a hash table initialized with the given functions and capacity.
 //
@@ -309,8 +321,12 @@ func NewNSHashTableWithPointerFunctionsCapacity(functions INSPointerFunctions, i
 	return NSHashTableFromID(rv)
 }
 
-// Deprecated: use NewNSHashTableWithPointerFunctionsCapacity instead.
-var NewHashTableWithPointerFunctionsCapacity = NewNSHashTableWithPointerFunctionsCapacity
+// Deprecated: Use [NewNSHashTableWithPointerFunctionsCapacity] instead.
+//
+//go:fix inline
+func NewHashTableWithPointerFunctionsCapacity(functions INSPointerFunctions, initialCapacity uint) NSHashTable {
+	return NewNSHashTableWithPointerFunctionsCapacity(functions, initialCapacity)
+}
 
 // Returns a hash table initialized with the given attributes.
 //

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -138,7 +139,8 @@ func NewShareableContent() SCShareableContent {
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCShareableContent/getWithCompletionHandler(_:)
 func (_SCShareableContentClass SCShareableContentClass) GetShareableContentWithCompletionHandler(completionHandler SCShareableContentErrorHandler) {
-	_block0, _ := NewSCShareableContentErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewSCShareableContentErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_SCShareableContentClass.class), objc.Sel("getShareableContentWithCompletionHandler:"), _block0)
 }
 
@@ -162,7 +164,8 @@ func (_SCShareableContentClass SCShareableContentClass) GetShareableContentWithC
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCShareableContent/getExcludingDesktopWindows(_:onScreenWindowsOnly:completionHandler:)
 func (_SCShareableContentClass SCShareableContentClass) GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyCompletionHandler(excludeDesktopWindows bool, onScreenWindowsOnly bool, completionHandler SCShareableContentErrorHandler) {
-	_block2, _ := NewSCShareableContentErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewSCShareableContentErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SCShareableContentClass.class), objc.Sel("getShareableContentExcludingDesktopWindows:onScreenWindowsOnly:completionHandler:"), excludeDesktopWindows, onScreenWindowsOnly, _block2)
 }
 
@@ -186,7 +189,8 @@ func (_SCShareableContentClass SCShareableContentClass) GetShareableContentExclu
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCShareableContent/getExcludingDesktopWindows(_:onScreenWindowsOnlyAbove:completionHandler:)
 func (_SCShareableContentClass SCShareableContentClass) GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyAboveWindowCompletionHandler(excludeDesktopWindows bool, window ISCWindow, completionHandler SCShareableContentErrorHandler) {
-	_block2, _ := NewSCShareableContentErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewSCShareableContentErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SCShareableContentClass.class), objc.Sel("getShareableContentExcludingDesktopWindows:onScreenWindowsOnlyAboveWindow:completionHandler:"), excludeDesktopWindows, window, _block2)
 }
 
@@ -210,7 +214,8 @@ func (_SCShareableContentClass SCShareableContentClass) GetShareableContentExclu
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCShareableContent/getExcludingDesktopWindows(_:onScreenWindowsOnlyBelow:completionHandler:)
 func (_SCShareableContentClass SCShareableContentClass) GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyBelowWindowCompletionHandler(excludeDesktopWindows bool, window ISCWindow, completionHandler SCShareableContentErrorHandler) {
-	_block2, _ := NewSCShareableContentErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewSCShareableContentErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SCShareableContentClass.class), objc.Sel("getShareableContentExcludingDesktopWindows:onScreenWindowsOnlyBelowWindow:completionHandler:"), excludeDesktopWindows, window, _block2)
 }
 
@@ -231,7 +236,8 @@ func (_SCShareableContentClass SCShareableContentClass) InfoForFilter(filter ISC
 
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCShareableContent/getCurrentProcessShareableContent(completionHandler:)
 func (_SCShareableContentClass SCShareableContentClass) GetCurrentProcessShareableContentWithCompletionHandler(completionHandler SCShareableContentErrorHandler) {
-	_block0, _ := NewSCShareableContentErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewSCShareableContentErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_SCShareableContentClass.class), objc.Sel("getCurrentProcessShareableContentWithCompletionHandler:"), _block0)
 }
 
@@ -272,16 +278,26 @@ func (sc SCShareableContentClass) GetShareableContent(ctx context.Context) (*SCS
 		val *SCShareableContent
 		err error
 	}
-	done := make(chan result, 1)
-	sc.GetShareableContentWithCompletionHandler(func(val *SCShareableContent, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	sc.GetShareableContentWithCompletionHandler(func(val *SCShareableContent, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnly is a synchronous wrapper around [SCShareableContent.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyCompletionHandler].
@@ -291,16 +307,26 @@ func (sc SCShareableContentClass) GetShareableContentExcludingDesktopWindowsOnSc
 		val *SCShareableContent
 		err error
 	}
-	done := make(chan result, 1)
-	sc.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyCompletionHandler(excludeDesktopWindows, onScreenWindowsOnly, func(val *SCShareableContent, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	sc.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyCompletionHandler(excludeDesktopWindows, onScreenWindowsOnly, func(val *SCShareableContent, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyAboveWindow is a synchronous wrapper around [SCShareableContent.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyAboveWindowCompletionHandler].
@@ -310,16 +336,26 @@ func (sc SCShareableContentClass) GetShareableContentExcludingDesktopWindowsOnSc
 		val *SCShareableContent
 		err error
 	}
-	done := make(chan result, 1)
-	sc.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyAboveWindowCompletionHandler(excludeDesktopWindows, window, func(val *SCShareableContent, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	sc.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyAboveWindowCompletionHandler(excludeDesktopWindows, window, func(val *SCShareableContent, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyBelowWindow is a synchronous wrapper around [SCShareableContent.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyBelowWindowCompletionHandler].
@@ -329,16 +365,26 @@ func (sc SCShareableContentClass) GetShareableContentExcludingDesktopWindowsOnSc
 		val *SCShareableContent
 		err error
 	}
-	done := make(chan result, 1)
-	sc.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyBelowWindowCompletionHandler(excludeDesktopWindows, window, func(val *SCShareableContent, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	sc.GetShareableContentExcludingDesktopWindowsOnScreenWindowsOnlyBelowWindowCompletionHandler(excludeDesktopWindows, window, func(val *SCShareableContent, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // GetCurrentProcessShareableContent is a synchronous wrapper around [SCShareableContent.GetCurrentProcessShareableContentWithCompletionHandler].
@@ -348,14 +394,24 @@ func (sc SCShareableContentClass) GetCurrentProcessShareableContent(ctx context.
 		val *SCShareableContent
 		err error
 	}
-	done := make(chan result, 1)
-	sc.GetCurrentProcessShareableContentWithCompletionHandler(func(val *SCShareableContent, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	sc.GetCurrentProcessShareableContentWithCompletionHandler(func(val *SCShareableContent, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

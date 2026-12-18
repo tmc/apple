@@ -116,8 +116,12 @@ func NewNSUnitSpeedWithCoder(coder INSCoder) UnitSpeed {
 	return UnitSpeedFromID(rv)
 }
 
-// Deprecated: use NewNSUnitSpeedWithCoder instead.
-var NewUnitSpeedWithCoder = NewNSUnitSpeedWithCoder
+// Deprecated: Use [NewNSUnitSpeedWithCoder] instead.
+//
+//go:fix inline
+func NewUnitSpeedWithCoder(coder INSCoder) UnitSpeed {
+	return NewNSUnitSpeedWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -134,8 +138,12 @@ func NewNSUnitSpeedWithSymbol(symbol string) UnitSpeed {
 	return UnitSpeedFromID(rv)
 }
 
-// Deprecated: use NewNSUnitSpeedWithSymbol instead.
-var NewUnitSpeedWithSymbol = NewNSUnitSpeedWithSymbol
+// Deprecated: Use [NewNSUnitSpeedWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitSpeedWithSymbol(symbol string) UnitSpeed {
+	return NewNSUnitSpeedWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -160,8 +168,12 @@ func NewNSUnitSpeedWithSymbolConverter(symbol string, converter INSUnitConverter
 	return UnitSpeedFromID(rv)
 }
 
-// Deprecated: use NewNSUnitSpeedWithSymbolConverter instead.
-var NewUnitSpeedWithSymbolConverter = NewNSUnitSpeedWithSymbolConverter
+// Deprecated: Use [NewNSUnitSpeedWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitSpeedWithSymbolConverter(symbol string, converter INSUnitConverter) UnitSpeed {
+	return NewNSUnitSpeedWithSymbolConverter(symbol, converter)
+}
 
 // The meter per second unit of speed.
 //

@@ -121,12 +121,20 @@ func NewGTMioHeatmapHistogram() GTMioHeatmapHistogram {
 
 func NewGTMioHeatmapHistogramWithHeatmapMinValueMaxValueNumBuckets(heatmap objectivec.IObject, value uint64, value2 uint64, buckets uint32) GTMioHeatmapHistogram {
 	instance := getGTMioHeatmapHistogramClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithHeatmap:minValue:maxValue:numBuckets:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioHeatmapHistogram{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithHeatmap:minValue:maxValue:numBuckets:"), heatmap, value, value2, buckets)
 	return GTMioHeatmapHistogramFromID(rv)
 }
 
 func NewGTMioHeatmapHistogramWithHeatmapNumBuckets(heatmap objectivec.IObject, buckets uint32) GTMioHeatmapHistogram {
 	instance := getGTMioHeatmapHistogramClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithHeatmap:numBuckets:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioHeatmapHistogram{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithHeatmap:numBuckets:"), heatmap, buckets)
 	return GTMioHeatmapHistogramFromID(rv)
 }

@@ -138,7 +138,6 @@ func NewAUAudioUnitV2BridgeWithComponentDescriptionError(componentDescription Au
 	instance := getAUAudioUnitV2BridgeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:error:"), componentDescription, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnitV2Bridge{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -178,7 +177,6 @@ func NewAUAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescrip
 	instance := getAUAudioUnitV2BridgeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:options:error:"), componentDescription, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnitV2Bridge{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -196,6 +194,6 @@ func NewAudioUnitV2BridgeWithComponentDescriptionOptionsError(componentDescripti
 
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnitV2Bridge/audioUnit
 func (a AUAudioUnitV2Bridge) AudioUnit() AudioUnit {
-	rv := objc.Send[objc.ID](a.ID, objc.Sel("audioUnit"))
+	rv := objc.Send[AudioUnit](a.ID, objc.Sel("audioUnit"))
 	return AudioUnit(rv)
 }

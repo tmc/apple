@@ -116,8 +116,12 @@ func NewMTLComputePassDescriptor() MTLComputePassDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLComputePassDescriptor instead.
-var NewComputePassDescriptor = NewMTLComputePassDescriptor
+// Deprecated: Use [NewMTLComputePassDescriptor] instead.
+//
+//go:fix inline
+func NewComputePassDescriptor() MTLComputePassDescriptor {
+	return NewMTLComputePassDescriptor()
+}
 
 // Creates a default compute pass descriptor.
 //

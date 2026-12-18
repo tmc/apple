@@ -46,6 +46,7 @@ func (cc CaptureMTLHeapClass) Alloc() CaptureMTLHeap {
 
 // # Methods
 //
+//   - [CaptureMTLHeap.AccelerationStructures]
 //   - [CaptureMTLHeap.AllocatedSize]
 //   - [CaptureMTLHeap.Backbuffer]
 //   - [CaptureMTLHeap.GetBaseObject]
@@ -104,6 +105,7 @@ var _ ICaptureMTLHeap = CaptureMTLHeap{}
 //
 // # Methods
 //
+//   - [ICaptureMTLHeap.AccelerationStructures]
 //   - [ICaptureMTLHeap.AllocatedSize]
 //   - [ICaptureMTLHeap.Backbuffer]
 //   - [ICaptureMTLHeap.GetBaseObject]
@@ -151,6 +153,7 @@ type ICaptureMTLHeap interface {
 
 	// Topic: Methods
 
+	AccelerationStructures() foundation.INSDictionary
 	AllocatedSize() uint64
 	Backbuffer() unsafe.Pointer
 	GetBaseObject() unsafe.Pointer
@@ -304,6 +307,10 @@ func (c CaptureMTLHeap) InitWithBaseObjectCaptureDevice(object objectivec.IObjec
 	return rv
 }
 
+func (c CaptureMTLHeap) AccelerationStructures() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("accelerationStructures"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
 func (c CaptureMTLHeap) AllocatedSize() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("allocatedSize"))
 	return rv

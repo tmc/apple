@@ -49,6 +49,9 @@ func (pc PowerlogCoreClass) Alloc() PowerlogCore {
 //   - [PowerlogCore.Collection]
 //   - [PowerlogCore.CoreStorage]
 //   - [PowerlogCore.DidRecieveMemoryPressureWarning]
+//   - [PowerlogCore.FireSBCListener]
+//   - [PowerlogCore.SetFireSBCListener]
+//   - [PowerlogCore.FireSignificantBatteryChangeNotification]
 //   - [PowerlogCore.LaunchDate]
 //   - [PowerlogCore.Services]
 //   - [PowerlogCore.SetupForPreUnlockTelemetry]
@@ -78,6 +81,9 @@ var _ IPowerlogCore = PowerlogCore{}
 //   - [IPowerlogCore.Collection]
 //   - [IPowerlogCore.CoreStorage]
 //   - [IPowerlogCore.DidRecieveMemoryPressureWarning]
+//   - [IPowerlogCore.FireSBCListener]
+//   - [IPowerlogCore.SetFireSBCListener]
+//   - [IPowerlogCore.FireSignificantBatteryChangeNotification]
 //   - [IPowerlogCore.LaunchDate]
 //   - [IPowerlogCore.Services]
 //   - [IPowerlogCore.SetupForPreUnlockTelemetry]
@@ -96,6 +102,9 @@ type IPowerlogCore interface {
 	Collection() IPPSCollectionOperator
 	CoreStorage() IPPSCoreStorage
 	DidRecieveMemoryPressureWarning()
+	FireSBCListener() IPLCFNotificationOperatorComposition
+	SetFireSBCListener(value IPLCFNotificationOperatorComposition)
+	FireSignificantBatteryChangeNotification()
 	LaunchDate() foundation.NSDate
 	Services() IPLCoreService
 	SetupForPreUnlockTelemetry()
@@ -128,6 +137,9 @@ func NewPowerlogCore() PowerlogCore {
 
 func (p PowerlogCore) DidRecieveMemoryPressureWarning() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("didRecieveMemoryPressureWarning"))
+}
+func (p PowerlogCore) FireSignificantBatteryChangeNotification() {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("fireSignificantBatteryChangeNotification"))
 }
 func (p PowerlogCore) SetupForPreUnlockTelemetry() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupForPreUnlockTelemetry"))
@@ -176,6 +188,13 @@ func (p PowerlogCore) Collection() IPPSCollectionOperator {
 func (p PowerlogCore) CoreStorage() IPPSCoreStorage {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("coreStorage"))
 	return PPSCoreStorageFromID(objc.ID(rv))
+}
+func (p PowerlogCore) FireSBCListener() IPLCFNotificationOperatorComposition {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fireSBCListener"))
+	return PLCFNotificationOperatorCompositionFromID(objc.ID(rv))
+}
+func (p PowerlogCore) SetFireSBCListener(value IPLCFNotificationOperatorComposition) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFireSBCListener:"), value)
 }
 func (p PowerlogCore) LaunchDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("launchDate"))

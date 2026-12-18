@@ -502,8 +502,12 @@ func NewNSTextFinder() NSTextFinder {
 	return rv
 }
 
-// Deprecated: use NewNSTextFinder instead.
-var NewTextFinder = NewNSTextFinder
+// Deprecated: Use [NewNSTextFinder] instead.
+//
+//go:fix inline
+func NewTextFinder() NSTextFinder {
+	return NewNSTextFinder()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextFinder/init(coder:)
 func NewNSTextFinderWithCoder(coder foundation.INSCoder) NSTextFinder {
@@ -512,8 +516,12 @@ func NewNSTextFinderWithCoder(coder foundation.INSCoder) NSTextFinder {
 	return NSTextFinderFromID(rv)
 }
 
-// Deprecated: use NewNSTextFinderWithCoder instead.
-var NewTextFinderWithCoder = NewNSTextFinderWithCoder
+// Deprecated: Use [NewNSTextFinderWithCoder] instead.
+//
+//go:fix inline
+func NewTextFinderWithCoder(coder foundation.INSCoder) NSTextFinder {
+	return NewNSTextFinderWithCoder(coder)
+}
 
 // Performs the specified text finding action.
 //

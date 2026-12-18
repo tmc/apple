@@ -156,6 +156,14 @@ var _ IANEClient = ANEClient{}
 //   - [IANEClient.UnloadRealTimeModelOptionsQosError]
 //   - [IANEClient.UnmapIOSurfacesWithModelRequest]
 //   - [IANEClient.VirtualClient]
+//   - [IANEClient.CompiledModelExistsInCacheFor]
+//   - [IANEClient.CompiledModelExistsInCacheForLimitToCurrentProcess]
+//   - [IANEClient.MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError]
+//   - [IANEClient.SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError]
+//   - [IANEClient.UnmapMutableWeightsForModelAndProcedure]
+//   - [IANEClient.UpdateCachedModelLocationForModelTrackedByHashToAppGroupError]
+//   - [IANEClient.UpdatePurgeabilityLevelForModelTrackedByHashTo]
+//   - [IANEClient.UpdateSourcePathForModelTrackedByHashToError]
 //   - [IANEClient.InitWithRestrictedAccessAllowed]
 type IANEClient interface {
 	objectivec.IObject
@@ -204,6 +212,14 @@ type IANEClient interface {
 	UnloadRealTimeModelOptionsQosError(model objectivec.IObject, options objectivec.IObject, qos uint32) (bool, error)
 	UnmapIOSurfacesWithModelRequest(model objectivec.IObject, request objectivec.IObject)
 	VirtualClient() IANEVirtualClient
+	CompiledModelExistsInCacheFor(for_ objectivec.IObject) bool
+	CompiledModelExistsInCacheForLimitToCurrentProcess(for_ objectivec.IObject, process bool) bool
+	MapMutableWeightsForModelAndProcedureMappedWeightsBufferSizeError(model objectivec.IObject, procedure objectivec.IObject, buffer unsafe.Pointer) (uint64, error)
+	SyncMutableWeightsForModelAndProcedureFromOffsetWithSizeError(model objectivec.IObject, procedure objectivec.IObject, offset uint64, size uint64) (bool, error)
+	UnmapMutableWeightsForModelAndProcedure(model objectivec.IObject, procedure objectivec.IObject) bool
+	UpdateCachedModelLocationForModelTrackedByHashToAppGroupError(hash objectivec.IObject, group objectivec.IObject) (bool, error)
+	UpdatePurgeabilityLevelForModelTrackedByHashTo(hash objectivec.IObject, to uint64)
+	UpdateSourcePathForModelTrackedByHashToError(hash objectivec.IObject, to objectivec.IObject) (bool, error)
 	InitWithRestrictedAccessAllowed(allowed bool) ANEClient
 }
 

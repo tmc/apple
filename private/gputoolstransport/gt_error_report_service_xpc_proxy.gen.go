@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,7 +118,8 @@ func (g GTErrorReportServiceXPCProxy) DeregisterObserver(observer uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("deregisterObserver:"), observer)
 }
 func (g GTErrorReportServiceXPCProxy) FetchRejectedConnections(connections VoidHandler) {
-	_block0, _ := NewVoidBlock(connections)
+	_block0, _cleanup0 := NewVoidBlock(connections)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("fetchRejectedConnections:"), _block0)
 }
 func (g GTErrorReportServiceXPCProxy) RegisterObserver(observer objectivec.IObject) uint64 {
@@ -136,14 +138,10 @@ func (g GTErrorReportServiceXPCProxy) InitWithConnectionRemoteProperties(connect
 // FetchRejectedConnectionsSync is a synchronous wrapper around [GTErrorReportServiceXPCProxy.FetchRejectedConnections].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTErrorReportServiceXPCProxy) FetchRejectedConnectionsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.FetchRejectedConnections(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

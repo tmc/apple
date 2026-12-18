@@ -109,7 +109,6 @@ func NewDIBlockDeviceWithClassNameError(name objectivec.IObject) (DIBlockDevice,
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIBlockDevice{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -167,7 +166,6 @@ func NewDIBlockDeviceWithRegistryEntryIDError(id uint64) (DIBlockDevice, error) 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIBlockDevice{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -180,7 +178,6 @@ func (d DIBlockDevice) CopyIOMediaWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyIOMediaWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -190,7 +187,6 @@ func (d DIBlockDevice) CopyRootBlockDeviceWithError() (objectivec.IObject, error
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyRootBlockDeviceWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -201,7 +197,6 @@ func (_DIBlockDeviceClass DIBlockDeviceClass) CopyUnmatchedDiskImageWithRegEntry
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIBlockDeviceClass.class), objc.Sel("copyUnmatchedDiskImageWithRegEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

@@ -19,6 +19,7 @@ import (
 // # Methods
 //
 //   - [AVAudioPlayer.STSLabel]
+//   - [AVAudioPlayer.AutoreleaseDelegate]
 //   - [AVAudioPlayer.DecodeError]
 //   - [AVAudioPlayer.FinishedPlaying]
 //   - [AVAudioPlayer.Impl]
@@ -38,6 +39,12 @@ var _ publicapi.IAVAudioPlayer = AVAudioPlayer{}
 // SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioPlayer) STSLabel() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("STSLabel"))
+	return objectivec.Object{ID: rv}
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioPlayer) AutoreleaseDelegate() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("autoreleaseDelegate"))
 	return objectivec.Object{ID: rv}
 }
 

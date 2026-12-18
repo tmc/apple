@@ -99,6 +99,10 @@ func NewGTMioTimelineCounters() GTMioTimelineCounters {
 
 func NewGTMioTimelineCountersWithTimelineCountersScopeScopeIndex(counters unsafe.Pointer, scope uint16, index uint32) GTMioTimelineCounters {
 	instance := getGTMioTimelineCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTimelineCounters:scope:scopeIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTimelineCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTimelineCounters:scope:scopeIndex:"), counters, scope, index)
 	return GTMioTimelineCountersFromID(rv)
 }

@@ -6,6 +6,214 @@ import (
 	"fmt"
 )
 
+type NS int
+
+const (
+	// NSCoreDataError: An error code that indicates a nonspecific Core Data error.
+	NSCoreDataError NS = 134060
+	// NSEntityMigrationPolicyError: An error code that indicates a migration failure during processing of an entity migration policy.
+	NSEntityMigrationPolicyError NS = 134170
+	// NSExternalRecordImportError: Error code to denote a general error encountered while importing external records.
+	NSExternalRecordImportError NS = 134200
+	// NSInferredMappingModelError: Error code to denote a problem with the creation of an inferred mapping model.
+	NSInferredMappingModelError NS = 134190
+	// NSManagedObjectConstraintMergeError: Error code to denote a problem with the merging of instances of a managed object.
+	NSManagedObjectConstraintMergeError NS = 133021
+	// NSManagedObjectConstraintValidationError: Error code to denote a problem with the validation of a managed object.
+	NSManagedObjectConstraintValidationError NS = 1551
+	// NSManagedObjectContextLockingError: Error code to denote an inability to acquire a lock in a managed object context.
+	NSManagedObjectContextLockingError NS = 132000
+	// NSManagedObjectExternalRelationshipError: Error code to denote that an object being saved has a relationship containing an object from another store.
+	NSManagedObjectExternalRelationshipError NS = 133010
+	// NSManagedObjectMergeError: Error code to denote that a merge policy failed—Core Data is unable to complete merging.
+	NSManagedObjectMergeError NS = 133020
+	// NSManagedObjectModelReferenceNotFoundError: An error code that indicates Core Data isn’t able to find or instantiate the referenced object model.
+	NSManagedObjectModelReferenceNotFoundError NS = 134504
+	// NSManagedObjectReferentialIntegrityError: Error code to denote an attempt to fire a fault pointing to an object that does not exist.
+	NSManagedObjectReferentialIntegrityError NS = 133000
+	// NSManagedObjectValidationError: Error code to denote a generic validation error.
+	NSManagedObjectValidationError NS = 1550
+	// NSMigrationCancelledError: Error code to denote that migration failed due to manual cancellation.
+	NSMigrationCancelledError NS = 134120
+	// NSMigrationConstraintViolationError: Error code to denote a problem with the validation of a managed object during a migration.
+	NSMigrationConstraintViolationError NS = 134111
+	// NSMigrationError: Error code to denote a general migration error.
+	NSMigrationError NS = 134110
+	// NSMigrationManagerDestinationStoreError: Error code to denote that migration failed due to a problem with the destination data store.
+	NSMigrationManagerDestinationStoreError NS = 134160
+	// NSMigrationManagerSourceStoreError: Error code to denote that migration failed due to a problem with the source data store.
+	NSMigrationManagerSourceStoreError NS = 134150
+	// NSMigrationMissingMappingModelError: Error code to denote that migration failed due to a missing mapping model.
+	NSMigrationMissingMappingModelError NS = 134140
+	// NSMigrationMissingSourceModelError: Error code to denote that migration failed due to a missing source data model.
+	NSMigrationMissingSourceModelError NS = 134130
+	// NSPersistentHistoryTokenExpiredError: Error code to denote that the persistent history token has expired.
+	NSPersistentHistoryTokenExpiredError NS = 134301
+	// NSPersistentStoreCoordinatorLockingError: Error code to denote an inability to acquire a lock in a persistent store.
+	NSPersistentStoreCoordinatorLockingError NS = 132010
+	// NSPersistentStoreIncompatibleSchemaError: Error code to denote that a persistent store returned an error for a save operation.
+	NSPersistentStoreIncompatibleSchemaError NS = 134020
+	// NSPersistentStoreIncompatibleVersionHashError: Error code to denote that entity version hashes in the store are incompatible with the current managed object model.
+	NSPersistentStoreIncompatibleVersionHashError NS = 134100
+	// NSPersistentStoreIncompleteSaveError: Error code to denote that one or more of the stores returned an error during a save operations.
+	NSPersistentStoreIncompleteSaveError NS = 134040
+	// NSPersistentStoreInvalidTypeError: Error code to denote an unknown persistent store type/format/version.
+	NSPersistentStoreInvalidTypeError NS = 134000
+	// NSPersistentStoreOpenError: Error code to denote an error occurred while attempting to open a persistent store.
+	NSPersistentStoreOpenError NS = 134080
+	// NSPersistentStoreOperationError: Error code to denote that a persistent store operation failed.
+	NSPersistentStoreOperationError NS = 134070
+	// NSPersistentStoreSaveConflictsError: Error code to denote that an unresolved merge conflict was encountered during a save.
+	NSPersistentStoreSaveConflictsError NS = 134050
+	// NSPersistentStoreSaveError: Error code to denote that a persistent store returned an error for a save operation.
+	NSPersistentStoreSaveError NS = 134030
+	// NSPersistentStoreTimeoutError: Error code to denote that Core Data failed to connect to a persistent store within the time specified by [NSPersistentStoreTimeoutOption].
+	NSPersistentStoreTimeoutError NS = 134090
+	// NSPersistentStoreTypeMismatchError: Error code returned by a persistent store coordinator if a store is accessed that does not match the specified type.
+	NSPersistentStoreTypeMismatchError NS = 134010
+	// NSPersistentStoreUnsupportedRequestTypeError: Error code to denote that an [NSPersistentStore] subclass was passed a request (an instance of NSPersistentStoreRequest) that it did not understand.
+	NSPersistentStoreUnsupportedRequestTypeError NS = 134091
+	// NSSQLiteError: Error code to denote a general SQLite error.
+	NSSQLiteError NS = 134180
+	// NSStagedMigrationBackwardMigrationError: An error code that indicates a failed migration because of an attempt to migrate backward.
+	NSStagedMigrationBackwardMigrationError NS = 134506
+	// NSStagedMigrationFrameworkVersionMismatchError: An error code that indicates a failed migration because the persistent store’s metadata doesn’t support staged lightweight migrations.
+	NSStagedMigrationFrameworkVersionMismatchError NS = 134505
+	// NSValidationDateTooLateError: Error code to denote some date value is too late.
+	NSValidationDateTooLateError NS = 1630
+	// NSValidationDateTooSoonError: Error code to denote some date value is too soon.
+	NSValidationDateTooSoonError NS = 1640
+	// NSValidationInvalidDateError: Error code to denote some date value fails to match date pattern.
+	NSValidationInvalidDateError NS = 1650
+	// NSValidationInvalidURIError: Error code to denote a problem with the validation of a URI property.
+	NSValidationInvalidURIError NS = 1690
+	// NSValidationMissingMandatoryPropertyError: Error code for a non-optional property with a nil value.
+	NSValidationMissingMandatoryPropertyError NS = 1570
+	// NSValidationMultipleErrorsError: Error code to denote an error containing multiple validation errors.
+	NSValidationMultipleErrorsError NS = 1560
+	// NSValidationNumberTooLargeError: Error code to denote some numerical value is too large.
+	NSValidationNumberTooLargeError NS = 1610
+	// NSValidationNumberTooSmallError: Error code to denote some numerical value is too small.
+	NSValidationNumberTooSmallError NS = 1620
+	// NSValidationRelationshipDeniedDeleteError: Error code to denote some relationship with delete rule [NSDeleteRuleDeny] is non-empty.
+	NSValidationRelationshipDeniedDeleteError NS = 1600
+	// NSValidationRelationshipExceedsMaximumCountError: Error code to denote a bounded to-many relationship with too many destination objects.
+	NSValidationRelationshipExceedsMaximumCountError NS = 1590
+	// NSValidationRelationshipLacksMinimumCountError: Error code to denote a to-many relationship with too few destination objects.
+	NSValidationRelationshipLacksMinimumCountError NS = 1580
+	// NSValidationStringPatternMatchingError: Error code to denote some string value fails to match some pattern.
+	NSValidationStringPatternMatchingError NS = 1680
+	// NSValidationStringTooLongError: Error code to denote some string value is too long.
+	NSValidationStringTooLongError NS = 1660
+	// NSValidationStringTooShortError: Error code to denote some string value is too short.
+	NSValidationStringTooShortError NS = 1670
+)
+
+func (e NS) String() string {
+	switch e {
+	case NSCoreDataError:
+		return "NSCoreDataError"
+	case NSEntityMigrationPolicyError:
+		return "NSEntityMigrationPolicyError"
+	case NSExternalRecordImportError:
+		return "NSExternalRecordImportError"
+	case NSInferredMappingModelError:
+		return "NSInferredMappingModelError"
+	case NSManagedObjectConstraintMergeError:
+		return "NSManagedObjectConstraintMergeError"
+	case NSManagedObjectConstraintValidationError:
+		return "NSManagedObjectConstraintValidationError"
+	case NSManagedObjectContextLockingError:
+		return "NSManagedObjectContextLockingError"
+	case NSManagedObjectExternalRelationshipError:
+		return "NSManagedObjectExternalRelationshipError"
+	case NSManagedObjectMergeError:
+		return "NSManagedObjectMergeError"
+	case NSManagedObjectModelReferenceNotFoundError:
+		return "NSManagedObjectModelReferenceNotFoundError"
+	case NSManagedObjectReferentialIntegrityError:
+		return "NSManagedObjectReferentialIntegrityError"
+	case NSManagedObjectValidationError:
+		return "NSManagedObjectValidationError"
+	case NSMigrationCancelledError:
+		return "NSMigrationCancelledError"
+	case NSMigrationConstraintViolationError:
+		return "NSMigrationConstraintViolationError"
+	case NSMigrationError:
+		return "NSMigrationError"
+	case NSMigrationManagerDestinationStoreError:
+		return "NSMigrationManagerDestinationStoreError"
+	case NSMigrationManagerSourceStoreError:
+		return "NSMigrationManagerSourceStoreError"
+	case NSMigrationMissingMappingModelError:
+		return "NSMigrationMissingMappingModelError"
+	case NSMigrationMissingSourceModelError:
+		return "NSMigrationMissingSourceModelError"
+	case NSPersistentHistoryTokenExpiredError:
+		return "NSPersistentHistoryTokenExpiredError"
+	case NSPersistentStoreCoordinatorLockingError:
+		return "NSPersistentStoreCoordinatorLockingError"
+	case NSPersistentStoreIncompatibleSchemaError:
+		return "NSPersistentStoreIncompatibleSchemaError"
+	case NSPersistentStoreIncompatibleVersionHashError:
+		return "NSPersistentStoreIncompatibleVersionHashError"
+	case NSPersistentStoreIncompleteSaveError:
+		return "NSPersistentStoreIncompleteSaveError"
+	case NSPersistentStoreInvalidTypeError:
+		return "NSPersistentStoreInvalidTypeError"
+	case NSPersistentStoreOpenError:
+		return "NSPersistentStoreOpenError"
+	case NSPersistentStoreOperationError:
+		return "NSPersistentStoreOperationError"
+	case NSPersistentStoreSaveConflictsError:
+		return "NSPersistentStoreSaveConflictsError"
+	case NSPersistentStoreSaveError:
+		return "NSPersistentStoreSaveError"
+	case NSPersistentStoreTimeoutError:
+		return "NSPersistentStoreTimeoutError"
+	case NSPersistentStoreTypeMismatchError:
+		return "NSPersistentStoreTypeMismatchError"
+	case NSPersistentStoreUnsupportedRequestTypeError:
+		return "NSPersistentStoreUnsupportedRequestTypeError"
+	case NSSQLiteError:
+		return "NSSQLiteError"
+	case NSStagedMigrationBackwardMigrationError:
+		return "NSStagedMigrationBackwardMigrationError"
+	case NSStagedMigrationFrameworkVersionMismatchError:
+		return "NSStagedMigrationFrameworkVersionMismatchError"
+	case NSValidationDateTooLateError:
+		return "NSValidationDateTooLateError"
+	case NSValidationDateTooSoonError:
+		return "NSValidationDateTooSoonError"
+	case NSValidationInvalidDateError:
+		return "NSValidationInvalidDateError"
+	case NSValidationInvalidURIError:
+		return "NSValidationInvalidURIError"
+	case NSValidationMissingMandatoryPropertyError:
+		return "NSValidationMissingMandatoryPropertyError"
+	case NSValidationMultipleErrorsError:
+		return "NSValidationMultipleErrorsError"
+	case NSValidationNumberTooLargeError:
+		return "NSValidationNumberTooLargeError"
+	case NSValidationNumberTooSmallError:
+		return "NSValidationNumberTooSmallError"
+	case NSValidationRelationshipDeniedDeleteError:
+		return "NSValidationRelationshipDeniedDeleteError"
+	case NSValidationRelationshipExceedsMaximumCountError:
+		return "NSValidationRelationshipExceedsMaximumCountError"
+	case NSValidationRelationshipLacksMinimumCountError:
+		return "NSValidationRelationshipLacksMinimumCountError"
+	case NSValidationStringPatternMatchingError:
+		return "NSValidationStringPatternMatchingError"
+	case NSValidationStringTooLongError:
+		return "NSValidationStringTooLongError"
+	case NSValidationStringTooShortError:
+		return "NSValidationStringTooShortError"
+	default:
+		return fmt.Sprintf("NS(%d)", e)
+	}
+}
+
 // See: https://developer.apple.com/documentation/CoreData/NSAttributeType
 type NSAttributeType uint
 
@@ -325,214 +533,6 @@ func (e NSManagedObjectContextConcurrencyType) String() string {
 		return "NSPrivateQueueConcurrencyType"
 	default:
 		return fmt.Sprintf("NSManagedObjectContextConcurrencyType(%d)", e)
-	}
-}
-
-type NSManagedObjectValidationErrorConstants int
-
-const (
-	// NSCoreDataError: An error code that indicates a nonspecific Core Data error.
-	NSCoreDataError NSManagedObjectValidationErrorConstants = 134060
-	// NSEntityMigrationPolicyError: An error code that indicates a migration failure during processing of an entity migration policy.
-	NSEntityMigrationPolicyError NSManagedObjectValidationErrorConstants = 134170
-	// NSExternalRecordImportError: Error code to denote a general error encountered while importing external records.
-	NSExternalRecordImportError NSManagedObjectValidationErrorConstants = 134200
-	// NSInferredMappingModelError: Error code to denote a problem with the creation of an inferred mapping model.
-	NSInferredMappingModelError NSManagedObjectValidationErrorConstants = 134190
-	// NSManagedObjectConstraintMergeError: Error code to denote a problem with the merging of instances of a managed object.
-	NSManagedObjectConstraintMergeError NSManagedObjectValidationErrorConstants = 133021
-	// NSManagedObjectConstraintValidationError: Error code to denote a problem with the validation of a managed object.
-	NSManagedObjectConstraintValidationError NSManagedObjectValidationErrorConstants = 1551
-	// NSManagedObjectContextLockingError: Error code to denote an inability to acquire a lock in a managed object context.
-	NSManagedObjectContextLockingError NSManagedObjectValidationErrorConstants = 132000
-	// NSManagedObjectExternalRelationshipError: Error code to denote that an object being saved has a relationship containing an object from another store.
-	NSManagedObjectExternalRelationshipError NSManagedObjectValidationErrorConstants = 133010
-	// NSManagedObjectMergeError: Error code to denote that a merge policy failed—Core Data is unable to complete merging.
-	NSManagedObjectMergeError NSManagedObjectValidationErrorConstants = 133020
-	// NSManagedObjectModelReferenceNotFoundError: An error code that indicates Core Data isn’t able to find or instantiate the referenced object model.
-	NSManagedObjectModelReferenceNotFoundError NSManagedObjectValidationErrorConstants = 134504
-	// NSManagedObjectReferentialIntegrityError: Error code to denote an attempt to fire a fault pointing to an object that does not exist.
-	NSManagedObjectReferentialIntegrityError NSManagedObjectValidationErrorConstants = 133000
-	// NSManagedObjectValidationError: Error code to denote a generic validation error.
-	NSManagedObjectValidationError NSManagedObjectValidationErrorConstants = 1550
-	// NSMigrationCancelledError: Error code to denote that migration failed due to manual cancellation.
-	NSMigrationCancelledError NSManagedObjectValidationErrorConstants = 134120
-	// NSMigrationConstraintViolationError: Error code to denote a problem with the validation of a managed object during a migration.
-	NSMigrationConstraintViolationError NSManagedObjectValidationErrorConstants = 134111
-	// NSMigrationError: Error code to denote a general migration error.
-	NSMigrationError NSManagedObjectValidationErrorConstants = 134110
-	// NSMigrationManagerDestinationStoreError: Error code to denote that migration failed due to a problem with the destination data store.
-	NSMigrationManagerDestinationStoreError NSManagedObjectValidationErrorConstants = 134160
-	// NSMigrationManagerSourceStoreError: Error code to denote that migration failed due to a problem with the source data store.
-	NSMigrationManagerSourceStoreError NSManagedObjectValidationErrorConstants = 134150
-	// NSMigrationMissingMappingModelError: Error code to denote that migration failed due to a missing mapping model.
-	NSMigrationMissingMappingModelError NSManagedObjectValidationErrorConstants = 134140
-	// NSMigrationMissingSourceModelError: Error code to denote that migration failed due to a missing source data model.
-	NSMigrationMissingSourceModelError NSManagedObjectValidationErrorConstants = 134130
-	// NSPersistentHistoryTokenExpiredError: Error code to denote that the persistent history token has expired.
-	NSPersistentHistoryTokenExpiredError NSManagedObjectValidationErrorConstants = 134301
-	// NSPersistentStoreCoordinatorLockingError: Error code to denote an inability to acquire a lock in a persistent store.
-	NSPersistentStoreCoordinatorLockingError NSManagedObjectValidationErrorConstants = 132010
-	// NSPersistentStoreIncompatibleSchemaError: Error code to denote that a persistent store returned an error for a save operation.
-	NSPersistentStoreIncompatibleSchemaError NSManagedObjectValidationErrorConstants = 134020
-	// NSPersistentStoreIncompatibleVersionHashError: Error code to denote that entity version hashes in the store are incompatible with the current managed object model.
-	NSPersistentStoreIncompatibleVersionHashError NSManagedObjectValidationErrorConstants = 134100
-	// NSPersistentStoreIncompleteSaveError: Error code to denote that one or more of the stores returned an error during a save operations.
-	NSPersistentStoreIncompleteSaveError NSManagedObjectValidationErrorConstants = 134040
-	// NSPersistentStoreInvalidTypeError: Error code to denote an unknown persistent store type/format/version.
-	NSPersistentStoreInvalidTypeError NSManagedObjectValidationErrorConstants = 134000
-	// NSPersistentStoreOpenError: Error code to denote an error occurred while attempting to open a persistent store.
-	NSPersistentStoreOpenError NSManagedObjectValidationErrorConstants = 134080
-	// NSPersistentStoreOperationError: Error code to denote that a persistent store operation failed.
-	NSPersistentStoreOperationError NSManagedObjectValidationErrorConstants = 134070
-	// NSPersistentStoreSaveConflictsError: Error code to denote that an unresolved merge conflict was encountered during a save.
-	NSPersistentStoreSaveConflictsError NSManagedObjectValidationErrorConstants = 134050
-	// NSPersistentStoreSaveError: Error code to denote that a persistent store returned an error for a save operation.
-	NSPersistentStoreSaveError NSManagedObjectValidationErrorConstants = 134030
-	// NSPersistentStoreTimeoutError: Error code to denote that Core Data failed to connect to a persistent store within the time specified by [NSPersistentStoreTimeoutOption].
-	NSPersistentStoreTimeoutError NSManagedObjectValidationErrorConstants = 134090
-	// NSPersistentStoreTypeMismatchError: Error code returned by a persistent store coordinator if a store is accessed that does not match the specified type.
-	NSPersistentStoreTypeMismatchError NSManagedObjectValidationErrorConstants = 134010
-	// NSPersistentStoreUnsupportedRequestTypeError: Error code to denote that an [NSPersistentStore] subclass was passed a request (an instance of NSPersistentStoreRequest) that it did not understand.
-	NSPersistentStoreUnsupportedRequestTypeError NSManagedObjectValidationErrorConstants = 134091
-	// NSSQLiteError: Error code to denote a general SQLite error.
-	NSSQLiteError NSManagedObjectValidationErrorConstants = 134180
-	// NSStagedMigrationBackwardMigrationError: An error code that indicates a failed migration because of an attempt to migrate backward.
-	NSStagedMigrationBackwardMigrationError NSManagedObjectValidationErrorConstants = 134506
-	// NSStagedMigrationFrameworkVersionMismatchError: An error code that indicates a failed migration because the persistent store’s metadata doesn’t support staged lightweight migrations.
-	NSStagedMigrationFrameworkVersionMismatchError NSManagedObjectValidationErrorConstants = 134505
-	// NSValidationDateTooLateError: Error code to denote some date value is too late.
-	NSValidationDateTooLateError NSManagedObjectValidationErrorConstants = 1630
-	// NSValidationDateTooSoonError: Error code to denote some date value is too soon.
-	NSValidationDateTooSoonError NSManagedObjectValidationErrorConstants = 1640
-	// NSValidationInvalidDateError: Error code to denote some date value fails to match date pattern.
-	NSValidationInvalidDateError NSManagedObjectValidationErrorConstants = 1650
-	// NSValidationInvalidURIError: Error code to denote a problem with the validation of a URI property.
-	NSValidationInvalidURIError NSManagedObjectValidationErrorConstants = 1690
-	// NSValidationMissingMandatoryPropertyError: Error code for a non-optional property with a nil value.
-	NSValidationMissingMandatoryPropertyError NSManagedObjectValidationErrorConstants = 1570
-	// NSValidationMultipleErrorsError: Error code to denote an error containing multiple validation errors.
-	NSValidationMultipleErrorsError NSManagedObjectValidationErrorConstants = 1560
-	// NSValidationNumberTooLargeError: Error code to denote some numerical value is too large.
-	NSValidationNumberTooLargeError NSManagedObjectValidationErrorConstants = 1610
-	// NSValidationNumberTooSmallError: Error code to denote some numerical value is too small.
-	NSValidationNumberTooSmallError NSManagedObjectValidationErrorConstants = 1620
-	// NSValidationRelationshipDeniedDeleteError: Error code to denote some relationship with delete rule [NSDeleteRuleDeny] is non-empty.
-	NSValidationRelationshipDeniedDeleteError NSManagedObjectValidationErrorConstants = 1600
-	// NSValidationRelationshipExceedsMaximumCountError: Error code to denote a bounded to-many relationship with too many destination objects.
-	NSValidationRelationshipExceedsMaximumCountError NSManagedObjectValidationErrorConstants = 1590
-	// NSValidationRelationshipLacksMinimumCountError: Error code to denote a to-many relationship with too few destination objects.
-	NSValidationRelationshipLacksMinimumCountError NSManagedObjectValidationErrorConstants = 1580
-	// NSValidationStringPatternMatchingError: Error code to denote some string value fails to match some pattern.
-	NSValidationStringPatternMatchingError NSManagedObjectValidationErrorConstants = 1680
-	// NSValidationStringTooLongError: Error code to denote some string value is too long.
-	NSValidationStringTooLongError NSManagedObjectValidationErrorConstants = 1660
-	// NSValidationStringTooShortError: Error code to denote some string value is too short.
-	NSValidationStringTooShortError NSManagedObjectValidationErrorConstants = 1670
-)
-
-func (e NSManagedObjectValidationErrorConstants) String() string {
-	switch e {
-	case NSCoreDataError:
-		return "NSCoreDataError"
-	case NSEntityMigrationPolicyError:
-		return "NSEntityMigrationPolicyError"
-	case NSExternalRecordImportError:
-		return "NSExternalRecordImportError"
-	case NSInferredMappingModelError:
-		return "NSInferredMappingModelError"
-	case NSManagedObjectConstraintMergeError:
-		return "NSManagedObjectConstraintMergeError"
-	case NSManagedObjectConstraintValidationError:
-		return "NSManagedObjectConstraintValidationError"
-	case NSManagedObjectContextLockingError:
-		return "NSManagedObjectContextLockingError"
-	case NSManagedObjectExternalRelationshipError:
-		return "NSManagedObjectExternalRelationshipError"
-	case NSManagedObjectMergeError:
-		return "NSManagedObjectMergeError"
-	case NSManagedObjectModelReferenceNotFoundError:
-		return "NSManagedObjectModelReferenceNotFoundError"
-	case NSManagedObjectReferentialIntegrityError:
-		return "NSManagedObjectReferentialIntegrityError"
-	case NSManagedObjectValidationError:
-		return "NSManagedObjectValidationError"
-	case NSMigrationCancelledError:
-		return "NSMigrationCancelledError"
-	case NSMigrationConstraintViolationError:
-		return "NSMigrationConstraintViolationError"
-	case NSMigrationError:
-		return "NSMigrationError"
-	case NSMigrationManagerDestinationStoreError:
-		return "NSMigrationManagerDestinationStoreError"
-	case NSMigrationManagerSourceStoreError:
-		return "NSMigrationManagerSourceStoreError"
-	case NSMigrationMissingMappingModelError:
-		return "NSMigrationMissingMappingModelError"
-	case NSMigrationMissingSourceModelError:
-		return "NSMigrationMissingSourceModelError"
-	case NSPersistentHistoryTokenExpiredError:
-		return "NSPersistentHistoryTokenExpiredError"
-	case NSPersistentStoreCoordinatorLockingError:
-		return "NSPersistentStoreCoordinatorLockingError"
-	case NSPersistentStoreIncompatibleSchemaError:
-		return "NSPersistentStoreIncompatibleSchemaError"
-	case NSPersistentStoreIncompatibleVersionHashError:
-		return "NSPersistentStoreIncompatibleVersionHashError"
-	case NSPersistentStoreIncompleteSaveError:
-		return "NSPersistentStoreIncompleteSaveError"
-	case NSPersistentStoreInvalidTypeError:
-		return "NSPersistentStoreInvalidTypeError"
-	case NSPersistentStoreOpenError:
-		return "NSPersistentStoreOpenError"
-	case NSPersistentStoreOperationError:
-		return "NSPersistentStoreOperationError"
-	case NSPersistentStoreSaveConflictsError:
-		return "NSPersistentStoreSaveConflictsError"
-	case NSPersistentStoreSaveError:
-		return "NSPersistentStoreSaveError"
-	case NSPersistentStoreTimeoutError:
-		return "NSPersistentStoreTimeoutError"
-	case NSPersistentStoreTypeMismatchError:
-		return "NSPersistentStoreTypeMismatchError"
-	case NSPersistentStoreUnsupportedRequestTypeError:
-		return "NSPersistentStoreUnsupportedRequestTypeError"
-	case NSSQLiteError:
-		return "NSSQLiteError"
-	case NSStagedMigrationBackwardMigrationError:
-		return "NSStagedMigrationBackwardMigrationError"
-	case NSStagedMigrationFrameworkVersionMismatchError:
-		return "NSStagedMigrationFrameworkVersionMismatchError"
-	case NSValidationDateTooLateError:
-		return "NSValidationDateTooLateError"
-	case NSValidationDateTooSoonError:
-		return "NSValidationDateTooSoonError"
-	case NSValidationInvalidDateError:
-		return "NSValidationInvalidDateError"
-	case NSValidationInvalidURIError:
-		return "NSValidationInvalidURIError"
-	case NSValidationMissingMandatoryPropertyError:
-		return "NSValidationMissingMandatoryPropertyError"
-	case NSValidationMultipleErrorsError:
-		return "NSValidationMultipleErrorsError"
-	case NSValidationNumberTooLargeError:
-		return "NSValidationNumberTooLargeError"
-	case NSValidationNumberTooSmallError:
-		return "NSValidationNumberTooSmallError"
-	case NSValidationRelationshipDeniedDeleteError:
-		return "NSValidationRelationshipDeniedDeleteError"
-	case NSValidationRelationshipExceedsMaximumCountError:
-		return "NSValidationRelationshipExceedsMaximumCountError"
-	case NSValidationRelationshipLacksMinimumCountError:
-		return "NSValidationRelationshipLacksMinimumCountError"
-	case NSValidationStringPatternMatchingError:
-		return "NSValidationStringPatternMatchingError"
-	case NSValidationStringTooLongError:
-		return "NSValidationStringTooLongError"
-	case NSValidationStringTooShortError:
-		return "NSValidationStringTooShortError"
-	default:
-		return fmt.Sprintf("NSManagedObjectValidationErrorConstants(%d)", e)
 	}
 }
 

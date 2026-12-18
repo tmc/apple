@@ -56,17 +56,16 @@ func (dc DTFileBrowserServiceClass) Alloc() DTFileBrowserService {
 //   - [DTFileBrowserService.Hash]
 //   - [DTFileBrowserService.Superclass]
 type DTFileBrowserService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTFileBrowserServiceFromID constructs a [DTFileBrowserService] from an objc.ID.
 func DTFileBrowserServiceFromID(id objc.ID) DTFileBrowserService {
-	return DTFileBrowserService{objectivec.Object{ID: id}}
+	return DTFileBrowserService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTFileBrowserService embeds objectivec.Object because the parent type is
-// unavailable, but IDTFileBrowserService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTFileBrowserService implements IDTFileBrowserService.
+var _ IDTFileBrowserService = DTFileBrowserService{}
 
 // An interface definition for the [DTFileBrowserService] class.
 //

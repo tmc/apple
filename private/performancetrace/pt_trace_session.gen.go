@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -234,7 +235,8 @@ func (p PTTraceSession) CanPing() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_ping:"))
 }
 func (p PTTraceSession) DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject, handler ErrorHandler) {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("displayTraceCompletedAlertWithTraceFileURL:additionalInfo:notificationTimeoutSecs:completionHandler:"), url, info, secs, _block3)
 }
 func (p PTTraceSession) PerformanceTraceDidCompleteWithTokenWithError(complete objectivec.IObject, token objectivec.IObject, error_ objectivec.IObject) {
@@ -287,14 +289,19 @@ func (p PTTraceSession) IsValid() bool {
 // DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecs is a synchronous wrapper around [PTTraceSession.DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PTTraceSession) DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecs(ctx context.Context, url foundation.NSURL, info objectivec.IObject, secs objectivec.IObject) error {
-	done := make(chan error, 1)
-	p.DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url, info, secs, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	p.DisplayTraceCompletedAlertWithTraceFileURLAdditionalInfoNotificationTimeoutSecsCompletionHandler(url, info, secs, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

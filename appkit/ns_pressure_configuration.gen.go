@@ -124,8 +124,12 @@ func NewNSPressureConfiguration() NSPressureConfiguration {
 	return rv
 }
 
-// Deprecated: use NewNSPressureConfiguration instead.
-var NewPressureConfiguration = NewNSPressureConfiguration
+// Deprecated: Use [NewNSPressureConfiguration] instead.
+//
+//go:fix inline
+func NewPressureConfiguration() NSPressureConfiguration {
+	return NewNSPressureConfiguration()
+}
 
 // Initializes a pressure configuration object with a specified pressure
 // behavior.
@@ -151,8 +155,12 @@ func NewNSPressureConfigurationWithPressureBehavior(pressureBehavior NSPressureB
 	return NSPressureConfigurationFromID(rv)
 }
 
-// Deprecated: use NewNSPressureConfigurationWithPressureBehavior instead.
-var NewPressureConfigurationWithPressureBehavior = NewNSPressureConfigurationWithPressureBehavior
+// Deprecated: Use [NewNSPressureConfigurationWithPressureBehavior] instead.
+//
+//go:fix inline
+func NewPressureConfigurationWithPressureBehavior(pressureBehavior NSPressureBehavior) NSPressureConfiguration {
+	return NewNSPressureConfigurationWithPressureBehavior(pressureBehavior)
+}
 
 // Initializes a pressure configuration object with a specified pressure
 // behavior.

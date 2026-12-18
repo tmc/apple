@@ -140,7 +140,6 @@ func (b BackendXPC) NewWithCryptoFormatError(format unsafe.Pointer) (objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("newWithCryptoFormat:error:"), format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -162,7 +161,6 @@ func (_BackendXPCClass BackendXPCClass) NewFileBackendWithURLFileOpenFlagsError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_BackendXPCClass.class), objc.Sel("newFileBackendWithURL:fileOpenFlags:error:"), url, flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

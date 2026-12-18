@@ -93,8 +93,12 @@ func NewMTLAccelerationStructurePassDescriptor() MTLAccelerationStructurePassDes
 	return rv
 }
 
-// Deprecated: use NewMTLAccelerationStructurePassDescriptor instead.
-var NewAccelerationStructurePassDescriptor = NewMTLAccelerationStructurePassDescriptor
+// Deprecated: Use [NewMTLAccelerationStructurePassDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructurePassDescriptor() MTLAccelerationStructurePassDescriptor {
+	return NewMTLAccelerationStructurePassDescriptor()
+}
 
 // See: https://developer.apple.com/documentation/Metal/MTLAccelerationStructurePassDescriptor/accelerationStructurePassDescriptor
 func (_MTLAccelerationStructurePassDescriptorClass MTLAccelerationStructurePassDescriptorClass) AccelerationStructurePassDescriptor() MTLAccelerationStructurePassDescriptor {

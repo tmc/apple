@@ -60,17 +60,16 @@ func (dc DTFileTransferServiceClass) Alloc() DTFileTransferService {
 //   - [DTFileTransferService.Hash]
 //   - [DTFileTransferService.Superclass]
 type DTFileTransferService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTFileTransferServiceFromID constructs a [DTFileTransferService] from an objc.ID.
 func DTFileTransferServiceFromID(id objc.ID) DTFileTransferService {
-	return DTFileTransferService{objectivec.Object{ID: id}}
+	return DTFileTransferService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTFileTransferService embeds objectivec.Object because the parent type is
-// unavailable, but IDTFileTransferService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTFileTransferService implements IDTFileTransferService.
+var _ IDTFileTransferService = DTFileTransferService{}
 
 // An interface definition for the [DTFileTransferService] class.
 //
@@ -142,7 +141,6 @@ func (d DTFileTransferService) _beginTransferOfFileNamedOutError(named objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_beginTransferOfFileNamed:outError:"), named, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -184,7 +182,6 @@ func (d DTFileTransferService) _moveFileTransferInDataContainerOfApplicationBund
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_moveFileTransfer:inDataContainerOfApplicationBundleIdentifier:withError:"), transfer, identifier, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -208,7 +205,6 @@ func (d DTFileTransferService) _moveFileTransferToDebugInboxOfApplicationWithBun
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_moveFileTransfer:toDebugInboxOfApplicationWithBundleIdentifier:outError:"), transfer, identifier, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

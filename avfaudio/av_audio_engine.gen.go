@@ -633,7 +633,6 @@ func (a AVAudioEngine) StartAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("startAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -711,7 +710,6 @@ func (a AVAudioEngine) EnableManualRenderingModeFormatMaximumFrameCountError(mod
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("enableManualRenderingMode:format:maximumFrameCount:error:"), mode, pcmFormat, maximumFrameCount, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -749,7 +747,6 @@ func (a AVAudioEngine) RenderOfflineToBufferError(numberOfFrames AVAudioFrameCou
 	var errorPtr objc.ID
 	rv := objc.Send[AVAudioEngineManualRenderingStatus](a.ID, objc.Sel("renderOffline:toBuffer:error:"), numberOfFrames, buffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(AVAudioEngineManualRenderingStatus), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

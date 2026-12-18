@@ -402,9 +402,12 @@ type NSXMLParserDelegateConfig struct {
 
 // NewNSXMLParserDelegate creates an Objective-C object implementing the [NSXMLParserDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSXMLParserDelegateObject] satisfies the [NSXMLParserDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -413,142 +416,144 @@ type NSXMLParserDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsxmlparserdelegate
 func NewNSXMLParserDelegate(config NSXMLParserDelegateConfig) NSXMLParserDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSXMLParserDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ParserDidStartDocument != nil {
-		fn := config.ParserDidStartDocument
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("parserDidStartDocument:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSXMLParserDelegate", "parserDidStartDocument:")
-					}
-				}()
-				parser := NSXMLParserFromID(parserID)
-				fn(parser)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ParserDidEndDocument != nil {
-		fn := config.ParserDidEndDocument
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("parserDidEndDocument:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSXMLParserDelegate", "parserDidEndDocument:")
-					}
-				}()
-				parser := NSXMLParserFromID(parserID)
-				fn(parser)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ParserParseErrorOccurred != nil {
-		fn := config.ParserParseErrorOccurred
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("parser:parseErrorOccurred:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID, parseErrorID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSXMLParserDelegate", "parser:parseErrorOccurred:")
-					}
-				}()
-				parser := NSXMLParserFromID(parserID)
-				parseError := objectivec.ObjectFromID(parseErrorID)
-				fn(parser, parseError)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ParserValidationErrorOccurred != nil {
-		fn := config.ParserValidationErrorOccurred
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("parser:validationErrorOccurred:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID, validationErrorID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSXMLParserDelegate", "parser:validationErrorOccurred:")
-					}
-				}()
-				parser := NSXMLParserFromID(parserID)
-				validationError := objectivec.ObjectFromID(validationErrorID)
-				fn(parser, validationError)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ParserFoundCDATA != nil {
-		fn := config.ParserFoundCDATA
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("parser:foundCDATA:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID, CDATABlockID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSXMLParserDelegate", "parser:foundCDATA:")
-					}
-				}()
-				parser := NSXMLParserFromID(parserID)
-				CDATABlock := objectivec.ObjectFromID(CDATABlockID)
-				fn(parser, CDATABlock)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSXMLParserDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSXMLParserDelegate.New(&config, []bool{
+		config.ParserDidStartDocument != nil,
+		config.ParserDidEndDocument != nil,
+		config.ParserParseErrorOccurred != nil,
+		config.ParserValidationErrorOccurred != nil,
+		config.ParserFoundCDATA != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSXMLParserDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSXMLParserDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSXMLParserDelegateObjectFromID(instance)
 }
+
+// delegateClassNSXMLParserDelegate holds the Objective-C classes behind
+// [NewNSXMLParserDelegate]. Its methods are shared by every object and find the
+// object's [NSXMLParserDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSXMLParserDelegate = objc.NewDelegateClass("NSXMLParserDelegate",
+	objc.DelegateMethod{
+		Selector: "parserDidStartDocument:",
+		Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSXMLParserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ParserDidStartDocument == nil {
+				return
+			}
+			fn := _delegateConfig.ParserDidStartDocument
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSXMLParserDelegate", "parserDidStartDocument:")
+				}
+			}()
+			parser := NSXMLParserFromID(parserID)
+			fn(parser)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "parserDidEndDocument:",
+		Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSXMLParserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ParserDidEndDocument == nil {
+				return
+			}
+			fn := _delegateConfig.ParserDidEndDocument
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSXMLParserDelegate", "parserDidEndDocument:")
+				}
+			}()
+			parser := NSXMLParserFromID(parserID)
+			fn(parser)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "parser:parseErrorOccurred:",
+		Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID, parseErrorID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSXMLParserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ParserParseErrorOccurred == nil {
+				return
+			}
+			fn := _delegateConfig.ParserParseErrorOccurred
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSXMLParserDelegate", "parser:parseErrorOccurred:")
+				}
+			}()
+			parser := NSXMLParserFromID(parserID)
+			parseError := objectivec.ObjectFromID(parseErrorID)
+			fn(parser, parseError)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "parser:validationErrorOccurred:",
+		Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID, validationErrorID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSXMLParserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ParserValidationErrorOccurred == nil {
+				return
+			}
+			fn := _delegateConfig.ParserValidationErrorOccurred
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSXMLParserDelegate", "parser:validationErrorOccurred:")
+				}
+			}()
+			parser := NSXMLParserFromID(parserID)
+			validationError := objectivec.ObjectFromID(validationErrorID)
+			fn(parser, validationError)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "parser:foundCDATA:",
+		Fn: func(self objc.ID, _cmd objc.SEL, parserID objc.ID, CDATABlockID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSXMLParserDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ParserFoundCDATA == nil {
+				return
+			}
+			fn := _delegateConfig.ParserFoundCDATA
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSXMLParserDelegate", "parser:foundCDATA:")
+				}
+			}()
+			parser := NSXMLParserFromID(parserID)
+			CDATABlock := objectivec.ObjectFromID(CDATABlockID)
+			fn(parser, CDATABlock)
+			_delegateDone = true
+		},
+	},
+)

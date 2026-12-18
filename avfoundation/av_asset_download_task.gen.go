@@ -115,8 +115,12 @@ func NewAVAssetDownloadTask() AVAssetDownloadTask {
 	return rv
 }
 
-// Deprecated: use NewAVAssetDownloadTask instead.
-var NewAssetDownloadTask = NewAVAssetDownloadTask
+// Deprecated: Use [NewAVAssetDownloadTask] instead.
+//
+//go:fix inline
+func NewAssetDownloadTask() AVAssetDownloadTask {
+	return NewAVAssetDownloadTask()
+}
 
 // The asset that this task downloads.
 //

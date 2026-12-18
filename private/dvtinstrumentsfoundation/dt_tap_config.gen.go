@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -299,18 +300,21 @@ func (d DTTapConfig) SetIsDeferredDisplay(display bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsDeferredDisplay:"), display)
 }
 func (d DTTapConfig) SetRecordingInfoHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRecordingInfoHandler:"), _block0)
 }
 func (d DTTapConfig) SetRunningMetadataChangedHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRunningMetadataChangedHandler:"), _block0)
 }
 func (d DTTapConfig) SetSpoolToDiskWhenPossible(possible bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSpoolToDiskWhenPossible:"), possible)
 }
 func (d DTTapConfig) SetStatusHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setStatusHandler:"), _block0)
 }
 func (d DTTapConfig) SpoolToDiskWhenPossible() bool {
@@ -393,44 +397,32 @@ func (d DTTapConfig) SetWindowSize(value uint64) {
 // SetRecordingInfoHandlerSync is a synchronous wrapper around [DTTapConfig.SetRecordingInfoHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTTapConfig) SetRecordingInfoHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetRecordingInfoHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetRunningMetadataChangedHandlerSync is a synchronous wrapper around [DTTapConfig.SetRunningMetadataChangedHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTTapConfig) SetRunningMetadataChangedHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetRunningMetadataChangedHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetStatusHandlerSync is a synchronous wrapper around [DTTapConfig.SetStatusHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTTapConfig) SetStatusHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetStatusHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

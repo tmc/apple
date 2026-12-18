@@ -101,7 +101,6 @@ func (e EPExecutionPolicy) AddPolicyExceptionForURLError(url foundation.NSURL) (
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("addPolicyExceptionForURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

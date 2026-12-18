@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -148,11 +149,13 @@ func (v VMURangeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMURangeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
-	_block0, _ := NewVoidBlock(strings)
+	_block0, _cleanup0 := NewVoidBlock(strings)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
 }
 func (v VMURangeToStringMap) EnumerateRanges(ranges VoidHandler) {
-	_block0, _ := NewVoidBlock(ranges)
+	_block0, _cleanup0 := NewVoidBlock(ranges)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateRanges:"), _block0)
 }
 func (v VMURangeToStringMap) IndexForStringInsertIfMissing(string_ objectivec.IObject, missing bool) uint32 {
@@ -201,29 +204,21 @@ func (_VMURangeToStringMapClass VMURangeToStringMapClass) SupportsSecureCoding()
 // EnumerateHexAddressesInStringsSync is a synchronous wrapper around [VMURangeToStringMap.EnumerateHexAddressesInStrings].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMURangeToStringMap) EnumerateHexAddressesInStringsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateHexAddressesInStrings(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateRangesSync is a synchronous wrapper around [VMURangeToStringMap.EnumerateRanges].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMURangeToStringMap) EnumerateRangesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateRanges(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

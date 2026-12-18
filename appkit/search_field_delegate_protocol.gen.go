@@ -373,9 +373,12 @@ type NSSearchFieldDelegateConfig struct {
 
 // NewNSSearchFieldDelegate creates an Objective-C object implementing the [NSSearchFieldDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSSearchFieldDelegateObject] satisfies the [NSSearchFieldDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -384,70 +387,66 @@ type NSSearchFieldDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nssearchfielddelegate
 func NewNSSearchFieldDelegate(config NSSearchFieldDelegateConfig) NSSearchFieldDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSSearchFieldDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.SearchFieldDidStartSearching != nil {
-		fn := config.SearchFieldDidStartSearching
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("searchFieldDidStartSearching:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSearchFieldDelegate", "searchFieldDidStartSearching:")
-					}
-				}()
-				sender := NSSearchFieldFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SearchFieldDidEndSearching != nil {
-		fn := config.SearchFieldDidEndSearching
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("searchFieldDidEndSearching:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSearchFieldDelegate", "searchFieldDidEndSearching:")
-					}
-				}()
-				sender := NSSearchFieldFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSSearchFieldDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSSearchFieldDelegate.New(&config, []bool{
+		config.SearchFieldDidStartSearching != nil,
+		config.SearchFieldDidEndSearching != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSSearchFieldDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSSearchFieldDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSSearchFieldDelegateObjectFromID(instance)
 }
+
+// delegateClassNSSearchFieldDelegate holds the Objective-C classes behind
+// [NewNSSearchFieldDelegate]. Its methods are shared by every object and find the
+// object's [NSSearchFieldDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSSearchFieldDelegate = objc.NewDelegateClass("NSSearchFieldDelegate",
+	objc.DelegateMethod{
+		Selector: "searchFieldDidStartSearching:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSearchFieldDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SearchFieldDidStartSearching == nil {
+				return
+			}
+			fn := _delegateConfig.SearchFieldDidStartSearching
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSearchFieldDelegate", "searchFieldDidStartSearching:")
+				}
+			}()
+			sender := NSSearchFieldFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "searchFieldDidEndSearching:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSearchFieldDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SearchFieldDidEndSearching == nil {
+				return
+			}
+			fn := _delegateConfig.SearchFieldDidEndSearching
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSearchFieldDelegate", "searchFieldDidEndSearching:")
+				}
+			}()
+			sender := NSSearchFieldFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+)

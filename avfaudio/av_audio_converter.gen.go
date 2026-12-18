@@ -408,7 +408,6 @@ func (a AVAudioConverter) ConvertToBufferFromBufferError(outputBuffer IAVAudioPC
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("convertToBuffer:fromBuffer:error:"), outputBuffer, inputBuffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

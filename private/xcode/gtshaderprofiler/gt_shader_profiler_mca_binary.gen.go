@@ -119,18 +119,30 @@ func NewGTShaderProfilerMCABinary() GTShaderProfilerMCABinary {
 
 func NewGTShaderProfilerMCABinaryWithAGX2BinaryProgramTypeUniqueIdentifier(aGX2Binary unsafe.Pointer, type_ uint32, identifier uint64) GTShaderProfilerMCABinary {
 	instance := getGTShaderProfilerMCABinaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAGX2Binary:programType:uniqueIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerMCABinary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAGX2Binary:programType:uniqueIdentifier:"), aGX2Binary, type_, identifier)
 	return GTShaderProfilerMCABinaryFromID(rv)
 }
 
 func NewGTShaderProfilerMCABinaryWithAPSBinaryProgramTypeUniqueIdentifier(aPSBinary unsafe.Pointer, type_ uint32, identifier uint64) GTShaderProfilerMCABinary {
 	instance := getGTShaderProfilerMCABinaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAPSBinary:programType:uniqueIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerMCABinary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAPSBinary:programType:uniqueIdentifier:"), aPSBinary, type_, identifier)
 	return GTShaderProfilerMCABinaryFromID(rv)
 }
 
 func NewGTShaderProfilerMCABinaryWithMioBinaryProgramTypeUniqueIdentifier(binary objectivec.IObject, type_ uint32, identifier uint64) GTShaderProfilerMCABinary {
 	instance := getGTShaderProfilerMCABinaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMioBinary:programType:uniqueIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerMCABinary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMioBinary:programType:uniqueIdentifier:"), binary, type_, identifier)
 	return GTShaderProfilerMCABinaryFromID(rv)
 }

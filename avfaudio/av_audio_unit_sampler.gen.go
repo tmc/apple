@@ -214,7 +214,6 @@ func (a AVAudioUnitSampler) LoadInstrumentAtURLError(instrumentURL foundation.NS
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("loadInstrumentAtURL:error:"), instrumentURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -240,7 +239,6 @@ func (a AVAudioUnitSampler) LoadAudioFilesAtURLsError(audioFiles []foundation.NS
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("loadAudioFilesAtURLs:error:"), objectivec.IObjectSliceToNSArray(audioFiles), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -271,7 +269,6 @@ func (a AVAudioUnitSampler) LoadSoundBankInstrumentAtURLProgramBankMSBBankLSBErr
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("loadSoundBankInstrumentAtURL:program:bankMSB:bankLSB:error:"), bankURL, program, bankMSB, bankLSB, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

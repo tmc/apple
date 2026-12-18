@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -167,12 +168,14 @@ func (v VMUOptionParser) ClearOptionDescriptions() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("clearOptionDescriptions"))
 }
 func (v VMUOptionParser) ParseArgumentsWithBlock(arguments *int8, block VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseArguments:withBlock:"), arguments, _block1)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUOptionParser) ParseArgumentsArrayWithBlock(array objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("parseArgumentsArray:withBlock:"), array, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -180,11 +183,13 @@ func (v VMUOptionParser) PrintOptionDescriptions(descriptions objectivec.IObject
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("printOptionDescriptions:"), descriptions)
 }
 func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, flags uint64, handler VoidHandler) {
-	_block6, _ := NewVoidBlock(handler)
+	_block6, _cleanup6 := NewVoidBlock(handler)
+	defer _cleanup6()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:flags:handler:"), name, name2, kind, name3, description, flags, _block6)
 }
 func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, handler VoidHandler) {
-	_block5, _ := NewVoidBlock(handler)
+	_block5, _cleanup5 := NewVoidBlock(handler)
+	defer _cleanup5()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("registerOptionWithLongName:shortName:argumentKind:argumentName:optionDescription:handler:"), name, name2, kind, name3, description, _block5)
 }
 func (v VMUOptionParser) Usage(usage objectivec.IObject) {
@@ -258,59 +263,43 @@ func (v VMUOptionParser) SetSyntaxDescription(value string) {
 // ParseArgumentsWithBlockSync is a synchronous wrapper around [VMUOptionParser.ParseArgumentsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUOptionParser) ParseArgumentsWithBlockSync(ctx context.Context, arguments *int8) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.ParseArgumentsWithBlock(arguments, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ParseArgumentsArrayWithBlockSync is a synchronous wrapper around [VMUOptionParser.ParseArgumentsArrayWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUOptionParser) ParseArgumentsArrayWithBlockSync(ctx context.Context, array objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.ParseArgumentsArrayWithBlock(array, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandlerSync is a synchronous wrapper around [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandlerSync(ctx context.Context, name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject, flags uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionFlagsHandler(name, name2, kind, name3, description, flags, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandlerSync is a synchronous wrapper around [VMUOptionParser.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUOptionParser) RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandlerSync(ctx context.Context, name objectivec.IObject, name2 objectivec.IObject, kind int32, name3 objectivec.IObject, description objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.RegisterOptionWithLongNameShortNameArgumentKindArgumentNameOptionDescriptionHandler(name, name2, kind, name3, description, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

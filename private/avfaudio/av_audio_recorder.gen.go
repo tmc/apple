@@ -18,6 +18,7 @@ import (
 //
 // # Methods
 //
+//   - [AVAudioRecorder.AutoreleaseDelegate]
 //   - [AVAudioRecorder.BaseInit]
 //   - [AVAudioRecorder.FinishedRecording]
 //   - [AVAudioRecorder.InstantaneousMetering]
@@ -30,6 +31,12 @@ type AVAudioRecorder struct {
 }
 
 var _ publicapi.IAVAudioRecorder = AVAudioRecorder{}
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioRecorder) AutoreleaseDelegate() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("autoreleaseDelegate"))
+	return objectivec.Object{ID: rv}
+}
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioRecorder) BaseInit() objectivec.IObject {

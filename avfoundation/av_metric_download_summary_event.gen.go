@@ -125,8 +125,12 @@ func NewAVMetricDownloadSummaryEvent() AVMetricDownloadSummaryEvent {
 	return rv
 }
 
-// Deprecated: use NewAVMetricDownloadSummaryEvent instead.
-var NewMetricDownloadSummaryEvent = NewAVMetricDownloadSummaryEvent
+// Deprecated: Use [NewAVMetricDownloadSummaryEvent] instead.
+//
+//go:fix inline
+func NewMetricDownloadSummaryEvent() AVMetricDownloadSummaryEvent {
+	return NewAVMetricDownloadSummaryEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricDownloadSummaryEventWithCoder(coder foundation.INSCoder) AVMetricDownloadSummaryEvent {
@@ -135,8 +139,12 @@ func NewAVMetricDownloadSummaryEventWithCoder(coder foundation.INSCoder) AVMetri
 	return AVMetricDownloadSummaryEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricDownloadSummaryEventWithCoder instead.
-var NewMetricDownloadSummaryEventWithCoder = NewAVMetricDownloadSummaryEventWithCoder
+// Deprecated: Use [NewAVMetricDownloadSummaryEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricDownloadSummaryEventWithCoder(coder foundation.INSCoder) AVMetricDownloadSummaryEvent {
+	return NewAVMetricDownloadSummaryEventWithCoder(coder)
+}
 
 // Returns the total number of bytes downloaded by the download task.
 //

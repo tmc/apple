@@ -92,8 +92,12 @@ func NewNSSecureTextField() NSSecureTextField {
 	return rv
 }
 
-// Deprecated: use NewNSSecureTextField instead.
-var NewSecureTextField = NewNSSecureTextField
+// Deprecated: Use [NewNSSecureTextField] instead.
+//
+//go:fix inline
+func NewSecureTextField() NSSecureTextField {
+	return NewNSSecureTextField()
+}
 
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
@@ -116,8 +120,12 @@ func NewNSSecureTextFieldLabelWithAttributedString(attributedStringValue foundat
 	return NSSecureTextFieldFromID(rv)
 }
 
-// Deprecated: use NewNSSecureTextFieldLabelWithAttributedString instead.
-var NewSecureTextFieldLabelWithAttributedString = NewNSSecureTextFieldLabelWithAttributedString
+// Deprecated: Use [NewNSSecureTextFieldLabelWithAttributedString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSSecureTextField {
+	return NewNSSecureTextFieldLabelWithAttributedString(attributedStringValue)
+}
 
 // Initializes a text field for use as a static label that uses the system
 // default font, doesn’t wrap, and doesn’t have selectable text.
@@ -134,8 +142,12 @@ func NewNSSecureTextFieldLabelWithString(stringValue string) NSSecureTextField {
 	return NSSecureTextFieldFromID(rv)
 }
 
-// Deprecated: use NewNSSecureTextFieldLabelWithString instead.
-var NewSecureTextFieldLabelWithString = NewNSSecureTextFieldLabelWithString
+// Deprecated: Use [NewNSSecureTextFieldLabelWithString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldLabelWithString(stringValue string) NSSecureTextField {
+	return NewNSSecureTextFieldLabelWithString(stringValue)
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -146,8 +158,12 @@ func NewNSSecureTextFieldWithCoder(coder foundation.INSCoder) NSSecureTextField 
 	return NSSecureTextFieldFromID(rv)
 }
 
-// Deprecated: use NewNSSecureTextFieldWithCoder instead.
-var NewSecureTextFieldWithCoder = NewNSSecureTextFieldWithCoder
+// Deprecated: Use [NewNSSecureTextFieldWithCoder] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWithCoder(coder foundation.INSCoder) NSSecureTextField {
+	return NewNSSecureTextFieldWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -175,8 +191,12 @@ func NewNSSecureTextFieldWithFrame(frameRect corefoundation.CGRect) NSSecureText
 	return NSSecureTextFieldFromID(rv)
 }
 
-// Deprecated: use NewNSSecureTextFieldWithFrame instead.
-var NewSecureTextFieldWithFrame = NewNSSecureTextFieldWithFrame
+// Deprecated: Use [NewNSSecureTextFieldWithFrame] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWithFrame(frameRect corefoundation.CGRect) NSSecureTextField {
+	return NewNSSecureTextFieldWithFrame(frameRect)
+}
 
 // Initializes a single-line editable text field for user input using the
 // system default font and standard visual appearance.
@@ -193,8 +213,12 @@ func NewNSSecureTextFieldWithString(stringValue string) NSSecureTextField {
 	return NSSecureTextFieldFromID(rv)
 }
 
-// Deprecated: use NewNSSecureTextFieldWithString instead.
-var NewSecureTextFieldWithString = NewNSSecureTextFieldWithString
+// Deprecated: Use [NewNSSecureTextFieldWithString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWithString(stringValue string) NSSecureTextField {
+	return NewNSSecureTextFieldWithString(stringValue)
+}
 
 // Initializes a text field for use as a multiline static label with
 // selectable text that uses the system default font.
@@ -211,5 +235,9 @@ func NewNSSecureTextFieldWrappingLabelWithString(stringValue string) NSSecureTex
 	return NSSecureTextFieldFromID(rv)
 }
 
-// Deprecated: use NewNSSecureTextFieldWrappingLabelWithString instead.
-var NewSecureTextFieldWrappingLabelWithString = NewNSSecureTextFieldWrappingLabelWithString
+// Deprecated: Use [NewNSSecureTextFieldWrappingLabelWithString] instead.
+//
+//go:fix inline
+func NewSecureTextFieldWrappingLabelWithString(stringValue string) NSSecureTextField {
+	return NewNSSecureTextFieldWrappingLabelWithString(stringValue)
+}

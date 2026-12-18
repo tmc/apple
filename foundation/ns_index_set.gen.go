@@ -292,8 +292,12 @@ func NewNSIndexSet() NSIndexSet {
 	return rv
 }
 
-// Deprecated: use NewNSIndexSet instead.
-var NewIndexSet = NewNSIndexSet
+// Deprecated: Use [NewNSIndexSet] instead.
+//
+//go:fix inline
+func NewIndexSet() NSIndexSet {
+	return NewNSIndexSet()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(coder:)
 func NewNSIndexSetWithCoder(coder INSCoder) NSIndexSet {
@@ -302,8 +306,12 @@ func NewNSIndexSetWithCoder(coder INSCoder) NSIndexSet {
 	return NSIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSIndexSetWithCoder instead.
-var NewIndexSetWithCoder = NewNSIndexSetWithCoder
+// Deprecated: Use [NewNSIndexSetWithCoder] instead.
+//
+//go:fix inline
+func NewIndexSetWithCoder(coder INSCoder) NSIndexSet {
+	return NewNSIndexSetWithCoder(coder)
+}
 
 // Initializes an allocated [NSIndexSet] object with an index.
 //
@@ -320,8 +328,12 @@ func NewNSIndexSetWithIndex(value uint) NSIndexSet {
 	return NSIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSIndexSetWithIndex instead.
-var NewIndexSetWithIndex = NewNSIndexSetWithIndex
+// Deprecated: Use [NewNSIndexSetWithIndex] instead.
+//
+//go:fix inline
+func NewIndexSetWithIndex(value uint) NSIndexSet {
+	return NewNSIndexSetWithIndex(value)
+}
 
 // Initializes an allocated [NSIndexSet] object with an index set.
 //
@@ -342,8 +354,12 @@ func NewNSIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
 	return NSIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSIndexSetWithIndexSet instead.
-var NewIndexSetWithIndexSet = NewNSIndexSetWithIndexSet
+// Deprecated: Use [NewNSIndexSetWithIndexSet] instead.
+//
+//go:fix inline
+func NewIndexSetWithIndexSet(indexSet INSIndexSet) NSIndexSet {
+	return NewNSIndexSetWithIndexSet(indexSet)
+}
 
 // Initializes an allocated [NSIndexSet] object with an index range.
 //
@@ -374,8 +390,12 @@ func NewNSIndexSetWithIndexesInRange(range_ NSRange) NSIndexSet {
 	return NSIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSIndexSetWithIndexesInRange instead.
-var NewIndexSetWithIndexesInRange = NewNSIndexSetWithIndexesInRange
+// Deprecated: Use [NewNSIndexSetWithIndexesInRange] instead.
+//
+//go:fix inline
+func NewIndexSetWithIndexesInRange(range_ NSRange) NSIndexSet {
+	return NewNSIndexSetWithIndexesInRange(range_)
+}
 
 // Initializes an allocated [NSIndexSet] object with an index.
 //

@@ -81,7 +81,8 @@ func MERAWProcessorObjectFromID(id objc.ID) MERAWProcessorObject {
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MERAWProcessor/processFrame(fromImageBuffer:completionHandler:)
 func (o MERAWProcessorObject) ProcessFrameFromImageBufferCompletionHandler(inputFrame corevideo.CVImageBufferRef, completionHandler CVPixelBufferRefErrorHandler) {
-	_block1, _ := NewCVPixelBufferRefErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCVPixelBufferRefErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("processFrameFromImageBuffer:completionHandler:"), inputFrame, _block1)
 }
 

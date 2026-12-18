@@ -107,8 +107,12 @@ func NewAVAssetSegmentReport() AVAssetSegmentReport {
 	return rv
 }
 
-// Deprecated: use NewAVAssetSegmentReport instead.
-var NewAssetSegmentReport = NewAVAssetSegmentReport
+// Deprecated: Use [NewAVAssetSegmentReport] instead.
+//
+//go:fix inline
+func NewAssetSegmentReport() AVAssetSegmentReport {
+	return NewAVAssetSegmentReport()
+}
 
 // The type of segment data.
 //

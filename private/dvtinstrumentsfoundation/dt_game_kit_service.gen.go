@@ -47,17 +47,16 @@ func (dc DTGameKitServiceClass) Alloc() DTGameKitService {
 //   - [DTGameKitService.MessageReceived]
 //   - [DTGameKitService.InitWithChannel]
 type DTGameKitService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTGameKitServiceFromID constructs a [DTGameKitService] from an objc.ID.
 func DTGameKitServiceFromID(id objc.ID) DTGameKitService {
-	return DTGameKitService{objectivec.Object{ID: id}}
+	return DTGameKitService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTGameKitService embeds objectivec.Object because the parent type is
-// unavailable, but IDTGameKitService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTGameKitService implements IDTGameKitService.
+var _ IDTGameKitService = DTGameKitService{}
 
 // An interface definition for the [DTGameKitService] class.
 //

@@ -52,6 +52,7 @@ func (gc GTMioGPUInfoClass) Alloc() GTMioGPUInfo {
 //   - [GTMioGPUInfo.GpuVariant]
 //   - [GTMioGPUInfo.NumGPs]
 //   - [GTMioGPUInfo.NumMGPUs]
+//   - [GTMioGPUInfo.NumOverrideShaderCores]
 //   - [GTMioGPUInfo.NumShaderCores]
 //   - [GTMioGPUInfo.InitWithGPUInfo]
 type GTMioGPUInfo struct {
@@ -77,6 +78,7 @@ var _ IGTMioGPUInfo = GTMioGPUInfo{}
 //   - [IGTMioGPUInfo.GpuVariant]
 //   - [IGTMioGPUInfo.NumGPs]
 //   - [IGTMioGPUInfo.NumMGPUs]
+//   - [IGTMioGPUInfo.NumOverrideShaderCores]
 //   - [IGTMioGPUInfo.NumShaderCores]
 //   - [IGTMioGPUInfo.InitWithGPUInfo]
 type IGTMioGPUInfo interface {
@@ -91,6 +93,7 @@ type IGTMioGPUInfo interface {
 	GpuVariant() uint64
 	NumGPs() uint64
 	NumMGPUs() uint64
+	NumOverrideShaderCores() uint64
 	NumShaderCores() uint64
 	InitWithGPUInfo(gPUInfo *GTMioGPUInfoInternal) GTMioGPUInfo
 }
@@ -116,6 +119,10 @@ func NewGTMioGPUInfo() GTMioGPUInfo {
 
 func NewGTMioGPUInfoWithGPUInfo(gPUInfo *GTMioGPUInfoInternal) GTMioGPUInfo {
 	instance := getGTMioGPUInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGPUInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioGPUInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGPUInfo:"), unsafe.Pointer(gPUInfo))
 	return GTMioGPUInfoFromID(rv)
 }
@@ -151,6 +158,10 @@ func (g GTMioGPUInfo) NumGPs() uint64 {
 }
 func (g GTMioGPUInfo) NumMGPUs() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("numMGPUs"))
+	return rv
+}
+func (g GTMioGPUInfo) NumOverrideShaderCores() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("numOverrideShaderCores"))
 	return rv
 }
 func (g GTMioGPUInfo) NumShaderCores() uint64 {

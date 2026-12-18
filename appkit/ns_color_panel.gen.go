@@ -210,8 +210,12 @@ func NewNSColorPanel() NSColorPanel {
 	return rv
 }
 
-// Deprecated: use NewNSColorPanel instead.
-var NewColorPanel = NewNSColorPanel
+// Deprecated: Use [NewNSColorPanel] instead.
+//
+//go:fix inline
+func NewColorPanel() NSColorPanel {
+	return NewNSColorPanel()
+}
 
 // Creates a titled window that contains the specified content view
 // controller.
@@ -243,8 +247,12 @@ func NewNSColorPanelWindowWithContentViewController(contentViewController INSVie
 	return NSColorPanelFromID(rv)
 }
 
-// Deprecated: use NewNSColorPanelWindowWithContentViewController instead.
-var NewColorPanelWindowWithContentViewController = NewNSColorPanelWindowWithContentViewController
+// Deprecated: Use [NewNSColorPanelWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewColorPanelWindowWithContentViewController(contentViewController INSViewController) NSColorPanel {
+	return NewNSColorPanelWindowWithContentViewController(contentViewController)
+}
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -257,8 +265,12 @@ func NewNSColorPanelWithCoder(coder foundation.INSCoder) NSColorPanel {
 	return NSColorPanelFromID(rv)
 }
 
-// Deprecated: use NewNSColorPanelWithCoder instead.
-var NewColorPanelWithCoder = NewNSColorPanelWithCoder
+// Deprecated: Use [NewNSColorPanelWithCoder] instead.
+//
+//go:fix inline
+func NewColorPanelWithCoder(coder foundation.INSCoder) NSColorPanel {
+	return NewNSColorPanelWithCoder(coder)
+}
 
 // Initializes the window with the specified values.
 //
@@ -308,8 +320,12 @@ func NewNSColorPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundat
 	return NSColorPanelFromID(rv)
 }
 
-// Deprecated: use NewNSColorPanelWithContentRectStyleMaskBackingDefer instead.
-var NewColorPanelWithContentRectStyleMaskBackingDefer = NewNSColorPanelWithContentRectStyleMaskBackingDefer
+// Deprecated: Use [NewNSColorPanelWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewColorPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSColorPanel {
+	return NewNSColorPanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
+}
 
 // Initializes an allocated window with the specified values.
 //
@@ -362,8 +378,12 @@ func NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect coref
 	return NSColorPanelFromID(rv)
 }
 
-// Deprecated: use NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen instead.
-var NewColorPanelWithContentRectStyleMaskBackingDeferScreen = NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen
+// Deprecated: Use [NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSColorPanel {
+	return NewNSColorPanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
+}
 
 // Sets the color panel’s action message.
 //

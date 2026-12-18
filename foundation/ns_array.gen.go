@@ -541,8 +541,12 @@ func NewNSArray() NSArray {
 	return rv
 }
 
-// Deprecated: use NewNSArray instead.
-var NewArray = NewNSArray
+// Deprecated: Use [NewNSArray] instead.
+//
+//go:fix inline
+func NewArray() NSArray {
+	return NewNSArray()
+}
 
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
@@ -566,8 +570,12 @@ func NewNSArrayWithArray(array []objectivec.IObject) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: use NewNSArrayWithArray instead.
-var NewArrayWithArray = NewNSArrayWithArray
+// Deprecated: Use [NewNSArrayWithArray] instead.
+//
+//go:fix inline
+func NewArrayWithArray(array []objectivec.IObject) NSArray {
+	return NewNSArrayWithArray(array)
+}
 
 // Initializes a newly allocated array using `anArray` as the source of data
 // objects for the array.
@@ -609,8 +617,12 @@ func NewNSArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: use NewNSArrayWithArrayCopyItems instead.
-var NewArrayWithArrayCopyItems = NewNSArrayWithArrayCopyItems
+// Deprecated: Use [NewNSArrayWithArrayCopyItems] instead.
+//
+//go:fix inline
+func NewArrayWithArrayCopyItems(array []objectivec.IObject, flag bool) NSArray {
+	return NewNSArrayWithArrayCopyItems(array, flag)
+}
 
 // # Return Value
 //
@@ -623,8 +635,12 @@ func NewNSArrayWithCoder(coder INSCoder) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: use NewNSArrayWithCoder instead.
-var NewArrayWithCoder = NewNSArrayWithCoder
+// Deprecated: Use [NewNSArrayWithCoder] instead.
+//
+//go:fix inline
+func NewArrayWithCoder(coder INSCoder) NSArray {
+	return NewNSArrayWithCoder(coder)
+}
 
 // Creates and returns an array containing a given object.
 //
@@ -645,8 +661,12 @@ func NewNSArrayWithObject(anObject objectivec.IObject) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: use NewNSArrayWithObject instead.
-var NewArrayWithObject = NewNSArrayWithObject
+// Deprecated: Use [NewNSArrayWithObject] instead.
+//
+//go:fix inline
+func NewArrayWithObject(anObject objectivec.IObject) NSArray {
+	return NewNSArrayWithObject(anObject)
+}
 
 // Initializes a newly allocated array by placing in it the objects in the
 // argument list.
@@ -675,8 +695,12 @@ func NewNSArrayWithObjects(firstObj objectivec.IObject) NSArray {
 	return NSArrayFromID(rv)
 }
 
-// Deprecated: use NewNSArrayWithObjects instead.
-var NewArrayWithObjects = NewNSArrayWithObjects
+// Deprecated: Use [NewNSArrayWithObjects] instead.
+//
+//go:fix inline
+func NewArrayWithObjects(firstObj objectivec.IObject) NSArray {
+	return NewNSArrayWithObjects(firstObj)
+}
 
 // Initializes a newly allocated array by placing in it the objects contained
 // in a given array.
@@ -1976,7 +2000,6 @@ func (a NSArray) InitWithContentsOfURLError(url INSURL) (NSArray, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSArray{}, NSErrorFrom(errorPtr)
 	}
 	return NSArrayFromID(rv), nil
@@ -1988,7 +2011,6 @@ func (a NSArray) WriteToURLError(url INSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2180,7 +2202,6 @@ func (_NSArrayClass NSArrayClass) ArrayWithContentsOfURLError(url INSURL) ([]obj
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](objc.ID(_NSArrayClass.class), objc.Sel("arrayWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {

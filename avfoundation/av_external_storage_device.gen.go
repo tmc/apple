@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -142,8 +143,12 @@ func NewAVExternalStorageDevice() AVExternalStorageDevice {
 	return rv
 }
 
-// Deprecated: use NewAVExternalStorageDevice instead.
-var NewExternalStorageDevice = NewAVExternalStorageDevice
+// Deprecated: Use [NewAVExternalStorageDevice] instead.
+//
+//go:fix inline
+func NewExternalStorageDevice() AVExternalStorageDevice {
+	return NewAVExternalStorageDevice()
+}
 
 // Generates an array of security scoped URLs that are compliant for digital
 // camera formats, where each element has a different path extension.
@@ -184,7 +189,6 @@ func (e AVExternalStorageDevice) NextAvailableURLsWithPathExtensionsError(extens
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](e.ID, objc.Sel("nextAvailableURLsWithPathExtensions:error:"), objectivec.StringSliceToNSArray(extensionArray), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) foundation.NSURL {
@@ -307,14 +311,17 @@ func (_AVExternalStorageDeviceClass AVExternalStorageDeviceClass) AuthorizationS
 // RequestAccess is a synchronous wrapper around [AVExternalStorageDevice.RequestAccessWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ec AVExternalStorageDeviceClass) RequestAccess(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	ec.RequestAccessWithCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	ec.RequestAccessWithCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

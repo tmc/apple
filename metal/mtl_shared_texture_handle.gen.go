@@ -118,8 +118,12 @@ func NewMTLSharedTextureHandle() MTLSharedTextureHandle {
 	return rv
 }
 
-// Deprecated: use NewMTLSharedTextureHandle instead.
-var NewSharedTextureHandle = NewMTLSharedTextureHandle
+// Deprecated: Use [NewMTLSharedTextureHandle] instead.
+//
+//go:fix inline
+func NewSharedTextureHandle() MTLSharedTextureHandle {
+	return NewMTLSharedTextureHandle()
+}
 
 // See: https://developer.apple.com/documentation/Metal/MTLSharedTextureHandle/init(coder:)
 func NewMTLSharedTextureHandleWithCoder(coder foundation.INSCoder) MTLSharedTextureHandle {
@@ -128,8 +132,12 @@ func NewMTLSharedTextureHandleWithCoder(coder foundation.INSCoder) MTLSharedText
 	return MTLSharedTextureHandleFromID(rv)
 }
 
-// Deprecated: use NewMTLSharedTextureHandleWithCoder instead.
-var NewSharedTextureHandleWithCoder = NewMTLSharedTextureHandleWithCoder
+// Deprecated: Use [NewMTLSharedTextureHandleWithCoder] instead.
+//
+//go:fix inline
+func NewSharedTextureHandleWithCoder(coder foundation.INSCoder) MTLSharedTextureHandle {
+	return NewMTLSharedTextureHandleWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/Metal/MTLSharedTextureHandle/init(coder:)
 func (s MTLSharedTextureHandle) InitWithCoder(coder foundation.INSCoder) MTLSharedTextureHandle {

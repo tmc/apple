@@ -48,7 +48,6 @@ func (cc CLMonitorConfigurationClass) Alloc() CLMonitorConfiguration {
 //
 // # Instance properties
 //
-//   - [CLMonitorConfiguration.EventHandler]: The block the framework calls as the event handler for the location monitor instance.
 //   - [CLMonitorConfiguration.Name]: The name of the monitor instance.
 //   - [CLMonitorConfiguration.Queue]: The dispatch queue to bind the instance of a location monitor to.
 //
@@ -71,7 +70,6 @@ var _ ICLMonitorConfiguration = CLMonitorConfiguration{}
 //
 // # Instance properties
 //
-//   - [ICLMonitorConfiguration.EventHandler]: The block the framework calls as the event handler for the location monitor instance.
 //   - [ICLMonitorConfiguration.Name]: The name of the monitor instance.
 //   - [ICLMonitorConfiguration.Queue]: The dispatch queue to bind the instance of a location monitor to.
 //
@@ -81,8 +79,6 @@ type ICLMonitorConfiguration interface {
 
 	// Topic: Instance properties
 
-	// The block the framework calls as the event handler for the location monitor instance.
-	EventHandler() CLMonitorCLMonitoringEventHandler
 	// The name of the monitor instance.
 	Name() string
 	// The dispatch queue to bind the instance of a location monitor to.
@@ -120,19 +116,10 @@ func NewMonitorConfiguration() CLMonitorConfiguration {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLMonitorConfiguration/configWithMonitorName:queue:eventHandler:
 func (_CLMonitorConfigurationClass CLMonitorConfigurationClass) ConfigWithMonitorNameQueueEventHandler(name string, queue dispatch.Queue, eventHandler CLMonitorCLMonitoringEventHandler) CLMonitorConfiguration {
-	_block2, _ := NewCLMonitorCLMonitoringEventBlock(eventHandler)
+	_block2, _cleanup2 := NewCLMonitorCLMonitoringEventBlock(eventHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](objc.ID(_CLMonitorConfigurationClass.class), objc.Sel("configWithMonitorName:queue:eventHandler:"), objc.String(name), uintptr(queue.Handle()), _block2)
 	return CLMonitorConfigurationFromID(rv)
-}
-
-// The block the framework calls as the event handler for the location monitor
-// instance.
-//
-// See: https://developer.apple.com/documentation/CoreLocation/CLMonitorConfiguration/eventHandler
-func (m CLMonitorConfiguration) EventHandler() CLMonitorCLMonitoringEventHandler {
-	rv := objc.Send[objc.ID](m.ID, objc.Sel("eventHandler"))
-	_ = rv
-	return nil
 }
 
 // The name of the monitor instance.

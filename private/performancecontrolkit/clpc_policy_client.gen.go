@@ -108,7 +108,6 @@ func (c CLPCPolicyClient) IsLowPowerModeCandidateError(candidate uint64) (bool, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("isLowPowerModeCandidate:error:"), candidate, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -121,7 +120,6 @@ func (c CLPCPolicyClient) SetCLPCTrialIDError(id uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setCLPCTrialID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

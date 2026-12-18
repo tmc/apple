@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -142,14 +143,14 @@ func (g GTServiceProviderXPCProxy) RegisterServiceForProcess(service objectivec.
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("registerService:forProcess:"), service, process)
 }
 func (g GTServiceProviderXPCProxy) WaitForServiceCompletionHandler(service objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("waitForService:completionHandler:"), service, _block1)
 }
 func (g GTServiceProviderXPCProxy) WaitForServiceError(service objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("waitForService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -166,14 +167,19 @@ func (g GTServiceProviderXPCProxy) InitWithConnectionRemoteProperties(connection
 // WaitForService is a synchronous wrapper around [GTServiceProviderXPCProxy.WaitForServiceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTServiceProviderXPCProxy) WaitForService(ctx context.Context, service objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.WaitForServiceCompletionHandler(service, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.WaitForServiceCompletionHandler(service, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

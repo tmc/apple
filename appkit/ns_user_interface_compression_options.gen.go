@@ -163,8 +163,12 @@ func NewNSUserInterfaceCompressionOptions() NSUserInterfaceCompressionOptions {
 	return rv
 }
 
-// Deprecated: use NewNSUserInterfaceCompressionOptions instead.
-var NewUserInterfaceCompressionOptions = NewNSUserInterfaceCompressionOptions
+// Deprecated: Use [NewNSUserInterfaceCompressionOptions] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptions() NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptions()
+}
 
 // Creates an option object from data in an unarchiver.
 //
@@ -175,8 +179,12 @@ func NewNSUserInterfaceCompressionOptionsWithCoder(coder foundation.INSCoder) NS
 	return NSUserInterfaceCompressionOptionsFromID(rv)
 }
 
-// Deprecated: use NewNSUserInterfaceCompressionOptionsWithCoder instead.
-var NewUserInterfaceCompressionOptionsWithCoder = NewNSUserInterfaceCompressionOptionsWithCoder
+// Deprecated: Use [NewNSUserInterfaceCompressionOptionsWithCoder] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptionsWithCoder(coder foundation.INSCoder) NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptionsWithCoder(coder)
+}
 
 // Creates an option object that represents the union of the supplied options.
 //
@@ -189,8 +197,12 @@ func NewNSUserInterfaceCompressionOptionsWithCompressionOptions(options foundati
 	return NSUserInterfaceCompressionOptionsFromID(rv)
 }
 
-// Deprecated: use NewNSUserInterfaceCompressionOptionsWithCompressionOptions instead.
-var NewUserInterfaceCompressionOptionsWithCompressionOptions = NewNSUserInterfaceCompressionOptionsWithCompressionOptions
+// Deprecated: Use [NewNSUserInterfaceCompressionOptionsWithCompressionOptions] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptionsWithCompressionOptions(options foundation.INSSet) NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptionsWithCompressionOptions(options)
+}
 
 // Creates an option object with the given identifier string.
 //
@@ -205,8 +217,12 @@ func NewNSUserInterfaceCompressionOptionsWithIdentifier(identifier string) NSUse
 	return NSUserInterfaceCompressionOptionsFromID(rv)
 }
 
-// Deprecated: use NewNSUserInterfaceCompressionOptionsWithIdentifier instead.
-var NewUserInterfaceCompressionOptionsWithIdentifier = NewNSUserInterfaceCompressionOptionsWithIdentifier
+// Deprecated: Use [NewNSUserInterfaceCompressionOptionsWithIdentifier] instead.
+//
+//go:fix inline
+func NewUserInterfaceCompressionOptionsWithIdentifier(identifier string) NSUserInterfaceCompressionOptions {
+	return NewNSUserInterfaceCompressionOptionsWithIdentifier(identifier)
+}
 
 // Creates an option object that represents the union of the supplied options.
 //

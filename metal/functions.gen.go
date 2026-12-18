@@ -142,87 +142,6 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _mTLCopyAllDevices func() objc.ID
-var _mTLCopyAllDevicesErr error
-
-// TryMTLCopyAllDevices is like [MTLCopyAllDevices] but returns an error
-// instead of panicking if MTLCopyAllDevices is unavailable at run time.
-func TryMTLCopyAllDevices() ([]MTLDeviceObject, error) {
-	if _mTLCopyAllDevices == nil {
-		return nil, symbolCallError("MTLCopyAllDevices", "10.11", _mTLCopyAllDevicesErr)
-	}
-	arrID := _mTLCopyAllDevices()
-	if arrID == 0 {
-		return nil, nil
-	}
-	count := objc.Send[uint](arrID, objc.Sel("count"))
-	result := make([]MTLDeviceObject, count)
-	for i := uint(0); i < count; i++ {
-		elemID := objc.Send[objc.ID](arrID, objc.Sel("objectAtIndex:"), i)
-		result[i] = MTLDeviceObjectFromID(elemID)
-	}
-	return result, nil
-}
-
-// MTLCopyAllDevices returns an array of all the Metal device instances in the system.
-//
-// It panics if MTLCopyAllDevices is unavailable at run time;
-// use [TryMTLCopyAllDevices] to get an error instead.
-//
-// Introduced in macOS 10.11.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLCopyAllDevices()
-func MTLCopyAllDevices() []MTLDeviceObject {
-	result, callErr := TryMTLCopyAllDevices()
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _mTLCopyAllDevicesWithObserver func(observer objectivec.Object, handler unsafe.Pointer) objc.ID
-var _mTLCopyAllDevicesWithObserverErr error
-
-// TryMTLCopyAllDevicesWithObserver is like [MTLCopyAllDevicesWithObserver] but returns an error
-// instead of panicking if MTLCopyAllDevicesWithObserver is unavailable at run time.
-func TryMTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDeviceNotificationHandler) ([]MTLDeviceObject, error) {
-	if _mTLCopyAllDevicesWithObserver == nil {
-		return nil, symbolCallError("MTLCopyAllDevicesWithObserver", "10.13", _mTLCopyAllDevicesWithObserverErr)
-	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID, blockArg1 objc.ID) {
-		handler(MTLDeviceObjectFromID(blockArg0), objc.IDToString(blockArg1))
-	})
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
-	arrID := _mTLCopyAllDevicesWithObserver(observer, _block0)
-	if arrID == 0 {
-		return nil, nil
-	}
-	count := objc.Send[uint](arrID, objc.Sel("count"))
-	result := make([]MTLDeviceObject, count)
-	for i := uint(0); i < count; i++ {
-		elemID := objc.Send[objc.ID](arrID, objc.Sel("objectAtIndex:"), i)
-		result[i] = MTLDeviceObjectFromID(elemID)
-	}
-	return result, nil
-}
-
-// MTLCopyAllDevicesWithObserver returns an array of all the Metal GPU devices in the system and registers a notification handler that Metal calls when the device list changes.
-//
-// It panics if MTLCopyAllDevicesWithObserver is unavailable at run time;
-// use [TryMTLCopyAllDevicesWithObserver] to get an error instead.
-//
-// Introduced in macOS 10.13.
-//
-// See: https://developer.apple.com/documentation/Metal/MTLCopyAllDevicesWithObserver
-func MTLCopyAllDevicesWithObserver(observer objectivec.Object, handler MTLDeviceNotificationHandler) []MTLDeviceObject {
-	result, callErr := TryMTLCopyAllDevicesWithObserver(observer, handler)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _mTLCreateSystemDefaultDevice func() unsafe.Pointer
 var _mTLCreateSystemDefaultDeviceErr error
 
@@ -382,6 +301,8 @@ func TryMTLRemoveDeviceObserver(observer objectivec.Object) error {
 //
 // Introduced in macOS 10.13.
 //
+// Deprecated: Deprecated since macOS 27.0.
+//
 // See: https://developer.apple.com/documentation/Metal/MTLRemoveDeviceObserver(_:)
 func MTLRemoveDeviceObserver(observer objectivec.Object) {
 	if callErr := TryMTLRemoveDeviceObserver(observer); callErr != nil {
@@ -393,8 +314,6 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_mTLCopyAllDevices, &_mTLCopyAllDevicesErr, frameworkHandle, "MTLCopyAllDevices", "10.11")
-	registerFunc(&_mTLCopyAllDevicesWithObserver, &_mTLCopyAllDevicesWithObserverErr, frameworkHandle, "MTLCopyAllDevicesWithObserver", "10.13")
 	registerFunc(&_mTLCreateSystemDefaultDevice, &_mTLCreateSystemDefaultDeviceErr, frameworkHandle, "MTLCreateSystemDefaultDevice", "10.11")
 	registerFunc(&_mTLIOCompressionContextAppendData, &_mTLIOCompressionContextAppendDataErr, frameworkHandle, "MTLIOCompressionContextAppendData", "13.0")
 	registerSymbol(&_mTLIOCompressionContextDefaultChunkSizeSymbol, &_mTLIOCompressionContextDefaultChunkSizeErr, frameworkHandle, "MTLIOCompressionContextDefaultChunkSize", "")

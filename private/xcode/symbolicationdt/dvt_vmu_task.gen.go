@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -63,6 +64,7 @@ func (dc DvtVMUTaskClass) Alloc() DvtVMUTask {
 //   - [DvtVMUTask.IsGeneratedCorpse]
 //   - [DvtVMUTask.IsKernel]
 //   - [DvtVMUTask.IsRestricted]
+//   - [DvtVMUTask.IsSimulator]
 //   - [DvtVMUTask.IsTranslated]
 //   - [DvtVMUTask.MemoryCache]
 //   - [DvtVMUTask.Pid]
@@ -110,6 +112,7 @@ var _ IDvtVMUTask = DvtVMUTask{}
 //   - [IDvtVMUTask.IsGeneratedCorpse]
 //   - [IDvtVMUTask.IsKernel]
 //   - [IDvtVMUTask.IsRestricted]
+//   - [IDvtVMUTask.IsSimulator]
 //   - [IDvtVMUTask.IsTranslated]
 //   - [IDvtVMUTask.MemoryCache]
 //   - [IDvtVMUTask.Pid]
@@ -143,6 +146,7 @@ type IDvtVMUTask interface {
 	IsGeneratedCorpse() bool
 	IsKernel() bool
 	IsRestricted() bool
+	IsSimulator() bool
 	IsTranslated() bool
 	MemoryCache() objectivec.IObject
 	Pid() int32
@@ -179,9 +183,12 @@ func NewDvtVMUTask() DvtVMUTask {
 func NewDvtVMUTaskWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTask, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUTaskClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUTask{}, &objc.UnrecognizedSelectorError{Selector: "initWithCorePath:originalBinaryPaths:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUTask{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -192,12 +199,20 @@ func NewDvtVMUTaskWithCorePathOriginalBinaryPathsError(path objectivec.IObject, 
 
 func NewDvtVMUTaskWithTask(task uint32) DvtVMUTask {
 	instance := getDvtVMUTaskClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUTask{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return DvtVMUTaskFromID(rv)
 }
 
 func NewDvtVMUTaskWithTaskIsGeneratedCorpse(task uint32, corpse bool) DvtVMUTask {
 	instance := getDvtVMUTaskClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:isGeneratedCorpse:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUTask{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:isGeneratedCorpse:"), task, corpse)
 	return DvtVMUTaskFromID(rv)
 }
@@ -210,14 +225,14 @@ func (d DvtVMUTask) CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAn
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createAnalysisTaskWithOptions:timeLimitInSeconds:outTargetIsAncestor:forkCorpseRetryTime:error:"), options, seconds, ancestor, time, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (d DvtVMUTask) CreateSymbolicatorWithFlagsAndNotification(flags uint32, notification VoidHandler) CSTypeRef {
-	_block1, _ := NewVoidBlock(notification)
+	_block1, _cleanup1 := NewVoidBlock(notification)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[CSTypeRef](d.ID, objc.Sel("createSymbolicatorWithFlags:andNotification:"), flags, _block1)
 	return CSTypeRef(rv)
 }
@@ -289,7 +304,6 @@ func (d DvtVMUTask) InitWithCorePathOriginalBinaryPathsError(path objectivec.IOb
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUTask), foundation.NSErrorFrom(errorPtr)
 	}
 	return DvtVMUTaskFromID(rv), nil
@@ -324,6 +338,10 @@ func (d DvtVMUTask) IsRestricted() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRestricted"))
 	return rv
 }
+func (d DvtVMUTask) IsSimulator() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSimulator"))
+	return rv
+}
 func (d DvtVMUTask) TaskType() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("taskType"))
 	return rv
@@ -332,14 +350,10 @@ func (d DvtVMUTask) TaskType() uint64 {
 // CreateSymbolicatorWithFlagsAndNotificationSync is a synchronous wrapper around [DvtVMUTask.CreateSymbolicatorWithFlagsAndNotification].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUTask) CreateSymbolicatorWithFlagsAndNotificationSync(ctx context.Context, flags uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.CreateSymbolicatorWithFlagsAndNotification(flags, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -246,7 +247,8 @@ func (m CLMonitor) RemoveConditionFromMonitoringWithIdentifier(identifier string
 // [CLMonitor]: https://developer.apple.com/documentation/CoreLocation/CLMonitor-2r51v
 // [protectedDataDidBecomeAvailableNotification]: https://developer.apple.com/documentation/UIKit/UIApplication/protectedDataDidBecomeAvailableNotification
 func (_CLMonitorClass CLMonitorClass) RequestMonitorWithConfigurationCompletion(config ICLMonitorConfiguration, completionHandler CLMonitorHandler) {
-	_block1, _ := NewCLMonitorBlock(completionHandler)
+	_block1, _cleanup1 := NewCLMonitorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_CLMonitorClass.class), objc.Sel("requestMonitorWithConfiguration:completion:"), config, _block1)
 }
 
@@ -270,14 +272,13 @@ func (m CLMonitor) Name() string {
 // RequestMonitorWithConfigurationCompletionSync is a synchronous wrapper around [CLMonitor.RequestMonitorWithConfigurationCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (mc CLMonitorClass) RequestMonitorWithConfigurationCompletionSync(ctx context.Context, config ICLMonitorConfiguration) (*CLMonitor, error) {
-	done := make(chan *CLMonitor, 1)
-	mc.RequestMonitorWithConfigurationCompletion(config, func(val *CLMonitor) {
-		done <- val
+	done := objcresult.New(func(val *CLMonitor) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	mc.RequestMonitorWithConfigurationCompletion(config, func(val *CLMonitor) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

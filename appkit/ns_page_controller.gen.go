@@ -371,8 +371,12 @@ func NewNSPageController() NSPageController {
 	return rv
 }
 
-// Deprecated: use NewNSPageController instead.
-var NewPageController = NewNSPageController
+// Deprecated: Use [NewNSPageController] instead.
+//
+//go:fix inline
+func NewPageController() NSPageController {
+	return NewNSPageController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSPageControllerWithCoder(coder foundation.INSCoder) NSPageController {
@@ -381,8 +385,12 @@ func NewNSPageControllerWithCoder(coder foundation.INSCoder) NSPageController {
 	return NSPageControllerFromID(rv)
 }
 
-// Deprecated: use NewNSPageControllerWithCoder instead.
-var NewPageControllerWithCoder = NewNSPageControllerWithCoder
+// Deprecated: Use [NewNSPageControllerWithCoder] instead.
+//
+//go:fix inline
+func NewPageControllerWithCoder(coder foundation.INSCoder) NSPageController {
+	return NewNSPageControllerWithCoder(coder)
+}
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -418,8 +426,12 @@ func NewNSPageControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil
 	return NSPageControllerFromID(rv)
 }
 
-// Deprecated: use NewNSPageControllerWithNibNameBundle instead.
-var NewPageControllerWithNibNameBundle = NewNSPageControllerWithNibNameBundle
+// Deprecated: Use [NewNSPageControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewPageControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSPageController {
+	return NewNSPageControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
+}
 
 // Navigates to the specific object.
 //

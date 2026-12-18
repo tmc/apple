@@ -127,8 +127,12 @@ func NewNSPDFImageRep() NSPDFImageRep {
 	return rv
 }
 
-// Deprecated: use NewNSPDFImageRep instead.
-var NewPDFImageRep = NewNSPDFImageRep
+// Deprecated: Use [NewNSPDFImageRep] instead.
+//
+//go:fix inline
+func NewPDFImageRep() NSPDFImageRep {
+	return NewNSPDFImageRep()
+}
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -140,8 +144,12 @@ func NewNSPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
 	return NSPDFImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSPDFImageRepWithCoder instead.
-var NewPDFImageRepWithCoder = NewNSPDFImageRepWithCoder
+// Deprecated: Use [NewNSPDFImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewPDFImageRepWithCoder(coder foundation.INSCoder) NSPDFImageRep {
+	return NewNSPDFImageRepWithCoder(coder)
+}
 
 // Returns a representation of an image initialized with the specified PDF
 // data.
@@ -161,8 +169,12 @@ func NewNSPDFImageRepWithData(pdfData foundation.NSData) NSPDFImageRep {
 	return NSPDFImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSPDFImageRepWithData instead.
-var NewPDFImageRepWithData = NewNSPDFImageRepWithData
+// Deprecated: Use [NewNSPDFImageRepWithData] instead.
+//
+//go:fix inline
+func NewPDFImageRepWithData(pdfData foundation.NSData) NSPDFImageRep {
+	return NewNSPDFImageRepWithData(pdfData)
+}
 
 // Returns a representation of an image initialized with the specified PDF
 // data.

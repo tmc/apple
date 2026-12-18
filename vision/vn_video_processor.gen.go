@@ -183,7 +183,6 @@ func (v VNVideoProcessor) AddRequestProcessingOptionsError(request IVNRequest, p
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("addRequest:processingOptions:error:"), request, processingOptions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -202,7 +201,6 @@ func (v VNVideoProcessor) RemoveRequestError(request IVNRequest) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("removeRequest:error:"), request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -228,7 +226,6 @@ func (v VNVideoProcessor) AnalyzeTimeRangeError(timeRange coremedia.CMTimeRange)
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("analyzeTimeRange:error:"), timeRange, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

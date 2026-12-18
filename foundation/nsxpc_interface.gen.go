@@ -141,8 +141,12 @@ func NewNSXPCInterface() NSXPCInterface {
 	return rv
 }
 
-// Deprecated: use NewNSXPCInterface instead.
-var NewXPCInterface = NewNSXPCInterface
+// Deprecated: Use [NewNSXPCInterface] instead.
+//
+//go:fix inline
+func NewXPCInterface() NSXPCInterface {
+	return NewNSXPCInterface()
+}
 
 // Returns an NSXPCInterface instance for a given protocol.
 //
@@ -158,8 +162,12 @@ func NewNSXPCInterfaceWithProtocol(protocol_ *objectivec.Protocol) NSXPCInterfac
 	return NSXPCInterfaceFromID(rv)
 }
 
-// Deprecated: use NewNSXPCInterfaceWithProtocol instead.
-var NewXPCInterfaceWithProtocol = NewNSXPCInterfaceWithProtocol
+// Deprecated: Use [NewNSXPCInterfaceWithProtocol] instead.
+//
+//go:fix inline
+func NewXPCInterfaceWithProtocol(protocol_ *objectivec.Protocol) NSXPCInterface {
+	return NewNSXPCInterfaceWithProtocol(protocol_)
+}
 
 // Returns the current list of allowed classes that can appear within the
 // specified collection object argument to the specified method.

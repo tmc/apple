@@ -103,7 +103,6 @@ func NewBlankDiskImageCreatorWithURLDefaultFormatError(url foundation.NSURL, for
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return BlankDiskImageCreator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -121,7 +120,6 @@ func NewBlankDiskImageCreatorWithURLError(url foundation.NSURL) (BlankDiskImageC
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return BlankDiskImageCreator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -134,7 +132,6 @@ func (b BlankDiskImageCreator) CreateImageWithNumBlocksError(numBlocks uint64) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](b.ID, objc.Sel("createImageWithNumBlocks:error:"), numBlocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -147,7 +144,6 @@ func (b BlankDiskImageCreator) InitWithURLError(url foundation.NSURL) (BlankDisk
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](b.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return BlankDiskImageCreator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return BlankDiskImageCreatorFromID(rv), nil

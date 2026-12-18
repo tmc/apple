@@ -59,7 +59,8 @@ func (o WKWebExtensionWindowObject) ActiveTabForWebExtensionContext(context IWKW
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionWindow/close(for:completionHandler:)
 func (o WKWebExtensionWindowObject) CloseForWebExtensionContextCompletionHandler(context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("closeForWebExtensionContext:completionHandler:"), context, _block1)
 }
 
@@ -76,7 +77,8 @@ func (o WKWebExtensionWindowObject) CloseForWebExtensionContextCompletionHandler
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionWindow/focus(for:completionHandler:)
 func (o WKWebExtensionWindowObject) FocusForWebExtensionContextCompletionHandler(context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("focusForWebExtensionContext:completionHandler:"), context, _block1)
 }
 
@@ -145,7 +147,8 @@ func (o WKWebExtensionWindowObject) ScreenFrameForWebExtensionContext(context IW
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionWindow/setFrame(_:for:completionHandler:)
 func (o WKWebExtensionWindowObject) SetFrameForWebExtensionContextCompletionHandler(frame corefoundation.CGRect, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setFrame:forWebExtensionContext:completionHandler:"), frame, context, _block2)
 }
 
@@ -167,7 +170,8 @@ func (o WKWebExtensionWindowObject) SetFrameForWebExtensionContextCompletionHand
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionWindow/setWindowState(_:for:completionHandler:)
 func (o WKWebExtensionWindowObject) SetWindowStateForWebExtensionContextCompletionHandler(state WKWebExtensionWindowState, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setWindowState:forWebExtensionContext:completionHandler:"), state, context, _block2)
 }
 

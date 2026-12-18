@@ -290,8 +290,8 @@ func (c CKModifyRecordsOperation) SetRecordIDsToDelete(value []CKRecordID) {
 //
 // See: https://developer.apple.com/documentation/CloudKit/CKModifyRecordsOperation/clientChangeTokenData
 func (c CKModifyRecordsOperation) ClientChangeTokenData() foundation.NSData {
-	rv := objc.Send[foundation.NSData](c.ID, objc.Sel("clientChangeTokenData"))
-	return foundation.NSData(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("clientChangeTokenData"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (c CKModifyRecordsOperation) SetClientChangeTokenData(value foundation.NSData) {
 	objc.Send[struct{}](c.ID, objc.Sel("setClientChangeTokenData:"), value)

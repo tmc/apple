@@ -93,13 +93,12 @@ func (nc NSTypesetterClass) Alloc() NSTypesetter {
 //
 // - [NSTypesetter.CharacterRangeForGlyphRangeActualGlyphRange] -
 // [NSTypesetter.GlyphRangeForCharacterRangeActualCharacterRange] -
-// [NSTypesetter.GetGlyphsInRangeGlyphsCharacterIndexesGlyphInscriptionsElasticBitsBidiLevels]
+// [getGlyphs(in:glyphs:characterIndexes:glyphInscriptions:elasticBits:bidiLevels:)]
 // -
 // [NSTypesetter.GetLineFragmentRectUsedRectRemainingRectForStartingGlyphAtIndexProposedRectLineSpacingParagraphSpacingBeforeParagraphSpacingAfter]
 // - [NSTypesetter.SetLineFragmentRectForGlyphRangeUsedRectBaselineOffset] -
-// [NSTypesetter.SubstituteGlyphsInRangeWithGlyphs] -
-// [NSTypesetter.InsertGlyphAtGlyphIndexCharacterIndex] -
-// [NSTypesetter.DeleteGlyphsInRange] -
+// [substituteGlyphs(in:withGlyphs:)] -
+// [insertGlyph(_:atGlyphIndex:characterIndex:)] - [deleteGlyphs(in:)] -
 // [NSTypesetter.SetNotShownAttributeForGlyphRange] -
 // [NSTypesetter.SetDrawsOutsideLineFragmentForGlyphRange] -
 // [NSTypesetter.SetLocationWithAdvancementsForStartOfGlyphRange] -
@@ -212,6 +211,11 @@ func (nc NSTypesetterClass) Alloc() NSTypesetter {
 //   - [NSTypesetter.ActionForControlCharacterAtIndex]: Returns the action associated with a control character.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTypesetter
+//
+// [deleteGlyphs(in:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/deleteGlyphs(in:)
+// [getGlyphs(in:glyphs:characterIndexes:glyphInscriptions:elasticBits:bidiLevels:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/getGlyphs(in:glyphs:characterIndexes:glyphInscriptions:elasticBits:bidiLevels:)
+// [insertGlyph(_:atGlyphIndex:characterIndex:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/insertGlyph(_:atGlyphIndex:characterIndex:)
+// [substituteGlyphs(in:withGlyphs:)]: https://developer.apple.com/documentation/AppKit/NSTypesetter/substituteGlyphs(in:withGlyphs:)
 type NSTypesetter struct {
 	objectivec.Object
 }
@@ -483,8 +487,12 @@ func NewNSTypesetter() NSTypesetter {
 	return rv
 }
 
-// Deprecated: use NewNSTypesetter instead.
-var NewTypesetter = NewNSTypesetter
+// Deprecated: Use [NewNSTypesetter] instead.
+//
+//go:fix inline
+func NewTypesetter() NSTypesetter {
+	return NewNSTypesetter()
+}
 
 // Returns the distance from the bottom of the line fragment rectangle in
 // which the glyph resides to the glyph baseline.

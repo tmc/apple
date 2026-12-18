@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -62,9 +63,10 @@ func (gc GTDownloadContextClass) Alloc() GTDownloadContext {
 //   - [GTDownloadContext.Requests]
 //   - [GTDownloadContext.SetRequests]
 //   - [GTDownloadContext.RetainMTLResource]
+//   - [GTDownloadContext.SetDownloadCallback]
 //   - [GTDownloadContext.UsedGPUMemory]
 //   - [GTDownloadContext.SetUsedGPUMemory]
-//   - [GTDownloadContext.InitWithQueueForRequest]
+//   - [GTDownloadContext.InitWithQueueForRequestDownloadCallback]
 type GTDownloadContext struct {
 	objectivec.Object
 }
@@ -96,9 +98,10 @@ var _ IGTDownloadContext = GTDownloadContext{}
 //   - [IGTDownloadContext.Requests]
 //   - [IGTDownloadContext.SetRequests]
 //   - [IGTDownloadContext.RetainMTLResource]
+//   - [IGTDownloadContext.SetDownloadCallback]
 //   - [IGTDownloadContext.UsedGPUMemory]
 //   - [IGTDownloadContext.SetUsedGPUMemory]
-//   - [IGTDownloadContext.InitWithQueueForRequest]
+//   - [IGTDownloadContext.InitWithQueueForRequestDownloadCallback]
 type IGTDownloadContext interface {
 	objectivec.IObject
 
@@ -119,9 +122,10 @@ type IGTDownloadContext interface {
 	Requests() *AprArrayHeader
 	SetRequests(value *AprArrayHeader)
 	RetainMTLResource(mTLResource objectivec.IObject)
+	SetDownloadCallback(callback VoidHandler)
 	UsedGPUMemory() uint64
 	SetUsedGPUMemory(value uint64)
-	InitWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext
+	InitWithQueueForRequestDownloadCallback(queue objectivec.IObject, request *AprArrayHeader, callback VoidHandler) GTDownloadContext
 }
 
 // Init initializes the instance.
@@ -141,16 +145,6 @@ func NewGTDownloadContext() GTDownloadContext {
 	class := getGTDownloadContextClass()
 	rv := objc.SendIfResponds[GTDownloadContext](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewGTDownloadContextWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext {
-	instance := getGTDownloadContextClass().Alloc()
-	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithQueue:forRequest:")) {
-		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
-		return GTDownloadContext{}
-	}
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:forRequest:"), queue, unsafe.Pointer(request))
-	return GTDownloadContextFromID(rv)
 }
 
 func (g GTDownloadContext) AccelerationStructureCommandEncoder() objectivec.IObject {
@@ -184,7 +178,8 @@ func (g GTDownloadContext) Flush() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("flush"))
 }
 func (g GTDownloadContext) FlushWithCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("flushWithCallback:"), _block0)
 }
 func (g GTDownloadContext) NewCommandBuffer() objectivec.IObject {
@@ -194,8 +189,18 @@ func (g GTDownloadContext) NewCommandBuffer() objectivec.IObject {
 func (g GTDownloadContext) RetainMTLResource(mTLResource objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("retainMTLResource:"), mTLResource)
 }
-func (g GTDownloadContext) InitWithQueueForRequest(queue objectivec.IObject, request *AprArrayHeader) GTDownloadContext {
-	rv := objc.SendIfResponds[GTDownloadContext](g.ID, objc.Sel("initWithQueue:forRequest:"), queue, unsafe.Pointer(request))
+
+var _gtdownloadcontext_setdownloadcallback_p0_key byte
+
+func (g GTDownloadContext) SetDownloadCallback(callback VoidHandler) {
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDownloadCallback:"), _block0)
+}
+func (g GTDownloadContext) InitWithQueueForRequestDownloadCallback(queue objectivec.IObject, request *AprArrayHeader, callback VoidHandler) GTDownloadContext {
+	_block2, _cleanup2 := NewVoidBlock(callback)
+	defer _cleanup2()
+	rv := objc.SendIfResponds[GTDownloadContext](g.ID, objc.Sel("initWithQueue:forRequest:downloadCallback:"), queue, request, _block2)
 	return rv
 }
 
@@ -221,14 +226,21 @@ func (g GTDownloadContext) SetUsedGPUMemory(value uint64) {
 // FlushWithCallbackSync is a synchronous wrapper around [GTDownloadContext.FlushWithCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTDownloadContext) FlushWithCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.FlushWithCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// SetDownloadCallbackSync is a synchronous wrapper around [GTDownloadContext.SetDownloadCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTDownloadContext) SetDownloadCallbackSync(ctx context.Context) error {
+	done := objcresult.New(func(*struct{}) {})
+	g.SetDownloadCallback(func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

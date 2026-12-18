@@ -92,6 +92,10 @@ func (mc MTLMeshRenderPipelineDescriptorClass) Alloc() MTLMeshRenderPipelineDesc
 //   - [MTLMeshRenderPipelineDescriptor.SetPayloadMemoryLength]
 //   - [MTLMeshRenderPipelineDescriptor.RasterSampleCount]
 //   - [MTLMeshRenderPipelineDescriptor.SetRasterSampleCount]
+//   - [MTLMeshRenderPipelineDescriptor.RequiredThreadsPerMeshThreadgroup]
+//   - [MTLMeshRenderPipelineDescriptor.SetRequiredThreadsPerMeshThreadgroup]
+//   - [MTLMeshRenderPipelineDescriptor.RequiredThreadsPerObjectThreadgroup]
+//   - [MTLMeshRenderPipelineDescriptor.SetRequiredThreadsPerObjectThreadgroup]
 //   - [MTLMeshRenderPipelineDescriptor.ShaderValidation]: A value that enables or disables shader validation for the pipeline.
 //   - [MTLMeshRenderPipelineDescriptor.SetShaderValidation]
 //   - [MTLMeshRenderPipelineDescriptor.StencilAttachmentPixelFormat]
@@ -167,6 +171,10 @@ func MTLMeshRenderPipelineDescriptorFromID(id objc.ID) MTLMeshRenderPipelineDesc
 //   - [IMTLMeshRenderPipelineDescriptor.SetPayloadMemoryLength]
 //   - [IMTLMeshRenderPipelineDescriptor.RasterSampleCount]
 //   - [IMTLMeshRenderPipelineDescriptor.SetRasterSampleCount]
+//   - [IMTLMeshRenderPipelineDescriptor.RequiredThreadsPerMeshThreadgroup]
+//   - [IMTLMeshRenderPipelineDescriptor.SetRequiredThreadsPerMeshThreadgroup]
+//   - [IMTLMeshRenderPipelineDescriptor.RequiredThreadsPerObjectThreadgroup]
+//   - [IMTLMeshRenderPipelineDescriptor.SetRequiredThreadsPerObjectThreadgroup]
 //   - [IMTLMeshRenderPipelineDescriptor.ShaderValidation]: A value that enables or disables shader validation for the pipeline.
 //   - [IMTLMeshRenderPipelineDescriptor.SetShaderValidation]
 //   - [IMTLMeshRenderPipelineDescriptor.StencilAttachmentPixelFormat]
@@ -228,6 +236,10 @@ type IMTLMeshRenderPipelineDescriptor interface {
 	SetPayloadMemoryLength(value uint)
 	RasterSampleCount() uint
 	SetRasterSampleCount(value uint)
+	RequiredThreadsPerMeshThreadgroup() MTLSize
+	SetRequiredThreadsPerMeshThreadgroup(value MTLSize)
+	RequiredThreadsPerObjectThreadgroup() MTLSize
+	SetRequiredThreadsPerObjectThreadgroup(value MTLSize)
 	// A value that enables or disables shader validation for the pipeline.
 	ShaderValidation() MTLShaderValidation
 	SetShaderValidation(value MTLShaderValidation)
@@ -260,8 +272,12 @@ func NewMTLMeshRenderPipelineDescriptor() MTLMeshRenderPipelineDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLMeshRenderPipelineDescriptor instead.
-var NewMeshRenderPipelineDescriptor = NewMTLMeshRenderPipelineDescriptor
+// Deprecated: Use [NewMTLMeshRenderPipelineDescriptor] instead.
+//
+//go:fix inline
+func NewMeshRenderPipelineDescriptor() MTLMeshRenderPipelineDescriptor {
+	return NewMTLMeshRenderPipelineDescriptor()
+}
 
 // See: https://developer.apple.com/documentation/Metal/MTLMeshRenderPipelineDescriptor/reset()
 func (m MTLMeshRenderPipelineDescriptor) Reset() {
@@ -472,6 +488,40 @@ func (m MTLMeshRenderPipelineDescriptor) RasterSampleCount() uint {
 }
 func (m MTLMeshRenderPipelineDescriptor) SetRasterSampleCount(value uint) {
 	objc.Send[struct{}](m.ID, objc.Sel("setRasterSampleCount:"), value)
+}
+
+// # Discussion
+//
+// Sets the required mesh threads-per-threadgroup during mesh draws. The
+// `threadsPerMeshThreadgroup` argument of any draw must match to this value
+// if it is set. Optional, unless the pipeline is going to use
+// CooperativeTensors in which case this must be set. Setting this to a size
+// of 0 in every dimension disables this property
+//
+// See: https://developer.apple.com/documentation/Metal/MTLMeshRenderPipelineDescriptor/requiredThreadsPerMeshThreadgroup
+func (m MTLMeshRenderPipelineDescriptor) RequiredThreadsPerMeshThreadgroup() MTLSize {
+	rv := objc.Send[MTLSize](m.ID, objc.Sel("requiredThreadsPerMeshThreadgroup"))
+	return MTLSize(rv)
+}
+func (m MTLMeshRenderPipelineDescriptor) SetRequiredThreadsPerMeshThreadgroup(value MTLSize) {
+	objc.Send[struct{}](m.ID, objc.Sel("setRequiredThreadsPerMeshThreadgroup:"), value)
+}
+
+// # Discussion
+//
+// Sets the required object threads-per-threadgroup during mesh draws. The
+// `threadsPerObjectThreadgroup` argument of any draw must match to this value
+// if it is set. Optional, unless the pipeline is going to use
+// CooperativeTensors in which case this must be set. Setting this to a size
+// of 0 in every dimension disables this property
+//
+// See: https://developer.apple.com/documentation/Metal/MTLMeshRenderPipelineDescriptor/requiredThreadsPerObjectThreadgroup
+func (m MTLMeshRenderPipelineDescriptor) RequiredThreadsPerObjectThreadgroup() MTLSize {
+	rv := objc.Send[MTLSize](m.ID, objc.Sel("requiredThreadsPerObjectThreadgroup"))
+	return MTLSize(rv)
+}
+func (m MTLMeshRenderPipelineDescriptor) SetRequiredThreadsPerObjectThreadgroup(value MTLSize) {
+	objc.Send[struct{}](m.ID, objc.Sel("setRequiredThreadsPerObjectThreadgroup:"), value)
 }
 
 // A value that enables or disables shader validation for the pipeline.

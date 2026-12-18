@@ -217,9 +217,12 @@ type NSMenuDelegateConfig struct {
 
 // NewNSMenuDelegate creates an Objective-C object implementing the [NSMenuDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSMenuDelegateObject] satisfies the [NSMenuDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -228,166 +231,170 @@ type NSMenuDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nsmenudelegate
 func NewNSMenuDelegate(config NSMenuDelegateConfig) NSMenuDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSMenuDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.UpdateItemAtIndexShouldCancel != nil {
-		fn := config.UpdateItemAtIndexShouldCancel
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("menu:updateItem:atIndex:shouldCancel:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID, itemID objc.ID, index int, shouldCancel bool) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSMenuDelegate", "menu:updateItem:atIndex:shouldCancel:")
-					}
-				}()
-				menu := NSMenuFromID(menuID)
-				item := NSMenuItemFromID(itemID)
-				_delegateResult := fn(menu, item, index, shouldCancel)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillHighlightItem != nil {
-		fn := config.WillHighlightItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("menu:willHighlightItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID, itemID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSMenuDelegate", "menu:willHighlightItem:")
-					}
-				}()
-				menu := NSMenuFromID(menuID)
-				item := NSMenuItemFromID(itemID)
-				fn(menu, item)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillOpen != nil {
-		fn := config.WillOpen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("menuWillOpen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSMenuDelegate", "menuWillOpen:")
-					}
-				}()
-				menu := NSMenuFromID(menuID)
-				fn(menu)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidClose != nil {
-		fn := config.DidClose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("menuDidClose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSMenuDelegate", "menuDidClose:")
-					}
-				}()
-				menu := NSMenuFromID(menuID)
-				fn(menu)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NumberOfItemsInMenu != nil {
-		fn := config.NumberOfItemsInMenu
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("numberOfItemsInMenu:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) int {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSMenuDelegate", "numberOfItemsInMenu:")
-					}
-				}()
-				menu := NSMenuFromID(menuID)
-				_delegateResult := fn(menu)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.NeedsUpdate != nil {
-		fn := config.NeedsUpdate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("menuNeedsUpdate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSMenuDelegate", "menuNeedsUpdate:")
-					}
-				}()
-				menu := NSMenuFromID(menuID)
-				fn(menu)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSMenuDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSMenuDelegate.New(&config, []bool{
+		config.UpdateItemAtIndexShouldCancel != nil,
+		config.WillHighlightItem != nil,
+		config.WillOpen != nil,
+		config.DidClose != nil,
+		config.NumberOfItemsInMenu != nil,
+		config.NeedsUpdate != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSMenuDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSMenuDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSMenuDelegateObjectFromID(instance)
 }
+
+// delegateClassNSMenuDelegate holds the Objective-C classes behind
+// [NewNSMenuDelegate]. Its methods are shared by every object and find the
+// object's [NSMenuDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSMenuDelegate = objc.NewDelegateClass("NSMenuDelegate",
+	objc.DelegateMethod{
+		Selector: "menu:updateItem:atIndex:shouldCancel:",
+		Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID, itemID objc.ID, index int, shouldCancel bool) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSMenuDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.UpdateItemAtIndexShouldCancel == nil {
+				return
+			}
+			fn := _delegateConfig.UpdateItemAtIndexShouldCancel
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSMenuDelegate", "menu:updateItem:atIndex:shouldCancel:")
+				}
+			}()
+			menu := NSMenuFromID(menuID)
+			item := NSMenuItemFromID(itemID)
+			_delegateResult = fn(menu, item, index, shouldCancel)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "menu:willHighlightItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID, itemID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSMenuDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillHighlightItem == nil {
+				return
+			}
+			fn := _delegateConfig.WillHighlightItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSMenuDelegate", "menu:willHighlightItem:")
+				}
+			}()
+			menu := NSMenuFromID(menuID)
+			item := NSMenuItemFromID(itemID)
+			fn(menu, item)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "menuWillOpen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSMenuDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillOpen == nil {
+				return
+			}
+			fn := _delegateConfig.WillOpen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSMenuDelegate", "menuWillOpen:")
+				}
+			}()
+			menu := NSMenuFromID(menuID)
+			fn(menu)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "menuDidClose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSMenuDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidClose == nil {
+				return
+			}
+			fn := _delegateConfig.DidClose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSMenuDelegate", "menuDidClose:")
+				}
+			}()
+			menu := NSMenuFromID(menuID)
+			fn(menu)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "numberOfItemsInMenu:",
+		Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) (_delegateResult int) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSMenuDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NumberOfItemsInMenu == nil {
+				return
+			}
+			fn := _delegateConfig.NumberOfItemsInMenu
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSMenuDelegate", "numberOfItemsInMenu:")
+				}
+			}()
+			menu := NSMenuFromID(menuID)
+			_delegateResult = fn(menu)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "menuNeedsUpdate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, menuID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSMenuDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NeedsUpdate == nil {
+				return
+			}
+			fn := _delegateConfig.NeedsUpdate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSMenuDelegate", "menuNeedsUpdate:")
+				}
+			}()
+			menu := NSMenuFromID(menuID)
+			fn(menu)
+			_delegateDone = true
+		},
+	},
+)

@@ -86,8 +86,12 @@ func NewAVAssetVariantQualifier() AVAssetVariantQualifier {
 	return rv
 }
 
-// Deprecated: use NewAVAssetVariantQualifier instead.
-var NewAssetVariantQualifier = NewAVAssetVariantQualifier
+// Deprecated: Use [NewAVAssetVariantQualifier] instead.
+//
+//go:fix inline
+func NewAssetVariantQualifier() AVAssetVariantQualifier {
+	return NewAVAssetVariantQualifier()
+}
 
 // Creates a variant qualifier with a predicate.
 //
@@ -99,8 +103,12 @@ func NewAVAssetVariantQualifierWithPredicate(predicate foundation.NSPredicate) A
 	return AVAssetVariantQualifierFromID(rv)
 }
 
-// Deprecated: use NewAVAssetVariantQualifierWithPredicate instead.
-var NewAssetVariantQualifierWithPredicate = NewAVAssetVariantQualifierWithPredicate
+// Deprecated: Use [NewAVAssetVariantQualifierWithPredicate] instead.
+//
+//go:fix inline
+func NewAssetVariantQualifierWithPredicate(predicate foundation.NSPredicate) AVAssetVariantQualifier {
+	return NewAVAssetVariantQualifierWithPredicate(predicate)
+}
 
 // Creates a variant qualifier with an asset variant.
 //
@@ -112,8 +120,12 @@ func NewAVAssetVariantQualifierWithVariant(variant IAVAssetVariant) AVAssetVaria
 	return AVAssetVariantQualifierFromID(rv)
 }
 
-// Deprecated: use NewAVAssetVariantQualifierWithVariant instead.
-var NewAssetVariantQualifierWithVariant = NewAVAssetVariantQualifierWithVariant
+// Deprecated: Use [NewAVAssetVariantQualifierWithVariant] instead.
+//
+//go:fix inline
+func NewAssetVariantQualifierWithVariant(variant IAVAssetVariant) AVAssetVariantQualifier {
+	return NewAVAssetVariantQualifierWithVariant(variant)
+}
 
 // Creates a predicate for audio sample rate.
 //

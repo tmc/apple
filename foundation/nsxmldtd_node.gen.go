@@ -209,8 +209,12 @@ func NewNSXMLDTDNodeWithKind(kind NSXMLNodeKind) XMLDTDNode {
 	return XMLDTDNodeFromID(rv)
 }
 
-// Deprecated: use NewNSXMLDTDNodeWithKind instead.
-var NewXMLDTDNodeWithKind = NewNSXMLDTDNodeWithKind
+// Deprecated: Use [NewNSXMLDTDNodeWithKind] instead.
+//
+//go:fix inline
+func NewXMLDTDNodeWithKind(kind NSXMLNodeKind) XMLDTDNode {
+	return NewNSXMLDTDNodeWithKind(kind)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/XMLDTDNode/init(kind:options:)
 func NewNSXMLDTDNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDTDNode {
@@ -219,8 +223,12 @@ func NewNSXMLDTDNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions
 	return XMLDTDNodeFromID(rv)
 }
 
-// Deprecated: use NewNSXMLDTDNodeWithKindOptions instead.
-var NewXMLDTDNodeWithKindOptions = NewNSXMLDTDNodeWithKindOptions
+// Deprecated: Use [NewNSXMLDTDNodeWithKindOptions] instead.
+//
+//go:fix inline
+func NewXMLDTDNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDTDNode {
+	return NewNSXMLDTDNodeWithKindOptions(kind, options)
+}
 
 // Returns an [NSXMLDTDNode] object initialized with the DTD declaration in a
 // given string.
@@ -252,8 +260,12 @@ func NewNSXMLDTDNodeWithXMLString(string_ string) XMLDTDNode {
 	return XMLDTDNodeFromID(rv)
 }
 
-// Deprecated: use NewNSXMLDTDNodeWithXMLString instead.
-var NewXMLDTDNodeWithXMLString = NewNSXMLDTDNodeWithXMLString
+// Deprecated: Use [NewNSXMLDTDNodeWithXMLString] instead.
+//
+//go:fix inline
+func NewXMLDTDNodeWithXMLString(string_ string) XMLDTDNode {
+	return NewNSXMLDTDNodeWithXMLString(string_)
+}
 
 // Returns an [NSXMLDTDNode] object initialized with the DTD declaration in a
 // given string.

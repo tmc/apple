@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/security"
@@ -210,7 +211,8 @@ func NewVPNManager() NEVPNManager {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -234,7 +236,8 @@ func (v NEVPNManager) LoadFromPreferencesWithCompletionHandler(completionHandler
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -264,7 +267,8 @@ func (v NEVPNManager) SetAuthorization(authorization security.AuthorizationRef) 
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -414,44 +418,59 @@ func (v NEVPNManager) Connection() INEVPNConnection {
 // LoadFromPreferences is a synchronous wrapper around [NEVPNManager.LoadFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v NEVPNManager) LoadFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.LoadFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.LoadFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SaveToPreferences is a synchronous wrapper around [NEVPNManager.SaveToPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v NEVPNManager) SaveToPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.SaveToPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.SaveToPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RemoveFromPreferences is a synchronous wrapper around [NEVPNManager.RemoveFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v NEVPNManager) RemoveFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.RemoveFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.RemoveFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

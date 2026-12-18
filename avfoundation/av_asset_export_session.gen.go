@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -340,8 +341,12 @@ func NewAVAssetExportSession() AVAssetExportSession {
 	return rv
 }
 
-// Deprecated: use NewAVAssetExportSession instead.
-var NewAssetExportSession = NewAVAssetExportSession
+// Deprecated: Use [NewAVAssetExportSession] instead.
+//
+//go:fix inline
+func NewAssetExportSession() AVAssetExportSession {
+	return NewAVAssetExportSession()
+}
 
 // Creates an export session with a preset configuration.
 //
@@ -359,8 +364,12 @@ func NewAVAssetExportSessionWithAssetPresetName(asset IAVAsset, presetName strin
 	return AVAssetExportSessionFromID(rv)
 }
 
-// Deprecated: use NewAVAssetExportSessionWithAssetPresetName instead.
-var NewAssetExportSessionWithAssetPresetName = NewAVAssetExportSessionWithAssetPresetName
+// Deprecated: Use [NewAVAssetExportSessionWithAssetPresetName] instead.
+//
+//go:fix inline
+func NewAssetExportSessionWithAssetPresetName(asset IAVAsset, presetName string) AVAssetExportSession {
+	return NewAVAssetExportSessionWithAssetPresetName(asset, presetName)
+}
 
 // Creates an export session with a preset configuration.
 //
@@ -788,35 +797,37 @@ func (a AVAssetExportSession) Asset() IAVAsset {
 // DetermineCompatibleFileTypes is a synchronous wrapper around [AVAssetExportSession.DetermineCompatibleFileTypesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAssetExportSession) DetermineCompatibleFileTypes(ctx context.Context) ([]string, error) {
-	done := make(chan []string, 1)
+	done := objcresult.New(func(*[]string) {})
 	a.DetermineCompatibleFileTypesWithCompletionHandler(func(val *[]string) {
 		var out []string
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // DetermineCompatibilityOfExportPresetWithAssetOutputFileType is a synchronous wrapper around [AVAssetExportSession.DetermineCompatibilityOfExportPresetWithAssetOutputFileTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVAssetExportSessionClass) DetermineCompatibilityOfExportPresetWithAssetOutputFileType(ctx context.Context, presetName string, asset IAVAsset, outputFileType AVFileType) (bool, error) {
-	done := make(chan bool, 1)
-	ac.DetermineCompatibilityOfExportPresetWithAssetOutputFileTypeCompletionHandler(presetName, asset, outputFileType, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	ac.DetermineCompatibilityOfExportPresetWithAssetOutputFileTypeCompletionHandler(presetName, asset, outputFileType, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // EstimateOutputFileLength is a synchronous wrapper around [AVAssetExportSession.EstimateOutputFileLengthWithCompletionHandler].
@@ -826,14 +837,22 @@ func (a AVAssetExportSession) EstimateOutputFileLength(ctx context.Context) (int
 		val int64
 		err error
 	}
-	done := make(chan result, 1)
-	a.EstimateOutputFileLengthWithCompletionHandler(func(val int64, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	a.EstimateOutputFileLengthWithCompletionHandler(func(val int64, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return _res.val, _res.err
 }

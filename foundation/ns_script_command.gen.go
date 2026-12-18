@@ -305,8 +305,12 @@ func NewNSScriptCommand() NSScriptCommand {
 	return rv
 }
 
-// Deprecated: use NewNSScriptCommand instead.
-var NewScriptCommand = NewNSScriptCommand
+// Deprecated: Use [NewNSScriptCommand] instead.
+//
+//go:fix inline
+func NewScriptCommand() NSScriptCommand {
+	return NewNSScriptCommand()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
 func NewNSScriptCommandWithCoder(inCoder INSCoder) NSScriptCommand {
@@ -315,8 +319,12 @@ func NewNSScriptCommandWithCoder(inCoder INSCoder) NSScriptCommand {
 	return NSScriptCommandFromID(rv)
 }
 
-// Deprecated: use NewNSScriptCommandWithCoder instead.
-var NewScriptCommandWithCoder = NewNSScriptCommandWithCoder
+// Deprecated: Use [NewNSScriptCommandWithCoder] instead.
+//
+//go:fix inline
+func NewScriptCommandWithCoder(inCoder INSCoder) NSScriptCommand {
+	return NewNSScriptCommandWithCoder(inCoder)
+}
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -339,8 +347,12 @@ func NewNSScriptCommandWithCommandDescription(commandDef INSScriptCommandDescrip
 	return NSScriptCommandFromID(rv)
 }
 
-// Deprecated: use NewNSScriptCommandWithCommandDescription instead.
-var NewScriptCommandWithCommandDescription = NewNSScriptCommandWithCommandDescription
+// Deprecated: Use [NewNSScriptCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewScriptCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSScriptCommand {
+	return NewNSScriptCommandWithCommandDescription(commandDef)
+}
 
 // Returns an a script command object initialized from the passed command
 // description.

@@ -53,7 +53,8 @@ func (o GTMTLCaptureServiceObject) Query(query objectivec.IObject) objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 func (o GTMTLCaptureServiceObject) StartWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler GTCaptureCompletionStateHandler) objectivec.IObject {
-	_block1, _ := NewGTCaptureCompletionStateBlock(handler)
+	_block1, _cleanup1 := NewGTCaptureCompletionStateBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("startWithDescriptor:completionHandler:"), descriptor, _block1)
 	return objectivec.Object{ID: rv}
 }

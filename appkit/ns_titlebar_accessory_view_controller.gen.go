@@ -178,8 +178,12 @@ func NewNSTitlebarAccessoryViewController() NSTitlebarAccessoryViewController {
 	return rv
 }
 
-// Deprecated: use NewNSTitlebarAccessoryViewController instead.
-var NewTitlebarAccessoryViewController = NewNSTitlebarAccessoryViewController
+// Deprecated: Use [NewNSTitlebarAccessoryViewController] instead.
+//
+//go:fix inline
+func NewTitlebarAccessoryViewController() NSTitlebarAccessoryViewController {
+	return NewNSTitlebarAccessoryViewController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTitlebarAccessoryViewController {
@@ -188,8 +192,12 @@ func NewNSTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NS
 	return NSTitlebarAccessoryViewControllerFromID(rv)
 }
 
-// Deprecated: use NewNSTitlebarAccessoryViewControllerWithCoder instead.
-var NewTitlebarAccessoryViewControllerWithCoder = NewNSTitlebarAccessoryViewControllerWithCoder
+// Deprecated: Use [NewNSTitlebarAccessoryViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewTitlebarAccessoryViewControllerWithCoder(coder foundation.INSCoder) NSTitlebarAccessoryViewController {
+	return NewNSTitlebarAccessoryViewControllerWithCoder(coder)
+}
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -225,8 +233,12 @@ func NewNSTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibNam
 	return NSTitlebarAccessoryViewControllerFromID(rv)
 }
 
-// Deprecated: use NewNSTitlebarAccessoryViewControllerWithNibNameBundle instead.
-var NewTitlebarAccessoryViewControllerWithNibNameBundle = NewNSTitlebarAccessoryViewControllerWithNibNameBundle
+// Deprecated: Use [NewNSTitlebarAccessoryViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTitlebarAccessoryViewController {
+	return NewNSTitlebarAccessoryViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
+}
 
 // Sent to the delegate when the specified animation completes its run.
 //

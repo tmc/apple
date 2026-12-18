@@ -3,7 +3,6 @@
 package gputoolstransport
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -103,7 +102,8 @@ func (g GTBulkDataReplyStream) DispatchMessageReplyConnection(message objectivec
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTBulkDataReplyStream) InitWithCallback(callback VoidHandler) GTBulkDataReplyStream {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[GTBulkDataReplyStream](g.ID, objc.Sel("initWithCallback:"), _block0)
 	return rv
 }
@@ -114,19 +114,4 @@ func (g GTBulkDataReplyStream) DispatcherId() uint64 {
 }
 func (g GTBulkDataReplyStream) SetDispatcherId(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDispatcherId:"), value)
-}
-
-// InitWithCallbackSync is a synchronous wrapper around [GTBulkDataReplyStream.InitWithCallback].
-// It blocks until the completion handler fires or the context is cancelled.
-func (g GTBulkDataReplyStream) InitWithCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
-	g.InitWithCallback(func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

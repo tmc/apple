@@ -4,7 +4,6 @@ package skylight
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 )
@@ -43,12 +42,12 @@ func (wc WSKeyEventProcessorClass) Alloc() WSKeyEventProcessor {
 }
 
 type WSKeyEventProcessor struct {
-	WSEventProcessor
+	WSLegacyEventProcessor
 }
 
 // WSKeyEventProcessorFromID constructs a [WSKeyEventProcessor] from an objc.ID.
 func WSKeyEventProcessorFromID(id objc.ID) WSKeyEventProcessor {
-	return WSKeyEventProcessor{WSEventProcessor: WSEventProcessorFromID(id)}
+	return WSKeyEventProcessor{WSLegacyEventProcessor: WSLegacyEventProcessorFromID(id)}
 }
 
 // Ensure WSKeyEventProcessor implements IWSKeyEventProcessor.
@@ -56,7 +55,7 @@ var _ IWSKeyEventProcessor = WSKeyEventProcessor{}
 
 // An interface definition for the [WSKeyEventProcessor] class.
 type IWSKeyEventProcessor interface {
-	IWSEventProcessor
+	IWSLegacyEventProcessor
 }
 
 // Init initializes the instance.
@@ -76,14 +75,4 @@ func NewWSKeyEventProcessor() WSKeyEventProcessor {
 	class := getWSKeyEventProcessorClass()
 	rv := objc.SendIfResponds[WSKeyEventProcessor](objc.ID(class.class), objc.Sel("new"))
 	return rv
-}
-
-func NewWSKeyEventProcessorWithSession(session *CGXSession) WSKeyEventProcessor {
-	instance := getWSKeyEventProcessorClass().Alloc()
-	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
-		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
-		return WSKeyEventProcessor{}
-	}
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
-	return WSKeyEventProcessorFromID(rv)
 }

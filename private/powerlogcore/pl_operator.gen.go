@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -309,7 +310,8 @@ func (p PLOperator) TrimConditionsForEntryKeyForTrimDate(key objectivec.IObject,
 	return objectivec.Object{ID: rv}
 }
 func (p PLOperator) UpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateEntry:withBlock:"), entry, _block1)
 }
 func (p PLOperator) InitForTest() PLOperator {
@@ -329,6 +331,10 @@ func (_PLOperatorClass PLOperatorClass) AccountingGroupDefinitions() objectivec.
 }
 func (_PLOperatorClass PLOperatorClass) CreateEntriesForMetricsWithDataWithDate(metrics objectivec.IObject, data objectivec.IObject, date objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("createEntriesForMetrics:withData:withDate:"), metrics, data, date)
+	return objectivec.Object{ID: rv}
+}
+func (_PLOperatorClass PLOperatorClass) DddOverrideDateInPayloadSubsystemCategory(payload objectivec.IObject, subsystem objectivec.IObject, category objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLOperatorClass.class), objc.Sel("dddOverrideDateInPayload:subsystem:category:"), payload, subsystem, category)
 	return objectivec.Object{ID: rv}
 }
 func (_PLOperatorClass PLOperatorClass) Defaults() objectivec.IObject {
@@ -470,14 +476,10 @@ func (p PLOperator) WorkQueue() objectivec.Object {
 // UpdateEntryWithBlockSync is a synchronous wrapper around [PLOperator.UpdateEntryWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLOperator) UpdateEntryWithBlockSync(ctx context.Context, entry objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.UpdateEntryWithBlock(entry, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

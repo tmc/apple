@@ -54,17 +54,16 @@ func (dc DTScreenshotRequestServiceClass) Alloc() DTScreenshotRequestService {
 //   - [DTScreenshotRequestService.Hash]
 //   - [DTScreenshotRequestService.Superclass]
 type DTScreenshotRequestService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTScreenshotRequestServiceFromID constructs a [DTScreenshotRequestService] from an objc.ID.
 func DTScreenshotRequestServiceFromID(id objc.ID) DTScreenshotRequestService {
-	return DTScreenshotRequestService{objectivec.Object{ID: id}}
+	return DTScreenshotRequestService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTScreenshotRequestService embeds objectivec.Object because the parent type is
-// unavailable, but IDTScreenshotRequestService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTScreenshotRequestService implements IDTScreenshotRequestService.
+var _ IDTScreenshotRequestService = DTScreenshotRequestService{}
 
 // An interface definition for the [DTScreenshotRequestService] class.
 //
@@ -114,7 +113,6 @@ func (d DTScreenshotRequestService) _screenshotServiceRequestWithError() (object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_screenshotServiceRequestWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -138,7 +136,6 @@ func (d DTScreenshotRequestService) _screenshotWithError() (objectivec.IObject, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_screenshotWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

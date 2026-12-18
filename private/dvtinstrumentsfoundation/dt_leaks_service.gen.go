@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -62,17 +63,16 @@ func (dc DTLeaksServiceClass) Alloc() DTLeaksService {
 //   - [DTLeaksService.Hash]
 //   - [DTLeaksService.Superclass]
 type DTLeaksService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTLeaksServiceFromID constructs a [DTLeaksService] from an objc.ID.
 func DTLeaksServiceFromID(id objc.ID) DTLeaksService {
-	return DTLeaksService{objectivec.Object{ID: id}}
+	return DTLeaksService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTLeaksService embeds objectivec.Object because the parent type is
-// unavailable, but IDTLeaksService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTLeaksService implements IDTLeaksService.
+var _ IDTLeaksService = DTLeaksService{}
 
 // An interface definition for the [DTLeaksService] class.
 //
@@ -143,7 +143,8 @@ func NewDTLeaksServiceWithChannel(channel objectivec.IObject) DTLeaksService {
 }
 
 func (d DTLeaksService) _internalRequestForPidMessageCompletion(pid int32, message objectivec.IObject, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_internalRequestForPid:message:completion:"), pid, message, _block2)
 }
 
@@ -248,14 +249,10 @@ func (d DTLeaksService) Superclass() objc.Class {
 // _internalRequestForPidMessageCompletionSync is a synchronous wrapper around [DTLeaksService._internalRequestForPidMessageCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTLeaksService) _internalRequestForPidMessageCompletionSync(ctx context.Context, pid int32, message objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._internalRequestForPidMessageCompletion(pid, message, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -8,12 +8,12 @@
 //   - [AVVCAudioDeviceManager]
 //   - [AVSpeechSynthesisVoice]
 //   - [AVVoiceTriggerClient]
-//   - [AVSpeechSynthesizer]
-//   - [AVVCMetricsManager]
 //   - [AVAudioApplication]
+//   - [AVVCMetricsManager]
 //   - [AVAudioNode]
 //   - [AVSpeechSynthesisProviderVoice]
 //   - [AVVoiceTriggerClientPortManager]
+//   - [AVSpeechUtterance]
 package avfaudio
 
 import (

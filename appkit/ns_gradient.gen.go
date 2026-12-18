@@ -208,8 +208,12 @@ func NewNSGradient() NSGradient {
 	return rv
 }
 
-// Deprecated: use NewNSGradient instead.
-var NewGradient = NewNSGradient
+// Deprecated: Use [NewNSGradient] instead.
+//
+//go:fix inline
+func NewGradient() NSGradient {
+	return NewNSGradient()
+}
 
 // Creates a gradient from data in an unarchiver.
 //
@@ -220,8 +224,12 @@ func NewNSGradientWithCoder(coder foundation.INSCoder) NSGradient {
 	return NSGradientFromID(rv)
 }
 
-// Deprecated: use NewNSGradientWithCoder instead.
-var NewGradientWithCoder = NewNSGradientWithCoder
+// Deprecated: Use [NewNSGradientWithCoder] instead.
+//
+//go:fix inline
+func NewGradientWithCoder(coder foundation.INSCoder) NSGradient {
+	return NewNSGradientWithCoder(coder)
+}
 
 // Initializes a newly allocated gradient object with an array of colors.
 //
@@ -242,8 +250,12 @@ func NewNSGradientWithColors(colorArray []NSColor) NSGradient {
 	return NSGradientFromID(rv)
 }
 
-// Deprecated: use NewNSGradientWithColors instead.
-var NewGradientWithColors = NewNSGradientWithColors
+// Deprecated: Use [NewNSGradientWithColors] instead.
+//
+//go:fix inline
+func NewGradientWithColors(colorArray []NSColor) NSGradient {
+	return NewNSGradientWithColors(colorArray)
+}
 
 // Initializes a newly allocated gradient object with a comma-separated list
 // of arguments.
@@ -272,8 +284,12 @@ func NewNSGradientWithColorsAndLocations(firstColor INSColor) NSGradient {
 	return NSGradientFromID(rv)
 }
 
-// Deprecated: use NewNSGradientWithColorsAndLocations instead.
-var NewGradientWithColorsAndLocations = NewNSGradientWithColorsAndLocations
+// Deprecated: Use [NewNSGradientWithColorsAndLocations] instead.
+//
+//go:fix inline
+func NewGradientWithColorsAndLocations(firstColor INSColor) NSGradient {
+	return NewNSGradientWithColorsAndLocations(firstColor)
+}
 
 // Initializes a newly allocated gradient object with the specified colors,
 // color locations, and color space.
@@ -307,8 +323,12 @@ func NewNSGradientWithColorsAtLocationsColorSpace(colorArray []NSColor, location
 	return NSGradientFromID(rv)
 }
 
-// Deprecated: use NewNSGradientWithColorsAtLocationsColorSpace instead.
-var NewGradientWithColorsAtLocationsColorSpace = NewNSGradientWithColorsAtLocationsColorSpace
+// Deprecated: Use [NewNSGradientWithColorsAtLocationsColorSpace] instead.
+//
+//go:fix inline
+func NewGradientWithColorsAtLocationsColorSpace(colorArray []NSColor, locations *float64, colorSpace INSColorSpace) NSGradient {
+	return NewNSGradientWithColorsAtLocationsColorSpace(colorArray, locations, colorSpace)
+}
 
 // Initializes a newly allocated gradient object with two colors.
 //
@@ -329,8 +349,12 @@ func NewNSGradientWithStartingColorEndingColor(startingColor INSColor, endingCol
 	return NSGradientFromID(rv)
 }
 
-// Deprecated: use NewNSGradientWithStartingColorEndingColor instead.
-var NewGradientWithStartingColorEndingColor = NewNSGradientWithStartingColorEndingColor
+// Deprecated: Use [NewNSGradientWithStartingColorEndingColor] instead.
+//
+//go:fix inline
+func NewGradientWithStartingColorEndingColor(startingColor INSColor, endingColor INSColor) NSGradient {
+	return NewNSGradientWithStartingColorEndingColor(startingColor, endingColor)
+}
 
 // Initializes a newly allocated gradient object with two colors.
 //

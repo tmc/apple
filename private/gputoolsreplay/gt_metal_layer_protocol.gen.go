@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/quartzcore"
 )
 
 // GTMetalLayer protocol.
@@ -68,13 +67,13 @@ type GTMetalLayer interface {
 	SetPixelFormat(format uint64)
 
 	// SetTransform protocol.
-	SetTransform(transform quartzcore.CATransform3D)
+	SetTransform(transform CATransform3D)
 
 	// SetWantsExtendedDynamicRangeContent protocol.
 	SetWantsExtendedDynamicRangeContent(content bool)
 
 	// Transform protocol.
-	Transform() quartzcore.CATransform3D
+	Transform() CATransform3D
 
 	// WantsExtendedDynamicRangeContent protocol.
 	WantsExtendedDynamicRangeContent() bool
@@ -157,14 +156,14 @@ func (o GTMetalLayerObject) SetFramebufferOnly(only bool) {
 func (o GTMetalLayerObject) SetPixelFormat(format uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setPixelFormat:"), format)
 }
-func (o GTMetalLayerObject) SetTransform(transform quartzcore.CATransform3D) {
+func (o GTMetalLayerObject) SetTransform(transform CATransform3D) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setTransform:"), transform)
 }
 func (o GTMetalLayerObject) SetWantsExtendedDynamicRangeContent(content bool) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setWantsExtendedDynamicRangeContent:"), content)
 }
-func (o GTMetalLayerObject) Transform() quartzcore.CATransform3D {
-	rv := objc.SendIfResponds[quartzcore.CATransform3D](o.ID, objc.Sel("transform"))
+func (o GTMetalLayerObject) Transform() CATransform3D {
+	rv := objc.SendIfResponds[CATransform3D](o.ID, objc.Sel("transform"))
 	return rv
 }
 func (o GTMetalLayerObject) WantsExtendedDynamicRangeContent() bool {

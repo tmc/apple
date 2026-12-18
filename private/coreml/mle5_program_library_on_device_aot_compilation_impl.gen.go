@@ -3,13 +3,11 @@
 package coreml
 
 import (
-	"context"
 	"sync"
 	"unsafe"
 
 	publicapi "github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
-	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -212,19 +210,4 @@ func (m MLE5ProgramLibraryOnDeviceAOTCompilationImpl) SerializedMILText() string
 // SPI: undocumented; may change or disappear between OS releases.
 func (m MLE5ProgramLibraryOnDeviceAOTCompilationImpl) SetSerializedMILText(value string) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setSerializedMILText:"), objc.String(value))
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// InitWithIRProgramContainerConfigurationDeallocatorSync is a synchronous wrapper around [MLE5ProgramLibraryOnDeviceAOTCompilationImpl.InitWithIRProgramContainerConfigurationDeallocator].
-//
-// Deprecated: Use [MLE5ProgramLibraryOnDeviceAOTCompilationImpl.InitWithIRProgramContainerConfigurationDeallocator] to keep the initialized object.
-// This wrapper discards it and may wait until the context is canceled.
-func (m MLE5ProgramLibraryOnDeviceAOTCompilationImpl) InitWithIRProgramContainerConfigurationDeallocatorSync(ctx context.Context, iRProgram unsafe.Pointer, container objectivec.IObject, configuration objectivec.IObject) error {
-	done := objcresult.New(func(*struct{}) {})
-	m.InitWithIRProgramContainerConfigurationDeallocator(iRProgram, container, configuration, func() {
-		done.Deliver(&struct{}{})
-	})
-	_, _err := done.Wait(ctx, nil)
-	return _err
 }

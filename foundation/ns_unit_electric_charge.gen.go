@@ -114,8 +114,12 @@ func NewNSUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
 	return UnitElectricChargeFromID(rv)
 }
 
-// Deprecated: use NewNSUnitElectricChargeWithCoder instead.
-var NewUnitElectricChargeWithCoder = NewNSUnitElectricChargeWithCoder
+// Deprecated: Use [NewNSUnitElectricChargeWithCoder] instead.
+//
+//go:fix inline
+func NewUnitElectricChargeWithCoder(coder INSCoder) UnitElectricCharge {
+	return NewNSUnitElectricChargeWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -132,8 +136,12 @@ func NewNSUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
 	return UnitElectricChargeFromID(rv)
 }
 
-// Deprecated: use NewNSUnitElectricChargeWithSymbol instead.
-var NewUnitElectricChargeWithSymbol = NewNSUnitElectricChargeWithSymbol
+// Deprecated: Use [NewNSUnitElectricChargeWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitElectricChargeWithSymbol(symbol string) UnitElectricCharge {
+	return NewNSUnitElectricChargeWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -158,8 +166,12 @@ func NewNSUnitElectricChargeWithSymbolConverter(symbol string, converter INSUnit
 	return UnitElectricChargeFromID(rv)
 }
 
-// Deprecated: use NewNSUnitElectricChargeWithSymbolConverter instead.
-var NewUnitElectricChargeWithSymbolConverter = NewNSUnitElectricChargeWithSymbolConverter
+// Deprecated: Use [NewNSUnitElectricChargeWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitElectricChargeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricCharge {
+	return NewNSUnitElectricChargeWithSymbolConverter(symbol, converter)
+}
 
 // The coulombs unit of electric charge.
 //

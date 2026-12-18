@@ -132,7 +132,6 @@ func (d DTKPTriggerPMI) SetPMIEventNamedThresholdError(named objectivec.IObject,
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("setPMIEventNamed:threshold:error:"), named, threshold, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

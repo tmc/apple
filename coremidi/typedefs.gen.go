@@ -12,7 +12,7 @@ import (
 type MIDICIDeviceID = uint8
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIDeviceManager/DictionaryKey
-type MIDICIDeviceManagerDictionaryKey = string
+type MIDICIDeviceManagerDictionaryKey = *foundation.NSString
 
 // MIDICIDiscoveryResponseBlock is a block the system calls when a MIDI-CI node discovery request completes.
 //
@@ -179,7 +179,7 @@ type MIDIUInteger4 = uint8
 type MIDIUInteger7 = uint8
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPEndpointManager/DictionaryKey
-type MIDIUMPEndpointManagerDictionaryKey = string
+type MIDIUMPEndpointManagerDictionaryKey = *foundation.NSString
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPFunctionBlockID
 type MIDIUMPFunctionBlockID = uint8

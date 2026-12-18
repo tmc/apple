@@ -74,15 +74,20 @@ func (pc PLSubmissionConfigClass) Alloc() PLSubmissionConfig {
 //   - [PLSubmissionConfig.EmitQueryEvent]
 //   - [PLSubmissionConfig.EmitSubmitEvent]
 //   - [PLSubmissionConfig.EmitTaskingTypeSpecifiedEvent]
+//   - [PLSubmissionConfig.EmitTrialsTaskingDecisionEventEnrolledTrialsAppliedPercentage]
 //   - [PLSubmissionConfig.EnableDPUpload]
 //   - [PLSubmissionConfig.SetEnableDPUpload]
 //   - [PLSubmissionConfig.EndDate]
 //   - [PLSubmissionConfig.SetEndDate]
+//   - [PLSubmissionConfig.EnrolledTrialNamespaces]
+//   - [PLSubmissionConfig.SetEnrolledTrialNamespaces]
+//   - [PLSubmissionConfig.EnrolledTrialsFromTaskingTrials]
 //   - [PLSubmissionConfig.FilePath]
 //   - [PLSubmissionConfig.SetFilePath]
 //   - [PLSubmissionConfig.GetDateMarker]
 //   - [PLSubmissionConfig.GetDateMarkerLegacy]
 //   - [PLSubmissionConfig.GetSubmitReasonTypeToCAFieldValue]
+//   - [PLSubmissionConfig.GetSubmitReasonTypeToDefaultsKey]
 //   - [PLSubmissionConfig.GetSubmitReasonTypeToFlushReason]
 //   - [PLSubmissionConfig.GetSubmitReasonTypeToReasonLog]
 //   - [PLSubmissionConfig.GetSubmitReasonTypeToStorageEventOTAType]
@@ -98,12 +103,15 @@ func (pc PLSubmissionConfigClass) Alloc() PLSubmissionConfig {
 //   - [PLSubmissionConfig.IsValidTaskingBlob]
 //   - [PLSubmissionConfig.LastBatteryTimestampSystem]
 //   - [PLSubmissionConfig.SetLastBatteryTimestampSystem]
+//   - [PLSubmissionConfig.LookupTableGroup]
 //   - [PLSubmissionConfig.MssCycleInterval]
 //   - [PLSubmissionConfig.SetMssCycleInterval]
 //   - [PLSubmissionConfig.Ondemand]
 //   - [PLSubmissionConfig.SetOndemand]
 //   - [PLSubmissionConfig.PerModelTaskingTypeParameters]
 //   - [PLSubmissionConfig.SetPerModelTaskingTypeParameters]
+//   - [PLSubmissionConfig.PerModelTrialsPercentages]
+//   - [PLSubmissionConfig.SetPerModelTrialsPercentages]
 //   - [PLSubmissionConfig.PlTaskingTables]
 //   - [PLSubmissionConfig.SetPlTaskingTables]
 //   - [PLSubmissionConfig.PpsTaskingTables]
@@ -114,10 +122,12 @@ func (pc PLSubmissionConfigClass) Alloc() PLSubmissionConfig {
 //   - [PLSubmissionConfig.SetRemoveEntries]
 //   - [PLSubmissionConfig.Request]
 //   - [PLSubmissionConfig.SetRequest]
+//   - [PLSubmissionConfig.ResolveTaskingTables]
 //   - [PLSubmissionConfig.Seed]
 //   - [PLSubmissionConfig.SetSeed]
 //   - [PLSubmissionConfig.SetSubmittedFilesMask]
 //   - [PLSubmissionConfig.ShouldStartTaskingToday]
+//   - [PLSubmissionConfig.ShouldStartTrialsTaskingToday]
 //   - [PLSubmissionConfig.ShouldSubmitToday]
 //   - [PLSubmissionConfig.SignpostAllowlist]
 //   - [PLSubmissionConfig.SetSignpostAllowlist]
@@ -142,6 +152,8 @@ func (pc PLSubmissionConfigClass) Alloc() PLSubmissionConfig {
 //   - [PLSubmissionConfig.SubmittedFilesMask]
 //   - [PLSubmissionConfig.TagUUID]
 //   - [PLSubmissionConfig.SetTagUUID]
+//   - [PLSubmissionConfig.TaskingBaselinePercentage]
+//   - [PLSubmissionConfig.SetTaskingBaselinePercentage]
 //   - [PLSubmissionConfig.TaskingBuild]
 //   - [PLSubmissionConfig.SetTaskingBuild]
 //   - [PLSubmissionConfig.TaskingDeviceModels]
@@ -152,6 +164,12 @@ func (pc PLSubmissionConfigClass) Alloc() PLSubmissionConfig {
 //   - [PLSubmissionConfig.SetTaskingPercentage]
 //   - [PLSubmissionConfig.TaskingPopulation]
 //   - [PLSubmissionConfig.SetTaskingPopulation]
+//   - [PLSubmissionConfig.TaskingTableGroups]
+//   - [PLSubmissionConfig.SetTaskingTableGroups]
+//   - [PLSubmissionConfig.TaskingTrials]
+//   - [PLSubmissionConfig.SetTaskingTrials]
+//   - [PLSubmissionConfig.TaskingTrialsPercentage]
+//   - [PLSubmissionConfig.SetTaskingTrialsPercentage]
 //   - [PLSubmissionConfig.TaskingType]
 //   - [PLSubmissionConfig.SetTaskingType]
 //   - [PLSubmissionConfig.TrimmingQueries]
@@ -205,15 +223,20 @@ var _ IPLSubmissionConfig = PLSubmissionConfig{}
 //   - [IPLSubmissionConfig.EmitQueryEvent]
 //   - [IPLSubmissionConfig.EmitSubmitEvent]
 //   - [IPLSubmissionConfig.EmitTaskingTypeSpecifiedEvent]
+//   - [IPLSubmissionConfig.EmitTrialsTaskingDecisionEventEnrolledTrialsAppliedPercentage]
 //   - [IPLSubmissionConfig.EnableDPUpload]
 //   - [IPLSubmissionConfig.SetEnableDPUpload]
 //   - [IPLSubmissionConfig.EndDate]
 //   - [IPLSubmissionConfig.SetEndDate]
+//   - [IPLSubmissionConfig.EnrolledTrialNamespaces]
+//   - [IPLSubmissionConfig.SetEnrolledTrialNamespaces]
+//   - [IPLSubmissionConfig.EnrolledTrialsFromTaskingTrials]
 //   - [IPLSubmissionConfig.FilePath]
 //   - [IPLSubmissionConfig.SetFilePath]
 //   - [IPLSubmissionConfig.GetDateMarker]
 //   - [IPLSubmissionConfig.GetDateMarkerLegacy]
 //   - [IPLSubmissionConfig.GetSubmitReasonTypeToCAFieldValue]
+//   - [IPLSubmissionConfig.GetSubmitReasonTypeToDefaultsKey]
 //   - [IPLSubmissionConfig.GetSubmitReasonTypeToFlushReason]
 //   - [IPLSubmissionConfig.GetSubmitReasonTypeToReasonLog]
 //   - [IPLSubmissionConfig.GetSubmitReasonTypeToStorageEventOTAType]
@@ -229,12 +252,15 @@ var _ IPLSubmissionConfig = PLSubmissionConfig{}
 //   - [IPLSubmissionConfig.IsValidTaskingBlob]
 //   - [IPLSubmissionConfig.LastBatteryTimestampSystem]
 //   - [IPLSubmissionConfig.SetLastBatteryTimestampSystem]
+//   - [IPLSubmissionConfig.LookupTableGroup]
 //   - [IPLSubmissionConfig.MssCycleInterval]
 //   - [IPLSubmissionConfig.SetMssCycleInterval]
 //   - [IPLSubmissionConfig.Ondemand]
 //   - [IPLSubmissionConfig.SetOndemand]
 //   - [IPLSubmissionConfig.PerModelTaskingTypeParameters]
 //   - [IPLSubmissionConfig.SetPerModelTaskingTypeParameters]
+//   - [IPLSubmissionConfig.PerModelTrialsPercentages]
+//   - [IPLSubmissionConfig.SetPerModelTrialsPercentages]
 //   - [IPLSubmissionConfig.PlTaskingTables]
 //   - [IPLSubmissionConfig.SetPlTaskingTables]
 //   - [IPLSubmissionConfig.PpsTaskingTables]
@@ -245,10 +271,12 @@ var _ IPLSubmissionConfig = PLSubmissionConfig{}
 //   - [IPLSubmissionConfig.SetRemoveEntries]
 //   - [IPLSubmissionConfig.Request]
 //   - [IPLSubmissionConfig.SetRequest]
+//   - [IPLSubmissionConfig.ResolveTaskingTables]
 //   - [IPLSubmissionConfig.Seed]
 //   - [IPLSubmissionConfig.SetSeed]
 //   - [IPLSubmissionConfig.SetSubmittedFilesMask]
 //   - [IPLSubmissionConfig.ShouldStartTaskingToday]
+//   - [IPLSubmissionConfig.ShouldStartTrialsTaskingToday]
 //   - [IPLSubmissionConfig.ShouldSubmitToday]
 //   - [IPLSubmissionConfig.SignpostAllowlist]
 //   - [IPLSubmissionConfig.SetSignpostAllowlist]
@@ -273,6 +301,8 @@ var _ IPLSubmissionConfig = PLSubmissionConfig{}
 //   - [IPLSubmissionConfig.SubmittedFilesMask]
 //   - [IPLSubmissionConfig.TagUUID]
 //   - [IPLSubmissionConfig.SetTagUUID]
+//   - [IPLSubmissionConfig.TaskingBaselinePercentage]
+//   - [IPLSubmissionConfig.SetTaskingBaselinePercentage]
 //   - [IPLSubmissionConfig.TaskingBuild]
 //   - [IPLSubmissionConfig.SetTaskingBuild]
 //   - [IPLSubmissionConfig.TaskingDeviceModels]
@@ -283,6 +313,12 @@ var _ IPLSubmissionConfig = PLSubmissionConfig{}
 //   - [IPLSubmissionConfig.SetTaskingPercentage]
 //   - [IPLSubmissionConfig.TaskingPopulation]
 //   - [IPLSubmissionConfig.SetTaskingPopulation]
+//   - [IPLSubmissionConfig.TaskingTableGroups]
+//   - [IPLSubmissionConfig.SetTaskingTableGroups]
+//   - [IPLSubmissionConfig.TaskingTrials]
+//   - [IPLSubmissionConfig.SetTaskingTrials]
+//   - [IPLSubmissionConfig.TaskingTrialsPercentage]
+//   - [IPLSubmissionConfig.SetTaskingTrialsPercentage]
 //   - [IPLSubmissionConfig.TaskingType]
 //   - [IPLSubmissionConfig.SetTaskingType]
 //   - [IPLSubmissionConfig.TrimmingQueries]
@@ -325,15 +361,20 @@ type IPLSubmissionConfig interface {
 	EmitQueryEvent(event bool)
 	EmitSubmitEvent()
 	EmitTaskingTypeSpecifiedEvent()
+	EmitTrialsTaskingDecisionEventEnrolledTrialsAppliedPercentage(event bool, trials objectivec.IObject, percentage int32)
 	EnableDPUpload() bool
 	SetEnableDPUpload(value bool)
 	EndDate() foundation.NSDate
 	SetEndDate(value foundation.NSDate)
+	EnrolledTrialNamespaces() foundation.INSArray
+	SetEnrolledTrialNamespaces(value foundation.INSArray)
+	EnrolledTrialsFromTaskingTrials() objectivec.IObject
 	FilePath() string
 	SetFilePath(value string)
 	GetDateMarker() objectivec.IObject
 	GetDateMarkerLegacy() objectivec.IObject
 	GetSubmitReasonTypeToCAFieldValue() objectivec.IObject
+	GetSubmitReasonTypeToDefaultsKey() objectivec.IObject
 	GetSubmitReasonTypeToFlushReason() objectivec.IObject
 	GetSubmitReasonTypeToReasonLog() objectivec.IObject
 	GetSubmitReasonTypeToStorageEventOTAType() objectivec.IObject
@@ -349,12 +390,15 @@ type IPLSubmissionConfig interface {
 	IsValidTaskingBlob() bool
 	LastBatteryTimestampSystem() foundation.NSDate
 	SetLastBatteryTimestampSystem(value foundation.NSDate)
+	LookupTableGroup(group objectivec.IObject) objectivec.IObject
 	MssCycleInterval() foundation.NSNumber
 	SetMssCycleInterval(value foundation.NSNumber)
 	Ondemand() string
 	SetOndemand(value string)
 	PerModelTaskingTypeParameters() foundation.INSDictionary
 	SetPerModelTaskingTypeParameters(value foundation.INSDictionary)
+	PerModelTrialsPercentages() foundation.INSDictionary
+	SetPerModelTrialsPercentages(value foundation.INSDictionary)
 	PlTaskingTables() foundation.INSDictionary
 	SetPlTaskingTables(value foundation.INSDictionary)
 	PpsTaskingTables() foundation.INSDictionary
@@ -365,10 +409,12 @@ type IPLSubmissionConfig interface {
 	SetRemoveEntries(value foundation.INSArray)
 	Request() string
 	SetRequest(value string)
+	ResolveTaskingTables() objectivec.IObject
 	Seed() bool
 	SetSeed(value bool)
 	SetSubmittedFilesMask(mask uint64)
 	ShouldStartTaskingToday() bool
+	ShouldStartTrialsTaskingToday(today objectivec.IObject) bool
 	ShouldSubmitToday() bool
 	SignpostAllowlist() foundation.INSDictionary
 	SetSignpostAllowlist(value foundation.INSDictionary)
@@ -393,6 +439,8 @@ type IPLSubmissionConfig interface {
 	SubmittedFilesMask() uint64
 	TagUUID() string
 	SetTagUUID(value string)
+	TaskingBaselinePercentage() foundation.NSNumber
+	SetTaskingBaselinePercentage(value foundation.NSNumber)
 	TaskingBuild() string
 	SetTaskingBuild(value string)
 	TaskingDeviceModels() string
@@ -403,6 +451,12 @@ type IPLSubmissionConfig interface {
 	SetTaskingPercentage(value foundation.INSDictionary)
 	TaskingPopulation() string
 	SetTaskingPopulation(value string)
+	TaskingTableGroups() foundation.INSArray
+	SetTaskingTableGroups(value foundation.INSArray)
+	TaskingTrials() foundation.INSArray
+	SetTaskingTrials(value foundation.INSArray)
+	TaskingTrialsPercentage() foundation.NSNumber
+	SetTaskingTrialsPercentage(value foundation.NSNumber)
 	TaskingType() string
 	SetTaskingType(value string)
 	TrimmingQueries() foundation.INSArray
@@ -487,6 +541,13 @@ func (p PLSubmissionConfig) EmitSubmitEvent() {
 func (p PLSubmissionConfig) EmitTaskingTypeSpecifiedEvent() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitTaskingTypeSpecifiedEvent"))
 }
+func (p PLSubmissionConfig) EmitTrialsTaskingDecisionEventEnrolledTrialsAppliedPercentage(event bool, trials objectivec.IObject, percentage int32) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitTrialsTaskingDecisionEvent:enrolledTrials:appliedPercentage:"), event, trials, percentage)
+}
+func (p PLSubmissionConfig) EnrolledTrialsFromTaskingTrials() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enrolledTrialsFromTaskingTrials"))
+	return objectivec.Object{ID: rv}
+}
 func (p PLSubmissionConfig) GetDateMarker() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getDateMarker"))
 	return objectivec.Object{ID: rv}
@@ -497,6 +558,10 @@ func (p PLSubmissionConfig) GetDateMarkerLegacy() objectivec.IObject {
 }
 func (p PLSubmissionConfig) GetSubmitReasonTypeToCAFieldValue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getSubmitReasonTypeToCAFieldValue"))
+	return objectivec.Object{ID: rv}
+}
+func (p PLSubmissionConfig) GetSubmitReasonTypeToDefaultsKey() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("getSubmitReasonTypeToDefaultsKey"))
 	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionConfig) GetSubmitReasonTypeToFlushReason() objectivec.IObject {
@@ -522,17 +587,29 @@ func (p PLSubmissionConfig) IsValidTaskingBlob() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("isValidTaskingBlob"))
 	return rv
 }
+func (p PLSubmissionConfig) LookupTableGroup(group objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("lookupTableGroup:"), group)
+	return objectivec.Object{ID: rv}
+}
 func (p PLSubmissionConfig) ReadTaskingDefaults() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("readTaskingDefaults"))
 }
 func (p PLSubmissionConfig) ReadTaskingPayloadOverride(override objectivec.IObject) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("readTaskingPayloadOverride:"), override)
 }
+func (p PLSubmissionConfig) ResolveTaskingTables() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("resolveTaskingTables"))
+	return objectivec.Object{ID: rv}
+}
 func (p PLSubmissionConfig) SetSubmittedFilesMask(mask uint64) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setSubmittedFilesMask:"), mask)
 }
 func (p PLSubmissionConfig) ShouldStartTaskingToday() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("shouldStartTaskingToday"))
+	return rv
+}
+func (p PLSubmissionConfig) ShouldStartTrialsTaskingToday(today objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("shouldStartTrialsTaskingToday:"), today)
 	return rv
 }
 func (p PLSubmissionConfig) ShouldSubmitToday() bool {
@@ -676,6 +753,13 @@ func (p PLSubmissionConfig) EndDate() foundation.NSDate {
 func (p PLSubmissionConfig) SetEndDate(value foundation.NSDate) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEndDate:"), value)
 }
+func (p PLSubmissionConfig) EnrolledTrialNamespaces() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("enrolledTrialNamespaces"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (p PLSubmissionConfig) SetEnrolledTrialNamespaces(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEnrolledTrialNamespaces:"), value)
+}
 func (p PLSubmissionConfig) FilePath() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("filePath"))
 	return foundation.NSStringFromID(rv).String()
@@ -735,6 +819,13 @@ func (p PLSubmissionConfig) PerModelTaskingTypeParameters() foundation.INSDictio
 }
 func (p PLSubmissionConfig) SetPerModelTaskingTypeParameters(value foundation.INSDictionary) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPerModelTaskingTypeParameters:"), value)
+}
+func (p PLSubmissionConfig) PerModelTrialsPercentages() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("perModelTrialsPercentages"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (p PLSubmissionConfig) SetPerModelTrialsPercentages(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setPerModelTrialsPercentages:"), value)
 }
 func (p PLSubmissionConfig) PlTaskingTables() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("plTaskingTables"))
@@ -842,6 +933,13 @@ func (p PLSubmissionConfig) TagUUID() string {
 func (p PLSubmissionConfig) SetTagUUID(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTagUUID:"), objc.String(value))
 }
+func (p PLSubmissionConfig) TaskingBaselinePercentage() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingBaselinePercentage"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (p PLSubmissionConfig) SetTaskingBaselinePercentage(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTaskingBaselinePercentage:"), value)
+}
 func (p PLSubmissionConfig) TaskingBuild() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingBuild"))
 	return foundation.NSStringFromID(rv).String()
@@ -876,6 +974,27 @@ func (p PLSubmissionConfig) TaskingPopulation() string {
 }
 func (p PLSubmissionConfig) SetTaskingPopulation(value string) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTaskingPopulation:"), objc.String(value))
+}
+func (p PLSubmissionConfig) TaskingTableGroups() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingTableGroups"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (p PLSubmissionConfig) SetTaskingTableGroups(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTaskingTableGroups:"), value)
+}
+func (p PLSubmissionConfig) TaskingTrials() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingTrials"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (p PLSubmissionConfig) SetTaskingTrials(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTaskingTrials:"), value)
+}
+func (p PLSubmissionConfig) TaskingTrialsPercentage() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingTrialsPercentage"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (p PLSubmissionConfig) SetTaskingTrialsPercentage(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setTaskingTrialsPercentage:"), value)
 }
 func (p PLSubmissionConfig) TaskingType() string {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("taskingType"))

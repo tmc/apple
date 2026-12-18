@@ -138,8 +138,12 @@ func NewAVAssetReaderVideoCompositionOutput() AVAssetReaderVideoCompositionOutpu
 	return rv
 }
 
-// Deprecated: use NewAVAssetReaderVideoCompositionOutput instead.
-var NewAssetReaderVideoCompositionOutput = NewAVAssetReaderVideoCompositionOutput
+// Deprecated: Use [NewAVAssetReaderVideoCompositionOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderVideoCompositionOutput() AVAssetReaderVideoCompositionOutput {
+	return NewAVAssetReaderVideoCompositionOutput()
+}
 
 // Creates an object that reads composited video frames from the specified
 // video tracks.
@@ -159,8 +163,12 @@ func NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(videoTra
 	return AVAssetReaderVideoCompositionOutputFromID(rv)
 }
 
-// Deprecated: use NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings instead.
-var NewAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings = NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings
+// Deprecated: Use [NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings] instead.
+//
+//go:fix inline
+func NewAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(videoTracks []AVAssetTrack, videoSettings foundation.INSDictionary) AVAssetReaderVideoCompositionOutput {
+	return NewAVAssetReaderVideoCompositionOutputWithVideoTracksVideoSettings(videoTracks, videoSettings)
+}
 
 // Creates an object that reads composited video frames from the specified
 // video tracks.

@@ -150,7 +150,6 @@ func (d DIDataPartition) FindPartitionWithDeviceBSDNameError(bSDName objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findPartitionWithDeviceBSDName:error:"), bSDName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -163,7 +162,6 @@ func (d DIDataPartition) FindVolumeBSDNameWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findVolumeBSDNameWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -176,7 +174,6 @@ func (d DIDataPartition) FormatWithVolumeNameError(name objectivec.IObject) (boo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("formatWithVolumeName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -193,7 +190,6 @@ func (d DIDataPartition) NewMountVolumeWithDiskArbError(arb objectivec.IObject) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("newMountVolumeWithDiskArb:error:"), arb, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -203,7 +199,6 @@ func (d DIDataPartition) ResizeFileSystemToMinimumWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeFileSystemToMinimumWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -216,7 +211,6 @@ func (d DIDataPartition) ResizeFileSystemWithNumBlocksError(blocks uint64) (bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeFileSystemWithNumBlocks:error:"), blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -230,7 +224,6 @@ func (_DIDataPartitionClass DIDataPartitionClass) FindPartitionSchemeWithIOMedia
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIDataPartitionClass.class), objc.Sel("findPartitionSchemeWithIOMedia:error:"), iOMedia, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -240,7 +233,6 @@ func (_DIDataPartitionClass DIDataPartitionClass) NewMountURLWithError() (object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIDataPartitionClass.class), objc.Sel("newMountURLWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

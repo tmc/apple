@@ -144,8 +144,12 @@ func NewNSProtocolChecker() NSProtocolChecker {
 	return rv
 }
 
-// Deprecated: use NewNSProtocolChecker instead.
-var NewProtocolChecker = NewNSProtocolChecker
+// Deprecated: Use [NewNSProtocolChecker] instead.
+//
+//go:fix inline
+func NewProtocolChecker() NSProtocolChecker {
+	return NewNSProtocolChecker()
+}
 
 // Initializes a newly allocated [NSProtocolChecker] instance that will
 // forward any messages in `aProtocol` to `anObject`, the protocol checker’s
@@ -165,8 +169,12 @@ func NewNSProtocolCheckerWithTargetProtocol(anObject objectivec.NSObject, aProto
 	return NSProtocolCheckerFromID(rv)
 }
 
-// Deprecated: use NewNSProtocolCheckerWithTargetProtocol instead.
-var NewProtocolCheckerWithTargetProtocol = NewNSProtocolCheckerWithTargetProtocol
+// Deprecated: Use [NewNSProtocolCheckerWithTargetProtocol] instead.
+//
+//go:fix inline
+func NewProtocolCheckerWithTargetProtocol(anObject objectivec.NSObject, aProtocol *objectivec.Protocol) NSProtocolChecker {
+	return NewNSProtocolCheckerWithTargetProtocol(anObject, aProtocol)
+}
 
 // Initializes a newly allocated [NSProtocolChecker] instance that will
 // forward any messages in `aProtocol` to `anObject`, the protocol checker’s

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -60,8 +61,10 @@ func (sc SLSBrightnessControlClientClass) Alloc() SLSBrightnessControlClient {
 //   - [SLSBrightnessControlClient.RequestBrightnessTimeoutsError]
 //   - [SLSBrightnessControlClient.RequestBulkBrightnessChangeError]
 //   - [SLSBrightnessControlClient.RequestGetValueCommandDisplayError]
+//   - [SLSBrightnessControlClient.RequestRegisterFrameInfoSizeSemaphoreDisplayError]
 //   - [SLSBrightnessControlClient.RequestSetContrastEnhancerDurationDisplayError]
 //   - [SLSBrightnessControlClient.RequestSetWhitePointDurationDisplayError]
+//   - [SLSBrightnessControlClient.RequestUnregisterFrameInfo]
 //   - [SLSBrightnessControlClient.SendRequestCommandError]
 //   - [SLSBrightnessControlClient.SendSynchronousRequestCommandError]
 //   - [SLSBrightnessControlClient.Service]
@@ -101,8 +104,10 @@ var _ ISLSBrightnessControlClient = SLSBrightnessControlClient{}
 //   - [ISLSBrightnessControlClient.RequestBrightnessTimeoutsError]
 //   - [ISLSBrightnessControlClient.RequestBulkBrightnessChangeError]
 //   - [ISLSBrightnessControlClient.RequestGetValueCommandDisplayError]
+//   - [ISLSBrightnessControlClient.RequestRegisterFrameInfoSizeSemaphoreDisplayError]
 //   - [ISLSBrightnessControlClient.RequestSetContrastEnhancerDurationDisplayError]
 //   - [ISLSBrightnessControlClient.RequestSetWhitePointDurationDisplayError]
+//   - [ISLSBrightnessControlClient.RequestUnregisterFrameInfo]
 //   - [ISLSBrightnessControlClient.SendRequestCommandError]
 //   - [ISLSBrightnessControlClient.SendSynchronousRequestCommandError]
 //   - [ISLSBrightnessControlClient.Service]
@@ -131,8 +136,10 @@ type ISLSBrightnessControlClient interface {
 	RequestBrightnessTimeoutsError(timeouts objectivec.IObject) (uint64, error)
 	RequestBulkBrightnessChangeError(change objectivec.IObject) (uint64, error)
 	RequestGetValueCommandDisplayError(value unsafe.Pointer, command uint64, display int32) (int32, error)
+	RequestRegisterFrameInfoSizeSemaphoreDisplayError(info *uint32, size *uint64, semaphore *uint32, display int32) (int32, error)
 	RequestSetContrastEnhancerDurationDisplayError(enhancer float32, duration float64, display int32) (uint64, error)
 	RequestSetWhitePointDurationDisplayError(point unsafe.Pointer, duration float64, display int32) (uint64, error)
+	RequestUnregisterFrameInfo(info int32)
 	SendRequestCommandError(request objectivec.IObject, command uint64) (uint64, error)
 	SendSynchronousRequestCommandError(request objectivec.IObject, command uint64) (objectivec.IObject, error)
 	Service() ISLSXPCService
@@ -192,7 +199,6 @@ func (s SLSBrightnessControlClient) RequestAbortRampCommandDisplayError(ramp uns
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("requestAbortRamp:command:display:error:"), ramp, command, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -202,7 +208,6 @@ func (s SLSBrightnessControlClient) RequestBrightnessPolicyError(policy objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestBrightnessPolicy:error:"), policy, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -212,7 +217,6 @@ func (s SLSBrightnessControlClient) RequestBrightnessTimeoutsError(timeouts obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestBrightnessTimeouts:error:"), timeouts, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -222,7 +226,6 @@ func (s SLSBrightnessControlClient) RequestBulkBrightnessChangeError(change obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestBulkBrightnessChange:error:"), change, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -232,7 +235,15 @@ func (s SLSBrightnessControlClient) RequestGetValueCommandDisplayError(value uns
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("requestGetValue:command:display:error:"), value, command, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	return rv, nil
+
+}
+func (s SLSBrightnessControlClient) RequestRegisterFrameInfoSizeSemaphoreDisplayError(info *uint32, size *uint64, semaphore *uint32, display int32) (int32, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("requestRegisterFrameInfo:size:semaphore:display:error:"), unsafe.Pointer(info), unsafe.Pointer(size), unsafe.Pointer(semaphore), display, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -242,7 +253,6 @@ func (s SLSBrightnessControlClient) RequestSetContrastEnhancerDurationDisplayErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestSetContrastEnhancer:duration:display:error:"), enhancer, duration, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -252,17 +262,18 @@ func (s SLSBrightnessControlClient) RequestSetWhitePointDurationDisplayError(poi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestSetWhitePoint:duration:display:error:"), point, duration, display, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
 
 }
+func (s SLSBrightnessControlClient) RequestUnregisterFrameInfo(info int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("requestUnregisterFrameInfo:"), info)
+}
 func (s SLSBrightnessControlClient) SendRequestCommandError(request objectivec.IObject, command uint64) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("sendRequest:command:error:"), request, command, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -272,7 +283,6 @@ func (s SLSBrightnessControlClient) SendSynchronousRequestCommandError(request o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sendSynchronousRequest:command:error:"), request, command, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -285,7 +295,8 @@ func (s SLSBrightnessControlClient) SetDimMessagingPolicy(policy byte) {
 var _slsbrightnesscontrolclient_setnotifyblock_p0_key byte
 
 func (s SLSBrightnessControlClient) SetNotifyBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNotifyBlock:"), _block0)
 }
 func (s SLSBrightnessControlClient) SetShieldingPolicy(policy byte) {
@@ -295,12 +306,14 @@ func (s SLSBrightnessControlClient) SetSleepMessagingPolicy(policy byte) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSleepMessagingPolicy:"), policy)
 }
 func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationBlock(client *objc.ID, queue objectivec.IObject, block VoidHandler) SLSBrightnessControlClient {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[SLSBrightnessControlClient](s.ID, objc.Sel("initBrightnessControlClient:notifyQueue:notificationBlock:"), client, queue, _block2)
 	return rv
 }
 func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSBrightnessControlClient {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[SLSBrightnessControlClient](s.ID, objc.Sel("initBrightnessControlClient:notifyQueue:notificationType:notificationBlock:"), client, queue, type_, _block3)
 	return rv
 }
@@ -323,44 +336,10 @@ func (s SLSBrightnessControlClient) SetService(value ISLSXPCService) {
 // SetNotifyBlockSync is a synchronous wrapper around [SLSBrightnessControlClient.SetNotifyBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSBrightnessControlClient) SetNotifyBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetNotifyBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitBrightnessControlClientNotifyQueueNotificationBlockSync is a synchronous wrapper around [SLSBrightnessControlClient.InitBrightnessControlClientNotifyQueueNotificationBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationBlockSync(ctx context.Context, client *objc.ID, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	s.InitBrightnessControlClientNotifyQueueNotificationBlock(client, queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSBrightnessControlClient.InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s SLSBrightnessControlClient) InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client *objc.ID, queue objectivec.IObject, type_ uint64) error {
-	done := make(chan struct{}, 1)
-	s.InitBrightnessControlClientNotifyQueueNotificationTypeNotificationBlock(client, queue, type_, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

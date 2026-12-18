@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -236,7 +237,8 @@ func NewRelayManager() NERelayManager {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NERelayManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](r.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -257,7 +259,8 @@ func (r NERelayManager) LoadFromPreferencesWithCompletionHandler(completionHandl
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NERelayManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](r.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -279,13 +282,15 @@ func (r NERelayManager) SaveToPreferencesWithCompletionHandler(completionHandler
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (r NERelayManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](r.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NERelayManager/getLastClientErrors(_:completionHandler:)
 func (r NERelayManager) GetLastClientErrorsCompletionHandler(seconds foundation.NSTimeInterval, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](r.ID, objc.Sel("getLastClientErrors:completionHandler:"), seconds, _block1)
 }
 
@@ -313,7 +318,8 @@ func (_NERelayManagerClass NERelayManagerClass) SharedManager() NERelayManager {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (_NERelayManagerClass NERelayManagerClass) LoadAllManagersFromPreferencesWithCompletionHandler(completionHandler NERelayManagerArrayErrorHandler) {
-	_block0, _ := NewNERelayManagerArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewNERelayManagerArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_NERelayManagerClass.class), objc.Sel("loadAllManagersFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -482,46 +488,61 @@ func (r NERelayManager) SetMatchFQDNs(value []string) {
 // LoadFromPreferences is a synchronous wrapper around [NERelayManager.LoadFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r NERelayManager) LoadFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	r.LoadFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.LoadFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SaveToPreferences is a synchronous wrapper around [NERelayManager.SaveToPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r NERelayManager) SaveToPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	r.SaveToPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.SaveToPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RemoveFromPreferences is a synchronous wrapper around [NERelayManager.RemoveFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r NERelayManager) RemoveFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	r.RemoveFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.RemoveFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // LoadAllManagersFromPreferences is a synchronous wrapper around [NERelayManager.LoadAllManagersFromPreferencesWithCompletionHandler].
@@ -531,33 +552,43 @@ func (rc NERelayManagerClass) LoadAllManagersFromPreferences(ctx context.Context
 		val []NERelayManager
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	rc.LoadAllManagersFromPreferencesWithCompletionHandler(func(val *[]NERelayManager, err error) {
 		var out []NERelayManager
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // GetLastClientErrors is a synchronous wrapper around [NERelayManager.GetLastClientErrorsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r NERelayManager) GetLastClientErrors(ctx context.Context, seconds foundation.NSTimeInterval) error {
-	done := make(chan error, 1)
-	r.GetLastClientErrorsCompletionHandler(seconds, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.GetLastClientErrorsCompletionHandler(seconds, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

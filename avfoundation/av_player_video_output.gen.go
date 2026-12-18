@@ -109,8 +109,12 @@ func NewAVPlayerVideoOutput() AVPlayerVideoOutput {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerVideoOutput instead.
-var NewPlayerVideoOutput = NewAVPlayerVideoOutput
+// Deprecated: Use [NewAVPlayerVideoOutput] instead.
+//
+//go:fix inline
+func NewPlayerVideoOutput() AVPlayerVideoOutput {
+	return NewAVPlayerVideoOutput()
+}
 
 // Creates a video output from a specification.
 //
@@ -121,8 +125,12 @@ func NewAVPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecifi
 	return AVPlayerVideoOutputFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerVideoOutputWithSpecification instead.
-var NewPlayerVideoOutputWithSpecification = NewAVPlayerVideoOutputWithSpecification
+// Deprecated: Use [NewAVPlayerVideoOutputWithSpecification] instead.
+//
+//go:fix inline
+func NewPlayerVideoOutputWithSpecification(specification IAVVideoOutputSpecification) AVPlayerVideoOutput {
+	return NewAVPlayerVideoOutputWithSpecification(specification)
+}
 
 // Creates a video output from a specification.
 //

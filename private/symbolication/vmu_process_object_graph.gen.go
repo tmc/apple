@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -68,6 +69,8 @@ func (vc VMUProcessObjectGraphClass) Alloc() VMUProcessObjectGraph {
 //   - [VMUProcessObjectGraph.EnumerateRegionsWithBlock]
 //   - [VMUProcessObjectGraph.ExecutablePath]
 //   - [VMUProcessObjectGraph.HasLabelsForNodes]
+//   - [VMUProcessObjectGraph.HasRootsPresent]
+//   - [VMUProcessObjectGraph.SetHasRootsPresent]
 //   - [VMUProcessObjectGraph.IdleExitStatus]
 //   - [VMUProcessObjectGraph.SetIdleExitStatus]
 //   - [VMUProcessObjectGraph.Is64bit]
@@ -143,6 +146,7 @@ func (vc VMUProcessObjectGraphClass) Alloc() VMUProcessObjectGraph {
 //   - [VMUProcessObjectGraph.SetStackLogReader]
 //   - [VMUProcessObjectGraph.SymbolStore]
 //   - [VMUProcessObjectGraph.SetSymbolStore]
+//   - [VMUProcessObjectGraph.ThreadCount]
 //   - [VMUProcessObjectGraph.ThreadNameForAddress]
 //   - [VMUProcessObjectGraph.ThreadNameForThreadPort]
 //   - [VMUProcessObjectGraph.VmPageSize]
@@ -192,6 +196,8 @@ var _ IVMUProcessObjectGraph = VMUProcessObjectGraph{}
 //   - [IVMUProcessObjectGraph.EnumerateRegionsWithBlock]
 //   - [IVMUProcessObjectGraph.ExecutablePath]
 //   - [IVMUProcessObjectGraph.HasLabelsForNodes]
+//   - [IVMUProcessObjectGraph.HasRootsPresent]
+//   - [IVMUProcessObjectGraph.SetHasRootsPresent]
 //   - [IVMUProcessObjectGraph.IdleExitStatus]
 //   - [IVMUProcessObjectGraph.SetIdleExitStatus]
 //   - [IVMUProcessObjectGraph.Is64bit]
@@ -267,6 +273,7 @@ var _ IVMUProcessObjectGraph = VMUProcessObjectGraph{}
 //   - [IVMUProcessObjectGraph.SetStackLogReader]
 //   - [IVMUProcessObjectGraph.SymbolStore]
 //   - [IVMUProcessObjectGraph.SetSymbolStore]
+//   - [IVMUProcessObjectGraph.ThreadCount]
 //   - [IVMUProcessObjectGraph.ThreadNameForAddress]
 //   - [IVMUProcessObjectGraph.ThreadNameForThreadPort]
 //   - [IVMUProcessObjectGraph.VmPageSize]
@@ -305,6 +312,8 @@ type IVMUProcessObjectGraph interface {
 	EnumerateRegionsWithBlock(block VoidHandler) uint32
 	ExecutablePath() string
 	HasLabelsForNodes() bool
+	HasRootsPresent() bool
+	SetHasRootsPresent(value bool)
 	IdleExitStatus() uint32
 	SetIdleExitStatus(value uint32)
 	Is64bit() bool
@@ -380,6 +389,7 @@ type IVMUProcessObjectGraph interface {
 	SetStackLogReader(value unsafe.Pointer)
 	SymbolStore() IVMUSymbolStore
 	SetSymbolStore(value IVMUSymbolStore)
+	ThreadCount() uint32
 	ThreadNameForAddress(address uint64) objectivec.IObject
 	ThreadNameForThreadPort(port uint32) objectivec.IObject
 	VmPageSize() uint32
@@ -423,7 +433,6 @@ func NewVMUProcessObjectGraphWithArchivedVersionOptionsDiskLogsError(archived ob
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUProcessObjectGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -481,7 +490,6 @@ func NewVMUProcessObjectGraphWithPlistRepresentationError(representation objecti
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUProcessObjectGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -575,12 +583,14 @@ func (v VMUProcessObjectGraph) CopyUserMarked() unsafe.Pointer {
 	return rv
 }
 func (v VMUProcessObjectGraph) EnumerateReferencesFromDataRegionAtGlobalSymbolWithBlock(region objectivec.IObject, symbol objectivec.IObject, block VoidHandler) uint32 {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateReferencesFromDataRegion:atGlobalSymbol:withBlock:"), region, symbol, _block2)
 	return rv
 }
 func (v VMUProcessObjectGraph) EnumerateRegionsWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("enumerateRegionsWithBlock:"), _block0)
 	return rv
 }
@@ -670,7 +680,6 @@ func (v VMUProcessObjectGraph) ResymbolicateWithDsymPathLibraryNamesAllProgressS
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("resymbolicateWithDsymPath:libraryNames:all:progress:showDebugInfo:error:"), path, names, all, progress, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -735,7 +744,8 @@ func (v VMUProcessObjectGraph) VmuVMRegionForNode(node uint32) objectivec.IObjec
 	return objectivec.Object{ID: rv}
 }
 func (v VMUProcessObjectGraph) WithContentForNodeBlock(node uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("withContentForNode:block:"), node, _block1)
 }
 func (v VMUProcessObjectGraph) ZoneNameForIndex(index uint32) objectivec.IObject {
@@ -751,7 +761,6 @@ func (_VMUProcessObjectGraphClass VMUProcessObjectGraphClass) CreateWithTaskErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_VMUProcessObjectGraphClass.class), objc.Sel("createWithTask:error:"), task, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -801,6 +810,13 @@ func (v VMUProcessObjectGraph) SetDyldSharedCacheRange(value VMURange) {
 func (v VMUProcessObjectGraph) ExecutablePath() string {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("executablePath"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (v VMUProcessObjectGraph) HasRootsPresent() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("hasRootsPresent"))
+	return rv
+}
+func (v VMUProcessObjectGraph) SetHasRootsPresent(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setHasRootsPresent:"), value)
 }
 func (v VMUProcessObjectGraph) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("hash"))
@@ -954,6 +970,10 @@ func (v VMUProcessObjectGraph) SymbolStore() IVMUSymbolStore {
 func (v VMUProcessObjectGraph) SetSymbolStore(value IVMUSymbolStore) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setSymbolStore:"), value)
 }
+func (v VMUProcessObjectGraph) ThreadCount() uint32 {
+	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("threadCount"))
+	return rv
+}
 func (v VMUProcessObjectGraph) VmPageSize() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("vmPageSize"))
 	return rv
@@ -966,44 +986,32 @@ func (v VMUProcessObjectGraph) ZoneCount() uint32 {
 // EnumerateReferencesFromDataRegionAtGlobalSymbolWithBlockSync is a synchronous wrapper around [VMUProcessObjectGraph.EnumerateReferencesFromDataRegionAtGlobalSymbolWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUProcessObjectGraph) EnumerateReferencesFromDataRegionAtGlobalSymbolWithBlockSync(ctx context.Context, region objectivec.IObject, symbol objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateReferencesFromDataRegionAtGlobalSymbolWithBlock(region, symbol, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateRegionsWithBlockSync is a synchronous wrapper around [VMUProcessObjectGraph.EnumerateRegionsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUProcessObjectGraph) EnumerateRegionsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateRegionsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WithContentForNodeBlockSync is a synchronous wrapper around [VMUProcessObjectGraph.WithContentForNodeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUProcessObjectGraph) WithContentForNodeBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.WithContentForNodeBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

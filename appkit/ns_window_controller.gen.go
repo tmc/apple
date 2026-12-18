@@ -335,8 +335,12 @@ func NewNSWindowController() NSWindowController {
 	return rv
 }
 
-// Deprecated: use NewNSWindowController instead.
-var NewWindowController = NewNSWindowController
+// Deprecated: Use [NewNSWindowController] instead.
+//
+//go:fix inline
+func NewWindowController() NSWindowController {
+	return NewNSWindowController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSWindowController/init(coder:)
 func NewNSWindowControllerWithCoder(coder foundation.INSCoder) NSWindowController {
@@ -345,8 +349,12 @@ func NewNSWindowControllerWithCoder(coder foundation.INSCoder) NSWindowControlle
 	return NSWindowControllerFromID(rv)
 }
 
-// Deprecated: use NewNSWindowControllerWithCoder instead.
-var NewWindowControllerWithCoder = NewNSWindowControllerWithCoder
+// Deprecated: Use [NewNSWindowControllerWithCoder] instead.
+//
+//go:fix inline
+func NewWindowControllerWithCoder(coder foundation.INSCoder) NSWindowController {
+	return NewNSWindowControllerWithCoder(coder)
+}
 
 // Returns a window controller initialized with a given window.
 //
@@ -378,8 +386,12 @@ func NewNSWindowControllerWithWindow(window INSWindow) NSWindowController {
 	return NSWindowControllerFromID(rv)
 }
 
-// Deprecated: use NewNSWindowControllerWithWindow instead.
-var NewWindowControllerWithWindow = NewNSWindowControllerWithWindow
+// Deprecated: Use [NewNSWindowControllerWithWindow] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindow(window INSWindow) NSWindowController {
+	return NewNSWindowControllerWithWindow(window)
+}
 
 // Returns a window controller initialized with a nib file.
 //
@@ -400,8 +412,12 @@ func NewNSWindowControllerWithWindowNibName(windowNibName NSNibName) NSWindowCon
 	return NSWindowControllerFromID(rv)
 }
 
-// Deprecated: use NewNSWindowControllerWithWindowNibName instead.
-var NewWindowControllerWithWindowNibName = NewNSWindowControllerWithWindowNibName
+// Deprecated: Use [NewNSWindowControllerWithWindowNibName] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindowNibName(windowNibName NSNibName) NSWindowController {
+	return NewNSWindowControllerWithWindowNibName(windowNibName)
+}
 
 // Returns a window controller initialized with a nib file and a specified
 // owner for that nib file.
@@ -424,8 +440,12 @@ func NewNSWindowControllerWithWindowNibNameOwner(windowNibName NSNibName, owner 
 	return NSWindowControllerFromID(rv)
 }
 
-// Deprecated: use NewNSWindowControllerWithWindowNibNameOwner instead.
-var NewWindowControllerWithWindowNibNameOwner = NewNSWindowControllerWithWindowNibNameOwner
+// Deprecated: Use [NewNSWindowControllerWithWindowNibNameOwner] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindowNibNameOwner(windowNibName NSNibName, owner objectivec.IObject) NSWindowController {
+	return NewNSWindowControllerWithWindowNibNameOwner(windowNibName, owner)
+}
 
 // Returns a window controller initialized with a nib file at an absolute path
 // and a specified owner.
@@ -451,8 +471,12 @@ func NewNSWindowControllerWithWindowNibPathOwner(windowNibPath string, owner obj
 	return NSWindowControllerFromID(rv)
 }
 
-// Deprecated: use NewNSWindowControllerWithWindowNibPathOwner instead.
-var NewWindowControllerWithWindowNibPathOwner = NewNSWindowControllerWithWindowNibPathOwner
+// Deprecated: Use [NewNSWindowControllerWithWindowNibPathOwner] instead.
+//
+//go:fix inline
+func NewWindowControllerWithWindowNibPathOwner(windowNibPath string, owner objectivec.IObject) NSWindowController {
+	return NewNSWindowControllerWithWindowNibPathOwner(windowNibPath, owner)
+}
 
 // Returns a window controller initialized with a given window.
 //

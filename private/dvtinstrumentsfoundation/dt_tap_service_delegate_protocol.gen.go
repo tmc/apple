@@ -74,7 +74,9 @@ func (o DTTapServiceDelegateObject) WillStartWithConfig(config objectivec.IObjec
 type DTTapServiceDelegateConfig struct {
 
 	// Other Methods
-	DidStop func()
+	DidStop                          func()
+	RegisterCapabilities             func(capabilities objectivec.IObject)
+	RequiresExpiredPIDCacheForConfig func(config objectivec.IObject) bool
 }
 
 // NewDTTapServiceDelegate creates an Objective-C object implementing the [DTTapServiceDelegate] protocol.
@@ -91,6 +93,8 @@ type DTTapServiceDelegateConfig struct {
 func NewDTTapServiceDelegate(config DTTapServiceDelegateConfig) DTTapServiceDelegateObject {
 	instance, err := delegateClassDTTapServiceDelegate.New(&config, []bool{
 		config.DidStop != nil,
+		config.RegisterCapabilities != nil,
+		config.RequiresExpiredPIDCacheForConfig != nil,
 	})
 	if err != nil {
 		panic(fmt.Sprintf("NewDTTapServiceDelegate: %v", err))
@@ -123,6 +127,55 @@ var delegateClassDTTapServiceDelegate = objc.NewDelegateClass("DTTapServiceDeleg
 			}()
 			fn()
 			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerCapabilities:",
+		Fn: func(self objc.ID, _cmd objc.SEL, capabilitiesID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*DTTapServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterCapabilities == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterCapabilities
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("DTTapServiceDelegate", "registerCapabilities:")
+				}
+			}()
+			capabilities := objectivec.ObjectFromID(capabilitiesID)
+			fn(capabilities)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "requiresExpiredPIDCacheForConfig:",
+		Fn: func(self objc.ID, _cmd objc.SEL, configID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*DTTapServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RequiresExpiredPIDCacheForConfig == nil {
+				return
+			}
+			fn := _delegateConfig.RequiresExpiredPIDCacheForConfig
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("DTTapServiceDelegate", "requiresExpiredPIDCacheForConfig:")
+				}
+			}()
+			config := objectivec.ObjectFromID(configID)
+			_delegateResult = fn(config)
+			_delegateDone = true
+			return _delegateResult
 		},
 	},
 )

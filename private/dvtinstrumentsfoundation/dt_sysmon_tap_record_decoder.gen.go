@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -91,7 +92,8 @@ func NewDTSysmonTapRecordDecoder() DTSysmonTapRecordDecoder {
 }
 
 func (d DTSysmonTapRecordDecoder) EnumerateRecordsFromSampleBlock(sample objectivec.IObject, block VoidHandler) uint64 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("enumerateRecordsFromSample:block:"), sample, _block1)
 	return rv
 }
@@ -99,14 +101,10 @@ func (d DTSysmonTapRecordDecoder) EnumerateRecordsFromSampleBlock(sample objecti
 // EnumerateRecordsFromSampleBlockSync is a synchronous wrapper around [DTSysmonTapRecordDecoder.EnumerateRecordsFromSampleBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTSysmonTapRecordDecoder) EnumerateRecordsFromSampleBlockSync(ctx context.Context, sample objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateRecordsFromSampleBlock(sample, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

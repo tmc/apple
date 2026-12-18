@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,7 +118,8 @@ func NewGTTelemetryRequestBatchNoRequestID() GTTelemetryRequestBatch {
 }
 
 func (g GTTelemetryRequestBatch) SetCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 func (g GTTelemetryRequestBatch) InitNoRequestID() GTTelemetryRequestBatch {
@@ -143,14 +145,19 @@ func (g GTTelemetryRequestBatch) SetRequests(value foundation.INSArray) {
 // Set is a synchronous wrapper around [GTTelemetryRequestBatch.SetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTelemetryRequestBatch) Set(ctx context.Context) error {
-	done := make(chan error, 1)
-	g.SetCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.SetCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

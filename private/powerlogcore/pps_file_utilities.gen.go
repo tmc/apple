@@ -78,55 +78,7 @@ func NewPPSFileUtilities() PPSFileUtilities {
 	return rv
 }
 
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) _debugStringForPurgeableLabel(label ApfsLabelPurgeableRequest) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("_debugStringForPurgeableLabel:"), label)
-	return objectivec.Object{ID: rv}
-}
-
-// DebugStringForPurgeableLabel is an exported wrapper for the private method _debugStringForPurgeableLabel.
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) DebugStringForPurgeableLabel(label ApfsLabelPurgeableRequest) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("_debugStringForPurgeableLabel:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_debugStringForPurgeableLabel:"}
-		return nil, err
-	}
-	return _PPSFileUtilitiesClass._debugStringForPurgeableLabel(label), nil
-}
-
-// CanDebugStringForPurgeableLabel reports whether the receiver responds to the private selector _debugStringForPurgeableLabel:.
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) CanDebugStringForPurgeableLabel() bool {
-	return objc.RespondsToSelector(objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("_debugStringForPurgeableLabel:"))
-}
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) _purgeableLabelWithUrgencyStartDate(urgency uint64, date objectivec.IObject) ApfsLabelPurgeableRequest {
-	rv := objc.SendIfResponds[ApfsLabelPurgeableRequest](objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("_purgeableLabelWithUrgency:startDate:"), urgency, date)
-	return ApfsLabelPurgeableRequest(rv)
-}
-
-// PurgeableLabelWithUrgencyStartDate is an exported wrapper for the private method _purgeableLabelWithUrgencyStartDate.
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) PurgeableLabelWithUrgencyStartDate(urgency uint64, date objectivec.IObject) (ApfsLabelPurgeableRequest, error) {
-	if !objc.RespondsToSelector(objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("_purgeableLabelWithUrgency:startDate:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_purgeableLabelWithUrgency:startDate:"}
-		return *new(ApfsLabelPurgeableRequest), err
-	}
-	return _PPSFileUtilitiesClass._purgeableLabelWithUrgencyStartDate(urgency, date), nil
-}
-
-// CanPurgeableLabelWithUrgencyStartDate reports whether the receiver responds to the private selector _purgeableLabelWithUrgency:startDate:.
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) CanPurgeableLabelWithUrgencyStartDate() bool {
-	return objc.RespondsToSelector(objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("_purgeableLabelWithUrgency:startDate:"))
-}
 func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) ContainerPath() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("containerPath"))
 	return objectivec.Object{ID: rv}
-}
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) MarkAsPurgeableLabel(purgeable objectivec.IObject, label ApfsLabelPurgeableRequest) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("markAsPurgeable:label:"), purgeable, label)
-	return rv
-}
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) MarkAsPurgeableUrgencyStartDate(purgeable objectivec.IObject, urgency uint64, date objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("markAsPurgeable:urgency:startDate:"), purgeable, urgency, date)
-	return rv
-}
-func (_PPSFileUtilitiesClass PPSFileUtilitiesClass) SupportsEnhancedAPFS() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PPSFileUtilitiesClass.class), objc.Sel("supportsEnhancedAPFS"))
-	return rv
 }

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -167,14 +168,16 @@ func (p PLMonotonicTimer) Schedule() {
 var _plmonotonictimer_setblock_p0_key byte
 
 func (p PLMonotonicTimer) SetBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBlock:"), _block0)
 }
 func (p PLMonotonicTimer) TimerFiredForMonotonicFireDate(date objectivec.IObject) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("timerFiredForMonotonicFireDate:"), date)
 }
 func (p PLMonotonicTimer) InitWithMonotonicFireDateWithIntervalWithQueueWithBlock(date objectivec.IObject, interval float64, queue objectivec.IObject, block VoidHandler) PLMonotonicTimer {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[PLMonotonicTimer](p.ID, objc.Sel("initWithMonotonicFireDate:withInterval:withQueue:withBlock:"), date, interval, queue, _block3)
 	return rv
 }
@@ -184,12 +187,14 @@ func (_PLMonotonicTimerClass PLMonotonicTimerClass) DebugInstance() bool {
 	return rv
 }
 func (_PLMonotonicTimerClass PLMonotonicTimerClass) DebugScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlock(date objectivec.IObject, interval float64, queue objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLMonotonicTimerClass.class), objc.Sel("debugScheduledTimerWithMonotonicFireDate:withInterval:withQueue:withBlock:"), date, interval, queue, _block3)
 	return objectivec.Object{ID: rv}
 }
 func (_PLMonotonicTimerClass PLMonotonicTimerClass) ScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlock(date objectivec.IObject, interval float64, queue objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLMonotonicTimerClass.class), objc.Sel("scheduledTimerWithMonotonicFireDate:withInterval:withQueue:withBlock:"), date, interval, queue, _block3)
 	return objectivec.Object{ID: rv}
 }
@@ -233,59 +238,32 @@ func (p PLMonotonicTimer) SetWakeEntryNotification(value IPLEntryNotificationOpe
 // SetBlockSync is a synchronous wrapper around [PLMonotonicTimer.SetBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLMonotonicTimer) SetBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithMonotonicFireDateWithIntervalWithQueueWithBlockSync is a synchronous wrapper around [PLMonotonicTimer.InitWithMonotonicFireDateWithIntervalWithQueueWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLMonotonicTimer) InitWithMonotonicFireDateWithIntervalWithQueueWithBlockSync(ctx context.Context, date objectivec.IObject, interval float64, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithMonotonicFireDateWithIntervalWithQueueWithBlock(date, interval, queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // DebugScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlockSync is a synchronous wrapper around [PLMonotonicTimer.DebugScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (pc PLMonotonicTimerClass) DebugScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlockSync(ctx context.Context, date objectivec.IObject, interval float64, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	pc.DebugScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlock(date, interval, queue, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlockSync is a synchronous wrapper around [PLMonotonicTimer.ScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (pc PLMonotonicTimerClass) ScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlockSync(ctx context.Context, date objectivec.IObject, interval float64, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	pc.ScheduledTimerWithMonotonicFireDateWithIntervalWithQueueWithBlock(date, interval, queue, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -142,8 +142,12 @@ func NewNSAttributedStringMarkdownSourcePosition() NSAttributedStringMarkdownSou
 	return rv
 }
 
-// Deprecated: use NewNSAttributedStringMarkdownSourcePosition instead.
-var NewAttributedStringMarkdownSourcePosition = NewNSAttributedStringMarkdownSourcePosition
+// Deprecated: Use [NewNSAttributedStringMarkdownSourcePosition] instead.
+//
+//go:fix inline
+func NewAttributedStringMarkdownSourcePosition() NSAttributedStringMarkdownSourcePosition {
+	return NewNSAttributedStringMarkdownSourcePosition()
+}
 
 // Creates a Markdown source position instance from its start and end line and
 // column.
@@ -168,8 +172,12 @@ func NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineE
 	return NSAttributedStringMarkdownSourcePositionFromID(rv)
 }
 
-// Deprecated: use NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn instead.
-var NewAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn = NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn
+// Deprecated: Use [NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn] instead.
+//
+//go:fix inline
+func NewAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn(startLine int, startColumn int, endLine int, endColumn int) NSAttributedStringMarkdownSourcePosition {
+	return NewNSAttributedStringMarkdownSourcePositionWithStartLineStartColumnEndLineEndColumn(startLine, startColumn, endLine, endColumn)
+}
 
 // Creates a Markdown source position instance from its start and end line and
 // column.

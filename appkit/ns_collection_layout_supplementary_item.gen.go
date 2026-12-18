@@ -150,8 +150,12 @@ func NewNSCollectionLayoutSupplementaryItem() NSCollectionLayoutSupplementaryIte
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutSupplementaryItem instead.
-var NewCollectionLayoutSupplementaryItem = NewNSCollectionLayoutSupplementaryItem
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItem() NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItem()
+}
 
 // Creates an item of the specified size.
 //
@@ -161,8 +165,12 @@ func NewNSCollectionLayoutSupplementaryItemWithLayoutSize(layoutSize INSCollecti
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutSupplementaryItemWithLayoutSize instead.
-var NewCollectionLayoutSupplementaryItemWithLayoutSize = NewNSCollectionLayoutSupplementaryItemWithLayoutSize
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSize(layoutSize)
+}
 
 // Creates a supplementary item of the specified size and element kind, with
 // an anchor relative to a container.
@@ -173,8 +181,12 @@ func NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnc
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor instead.
-var NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor = NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchor(layoutSize, elementKind, containerAnchor)
+}
 
 // Creates a supplementary item of the specified size and element kind, an
 // anchor relative to a container, and an anchor relative to an item.
@@ -185,8 +197,12 @@ func NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnc
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor instead.
-var NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor = NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize INSCollectionLayoutSize, elementKind string, containerAnchor INSCollectionLayoutAnchor, itemAnchor INSCollectionLayoutAnchor) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSizeElementKindContainerAnchorItemAnchor(layoutSize, elementKind, containerAnchor, itemAnchor)
+}
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
@@ -197,8 +213,12 @@ func NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems(layo
 	return NSCollectionLayoutSupplementaryItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems instead.
-var NewCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems = NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems
+// Deprecated: Use [NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutSupplementaryItem {
+	return NewNSCollectionLayoutSupplementaryItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
+}
 
 // The anchor between the supplementary item and the item it’s attached to.
 //

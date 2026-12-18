@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -54,7 +55,6 @@ func (sc SLScreenTelemetryConnectionClass) Alloc() SLScreenTelemetryConnection {
 //   - [SLScreenTelemetryConnection.SetConnection]
 //   - [SLScreenTelemetryConnection.HandleMessage]
 //   - [SLScreenTelemetryConnection.Queue]
-//   - [SLScreenTelemetryConnection.UpdateBlock]
 //   - [SLScreenTelemetryConnection.ZeroingContainer]
 //   - [SLScreenTelemetryConnection.InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock]
 type SLScreenTelemetryConnection struct {
@@ -82,7 +82,6 @@ var _ ISLScreenTelemetryConnection = SLScreenTelemetryConnection{}
 //   - [ISLScreenTelemetryConnection.SetConnection]
 //   - [ISLScreenTelemetryConnection.HandleMessage]
 //   - [ISLScreenTelemetryConnection.Queue]
-//   - [ISLScreenTelemetryConnection.UpdateBlock]
 //   - [ISLScreenTelemetryConnection.ZeroingContainer]
 //   - [ISLScreenTelemetryConnection.InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock]
 type ISLScreenTelemetryConnection interface {
@@ -99,7 +98,6 @@ type ISLScreenTelemetryConnection interface {
 	SetConnection(value objectivec.Object)
 	HandleMessage(message objectivec.IObject)
 	Queue() objectivec.Object
-	UpdateBlock() VoidHandler
 	ZeroingContainer() ISLSZeroingWeakContainer
 	InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock(width uint32, height uint32, rows uint32, columns uint32, interval float64, queue objectivec.IObject, block VoidHandler) SLScreenTelemetryConnection
 }
@@ -136,13 +134,15 @@ func (s SLScreenTelemetryConnection) HandleMessage(message objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("handleMessage:"), message)
 }
 func (s SLScreenTelemetryConnection) InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock(width uint32, height uint32, rows uint32, columns uint32, interval float64, queue objectivec.IObject, block VoidHandler) SLScreenTelemetryConnection {
-	_block6, _ := NewVoidBlock(block)
+	_block6, _cleanup6 := NewVoidBlock(block)
+	defer _cleanup6()
 	rv := objc.SendIfResponds[SLScreenTelemetryConnection](s.ID, objc.Sel("initWithZoneWidth:zoneHeight:zoneRows:zoneColumns:samplingInterval:queue:andUpdateBlock:"), width, height, rows, columns, interval, queue, _block6)
 	return rv
 }
 
 func (_SLScreenTelemetryConnectionClass SLScreenTelemetryConnectionClass) ConnectionWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock(width uint32, height uint32, rows uint32, columns uint32, interval float64, queue objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block6, _ := NewVoidBlock(block)
+	_block6, _cleanup6 := NewVoidBlock(block)
+	defer _cleanup6()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLScreenTelemetryConnectionClass.class), objc.Sel("connectionWithZoneWidth:zoneHeight:zoneRows:zoneColumns:samplingInterval:queue:andUpdateBlock:"), width, height, rows, columns, interval, queue, _block6)
 	return objectivec.Object{ID: rv}
 }
@@ -165,42 +165,18 @@ func (s SLScreenTelemetryConnection) Queue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("queue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (s SLScreenTelemetryConnection) UpdateBlock() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateBlock"))
-	_ = rv
-	return nil
-}
 func (s SLScreenTelemetryConnection) ZeroingContainer() ISLSZeroingWeakContainer {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("zeroingContainer"))
 	return SLSZeroingWeakContainerFromID(objc.ID(rv))
 }
 
-// InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlockSync is a synchronous wrapper around [SLScreenTelemetryConnection.InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s SLScreenTelemetryConnection) InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlockSync(ctx context.Context, width uint32, height uint32, rows uint32, columns uint32, interval float64, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	s.InitWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock(width, height, rows, columns, interval, queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
 // ConnectionWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlockSync is a synchronous wrapper around [SLScreenTelemetryConnection.ConnectionWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc SLScreenTelemetryConnectionClass) ConnectionWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlockSync(ctx context.Context, width uint32, height uint32, rows uint32, columns uint32, interval float64, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	sc.ConnectionWithZoneWidthZoneHeightZoneRowsZoneColumnsSamplingIntervalQueueAndUpdateBlock(width, height, rows, columns, interval, queue, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

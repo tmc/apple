@@ -146,8 +146,12 @@ func NewAVPlayerItemRenderedLegibleOutput() AVPlayerItemRenderedLegibleOutput {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemRenderedLegibleOutput instead.
-var NewPlayerItemRenderedLegibleOutput = NewAVPlayerItemRenderedLegibleOutput
+// Deprecated: Use [NewAVPlayerItemRenderedLegibleOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemRenderedLegibleOutput() AVPlayerItemRenderedLegibleOutput {
+	return NewAVPlayerItemRenderedLegibleOutput()
+}
 
 // Creates a rendered legible output object.
 //
@@ -166,8 +170,12 @@ func NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize(videoDisplaySize c
 	return AVPlayerItemRenderedLegibleOutputFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize instead.
-var NewPlayerItemRenderedLegibleOutputWithVideoDisplaySize = NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize
+// Deprecated: Use [NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize] instead.
+//
+//go:fix inline
+func NewPlayerItemRenderedLegibleOutputWithVideoDisplaySize(videoDisplaySize corefoundation.CGSize) AVPlayerItemRenderedLegibleOutput {
+	return NewAVPlayerItemRenderedLegibleOutputWithVideoDisplaySize(videoDisplaySize)
+}
 
 // Creates a rendered legible output object.
 //

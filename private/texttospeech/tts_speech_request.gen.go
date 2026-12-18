@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -99,8 +100,6 @@ func (tc TTSSpeechRequestClass) Alloc() TTSSpeechRequest {
 //   - [TTSSpeechRequest.SetVoiceSettings]
 //   - [TTSSpeechRequest.Volume]
 //   - [TTSSpeechRequest.SetVolume]
-//   - [TTSSpeechRequest.Voucher]
-//   - [TTSSpeechRequest.SetVoucher]
 //   - [TTSSpeechRequest.InitWithCoder]
 type TTSSpeechRequest struct {
 	objectivec.Object
@@ -169,8 +168,6 @@ var _ ITTSSpeechRequest = TTSSpeechRequest{}
 //   - [ITTSSpeechRequest.SetVoiceSettings]
 //   - [ITTSSpeechRequest.Volume]
 //   - [ITTSSpeechRequest.SetVolume]
-//   - [ITTSSpeechRequest.Voucher]
-//   - [ITTSSpeechRequest.SetVoucher]
 //   - [ITTSSpeechRequest.InitWithCoder]
 type ITTSSpeechRequest interface {
 	objectivec.IObject
@@ -228,8 +225,6 @@ type ITTSSpeechRequest interface {
 	SetVoiceSettings(value foundation.INSDictionary)
 	Volume() float64
 	SetVolume(value float64)
-	Voucher() objectivec.Object
-	SetVoucher(value objectivec.Object)
 	InitWithCoder(coder foundation.INSCoder) TTSSpeechRequest
 }
 
@@ -269,14 +264,16 @@ func (t TTSSpeechRequest) EncodeWithCoder(coder foundation.INSCoder) {
 var _ttsspeechrequest_setaudiobuffercallback_p0_key byte
 
 func (t TTSSpeechRequest) SetAudioBufferCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioBufferCallback:"), _block0)
 }
 
 var _ttsspeechrequest_setlatencycallback_p0_key byte
 
 func (t TTSSpeechRequest) SetLatencyCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setLatencyCallback:"), _block0)
 }
 func (t TTSSpeechRequest) InitWithCoder(coder foundation.INSCoder) TTSSpeechRequest {
@@ -457,40 +454,25 @@ func (t TTSSpeechRequest) Volume() float64 {
 func (t TTSSpeechRequest) SetVolume(value float64) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setVolume:"), value)
 }
-func (t TTSSpeechRequest) Voucher() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voucher"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (t TTSSpeechRequest) SetVoucher(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setVoucher:"), value)
-}
 
 // SetAudioBufferCallbackSync is a synchronous wrapper around [TTSSpeechRequest.SetAudioBufferCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechRequest) SetAudioBufferCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetAudioBufferCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetLatencyCallbackSync is a synchronous wrapper around [TTSSpeechRequest.SetLatencyCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechRequest) SetLatencyCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetLatencyCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

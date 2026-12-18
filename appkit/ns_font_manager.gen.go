@@ -307,7 +307,7 @@ type INSFontManager interface {
 	IsEnabled() bool
 	SetEnabled(value bool)
 	// Returns the application’s shared Font panel object, creating it if necessary.
-	FontPanel(create bool) INSFontPanel
+	FontPanel(create bool) NSFontPanel
 	// Records the given menu as the application’s Font menu.
 	SetFontMenu(newMenu INSMenu)
 	// Returns the menu that’s connected to the font conversion system, creating it if necessary.
@@ -357,8 +357,12 @@ func NewNSFontManager() NSFontManager {
 	return rv
 }
 
-// Deprecated: use NewNSFontManager instead.
-var NewFontManager = NewNSFontManager
+// Deprecated: Use [NewNSFontManager] instead.
+//
+//go:fix inline
+func NewFontManager() NSFontManager {
+	return NewNSFontManager()
+}
 
 // Returns the names of the fonts available in the system whose traits are
 // described exactly by the given font trait mask (not the [NSFont] objects
@@ -876,7 +880,7 @@ func (f NSFontManager) WeightOfFont(fontObj INSFont) int {
 // The application’s shared Font panel object.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSFontManager/fontPanel(_:)
-func (f NSFontManager) FontPanel(create bool) INSFontPanel {
+func (f NSFontManager) FontPanel(create bool) NSFontPanel {
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("fontPanel:"), create)
 	return NSFontPanelFromID(rv)
 }

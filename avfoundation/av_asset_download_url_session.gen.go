@@ -98,8 +98,12 @@ func NewAVAssetDownloadURLSession() AVAssetDownloadURLSession {
 	return rv
 }
 
-// Deprecated: use NewAVAssetDownloadURLSession instead.
-var NewAssetDownloadURLSession = NewAVAssetDownloadURLSession
+// Deprecated: Use [NewAVAssetDownloadURLSession] instead.
+//
+//go:fix inline
+func NewAssetDownloadURLSession() AVAssetDownloadURLSession {
+	return NewAVAssetDownloadURLSession()
+}
 
 // Creates a URL session to download assets.
 //
@@ -122,8 +126,12 @@ func NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQ
 	return AVAssetDownloadURLSessionFromID(rv)
 }
 
-// Deprecated: use NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue instead.
-var NewAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue = NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue
+// Deprecated: Use [NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue] instead.
+//
+//go:fix inline
+func NewAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue(configuration foundation.NSURLSessionConfiguration, delegate AVAssetDownloadDelegate, delegateQueue foundation.NSOperationQueue) AVAssetDownloadURLSession {
+	return NewAVAssetDownloadURLSessionWithConfigurationAssetDownloadDelegateDelegateQueue(configuration, delegate, delegateQueue)
+}
 
 // Creates a download task that uses the specified configuration.
 //

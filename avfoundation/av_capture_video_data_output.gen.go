@@ -191,8 +191,12 @@ func NewAVCaptureVideoDataOutput() AVCaptureVideoDataOutput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureVideoDataOutput instead.
-var NewCaptureVideoDataOutput = NewAVCaptureVideoDataOutput
+// Deprecated: Use [NewAVCaptureVideoDataOutput] instead.
+//
+//go:fix inline
+func NewCaptureVideoDataOutput() AVCaptureVideoDataOutput {
+	return NewAVCaptureVideoDataOutput()
+}
 
 // Recommends movie-level metadata for a particular video codec type and
 // output file type, to be used with an asset writer input.
@@ -212,8 +216,8 @@ var NewCaptureVideoDataOutput = NewAVCaptureVideoDataOutput
 // The value of this property is an array of [AVMetadataItem] objects
 // representing the collection of top-level metadata to be written in each
 // output file. This array is suitable to use as the [AVAssetWriter.Metadata]
-// property before you have called [AVAssetWriter.StartWriting]. For more
-// details see [AVAssetWriter.StartWriting].
+// property before you have called [startWriting()]. For more details see
+// [startWriting()].
 //
 // The `videoCodecType` string you provide must be present in
 // [AVCaptureVideoDataOutput.AvailableVideoCodecTypesForAssetWriterWithOutputFileType]
@@ -228,6 +232,7 @@ var NewCaptureVideoDataOutput = NewAVCaptureVideoDataOutput
 //
 // [AVVideoCodecKey]: https://developer.apple.com/documentation/AVFoundation/AVVideoCodecKey
 // [Video settings]: https://developer.apple.com/documentation/AVFoundation/video-settings
+// [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (c AVCaptureVideoDataOutput) RecommendedMovieMetadataForVideoCodecTypeAssetWriterOutputFileType(videoCodecType AVVideoCodecType, outputFileType AVFileType) []AVMetadataItem {
 	rv := objc.Send[[]objc.ID](c.ID, objc.Sel("recommendedMovieMetadataForVideoCodecType:assetWriterOutputFileType:"), objc.String(string(videoCodecType)), objc.String(string(outputFileType)))
 	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {

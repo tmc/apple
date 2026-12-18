@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -656,8 +657,12 @@ func NewNSScrubber() NSScrubber {
 	return rv
 }
 
-// Deprecated: use NewNSScrubber instead.
-var NewScrubber = NewNSScrubber
+// Deprecated: Use [NewNSScrubber] instead.
+//
+//go:fix inline
+func NewScrubber() NSScrubber {
+	return NewNSScrubber()
+}
 
 // Initializes and returns a newly allocated scrubber object from a storyboard
 // or nib file.
@@ -669,8 +674,12 @@ func NewNSScrubberWithCoder(coder foundation.INSCoder) NSScrubber {
 	return NSScrubberFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberWithCoder instead.
-var NewScrubberWithCoder = NewNSScrubberWithCoder
+// Deprecated: Use [NewNSScrubberWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberWithCoder(coder foundation.INSCoder) NSScrubber {
+	return NewNSScrubberWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated scrubber object with the
 // specified frame rectangle.
@@ -682,8 +691,12 @@ func NewNSScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
 	return NSScrubberFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberWithFrame instead.
-var NewScrubberWithFrame = NewNSScrubberWithFrame
+// Deprecated: Use [NewNSScrubberWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberWithFrame(frameRect corefoundation.CGRect) NSScrubber {
+	return NewNSScrubberWithFrame(frameRect)
+}
 
 // Registers a class for the scrubber to use when it creates new items.
 //
@@ -1124,14 +1137,10 @@ func (s NSScrubber) SetSelectedIndex(value int) {
 // PerformSequentialBatchUpdatesSync is a synchronous wrapper around [NSScrubber.PerformSequentialBatchUpdates].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s NSScrubber) PerformSequentialBatchUpdatesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.PerformSequentialBatchUpdates(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

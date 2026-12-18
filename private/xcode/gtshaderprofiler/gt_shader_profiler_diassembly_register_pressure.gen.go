@@ -115,6 +115,10 @@ func NewGTShaderProfilerDiassemblyRegisterPressure() GTShaderProfilerDiassemblyR
 
 func NewGTShaderProfilerDiassemblyRegisterPressureWithDict(dict objectivec.IObject) GTShaderProfilerDiassemblyRegisterPressure {
 	instance := getGTShaderProfilerDiassemblyRegisterPressureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDict:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerDiassemblyRegisterPressure{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDict:"), dict)
 	return GTShaderProfilerDiassemblyRegisterPressureFromID(rv)
 }

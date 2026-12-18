@@ -161,7 +161,6 @@ func (t TKSmartCardTokenSession) GetSmartCardWithError() (ITKSmartCard, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("getSmartCardWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return TKSmartCard{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return TKSmartCardFromID(rv), nil

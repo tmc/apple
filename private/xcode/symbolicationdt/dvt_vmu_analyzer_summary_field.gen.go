@@ -127,6 +127,10 @@ func NewDvtVMUAnalyzerSummaryField() DvtVMUAnalyzerSummaryField {
 
 func NewDvtVMUAnalyzerSummaryFieldWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) DvtVMUAnalyzerSummaryField {
 	instance := getDvtVMUAnalyzerSummaryFieldClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUAnalyzerSummaryField{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:"), key, value, value2, type_)
 	return DvtVMUAnalyzerSummaryFieldFromID(rv)
 }

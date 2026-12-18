@@ -96,8 +96,6 @@ func (mc MLMultiArrayClass) Class() objc.Class {
 //   - [MLMultiArray.MutableBytes]
 //   - [MLMultiArray.NumberOfBytesPerElement]
 //   - [MLMultiArray.GetContiguousFirstMajorFloat32BufferWithHandlerSync]
-//   - [MLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync]
-//   - [MLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync]
 type MLMultiArray struct {
 	publicapi.MLMultiArray
 }
@@ -614,36 +612,6 @@ func (m MLMultiArray) NumberOfBytesPerElement() uint64 {
 func (m MLMultiArray) GetContiguousFirstMajorFloat32BufferWithHandlerSync(ctx context.Context) error {
 	done := objcresult.New(func(*struct{}) {})
 	m.GetContiguousFirstMajorFloat32BufferWithHandler(func() {
-		done.Deliver(&struct{}{})
-	})
-	_, _err := done.Wait(ctx, nil)
-	return _err
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync is a synchronous wrapper around [MLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider].
-//
-// Deprecated: Use [MLMultiArray.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider] to keep the initialized object.
-// This wrapper discards it and may wait until the context is canceled.
-func (m MLMultiArray) InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProviderSync(ctx context.Context, copy_ unsafe.Pointer, shape objectivec.IObject, type_ int64, strides objectivec.IObject) error {
-	done := objcresult.New(func(*struct{}) {})
-	m.InitWithBytesNoCopyShapeDataTypeStridesMutableShapedBufferProvider(copy_, shape, type_, strides, func() {
-		done.Deliver(&struct{}{})
-	})
-	_, _err := done.Wait(ctx, nil)
-	return _err
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync is a synchronous wrapper around [MLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProvider].
-//
-// Deprecated: Use [MLMultiArray.InitWithPixelBufferShapeStridesMutableShapedBufferProvider] to keep the initialized object.
-// This wrapper discards it and may wait until the context is canceled.
-func (m MLMultiArray) InitWithPixelBufferShapeStridesMutableShapedBufferProviderSync(ctx context.Context, buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) error {
-	done := objcresult.New(func(*struct{}) {})
-	m.InitWithPixelBufferShapeStridesMutableShapedBufferProvider(buffer, shape, strides, func() {
 		done.Deliver(&struct{}{})
 	})
 	_, _err := done.Wait(ctx, nil)

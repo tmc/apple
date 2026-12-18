@@ -126,6 +126,10 @@ func NewGTMioCounterDataPerDM() GTMioCounterDataPerDM {
 
 func NewGTMioCounterDataPerDMWithContainerIndexDataMasterScopeScopeIndex(container unsafe.Pointer, index uint64, master uint16, scope uint16, index2 uint64) GTMioCounterDataPerDM {
 	instance := getGTMioCounterDataPerDMClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContainer:index:dataMaster:scope:scopeIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioCounterDataPerDM{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:index:dataMaster:scope:scopeIndex:"), container, index, master, scope, index2)
 	return GTMioCounterDataPerDMFromID(rv)
 }

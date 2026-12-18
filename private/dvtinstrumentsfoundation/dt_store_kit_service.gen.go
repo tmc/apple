@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -76,17 +77,16 @@ func (dc DTStoreKitServiceClass) Alloc() DTStoreKitService {
 //   - [DTStoreKitService.Hash]
 //   - [DTStoreKitService.Superclass]
 type DTStoreKitService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTStoreKitServiceFromID constructs a [DTStoreKitService] from an objc.ID.
 func DTStoreKitServiceFromID(id objc.ID) DTStoreKitService {
-	return DTStoreKitService{objectivec.Object{ID: id}}
+	return DTStoreKitService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTStoreKitService embeds objectivec.Object because the parent type is
-// unavailable, but IDTStoreKitService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTStoreKitService implements IDTStoreKitService.
+var _ IDTStoreKitService = DTStoreKitService{}
 
 // An interface definition for the [DTStoreKitService] class.
 //
@@ -222,7 +222,6 @@ func (d DTStoreKitService) _handleBuyProductMessageForBundleIDError(message obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleBuyProductMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -249,7 +248,6 @@ func (d DTStoreKitService) _handleChangeAutoRenewStatusMessageForBundleIDError(m
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleChangeAutoRenewStatusMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -276,7 +274,6 @@ func (d DTStoreKitService) _handleCompleteAskToBuyTransactionMessageForBundleIDE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleCompleteAskToBuyTransactionMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -303,7 +300,6 @@ func (d DTStoreKitService) _handleDeleteAllTransactionsMessageForBundleIDError(m
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleDeleteAllTransactionsMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -330,7 +326,6 @@ func (d DTStoreKitService) _handleDiscoverAppsMessageError(message objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleDiscoverAppsMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -357,7 +352,6 @@ func (d DTStoreKitService) _handleFetchTransactionsMessageForBundleIDError(messa
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleFetchTransactionsMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -384,7 +378,6 @@ func (d DTStoreKitService) _handleGetConfigurationMessageForBundleIDError(messag
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleGetConfigurationMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -411,7 +404,6 @@ func (d DTStoreKitService) _handleObserveTransactionsMessageForBundleIDError(mes
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleObserveTransactionsMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -438,7 +430,6 @@ func (d DTStoreKitService) _handleRemoveConfigurationMessageForBundleIDError(mes
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleRemoveConfigurationMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -465,7 +456,6 @@ func (d DTStoreKitService) _handleSendPurchaseIntentMessageForBundleIDError(mess
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleSendPurchaseIntentMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -492,7 +482,6 @@ func (d DTStoreKitService) _handleSyncConfigurationAssetMessageForBundleIDError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleSyncConfigurationAssetMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -519,7 +508,6 @@ func (d DTStoreKitService) _handleSyncConfigurationMessageForBundleIDError(messa
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleSyncConfigurationMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -546,7 +534,6 @@ func (d DTStoreKitService) _handleUpdateTransactionMessageForBundleIDError(messa
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_handleUpdateTransactionMessage:forBundleID:error:"), message, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -573,7 +560,6 @@ func (d DTStoreKitService) _processMessageError(message objectivec.IObject) (boo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_processMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -686,7 +672,8 @@ func (_DTStoreKitServiceClass DTStoreKitServiceClass) CanDataUsingCompatibilityT
 	return objc.RespondsToSelector(objc.ID(_DTStoreKitServiceClass.class), objc.Sel("_dataUsingCompatibilityTimeRateFrom:currentVersion:"))
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) _sendMessageOnConnectionCompletion(message objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("_sendMessage:onConnection:completion:"), message, connection, _block2)
 }
 
@@ -708,15 +695,18 @@ func (_DTStoreKitServiceClass DTStoreKitServiceClass) RegisterCapabilities(capab
 	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("registerCapabilities:"), capabilities)
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) RemoveConfigurationDataForBundleIDConnectionCompletion(id objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("removeConfigurationDataForBundleID:connection:completion:"), id, connection, _block2)
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) SyncConfigurationAssetDataFileNameForBundleIDConnectionCompletion(data objectivec.IObject, name objectivec.IObject, id objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
-	_block4, _ := NewVoidBlock(completion)
+	_block4, _cleanup4 := NewVoidBlock(completion)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("syncConfigurationAssetData:fileName:forBundleID:connection:completion:"), data, name, id, connection, _block4)
 }
 func (_DTStoreKitServiceClass DTStoreKitServiceClass) SyncConfigurationDataForBundleIDConnectionCompletion(data objectivec.IObject, id objectivec.IObject, connection objectivec.IObject, completion VoidHandler) {
-	_block3, _ := NewVoidBlock(completion)
+	_block3, _cleanup3 := NewVoidBlock(completion)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](objc.ID(_DTStoreKitServiceClass.class), objc.Sel("syncConfigurationData:forBundleID:connection:completion:"), data, id, connection, _block3)
 }
 
@@ -740,59 +730,43 @@ func (d DTStoreKitService) Superclass() objc.Class {
 // _sendMessageOnConnectionCompletionSync is a synchronous wrapper around [DTStoreKitService._sendMessageOnConnectionCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (dc DTStoreKitServiceClass) _sendMessageOnConnectionCompletionSync(ctx context.Context, message objectivec.IObject, connection objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	dc._sendMessageOnConnectionCompletion(message, connection, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RemoveConfigurationDataForBundleIDConnectionCompletionSync is a synchronous wrapper around [DTStoreKitService.RemoveConfigurationDataForBundleIDConnectionCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (dc DTStoreKitServiceClass) RemoveConfigurationDataForBundleIDConnectionCompletionSync(ctx context.Context, id objectivec.IObject, connection objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	dc.RemoveConfigurationDataForBundleIDConnectionCompletion(id, connection, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SyncConfigurationAssetDataFileNameForBundleIDConnectionCompletionSync is a synchronous wrapper around [DTStoreKitService.SyncConfigurationAssetDataFileNameForBundleIDConnectionCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (dc DTStoreKitServiceClass) SyncConfigurationAssetDataFileNameForBundleIDConnectionCompletionSync(ctx context.Context, data objectivec.IObject, name objectivec.IObject, id objectivec.IObject, connection objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	dc.SyncConfigurationAssetDataFileNameForBundleIDConnectionCompletion(data, name, id, connection, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SyncConfigurationDataForBundleIDConnectionCompletionSync is a synchronous wrapper around [DTStoreKitService.SyncConfigurationDataForBundleIDConnectionCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (dc DTStoreKitServiceClass) SyncConfigurationDataForBundleIDConnectionCompletionSync(ctx context.Context, data objectivec.IObject, id objectivec.IObject, connection objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	dc.SyncConfigurationDataForBundleIDConnectionCompletion(data, id, connection, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -134,7 +135,8 @@ func (f FSFileSystem) ContainerStatus() IFSContainerStatus {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSFileSystemBase/wipe(_:completionHandler:)
 func (f FSFileSystem) WipeResourceCompletionHandler(resource IFSBlockDeviceResource, completion ErrorHandler) {
-	_block1, _ := NewErrorBlock(completion)
+	_block1, _cleanup1 := NewErrorBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("wipeResource:completionHandler:"), resource, _block1)
 }
 
@@ -182,14 +184,19 @@ func (o FSFileSystem) SetContainerStatus(value IFSContainerStatus) {
 // WipeResource is a synchronous wrapper around [FSFileSystem.WipeResourceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f FSFileSystem) WipeResource(ctx context.Context, resource IFSBlockDeviceResource) error {
-	done := make(chan error, 1)
-	f.WipeResourceCompletionHandler(resource, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.WipeResourceCompletionHandler(resource, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

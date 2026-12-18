@@ -66,6 +66,10 @@ func (gc GTDiagnosticsIssueClass) Alloc() GTDiagnosticsIssue {
 //   - [GTDiagnosticsIssue.SetMetalFunctionName]
 //   - [GTDiagnosticsIssue.MetalLogMessage]
 //   - [GTDiagnosticsIssue.SetMetalLogMessage]
+//   - [GTDiagnosticsIssue.ResourceAllocationCallstackData]
+//   - [GTDiagnosticsIssue.SetResourceAllocationCallstackData]
+//   - [GTDiagnosticsIssue.ResourceAllocationCallstackFramesNum]
+//   - [GTDiagnosticsIssue.SetResourceAllocationCallstackFramesNum]
 //   - [GTDiagnosticsIssue.InitWithCoder]
 type GTDiagnosticsIssue struct {
 	objectivec.Object
@@ -104,6 +108,10 @@ var _ IGTDiagnosticsIssue = GTDiagnosticsIssue{}
 //   - [IGTDiagnosticsIssue.SetMetalFunctionName]
 //   - [IGTDiagnosticsIssue.MetalLogMessage]
 //   - [IGTDiagnosticsIssue.SetMetalLogMessage]
+//   - [IGTDiagnosticsIssue.ResourceAllocationCallstackData]
+//   - [IGTDiagnosticsIssue.SetResourceAllocationCallstackData]
+//   - [IGTDiagnosticsIssue.ResourceAllocationCallstackFramesNum]
+//   - [IGTDiagnosticsIssue.SetResourceAllocationCallstackFramesNum]
 //   - [IGTDiagnosticsIssue.InitWithCoder]
 type IGTDiagnosticsIssue interface {
 	objectivec.IObject
@@ -131,6 +139,10 @@ type IGTDiagnosticsIssue interface {
 	SetMetalFunctionName(value string)
 	MetalLogMessage() string
 	SetMetalLogMessage(value string)
+	ResourceAllocationCallstackData() foundation.NSData
+	SetResourceAllocationCallstackData(value foundation.NSData)
+	ResourceAllocationCallstackFramesNum() uint32
+	SetResourceAllocationCallstackFramesNum(value uint32)
 	InitWithCoder(coder foundation.INSCoder) GTDiagnosticsIssue
 }
 
@@ -245,4 +257,18 @@ func (g GTDiagnosticsIssue) MetalLogMessage() string {
 }
 func (g GTDiagnosticsIssue) SetMetalLogMessage(value string) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMetalLogMessage:"), objc.String(value))
+}
+func (g GTDiagnosticsIssue) ResourceAllocationCallstackData() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourceAllocationCallstackData"))
+	return foundation.NSDataFromID(objc.ID(rv))
+}
+func (g GTDiagnosticsIssue) SetResourceAllocationCallstackData(value foundation.NSData) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResourceAllocationCallstackData:"), value)
+}
+func (g GTDiagnosticsIssue) ResourceAllocationCallstackFramesNum() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("resourceAllocationCallstackFramesNum"))
+	return rv
+}
+func (g GTDiagnosticsIssue) SetResourceAllocationCallstackFramesNum(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setResourceAllocationCallstackFramesNum:"), value)
 }

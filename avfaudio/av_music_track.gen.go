@@ -188,8 +188,8 @@ type IAVMusicTrack interface {
 	LengthInBeats() AVMusicTimeStamp
 	SetLengthInBeats(value AVMusicTimeStamp)
 	// The total duration of the track, in seconds.
-	LengthInSeconds() foundation.NSTimeInterval
-	SetLengthInSeconds(value foundation.NSTimeInterval)
+	LengthInSeconds() foundation.TimeInterval
+	SetLengthInSeconds(value foundation.TimeInterval)
 
 	// Topic: Configuring the Track Destinations
 
@@ -470,11 +470,11 @@ func (m AVMusicTrack) SetLengthInBeats(value AVMusicTimeStamp) {
 // calculated length.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMusicTrack/lengthInSeconds
-func (m AVMusicTrack) LengthInSeconds() foundation.NSTimeInterval {
+func (m AVMusicTrack) LengthInSeconds() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("lengthInSeconds"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (m AVMusicTrack) SetLengthInSeconds(value foundation.NSTimeInterval) {
+func (m AVMusicTrack) SetLengthInSeconds(value foundation.TimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setLengthInSeconds:"), value)
 }
 

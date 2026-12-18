@@ -116,8 +116,12 @@ func NewAVVideoOutputSpecification() AVVideoOutputSpecification {
 	return rv
 }
 
-// Deprecated: use NewAVVideoOutputSpecification instead.
-var NewVideoOutputSpecification = NewAVVideoOutputSpecification
+// Deprecated: Use [NewAVVideoOutputSpecification] instead.
+//
+//go:fix inline
+func NewVideoOutputSpecification() AVVideoOutputSpecification {
+	return NewAVVideoOutputSpecification()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/initWithTagCollections:
 func NewAVVideoOutputSpecificationWithTagCollections(tagCollections foundation.INSArray) AVVideoOutputSpecification {
@@ -126,8 +130,12 @@ func NewAVVideoOutputSpecificationWithTagCollections(tagCollections foundation.I
 	return AVVideoOutputSpecificationFromID(rv)
 }
 
-// Deprecated: use NewAVVideoOutputSpecificationWithTagCollections instead.
-var NewVideoOutputSpecificationWithTagCollections = NewAVVideoOutputSpecificationWithTagCollections
+// Deprecated: Use [NewAVVideoOutputSpecificationWithTagCollections] instead.
+//
+//go:fix inline
+func NewVideoOutputSpecificationWithTagCollections(tagCollections foundation.INSArray) AVVideoOutputSpecification {
+	return NewAVVideoOutputSpecificationWithTagCollections(tagCollections)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoOutputSpecification/initWithTagCollections:
 func (v AVVideoOutputSpecification) InitWithTagCollections(tagCollections foundation.INSArray) AVVideoOutputSpecification {

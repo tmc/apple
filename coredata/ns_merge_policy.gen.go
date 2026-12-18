@@ -222,7 +222,6 @@ func (m NSMergePolicy) ResolveConflictsError(list foundation.INSArray) (bool, er
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("resolveConflicts:error:"), list, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -239,7 +238,6 @@ func (m NSMergePolicy) ResolveConstraintConflictsError(list []NSConstraintConfli
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("resolveConstraintConflicts:error:"), objectivec.IObjectSliceToNSArray(list), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -256,7 +254,6 @@ func (m NSMergePolicy) ResolveOptimisticLockingVersionConflictsError(list []NSMe
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("resolveOptimisticLockingVersionConflicts:error:"), objectivec.IObjectSliceToNSArray(list), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

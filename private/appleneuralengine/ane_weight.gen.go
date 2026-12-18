@@ -84,6 +84,7 @@ var _ IANEWeight = ANEWeight{}
 //   - [IANEWeight.InitWithCoder]
 //   - [IANEWeight.InitWithWeightSymbolAndURLWeightURL]
 //   - [IANEWeight.InitWithWeightSymbolAndURLSHAWeightURLSHACodeSandboxExtension]
+//   - [IANEWeight.InitWithWeightSymbol]
 type IANEWeight interface {
 	objectivec.IObject
 
@@ -100,6 +101,7 @@ type IANEWeight interface {
 	InitWithCoder(coder foundation.INSCoder) ANEWeight
 	InitWithWeightSymbolAndURLWeightURL(url foundation.NSURL, url2 foundation.NSURL) ANEWeight
 	InitWithWeightSymbolAndURLSHAWeightURLSHACodeSandboxExtension(urlsha objectivec.IObject, url foundation.NSURL, hACode objectivec.IObject, extension objectivec.IObject) ANEWeight
+	InitWithWeightSymbol(symbol objectivec.IObject) ANEWeight
 }
 
 // Init initializes the instance.

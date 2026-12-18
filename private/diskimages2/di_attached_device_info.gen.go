@@ -152,7 +152,6 @@ func NewDIAttachedDeviceInfoWithBSDNameError(bsdName string) (DIAttachedDeviceIn
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBSDName:error:"), objc.String(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachedDeviceInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -170,7 +169,6 @@ func NewDIAttachedDeviceInfoWithDeviceError(device objectivec.IObject) (DIAttach
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachedDeviceInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -191,7 +189,6 @@ func (d DIAttachedDeviceInfo) FillDI1InfoWithDeviceError(device objectivec.IObje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("fillDI1InfoWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -204,7 +201,6 @@ func (d DIAttachedDeviceInfo) FillDI2InfoWithDeviceError(device objectivec.IObje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("fillDI2InfoWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -217,7 +213,6 @@ func (d DIAttachedDeviceInfo) SetDI2PIDWithDeviceError(device objectivec.IObject
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setDI2PIDWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -230,7 +225,6 @@ func (d DIAttachedDeviceInfo) InitWithBSDNameError(bsdName string) (DIAttachedDe
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithBSDName:error:"), objc.String(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachedDeviceInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIAttachedDeviceInfoFromID(rv), nil
@@ -240,7 +234,6 @@ func (d DIAttachedDeviceInfo) InitWithDeviceError(device objectivec.IObject) (DI
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachedDeviceInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIAttachedDeviceInfoFromID(rv), nil
@@ -251,7 +244,6 @@ func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDevicesArrayWithE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[[]objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) DIAttachedDeviceInfo {
@@ -263,7 +255,6 @@ func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDI1DevicesArrayWi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[[]objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDI1DevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) DIAttachedDeviceInfo {
@@ -275,7 +266,6 @@ func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) NewDI2DevicesArrayWi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[[]objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("newDI2DevicesArrayWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) DIAttachedDeviceInfo {
@@ -287,7 +277,6 @@ func (_DIAttachedDeviceInfoClass DIAttachedDeviceInfoClass) DI1URLWithDataError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIAttachedDeviceInfoClass.class), objc.Sel("DI1URLWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

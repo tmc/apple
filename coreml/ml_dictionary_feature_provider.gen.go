@@ -162,7 +162,6 @@ func NewMLDictionaryFeatureProviderWithDictionaryError(dictionary foundation.INS
 	instance := getMLDictionaryFeatureProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDictionaryFeatureProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -187,7 +186,6 @@ func (d MLDictionaryFeatureProvider) InitWithDictionaryError(dictionary foundati
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLDictionaryFeatureProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLDictionaryFeatureProviderFromID(rv), nil

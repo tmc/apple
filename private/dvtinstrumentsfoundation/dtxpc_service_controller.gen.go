@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -127,7 +128,8 @@ func (d DTXPCServiceController) CanConfigureInstanceIdentifierServicePidEnvironm
 	return objc.RespondsToSelector(d.ID, objc.Sel("_configureInstance:identifier:servicePid:environment:arguments:options:"))
 }
 func (d DTXPCServiceController) _matchRemove(remove VoidHandler) {
-	_block0, _ := NewVoidBlock(remove)
+	_block0, _cleanup0 := NewVoidBlock(remove)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_matchRemove:"), _block0)
 }
 
@@ -146,7 +148,8 @@ func (d DTXPCServiceController) CanMatchRemove() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_matchRemove:"))
 }
 func (d DTXPCServiceController) _registryModifyIdentifierParentClientBlock(modify bool, identifier objectivec.IObject, parent int32, client objectivec.IObject, block VoidHandler) {
-	_block4, _ := NewVoidBlock(block)
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_registryModify:identifier:parent:client:block:"), modify, identifier, parent, client, _block4)
 }
 
@@ -165,14 +168,16 @@ func (d DTXPCServiceController) CanRegistryModifyIdentifierParentClientBlock() b
 	return objc.RespondsToSelector(d.ID, objc.Sel("_registryModify:identifier:parent:client:block:"))
 }
 func (d DTXPCServiceController) RegisterClientForXPCServiceEnvironmentArgumentsOptionsHandler(client objectivec.IObject, xPCService objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject, handler VoidHandler) {
-	_block5, _ := NewVoidBlock(handler)
+	_block5, _cleanup5 := NewVoidBlock(handler)
+	defer _cleanup5()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("registerClient:forXPCService:environment:arguments:options:handler:"), client, xPCService, environment, arguments, options, _block5)
 }
 func (d DTXPCServiceController) ReleaseAssertionsMadeByClient(client objectivec.IObject) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("releaseAssertionsMadeByClient:"), client)
 }
 func (d DTXPCServiceController) RequestDebugLaunchOfDaemonWithSpecifierProgramPathEnvironmentArgumentsOptionsHandler(specifier objectivec.IObject, path objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject, handler VoidHandler) {
-	_block5, _ := NewVoidBlock(handler)
+	_block5, _cleanup5 := NewVoidBlock(handler)
+	defer _cleanup5()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("requestDebugLaunchOfDaemonWithSpecifier:programPath:environment:arguments:options:handler:"), specifier, path, environment, arguments, options, _block5)
 }
 func (d DTXPCServiceController) UnregisterClientWithIdentifierParent(client objectivec.IObject, identifier objectivec.IObject, parent int32) {
@@ -187,59 +192,43 @@ func (_DTXPCServiceControllerClass DTXPCServiceControllerClass) SharedInstance()
 // _matchRemoveSync is a synchronous wrapper around [DTXPCServiceController._matchRemove].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTXPCServiceController) _matchRemoveSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._matchRemove(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _registryModifyIdentifierParentClientBlockSync is a synchronous wrapper around [DTXPCServiceController._registryModifyIdentifierParentClientBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTXPCServiceController) _registryModifyIdentifierParentClientBlockSync(ctx context.Context, modify bool, identifier objectivec.IObject, parent int32, client objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._registryModifyIdentifierParentClientBlock(modify, identifier, parent, client, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RegisterClientForXPCServiceEnvironmentArgumentsOptionsHandlerSync is a synchronous wrapper around [DTXPCServiceController.RegisterClientForXPCServiceEnvironmentArgumentsOptionsHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTXPCServiceController) RegisterClientForXPCServiceEnvironmentArgumentsOptionsHandlerSync(ctx context.Context, client objectivec.IObject, xPCService objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.RegisterClientForXPCServiceEnvironmentArgumentsOptionsHandler(client, xPCService, environment, arguments, options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RequestDebugLaunchOfDaemonWithSpecifierProgramPathEnvironmentArgumentsOptionsHandlerSync is a synchronous wrapper around [DTXPCServiceController.RequestDebugLaunchOfDaemonWithSpecifierProgramPathEnvironmentArgumentsOptionsHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTXPCServiceController) RequestDebugLaunchOfDaemonWithSpecifierProgramPathEnvironmentArgumentsOptionsHandlerSync(ctx context.Context, specifier objectivec.IObject, path objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.RequestDebugLaunchOfDaemonWithSpecifierProgramPathEnvironmentArgumentsOptionsHandler(specifier, path, environment, arguments, options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -476,7 +476,6 @@ func (f NSFetchedResultsController) PerformFetch() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("performFetch:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

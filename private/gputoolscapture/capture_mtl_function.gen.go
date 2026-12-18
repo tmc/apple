@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -296,7 +297,8 @@ func (c CaptureMTLFunction) ReflectionWithOptionsBinaryArchives(options uint64, 
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLFunction) ReflectionWithOptionsCompletionHandler(options uint64, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("reflectionWithOptions:completionHandler:"), options, _block1)
 }
 func (c CaptureMTLFunction) ReflectionWithOptionsPipelineLibrary(options uint64, library objectivec.IObject) objectivec.IObject {
@@ -441,14 +443,19 @@ func (c CaptureMTLFunction) VertexAttributes() foundation.INSArray {
 // ReflectionWithOptionsSync is a synchronous wrapper around [CaptureMTLFunction.ReflectionWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLFunction) ReflectionWithOptionsSync(ctx context.Context, options uint64) error {
-	done := make(chan error, 1)
-	c.ReflectionWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.ReflectionWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

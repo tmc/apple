@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -108,7 +109,6 @@ func (s SLSGUIClient) RequestDisplaysIdleError(idle objectivec.IObject) (uint64,
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("requestDisplaysIdle:error:"), idle, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -119,13 +119,15 @@ func (s SLSGUIClient) ValidateIdleRequest(request objectivec.IObject) int32 {
 	return rv
 }
 func (s SLSGUIClient) InitGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) SLSGUIClient {
-	_block4, _ := NewVoidBlock(block)
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[SLSGUIClient](s.ID, objc.Sel("initGUIClient:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, error_, queue, type_, _block4)
 	return rv
 }
 
 func (_SLSGUIClientClass SLSGUIClientClass) ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject {
-	_block4, _ := NewVoidBlock(block)
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLSGUIClientClass.class), objc.Sel("configGUIClient:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, error_, queue, type_, _block4)
 	return objectivec.Object{ID: rv}
 }
@@ -138,32 +140,13 @@ func (s SLSGUIClient) SetService(value ISLSXPCService) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setService:"), value)
 }
 
-// InitGUIClientErrorNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSGUIClient.InitGUIClientErrorNotifyQueueNotificationTypeNotificationBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s SLSGUIClient) InitGUIClientErrorNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, gUIClient objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, type_ uint64) error {
-	done := make(chan struct{}, 1)
-	s.InitGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient, error_, queue, type_, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
 // ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSGUIClient.ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc SLSGUIClientClass) ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, gUIClient objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, type_ uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	sc.ConfigGUIClientErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient, error_, queue, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

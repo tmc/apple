@@ -94,6 +94,10 @@ func NewGTMioTraceDataObserverTokenInternal() GTMioTraceDataObserverTokenInterna
 
 func NewGTMioTraceDataObserverTokenInternalWithTraceDataIdentifier(data objectivec.IObject, identifier uint64) GTMioTraceDataObserverTokenInternal {
 	instance := getGTMioTraceDataObserverTokenInternalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:identifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceDataObserverTokenInternal{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:identifier:"), data, identifier)
 	return GTMioTraceDataObserverTokenInternalFromID(rv)
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -170,15 +171,18 @@ func (v VMUMallocZoneAggregate) ClassInfosSortedByTotalInternalFragmentation() o
 	return objectivec.Object{ID: rv}
 }
 func (v VMUMallocZoneAggregate) EnumerateAllocationSizesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateAllocationSizesWithBlock:"), _block0)
 }
 func (v VMUMallocZoneAggregate) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
 func (v VMUMallocZoneAggregate) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (v VMUMallocZoneAggregate) IncrementAllocationCountForClassInfoSize(info objectivec.IObject, size uint64) {
@@ -211,44 +215,32 @@ func (v VMUMallocZoneAggregate) VirtualSize() uint64 {
 // EnumerateAllocationSizesWithBlockSync is a synchronous wrapper around [VMUMallocZoneAggregate.EnumerateAllocationSizesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMallocZoneAggregate) EnumerateAllocationSizesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateAllocationSizesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinaryCountDataSortedByWithBlockSync is a synchronous wrapper around [VMUMallocZoneAggregate.EnumerateBinaryCountDataSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMallocZoneAggregate) EnumerateBinaryCountDataSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateBinaryCountDataSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateHeapAndVMSortedByWithBlockSync is a synchronous wrapper around [VMUMallocZoneAggregate.EnumerateHeapAndVMSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMallocZoneAggregate) EnumerateHeapAndVMSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateHeapAndVMSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

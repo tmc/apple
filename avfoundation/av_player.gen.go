@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -584,8 +585,12 @@ func NewAVPlayer() AVPlayer {
 	return rv
 }
 
-// Deprecated: use NewAVPlayer instead.
-var NewPlayer = NewAVPlayer
+// Deprecated: Use [NewAVPlayer] instead.
+//
+//go:fix inline
+func NewPlayer() AVPlayer {
+	return NewAVPlayer()
+}
 
 // Creates a new player to play the specified player item.
 //
@@ -602,8 +607,12 @@ func NewAVPlayerWithPlayerItem(item IAVPlayerItem) AVPlayer {
 	return AVPlayerFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerWithPlayerItem instead.
-var NewPlayerWithPlayerItem = NewAVPlayerWithPlayerItem
+// Deprecated: Use [NewAVPlayerWithPlayerItem] instead.
+//
+//go:fix inline
+func NewPlayerWithPlayerItem(item IAVPlayerItem) AVPlayer {
+	return NewAVPlayerWithPlayerItem(item)
+}
 
 // Creates a new player to play a single audiovisual resource referenced by a
 // given URL.
@@ -627,8 +636,12 @@ func NewAVPlayerWithURL(URL foundation.NSURL) AVPlayer {
 	return AVPlayerFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerWithURL instead.
-var NewPlayerWithURL = NewAVPlayerWithURL
+// Deprecated: Use [NewAVPlayerWithURL] instead.
+//
+//go:fix inline
+func NewPlayerWithURL(URL foundation.NSURL) AVPlayer {
+	return NewAVPlayerWithURL(URL)
+}
 
 // Creates a new player to play a single audiovisual resource referenced by a
 // given URL.
@@ -1676,59 +1689,71 @@ func (_AVPlayerClass AVPlayerClass) SetObservationEnabled(value bool) {
 // SeekToTimeSync is a synchronous wrapper around [AVPlayer.SeekToTimeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayer) SeekToTimeSync(ctx context.Context, time coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeCompletionHandler(time, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToTimeCompletionHandler(time, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // SeekToTimeToleranceBeforeToleranceAfterSync is a synchronous wrapper around [AVPlayer.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayer) SeekToTimeToleranceBeforeToleranceAfterSync(ctx context.Context, time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // SeekToDateSync is a synchronous wrapper around [AVPlayer.SeekToDateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayer) SeekToDateSync(ctx context.Context, date foundation.NSDate) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToDateCompletionHandler(date, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToDateCompletionHandler(date, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // PrerollAtRate is a synchronous wrapper around [AVPlayer.PrerollAtRateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayer) PrerollAtRate(ctx context.Context, rate float32) (bool, error) {
-	done := make(chan bool, 1)
-	p.PrerollAtRateCompletionHandler(rate, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.PrerollAtRateCompletionHandler(rate, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

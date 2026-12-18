@@ -7,8 +7,8 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -98,8 +98,6 @@ func (tc TTSSpeechActionClass) Alloc() TTSSpeechAction {
 //   - [TTSSpeechAction.SetSynthesizeSilently]
 //   - [TTSSpeechAction.TaggedSSML]
 //   - [TTSSpeechAction.SetTaggedSSML]
-//   - [TTSSpeechAction.Utterance]
-//   - [TTSSpeechAction.SetUtterance]
 //   - [TTSSpeechAction.VoiceIdentifier]
 //   - [TTSSpeechAction.SetVoiceIdentifier]
 //   - [TTSSpeechAction.VoiceSelection]
@@ -174,8 +172,6 @@ var _ ITTSSpeechAction = TTSSpeechAction{}
 //   - [ITTSSpeechAction.SetSynthesizeSilently]
 //   - [ITTSSpeechAction.TaggedSSML]
 //   - [ITTSSpeechAction.SetTaggedSSML]
-//   - [ITTSSpeechAction.Utterance]
-//   - [ITTSSpeechAction.SetUtterance]
 //   - [ITTSSpeechAction.VoiceIdentifier]
 //   - [ITTSSpeechAction.SetVoiceIdentifier]
 //   - [ITTSSpeechAction.VoiceSelection]
@@ -239,8 +235,6 @@ type ITTSSpeechAction interface {
 	SetSynthesizeSilently(value bool)
 	TaggedSSML() unsafe.Pointer
 	SetTaggedSSML(value unsafe.Pointer)
-	Utterance() avfaudio.AVSpeechUtterance
-	SetUtterance(value avfaudio.AVSpeechUtterance)
 	VoiceIdentifier() string
 	SetVoiceIdentifier(value string)
 	VoiceSelection() unsafe.Pointer
@@ -295,56 +289,64 @@ func (t TTSSpeechAction) PreprocessAction() {
 var _ttsspeechaction_setaudiobuffercallback_p0_key byte
 
 func (t TTSSpeechAction) SetAudioBufferCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioBufferCallback:"), _block0)
 }
 
 var _ttsspeechaction_setcompletioncallback_p0_key byte
 
 func (t TTSSpeechAction) SetCompletionCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setCompletionCallback:"), _block0)
 }
 
 var _ttsspeechaction_setmarkercallback_p0_key byte
 
 func (t TTSSpeechAction) SetMarkerCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setMarkerCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonmarkercallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnMarkerCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnMarkerCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonpausecallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnPauseCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnPauseCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonresumecallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnResumeCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnResumeCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonspeechstartcallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnSpeechStartCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnSpeechStartCallback:"), _block0)
 }
 
 var _ttsspeechaction_setonwillspeakrangecallback_p0_key byte
 
 func (t TTSSpeechAction) SetOnWillSpeakRangeCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setOnWillSpeakRangeCallback:"), _block0)
 }
 
@@ -504,13 +506,6 @@ func (t TTSSpeechAction) TaggedSSML() unsafe.Pointer {
 func (t TTSSpeechAction) SetTaggedSSML(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setTaggedSSML:"), value)
 }
-func (t TTSSpeechAction) Utterance() avfaudio.AVSpeechUtterance {
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("utterance"))
-	return avfaudio.AVSpeechUtteranceFromID(objc.ID(rv))
-}
-func (t TTSSpeechAction) SetUtterance(value avfaudio.AVSpeechUtterance) {
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setUtterance:"), value)
-}
 func (t TTSSpeechAction) VoiceIdentifier() string {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("voiceIdentifier"))
 	return foundation.NSStringFromID(rv).String()
@@ -543,119 +538,87 @@ func (t TTSSpeechAction) SetWordCallbackPostProcessedOffset(value int64) {
 // SetAudioBufferCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetAudioBufferCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetAudioBufferCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetAudioBufferCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetCompletionCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetCompletionCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetCompletionCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetCompletionCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetMarkerCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetMarkerCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetMarkerCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetMarkerCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetOnMarkerCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetOnMarkerCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetOnMarkerCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetOnMarkerCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetOnPauseCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetOnPauseCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetOnPauseCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetOnPauseCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetOnResumeCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetOnResumeCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetOnResumeCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetOnResumeCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetOnSpeechStartCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetOnSpeechStartCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetOnSpeechStartCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetOnSpeechStartCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetOnWillSpeakRangeCallbackSync is a synchronous wrapper around [TTSSpeechAction.SetOnWillSpeakRangeCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechAction) SetOnWillSpeakRangeCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetOnWillSpeakRangeCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

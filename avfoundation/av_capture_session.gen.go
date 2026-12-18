@@ -354,8 +354,12 @@ func NewAVCaptureSession() AVCaptureSession {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureSession instead.
-var NewCaptureSession = NewAVCaptureSession
+// Deprecated: Use [NewAVCaptureSession] instead.
+//
+//go:fix inline
+func NewCaptureSession() AVCaptureSession {
+	return NewAVCaptureSession()
+}
 
 // Marks the beginning of changes to a running capture session’s
 // configuration to perform in a single atomic update.

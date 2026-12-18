@@ -303,8 +303,12 @@ func NewSKScene() SKScene {
 	return rv
 }
 
-// Deprecated: use NewSKScene instead.
-var NewScene = NewSKScene
+// Deprecated: Use [NewSKScene] instead.
+//
+//go:fix inline
+func NewScene() SKScene {
+	return NewSKScene()
+}
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -329,15 +333,18 @@ func NewSKSceneNodeWithFileNamed(filename string) SKScene {
 	return SKSceneFromID(rv)
 }
 
-// Deprecated: use NewSKSceneNodeWithFileNamed instead.
-var NewSceneNodeWithFileNamed = NewSKSceneNodeWithFileNamed
+// Deprecated: Use [NewSKSceneNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewSceneNodeWithFileNamed(filename string) SKScene {
+	return NewSKSceneNodeWithFileNamed(filename)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKScene, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKSceneClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SKScene{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -346,8 +353,12 @@ func NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKSceneFromID(rv), nil
 }
 
-// Deprecated: use NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError instead.
-var NewSceneNodeWithFileNamedSecurelyWithClassesAndError = NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError
+// Deprecated: Use [NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewSceneNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKScene, error) {
+	return NewSKSceneNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
 
 // Called when a node is initialized from an .sks file.
 //
@@ -358,8 +369,12 @@ func NewSKSceneWithCoder(aDecoder foundation.INSCoder) SKScene {
 	return SKSceneFromID(rv)
 }
 
-// Deprecated: use NewSKSceneWithCoder instead.
-var NewSceneWithCoder = NewSKSceneWithCoder
+// Deprecated: Use [NewSKSceneWithCoder] instead.
+//
+//go:fix inline
+func NewSceneWithCoder(aDecoder foundation.INSCoder) SKScene {
+	return NewSKSceneWithCoder(aDecoder)
+}
 
 // Initializes a new scene object.
 //
@@ -380,8 +395,12 @@ func NewSKSceneWithSize(size corefoundation.CGSize) SKScene {
 	return SKSceneFromID(rv)
 }
 
-// Deprecated: use NewSKSceneWithSize instead.
-var NewSceneWithSize = NewSKSceneWithSize
+// Deprecated: Use [NewSKSceneWithSize] instead.
+//
+//go:fix inline
+func NewSceneWithSize(size corefoundation.CGSize) SKScene {
+	return NewSKSceneWithSize(size)
+}
 
 // Initializes a new scene object.
 //

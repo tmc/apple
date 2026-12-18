@@ -433,7 +433,7 @@ type IOGPUDevice struct {
 	Field2  uint32
 	Field3  uint32
 	Field4  *uint32
-	Field5  *uint32
+	Field5  **uint32
 	Field6  int32
 	Field7  uint32
 	Field8  uint32

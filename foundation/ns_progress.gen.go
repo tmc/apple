@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -467,8 +468,12 @@ func NewNSProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOr
 	return ProgressFromID(rv)
 }
 
-// Deprecated: use NewNSProgressWithParentUserInfo instead.
-var NewProgressWithParentUserInfo = NewNSProgressWithParentUserInfo
+// Deprecated: Use [NewNSProgressWithParentUserInfo] instead.
+//
+//go:fix inline
+func NewProgressWithParentUserInfo(parentProgressOrNil INSProgress, userInfoOrNil INSDictionary) Progress {
+	return NewNSProgressWithParentUserInfo(parentProgressOrNil, userInfoOrNil)
+}
 
 // Creates and returns a progress instance.
 //
@@ -500,8 +505,12 @@ func NewNSProgressWithTotalUnitCount(unitCount int64) Progress {
 	return ProgressFromID(rv)
 }
 
-// Deprecated: use NewNSProgressWithTotalUnitCount instead.
-var NewProgressWithTotalUnitCount = NewNSProgressWithTotalUnitCount
+// Deprecated: Use [NewNSProgressWithTotalUnitCount] instead.
+//
+//go:fix inline
+func NewProgressWithTotalUnitCount(unitCount int64) Progress {
+	return NewNSProgressWithTotalUnitCount(unitCount)
+}
 
 // Creates a progress instance for the specified progress object with a unit
 // count that’s a portion of the containing object’s total unit count.
@@ -538,8 +547,12 @@ func NewNSProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, pare
 	return ProgressFromID(rv)
 }
 
-// Deprecated: use NewNSProgressWithTotalUnitCountParentPendingUnitCount instead.
-var NewProgressWithTotalUnitCountParentPendingUnitCount = NewNSProgressWithTotalUnitCountParentPendingUnitCount
+// Deprecated: Use [NewNSProgressWithTotalUnitCountParentPendingUnitCount] instead.
+//
+//go:fix inline
+func NewProgressWithTotalUnitCountParentPendingUnitCount(unitCount int64, parent INSProgress, portionOfParentTotalUnitCount int64) Progress {
+	return NewNSProgressWithTotalUnitCountParentPendingUnitCount(unitCount, parent, portionOfParentTotalUnitCount)
+}
 
 // Creates a new progress instance.
 //
@@ -1389,14 +1402,10 @@ func (p Progress) SetThroughput(value INSNumber) {
 // PerformAsCurrentWithPendingUnitCountUsingBlockSync is a synchronous wrapper around [Progress.PerformAsCurrentWithPendingUnitCountUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p Progress) PerformAsCurrentWithPendingUnitCountUsingBlockSync(ctx context.Context, unitCount int64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.PerformAsCurrentWithPendingUnitCountUsingBlock(unitCount, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

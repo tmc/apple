@@ -507,8 +507,12 @@ func NewNSDateFormatterWithCoder(coder INSCoder) DateFormatter {
 	return DateFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSDateFormatterWithCoder instead.
-var NewDateFormatterWithCoder = NewNSDateFormatterWithCoder
+// Deprecated: Use [NewNSDateFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewDateFormatterWithCoder(coder INSCoder) DateFormatter {
+	return NewNSDateFormatterWithCoder(coder)
+}
 
 // Initializes and returns an [NSDateFormatter] instance that uses the OS X
 // 10.0 formatting behavior and the given date format string in its
@@ -552,8 +556,12 @@ func NewNSDateFormatterWithDateFormatAllowNaturalLanguage(format string, flag bo
 	return DateFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSDateFormatterWithDateFormatAllowNaturalLanguage instead.
-var NewDateFormatterWithDateFormatAllowNaturalLanguage = NewNSDateFormatterWithDateFormatAllowNaturalLanguage
+// Deprecated: Use [NewNSDateFormatterWithDateFormatAllowNaturalLanguage] instead.
+//
+//go:fix inline
+func NewDateFormatterWithDateFormatAllowNaturalLanguage(format string, flag bool) DateFormatter {
+	return NewNSDateFormatterWithDateFormatAllowNaturalLanguage(format, flag)
+}
 
 // Returns a date representation of a specified string that the system
 // interprets using the receiver’s current settings.

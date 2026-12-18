@@ -40,6 +40,7 @@ func NSFileProviderKnownFolderSupportingObjectFromID(id objc.ID) NSFileProviderK
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderKnownFolderSupporting/getKnownFolderLocations(_:completionHandler:)
 func (o NSFileProviderKnownFolderSupportingObject) GetKnownFolderLocationsCompletionHandler(knownFolders NSFileProviderKnownFolders, completionHandler FileProviderKnownFolderLocationsErrorHandler) {
-	_block1, _ := NewFileProviderKnownFolderLocationsErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewFileProviderKnownFolderLocationsErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("getKnownFolderLocations:completionHandler:"), knownFolders, _block1)
 }

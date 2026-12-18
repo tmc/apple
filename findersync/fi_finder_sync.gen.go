@@ -160,7 +160,6 @@ func (f FIFinderSync) MakeListenerEndpointForServiceNameItemURLAndReturnError(se
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("makeListenerEndpointForServiceName:itemURL:andReturnError:"), serviceName, itemURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSXPCListenerEndpoint{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSXPCListenerEndpointFromID(rv), nil

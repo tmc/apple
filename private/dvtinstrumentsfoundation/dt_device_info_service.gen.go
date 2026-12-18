@@ -90,17 +90,16 @@ func (dc DTDeviceInfoServiceClass) Alloc() DTDeviceInfoService {
 //   - [DTDeviceInfoService.Hash]
 //   - [DTDeviceInfoService.Superclass]
 type DTDeviceInfoService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTDeviceInfoServiceFromID constructs a [DTDeviceInfoService] from an objc.ID.
 func DTDeviceInfoServiceFromID(id objc.ID) DTDeviceInfoService {
-	return DTDeviceInfoService{objectivec.Object{ID: id}}
+	return DTDeviceInfoService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTDeviceInfoService embeds objectivec.Object because the parent type is
-// unavailable, but IDTDeviceInfoService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTDeviceInfoService implements IDTDeviceInfoService.
+var _ IDTDeviceInfoService = DTDeviceInfoService{}
 
 // An interface definition for the [DTDeviceInfoService] class.
 //

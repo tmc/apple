@@ -17,12 +17,6 @@ type MTL4FXFrameInterpolatorSPI interface {
 	// CompositedUITexture protocol.
 	CompositedUITexture() bool
 
-	// ContentHeight protocol.
-	ContentHeight() uint64
-
-	// ContentWidth protocol.
-	ContentWidth() uint64
-
 	// DebugTexture protocol.
 	DebugTexture() objectivec.IObject
 
@@ -37,12 +31,6 @@ type MTL4FXFrameInterpolatorSPI interface {
 
 	// SetCompositedUITexture protocol.
 	SetCompositedUITexture(uITexture bool)
-
-	// SetContentHeight protocol.
-	SetContentHeight(height uint64)
-
-	// SetContentWidth protocol.
-	SetContentWidth(width uint64)
 
 	// SetDebugTexture protocol.
 	SetDebugTexture(texture objectivec.IObject)
@@ -76,14 +64,6 @@ func (o MTL4FXFrameInterpolatorSPIObject) CompositedUITexture() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("compositedUITexture"))
 	return rv
 }
-func (o MTL4FXFrameInterpolatorSPIObject) ContentHeight() uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("contentHeight"))
-	return rv
-}
-func (o MTL4FXFrameInterpolatorSPIObject) ContentWidth() uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("contentWidth"))
-	return rv
-}
 func (o MTL4FXFrameInterpolatorSPIObject) DebugTexture() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("debugTexture"))
 	return objectivec.Object{ID: rv}
@@ -101,12 +81,6 @@ func (o MTL4FXFrameInterpolatorSPIObject) SetColorTextureBarrierStages(stages ui
 }
 func (o MTL4FXFrameInterpolatorSPIObject) SetCompositedUITexture(uITexture bool) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setCompositedUITexture:"), uITexture)
-}
-func (o MTL4FXFrameInterpolatorSPIObject) SetContentHeight(height uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setContentHeight:"), height)
-}
-func (o MTL4FXFrameInterpolatorSPIObject) SetContentWidth(width uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setContentWidth:"), width)
 }
 func (o MTL4FXFrameInterpolatorSPIObject) SetDebugTexture(texture objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setDebugTexture:"), texture)

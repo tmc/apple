@@ -48,6 +48,7 @@ func (gc GTMTLReplaySharedBufferRangeClass) Alloc() GTMTLReplaySharedBufferRange
 //
 //   - [GTMTLReplaySharedBufferRange.Contents]
 //   - [GTMTLReplaySharedBufferRange.Data]
+//   - [GTMTLReplaySharedBufferRange.DataWithLength]
 //   - [GTMTLReplaySharedBufferRange.HeapBuffer]
 //   - [GTMTLReplaySharedBufferRange.HeapLocation]
 //   - [GTMTLReplaySharedBufferRange.Length]
@@ -72,6 +73,7 @@ var _ IGTMTLReplaySharedBufferRange = GTMTLReplaySharedBufferRange{}
 //
 //   - [IGTMTLReplaySharedBufferRange.Contents]
 //   - [IGTMTLReplaySharedBufferRange.Data]
+//   - [IGTMTLReplaySharedBufferRange.DataWithLength]
 //   - [IGTMTLReplaySharedBufferRange.HeapBuffer]
 //   - [IGTMTLReplaySharedBufferRange.HeapLocation]
 //   - [IGTMTLReplaySharedBufferRange.Length]
@@ -85,6 +87,7 @@ type IGTMTLReplaySharedBufferRange interface {
 
 	Contents() unsafe.Pointer
 	Data() objectivec.IObject
+	DataWithLength(length uint64) objectivec.IObject
 	HeapBuffer() objectivec.IObject
 	HeapLocation() uint64
 	Length() uint64
@@ -138,6 +141,10 @@ func (g GTMTLReplaySharedBufferRange) Contents() unsafe.Pointer {
 }
 func (g GTMTLReplaySharedBufferRange) Data() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("data"))
+	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplaySharedBufferRange) DataWithLength(length uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("dataWithLength:"), length)
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplaySharedBufferRange) HeapBuffer() objectivec.IObject {

@@ -46,8 +46,7 @@ func (nc NEFilterPacketProviderClass) Alloc() NEFilterPacketProvider {
 //
 // # Filtering packets
 //
-//   - [NEFilterPacketProvider.PacketHandler]: A Swift closure or an ObjectiveC block that handles each packet received by the filter.
-//   - [NEFilterPacketProvider.SetPacketHandler]
+//   - [NEFilterPacketProvider.SetPacketHandler]: A Swift closure or an ObjectiveC block that handles each packet received by the filter.
 //
 // # Delaying packets
 //
@@ -74,8 +73,7 @@ func NEFilterPacketProviderFromID(id objc.ID) NEFilterPacketProvider {
 //
 // # Filtering packets
 //
-//   - [INEFilterPacketProvider.PacketHandler]: A Swift closure or an ObjectiveC block that handles each packet received by the filter.
-//   - [INEFilterPacketProvider.SetPacketHandler]
+//   - [INEFilterPacketProvider.SetPacketHandler]: A Swift closure or an ObjectiveC block that handles each packet received by the filter.
 //
 // # Delaying packets
 //
@@ -89,7 +87,6 @@ type INEFilterPacketProvider interface {
 	// Topic: Filtering packets
 
 	// A Swift closure or an ObjectiveC block that handles each packet received by the filter.
-	PacketHandler() NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler
 	SetPacketHandler(value NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler)
 
 	// Topic: Delaying packets
@@ -175,11 +172,6 @@ func (f NEFilterPacketProvider) AllowPacket(packet INEPacket) {
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterPacketProvider/packetHandler
 //
 // [NEFilterPacketProvider.Verdict]: https://developer.apple.com/documentation/NetworkExtension/NEFilterPacketProvider/Verdict
-func (f NEFilterPacketProvider) PacketHandler() NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler {
-	rv := objc.Send[objc.ID](f.ID, objc.Sel("packetHandler"))
-	_ = rv
-	return nil
-}
 func (f NEFilterPacketProvider) SetPacketHandler(value NEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Handler) {
 	block, cleanup := NewNEFilterPacketProviderVerdictNEFilterPacketContextOS_nw_interfaceObjectIntUnsafePointerUint64Block(value)
 	defer cleanup()

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -122,7 +123,8 @@ func NewGTBufferedSendOperationReplayer() GTBufferedSendOperationReplayer {
 var _gtbufferedsendoperationreplayer_setreplyblock_p0_key byte
 
 func (g GTBufferedSendOperationReplayer) SetReplyBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReplyBlock:"), _block0)
 }
 
@@ -158,14 +160,10 @@ func (g GTBufferedSendOperationReplayer) SetTimeout(value uint64) {
 // SetReplyBlockSync is a synchronous wrapper around [GTBufferedSendOperationReplayer.SetReplyBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTBufferedSendOperationReplayer) SetReplyBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetReplyBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -128,8 +128,12 @@ func NewAVMutableAudioMixInputParameters() AVMutableAudioMixInputParameters {
 	return rv
 }
 
-// Deprecated: use NewAVMutableAudioMixInputParameters instead.
-var NewMutableAudioMixInputParameters = NewAVMutableAudioMixInputParameters
+// Deprecated: Use [NewAVMutableAudioMixInputParameters] instead.
+//
+//go:fix inline
+func NewMutableAudioMixInputParameters() AVMutableAudioMixInputParameters {
+	return NewAVMutableAudioMixInputParameters()
+}
 
 // Creates a mutable input parameters object for a given track.
 //
@@ -146,8 +150,12 @@ func NewAVMutableAudioMixInputParametersWithTrack(track IAVAssetTrack) AVMutable
 	return AVMutableAudioMixInputParametersFromID(rv)
 }
 
-// Deprecated: use NewAVMutableAudioMixInputParametersWithTrack instead.
-var NewMutableAudioMixInputParametersWithTrack = NewAVMutableAudioMixInputParametersWithTrack
+// Deprecated: Use [NewAVMutableAudioMixInputParametersWithTrack] instead.
+//
+//go:fix inline
+func NewMutableAudioMixInputParametersWithTrack(track IAVAssetTrack) AVMutableAudioMixInputParameters {
+	return NewAVMutableAudioMixInputParametersWithTrack(track)
+}
 
 // Sets the value of the audio volume starting at the specified time.
 //

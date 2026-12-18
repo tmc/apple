@@ -116,8 +116,12 @@ func NewAVAssetSegmentTrackReport() AVAssetSegmentTrackReport {
 	return rv
 }
 
-// Deprecated: use NewAVAssetSegmentTrackReport instead.
-var NewAssetSegmentTrackReport = NewAVAssetSegmentTrackReport
+// Deprecated: Use [NewAVAssetSegmentTrackReport] instead.
+//
+//go:fix inline
+func NewAssetSegmentTrackReport() AVAssetSegmentTrackReport {
+	return NewAVAssetSegmentTrackReport()
+}
 
 // A persistent unique identifier for a track.
 //

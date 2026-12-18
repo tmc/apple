@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -218,7 +219,8 @@ func (v VMUStackLogReaderBase) BinaryImageRangeForPCaddress(pCaddress uint64) VM
 	return VMURange(rv)
 }
 func (v VMUStackLogReaderBase) EnumerateMSLRecordsAndPayloads(payloads VoidHandler) int32 {
-	_block0, _ := NewVoidBlock(payloads)
+	_block0, _cleanup0 := NewVoidBlock(payloads)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("enumerateMSLRecordsAndPayloads:"), _block0)
 	return rv
 }
@@ -247,7 +249,8 @@ func (v VMUStackLogReaderBase) IdentifierForBinaryImagePath(path objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (v VMUStackLogReaderBase) IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces objectivec.IObject, map_ objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("identifyNonObjectsUsingStackBacktraces:classInfoMap:classInfoSetterBlock:"), backtraces, map_, _block2)
 }
 func (v VMUStackLogReaderBase) ShouldIgnoreSymbolWithNameBinaryPath(name objectivec.IObject, path objectivec.IObject) bool {
@@ -346,29 +349,21 @@ func (v VMUStackLogReaderBase) VmuTask() IVMUTask {
 // EnumerateMSLRecordsAndPayloadsSync is a synchronous wrapper around [VMUStackLogReaderBase.EnumerateMSLRecordsAndPayloads].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUStackLogReaderBase) EnumerateMSLRecordsAndPayloadsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateMSLRecordsAndPayloads(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlockSync is a synchronous wrapper around [VMUStackLogReaderBase.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUStackLogReaderBase) IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlockSync(ctx context.Context, backtraces objectivec.IObject, map_ objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.IdentifyNonObjectsUsingStackBacktracesClassInfoMapClassInfoSetterBlock(backtraces, map_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

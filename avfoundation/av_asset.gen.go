@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -254,8 +255,12 @@ func NewAVAsset() AVAsset {
 	return rv
 }
 
-// Deprecated: use NewAVAsset instead.
-var NewAsset = NewAVAsset
+// Deprecated: Use [NewAVAsset] instead.
+//
+//go:fix inline
+func NewAsset() AVAsset {
+	return NewAVAsset()
+}
 
 // Creates an asset that models the media at the specified URL.
 //
@@ -267,8 +272,12 @@ func NewAVAssetWithURL(URL foundation.NSURL) AVAsset {
 	return AVAssetFromID(rv)
 }
 
-// Deprecated: use NewAVAssetWithURL instead.
-var NewAssetWithURL = NewAVAssetWithURL
+// Deprecated: Use [NewAVAssetWithURL] instead.
+//
+//go:fix inline
+func NewAssetWithURL(URL foundation.NSURL) AVAsset {
+	return NewAVAssetWithURL(URL)
+}
 
 // Loads a track that contains the specified identifier.
 //
@@ -852,16 +861,26 @@ func (a AVAsset) LoadTrackWithTrackID(ctx context.Context, trackID coremedia.CMP
 		val *AVAssetTrack
 		err error
 	}
-	done := make(chan result, 1)
-	a.LoadTrackWithTrackIDCompletionHandler(trackID, func(val *AVAssetTrack, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	a.LoadTrackWithTrackIDCompletionHandler(trackID, func(val *AVAssetTrack, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadTracksWithMediaType is a synchronous wrapper around [AVAsset.LoadTracksWithMediaTypeCompletionHandler].
@@ -871,20 +890,25 @@ func (a AVAsset) LoadTracksWithMediaType(ctx context.Context, mediaType AVMediaT
 		val []AVAssetTrack
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	a.LoadTracksWithMediaTypeCompletionHandler(mediaType, func(val *[]AVAssetTrack, err error) {
 		var out []AVAssetTrack
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadTracksWithMediaCharacteristic is a synchronous wrapper around [AVAsset.LoadTracksWithMediaCharacteristicCompletionHandler].
@@ -894,20 +918,25 @@ func (a AVAsset) LoadTracksWithMediaCharacteristic(ctx context.Context, mediaCha
 		val []AVAssetTrack
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	a.LoadTracksWithMediaCharacteristicCompletionHandler(mediaCharacteristic, func(val *[]AVAssetTrack, err error) {
 		var out []AVAssetTrack
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FindUnusedTrackID is a synchronous wrapper around [AVAsset.FindUnusedTrackIDWithCompletionHandler].
@@ -917,16 +946,24 @@ func (a AVAsset) FindUnusedTrackID(ctx context.Context) (coremedia.CMPersistentT
 		val coremedia.CMPersistentTrackID
 		err error
 	}
-	done := make(chan result, 1)
-	a.FindUnusedTrackIDWithCompletionHandler(func(val coremedia.CMPersistentTrackID, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(coremedia.CMPersistentTrackID), ctx.Err()
+	a.FindUnusedTrackIDWithCompletionHandler(func(val coremedia.CMPersistentTrackID, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(coremedia.CMPersistentTrackID), _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadMetadataForFormat is a synchronous wrapper around [AVAsset.LoadMetadataForFormatCompletionHandler].
@@ -936,20 +973,25 @@ func (a AVAsset) LoadMetadataForFormat(ctx context.Context, format AVMetadataFor
 		val []AVMetadataItem
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	a.LoadMetadataForFormatCompletionHandler(format, func(val *[]AVMetadataItem, err error) {
 		var out []AVMetadataItem
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadMediaSelectionGroupForMediaCharacteristic is a synchronous wrapper around [AVAsset.LoadMediaSelectionGroupForMediaCharacteristicCompletionHandler].
@@ -959,14 +1001,24 @@ func (a AVAsset) LoadMediaSelectionGroupForMediaCharacteristic(ctx context.Conte
 		val *AVMediaSelectionGroup
 		err error
 	}
-	done := make(chan result, 1)
-	a.LoadMediaSelectionGroupForMediaCharacteristicCompletionHandler(mediaCharacteristic, func(val *AVMediaSelectionGroup, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	a.LoadMediaSelectionGroupForMediaCharacteristicCompletionHandler(mediaCharacteristic, func(val *AVMediaSelectionGroup, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

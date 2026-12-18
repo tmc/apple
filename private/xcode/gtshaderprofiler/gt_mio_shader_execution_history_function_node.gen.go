@@ -147,18 +147,30 @@ func NewGTMioShaderExecutionHistoryFunctionNode() GTMioShaderExecutionHistoryFun
 
 func NewGTMioShaderExecutionHistoryFunctionNodeWithBinaryCliqueParentIdentifier(binary objectivec.IObject, clique *GTMioUSCCliqueMetadata, parent objectivec.IObject, identifier uint64) GTMioShaderExecutionHistoryFunctionNode {
 	instance := getGTMioShaderExecutionHistoryFunctionNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBinary:clique:parent:identifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryFunctionNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBinary:clique:parent:identifier:"), binary, unsafe.Pointer(clique), parent, identifier)
 	return GTMioShaderExecutionHistoryFunctionNodeFromID(rv)
 }
 
 func NewGTMioShaderExecutionHistoryFunctionNodeWithLocationInlinedBinaryRangeIndexBinaryCallerLocationCallerBinaryRangeIndexCallerBinaryIdentifierParent(location *GTMioShaderBinaryDebugLocation, inlined bool, index uint32, binary objectivec.IObject, location2 *GTMioShaderBinaryDebugLocation, index2 uint32, binary2 objectivec.IObject, identifier uint64, parent objectivec.IObject) GTMioShaderExecutionHistoryFunctionNode {
 	instance := getGTMioShaderExecutionHistoryFunctionNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLocation:inlined:binaryRangeIndex:binary:callerLocation:callerBinaryRangeIndex:callerBinary:identifier:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryFunctionNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLocation:inlined:binaryRangeIndex:binary:callerLocation:callerBinaryRangeIndex:callerBinary:identifier:parent:"), unsafe.Pointer(location), inlined, index, binary, unsafe.Pointer(location2), index2, binary2, identifier, parent)
 	return GTMioShaderExecutionHistoryFunctionNodeFromID(rv)
 }
 
 func NewGTMioShaderExecutionHistoryFunctionNodeWithTypeParent(type_ uint32, parent objectivec.IObject) GTMioShaderExecutionHistoryFunctionNode {
 	instance := getGTMioShaderExecutionHistoryFunctionNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryFunctionNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:parent:"), type_, parent)
 	return GTMioShaderExecutionHistoryFunctionNodeFromID(rv)
 }

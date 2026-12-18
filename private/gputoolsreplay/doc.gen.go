@@ -5,15 +5,15 @@
 // # Key Types
 //
 //   - [GTMTLReplayObjectMap]
+//   - [GTReplayMTL4FXTemporalDenoisedScaler]
 //   - [GTReplayMTLFXTemporalDenoisedScaler]
-//   - [GTShaderProfilerStreamData]
+//   - [GTReplayMTL4FXTemporalScaler]
 //   - [GTReplayMTLFXTemporalScaler]
+//   - [GTShaderProfilerStreamData]
 //   - [GTGPUAPSConfig]
 //   - [GTShaderProfilerBinaryAnalysisResult]
 //   - [GTTransportMessageReplayer]
 //   - [GTFutureReplayer]
-//   - [DYWorkloadGPUTimelineInfo]
-//   - [GTSharedMemoryTransportReplayer]
 package gputoolsreplay
 
 import (

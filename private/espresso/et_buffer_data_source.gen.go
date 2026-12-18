@@ -133,7 +133,6 @@ func NewETBufferDataSourceWithBlobShapesNumberOfDataPointsBatchSizeError(shapes 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlobShapes:numberOfDataPoints:batchSize:error:"), shapes, points, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETBufferDataSource{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -150,7 +149,6 @@ func (e ETBufferDataSource) DataPointAtIndexError(index uint64) (objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataPointAtIndex:error:"), index, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -164,7 +162,6 @@ func (e ETBufferDataSource) InitWithBlobShapesNumberOfDataPointsBatchSizeError(s
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithBlobShapes:numberOfDataPoints:batchSize:error:"), shapes, points, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(ETBufferDataSource), foundation.NSErrorFrom(errorPtr)
 	}
 	return ETBufferDataSourceFromID(rv), nil

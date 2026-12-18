@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,8 +118,10 @@ func (p PLActivityScheduler) LastCompletedDateWithIdentifier(identifier objectiv
 	return objectivec.Object{ID: rv}
 }
 func (p PLActivityScheduler) ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler, block2 VoidHandler) {
-	_block4, _ := NewVoidBlock(block)
-	_block5, _ := NewVoidBlock(block2)
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
+	_block5, _cleanup5 := NewVoidBlock(block2)
+	defer _cleanup5()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("scheduleActivityWithIdentifier:withCriteria:withMustRunCriterion:withQueue:withInterruptBlock:withActivityBlock:"), identifier, criteria, criterion, queue, _block4, _block5)
 }
 
@@ -145,14 +148,10 @@ func (p PLActivityScheduler) SetWorkQueue(value objectivec.Object) {
 // ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlockSync is a synchronous wrapper around [PLActivityScheduler.ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLActivityScheduler) ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlockSync(ctx context.Context, identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.ScheduleActivityWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier, criteria, criterion, queue, block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

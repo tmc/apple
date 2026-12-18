@@ -3,7 +3,6 @@
 package avfaudio
 
 import (
-	"context"
 	"sync"
 	"unsafe"
 
@@ -354,19 +353,4 @@ func (a AVAudioPCMBuffer) Int32ChannelData() unsafe.Pointer {
 func (a AVAudioPCMBuffer) Stride() uint {
 	rv := objc.Send[uint](a.ID, objc.Sel("stride"))
 	return rv
-}
-
-// InitWithPCMFormatBufferListNoCopyDeallocatorSync is a synchronous wrapper around [AVAudioPCMBuffer.InitWithPCMFormatBufferListNoCopyDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (a AVAudioPCMBuffer) InitWithPCMFormatBufferListNoCopyDeallocatorSync(ctx context.Context, format IAVAudioFormat, bufferList *coreaudiotypes.AudioBufferList) (*coreaudiotypes.AudioBufferList, error) {
-	done := make(chan *coreaudiotypes.AudioBufferList, 1)
-	a.InitWithPCMFormatBufferListNoCopyDeallocator(format, bufferList, func(val *coreaudiotypes.AudioBufferList) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

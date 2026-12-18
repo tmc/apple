@@ -5,6 +5,7 @@ package avfoundation
 import (
 	"sync"
 
+	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -78,9 +79,9 @@ type IAVAssetVariantVideoLayoutAttributes interface {
 	// Topic: Accessing attributes
 
 	// Attributes that describe the video’s stereo components.
-	StereoViewComponents() uint64
+	StereoViewComponents() coremedia.CMStereoViewComponents
 	// Describes the video projection.
-	ProjectionType() uint64
+	ProjectionType() coremedia.CMProjectionType
 }
 
 // Init initializes the instance.
@@ -102,8 +103,12 @@ func NewAVAssetVariantVideoLayoutAttributes() AVAssetVariantVideoLayoutAttribute
 	return rv
 }
 
-// Deprecated: use NewAVAssetVariantVideoLayoutAttributes instead.
-var NewAssetVariantVideoLayoutAttributes = NewAVAssetVariantVideoLayoutAttributes
+// Deprecated: Use [NewAVAssetVariantVideoLayoutAttributes] instead.
+//
+//go:fix inline
+func NewAssetVariantVideoLayoutAttributes() AVAssetVariantVideoLayoutAttributes {
+	return NewAVAssetVariantVideoLayoutAttributes()
+}
 
 // Attributes that describe the video’s stereo components.
 //
@@ -118,15 +123,15 @@ var NewAssetVariantVideoLayoutAttributes = NewAVAssetVariantVideoLayoutAttribute
 // [kCMStereoView_None]: https://developer.apple.com/documentation/CoreMedia/CMStereoViewComponents/kCMStereoView_None
 // [leftEye]: https://developer.apple.com/documentation/CoreMedia/CMStereoViewComponents/leftEye
 // [rightEye]: https://developer.apple.com/documentation/CoreMedia/CMStereoViewComponents/rightEye
-func (a AVAssetVariantVideoLayoutAttributes) StereoViewComponents() uint64 {
-	rv := objc.Send[uint64](a.ID, objc.Sel("stereoViewComponents"))
-	return rv
+func (a AVAssetVariantVideoLayoutAttributes) StereoViewComponents() coremedia.CMStereoViewComponents {
+	rv := objc.Send[coremedia.CMStereoViewComponents](a.ID, objc.Sel("stereoViewComponents"))
+	return coremedia.CMStereoViewComponents(rv)
 }
 
 // Describes the video projection.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetVariant/VideoAttributes-swift.class/LayoutAttributes/projectionType
-func (a AVAssetVariantVideoLayoutAttributes) ProjectionType() uint64 {
-	rv := objc.Send[uint64](a.ID, objc.Sel("projectionType"))
-	return rv
+func (a AVAssetVariantVideoLayoutAttributes) ProjectionType() coremedia.CMProjectionType {
+	rv := objc.Send[coremedia.CMProjectionType](a.ID, objc.Sel("projectionType"))
+	return coremedia.CMProjectionType(rv)
 }

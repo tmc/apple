@@ -9,8 +9,6 @@ import (
 // See: https://developer.apple.com/documentation/ImageIO/CGImageAnimationStatus
 type CGImageAnimationStatus int32
 
-const ()
-
 // See: https://developer.apple.com/documentation/ImageIO/CGImageMetadataErrors
 type CGImageMetadataErrors int32
 
@@ -136,8 +134,6 @@ func (e CGImagePropertyOrientation) String() string {
 
 // See: https://developer.apple.com/documentation/ImageIO/CGImagePropertyTGACompression
 type CGImagePropertyTGACompression uint32
-
-const ()
 
 // See: https://developer.apple.com/documentation/ImageIO/CGImageSourceStatus
 type CGImageSourceStatus int32

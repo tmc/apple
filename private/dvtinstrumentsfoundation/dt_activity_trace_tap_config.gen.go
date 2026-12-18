@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -250,14 +251,16 @@ func (d DTActivityTraceTapConfig) IsTargetAllProcesses() bool {
 	return rv
 }
 func (d DTActivityTraceTapConfig) SetMemoHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMemoHandler:"), _block0)
 }
 
 var _dtactivitytracetapconfig_setprocessdetectioncallback_p0_key byte
 
 func (d DTActivityTraceTapConfig) SetProcessDetectionCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProcessDetectionCallback:"), _block0)
 }
 
@@ -426,29 +429,21 @@ func (d DTActivityTraceTapConfig) SetTrackPIDToExecNameMapping(value bool) {
 // SetMemoHandlerSync is a synchronous wrapper around [DTActivityTraceTapConfig.SetMemoHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTActivityTraceTapConfig) SetMemoHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetMemoHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetProcessDetectionCallbackSync is a synchronous wrapper around [DTActivityTraceTapConfig.SetProcessDetectionCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTActivityTraceTapConfig) SetProcessDetectionCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetProcessDetectionCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

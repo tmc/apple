@@ -114,8 +114,12 @@ func NewAVPlayerVideoOutputConfiguration() AVPlayerVideoOutputConfiguration {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerVideoOutputConfiguration instead.
-var NewPlayerVideoOutputConfiguration = NewAVPlayerVideoOutputConfiguration
+// Deprecated: Use [NewAVPlayerVideoOutputConfiguration] instead.
+//
+//go:fix inline
+func NewPlayerVideoOutputConfiguration() AVPlayerVideoOutputConfiguration {
+	return NewAVPlayerVideoOutputConfiguration()
+}
 
 // The player item that’s the source of this configuration.
 //

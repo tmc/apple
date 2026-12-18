@@ -193,7 +193,6 @@ func NewWKWebExtensionMatchPatternWithSchemeHostPathError(scheme string, host st
 	instance := getWKWebExtensionMatchPatternClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithScheme:host:path:error:"), objc.String(scheme), objc.String(host), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return WKWebExtensionMatchPattern{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -226,7 +225,6 @@ func NewWKWebExtensionMatchPatternWithStringError(string_ string) (WKWebExtensio
 	instance := getWKWebExtensionMatchPatternClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithString:error:"), objc.String(string_), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return WKWebExtensionMatchPattern{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -258,7 +256,6 @@ func (w WKWebExtensionMatchPattern) InitWithSchemeHostPathError(scheme string, h
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](w.ID, objc.Sel("initWithScheme:host:path:error:"), objc.String(scheme), objc.String(host), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return WKWebExtensionMatchPattern{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return WKWebExtensionMatchPatternFromID(rv), nil
@@ -281,7 +278,6 @@ func (w WKWebExtensionMatchPattern) InitWithStringError(string_ string) (WKWebEx
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](w.ID, objc.Sel("initWithString:error:"), objc.String(string_), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return WKWebExtensionMatchPattern{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return WKWebExtensionMatchPatternFromID(rv), nil

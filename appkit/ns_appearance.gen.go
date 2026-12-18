@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -183,8 +184,12 @@ func NewNSAppearance() NSAppearance {
 	return rv
 }
 
-// Deprecated: use NewNSAppearance instead.
-var NewAppearance = NewNSAppearance
+// Deprecated: Use [NewNSAppearance] instead.
+//
+//go:fix inline
+func NewAppearance() NSAppearance {
+	return NewNSAppearance()
+}
 
 // Creates an appearance object based on the name of one of the standard
 // system appearances.
@@ -209,8 +214,12 @@ func NewNSAppearanceNamed(name NSAppearanceName) NSAppearance {
 	return NSAppearanceFromID(rv)
 }
 
-// Deprecated: use NewNSAppearanceNamed instead.
-var NewAppearanceNamed = NewNSAppearanceNamed
+// Deprecated: Use [NewNSAppearanceNamed] instead.
+//
+//go:fix inline
+func NewAppearanceNamed(name NSAppearanceName) NSAppearance {
+	return NewNSAppearanceNamed(name)
+}
 
 // Creates an appearance object from the named appearance file located in the
 // specified bundle.
@@ -232,8 +241,12 @@ func NewNSAppearanceWithAppearanceNamedBundle(name NSAppearanceName, bundle foun
 	return NSAppearanceFromID(rv)
 }
 
-// Deprecated: use NewNSAppearanceWithAppearanceNamedBundle instead.
-var NewAppearanceWithAppearanceNamedBundle = NewNSAppearanceWithAppearanceNamedBundle
+// Deprecated: Use [NewNSAppearanceWithAppearanceNamedBundle] instead.
+//
+//go:fix inline
+func NewAppearanceWithAppearanceNamedBundle(name NSAppearanceName, bundle foundation.NSBundle) NSAppearance {
+	return NewNSAppearanceWithAppearanceNamedBundle(name, bundle)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSAppearance/init(coder:)
 func NewNSAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
@@ -242,8 +255,12 @@ func NewNSAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
 	return NSAppearanceFromID(rv)
 }
 
-// Deprecated: use NewNSAppearanceWithCoder instead.
-var NewAppearanceWithCoder = NewNSAppearanceWithCoder
+// Deprecated: Use [NewNSAppearanceWithCoder] instead.
+//
+//go:fix inline
+func NewAppearanceWithCoder(coder foundation.INSCoder) NSAppearance {
+	return NewNSAppearanceWithCoder(coder)
+}
 
 // Creates an appearance object from the named appearance file located in the
 // specified bundle.
@@ -367,14 +384,10 @@ func (_NSAppearanceClass NSAppearanceClass) CurrentDrawingAppearance() NSAppeara
 // PerformAsCurrentDrawingAppearanceSync is a synchronous wrapper around [NSAppearance.PerformAsCurrentDrawingAppearance].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a NSAppearance) PerformAsCurrentDrawingAppearanceSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.PerformAsCurrentDrawingAppearance(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

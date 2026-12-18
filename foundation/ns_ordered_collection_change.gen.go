@@ -136,8 +136,12 @@ func NewNSOrderedCollectionChange() NSOrderedCollectionChange {
 	return rv
 }
 
-// Deprecated: use NewNSOrderedCollectionChange instead.
-var NewOrderedCollectionChange = NewNSOrderedCollectionChange
+// Deprecated: Use [NewNSOrderedCollectionChange] instead.
+//
+//go:fix inline
+func NewOrderedCollectionChange() NSOrderedCollectionChange {
+	return NewNSOrderedCollectionChange()
+}
 
 // Creates a change object that represents inserting or removing an object
 // from an ordered collection at a specific index.
@@ -155,8 +159,12 @@ func NewNSOrderedCollectionChangeWithObjectTypeIndex(anObject objectivec.IObject
 	return NSOrderedCollectionChangeFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedCollectionChangeWithObjectTypeIndex instead.
-var NewOrderedCollectionChangeWithObjectTypeIndex = NewNSOrderedCollectionChangeWithObjectTypeIndex
+// Deprecated: Use [NewNSOrderedCollectionChangeWithObjectTypeIndex] instead.
+//
+//go:fix inline
+func NewOrderedCollectionChangeWithObjectTypeIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint) NSOrderedCollectionChange {
+	return NewNSOrderedCollectionChangeWithObjectTypeIndex(anObject, type_, index)
+}
 
 // Creates a change object that represents inserting, removing, or moving an
 // object from an ordered collection at a specific index.
@@ -195,8 +203,12 @@ func NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex(anObject obj
 	return NSOrderedCollectionChangeFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex instead.
-var NewOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex = NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex
+// Deprecated: Use [NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex] instead.
+//
+//go:fix inline
+func NewOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex(anObject objectivec.IObject, type_ NSCollectionChangeType, index uint, associatedIndex uint) NSOrderedCollectionChange {
+	return NewNSOrderedCollectionChangeWithObjectTypeIndexAssociatedIndex(anObject, type_, index, associatedIndex)
+}
 
 // Creates a change object that represents inserting or removing an object
 // from an ordered collection at a specific index.

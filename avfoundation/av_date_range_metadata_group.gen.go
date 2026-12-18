@@ -118,8 +118,12 @@ func NewAVDateRangeMetadataGroup() AVDateRangeMetadataGroup {
 	return rv
 }
 
-// Deprecated: use NewAVDateRangeMetadataGroup instead.
-var NewDateRangeMetadataGroup = NewAVDateRangeMetadataGroup
+// Deprecated: Use [NewAVDateRangeMetadataGroup] instead.
+//
+//go:fix inline
+func NewDateRangeMetadataGroup() AVDateRangeMetadataGroup {
+	return NewAVDateRangeMetadataGroup()
+}
 
 // Initializes an instance of [AVDateRangeMetadataGroup] with a collection of
 // metadata items.
@@ -148,8 +152,12 @@ func NewAVDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetadataItem
 	return AVDateRangeMetadataGroupFromID(rv)
 }
 
-// Deprecated: use NewAVDateRangeMetadataGroupWithItemsStartDateEndDate instead.
-var NewDateRangeMetadataGroupWithItemsStartDateEndDate = NewAVDateRangeMetadataGroupWithItemsStartDateEndDate
+// Deprecated: Use [NewAVDateRangeMetadataGroupWithItemsStartDateEndDate] instead.
+//
+//go:fix inline
+func NewDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetadataItem, startDate foundation.NSDate, endDate foundation.NSDate) AVDateRangeMetadataGroup {
+	return NewAVDateRangeMetadataGroupWithItemsStartDateEndDate(items, startDate, endDate)
+}
 
 // Initializes an instance of [AVDateRangeMetadataGroup] with a collection of
 // metadata items.

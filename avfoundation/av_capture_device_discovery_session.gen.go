@@ -105,8 +105,12 @@ func NewAVCaptureDeviceDiscoverySession() AVCaptureDeviceDiscoverySession {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureDeviceDiscoverySession instead.
-var NewCaptureDeviceDiscoverySession = NewAVCaptureDeviceDiscoverySession
+// Deprecated: Use [NewAVCaptureDeviceDiscoverySession] instead.
+//
+//go:fix inline
+func NewCaptureDeviceDiscoverySession() AVCaptureDeviceDiscoverySession {
+	return NewAVCaptureDeviceDiscoverySession()
+}
 
 // Creates a discovery session that finds devices that match the specified
 // criteria.
@@ -143,8 +147,12 @@ func NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition(deviceTy
 	return AVCaptureDeviceDiscoverySessionFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition instead.
-var NewCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition = NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition
+// Deprecated: Use [NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition] instead.
+//
+//go:fix inline
+func NewCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition(deviceTypes []string, mediaType AVMediaType, position AVCaptureDevicePosition) AVCaptureDeviceDiscoverySession {
+	return NewAVCaptureDeviceDiscoverySessionWithDeviceTypesMediaTypePosition(deviceTypes, mediaType, position)
+}
 
 // A list of devices that match the search criteria of the discovery session.
 //

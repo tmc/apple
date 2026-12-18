@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -223,8 +224,12 @@ func NewNSTextContentManager() NSTextContentManager {
 	return rv
 }
 
-// Deprecated: use NewNSTextContentManager instead.
-var NewTextContentManager = NewNSTextContentManager
+// Deprecated: Use [NewNSTextContentManager] instead.
+//
+//go:fix inline
+func NewTextContentManager() NSTextContentManager {
+	return NewNSTextContentManager()
+}
 
 // Creates a new content manager object from data in an unarchiver.
 //
@@ -239,8 +244,12 @@ func NewNSTextContentManagerWithCoder(coder foundation.INSCoder) NSTextContentMa
 	return NSTextContentManagerFromID(rv)
 }
 
-// Deprecated: use NewNSTextContentManagerWithCoder instead.
-var NewTextContentManagerWithCoder = NewNSTextContentManagerWithCoder
+// Deprecated: Use [NewNSTextContentManagerWithCoder] instead.
+//
+//go:fix inline
+func NewTextContentManagerWithCoder(coder foundation.INSCoder) NSTextContentManager {
+	return NewNSTextContentManagerWithCoder(coder)
+}
 
 // Creates a new content manager object from data in an unarchiver.
 //
@@ -587,44 +596,50 @@ func (t NSTextContentManager) SetDelegate(value NSTextContentManagerDelegate) {
 // PerformEditingTransactionUsingBlockSync is a synchronous wrapper around [NSTextContentManager.PerformEditingTransactionUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t NSTextContentManager) PerformEditingTransactionUsingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.PerformEditingTransactionUsingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SynchronizeTextLayoutManagersSync is a synchronous wrapper around [NSTextContentManager.SynchronizeTextLayoutManagers].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t NSTextContentManager) SynchronizeTextLayoutManagersSync(ctx context.Context) error {
-	done := make(chan error, 1)
-	t.SynchronizeTextLayoutManagers(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	t.SynchronizeTextLayoutManagers(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SynchronizeToBackingStoreSync is a synchronous wrapper around [NSTextContentManager.SynchronizeToBackingStore].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t NSTextContentManager) SynchronizeToBackingStoreSync(ctx context.Context) error {
-	done := make(chan error, 1)
-	t.SynchronizeToBackingStore(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	t.SynchronizeToBackingStore(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

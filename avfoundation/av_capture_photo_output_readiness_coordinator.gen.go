@@ -160,8 +160,12 @@ func NewAVCapturePhotoOutputReadinessCoordinator() AVCapturePhotoOutputReadiness
 	return rv
 }
 
-// Deprecated: use NewAVCapturePhotoOutputReadinessCoordinator instead.
-var NewCapturePhotoOutputReadinessCoordinator = NewAVCapturePhotoOutputReadinessCoordinator
+// Deprecated: Use [NewAVCapturePhotoOutputReadinessCoordinator] instead.
+//
+//go:fix inline
+func NewCapturePhotoOutputReadinessCoordinator() AVCapturePhotoOutputReadinessCoordinator {
+	return NewAVCapturePhotoOutputReadinessCoordinator()
+}
 
 // Creates an object that helps coordinate user interface changes with a photo
 // output that runs on a background queue.
@@ -175,8 +179,12 @@ func NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput(photoOutput IAVC
 	return AVCapturePhotoOutputReadinessCoordinatorFromID(rv)
 }
 
-// Deprecated: use NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput instead.
-var NewCapturePhotoOutputReadinessCoordinatorWithPhotoOutput = NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput
+// Deprecated: Use [NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput] instead.
+//
+//go:fix inline
+func NewCapturePhotoOutputReadinessCoordinatorWithPhotoOutput(photoOutput IAVCapturePhotoOutput) AVCapturePhotoOutputReadinessCoordinator {
+	return NewAVCapturePhotoOutputReadinessCoordinatorWithPhotoOutput(photoOutput)
+}
 
 // Creates an object that helps coordinate user interface changes with a photo
 // output that runs on a background queue.

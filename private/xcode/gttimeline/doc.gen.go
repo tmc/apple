@@ -1,19 +1,6 @@
 // Code generated from Apple documentation for gttimeline. DO NOT EDIT.
 
 // Package gttimeline provides Go bindings for the gttimeline framework.
-//
-// # Key Types
-//
-//   - [GTTimelineGTTimelineDTGraphKitBridgeView]
-//   - [GTTimelineGTTimelineTrack]
-//   - [GTTimelineGTTimelineStackedRuler]
-//   - [FlippedDocumentView]
-//   - [ScrollWheelCapturedScrollView]
-//   - [GTTimelineGTTimelineSingleRunner]
-//   - [GTTimelineGTTimelineView]
-//   - [GTTimelineGTTimelineDataChunkBufferDescriptor]
-//   - [GTTimelineGTTimelineOverlayedGroupRunner]
-//   - [GTTimelineGTTimelineOverlayedMembersHeightSpecifiedGroupRunner]
 package gttimeline
 
 import (

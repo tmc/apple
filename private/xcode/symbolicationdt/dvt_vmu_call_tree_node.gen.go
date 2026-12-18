@@ -56,6 +56,7 @@ func (dc DvtVMUCallTreeNodeClass) Alloc() DvtVMUCallTreeNode {
 //   - [DvtVMUCallTreeNode.ChargeSystemLibrariesToCallersAndKeepBoundaries]
 //   - [DvtVMUCallTreeNode.ChildAtIndex]
 //   - [DvtVMUCallTreeNode.Compare]
+//   - [DvtVMUCallTreeNode.CompareNodeNamesWithoutSizeAndCount]
 //   - [DvtVMUCallTreeNode.ComparePuttingMainThreadFirst]
 //   - [DvtVMUCallTreeNode.ComparePuttingRetainCycleNodesAtTop]
 //   - [DvtVMUCallTreeNode.CompareSizeAndCount]
@@ -126,6 +127,7 @@ var _ IDvtVMUCallTreeNode = DvtVMUCallTreeNode{}
 //   - [IDvtVMUCallTreeNode.ChargeSystemLibrariesToCallersAndKeepBoundaries]
 //   - [IDvtVMUCallTreeNode.ChildAtIndex]
 //   - [IDvtVMUCallTreeNode.Compare]
+//   - [IDvtVMUCallTreeNode.CompareNodeNamesWithoutSizeAndCount]
 //   - [IDvtVMUCallTreeNode.ComparePuttingMainThreadFirst]
 //   - [IDvtVMUCallTreeNode.ComparePuttingRetainCycleNodesAtTop]
 //   - [IDvtVMUCallTreeNode.CompareSizeAndCount]
@@ -182,6 +184,7 @@ type IDvtVMUCallTreeNode interface {
 	ChargeSystemLibrariesToCallersAndKeepBoundaries(boundaries bool) objectivec.IObject
 	ChildAtIndex(index uint32) objectivec.IObject
 	Compare(compare objectivec.IObject) int64
+	CompareNodeNamesWithoutSizeAndCount(count objectivec.IObject) int64
 	ComparePuttingMainThreadFirst(first objectivec.IObject) int64
 	ComparePuttingRetainCycleNodesAtTop(top objectivec.IObject) int64
 	CompareSizeAndCount(count objectivec.IObject) int64
@@ -245,6 +248,10 @@ func NewDvtVMUCallTreeNode() DvtVMUCallTreeNode {
 
 func NewDvtVMUCallTreeNodeWithNameAddressCountNumBytes(name objectivec.IObject, address []uint64, count uint32, bytes uint64) DvtVMUCallTreeNode {
 	instance := getDvtVMUCallTreeNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:address:count:numBytes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUCallTreeNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:address:count:numBytes:"), name, objc.CArray(address), count, bytes)
 	return DvtVMUCallTreeNodeFromID(rv)
 }
@@ -304,6 +311,10 @@ func (d DvtVMUCallTreeNode) ChildAtIndex(index uint32) objectivec.IObject {
 }
 func (d DvtVMUCallTreeNode) Compare(compare objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("compare:"), compare)
+	return rv
+}
+func (d DvtVMUCallTreeNode) CompareNodeNamesWithoutSizeAndCount(count objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("compareNodeNamesWithoutSizeAndCount:"), count)
 	return rv
 }
 func (d DvtVMUCallTreeNode) ComparePuttingMainThreadFirst(first objectivec.IObject) int64 {

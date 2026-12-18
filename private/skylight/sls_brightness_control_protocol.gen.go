@@ -51,6 +51,9 @@ type SLSBrightnessControl interface {
 	// ProductId protocol.
 	ProductId() uint64
 
+	// RegisterForFrameInfoUpdatesError protocol.
+	RegisterForFrameInfoUpdatesError(updates func(unsafe.Pointer)) (bool, error)
+
 	// RegisterForNotificationsWithBlock protocol.
 	RegisterForNotificationsWithBlock(notifications objectivec.IObject, block ObjectHandler)
 
@@ -68,6 +71,9 @@ type SLSBrightnessControl interface {
 
 	// SetWhitePointRampDurationError protocol.
 	SetWhitePointRampDurationError(point unsafe.Pointer, duration float64) (bool, error)
+
+	// UnregisterFromFrameInfoUpdates protocol.
+	UnregisterFromFrameInfoUpdates()
 
 	// UnregisterNotificationBlocks protocol.
 	UnregisterNotificationBlocks()
@@ -107,7 +113,6 @@ func (o SLSBrightnessControlObject) AbortContrastEnhancerRampError() (float32, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("abortContrastEnhancerRamp:error:"), unsafe.Pointer(&ramp), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -116,6 +121,9 @@ func (o SLSBrightnessControlObject) AbortContrastEnhancerRampError() (float32, e
 	return ramp, nil
 }
 func (o SLSBrightnessControlObject) AbortWhitePointRampError(ramp unsafe.Pointer) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("abortWhitePointRamp:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "abortWhitePointRamp:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("abortWhitePointRamp:error:"), ramp)
 	if err != nil {
 		return false, err
@@ -147,7 +155,6 @@ func (o SLSBrightnessControlObject) GetLinearBrightnessError() (float32, error) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("getLinearBrightness:error:"), unsafe.Pointer(&brightness), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -160,7 +167,6 @@ func (o SLSBrightnessControlObject) GetNitsError() (float32, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("getNits:error:"), unsafe.Pointer(&nits), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -180,6 +186,18 @@ func (o SLSBrightnessControlObject) ProductId() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("productId"))
 	return rv
 }
+func (o SLSBrightnessControlObject) RegisterForFrameInfoUpdatesError(updates func(unsafe.Pointer)) (bool, error) {
+	_block0, _cleanup0 := NewUnsafePointerBlock(updates)
+	defer _cleanup0()
+	if !objc.RespondsToSelector(o.ID, objc.Sel("registerForFrameInfoUpdates:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "registerForFrameInfoUpdates:error:"}
+	}
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("registerForFrameInfoUpdates:error:"), _block0)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
 func (o SLSBrightnessControlObject) RegisterForNotificationsWithBlock(notifications objectivec.IObject, block ObjectHandler) {
 	_block1, _cleanup1 := NewObjectBlock(block)
 	defer _cleanup1()
@@ -190,6 +208,9 @@ func (o SLSBrightnessControlObject) SerialNumber() uint64 {
 	return rv
 }
 func (o SLSBrightnessControlObject) SetContrastEnhancerRampDurationError(enhancer float32, duration float64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setContrastEnhancer:rampDuration:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setContrastEnhancer:rampDuration:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setContrastEnhancer:rampDuration:error:"), enhancer, duration)
 	if err != nil {
 		return false, err
@@ -197,6 +218,9 @@ func (o SLSBrightnessControlObject) SetContrastEnhancerRampDurationError(enhance
 	return rv, nil
 }
 func (o SLSBrightnessControlObject) SetLinearBrightnessError(brightness float32) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setLinearBrightness:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setLinearBrightness:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setLinearBrightness:error:"), brightness)
 	if err != nil {
 		return false, err
@@ -207,11 +231,17 @@ func (o SLSBrightnessControlObject) SetNotificationQueue(queue objectivec.IObjec
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setNotificationQueue:"), queue)
 }
 func (o SLSBrightnessControlObject) SetWhitePointRampDurationError(point unsafe.Pointer, duration float64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setWhitePoint:rampDuration:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setWhitePoint:rampDuration:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setWhitePoint:rampDuration:error:"), point, duration)
 	if err != nil {
 		return false, err
 	}
 	return rv, nil
+}
+func (o SLSBrightnessControlObject) UnregisterFromFrameInfoUpdates() {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("unregisterFromFrameInfoUpdates"))
 }
 func (o SLSBrightnessControlObject) UnregisterNotificationBlocks() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("unregisterNotificationBlocks"))

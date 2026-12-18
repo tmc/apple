@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -65,6 +66,7 @@ func (sc SLSDisplayControllerClass) Alloc() SLSDisplayController {
 //   - [SLSDisplayController.DisplayInfo]
 //   - [SLSDisplayController.DisplayType]
 //   - [SLSDisplayController.SetDisplayType]
+//   - [SLSDisplayController.FillErrorWithCGError]
 //   - [SLSDisplayController.GetLinearBrightnessError]
 //   - [SLSDisplayController.GetNitsError]
 //   - [SLSDisplayController.MaximumLuminance]
@@ -73,7 +75,9 @@ func (sc SLSDisplayControllerClass) Alloc() SLSDisplayController {
 //   - [SLSDisplayController.PostNotificationPayload]
 //   - [SLSDisplayController.ProductId]
 //   - [SLSDisplayController.SetProductId]
+//   - [SLSDisplayController.RegisterForFrameInfoUpdatesError]
 //   - [SLSDisplayController.RegisterForNotificationsWithBlock]
+//   - [SLSDisplayController.ResolveControlClient]
 //   - [SLSDisplayController.SerialNumber]
 //   - [SLSDisplayController.SetSerialNumber]
 //   - [SLSDisplayController.SetAmbient]
@@ -97,6 +101,7 @@ func (sc SLSDisplayControllerClass) Alloc() SLSDisplayController {
 //   - [SLSDisplayController.SetShieldingTimeout]
 //   - [SLSDisplayController.SetSleepMessagingTimeout]
 //   - [SLSDisplayController.SetWhitePointRampDurationError]
+//   - [SLSDisplayController.UnregisterFromFrameInfoUpdates]
 //   - [SLSDisplayController.UnregisterNotificationBlocks]
 //   - [SLSDisplayController.Uuid]
 //   - [SLSDisplayController.SetUuid]
@@ -146,6 +151,7 @@ var _ ISLSDisplayController = SLSDisplayController{}
 //   - [ISLSDisplayController.DisplayInfo]
 //   - [ISLSDisplayController.DisplayType]
 //   - [ISLSDisplayController.SetDisplayType]
+//   - [ISLSDisplayController.FillErrorWithCGError]
 //   - [ISLSDisplayController.GetLinearBrightnessError]
 //   - [ISLSDisplayController.GetNitsError]
 //   - [ISLSDisplayController.MaximumLuminance]
@@ -154,7 +160,9 @@ var _ ISLSDisplayController = SLSDisplayController{}
 //   - [ISLSDisplayController.PostNotificationPayload]
 //   - [ISLSDisplayController.ProductId]
 //   - [ISLSDisplayController.SetProductId]
+//   - [ISLSDisplayController.RegisterForFrameInfoUpdatesError]
 //   - [ISLSDisplayController.RegisterForNotificationsWithBlock]
+//   - [ISLSDisplayController.ResolveControlClient]
 //   - [ISLSDisplayController.SerialNumber]
 //   - [ISLSDisplayController.SetSerialNumber]
 //   - [ISLSDisplayController.SetAmbient]
@@ -178,6 +186,7 @@ var _ ISLSDisplayController = SLSDisplayController{}
 //   - [ISLSDisplayController.SetShieldingTimeout]
 //   - [ISLSDisplayController.SetSleepMessagingTimeout]
 //   - [ISLSDisplayController.SetWhitePointRampDurationError]
+//   - [ISLSDisplayController.UnregisterFromFrameInfoUpdates]
 //   - [ISLSDisplayController.UnregisterNotificationBlocks]
 //   - [ISLSDisplayController.Uuid]
 //   - [ISLSDisplayController.SetUuid]
@@ -216,6 +225,7 @@ type ISLSDisplayController interface {
 	DisplayInfo() objectivec.IObject
 	DisplayType() uint32
 	SetDisplayType(value uint32)
+	FillErrorWithCGError(error_ *objc.ID, cGError int32)
 	GetLinearBrightnessError() (float32, error)
 	GetNitsError() (float32, error)
 	MaximumLuminance() float32
@@ -224,7 +234,9 @@ type ISLSDisplayController interface {
 	PostNotificationPayload(notification objectivec.IObject, payload objectivec.IObject)
 	ProductId() uint64
 	SetProductId(value uint64)
+	RegisterForFrameInfoUpdatesError(updates func()) (bool, error)
 	RegisterForNotificationsWithBlock(notifications objectivec.IObject, block VoidHandler)
+	ResolveControlClient(client *objc.ID) objectivec.IObject
 	SerialNumber() uint64
 	SetSerialNumber(value uint64)
 	SetAmbient(ambient float32)
@@ -248,6 +260,7 @@ type ISLSDisplayController interface {
 	SetShieldingTimeout(timeout float64)
 	SetSleepMessagingTimeout(timeout float64)
 	SetWhitePointRampDurationError(point unsafe.Pointer, duration float64) (bool, error)
+	UnregisterFromFrameInfoUpdates()
 	UnregisterNotificationBlocks()
 	Uuid() foundation.NSUUID
 	SetUuid(value foundation.NSUUID)
@@ -300,7 +313,6 @@ func (s SLSDisplayController) AbortContrastEnhancerRampError() (float32, error) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("abortContrastEnhancerRamp:error:"), unsafe.Pointer(&ramp), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -312,7 +324,6 @@ func (s SLSDisplayController) AbortWhitePointRampError(ramp unsafe.Pointer) (boo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("abortWhitePointRamp:error:"), ramp, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -333,12 +344,14 @@ func (s SLSDisplayController) DisplayInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("displayInfo"))
 	return objectivec.Object{ID: rv}
 }
+func (s SLSDisplayController) FillErrorWithCGError(error_ *objc.ID, cGError int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("fillError:withCGError:"), unsafe.Pointer(error_), cGError)
+}
 func (s SLSDisplayController) GetLinearBrightnessError() (float32, error) {
 	var brightness float32
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("getLinearBrightness:error:"), unsafe.Pointer(&brightness), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -351,7 +364,6 @@ func (s SLSDisplayController) GetNitsError() (float32, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("getNits:error:"), unsafe.Pointer(&nits), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -366,9 +378,28 @@ func (s SLSDisplayController) NotificationQueue() objectivec.IObject {
 func (s SLSDisplayController) PostNotificationPayload(notification objectivec.IObject, payload objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("postNotification:payload:"), notification, payload)
 }
+func (s SLSDisplayController) RegisterForFrameInfoUpdatesError(updates func()) (bool, error) {
+	_block0, _cleanup0 := NewVoidBlock(updates)
+	defer _cleanup0()
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("registerForFrameInfoUpdates:error:"), objc.ID(_block0), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("registerForFrameInfoUpdates:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
 func (s SLSDisplayController) RegisterForNotificationsWithBlock(notifications objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("registerForNotifications:withBlock:"), notifications, _block1)
+}
+func (s SLSDisplayController) ResolveControlClient(client *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("resolveControlClient:"), unsafe.Pointer(client))
+	return objectivec.Object{ID: rv}
 }
 func (s SLSDisplayController) SetAmbient(ambient float32) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAmbient:"), ambient)
@@ -386,7 +417,6 @@ func (s SLSDisplayController) SetContrastEnhancerRampDurationError(enhancer floa
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("setContrastEnhancer:rampDuration:error:"), enhancer, duration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -420,7 +450,6 @@ func (s SLSDisplayController) SetLinearBrightnessError(brightness float32) (bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("setLinearBrightness:error:"), brightness, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -454,7 +483,6 @@ func (s SLSDisplayController) SetWhitePointRampDurationError(point unsafe.Pointe
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("setWhitePoint:rampDuration:error:"), point, duration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -462,6 +490,9 @@ func (s SLSDisplayController) SetWhitePointRampDurationError(point unsafe.Pointe
 	}
 	return rv, nil
 
+}
+func (s SLSDisplayController) UnregisterFromFrameInfoUpdates() {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("unregisterFromFrameInfoUpdates"))
 }
 func (s SLSDisplayController) UnregisterNotificationBlocks() {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("unregisterNotificationBlocks"))
@@ -589,14 +620,10 @@ func (s SLSDisplayController) SetWhitePointD50XYZ(value bool) {
 // RegisterForNotificationsWithBlockSync is a synchronous wrapper around [SLSDisplayController.RegisterForNotificationsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSDisplayController) RegisterForNotificationsWithBlockSync(ctx context.Context, notifications objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.RegisterForNotificationsWithBlock(notifications, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

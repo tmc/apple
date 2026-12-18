@@ -153,7 +153,6 @@ func (g GanacheTensorViewerGanacheTensorViewerTableDataSource) ValueForFieldAtIn
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("valueForFieldAtIndex:row:type:dataRow:dataComponent:error:"), index, row, type_, row2, component, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

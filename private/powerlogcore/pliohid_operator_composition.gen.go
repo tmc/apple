@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/iokit"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -150,7 +151,8 @@ func (p PLIOHIDOperatorComposition) DoubleForKey(key objectivec.IObject) float64
 var _pliohidoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLIOHIDOperatorComposition) SetOperatorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLIOHIDOperatorComposition) InitWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition {
@@ -158,7 +160,8 @@ func (p PLIOHIDOperatorComposition) InitWithOperatorForService(operator objectiv
 	return rv
 }
 func (p PLIOHIDOperatorComposition) InitWithOperatorForServiceWithBlock(operator objectivec.IObject, service objectivec.IObject, block VoidHandler) PLIOHIDOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLIOHIDOperatorComposition](p.ID, objc.Sel("initWithOperator:forService:withBlock:"), operator, service, _block2)
 	return rv
 }
@@ -195,29 +198,10 @@ func (p PLIOHIDOperatorComposition) SetServiceName(value string) {
 // SetOperatorBlockSync is a synchronous wrapper around [PLIOHIDOperatorComposition.SetOperatorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLIOHIDOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetOperatorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithOperatorForServiceWithBlockSync is a synchronous wrapper around [PLIOHIDOperatorComposition.InitWithOperatorForServiceWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLIOHIDOperatorComposition) InitWithOperatorForServiceWithBlockSync(ctx context.Context, operator objectivec.IObject, service objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorForServiceWithBlock(operator, service, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

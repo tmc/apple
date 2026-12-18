@@ -63,8 +63,7 @@ func (gc GCMicroGamepadClass) Alloc() GCMicroGamepad {
 //
 // # Receiving a callback when input values change
 //
-//   - [GCMicroGamepad.ValueChangedHandler]: The block that this profile calls when an element’s value changes.
-//   - [GCMicroGamepad.SetValueChangedHandler]
+//   - [GCMicroGamepad.SetValueChangedHandler]: The block that this profile calls when an element’s value changes.
 //
 // # Getting face button inputs
 //
@@ -107,8 +106,7 @@ func GCMicroGamepadFromID(id objc.ID) GCMicroGamepad {
 //
 // # Receiving a callback when input values change
 //
-//   - [IGCMicroGamepad.ValueChangedHandler]: The block that this profile calls when an element’s value changes.
-//   - [IGCMicroGamepad.SetValueChangedHandler]
+//   - [IGCMicroGamepad.SetValueChangedHandler]: The block that this profile calls when an element’s value changes.
 //
 // # Getting face button inputs
 //
@@ -140,7 +138,6 @@ type IGCMicroGamepad interface {
 	// Topic: Receiving a callback when input values change
 
 	// The block that this profile calls when an element’s value changes.
-	ValueChangedHandler() GCMicroGamepadGCControllerElementHandler
 	SetValueChangedHandler(value GCMicroGamepadGCControllerElementHandler)
 
 	// Topic: Getting face button inputs
@@ -215,11 +212,6 @@ func (g GCMicroGamepad) Controller() IGCController {
 // changes, the profile only calls the block for the containing element.
 //
 // See: https://developer.apple.com/documentation/GameController/GCMicroGamepad/valueChangedHandler
-func (g GCMicroGamepad) ValueChangedHandler() GCMicroGamepadGCControllerElementHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCMicroGamepad) SetValueChangedHandler(value GCMicroGamepadGCControllerElementHandler) {
 	block, cleanup := NewGCMicroGamepadGCControllerElementBlock(value)
 	defer cleanup()

@@ -156,8 +156,12 @@ func NewNSHelpManager() NSHelpManager {
 	return rv
 }
 
-// Deprecated: use NewNSHelpManager instead.
-var NewHelpManager = NewNSHelpManager
+// Deprecated: Use [NewNSHelpManager] instead.
+//
+//go:fix inline
+func NewHelpManager() NSHelpManager {
+	return NewNSHelpManager()
+}
 
 // Performs a search for the specified string in the specified book.
 //

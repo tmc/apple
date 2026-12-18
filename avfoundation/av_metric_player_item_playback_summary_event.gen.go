@@ -126,8 +126,12 @@ func NewAVMetricPlayerItemPlaybackSummaryEvent() AVMetricPlayerItemPlaybackSumma
 	return rv
 }
 
-// Deprecated: use NewAVMetricPlayerItemPlaybackSummaryEvent instead.
-var NewMetricPlayerItemPlaybackSummaryEvent = NewAVMetricPlayerItemPlaybackSummaryEvent
+// Deprecated: Use [NewAVMetricPlayerItemPlaybackSummaryEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemPlaybackSummaryEvent() AVMetricPlayerItemPlaybackSummaryEvent {
+	return NewAVMetricPlayerItemPlaybackSummaryEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemPlaybackSummaryEvent {
@@ -136,8 +140,12 @@ func NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCode
 	return AVMetricPlayerItemPlaybackSummaryEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricPlayerItemPlaybackSummaryEventWithCoder instead.
-var NewMetricPlayerItemPlaybackSummaryEventWithCoder = NewAVMetricPlayerItemPlaybackSummaryEventWithCoder
+// Deprecated: Use [NewAVMetricPlayerItemPlaybackSummaryEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemPlaybackSummaryEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemPlaybackSummaryEvent {
+	return NewAVMetricPlayerItemPlaybackSummaryEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemPlaybackSummaryEvent/errorEvent
 func (m AVMetricPlayerItemPlaybackSummaryEvent) ErrorEvent() IAVMetricErrorEvent {

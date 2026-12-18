@@ -152,7 +152,6 @@ func NewMLArrayBatchProviderWithDictionaryError(dictionary foundation.INSDiction
 	instance := getMLArrayBatchProviderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLArrayBatchProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -213,7 +212,6 @@ func (a MLArrayBatchProvider) InitWithDictionaryError(dictionary foundation.INSD
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLArrayBatchProvider{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLArrayBatchProviderFromID(rv), nil

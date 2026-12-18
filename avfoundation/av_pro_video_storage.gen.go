@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -142,8 +143,12 @@ func NewAVProVideoStorage() AVProVideoStorage {
 	return rv
 }
 
-// Deprecated: use NewAVProVideoStorage instead.
-var NewProVideoStorage = NewAVProVideoStorage
+// Deprecated: Use [NewAVProVideoStorage] instead.
+//
+//go:fix inline
+func NewProVideoStorage() AVProVideoStorage {
+	return NewAVProVideoStorage()
+}
 
 // Performs a best-effort attempt to restore Pro Video Storage to the initial
 // capacity specified by the user in Settings app.
@@ -263,14 +268,22 @@ func (p AVProVideoStorage) ReplenishCapacity(ctx context.Context) (int, error) {
 		val int
 		err error
 	}
-	done := make(chan result, 1)
-	p.ReplenishCapacityWithCompletionHandler(func(val int, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	p.ReplenishCapacityWithCompletionHandler(func(val int, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return _res.val, _res.err
 }

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -221,7 +222,6 @@ func NewVMUMutableClassInfoWithSerializerClassMapVersionError(serializer objecti
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUMutableClassInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -231,27 +231,33 @@ func NewVMUMutableClassInfoWithSerializerClassMapVersionError(serializer objecti
 }
 
 func (v VMUMutableClassInfo) AddComplexActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
-	_block0, _ := NewVoidBlock(action)
-	_block1, _ := NewVoidBlock(evaluator)
+	_block0, _cleanup0 := NewVoidBlock(action)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(evaluator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addComplexAction:withEvaluator:"), _block0, _block1)
 }
 func (v VMUMutableClassInfo) AddFields(fields objectivec.IObject) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addFields:"), fields)
 }
 func (v VMUMutableClassInfo) AddVariantForFieldWithEvaluator(variant objectivec.IObject, field objectivec.IObject, evaluator VoidHandler) {
-	_block2, _ := NewVoidBlock(evaluator)
+	_block2, _cleanup2 := NewVoidBlock(evaluator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addVariant:forField:withEvaluator:"), variant, field, _block2)
 }
 func (v VMUMutableClassInfo) AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively objectivec.IObject, field objectivec.IObject, offset uint32, evaluator VoidHandler) {
-	_block3, _ := NewVoidBlock(evaluator)
+	_block3, _cleanup3 := NewVoidBlock(evaluator)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("addVariantRecursively:forField:atOffset:withEvaluator:"), recursively, field, offset, _block3)
 }
 func (v VMUMutableClassInfo) MutateTypeFieldsRecursivelyWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mutateTypeFieldsRecursivelyWithBlock:"), _block0)
 }
 func (v VMUMutableClassInfo) MutateTypeFieldsWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("mutateTypeFieldsWithBlock:"), _block0)
 }
 func (v VMUMutableClassInfo) ReplaceFieldWithFields(field objectivec.IObject, fields objectivec.IObject) {
@@ -264,7 +270,8 @@ func (v VMUMutableClassInfo) SetFields(fields objectivec.IObject) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFields:"), fields)
 }
 func (v VMUMutableClassInfo) SetVariantScanTypeWithEvaluator(type_ uint32, evaluator VoidHandler) {
-	_block1, _ := NewVoidBlock(evaluator)
+	_block1, _cleanup1 := NewVoidBlock(evaluator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setVariantScanType:withEvaluator:"), type_, _block1)
 }
 
@@ -348,89 +355,65 @@ func (v VMUMutableClassInfo) SetSuperclassOffset(value uint32) {
 // AddComplexActionWithEvaluatorSync is a synchronous wrapper around [VMUMutableClassInfo.AddComplexActionWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMutableClassInfo) AddComplexActionWithEvaluatorSync(ctx context.Context, action VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.AddComplexActionWithEvaluator(action, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // AddVariantForFieldWithEvaluatorSync is a synchronous wrapper around [VMUMutableClassInfo.AddVariantForFieldWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMutableClassInfo) AddVariantForFieldWithEvaluatorSync(ctx context.Context, variant objectivec.IObject, field objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.AddVariantForFieldWithEvaluator(variant, field, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // AddVariantRecursivelyForFieldAtOffsetWithEvaluatorSync is a synchronous wrapper around [VMUMutableClassInfo.AddVariantRecursivelyForFieldAtOffsetWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMutableClassInfo) AddVariantRecursivelyForFieldAtOffsetWithEvaluatorSync(ctx context.Context, recursively objectivec.IObject, field objectivec.IObject, offset uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.AddVariantRecursivelyForFieldAtOffsetWithEvaluator(recursively, field, offset, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // MutateTypeFieldsRecursivelyWithBlockSync is a synchronous wrapper around [VMUMutableClassInfo.MutateTypeFieldsRecursivelyWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMutableClassInfo) MutateTypeFieldsRecursivelyWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.MutateTypeFieldsRecursivelyWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // MutateTypeFieldsWithBlockSync is a synchronous wrapper around [VMUMutableClassInfo.MutateTypeFieldsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMutableClassInfo) MutateTypeFieldsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.MutateTypeFieldsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetVariantScanTypeWithEvaluatorSync is a synchronous wrapper around [VMUMutableClassInfo.SetVariantScanTypeWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUMutableClassInfo) SetVariantScanTypeWithEvaluatorSync(ctx context.Context, type_ uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.SetVariantScanTypeWithEvaluator(type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

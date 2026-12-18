@@ -165,9 +165,12 @@ type NSSharingServicePickerToolbarItemDelegateConfig struct {
 
 // NewNSSharingServicePickerToolbarItemDelegate creates an Objective-C object implementing the [NSSharingServicePickerToolbarItemDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSSharingServicePickerToolbarItemDelegateObject] satisfies the [NSSharingServicePickerToolbarItemDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -176,48 +179,42 @@ type NSSharingServicePickerToolbarItemDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nssharingservicepickertoolbaritemdelegate
 func NewNSSharingServicePickerToolbarItemDelegate(config NSSharingServicePickerToolbarItemDelegateConfig) NSSharingServicePickerToolbarItemDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSSharingServicePickerToolbarItemDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ItemsForSharingServicePickerToolbarItem != nil {
-		fn := config.ItemsForSharingServicePickerToolbarItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("itemsForSharingServicePickerToolbarItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, pickerToolbarItemID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSharingServicePickerToolbarItemDelegate", "itemsForSharingServicePickerToolbarItem:")
-					}
-				}()
-				pickerToolbarItem := NSSharingServicePickerToolbarItemFromID(pickerToolbarItemID)
-				_delegateResult := fn(pickerToolbarItem).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSSharingServicePickerToolbarItemDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSSharingServicePickerToolbarItemDelegate.New(&config, []bool{
+		config.ItemsForSharingServicePickerToolbarItem != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSSharingServicePickerToolbarItemDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSSharingServicePickerToolbarItemDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSSharingServicePickerToolbarItemDelegateObjectFromID(instance)
 }
+
+// delegateClassNSSharingServicePickerToolbarItemDelegate holds the Objective-C classes behind
+// [NewNSSharingServicePickerToolbarItemDelegate]. Its methods are shared by every object and find the
+// object's [NSSharingServicePickerToolbarItemDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSSharingServicePickerToolbarItemDelegate = objc.NewDelegateClass("NSSharingServicePickerToolbarItemDelegate",
+	objc.DelegateMethod{
+		Selector: "itemsForSharingServicePickerToolbarItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, pickerToolbarItemID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSharingServicePickerToolbarItemDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ItemsForSharingServicePickerToolbarItem == nil {
+				return
+			}
+			fn := _delegateConfig.ItemsForSharingServicePickerToolbarItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSharingServicePickerToolbarItemDelegate", "itemsForSharingServicePickerToolbarItem:")
+				}
+			}()
+			pickerToolbarItem := NSSharingServicePickerToolbarItemFromID(pickerToolbarItemID)
+			_delegateResult = fn(pickerToolbarItem).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

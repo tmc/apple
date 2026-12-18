@@ -208,7 +208,8 @@ func NSFileProviderPartialContentFetchingObjectFromID(id objc.ID) NSFileProvider
 // [UserDefaults]: https://developer.apple.com/documentation/Foundation/UserDefaults
 // [cancellationHandler]: https://developer.apple.com/documentation/Foundation/Progress/cancellationHandler
 func (o NSFileProviderPartialContentFetchingObject) FetchPartialContentsForItemWithIdentifierVersionRequestMinimalRangeAligningToOptionsCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, requestedVersion INSFileProviderItemVersion, request INSFileProviderRequest, requestedRange foundation.NSRange, alignment uint, options NSFileProviderFetchContentsOptions, completionHandler URLFileProviderItemNSRangeNSFileProviderMaterializationFlagsErrorHandler) foundation.Progress {
-	_block6, _ := NewURLFileProviderItemNSRangeNSFileProviderMaterializationFlagsErrorBlock(completionHandler)
+	_block6, _cleanup6 := NewURLFileProviderItemNSRangeNSFileProviderMaterializationFlagsErrorBlock(completionHandler)
+	defer _cleanup6()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("fetchPartialContentsForItemWithIdentifier:version:request:minimalRange:aligningTo:options:completionHandler:"), itemIdentifier, requestedVersion, request, requestedRange, alignment, options, _block6)
 	return foundation.NSProgressFromID(rv)
 }

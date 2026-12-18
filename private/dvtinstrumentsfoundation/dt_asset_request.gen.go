@@ -46,12 +46,12 @@ func (dc DTAssetRequestClass) Alloc() DTAssetRequest {
 
 // # Methods
 //
-//   - [DTAssetRequest.AssetPath]
+//   - [DTAssetRequest.AssetURL]
 //   - [DTAssetRequest.EncodeWithCoder]
 //   - [DTAssetRequest.Identifier]
 //   - [DTAssetRequest.Message]
 //   - [DTAssetRequest.InitWithCoder]
-//   - [DTAssetRequest.InitWithIdentifierPath]
+//   - [DTAssetRequest.InitWithIdentifierURL]
 type DTAssetRequest struct {
 	objectivec.Object
 }
@@ -68,23 +68,23 @@ var _ IDTAssetRequest = DTAssetRequest{}
 //
 // # Methods
 //
-//   - [IDTAssetRequest.AssetPath]
+//   - [IDTAssetRequest.AssetURL]
 //   - [IDTAssetRequest.EncodeWithCoder]
 //   - [IDTAssetRequest.Identifier]
 //   - [IDTAssetRequest.Message]
 //   - [IDTAssetRequest.InitWithCoder]
-//   - [IDTAssetRequest.InitWithIdentifierPath]
+//   - [IDTAssetRequest.InitWithIdentifierURL]
 type IDTAssetRequest interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	AssetPath() string
+	AssetURL() foundation.NSURL
 	EncodeWithCoder(coder foundation.INSCoder)
 	Identifier() string
 	Message() unsafe.Pointer
 	InitWithCoder(coder foundation.INSCoder) DTAssetRequest
-	InitWithIdentifierPath(identifier objectivec.IObject, path objectivec.IObject) DTAssetRequest
+	InitWithIdentifierURL(identifier objectivec.IObject, rl objectivec.IObject) DTAssetRequest
 }
 
 // Init initializes the instance.
@@ -116,13 +116,13 @@ func NewDTAssetRequestWithCoder(coder objectivec.IObject) DTAssetRequest {
 	return DTAssetRequestFromID(rv)
 }
 
-func NewDTAssetRequestWithIdentifierPath(identifier objectivec.IObject, path objectivec.IObject) DTAssetRequest {
+func NewDTAssetRequestWithIdentifierURL(identifier objectivec.IObject, rl objectivec.IObject) DTAssetRequest {
 	instance := getDTAssetRequestClass().Alloc()
-	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIdentifier:path:")) {
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIdentifier:URL:")) {
 		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
 		return DTAssetRequest{}
 	}
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIdentifier:path:"), identifier, path)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIdentifier:URL:"), identifier, rl)
 	return DTAssetRequestFromID(rv)
 }
 
@@ -133,23 +133,19 @@ func (d DTAssetRequest) InitWithCoder(coder foundation.INSCoder) DTAssetRequest 
 	rv := objc.SendIfResponds[DTAssetRequest](d.ID, objc.Sel("initWithCoder:"), coder)
 	return rv
 }
-func (d DTAssetRequest) InitWithIdentifierPath(identifier objectivec.IObject, path objectivec.IObject) DTAssetRequest {
-	rv := objc.SendIfResponds[DTAssetRequest](d.ID, objc.Sel("initWithIdentifier:path:"), identifier, path)
+func (d DTAssetRequest) InitWithIdentifierURL(identifier objectivec.IObject, rl objectivec.IObject) DTAssetRequest {
+	rv := objc.SendIfResponds[DTAssetRequest](d.ID, objc.Sel("initWithIdentifier:URL:"), identifier, rl)
 	return rv
 }
 
-func (_DTAssetRequestClass DTAssetRequestClass) RequestWithIdentifierPath(identifier objectivec.IObject, path objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTAssetRequestClass.class), objc.Sel("requestWithIdentifier:path:"), identifier, path)
-	return objectivec.Object{ID: rv}
-}
 func (_DTAssetRequestClass DTAssetRequestClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_DTAssetRequestClass.class), objc.Sel("supportsSecureCoding"))
 	return rv
 }
 
-func (d DTAssetRequest) AssetPath() string {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("assetPath"))
-	return foundation.NSStringFromID(rv).String()
+func (d DTAssetRequest) AssetURL() foundation.NSURL {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("assetURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (d DTAssetRequest) Identifier() string {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("identifier"))

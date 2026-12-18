@@ -526,8 +526,12 @@ func NewNSGestureRecognizer() NSGestureRecognizer {
 	return rv
 }
 
-// Deprecated: use NewNSGestureRecognizer instead.
-var NewGestureRecognizer = NewNSGestureRecognizer
+// Deprecated: Use [NewNSGestureRecognizer] instead.
+//
+//go:fix inline
+func NewGestureRecognizer() NSGestureRecognizer {
+	return NewNSGestureRecognizer()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
 func NewNSGestureRecognizerWithCoder(coder foundation.INSCoder) NSGestureRecognizer {
@@ -536,8 +540,12 @@ func NewNSGestureRecognizerWithCoder(coder foundation.INSCoder) NSGestureRecogni
 	return NSGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSGestureRecognizerWithCoder instead.
-var NewGestureRecognizerWithCoder = NewNSGestureRecognizerWithCoder
+// Deprecated: Use [NewNSGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewGestureRecognizerWithCoder(coder foundation.INSCoder) NSGestureRecognizer {
+	return NewNSGestureRecognizerWithCoder(coder)
+}
 
 // Initializes the gesture recognizer with the specified target and action
 // information.
@@ -571,8 +579,12 @@ func NewNSGestureRecognizerWithTargetAction(target objectivec.IObject, action ob
 	return NSGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSGestureRecognizerWithTargetAction instead.
-var NewGestureRecognizerWithTargetAction = NewNSGestureRecognizerWithTargetAction
+// Deprecated: Use [NewNSGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSGestureRecognizer {
+	return NewNSGestureRecognizerWithTargetAction(target, action)
+}
 
 // Initializes the gesture recognizer with the specified target and action
 // information.

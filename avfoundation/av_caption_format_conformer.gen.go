@@ -120,8 +120,12 @@ func NewAVCaptionFormatConformer() AVCaptionFormatConformer {
 	return rv
 }
 
-// Deprecated: use NewAVCaptionFormatConformer instead.
-var NewCaptionFormatConformer = NewAVCaptionFormatConformer
+// Deprecated: Use [NewAVCaptionFormatConformer] instead.
+//
+//go:fix inline
+func NewCaptionFormatConformer() AVCaptionFormatConformer {
+	return NewAVCaptionFormatConformer()
+}
 
 // Creates a new object with format conversion settings.
 //
@@ -135,8 +139,12 @@ func NewAVCaptionFormatConformerWithConversionSettings(conversionSettings founda
 	return AVCaptionFormatConformerFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionFormatConformerWithConversionSettings instead.
-var NewCaptionFormatConformerWithConversionSettings = NewAVCaptionFormatConformerWithConversionSettings
+// Deprecated: Use [NewAVCaptionFormatConformerWithConversionSettings] instead.
+//
+//go:fix inline
+func NewCaptionFormatConformerWithConversionSettings(conversionSettings foundation.INSDictionary) AVCaptionFormatConformer {
+	return NewAVCaptionFormatConformerWithConversionSettings(conversionSettings)
+}
 
 // Creates a new object with format conversion settings.
 //
@@ -162,7 +170,6 @@ func (c AVCaptionFormatConformer) ConformedCaptionForCaptionError(caption IAVCap
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("conformedCaptionForCaption:error:"), caption, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVCaption{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVCaptionFromID(rv), nil

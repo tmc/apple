@@ -152,18 +152,30 @@ func NewGTMioShaderAnalyzer() GTMioShaderAnalyzer {
 
 func NewGTMioShaderAnalyzerWithDrawIndexProgramTypeUseBaseProgramTypeTraceData(index uint32, type_ uint16, type_2 bool, data objectivec.IObject) GTMioShaderAnalyzer {
 	instance := getGTMioShaderAnalyzerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDrawIndex:programType:useBaseProgramType:traceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderAnalyzer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDrawIndex:programType:useBaseProgramType:traceData:"), index, type_, type_2, data)
 	return GTMioShaderAnalyzerFromID(rv)
 }
 
 func NewGTMioShaderAnalyzerWithEncoderFunctionIndexProgramTypeUseBaseProgramTypeTraceData(index uint32, type_ uint16, type_2 bool, data objectivec.IObject) GTMioShaderAnalyzer {
 	instance := getGTMioShaderAnalyzerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEncoderFunctionIndex:programType:useBaseProgramType:traceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderAnalyzer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEncoderFunctionIndex:programType:useBaseProgramType:traceData:"), index, type_, type_2, data)
 	return GTMioShaderAnalyzerFromID(rv)
 }
 
 func NewGTMioShaderAnalyzerWithPipelineStateIdProgramTypeUseBaseProgramTypeTraceData(id uint64, type_ uint16, type_2 bool, data objectivec.IObject) GTMioShaderAnalyzer {
 	instance := getGTMioShaderAnalyzerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPipelineStateId:programType:useBaseProgramType:traceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderAnalyzer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPipelineStateId:programType:useBaseProgramType:traceData:"), id, type_, type_2, data)
 	return GTMioShaderAnalyzerFromID(rv)
 }

@@ -100,6 +100,7 @@ func (gc GTGPUAPSConfigClass) Alloc() GTGPUAPSConfig {
 //   - [GTGPUAPSConfig.UscNumPerMGPU]
 //   - [GTGPUAPSConfig.SetUscNumPerMGPU]
 //   - [GTGPUAPSConfig.InitForCounters]
+//   - [GTGPUAPSConfig.InitForMinModeTimeline]
 //   - [GTGPUAPSConfig.InitForProfiling]
 //   - [GTGPUAPSConfig.InitForProfilingConfigurationDetermination]
 //   - [GTGPUAPSConfig.InitForTimeline]
@@ -175,6 +176,7 @@ var _ IGTGPUAPSConfig = GTGPUAPSConfig{}
 //   - [IGTGPUAPSConfig.UscNumPerMGPU]
 //   - [IGTGPUAPSConfig.SetUscNumPerMGPU]
 //   - [IGTGPUAPSConfig.InitForCounters]
+//   - [IGTGPUAPSConfig.InitForMinModeTimeline]
 //   - [IGTGPUAPSConfig.InitForProfiling]
 //   - [IGTGPUAPSConfig.InitForProfilingConfigurationDetermination]
 //   - [IGTGPUAPSConfig.InitForTimeline]
@@ -239,6 +241,7 @@ type IGTGPUAPSConfig interface {
 	UscNumPerMGPU() uint64
 	SetUscNumPerMGPU(value uint64)
 	InitForCounters() GTGPUAPSConfig
+	InitForMinModeTimeline() GTGPUAPSConfig
 	InitForProfiling() GTGPUAPSConfig
 	InitForProfilingConfigurationDetermination() GTGPUAPSConfig
 	InitForTimeline() GTGPUAPSConfig
@@ -271,6 +274,16 @@ func NewGTGPUAPSConfigForCounters() GTGPUAPSConfig {
 		return GTGPUAPSConfig{}
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForCounters"))
+	return GTGPUAPSConfigFromID(rv)
+}
+
+func NewGTGPUAPSConfigForMinModeTimeline() GTGPUAPSConfig {
+	instance := getGTGPUAPSConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForMinModeTimeline")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTGPUAPSConfig{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForMinModeTimeline"))
 	return GTGPUAPSConfigFromID(rv)
 }
 
@@ -323,6 +336,10 @@ func (g GTGPUAPSConfig) ToDictionary() objectivec.IObject {
 }
 func (g GTGPUAPSConfig) InitForCounters() GTGPUAPSConfig {
 	rv := objc.SendIfResponds[GTGPUAPSConfig](g.ID, objc.Sel("initForCounters"))
+	return rv
+}
+func (g GTGPUAPSConfig) InitForMinModeTimeline() GTGPUAPSConfig {
+	rv := objc.SendIfResponds[GTGPUAPSConfig](g.ID, objc.Sel("initForMinModeTimeline"))
 	return rv
 }
 func (g GTGPUAPSConfig) InitForProfiling() GTGPUAPSConfig {

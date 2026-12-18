@@ -113,8 +113,12 @@ func NewNSUnitVolumeWithCoder(coder INSCoder) UnitVolume {
 	return UnitVolumeFromID(rv)
 }
 
-// Deprecated: use NewNSUnitVolumeWithCoder instead.
-var NewUnitVolumeWithCoder = NewNSUnitVolumeWithCoder
+// Deprecated: Use [NewNSUnitVolumeWithCoder] instead.
+//
+//go:fix inline
+func NewUnitVolumeWithCoder(coder INSCoder) UnitVolume {
+	return NewNSUnitVolumeWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -131,8 +135,12 @@ func NewNSUnitVolumeWithSymbol(symbol string) UnitVolume {
 	return UnitVolumeFromID(rv)
 }
 
-// Deprecated: use NewNSUnitVolumeWithSymbol instead.
-var NewUnitVolumeWithSymbol = NewNSUnitVolumeWithSymbol
+// Deprecated: Use [NewNSUnitVolumeWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitVolumeWithSymbol(symbol string) UnitVolume {
+	return NewNSUnitVolumeWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -157,8 +165,12 @@ func NewNSUnitVolumeWithSymbolConverter(symbol string, converter INSUnitConverte
 	return UnitVolumeFromID(rv)
 }
 
-// Deprecated: use NewNSUnitVolumeWithSymbolConverter instead.
-var NewUnitVolumeWithSymbolConverter = NewNSUnitVolumeWithSymbolConverter
+// Deprecated: Use [NewNSUnitVolumeWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitVolumeWithSymbolConverter(symbol string, converter INSUnitConverter) UnitVolume {
+	return NewNSUnitVolumeWithSymbolConverter(symbol, converter)
+}
 
 // The megaliters unit of volume.
 //

@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -182,8 +183,12 @@ func NewSKTexture() SKTexture {
 	return rv
 }
 
-// Deprecated: use NewSKTexture instead.
-var NewTexture = NewSKTexture
+// Deprecated: Use [NewSKTexture] instead.
+//
+//go:fix inline
+func NewTexture() SKTexture {
+	return NewSKTexture()
+}
 
 // Gets the size of the texture.
 //
@@ -349,14 +354,10 @@ func (t SKTexture) SetUsesMipmaps(value bool) {
 // Preload is a synchronous wrapper around [SKTexture.PreloadWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t SKTexture) Preload(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.PreloadWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

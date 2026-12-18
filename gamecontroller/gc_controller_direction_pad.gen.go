@@ -66,8 +66,7 @@ func (gc GCControllerDirectionPadClass) Alloc() GCControllerDirectionPad {
 //
 // # Getting change information
 //
-//   - [GCControllerDirectionPad.ValueChangedHandler]: The block that the directional pad calls when the user changes its values.
-//   - [GCControllerDirectionPad.SetValueChangedHandler]
+//   - [GCControllerDirectionPad.SetValueChangedHandler]: The block that the directional pad calls when the user changes its values.
 //
 // # Setting snapshot values
 //
@@ -104,8 +103,7 @@ func GCControllerDirectionPadFromID(id objc.ID) GCControllerDirectionPad {
 //
 // # Getting change information
 //
-//   - [IGCControllerDirectionPad.ValueChangedHandler]: The block that the directional pad calls when the user changes its values.
-//   - [IGCControllerDirectionPad.SetValueChangedHandler]
+//   - [IGCControllerDirectionPad.SetValueChangedHandler]: The block that the directional pad calls when the user changes its values.
 //
 // # Setting snapshot values
 //
@@ -136,7 +134,6 @@ type IGCControllerDirectionPad interface {
 	// Topic: Getting change information
 
 	// The block that the directional pad calls when the user changes its values.
-	ValueChangedHandler() GCControllerDirectionPadFloat32Float32Handler
 	SetValueChangedHandler(value GCControllerDirectionPadFloat32Float32Handler)
 
 	// Topic: Setting snapshot values
@@ -261,11 +258,6 @@ func (g GCControllerDirectionPad) Down() IGCControllerButtonInput {
 // value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerDirectionPad/valueChangedHandler
-func (g GCControllerDirectionPad) ValueChangedHandler() GCControllerDirectionPadFloat32Float32Handler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCControllerDirectionPad) SetValueChangedHandler(value GCControllerDirectionPadFloat32Float32Handler) {
 	block, cleanup := NewGCControllerDirectionPadFloat32Float32Block(value)
 	defer cleanup()

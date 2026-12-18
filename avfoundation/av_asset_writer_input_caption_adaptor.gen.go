@@ -98,8 +98,12 @@ func NewAVAssetWriterInputCaptionAdaptor() AVAssetWriterInputCaptionAdaptor {
 	return rv
 }
 
-// Deprecated: use NewAVAssetWriterInputCaptionAdaptor instead.
-var NewAssetWriterInputCaptionAdaptor = NewAVAssetWriterInputCaptionAdaptor
+// Deprecated: Use [NewAVAssetWriterInputCaptionAdaptor] instead.
+//
+//go:fix inline
+func NewAssetWriterInputCaptionAdaptor() AVAssetWriterInputCaptionAdaptor {
+	return NewAVAssetWriterInputCaptionAdaptor()
+}
 
 // Creates a new caption adaptor that writes to the specified asset writer
 // input.
@@ -113,8 +117,12 @@ func NewAVAssetWriterInputCaptionAdaptorWithAssetWriterInput(input IAVAssetWrite
 	return AVAssetWriterInputCaptionAdaptorFromID(rv)
 }
 
-// Deprecated: use NewAVAssetWriterInputCaptionAdaptorWithAssetWriterInput instead.
-var NewAssetWriterInputCaptionAdaptorWithAssetWriterInput = NewAVAssetWriterInputCaptionAdaptorWithAssetWriterInput
+// Deprecated: Use [NewAVAssetWriterInputCaptionAdaptorWithAssetWriterInput] instead.
+//
+//go:fix inline
+func NewAssetWriterInputCaptionAdaptorWithAssetWriterInput(input IAVAssetWriterInput) AVAssetWriterInputCaptionAdaptor {
+	return NewAVAssetWriterInputCaptionAdaptorWithAssetWriterInput(input)
+}
 
 // A class method that creates a new caption adaptor that writes to the
 // specified asset writer input.

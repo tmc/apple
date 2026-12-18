@@ -182,8 +182,12 @@ func NewAVMutableMetadataItem() AVMutableMetadataItem {
 	return rv
 }
 
-// Deprecated: use NewAVMutableMetadataItem instead.
-var NewMutableMetadataItem = NewAVMutableMetadataItem
+// Deprecated: Use [NewAVMutableMetadataItem] instead.
+//
+//go:fix inline
+func NewMutableMetadataItem() AVMutableMetadataItem {
+	return NewAVMutableMetadataItem()
+}
 
 // Returns a new mutable metadata item.
 //

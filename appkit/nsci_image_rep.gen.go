@@ -112,8 +112,12 @@ func NewNSCIImageRep() NSCIImageRep {
 	return rv
 }
 
-// Deprecated: use NewNSCIImageRep instead.
-var NewCIImageRep = NewNSCIImageRep
+// Deprecated: Use [NewNSCIImageRep] instead.
+//
+//go:fix inline
+func NewCIImageRep() NSCIImageRep {
+	return NewNSCIImageRep()
+}
 
 // Returns a representation of an image initialized to the specified Core
 // Image instance.
@@ -134,8 +138,12 @@ func NewNSCIImageRepWithCIImage(image *coreimage.CIImage) NSCIImageRep {
 	return NSCIImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSCIImageRepWithCIImage instead.
-var NewCIImageRepWithCIImage = NewNSCIImageRepWithCIImage
+// Deprecated: Use [NewNSCIImageRepWithCIImage] instead.
+//
+//go:fix inline
+func NewCIImageRepWithCIImage(image *coreimage.CIImage) NSCIImageRep {
+	return NewNSCIImageRepWithCIImage(image)
+}
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -147,8 +155,12 @@ func NewNSCIImageRepWithCoder(coder foundation.INSCoder) NSCIImageRep {
 	return NSCIImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSCIImageRepWithCoder instead.
-var NewCIImageRepWithCoder = NewNSCIImageRepWithCoder
+// Deprecated: Use [NewNSCIImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewCIImageRepWithCoder(coder foundation.INSCoder) NSCIImageRep {
+	return NewNSCIImageRepWithCoder(coder)
+}
 
 // Returns a representation of an image initialized to the specified Core
 // Image instance.

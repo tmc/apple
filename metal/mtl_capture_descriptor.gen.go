@@ -116,8 +116,12 @@ func NewMTLCaptureDescriptor() MTLCaptureDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLCaptureDescriptor instead.
-var NewCaptureDescriptor = NewMTLCaptureDescriptor
+// Deprecated: Use [NewMTLCaptureDescriptor] instead.
+//
+//go:fix inline
+func NewCaptureDescriptor() MTLCaptureDescriptor {
+	return NewMTLCaptureDescriptor()
+}
 
 // The instance whose contents should be captured.
 //
@@ -169,8 +173,8 @@ func (c MTLCaptureDescriptor) SetDestination(value MTLCaptureDestination) {
 //
 // See: https://developer.apple.com/documentation/Metal/MTLCaptureDescriptor/outputURL
 func (c MTLCaptureDescriptor) OutputURL() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](c.ID, objc.Sel("outputURL"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](c.ID, objc.Sel("outputURL"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (c MTLCaptureDescriptor) SetOutputURL(value foundation.NSURL) {
 	objc.Send[struct{}](c.ID, objc.Sel("setOutputURL:"), value)

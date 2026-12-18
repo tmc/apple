@@ -119,7 +119,8 @@ func (o NSFileProviderReplicatedExtensionObject) Invalidate() {
 // [NSFileProviderError.Code.notAuthenticated]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/notAuthenticated
 // [NSFileProviderError.Code.serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/serverUnreachable
 func (o NSFileProviderReplicatedExtensionObject) ItemForIdentifierRequestCompletionHandler(identifier NSFileProviderItemIdentifier, request INSFileProviderRequest, completionHandler FileProviderItemErrorHandler) foundation.Progress {
-	_block2, _ := NewFileProviderItemErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewFileProviderItemErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("itemForIdentifier:request:completionHandler:"), identifier, request, _block2)
 	return foundation.NSProgressFromID(rv)
 }
@@ -191,7 +192,8 @@ func (o NSFileProviderReplicatedExtensionObject) ItemForIdentifierRequestComplet
 //
 // [cancel()]: https://developer.apple.com/documentation/Foundation/Progress/cancel()
 func (o NSFileProviderReplicatedExtensionObject) FetchContentsForItemWithIdentifierVersionRequestCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, requestedVersion INSFileProviderItemVersion, request INSFileProviderRequest, completionHandler URLFileProviderItemErrorHandler) foundation.Progress {
-	_block3, _ := NewURLFileProviderItemErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewURLFileProviderItemErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("fetchContentsForItemWithIdentifier:version:request:completionHandler:"), itemIdentifier, requestedVersion, request, _block3)
 	return foundation.NSProgressFromID(rv)
 }
@@ -280,7 +282,8 @@ func (o NSFileProviderReplicatedExtensionObject) FetchContentsForItemWithIdentif
 // [UTTypeFolder]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeFolder
 // [UTTypeSymbolicLink]: https://developer.apple.com/documentation/UniformTypeIdentifiers/UTTypeSymbolicLink
 func (o NSFileProviderReplicatedExtensionObject) CreateItemBasedOnTemplateFieldsContentsOptionsRequestCompletionHandler(itemTemplate NSFileProviderItem, fields NSFileProviderItemFields, url foundation.NSURL, options NSFileProviderCreateItemOptions, request INSFileProviderRequest, completionHandler FileProviderItemNSFileProviderItemFieldsBoolErrorHandler) foundation.Progress {
-	_block5, _ := NewFileProviderItemNSFileProviderItemFieldsBoolErrorBlock(completionHandler)
+	_block5, _cleanup5 := NewFileProviderItemNSFileProviderItemFieldsBoolErrorBlock(completionHandler)
+	defer _cleanup5()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("createItemBasedOnTemplate:fields:contents:options:request:completionHandler:"), itemTemplate, fields, url, options, request, _block5)
 	return foundation.NSProgressFromID(rv)
 }
@@ -324,7 +327,8 @@ func (o NSFileProviderReplicatedExtensionObject) CreateItemBasedOnTemplateFields
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderReplicatedExtension/modifyItem(_:baseVersion:changedFields:contents:options:request:completionHandler:)
 func (o NSFileProviderReplicatedExtensionObject) ModifyItemBaseVersionChangedFieldsContentsOptionsRequestCompletionHandler(item NSFileProviderItem, version INSFileProviderItemVersion, changedFields NSFileProviderItemFields, newContents foundation.NSURL, options NSFileProviderModifyItemOptions, request INSFileProviderRequest, completionHandler FileProviderItemNSFileProviderItemFieldsBoolErrorHandler) foundation.Progress {
-	_block6, _ := NewFileProviderItemNSFileProviderItemFieldsBoolErrorBlock(completionHandler)
+	_block6, _cleanup6 := NewFileProviderItemNSFileProviderItemFieldsBoolErrorBlock(completionHandler)
+	defer _cleanup6()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("modifyItem:baseVersion:changedFields:contents:options:request:completionHandler:"), item, version, changedFields, newContents, options, request, _block6)
 	return foundation.NSProgressFromID(rv)
 }
@@ -371,7 +375,8 @@ func (o NSFileProviderReplicatedExtensionObject) ModifyItemBaseVersionChangedFie
 //
 // [workingSet]: https://developer.apple.com/documentation/FileProvider/NSFileProviderItemIdentifier/workingSet
 func (o NSFileProviderReplicatedExtensionObject) DeleteItemWithIdentifierBaseVersionOptionsRequestCompletionHandler(identifier NSFileProviderItemIdentifier, version INSFileProviderItemVersion, options NSFileProviderDeleteItemOptions, request INSFileProviderRequest, completionHandler ErrorHandler) foundation.Progress {
-	_block4, _ := NewErrorBlock(completionHandler)
+	_block4, _cleanup4 := NewErrorBlock(completionHandler)
+	defer _cleanup4()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("deleteItemWithIdentifier:baseVersion:options:request:completionHandler:"), identifier, version, options, request, _block4)
 	return foundation.NSProgressFromID(rv)
 }
@@ -398,7 +403,8 @@ func (o NSFileProviderReplicatedExtensionObject) DeleteItemWithIdentifierBaseVer
 //
 // [Synchronizing the File Provider Extension]: https://developer.apple.com/documentation/FileProvider/synchronizing-the-file-provider-extension
 func (o NSFileProviderReplicatedExtensionObject) MaterializedItemsDidChangeWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("materializedItemsDidChangeWithCompletionHandler:"), _block0)
 }
 
@@ -426,7 +432,8 @@ func (o NSFileProviderReplicatedExtensionObject) MaterializedItemsDidChangeWithC
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderReplicatedExtension/pendingItemsDidChange(completionHandler:)
 func (o NSFileProviderReplicatedExtensionObject) PendingItemsDidChangeWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("pendingItemsDidChangeWithCompletionHandler:"), _block0)
 }
 
@@ -455,7 +462,8 @@ func (o NSFileProviderReplicatedExtensionObject) PendingItemsDidChangeWithComple
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderReplicatedExtension/importDidFinish(completionHandler:)
 func (o NSFileProviderReplicatedExtensionObject) ImportDidFinishWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("importDidFinishWithCompletionHandler:"), _block0)
 }
 

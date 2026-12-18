@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -380,7 +381,6 @@ func NewAVVoiceControllerVoiceControllerForClientWithError(client int64) (AVVoic
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initVoiceControllerForClient:withError:"), client, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVoiceController{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -399,7 +399,6 @@ func NewAVVoiceControllerWithError() (AVVoiceController, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVoiceController{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -413,7 +412,6 @@ func (a AVVoiceController) IsDeviceAvailableInLocalRouteError(route objectivec.I
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("IsDeviceAvailableInLocalRoute:error:"), route, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -426,7 +424,6 @@ func (a AVVoiceController) _bringUpWithError(up int64) (int64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int64](a.ID, objc.Sel("_bringUp:withError:"), up, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -454,7 +451,6 @@ func (a AVVoiceController) _teardownWithError() error {
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_teardownWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -466,7 +462,6 @@ func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmError(stream ui
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:error:"), stream, prewarm, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -481,7 +476,6 @@ func (a AVVoiceController) ActivateAudioSessionForStreamIsPrewarmRecordModeError
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("activateAudioSessionForStream:isPrewarm:recordMode:error:"), stream, prewarm, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -506,7 +500,6 @@ func (a AVVoiceController) CleanSlateWithError() error {
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("cleanSlateWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -525,7 +518,6 @@ func (a AVVoiceController) ConfigureAlertBehaviorForStreamError(stream objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("configureAlertBehaviorForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -552,7 +544,6 @@ func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsError(strea
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("deactivateAudioSessionForStream:withOptions:error:"), stream, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -569,7 +560,6 @@ func (a AVVoiceController) EnableSmartRoutingConsiderationForStreamEnableError(s
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("enableSmartRoutingConsiderationForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -657,7 +647,6 @@ func (a AVVoiceController) GetPlaybackRouteForStreamWithError(stream uint64) (ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("getPlaybackRouteForStream:withError:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -713,7 +702,6 @@ func (a AVVoiceController) IsDuckingSupportedOnPickedRouteForStreamError(stream 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("isDuckingSupportedOnPickedRouteForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -770,7 +758,6 @@ func (a AVVoiceController) PrepareRecordForStreamError(stream objectivec.IObject
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("prepareRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -811,7 +798,6 @@ func (a AVVoiceController) SetContextError(context objectivec.IObject) (uint64, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("setContext:error:"), context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -823,7 +809,6 @@ func (a AVVoiceController) SetContextStreamTypeError(context objectivec.IObject,
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](a.ID, objc.Sel("setContext:streamType:error:"), context, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -835,7 +820,6 @@ func (a AVVoiceController) SetContextForStreamForStreamError(stream objectivec.I
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setContextForStream:forStream:error:"), stream, stream2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -850,7 +834,6 @@ func (a AVVoiceController) SetDuckOthersForStreamWithSettingsError(stream uint64
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setDuckOthersForStream:withSettings:error:"), stream, settings, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -865,7 +848,6 @@ func (a AVVoiceController) SetEnableInterruptionByRecordingClientsForStreamEnabl
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setEnableInterruptionByRecordingClientsForStream:enable:error:"), stream, enable, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -880,7 +862,6 @@ func (a AVVoiceController) SetRecordModeForStreamRecordModeError(stream uint64, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setRecordModeForStream:recordMode:error:"), stream, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -918,7 +899,6 @@ func (a AVVoiceController) StartRecordForStreamError(stream objectivec.IObject) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("startRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -963,7 +943,6 @@ func (a AVVoiceController) StopRecordForStreamError(stream uint64) (bool, error)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("stopRecordForStream:error:"), stream, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -978,7 +957,6 @@ func (a AVVoiceController) TeardownWithError() error {
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("teardownWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -996,7 +974,6 @@ func (a AVVoiceController) InitVoiceControllerForClientWithError(client int64) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initVoiceControllerForClient:withError:"), client, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVoiceController{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVVoiceControllerFromID(rv), nil
@@ -1008,7 +985,6 @@ func (a AVVoiceController) InitWithError() (AVVoiceController, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVoiceController{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVVoiceControllerFromID(rv), nil
@@ -1127,16 +1103,12 @@ func (a AVVoiceController) Superclass() objc.Class {
 // ConfigureAlertBehaviorForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.ConfigureAlertBehaviorForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) ConfigureAlertBehaviorForStreamCompletionSync(ctx context.Context, stream objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.ConfigureAlertBehaviorForStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1144,16 +1116,12 @@ func (a AVVoiceController) ConfigureAlertBehaviorForStreamCompletionSync(ctx con
 // DeactivateAudioSessionForStreamWithOptionsCompletionSync is a synchronous wrapper around [AVVoiceController.DeactivateAudioSessionForStreamWithOptionsCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsCompletionSync(ctx context.Context, stream uint64, options uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.DeactivateAudioSessionForStreamWithOptionsCompletion(stream, options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1161,16 +1129,12 @@ func (a AVVoiceController) DeactivateAudioSessionForStreamWithOptionsCompletionS
 // EnableTriangleModeForStreamEnable is a synchronous wrapper around [AVVoiceController.EnableTriangleModeForStreamEnableWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) EnableTriangleModeForStreamEnable(ctx context.Context, stream uint64, enable bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.EnableTriangleModeForStreamEnableWithCompletion(stream, enable, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1178,16 +1142,12 @@ func (a AVVoiceController) EnableTriangleModeForStreamEnable(ctx context.Context
 // GetDeviceLatenciesForStream is a synchronous wrapper around [AVVoiceController.GetDeviceLatenciesForStreamWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) GetDeviceLatenciesForStream(ctx context.Context, stream uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.GetDeviceLatenciesForStreamWithCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1195,16 +1155,12 @@ func (a AVVoiceController) GetDeviceLatenciesForStream(ctx context.Context, stre
 // GetInputChannelInfoForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.GetInputChannelInfoForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) GetInputChannelInfoForStreamCompletionSync(ctx context.Context, stream uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.GetInputChannelInfoForStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1212,16 +1168,12 @@ func (a AVVoiceController) GetInputChannelInfoForStreamCompletionSync(ctx contex
 // GetPlaybackRouteForStream is a synchronous wrapper around [AVVoiceController.GetPlaybackRouteForStreamWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) GetPlaybackRouteForStream(ctx context.Context, stream uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.GetPlaybackRouteForStreamWithCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1229,16 +1181,12 @@ func (a AVVoiceController) GetPlaybackRouteForStream(ctx context.Context, stream
 // PlayAlertWithOverrideCompletionSync is a synchronous wrapper around [AVVoiceController.PlayAlertWithOverrideCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) PlayAlertWithOverrideCompletionSync(ctx context.Context, alert int32, override int64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.PlayAlertWithOverrideCompletion(alert, override, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1246,16 +1194,12 @@ func (a AVVoiceController) PlayAlertWithOverrideCompletionSync(ctx context.Conte
 // PrepareRecordForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.PrepareRecordForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) PrepareRecordForStreamCompletionSync(ctx context.Context, stream objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.PrepareRecordForStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1263,16 +1207,12 @@ func (a AVVoiceController) PrepareRecordForStreamCompletionSync(ctx context.Cont
 // RemoveStreamCompletionSync is a synchronous wrapper around [AVVoiceController.RemoveStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) RemoveStreamCompletionSync(ctx context.Context, stream uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.RemoveStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1280,16 +1220,12 @@ func (a AVVoiceController) RemoveStreamCompletionSync(ctx context.Context, strea
 // SetContextCompletionSync is a synchronous wrapper around [AVVoiceController.SetContextCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) SetContextCompletionSync(ctx context.Context, context objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SetContextCompletion(context, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1297,16 +1233,12 @@ func (a AVVoiceController) SetContextCompletionSync(ctx context.Context, context
 // SetRecordStatusChangeBlockSync is a synchronous wrapper around [AVVoiceController.SetRecordStatusChangeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) SetRecordStatusChangeBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SetRecordStatusChangeBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1314,16 +1246,12 @@ func (a AVVoiceController) SetRecordStatusChangeBlockSync(ctx context.Context) e
 // StartKeepAliveQueueForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StartKeepAliveQueueForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StartKeepAliveQueueForStreamCompletionSync(ctx context.Context, stream uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.StartKeepAliveQueueForStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1331,16 +1259,12 @@ func (a AVVoiceController) StartKeepAliveQueueForStreamCompletionSync(ctx contex
 // StartRecordForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StartRecordForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StartRecordForStreamCompletionSync(ctx context.Context, stream objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.StartRecordForStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1348,16 +1272,12 @@ func (a AVVoiceController) StartRecordForStreamCompletionSync(ctx context.Contex
 // StartRecordWithSettingsCompletionAlertCompletionAudioCallbackSync is a synchronous wrapper around [AVVoiceController.StartRecordWithSettingsCompletionAlertCompletionAudioCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StartRecordWithSettingsCompletionAlertCompletionAudioCallbackSync(ctx context.Context, settings objectivec.IObject, completion VoidHandler, completion2 VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.StartRecordWithSettingsCompletionAlertCompletionAudioCallback(settings, completion, completion2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1365,16 +1285,12 @@ func (a AVVoiceController) StartRecordWithSettingsCompletionAlertCompletionAudio
 // StopKeepAliveQueueForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StopKeepAliveQueueForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StopKeepAliveQueueForStreamCompletionSync(ctx context.Context, stream uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.StopKeepAliveQueueForStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -1382,14 +1298,10 @@ func (a AVVoiceController) StopKeepAliveQueueForStreamCompletionSync(ctx context
 // StopRecordForStreamCompletionSync is a synchronous wrapper around [AVVoiceController.StopRecordForStreamCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVoiceController) StopRecordForStreamCompletionSync(ctx context.Context, stream uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.StopRecordForStreamCompletion(stream, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

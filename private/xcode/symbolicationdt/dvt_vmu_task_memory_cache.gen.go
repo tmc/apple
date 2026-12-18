@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -73,6 +74,7 @@ func (dc DvtVMUTaskMemoryCacheClass) Alloc() DvtVMUTaskMemoryCache {
 //   - [DvtVMUTaskMemoryCache.PrintMemoryCache]
 //   - [DvtVMUTaskMemoryCache.ProcRegionFileNameForAddress]
 //   - [DvtVMUTaskMemoryCache.ReadPointerAtValue]
+//   - [DvtVMUTaskMemoryCache.SetMappingRangeOverridesOverrideCount]
 //   - [DvtVMUTaskMemoryCache.SetRegionInfoBlock]
 //   - [DvtVMUTaskMemoryCache.StartPeekingWithError]
 //   - [DvtVMUTaskMemoryCache.StopPeekingWithError]
@@ -131,6 +133,7 @@ var _ IDvtVMUTaskMemoryCache = DvtVMUTaskMemoryCache{}
 //   - [IDvtVMUTaskMemoryCache.PrintMemoryCache]
 //   - [IDvtVMUTaskMemoryCache.ProcRegionFileNameForAddress]
 //   - [IDvtVMUTaskMemoryCache.ReadPointerAtValue]
+//   - [IDvtVMUTaskMemoryCache.SetMappingRangeOverridesOverrideCount]
 //   - [IDvtVMUTaskMemoryCache.SetRegionInfoBlock]
 //   - [IDvtVMUTaskMemoryCache.StartPeekingWithError]
 //   - [IDvtVMUTaskMemoryCache.StopPeekingWithError]
@@ -173,6 +176,7 @@ type IDvtVMUTaskMemoryCache interface {
 	PrintMemoryCache()
 	ProcRegionFileNameForAddress(address uint64) objectivec.IObject
 	ReadPointerAtValue(at uint64) (uint64, bool)
+	SetMappingRangeOverridesOverrideCount(overrides unsafe.Pointer, count uint64)
 	SetRegionInfoBlock(block VoidHandler)
 	StartPeekingWithError() (bool, error)
 	StopPeekingWithError() (bool, error)
@@ -209,9 +213,12 @@ func NewDvtVMUTaskMemoryCache() DvtVMUTaskMemoryCache {
 func NewDvtVMUTaskMemoryCacheWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTaskMemoryCache, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUTaskMemoryCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUTaskMemoryCache{}, &objc.UnrecognizedSelectorError{Selector: "initWithCorePath:originalBinaryPaths:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUTaskMemoryCache{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -222,6 +229,10 @@ func NewDvtVMUTaskMemoryCacheWithCorePathOriginalBinaryPathsError(path objective
 
 func NewDvtVMUTaskMemoryCacheWithTask(task uint32) DvtVMUTaskMemoryCache {
 	instance := getDvtVMUTaskMemoryCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUTaskMemoryCache{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return DvtVMUTaskMemoryCacheFromID(rv)
 }
@@ -266,7 +277,6 @@ func (d DvtVMUTaskMemoryCache) CopyBytesFromAddressSizeToError(address uint64, s
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("copyBytesFromAddress:size:to:error:"), address, size, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -280,7 +290,8 @@ func (d DvtVMUTaskMemoryCache) CopyRangeTo(range_ VMURange, to unsafe.Pointer) b
 	return rv
 }
 func (d DvtVMUTaskMemoryCache) EnumerateMemoryCache(cache VoidHandler) {
-	_block0, _ := NewVoidBlock(cache)
+	_block0, _cleanup0 := NewVoidBlock(cache)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateMemoryCache:"), _block0)
 }
 func (d DvtVMUTaskMemoryCache) ExistingMappingForAddressSize(address uint64, size uint64) objectivec.IObject {
@@ -316,7 +327,6 @@ func (d DvtVMUTaskMemoryCache) MachVMPageRangeQueryWithAddressSizeDispositionsDi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("machVMPageRangeQueryWithAddress:size:dispositions:dispositionsCount:error:"), address, size, dispositions, unsafe.Pointer(&count), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -335,7 +345,6 @@ func (d DvtVMUTaskMemoryCache) MachVMRegionRecurseSubmapInfo64onAddressSizeNesti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("machVMRegionRecurseSubmapInfo64onAddress:size:nestingDepth:info:error:"), unsafe.Pointer(&address), unsafe.Pointer(&size), depth, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -353,7 +362,6 @@ func (d DvtVMUTaskMemoryCache) MappingForAddressSizeError(address uint64, size u
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mappingForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -363,7 +371,6 @@ func (d DvtVMUTaskMemoryCache) MappingSliceForAddressSizeError(address uint64, s
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mappingSliceForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -389,18 +396,21 @@ func (d DvtVMUTaskMemoryCache) ReadPointerAtValue(at uint64) (uint64, bool) {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("readPointerAt:value:"), at, unsafe.Pointer(&value))
 	return value, rv
 }
+func (d DvtVMUTaskMemoryCache) SetMappingRangeOverridesOverrideCount(overrides unsafe.Pointer, count uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setMappingRangeOverrides:overrideCount:"), overrides, count)
+}
 
 var _dvtvmutaskmemorycache_setregioninfoblock_p0_key byte
 
 func (d DvtVMUTaskMemoryCache) SetRegionInfoBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setRegionInfoBlock:"), _block0)
 }
 func (d DvtVMUTaskMemoryCache) StartPeekingWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("startPeekingWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -413,7 +423,6 @@ func (d DvtVMUTaskMemoryCache) StopPeekingWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("stopPeekingWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -434,7 +443,6 @@ func (d DvtVMUTaskMemoryCache) TaskThreadsWithListListCntError(list **uint32, cn
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("taskThreadsWithList:listCnt:error:"), unsafe.Pointer(list), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -447,7 +455,6 @@ func (d DvtVMUTaskMemoryCache) ThreadGetStateWithFlavorOldStateOldStateCntError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("threadGetState:withFlavor:oldState:oldStateCnt:error:"), state, flavor, unsafe.Pointer(state2), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -465,14 +472,14 @@ func (d DvtVMUTaskMemoryCache) TryPeekAtAddressOutPtr(address uint64, ptr unsafe
 	return rv
 }
 func (d DvtVMUTaskMemoryCache) WithBytesFromAddressSizeBlock(address uint64, size uint64, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("withBytesFromAddress:size:block:"), address, size, _block2)
 }
 func (d DvtVMUTaskMemoryCache) InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (DvtVMUTaskMemoryCache, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUTaskMemoryCache), foundation.NSErrorFrom(errorPtr)
 	}
 	return DvtVMUTaskMemoryCacheFromID(rv), nil
@@ -504,44 +511,32 @@ func (d DvtVMUTaskMemoryCache) PageSize() uint64 {
 // EnumerateMemoryCacheSync is a synchronous wrapper around [DvtVMUTaskMemoryCache.EnumerateMemoryCache].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUTaskMemoryCache) EnumerateMemoryCacheSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateMemoryCache(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetRegionInfoBlockSync is a synchronous wrapper around [DvtVMUTaskMemoryCache.SetRegionInfoBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUTaskMemoryCache) SetRegionInfoBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetRegionInfoBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WithBytesFromAddressSizeBlockSync is a synchronous wrapper around [DvtVMUTaskMemoryCache.WithBytesFromAddressSizeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUTaskMemoryCache) WithBytesFromAddressSizeBlockSync(ctx context.Context, address uint64, size uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.WithBytesFromAddressSizeBlock(address, size, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

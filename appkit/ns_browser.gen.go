@@ -659,8 +659,12 @@ func NewNSBrowser() NSBrowser {
 	return rv
 }
 
-// Deprecated: use NewNSBrowser instead.
-var NewBrowser = NewNSBrowser
+// Deprecated: Use [NewNSBrowser] instead.
+//
+//go:fix inline
+func NewBrowser() NSBrowser {
+	return NewNSBrowser()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -671,8 +675,12 @@ func NewNSBrowserWithCoder(coder foundation.INSCoder) NSBrowser {
 	return NSBrowserFromID(rv)
 }
 
-// Deprecated: use NewNSBrowserWithCoder instead.
-var NewBrowserWithCoder = NewNSBrowserWithCoder
+// Deprecated: Use [NewNSBrowserWithCoder] instead.
+//
+//go:fix inline
+func NewBrowserWithCoder(coder foundation.INSCoder) NSBrowser {
+	return NewNSBrowserWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -700,8 +708,12 @@ func NewNSBrowserWithFrame(frameRect corefoundation.CGRect) NSBrowser {
 	return NSBrowserFromID(rv)
 }
 
-// Deprecated: use NewNSBrowserWithFrame instead.
-var NewBrowserWithFrame = NewNSBrowserWithFrame
+// Deprecated: Use [NewNSBrowserWithFrame] instead.
+//
+//go:fix inline
+func NewBrowserWithFrame(frameRect corefoundation.CGRect) NSBrowser {
+	return NewNSBrowserWithFrame(frameRect)
+}
 
 // Adjusts the various subviews of the browser—scrollers, columns, titles,
 // and so on—without redrawing.

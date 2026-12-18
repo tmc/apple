@@ -520,8 +520,12 @@ func NewNSText() NSText {
 	return rv
 }
 
-// Deprecated: use NewNSText instead.
-var NewText = NewNSText
+// Deprecated: Use [NewNSText] instead.
+//
+//go:fix inline
+func NewText() NSText {
+	return NewNSText()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSText/init(coder:)
 func NewNSTextWithCoder(coder foundation.INSCoder) NSText {
@@ -530,8 +534,12 @@ func NewNSTextWithCoder(coder foundation.INSCoder) NSText {
 	return NSTextFromID(rv)
 }
 
-// Deprecated: use NewNSTextWithCoder instead.
-var NewTextWithCoder = NewNSTextWithCoder
+// Deprecated: Use [NewNSTextWithCoder] instead.
+//
+//go:fix inline
+func NewTextWithCoder(coder foundation.INSCoder) NSText {
+	return NewNSTextWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSText/init(frame:)
 func NewNSTextWithFrame(frameRect corefoundation.CGRect) NSText {
@@ -540,8 +548,12 @@ func NewNSTextWithFrame(frameRect corefoundation.CGRect) NSText {
 	return NSTextFromID(rv)
 }
 
-// Deprecated: use NewNSTextWithFrame instead.
-var NewTextWithFrame = NewNSTextWithFrame
+// Deprecated: Use [NewNSTextWithFrame] instead.
+//
+//go:fix inline
+func NewTextWithFrame(frameRect corefoundation.CGRect) NSText {
+	return NewNSTextWithFrame(frameRect)
+}
 
 // This action method shows or hides the ruler, if the receiver is enclosed in
 // a scroll view.

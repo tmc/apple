@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -126,8 +127,12 @@ func NewNSFilePromiseReceiver() NSFilePromiseReceiver {
 	return rv
 }
 
-// Deprecated: use NewNSFilePromiseReceiver instead.
-var NewFilePromiseReceiver = NewNSFilePromiseReceiver
+// Deprecated: Use [NewNSFilePromiseReceiver] instead.
+//
+//go:fix inline
+func NewFilePromiseReceiver() NSFilePromiseReceiver {
+	return NewNSFilePromiseReceiver()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSFilePromiseReceiver/init(pasteboardPropertyList:ofType:)
 func NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSFilePromiseReceiver {
@@ -136,8 +141,12 @@ func NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objec
 	return NSFilePromiseReceiverFromID(rv)
 }
 
-// Deprecated: use NewNSFilePromiseReceiverWithPasteboardPropertyListOfType instead.
-var NewFilePromiseReceiverWithPasteboardPropertyListOfType = NewNSFilePromiseReceiverWithPasteboardPropertyListOfType
+// Deprecated: Use [NewNSFilePromiseReceiverWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSFilePromiseReceiver {
+	return NewNSFilePromiseReceiverWithPasteboardPropertyListOfType(propertyList, type_)
+}
 
 // Fulfills the promises at the specified destination.
 //
@@ -291,14 +300,24 @@ func (f NSFilePromiseReceiver) ReceivePromisedFilesAtDestinationOptionsOperation
 		val *foundation.NSURL
 		err error
 	}
-	done := make(chan result, 1)
-	f.ReceivePromisedFilesAtDestinationOptionsOperationQueueReader(destinationDir, options, operationQueue, func(val *foundation.NSURL, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	f.ReceivePromisedFilesAtDestinationOptionsOperationQueueReader(destinationDir, options, operationQueue, func(val *foundation.NSURL, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

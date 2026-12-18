@@ -284,8 +284,12 @@ func NewAVCaptureConnection() AVCaptureConnection {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureConnection instead.
-var NewCaptureConnection = NewAVCaptureConnection
+// Deprecated: Use [NewAVCaptureConnection] instead.
+//
+//go:fix inline
+func NewCaptureConnection() AVCaptureConnection {
+	return NewAVCaptureConnection()
+}
 
 // Creates a capture connection that represents a connection between an input
 // port and a video preview layer.
@@ -318,8 +322,12 @@ func NewAVCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPo
 	return AVCaptureConnectionFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureConnectionWithInputPortVideoPreviewLayer instead.
-var NewCaptureConnectionWithInputPortVideoPreviewLayer = NewAVCaptureConnectionWithInputPortVideoPreviewLayer
+// Deprecated: Use [NewAVCaptureConnectionWithInputPortVideoPreviewLayer] instead.
+//
+//go:fix inline
+func NewCaptureConnectionWithInputPortVideoPreviewLayer(port IAVCaptureInputPort, layer IAVCaptureVideoPreviewLayer) AVCaptureConnection {
+	return NewAVCaptureConnectionWithInputPortVideoPreviewLayer(port, layer)
+}
 
 // Creates a capture connection that represents a connection between multiple
 // input ports and an output.
@@ -352,8 +360,12 @@ func NewAVCaptureConnectionWithInputPortsOutput(ports []AVCaptureInputPort, outp
 	return AVCaptureConnectionFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureConnectionWithInputPortsOutput instead.
-var NewCaptureConnectionWithInputPortsOutput = NewAVCaptureConnectionWithInputPortsOutput
+// Deprecated: Use [NewAVCaptureConnectionWithInputPortsOutput] instead.
+//
+//go:fix inline
+func NewCaptureConnectionWithInputPortsOutput(ports []AVCaptureInputPort, output IAVCaptureOutput) AVCaptureConnection {
+	return NewAVCaptureConnectionWithInputPortsOutput(ports, output)
+}
 
 // Creates a capture connection that represents a connection between multiple
 // input ports and an output.

@@ -179,8 +179,12 @@ func NewNSAppleEventManager() NSAppleEventManager {
 	return rv
 }
 
-// Deprecated: use NewNSAppleEventManager instead.
-var NewAppleEventManager = NewNSAppleEventManager
+// Deprecated: Use [NewNSAppleEventManager] instead.
+//
+//go:fix inline
+func NewAppleEventManager() NSAppleEventManager {
+	return NewNSAppleEventManager()
+}
 
 // If an Apple event handler has been registered for the event specified by
 // `eventClass` and `eventID`, removes it.

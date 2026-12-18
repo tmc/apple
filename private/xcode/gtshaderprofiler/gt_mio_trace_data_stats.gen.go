@@ -97,6 +97,10 @@ func NewGTMioTraceDataStats() GTMioTraceDataStats {
 
 func NewGTMioTraceDataStatsWithTraceData(data objectivec.IObject) GTMioTraceDataStats {
 	instance := getGTMioTraceDataStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceDataStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:"), data)
 	return GTMioTraceDataStatsFromID(rv)
 }

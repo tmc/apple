@@ -258,8 +258,12 @@ func NewNSTableRowView() NSTableRowView {
 	return rv
 }
 
-// Deprecated: use NewNSTableRowView instead.
-var NewTableRowView = NewNSTableRowView
+// Deprecated: Use [NewNSTableRowView] instead.
+//
+//go:fix inline
+func NewTableRowView() NSTableRowView {
+	return NewNSTableRowView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -276,8 +280,12 @@ func NewNSTableRowViewWithCoder(coder foundation.INSCoder) NSTableRowView {
 	return NSTableRowViewFromID(rv)
 }
 
-// Deprecated: use NewNSTableRowViewWithCoder instead.
-var NewTableRowViewWithCoder = NewNSTableRowViewWithCoder
+// Deprecated: Use [NewNSTableRowViewWithCoder] instead.
+//
+//go:fix inline
+func NewTableRowViewWithCoder(coder foundation.INSCoder) NSTableRowView {
+	return NewNSTableRowViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -301,8 +309,12 @@ func NewNSTableRowViewWithFrame(frameRect corefoundation.CGRect) NSTableRowView 
 	return NSTableRowViewFromID(rv)
 }
 
-// Deprecated: use NewNSTableRowViewWithFrame instead.
-var NewTableRowViewWithFrame = NewNSTableRowViewWithFrame
+// Deprecated: Use [NewNSTableRowViewWithFrame] instead.
+//
+//go:fix inline
+func NewTableRowViewWithFrame(frameRect corefoundation.CGRect) NSTableRowView {
+	return NewNSTableRowViewWithFrame(frameRect)
+}
 
 // Draws the background of the row in the rectangle.
 //

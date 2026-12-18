@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -572,7 +573,8 @@ func (_NLTaggerClass NLTaggerClass) AvailableTagSchemesForUnitLanguage(unit NLTo
 //
 // [Natural Language]: https://developer.apple.com/documentation/NaturalLanguage
 func (_NLTaggerClass NLTaggerClass) RequestAssetsForLanguageTagSchemeCompletionHandler(language NLLanguage, tagScheme NLTagScheme, completionHandler NLTaggerAssetsResultErrorHandler) {
-	_block2, _ := NewNLTaggerAssetsResultErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewNLTaggerAssetsResultErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_NLTaggerClass.class), objc.Sel("requestAssetsForLanguage:tagScheme:completionHandler:"), language, tagScheme, _block2)
 }
 
@@ -625,14 +627,22 @@ func (tc NLTaggerClass) RequestAssetsForLanguageTagScheme(ctx context.Context, l
 		val NLTaggerAssetsResult
 		err error
 	}
-	done := make(chan result, 1)
-	tc.RequestAssetsForLanguageTagSchemeCompletionHandler(language, tagScheme, func(val NLTaggerAssetsResult, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(NLTaggerAssetsResult), ctx.Err()
+	tc.RequestAssetsForLanguageTagSchemeCompletionHandler(language, tagScheme, func(val NLTaggerAssetsResult, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NLTaggerAssetsResult), _err
 	}
+	return _res.val, _res.err
 }

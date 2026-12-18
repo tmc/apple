@@ -148,8 +148,12 @@ func NewNSCollectionLayoutDimension() NSCollectionLayoutDimension {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutDimension instead.
-var NewCollectionLayoutDimension = NewNSCollectionLayoutDimension
+// Deprecated: Use [NewNSCollectionLayoutDimension] instead.
+//
+//go:fix inline
+func NewCollectionLayoutDimension() NSCollectionLayoutDimension {
+	return NewNSCollectionLayoutDimension()
+}
 
 // Creates a dimension with an absolute point value.
 //

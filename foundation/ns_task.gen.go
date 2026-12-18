@@ -288,8 +288,12 @@ func NewNSTask() NSTask {
 	return rv
 }
 
-// Deprecated: use NewNSTask instead.
-var NewTask = NewNSTask
+// Deprecated: Use [NewNSTask] instead.
+//
+//go:fix inline
+func NewTask() NSTask {
+	return NewNSTask()
+}
 
 // Runs the process with the current environment.
 //
@@ -298,7 +302,6 @@ func (t NSTask) LaunchAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](t.ID, objc.Sel("launchAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {

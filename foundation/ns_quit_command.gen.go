@@ -111,8 +111,12 @@ func NewNSQuitCommand() NSQuitCommand {
 	return rv
 }
 
-// Deprecated: use NewNSQuitCommand instead.
-var NewQuitCommand = NewNSQuitCommand
+// Deprecated: Use [NewNSQuitCommand] instead.
+//
+//go:fix inline
+func NewQuitCommand() NSQuitCommand {
+	return NewNSQuitCommand()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
 func NewNSQuitCommandWithCoder(inCoder INSCoder) NSQuitCommand {
@@ -121,8 +125,12 @@ func NewNSQuitCommandWithCoder(inCoder INSCoder) NSQuitCommand {
 	return NSQuitCommandFromID(rv)
 }
 
-// Deprecated: use NewNSQuitCommandWithCoder instead.
-var NewQuitCommandWithCoder = NewNSQuitCommandWithCoder
+// Deprecated: Use [NewNSQuitCommandWithCoder] instead.
+//
+//go:fix inline
+func NewQuitCommandWithCoder(inCoder INSCoder) NSQuitCommand {
+	return NewNSQuitCommandWithCoder(inCoder)
+}
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -145,8 +153,12 @@ func NewNSQuitCommandWithCommandDescription(commandDef INSScriptCommandDescripti
 	return NSQuitCommandFromID(rv)
 }
 
-// Deprecated: use NewNSQuitCommandWithCommandDescription instead.
-var NewQuitCommandWithCommandDescription = NewNSQuitCommandWithCommandDescription
+// Deprecated: Use [NewNSQuitCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewQuitCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSQuitCommand {
+	return NewNSQuitCommandWithCommandDescription(commandDef)
+}
 
 // Returns a constant indicating how to deal with closing any modified
 // documents.

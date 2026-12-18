@@ -186,7 +186,6 @@ func (t VNTrackingRequest) SupportedNumberOfTrackersAndReturnError() (uint, erro
 	var errorPtr objc.ID
 	rv := objc.Send[uint](t.ID, objc.Sel("supportedNumberOfTrackersAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

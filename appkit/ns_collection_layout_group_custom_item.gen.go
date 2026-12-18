@@ -122,8 +122,12 @@ func NewNSCollectionLayoutGroupCustomItem() NSCollectionLayoutGroupCustomItem {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutGroupCustomItem instead.
-var NewCollectionLayoutGroupCustomItem = NewNSCollectionLayoutGroupCustomItem
+// Deprecated: Use [NewNSCollectionLayoutGroupCustomItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupCustomItem() NSCollectionLayoutGroupCustomItem {
+	return NewNSCollectionLayoutGroupCustomItem()
+}
 
 // Creates a custom item with the specified frame.
 //
@@ -133,8 +137,12 @@ func NewNSCollectionLayoutGroupCustomItemWithFrame(frame corefoundation.CGRect) 
 	return NSCollectionLayoutGroupCustomItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutGroupCustomItemWithFrame instead.
-var NewCollectionLayoutGroupCustomItemWithFrame = NewNSCollectionLayoutGroupCustomItemWithFrame
+// Deprecated: Use [NewNSCollectionLayoutGroupCustomItemWithFrame] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupCustomItemWithFrame(frame corefoundation.CGRect) NSCollectionLayoutGroupCustomItem {
+	return NewNSCollectionLayoutGroupCustomItemWithFrame(frame)
+}
 
 // Creates a custom item with the specified frame and vertical stacking order
 // in relation to other items in the group.
@@ -145,8 +153,12 @@ func NewNSCollectionLayoutGroupCustomItemWithFrameZIndex(frame corefoundation.CG
 	return NSCollectionLayoutGroupCustomItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutGroupCustomItemWithFrameZIndex instead.
-var NewCollectionLayoutGroupCustomItemWithFrameZIndex = NewNSCollectionLayoutGroupCustomItemWithFrameZIndex
+// Deprecated: Use [NewNSCollectionLayoutGroupCustomItemWithFrameZIndex] instead.
+//
+//go:fix inline
+func NewCollectionLayoutGroupCustomItemWithFrameZIndex(frame corefoundation.CGRect, zIndex int) NSCollectionLayoutGroupCustomItem {
+	return NewNSCollectionLayoutGroupCustomItemWithFrameZIndex(frame, zIndex)
+}
 
 // The frame of the custom item.
 //

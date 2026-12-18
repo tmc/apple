@@ -104,12 +104,13 @@ func (o NSNetServiceDelegateObject) NetServiceWillResolve(sender INSNetService) 
 // Clients may try to resolve again upon receiving this error. For example, a
 // DNS rotary may yield different IP addresses on different resolution
 // requests. A common error condition is that no addresses were resolved
-// during the timeout period specified in [NSNetService.ResolveWithTimeout].
+// during the timeout period specified in [resolve(withTimeout:)].
 //
 // See: https://developer.apple.com/documentation/Foundation/NetServiceDelegate/netService(_:didNotResolve:)
 //
 // [errorCode]: https://developer.apple.com/documentation/Foundation/NetService/errorCode-swift.type.property
 // [errorDomain]: https://developer.apple.com/documentation/Foundation/NetService/errorDomain
+// [resolve(withTimeout:)]: https://developer.apple.com/documentation/Foundation/NetService/resolve(withTimeout:)
 func (o NSNetServiceDelegateObject) NetServiceDidNotResolve(sender INSNetService, errorDict INSDictionary) {
 	objc.Send[struct{}](o.ID, objc.Sel("netService:didNotResolve:"), sender, errorDict)
 }
@@ -122,11 +123,13 @@ func (o NSNetServiceDelegateObject) NetServiceDidNotResolve(sender INSNetService
 //
 // The delegate can use the [NSNetService.Addresses] method to retrieve the
 // service’s address. If the delegate needs only one address, it can stop
-// the resolution process using [NSNetService.Stop]. Otherwise, the resolution
-// will continue until the timeout specified in
-// [NSNetService.ResolveWithTimeout] is reached.
+// the resolution process using [stop()]. Otherwise, the resolution will
+// continue until the timeout specified in [resolve(withTimeout:)] is reached.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetServiceDelegate/netServiceDidResolveAddress(_:)
+//
+// [resolve(withTimeout:)]: https://developer.apple.com/documentation/Foundation/NetService/resolve(withTimeout:)
+// [stop()]: https://developer.apple.com/documentation/Foundation/NetService/stop()
 func (o NSNetServiceDelegateObject) NetServiceDidResolveAddress(sender INSNetService) {
 	objc.Send[struct{}](o.ID, objc.Sel("netServiceDidResolveAddress:"), sender)
 }
@@ -143,12 +146,15 @@ func (o NSNetServiceDelegateObject) NetServiceDidUpdateTXTRecordData(sender INSN
 	objc.Send[struct{}](o.ID, objc.Sel("netService:didUpdateTXTRecordData:"), sender, data)
 }
 
-// Informs the delegate that a [NSNetService.Publish] or
-// [NSNetService.ResolveWithTimeout] request was stopped.
+// Informs the delegate that a [publish()] or [resolve(withTimeout:)] request
+// was stopped.
 //
 // sender: The service that stopped.
 //
 // See: https://developer.apple.com/documentation/Foundation/NetServiceDelegate/netServiceDidStop(_:)
+//
+// [publish()]: https://developer.apple.com/documentation/Foundation/NetService/publish()
+// [resolve(withTimeout:)]: https://developer.apple.com/documentation/Foundation/NetService/resolve(withTimeout:)
 func (o NSNetServiceDelegateObject) NetServiceDidStop(sender INSNetService) {
 	objc.Send[struct{}](o.ID, objc.Sel("netServiceDidStop:"), sender)
 }
@@ -205,9 +211,12 @@ type NSNetServiceDelegateConfig struct {
 
 // NewNSNetServiceDelegate creates an Objective-C object implementing the [NSNetServiceDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSNetServiceDelegateObject] satisfies the [NSNetServiceDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -216,188 +225,194 @@ type NSNetServiceDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsnetservicedelegate
 func NewNSNetServiceDelegate(config NSNetServiceDelegateConfig) NSNetServiceDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSNetServiceDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.NetServiceWillPublish != nil {
-		fn := config.NetServiceWillPublish
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("netServiceWillPublish:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceWillPublish:")
-					}
-				}()
-				sender := NSNetServiceFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NetServiceDidPublish != nil {
-		fn := config.NetServiceDidPublish
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("netServiceDidPublish:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceDidPublish:")
-					}
-				}()
-				sender := NSNetServiceFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NetServiceWillResolve != nil {
-		fn := config.NetServiceWillResolve
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("netServiceWillResolve:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceWillResolve:")
-					}
-				}()
-				sender := NSNetServiceFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NetServiceDidResolveAddress != nil {
-		fn := config.NetServiceDidResolveAddress
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("netServiceDidResolveAddress:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceDidResolveAddress:")
-					}
-				}()
-				sender := NSNetServiceFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NetServiceDidUpdateTXTRecordData != nil {
-		fn := config.NetServiceDidUpdateTXTRecordData
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("netService:didUpdateTXTRecordData:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, dataID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSNetServiceDelegate", "netService:didUpdateTXTRecordData:")
-					}
-				}()
-				sender := NSNetServiceFromID(senderID)
-				data := objectivec.ObjectFromID(dataID)
-				fn(sender, data)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NetServiceDidStop != nil {
-		fn := config.NetServiceDidStop
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("netServiceDidStop:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceDidStop:")
-					}
-				}()
-				sender := NSNetServiceFromID(senderID)
-				fn(sender)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.NetServiceDidAcceptConnectionWithInputStreamOutputStream != nil {
-		fn := config.NetServiceDidAcceptConnectionWithInputStreamOutputStream
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("netService:didAcceptConnectionWithInputStream:outputStream:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, inputStreamID objc.ID, outputStreamID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSNetServiceDelegate", "netService:didAcceptConnectionWithInputStream:outputStream:")
-					}
-				}()
-				sender := NSNetServiceFromID(senderID)
-				inputStream := NSInputStreamFromID(inputStreamID)
-				outputStream := NSOutputStreamFromID(outputStreamID)
-				fn(sender, inputStream, outputStream)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSNetServiceDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSNetServiceDelegate.New(&config, []bool{
+		config.NetServiceWillPublish != nil,
+		config.NetServiceDidPublish != nil,
+		config.NetServiceWillResolve != nil,
+		config.NetServiceDidResolveAddress != nil,
+		config.NetServiceDidUpdateTXTRecordData != nil,
+		config.NetServiceDidStop != nil,
+		config.NetServiceDidAcceptConnectionWithInputStreamOutputStream != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSNetServiceDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSNetServiceDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSNetServiceDelegateObjectFromID(instance)
 }
+
+// delegateClassNSNetServiceDelegate holds the Objective-C classes behind
+// [NewNSNetServiceDelegate]. Its methods are shared by every object and find the
+// object's [NSNetServiceDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSNetServiceDelegate = objc.NewDelegateClass("NSNetServiceDelegate",
+	objc.DelegateMethod{
+		Selector: "netServiceWillPublish:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NetServiceWillPublish == nil {
+				return
+			}
+			fn := _delegateConfig.NetServiceWillPublish
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceWillPublish:")
+				}
+			}()
+			sender := NSNetServiceFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "netServiceDidPublish:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NetServiceDidPublish == nil {
+				return
+			}
+			fn := _delegateConfig.NetServiceDidPublish
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceDidPublish:")
+				}
+			}()
+			sender := NSNetServiceFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "netServiceWillResolve:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NetServiceWillResolve == nil {
+				return
+			}
+			fn := _delegateConfig.NetServiceWillResolve
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceWillResolve:")
+				}
+			}()
+			sender := NSNetServiceFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "netServiceDidResolveAddress:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NetServiceDidResolveAddress == nil {
+				return
+			}
+			fn := _delegateConfig.NetServiceDidResolveAddress
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceDidResolveAddress:")
+				}
+			}()
+			sender := NSNetServiceFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "netService:didUpdateTXTRecordData:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, dataID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NetServiceDidUpdateTXTRecordData == nil {
+				return
+			}
+			fn := _delegateConfig.NetServiceDidUpdateTXTRecordData
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSNetServiceDelegate", "netService:didUpdateTXTRecordData:")
+				}
+			}()
+			sender := NSNetServiceFromID(senderID)
+			data := objectivec.ObjectFromID(dataID)
+			fn(sender, data)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "netServiceDidStop:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NetServiceDidStop == nil {
+				return
+			}
+			fn := _delegateConfig.NetServiceDidStop
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSNetServiceDelegate", "netServiceDidStop:")
+				}
+			}()
+			sender := NSNetServiceFromID(senderID)
+			fn(sender)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "netService:didAcceptConnectionWithInputStream:outputStream:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID, inputStreamID objc.ID, outputStreamID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSNetServiceDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.NetServiceDidAcceptConnectionWithInputStreamOutputStream == nil {
+				return
+			}
+			fn := _delegateConfig.NetServiceDidAcceptConnectionWithInputStreamOutputStream
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSNetServiceDelegate", "netService:didAcceptConnectionWithInputStream:outputStream:")
+				}
+			}()
+			sender := NSNetServiceFromID(senderID)
+			inputStream := NSInputStreamFromID(inputStreamID)
+			outputStream := NSOutputStreamFromID(outputStreamID)
+			fn(sender, inputStream, outputStream)
+			_delegateDone = true
+		},
+	},
+)

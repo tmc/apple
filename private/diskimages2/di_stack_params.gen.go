@@ -114,7 +114,6 @@ func NewDIStackParamsWithURLError(url foundation.NSURL) (DIStackParams, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIStackParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -127,7 +126,6 @@ func (d DIStackParams) AppendWithURLIsCacheError(url foundation.NSURL, cache boo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendWithURL:isCache:error:"), url, cache, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -140,7 +138,6 @@ func (d DIStackParams) AppendWithURLIsCacheNumBlocksError(url foundation.NSURL, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("appendWithURL:isCache:numBlocks:error:"), url, cache, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

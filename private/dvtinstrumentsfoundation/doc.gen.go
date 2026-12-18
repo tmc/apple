@@ -4,8 +4,8 @@
 //
 // # Key Types
 //
-//   - [DtGCDAsyncSocket]
 //   - [DTActivityTraceTapConfig]
+//   - [DTAssetProviderService]
 //   - [DTDeviceInfoService]
 //   - [DTGPUService]
 //   - [DTKPKperfConfiguration]

@@ -99,7 +99,6 @@ func NewDICreateRAWParamsWithURLError(url foundation.NSURL) (DICreateRAWParams, 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateRAWParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -117,7 +116,6 @@ func NewDICreateRAWParamsWithURLNumBlocksError(url foundation.NSURL, blocks uint
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:numBlocks:error:"), url, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateRAWParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

@@ -4,9 +4,11 @@ package gamecontroller
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -99,6 +101,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the GameController C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the GameController C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the GameController symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -125,22 +141,25 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _gCExtendedGamepadSnapShotDataV100FromNSData func(snapshotData *GCExtendedGamepadSnapShotDataV100, data *foundation.NSData) bool
+var _gCExtendedGamepadSnapShotDataV100FromNSDataSymbol uintptr
 var _gCExtendedGamepadSnapShotDataV100FromNSDataErr error
 
 // TryGCExtendedGamepadSnapShotDataV100FromNSData is like [GCExtendedGamepadSnapShotDataV100FromNSData] but returns an error
 // instead of panicking if GCExtendedGamepadSnapShotDataV100FromNSData is unavailable at run time.
 func TryGCExtendedGamepadSnapShotDataV100FromNSData(snapshotData *GCExtendedGamepadSnapShotDataV100, data *foundation.NSData) (bool, error) {
-	if _gCExtendedGamepadSnapShotDataV100FromNSData == nil {
+	if _gCExtendedGamepadSnapShotDataV100FromNSDataSymbol == 0 {
 		return false, symbolCallError("GCExtendedGamepadSnapShotDataV100FromNSData", "10.9", _gCExtendedGamepadSnapShotDataV100FromNSDataErr)
 	}
-	return _gCExtendedGamepadSnapShotDataV100FromNSData(snapshotData, data), nil
+	_r1 := appleffi.Call2(_gCExtendedGamepadSnapShotDataV100FromNSDataSymbol, uintptr(unsafe.Pointer(snapshotData)), uintptr(unsafe.Pointer(data)))
+	return byte(_r1) != 0, nil
 }
 
 // GCExtendedGamepadSnapShotDataV100FromNSData copies the recorded data from an extended gamepad snapshot into a readable structure.
 //
 // It panics if GCExtendedGamepadSnapShotDataV100FromNSData is unavailable at run time;
 // use [TryGCExtendedGamepadSnapShotDataV100FromNSData] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [GCExtendedGamepad](<https://developer.apple.com/documentation/GameController/GCExtendedGamepad>) class instead.
 //
@@ -153,22 +172,25 @@ func GCExtendedGamepadSnapShotDataV100FromNSData(snapshotData *GCExtendedGamepad
 	return result
 }
 
-var _gCExtendedGamepadSnapshotDataFromNSData func(snapshotData *GCExtendedGamepadSnapshotData, data *foundation.NSData) bool
+var _gCExtendedGamepadSnapshotDataFromNSDataSymbol uintptr
 var _gCExtendedGamepadSnapshotDataFromNSDataErr error
 
 // TryGCExtendedGamepadSnapshotDataFromNSData is like [GCExtendedGamepadSnapshotDataFromNSData] but returns an error
 // instead of panicking if GCExtendedGamepadSnapshotDataFromNSData is unavailable at run time.
 func TryGCExtendedGamepadSnapshotDataFromNSData(snapshotData *GCExtendedGamepadSnapshotData, data *foundation.NSData) (bool, error) {
-	if _gCExtendedGamepadSnapshotDataFromNSData == nil {
+	if _gCExtendedGamepadSnapshotDataFromNSDataSymbol == 0 {
 		return false, symbolCallError("GCExtendedGamepadSnapshotDataFromNSData", "10.15", _gCExtendedGamepadSnapshotDataFromNSDataErr)
 	}
-	return _gCExtendedGamepadSnapshotDataFromNSData(snapshotData, data), nil
+	_r1 := appleffi.Call2(_gCExtendedGamepadSnapshotDataFromNSDataSymbol, uintptr(unsafe.Pointer(snapshotData)), uintptr(unsafe.Pointer(data)))
+	return byte(_r1) != 0, nil
 }
 
 // GCExtendedGamepadSnapshotDataFromNSData.
 //
 // It panics if GCExtendedGamepadSnapshotDataFromNSData is unavailable at run time;
 // use [TryGCExtendedGamepadSnapshotDataFromNSData] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [withExtendedGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withExtendedGamepad()>) method instead.
 //
@@ -181,22 +203,25 @@ func GCExtendedGamepadSnapshotDataFromNSData(snapshotData *GCExtendedGamepadSnap
 	return result
 }
 
-var _gCGamepadSnapShotDataV100FromNSData func(snapshotData *GCGamepadSnapShotDataV100, data *foundation.NSData) bool
+var _gCGamepadSnapShotDataV100FromNSDataSymbol uintptr
 var _gCGamepadSnapShotDataV100FromNSDataErr error
 
 // TryGCGamepadSnapShotDataV100FromNSData is like [GCGamepadSnapShotDataV100FromNSData] but returns an error
 // instead of panicking if GCGamepadSnapShotDataV100FromNSData is unavailable at run time.
 func TryGCGamepadSnapShotDataV100FromNSData(snapshotData *GCGamepadSnapShotDataV100, data *foundation.NSData) (bool, error) {
-	if _gCGamepadSnapShotDataV100FromNSData == nil {
+	if _gCGamepadSnapShotDataV100FromNSDataSymbol == 0 {
 		return false, symbolCallError("GCGamepadSnapShotDataV100FromNSData", "10.9", _gCGamepadSnapShotDataV100FromNSDataErr)
 	}
-	return _gCGamepadSnapShotDataV100FromNSData(snapshotData, data), nil
+	_r1 := appleffi.Call2(_gCGamepadSnapShotDataV100FromNSDataSymbol, uintptr(unsafe.Pointer(snapshotData)), uintptr(unsafe.Pointer(data)))
+	return byte(_r1) != 0, nil
 }
 
 // GCGamepadSnapShotDataV100FromNSData copies the recorded data from a gamepad snapshot into a readable structure.
 //
 // It panics if GCGamepadSnapShotDataV100FromNSData is unavailable at run time;
 // use [TryGCGamepadSnapShotDataV100FromNSData] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.15. Use GCExtendedGamepad instead
 //
@@ -226,6 +251,8 @@ func TryGCInputArcadeButtonName(row int, column int) (GCInputButtonName, error) 
 // It panics if GCInputArcadeButtonName is unavailable at run time;
 // use [TryGCInputArcadeButtonName] to get an error instead.
 //
+// Introduced in macOS 13.0.
+//
 // See: https://developer.apple.com/documentation/GameController/GCInputArcadeButtonName
 func GCInputArcadeButtonName(row int, column int) GCInputButtonName {
 	result, callErr := TryGCInputArcadeButtonName(row, column)
@@ -251,6 +278,8 @@ func TryGCInputBackLeftButton(position int) (GCInputButtonName, error) {
 //
 // It panics if GCInputBackLeftButton is unavailable at run time;
 // use [TryGCInputBackLeftButton] to get an error instead.
+//
+// Introduced in macOS 14.4.
 //
 // See: https://developer.apple.com/documentation/GameController/GCInputBackLeftButton
 func GCInputBackLeftButton(position int) GCInputButtonName {
@@ -278,6 +307,8 @@ func TryGCInputBackRightButton(position int) (GCInputButtonName, error) {
 // It panics if GCInputBackRightButton is unavailable at run time;
 // use [TryGCInputBackRightButton] to get an error instead.
 //
+// Introduced in macOS 14.4.
+//
 // See: https://developer.apple.com/documentation/GameController/GCInputBackRightButton
 func GCInputBackRightButton(position int) GCInputButtonName {
 	result, callErr := TryGCInputBackRightButton(position)
@@ -287,22 +318,25 @@ func GCInputBackRightButton(position int) GCInputButtonName {
 	return result
 }
 
-var _gCMicroGamepadSnapShotDataV100FromNSData func(snapshotData *GCMicroGamepadSnapShotDataV100, data *foundation.NSData) bool
+var _gCMicroGamepadSnapShotDataV100FromNSDataSymbol uintptr
 var _gCMicroGamepadSnapShotDataV100FromNSDataErr error
 
 // TryGCMicroGamepadSnapShotDataV100FromNSData is like [GCMicroGamepadSnapShotDataV100FromNSData] but returns an error
 // instead of panicking if GCMicroGamepadSnapShotDataV100FromNSData is unavailable at run time.
 func TryGCMicroGamepadSnapShotDataV100FromNSData(snapshotData *GCMicroGamepadSnapShotDataV100, data *foundation.NSData) (bool, error) {
-	if _gCMicroGamepadSnapShotDataV100FromNSData == nil {
+	if _gCMicroGamepadSnapShotDataV100FromNSDataSymbol == 0 {
 		return false, symbolCallError("GCMicroGamepadSnapShotDataV100FromNSData", "10.11", _gCMicroGamepadSnapShotDataV100FromNSDataErr)
 	}
-	return _gCMicroGamepadSnapShotDataV100FromNSData(snapshotData, data), nil
+	_r1 := appleffi.Call2(_gCMicroGamepadSnapShotDataV100FromNSDataSymbol, uintptr(unsafe.Pointer(snapshotData)), uintptr(unsafe.Pointer(data)))
+	return byte(_r1) != 0, nil
 }
 
 // GCMicroGamepadSnapShotDataV100FromNSData copies the recorded data from a micro gamepad snapshot into a readable structure.
 //
 // It panics if GCMicroGamepadSnapShotDataV100FromNSData is unavailable at run time;
 // use [TryGCMicroGamepadSnapShotDataV100FromNSData] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [withMicroGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withMicroGamepad()>) method instead.
 //
@@ -315,22 +349,25 @@ func GCMicroGamepadSnapShotDataV100FromNSData(snapshotData *GCMicroGamepadSnapSh
 	return result
 }
 
-var _gCMicroGamepadSnapshotDataFromNSData func(snapshotData *GCMicroGamepadSnapshotData, data *foundation.NSData) bool
+var _gCMicroGamepadSnapshotDataFromNSDataSymbol uintptr
 var _gCMicroGamepadSnapshotDataFromNSDataErr error
 
 // TryGCMicroGamepadSnapshotDataFromNSData is like [GCMicroGamepadSnapshotDataFromNSData] but returns an error
 // instead of panicking if GCMicroGamepadSnapshotDataFromNSData is unavailable at run time.
 func TryGCMicroGamepadSnapshotDataFromNSData(snapshotData *GCMicroGamepadSnapshotData, data *foundation.NSData) (bool, error) {
-	if _gCMicroGamepadSnapshotDataFromNSData == nil {
+	if _gCMicroGamepadSnapshotDataFromNSDataSymbol == 0 {
 		return false, symbolCallError("GCMicroGamepadSnapshotDataFromNSData", "10.15", _gCMicroGamepadSnapshotDataFromNSDataErr)
 	}
-	return _gCMicroGamepadSnapshotDataFromNSData(snapshotData, data), nil
+	_r1 := appleffi.Call2(_gCMicroGamepadSnapshotDataFromNSDataSymbol, uintptr(unsafe.Pointer(snapshotData)), uintptr(unsafe.Pointer(data)))
+	return byte(_r1) != 0, nil
 }
 
 // GCMicroGamepadSnapshotDataFromNSData.
 //
 // It panics if GCMicroGamepadSnapshotDataFromNSData is unavailable at run time;
 // use [TryGCMicroGamepadSnapshotDataFromNSData] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [withMicroGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withMicroGamepad()>) method instead.
 //
@@ -343,22 +380,25 @@ func GCMicroGamepadSnapshotDataFromNSData(snapshotData *GCMicroGamepadSnapshotDa
 	return result
 }
 
-var _nSDataFromGCExtendedGamepadSnapShotDataV100 func(snapshotData *GCExtendedGamepadSnapShotDataV100) *foundation.NSData
+var _nSDataFromGCExtendedGamepadSnapShotDataV100Symbol uintptr
 var _nSDataFromGCExtendedGamepadSnapShotDataV100Err error
 
 // TryNSDataFromGCExtendedGamepadSnapShotDataV100 is like [NSDataFromGCExtendedGamepadSnapShotDataV100] but returns an error
 // instead of panicking if NSDataFromGCExtendedGamepadSnapShotDataV100 is unavailable at run time.
 func TryNSDataFromGCExtendedGamepadSnapShotDataV100(snapshotData *GCExtendedGamepadSnapShotDataV100) (*foundation.NSData, error) {
-	if _nSDataFromGCExtendedGamepadSnapShotDataV100 == nil {
+	if _nSDataFromGCExtendedGamepadSnapShotDataV100Symbol == 0 {
 		return nil, symbolCallError("NSDataFromGCExtendedGamepadSnapShotDataV100", "10.9", _nSDataFromGCExtendedGamepadSnapShotDataV100Err)
 	}
-	return _nSDataFromGCExtendedGamepadSnapShotDataV100(snapshotData), nil
+	_r1 := appleffi.Call1(_nSDataFromGCExtendedGamepadSnapShotDataV100Symbol, uintptr(unsafe.Pointer(snapshotData)))
+	return *(*(*foundation.NSData))(unsafe.Pointer(&_r1)), nil
 }
 
 // NSDataFromGCExtendedGamepadSnapShotDataV100 encapsulates the controller data from an extended gamepad structure into a data object.
 //
 // It panics if NSDataFromGCExtendedGamepadSnapShotDataV100 is unavailable at run time;
 // use [TryNSDataFromGCExtendedGamepadSnapShotDataV100] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [withExtendedGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withExtendedGamepad()>) method instead.
 //
@@ -371,22 +411,25 @@ func NSDataFromGCExtendedGamepadSnapShotDataV100(snapshotData *GCExtendedGamepad
 	return result
 }
 
-var _nSDataFromGCExtendedGamepadSnapshotData func(snapshotData *GCExtendedGamepadSnapshotData) *foundation.NSData
+var _nSDataFromGCExtendedGamepadSnapshotDataSymbol uintptr
 var _nSDataFromGCExtendedGamepadSnapshotDataErr error
 
 // TryNSDataFromGCExtendedGamepadSnapshotData is like [NSDataFromGCExtendedGamepadSnapshotData] but returns an error
 // instead of panicking if NSDataFromGCExtendedGamepadSnapshotData is unavailable at run time.
 func TryNSDataFromGCExtendedGamepadSnapshotData(snapshotData *GCExtendedGamepadSnapshotData) (*foundation.NSData, error) {
-	if _nSDataFromGCExtendedGamepadSnapshotData == nil {
+	if _nSDataFromGCExtendedGamepadSnapshotDataSymbol == 0 {
 		return nil, symbolCallError("NSDataFromGCExtendedGamepadSnapshotData", "10.15", _nSDataFromGCExtendedGamepadSnapshotDataErr)
 	}
-	return _nSDataFromGCExtendedGamepadSnapshotData(snapshotData), nil
+	_r1 := appleffi.Call1(_nSDataFromGCExtendedGamepadSnapshotDataSymbol, uintptr(unsafe.Pointer(snapshotData)))
+	return *(*(*foundation.NSData))(unsafe.Pointer(&_r1)), nil
 }
 
 // NSDataFromGCExtendedGamepadSnapshotData.
 //
 // It panics if NSDataFromGCExtendedGamepadSnapshotData is unavailable at run time;
 // use [TryNSDataFromGCExtendedGamepadSnapshotData] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [withExtendedGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withExtendedGamepad()>) method instead.
 //
@@ -399,22 +442,25 @@ func NSDataFromGCExtendedGamepadSnapshotData(snapshotData *GCExtendedGamepadSnap
 	return result
 }
 
-var _nSDataFromGCGamepadSnapShotDataV100 func(snapshotData *GCGamepadSnapShotDataV100) *foundation.NSData
+var _nSDataFromGCGamepadSnapShotDataV100Symbol uintptr
 var _nSDataFromGCGamepadSnapShotDataV100Err error
 
 // TryNSDataFromGCGamepadSnapShotDataV100 is like [NSDataFromGCGamepadSnapShotDataV100] but returns an error
 // instead of panicking if NSDataFromGCGamepadSnapShotDataV100 is unavailable at run time.
 func TryNSDataFromGCGamepadSnapShotDataV100(snapshotData *GCGamepadSnapShotDataV100) (*foundation.NSData, error) {
-	if _nSDataFromGCGamepadSnapShotDataV100 == nil {
+	if _nSDataFromGCGamepadSnapShotDataV100Symbol == 0 {
 		return nil, symbolCallError("NSDataFromGCGamepadSnapShotDataV100", "10.9", _nSDataFromGCGamepadSnapShotDataV100Err)
 	}
-	return _nSDataFromGCGamepadSnapShotDataV100(snapshotData), nil
+	_r1 := appleffi.Call1(_nSDataFromGCGamepadSnapShotDataV100Symbol, uintptr(unsafe.Pointer(snapshotData)))
+	return *(*(*foundation.NSData))(unsafe.Pointer(&_r1)), nil
 }
 
 // NSDataFromGCGamepadSnapShotDataV100 encapsulates the controller data from a gamepad structure into a data object.
 //
 // It panics if NSDataFromGCGamepadSnapShotDataV100 is unavailable at run time;
 // use [TryNSDataFromGCGamepadSnapShotDataV100] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [GCExtendedGamepad](<https://developer.apple.com/documentation/GameController/GCExtendedGamepad>) class instead.
 //
@@ -427,22 +473,25 @@ func NSDataFromGCGamepadSnapShotDataV100(snapshotData *GCGamepadSnapShotDataV100
 	return result
 }
 
-var _nSDataFromGCMicroGamepadSnapShotDataV100 func(snapshotData *GCMicroGamepadSnapShotDataV100) *foundation.NSData
+var _nSDataFromGCMicroGamepadSnapShotDataV100Symbol uintptr
 var _nSDataFromGCMicroGamepadSnapShotDataV100Err error
 
 // TryNSDataFromGCMicroGamepadSnapShotDataV100 is like [NSDataFromGCMicroGamepadSnapShotDataV100] but returns an error
 // instead of panicking if NSDataFromGCMicroGamepadSnapShotDataV100 is unavailable at run time.
 func TryNSDataFromGCMicroGamepadSnapShotDataV100(snapshotData *GCMicroGamepadSnapShotDataV100) (*foundation.NSData, error) {
-	if _nSDataFromGCMicroGamepadSnapShotDataV100 == nil {
+	if _nSDataFromGCMicroGamepadSnapShotDataV100Symbol == 0 {
 		return nil, symbolCallError("NSDataFromGCMicroGamepadSnapShotDataV100", "10.11", _nSDataFromGCMicroGamepadSnapShotDataV100Err)
 	}
-	return _nSDataFromGCMicroGamepadSnapShotDataV100(snapshotData), nil
+	_r1 := appleffi.Call1(_nSDataFromGCMicroGamepadSnapShotDataV100Symbol, uintptr(unsafe.Pointer(snapshotData)))
+	return *(*(*foundation.NSData))(unsafe.Pointer(&_r1)), nil
 }
 
 // NSDataFromGCMicroGamepadSnapShotDataV100 encapsulates the controller data from a micro gamepad structure into a data object.
 //
 // It panics if NSDataFromGCMicroGamepadSnapShotDataV100 is unavailable at run time;
 // use [TryNSDataFromGCMicroGamepadSnapShotDataV100] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [withMicroGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withMicroGamepad()>) method instead.
 //
@@ -455,22 +504,25 @@ func NSDataFromGCMicroGamepadSnapShotDataV100(snapshotData *GCMicroGamepadSnapSh
 	return result
 }
 
-var _nSDataFromGCMicroGamepadSnapshotData func(snapshotData *GCMicroGamepadSnapshotData) *foundation.NSData
+var _nSDataFromGCMicroGamepadSnapshotDataSymbol uintptr
 var _nSDataFromGCMicroGamepadSnapshotDataErr error
 
 // TryNSDataFromGCMicroGamepadSnapshotData is like [NSDataFromGCMicroGamepadSnapshotData] but returns an error
 // instead of panicking if NSDataFromGCMicroGamepadSnapshotData is unavailable at run time.
 func TryNSDataFromGCMicroGamepadSnapshotData(snapshotData *GCMicroGamepadSnapshotData) (*foundation.NSData, error) {
-	if _nSDataFromGCMicroGamepadSnapshotData == nil {
+	if _nSDataFromGCMicroGamepadSnapshotDataSymbol == 0 {
 		return nil, symbolCallError("NSDataFromGCMicroGamepadSnapshotData", "10.15", _nSDataFromGCMicroGamepadSnapshotDataErr)
 	}
-	return _nSDataFromGCMicroGamepadSnapshotData(snapshotData), nil
+	_r1 := appleffi.Call1(_nSDataFromGCMicroGamepadSnapshotDataSymbol, uintptr(unsafe.Pointer(snapshotData)))
+	return *(*(*foundation.NSData))(unsafe.Pointer(&_r1)), nil
 }
 
 // NSDataFromGCMicroGamepadSnapshotData.
 //
 // It panics if NSDataFromGCMicroGamepadSnapshotData is unavailable at run time;
 // use [TryNSDataFromGCMicroGamepadSnapshotData] to get an error instead.
+//
+// Introduced in macOS 10.15.
 //
 // Deprecated: Deprecated since macOS 10.15. Use the [withMicroGamepad()](<https://developer.apple.com/documentation/GameController/GCController/withMicroGamepad()>) method instead.
 //
@@ -483,48 +535,21 @@ func NSDataFromGCMicroGamepadSnapshotData(snapshotData *GCMicroGamepadSnapshotDa
 	return result
 }
 
-var _nSStringFromGCPoint2 func(point GCPoint2) *foundation.NSString
-var _nSStringFromGCPoint2Err error
-
-// TryNSStringFromGCPoint2 is like [NSStringFromGCPoint2] but returns an error
-// instead of panicking if NSStringFromGCPoint2 is unavailable at run time.
-func TryNSStringFromGCPoint2(point GCPoint2) (*foundation.NSString, error) {
-	if _nSStringFromGCPoint2 == nil {
-		return nil, symbolCallError("NSStringFromGCPoint2", "14.3", _nSStringFromGCPoint2Err)
-	}
-	return _nSStringFromGCPoint2(point), nil
-}
-
-// NSStringFromGCPoint2 returns a string representation of a point.
-//
-// It panics if NSStringFromGCPoint2 is unavailable at run time;
-// use [TryNSStringFromGCPoint2] to get an error instead.
-//
-// See: https://developer.apple.com/documentation/GameController/NSStringFromGCPoint2(_:)
-func NSStringFromGCPoint2(point GCPoint2) *foundation.NSString {
-	result, callErr := TryNSStringFromGCPoint2(point)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_gCExtendedGamepadSnapShotDataV100FromNSData, &_gCExtendedGamepadSnapShotDataV100FromNSDataErr, frameworkHandle, "GCExtendedGamepadSnapShotDataV100FromNSData", "10.9")
-	registerFunc(&_gCExtendedGamepadSnapshotDataFromNSData, &_gCExtendedGamepadSnapshotDataFromNSDataErr, frameworkHandle, "GCExtendedGamepadSnapshotDataFromNSData", "10.15")
-	registerFunc(&_gCGamepadSnapShotDataV100FromNSData, &_gCGamepadSnapShotDataV100FromNSDataErr, frameworkHandle, "GCGamepadSnapShotDataV100FromNSData", "10.9")
+	registerSymbol(&_gCExtendedGamepadSnapShotDataV100FromNSDataSymbol, &_gCExtendedGamepadSnapShotDataV100FromNSDataErr, frameworkHandle, "GCExtendedGamepadSnapShotDataV100FromNSData", "10.9")
+	registerSymbol(&_gCExtendedGamepadSnapshotDataFromNSDataSymbol, &_gCExtendedGamepadSnapshotDataFromNSDataErr, frameworkHandle, "GCExtendedGamepadSnapshotDataFromNSData", "10.15")
+	registerSymbol(&_gCGamepadSnapShotDataV100FromNSDataSymbol, &_gCGamepadSnapShotDataV100FromNSDataErr, frameworkHandle, "GCGamepadSnapShotDataV100FromNSData", "10.9")
 	registerFunc(&_gCInputArcadeButtonName, &_gCInputArcadeButtonNameErr, frameworkHandle, "GCInputArcadeButtonName", "13.0")
 	registerFunc(&_gCInputBackLeftButton, &_gCInputBackLeftButtonErr, frameworkHandle, "GCInputBackLeftButton", "14.4")
 	registerFunc(&_gCInputBackRightButton, &_gCInputBackRightButtonErr, frameworkHandle, "GCInputBackRightButton", "14.4")
-	registerFunc(&_gCMicroGamepadSnapShotDataV100FromNSData, &_gCMicroGamepadSnapShotDataV100FromNSDataErr, frameworkHandle, "GCMicroGamepadSnapShotDataV100FromNSData", "10.11")
-	registerFunc(&_gCMicroGamepadSnapshotDataFromNSData, &_gCMicroGamepadSnapshotDataFromNSDataErr, frameworkHandle, "GCMicroGamepadSnapshotDataFromNSData", "10.15")
-	registerFunc(&_nSDataFromGCExtendedGamepadSnapShotDataV100, &_nSDataFromGCExtendedGamepadSnapShotDataV100Err, frameworkHandle, "NSDataFromGCExtendedGamepadSnapShotDataV100", "10.9")
-	registerFunc(&_nSDataFromGCExtendedGamepadSnapshotData, &_nSDataFromGCExtendedGamepadSnapshotDataErr, frameworkHandle, "NSDataFromGCExtendedGamepadSnapshotData", "10.15")
-	registerFunc(&_nSDataFromGCGamepadSnapShotDataV100, &_nSDataFromGCGamepadSnapShotDataV100Err, frameworkHandle, "NSDataFromGCGamepadSnapShotDataV100", "10.9")
-	registerFunc(&_nSDataFromGCMicroGamepadSnapShotDataV100, &_nSDataFromGCMicroGamepadSnapShotDataV100Err, frameworkHandle, "NSDataFromGCMicroGamepadSnapShotDataV100", "10.11")
-	registerFunc(&_nSDataFromGCMicroGamepadSnapshotData, &_nSDataFromGCMicroGamepadSnapshotDataErr, frameworkHandle, "NSDataFromGCMicroGamepadSnapshotData", "10.15")
-	registerFunc(&_nSStringFromGCPoint2, &_nSStringFromGCPoint2Err, frameworkHandle, "NSStringFromGCPoint2", "14.3")
+	registerSymbol(&_gCMicroGamepadSnapShotDataV100FromNSDataSymbol, &_gCMicroGamepadSnapShotDataV100FromNSDataErr, frameworkHandle, "GCMicroGamepadSnapShotDataV100FromNSData", "10.11")
+	registerSymbol(&_gCMicroGamepadSnapshotDataFromNSDataSymbol, &_gCMicroGamepadSnapshotDataFromNSDataErr, frameworkHandle, "GCMicroGamepadSnapshotDataFromNSData", "10.15")
+	registerSymbol(&_nSDataFromGCExtendedGamepadSnapShotDataV100Symbol, &_nSDataFromGCExtendedGamepadSnapShotDataV100Err, frameworkHandle, "NSDataFromGCExtendedGamepadSnapShotDataV100", "10.9")
+	registerSymbol(&_nSDataFromGCExtendedGamepadSnapshotDataSymbol, &_nSDataFromGCExtendedGamepadSnapshotDataErr, frameworkHandle, "NSDataFromGCExtendedGamepadSnapshotData", "10.15")
+	registerSymbol(&_nSDataFromGCGamepadSnapShotDataV100Symbol, &_nSDataFromGCGamepadSnapShotDataV100Err, frameworkHandle, "NSDataFromGCGamepadSnapShotDataV100", "10.9")
+	registerSymbol(&_nSDataFromGCMicroGamepadSnapShotDataV100Symbol, &_nSDataFromGCMicroGamepadSnapShotDataV100Err, frameworkHandle, "NSDataFromGCMicroGamepadSnapShotDataV100", "10.11")
+	registerSymbol(&_nSDataFromGCMicroGamepadSnapshotDataSymbol, &_nSDataFromGCMicroGamepadSnapshotDataErr, frameworkHandle, "NSDataFromGCMicroGamepadSnapshotData", "10.15")
 }

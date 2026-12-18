@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -285,8 +286,12 @@ func NewNSAlert() NSAlert {
 	return rv
 }
 
-// Deprecated: use NewNSAlert instead.
-var NewAlert = NewNSAlert
+// Deprecated: Use [NewNSAlert] instead.
+//
+//go:fix inline
+func NewAlert() NSAlert {
+	return NewNSAlert()
+}
 
 // Returns an alert initialized from information in an error object.
 //
@@ -309,8 +314,12 @@ func NewNSAlertWithError(error_ foundation.NSError) NSAlert {
 	return NSAlertFromID(rv)
 }
 
-// Deprecated: use NewNSAlertWithError instead.
-var NewAlertWithError = NewNSAlertWithError
+// Deprecated: Use [NewNSAlertWithError] instead.
+//
+//go:fix inline
+func NewAlertWithError(error_ foundation.NSError) NSAlert {
+	return NewNSAlertWithError(error_)
+}
 
 // Specifies that the alert must do immediate layout instead of lazily just
 // before display.
@@ -341,7 +350,7 @@ func (a NSAlert) Layout() {
 // You can create the alert either through the standard allocation and
 // initialization procedure or, if necessary in your app, by using the
 // deprecated compatibility method
-// [NSAlertClass.AlertWithMessageTextDefaultButtonAlternateButtonOtherButtonInformativeTextWithFormat].
+// [alertWithMessageText:defaultButton:alternateButton:otherButton:informativeTextWithFormat:].
 //
 // # Special Considerations
 //
@@ -358,6 +367,7 @@ func (a NSAlert) Layout() {
 //
 // [alertFirstButtonReturn]: https://developer.apple.com/documentation/AppKit/NSApplication/ModalResponse/alertFirstButtonReturn
 // [alertSecondButtonReturn]: https://developer.apple.com/documentation/AppKit/NSApplication/ModalResponse/alertSecondButtonReturn
+// [alertWithMessageText:defaultButton:alternateButton:otherButton:informativeTextWithFormat:]: https://developer.apple.com/documentation/AppKit/NSAlert/alertWithMessageText:defaultButton:alternateButton:otherButton:informativeTextWithFormat:
 func (a NSAlert) RunModal() NSModalResponse {
 	rv := objc.Send[NSModalResponse](a.ID, objc.Sel("runModal"))
 	return NSModalResponse(rv)
@@ -667,14 +677,17 @@ func (a NSAlert) Window() INSWindow {
 // BeginSheetModalForWindow is a synchronous wrapper around [NSAlert.BeginSheetModalForWindowCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a NSAlert) BeginSheetModalForWindow(ctx context.Context, sheetWindow INSWindow) (NSModalResponse, error) {
-	done := make(chan NSModalResponse, 1)
-	a.BeginSheetModalForWindowCompletionHandler(sheetWindow, func(val NSModalResponse) {
-		done <- val
+	done := objcresult.New(func(r *NSModalResponse) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(NSModalResponse), ctx.Err()
+	a.BeginSheetModalForWindowCompletionHandler(sheetWindow, func(val NSModalResponse) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NSModalResponse), _err
 	}
+	return *_res, nil
 }

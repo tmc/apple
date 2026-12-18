@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -121,7 +122,6 @@ func (c CLPCReportingStatSelection) DeselectStatError(stat uint64) (bool, error)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("deselectStat:error:"), stat, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -134,7 +134,6 @@ func (c CLPCReportingStatSelection) DeselectStatsOfSchemaError(schema uint64) (b
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("deselectStatsOfSchema:error:"), schema, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -144,14 +143,14 @@ func (c CLPCReportingStatSelection) DeselectStatsOfSchemaError(schema uint64) (b
 
 }
 func (c CLPCReportingStatSelection) Enumerate(enumerate VoidHandler) {
-	_block0, _ := NewVoidBlock(enumerate)
+	_block0, _cleanup0 := NewVoidBlock(enumerate)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enumerate:"), _block0)
 }
 func (c CLPCReportingStatSelection) IsSelectedError(selected uint64) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("isSelected:error:"), selected, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -164,7 +163,6 @@ func (c CLPCReportingStatSelection) SelectStatError(stat uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("selectStat:error:"), stat, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -177,7 +175,6 @@ func (c CLPCReportingStatSelection) SelectStatsOfSchemaError(schema uint64) (boo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("selectStatsOfSchema:error:"), schema, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -190,14 +187,10 @@ func (c CLPCReportingStatSelection) SelectStatsOfSchemaError(schema uint64) (boo
 // EnumerateSync is a synchronous wrapper around [CLPCReportingStatSelection.Enumerate].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CLPCReportingStatSelection) EnumerateSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.Enumerate(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

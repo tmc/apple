@@ -65,9 +65,9 @@ func (uc URLSessionTaskClass) Alloc() URLSessionTask {
 // [NSURLSessionDownloadTask] instances. Download tasks download a resource
 // directly to a file on disk. Download tasks are supported in any type of
 // session. - Use [NSURLSession]’s [NSURLSession.StreamTaskWithHostNamePort]
-// or [NSURLSession.StreamTaskWithNetService] to create
-// [NSURLSessionStreamTask] instances. Stream tasks establish a TCP/IP
-// connection from a host name and port or a net service object.
+// or [streamTask(with:)] to create [NSURLSessionStreamTask] instances. Stream
+// tasks establish a TCP/IP connection from a host name and port or a net
+// service object.
 //
 // After you create a task, you start it by calling its
 // [NSURLSessionTask.Resume] method. The session then maintains a strong
@@ -121,6 +121,8 @@ func (uc URLSessionTaskClass) Alloc() URLSessionTask {
 //   - [URLSessionTask.SetEarliestBeginDate]
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionTask
+//
+// [streamTask(with:)]: https://developer.apple.com/documentation/Foundation/URLSession/streamTask(with:)
 type URLSessionTask struct {
 	objectivec.Object
 }

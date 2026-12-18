@@ -138,6 +138,7 @@ func (o NSFileProviderEnumeratorObject) EnumerateChangesForObserverFromSyncAncho
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderEnumerator/currentSyncAnchor(completionHandler:)
 func (o NSFileProviderEnumeratorObject) CurrentSyncAnchorWithCompletionHandler(completionHandler DataHandler) {
-	_block0, _ := NewDataBlock(completionHandler)
+	_block0, _cleanup0 := NewDataBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("currentSyncAnchorWithCompletionHandler:"), _block0)
 }

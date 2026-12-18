@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -148,6 +149,10 @@ func NewDvtVMUClassInfoMap() DvtVMUClassInfoMap {
 
 func NewDvtVMUClassInfoMapWithCoder(coder objectivec.IObject) DvtVMUClassInfoMap {
 	instance := getDvtVMUClassInfoMapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfoMap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUClassInfoMapFromID(rv)
 }
@@ -213,7 +218,8 @@ func (d DvtVMUClassInfoMap) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMUClassInfoMap) EnumerateInfosWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateInfosWithBlock:"), _block0)
 }
 func (d DvtVMUClassInfoMap) FieldInfoForIndex(index uint32) objectivec.IObject {
@@ -279,14 +285,10 @@ func (d DvtVMUClassInfoMap) HasClassInfosDerivedFromStackBacktraces() bool {
 // EnumerateInfosWithBlockSync is a synchronous wrapper around [DvtVMUClassInfoMap.EnumerateInfosWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfoMap) EnumerateInfosWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateInfosWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

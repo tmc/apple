@@ -80,7 +80,8 @@ func NSFileProviderIncrementalContentFetchingObjectFromID(id objc.ID) NSFileProv
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderIncrementalContentFetching/fetchContents(for:version:usingExistingContentsAt:existingVersion:request:completionHandler:)
 func (o NSFileProviderIncrementalContentFetchingObject) FetchContentsForItemWithIdentifierVersionUsingExistingContentsAtURLExistingVersionRequestCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, requestedVersion INSFileProviderItemVersion, existingContents foundation.NSURL, existingVersion INSFileProviderItemVersion, request INSFileProviderRequest, completionHandler URLFileProviderItemErrorHandler) foundation.Progress {
-	_block5, _ := NewURLFileProviderItemErrorBlock(completionHandler)
+	_block5, _cleanup5 := NewURLFileProviderItemErrorBlock(completionHandler)
+	defer _cleanup5()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("fetchContentsForItemWithIdentifier:version:usingExistingContentsAtURL:existingVersion:request:completionHandler:"), itemIdentifier, requestedVersion, existingContents, existingVersion, request, _block5)
 	return foundation.NSProgressFromID(rv)
 }

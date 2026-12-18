@@ -154,7 +154,6 @@ func (m MIDIUMPMutableEndpoint) RegisterFunctionBlocksMarkAsStaticError(function
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("registerFunctionBlocks:markAsStatic:error:"), objectivec.IObjectSliceToNSArray(functionBlocks), markAsStatic, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -169,7 +168,6 @@ func (m MIDIUMPMutableEndpoint) SetEnabledError(isEnabled bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setEnabled:error:"), isEnabled, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -184,7 +182,6 @@ func (m MIDIUMPMutableEndpoint) SetNameError(name string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setName:error:"), objc.String(name), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

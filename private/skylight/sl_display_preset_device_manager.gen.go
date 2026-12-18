@@ -142,7 +142,8 @@ func (s SLDisplayPresetDeviceManager) CopyDevices() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SLDisplayPresetDeviceManager) StartWithBlockOnQueue(block VoidHandler, queue objectivec.IObject) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("startWithBlock:onQueue:"), _block0, queue)
 }
 func (s SLDisplayPresetDeviceManager) Stop() {

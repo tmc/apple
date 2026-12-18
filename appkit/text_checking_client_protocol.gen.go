@@ -224,9 +224,9 @@ func (o NSTextCheckingClientObject) UnmarkText() {
 // string constants representing standard attributes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
-func (o NSTextCheckingClientObject) ValidAttributesForMarkedText() foundation.INSArray {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
-	return foundation.NSArrayFromID(rv)
+func (o NSTextCheckingClientObject) ValidAttributesForMarkedText() []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
+	return objc.ConvertSliceToStrings(rv)
 }
 
 // Returns an attributed string derived from the given range in the

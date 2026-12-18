@@ -313,8 +313,12 @@ func NewNSTextStorage() NSTextStorage {
 	return rv
 }
 
-// Deprecated: use NewNSTextStorage instead.
-var NewTextStorage = NewNSTextStorage
+// Deprecated: Use [NewNSTextStorage] instead.
+//
+//go:fix inline
+func NewTextStorage() NSTextStorage {
+	return NewNSTextStorage()
+}
 
 // Initializes an instance with a property list object and a type string.
 //
@@ -348,8 +352,12 @@ func NewNSTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IO
 	return NSTextStorageFromID(rv)
 }
 
-// Deprecated: use NewNSTextStorageWithPasteboardPropertyListOfType instead.
-var NewTextStorageWithPasteboardPropertyListOfType = NewNSTextStorageWithPasteboardPropertyListOfType
+// Deprecated: Use [NewNSTextStorageWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewTextStorageWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSTextStorage {
+	return NewNSTextStorageWithPasteboardPropertyListOfType(propertyList, type_)
+}
 
 // Adds a layout manager to the text storage object’s set of layout
 // managers.
@@ -428,8 +436,7 @@ func (t NSTextStorage) EditedRangeChangeInLength(editedMask NSTextStorageEditAct
 // attributes. After this, it posts an [didProcessEditingNotification] to the
 // default notification center (which results in the delegate receiving a
 // [TextStorageDidProcessEditingRangeChangeInLength] message). Finally, it
-// sends a
-// [NSLayoutManager.TextStorageEditedRangeChangeInLengthInvalidatedRange]
+// sends a [textStorage(_:edited:range:changeInLength:invalidatedRange:)]
 // message to each of the receiver’s layout managers using the argument
 // values provided.
 //
@@ -438,6 +445,7 @@ func (t NSTextStorage) EditedRangeChangeInLength(editedMask NSTextStorageEditAct
 // [beginEditing()]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString/beginEditing()
 // [didProcessEditingNotification]: https://developer.apple.com/documentation/AppKit/NSTextStorage/didProcessEditingNotification
 // [endEditing()]: https://developer.apple.com/documentation/Foundation/NSMutableAttributedString/endEditing()
+// [textStorage(_:edited:range:changeInLength:invalidatedRange:)]: https://developer.apple.com/documentation/AppKit/NSLayoutManager/textStorage(_:edited:range:changeInLength:invalidatedRange:)
 // [willProcessEditingNotification]: https://developer.apple.com/documentation/AppKit/NSTextStorage/willProcessEditingNotification
 func (t NSTextStorage) ProcessEditing() {
 	objc.Send[struct{}](t.ID, objc.Sel("processEditing"))

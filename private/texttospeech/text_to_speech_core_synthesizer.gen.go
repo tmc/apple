@@ -7,8 +7,8 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -71,18 +71,18 @@ func (tc TextToSpeechCoreSynthesizerClass) Alloc() TextToSpeechCoreSynthesizer {
 //   - [TextToSpeechCoreSynthesizer.IsSpeaking]
 //   - [TextToSpeechCoreSynthesizer.OfflineChain]
 //   - [TextToSpeechCoreSynthesizer.SetOfflineChain]
-//   - [TextToSpeechCoreSynthesizer.PauseSpeakingAtCompletionHandler]
+//   - [TextToSpeechCoreSynthesizer.PauseSpeakingAt]
 //   - [TextToSpeechCoreSynthesizer.SetLegacySubstitutions]
-//   - [TextToSpeechCoreSynthesizer.SpeakSynthCompletionHandler]
+//   - [TextToSpeechCoreSynthesizer.SpeakSynth]
 //   - [TextToSpeechCoreSynthesizer.SpeakWithRequestLanguageSynthesizerCompletionHandler]
-//   - [TextToSpeechCoreSynthesizer.StopSpeakingAtCompletionHandler]
+//   - [TextToSpeechCoreSynthesizer.StopSpeakingAt]
 //   - [TextToSpeechCoreSynthesizer.StopWithCompletionHandler]
 //   - [TextToSpeechCoreSynthesizer.VoiceResolver]
 //   - [TextToSpeechCoreSynthesizer.SetVoiceResolver]
 //   - [TextToSpeechCoreSynthesizer.VoiceWithIdentifierCompletionHandler]
 //   - [TextToSpeechCoreSynthesizer.VoiceWithLocaleCompletionHandler]
-//   - [TextToSpeechCoreSynthesizer.WriteToBufferCallbackSynthCompletionHandler]
-//   - [TextToSpeechCoreSynthesizer.WriteToBufferCallbackToMarkerCallbackSynthCompletionHandler]
+//   - [TextToSpeechCoreSynthesizer.WriteToBufferCallbackSynth]
+//   - [TextToSpeechCoreSynthesizer.WriteToBufferCallbackToMarkerCallbackSynth]
 //   - [TextToSpeechCoreSynthesizer.WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler]
 type TextToSpeechCoreSynthesizer struct {
 	objectivec.Object
@@ -123,26 +123,26 @@ var _ ITextToSpeechCoreSynthesizer = TextToSpeechCoreSynthesizer{}
 //   - [ITextToSpeechCoreSynthesizer.IsSpeaking]
 //   - [ITextToSpeechCoreSynthesizer.OfflineChain]
 //   - [ITextToSpeechCoreSynthesizer.SetOfflineChain]
-//   - [ITextToSpeechCoreSynthesizer.PauseSpeakingAtCompletionHandler]
+//   - [ITextToSpeechCoreSynthesizer.PauseSpeakingAt]
 //   - [ITextToSpeechCoreSynthesizer.SetLegacySubstitutions]
-//   - [ITextToSpeechCoreSynthesizer.SpeakSynthCompletionHandler]
+//   - [ITextToSpeechCoreSynthesizer.SpeakSynth]
 //   - [ITextToSpeechCoreSynthesizer.SpeakWithRequestLanguageSynthesizerCompletionHandler]
-//   - [ITextToSpeechCoreSynthesizer.StopSpeakingAtCompletionHandler]
+//   - [ITextToSpeechCoreSynthesizer.StopSpeakingAt]
 //   - [ITextToSpeechCoreSynthesizer.StopWithCompletionHandler]
 //   - [ITextToSpeechCoreSynthesizer.VoiceResolver]
 //   - [ITextToSpeechCoreSynthesizer.SetVoiceResolver]
 //   - [ITextToSpeechCoreSynthesizer.VoiceWithIdentifierCompletionHandler]
 //   - [ITextToSpeechCoreSynthesizer.VoiceWithLocaleCompletionHandler]
-//   - [ITextToSpeechCoreSynthesizer.WriteToBufferCallbackSynthCompletionHandler]
-//   - [ITextToSpeechCoreSynthesizer.WriteToBufferCallbackToMarkerCallbackSynthCompletionHandler]
+//   - [ITextToSpeechCoreSynthesizer.WriteToBufferCallbackSynth]
+//   - [ITextToSpeechCoreSynthesizer.WriteToBufferCallbackToMarkerCallbackSynth]
 //   - [ITextToSpeechCoreSynthesizer.WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler]
 type ITextToSpeechCoreSynthesizer interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	_audioQueue() ITTSWrappedAudioQueue
-	Set_audioQueue(value ITTSWrappedAudioQueue)
+	_audioQueue() unsafe.Pointer
+	Set_audioQueue(value unsafe.Pointer)
 	_bundleIdentifier() string
 	Set_bundleIdentifier(value string)
 	_effects() foundation.INSArray
@@ -151,8 +151,8 @@ type ITextToSpeechCoreSynthesizer interface {
 	Set_voiceResolver(value unsafe.Pointer)
 	AudioDevice() uint32
 	SetAudioDevice(value uint32)
-	AudioQueue() ITTSWrappedAudioQueue
-	SetAudioQueue(value ITTSWrappedAudioQueue)
+	AudioQueue() unsafe.Pointer
+	SetAudioQueue(value unsafe.Pointer)
 	AudioQueueFlags() uint32
 	SetAudioQueueFlags(value uint32)
 	BundleIdentifier() string
@@ -164,18 +164,18 @@ type ITextToSpeechCoreSynthesizer interface {
 	IsSpeaking() bool
 	OfflineChain() foundation.INSArray
 	SetOfflineChain(value foundation.INSArray)
-	PauseSpeakingAtCompletionHandler(at int64, handler ErrorHandler)
+	PauseSpeakingAt(at int64) bool
 	SetLegacySubstitutions(substitutions objectivec.IObject)
-	SpeakSynthCompletionHandler(speak avfaudio.AVSpeechUtterance, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler)
+	SpeakSynth(speak objectivec.IObject, synth objectivec.IObject)
 	SpeakWithRequestLanguageSynthesizerCompletionHandler(request objectivec.IObject, language objectivec.IObject, synthesizer objectivec.IObject, handler ErrorHandler)
-	StopSpeakingAtCompletionHandler(at int64, handler ErrorHandler)
+	StopSpeakingAt(at int64) bool
 	StopWithCompletionHandler(handler ErrorHandler)
 	VoiceResolver() unsafe.Pointer
 	SetVoiceResolver(value unsafe.Pointer)
 	VoiceWithIdentifierCompletionHandler(identifier string, handler ErrorHandler)
 	VoiceWithLocaleCompletionHandler(locale foundation.NSLocale, handler ErrorHandler)
-	WriteToBufferCallbackSynthCompletionHandler(write avfaudio.AVSpeechUtterance, callback ErrorHandler, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler)
-	WriteToBufferCallbackToMarkerCallbackSynthCompletionHandler(write avfaudio.AVSpeechUtterance, callback ErrorHandler, callback2 ErrorHandler, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler)
+	WriteToBufferCallbackSynth(write objectivec.IObject, callback VoidHandler, synth objectivec.IObject)
+	WriteToBufferCallbackToMarkerCallbackSynth(write objectivec.IObject, callback VoidHandler, callback2 VoidHandler, synth objectivec.IObject)
 	WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler(phrase string, file foundation.NSURL, settings foundation.INSDictionary, handler ErrorHandler)
 }
 
@@ -202,58 +202,63 @@ func (t TextToSpeechCoreSynthesizer) ContinueSpeaking() bool {
 	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("continueSpeaking"))
 	return rv
 }
-func (t TextToSpeechCoreSynthesizer) PauseSpeakingAtCompletionHandler(at int64, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("pauseSpeakingAt:completionHandler:"), at, _block1)
+func (t TextToSpeechCoreSynthesizer) PauseSpeakingAt(at int64) bool {
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("pauseSpeakingAt:"), at)
+	return rv
 }
 func (t TextToSpeechCoreSynthesizer) SetLegacySubstitutions(substitutions objectivec.IObject) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setLegacySubstitutions:"), substitutions)
 }
-func (t TextToSpeechCoreSynthesizer) SpeakSynthCompletionHandler(speak avfaudio.AVSpeechUtterance, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speak:synth:completionHandler:"), speak, synth, _block2)
+func (t TextToSpeechCoreSynthesizer) SpeakSynth(speak objectivec.IObject, synth objectivec.IObject) {
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speak:synth:"), speak, synth)
 }
 func (t TextToSpeechCoreSynthesizer) SpeakWithRequestLanguageSynthesizerCompletionHandler(request objectivec.IObject, language objectivec.IObject, synthesizer objectivec.IObject, handler ErrorHandler) {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("speakWithRequest:language:synthesizer:completionHandler:"), request, language, synthesizer, _block3)
 }
-func (t TextToSpeechCoreSynthesizer) StopSpeakingAtCompletionHandler(at int64, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stopSpeakingAt:completionHandler:"), at, _block1)
+func (t TextToSpeechCoreSynthesizer) StopSpeakingAt(at int64) bool {
+	rv := objc.SendIfResponds[bool](t.ID, objc.Sel("stopSpeakingAt:"), at)
+	return rv
 }
 func (t TextToSpeechCoreSynthesizer) StopWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("stopWithCompletionHandler:"), _block0)
 }
 func (t TextToSpeechCoreSynthesizer) VoiceWithIdentifierCompletionHandler(identifier string, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("voiceWithIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 func (t TextToSpeechCoreSynthesizer) VoiceWithLocaleCompletionHandler(locale foundation.NSLocale, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("voiceWithLocale:completionHandler:"), locale, _block1)
 }
-func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackSynthCompletionHandler(write avfaudio.AVSpeechUtterance, callback ErrorHandler, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(callback)
-	_block3, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("write:toBufferCallback:synth:completionHandler:"), write, _block1, synth, _block3)
+func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackSynth(write objectivec.IObject, callback VoidHandler, synth objectivec.IObject) {
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("write:toBufferCallback:synth:"), write, _block1, synth)
 }
-func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackToMarkerCallbackSynthCompletionHandler(write avfaudio.AVSpeechUtterance, callback ErrorHandler, callback2 ErrorHandler, synth avfaudio.AVSpeechSynthesizer, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(callback)
-	_block2, _ := NewErrorBlock(callback2)
-	_block4, _ := NewErrorBlock(handler)
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("write:toBufferCallback:toMarkerCallback:synth:completionHandler:"), write, _block1, _block2, synth, _block4)
+func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackToMarkerCallbackSynth(write objectivec.IObject, callback VoidHandler, callback2 VoidHandler, synth objectivec.IObject) {
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewVoidBlock(callback2)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("write:toBufferCallback:toMarkerCallback:synth:"), write, _block1, _block2, synth)
 }
 func (t TextToSpeechCoreSynthesizer) WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler(phrase string, file foundation.NSURL, settings foundation.INSDictionary, handler ErrorHandler) {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("writeWithSpeechPhrase:toAudioFile:withAudioSettings:completionHandler:"), objc.String(phrase), file, settings, _block3)
 }
 
-func (t TextToSpeechCoreSynthesizer) _audioQueue() ITTSWrappedAudioQueue {
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_audioQueue"))
-	return TTSWrappedAudioQueueFromID(objc.ID(rv))
+func (t TextToSpeechCoreSynthesizer) _audioQueue() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](t.ID, objc.Sel("_audioQueue"))
+	return rv
 }
-func (t TextToSpeechCoreSynthesizer) Set_audioQueue(value ITTSWrappedAudioQueue) {
+func (t TextToSpeechCoreSynthesizer) Set_audioQueue(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("set_audioQueue:"), value)
 }
 func (t TextToSpeechCoreSynthesizer) _bundleIdentifier() string {
@@ -284,11 +289,11 @@ func (t TextToSpeechCoreSynthesizer) AudioDevice() uint32 {
 func (t TextToSpeechCoreSynthesizer) SetAudioDevice(value uint32) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioDevice:"), value)
 }
-func (t TextToSpeechCoreSynthesizer) AudioQueue() ITTSWrappedAudioQueue {
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("audioQueue"))
-	return TTSWrappedAudioQueueFromID(objc.ID(rv))
+func (t TextToSpeechCoreSynthesizer) AudioQueue() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](t.ID, objc.Sel("audioQueue"))
+	return rv
 }
-func (t TextToSpeechCoreSynthesizer) SetAudioQueue(value ITTSWrappedAudioQueue) {
+func (t TextToSpeechCoreSynthesizer) SetAudioQueue(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setAudioQueue:"), value)
 }
 func (t TextToSpeechCoreSynthesizer) AudioQueueFlags() uint32 {
@@ -335,152 +340,102 @@ func (t TextToSpeechCoreSynthesizer) SetVoiceResolver(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setVoiceResolver:"), value)
 }
 
-// PauseSpeakingAt is a synchronous wrapper around [TextToSpeechCoreSynthesizer.PauseSpeakingAtCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t TextToSpeechCoreSynthesizer) PauseSpeakingAt(ctx context.Context, at int64) error {
-	done := make(chan error, 1)
-	t.PauseSpeakingAtCompletionHandler(at, func(err error) {
-		done <- err
-	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// SpeakSynth is a synchronous wrapper around [TextToSpeechCoreSynthesizer.SpeakSynthCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t TextToSpeechCoreSynthesizer) SpeakSynth(ctx context.Context, speak avfaudio.AVSpeechUtterance, synth avfaudio.AVSpeechSynthesizer) error {
-	done := make(chan error, 1)
-	t.SpeakSynthCompletionHandler(speak, synth, func(err error) {
-		done <- err
-	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
 // SpeakWithRequestLanguageSynthesizer is a synchronous wrapper around [TextToSpeechCoreSynthesizer.SpeakWithRequestLanguageSynthesizerCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TextToSpeechCoreSynthesizer) SpeakWithRequestLanguageSynthesizer(ctx context.Context, request objectivec.IObject, language objectivec.IObject, synthesizer objectivec.IObject) error {
-	done := make(chan error, 1)
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	t.SpeakWithRequestLanguageSynthesizerCompletionHandler(request, language, synthesizer, func(err error) {
-		done <- err
+		done.Deliver(&err)
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
-}
-
-// StopSpeakingAt is a synchronous wrapper around [TextToSpeechCoreSynthesizer.StopSpeakingAtCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t TextToSpeechCoreSynthesizer) StopSpeakingAt(ctx context.Context, at int64) error {
-	done := make(chan error, 1)
-	t.StopSpeakingAtCompletionHandler(at, func(err error) {
-		done <- err
-	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	return *_errp
 }
 
 // Stop is a synchronous wrapper around [TextToSpeechCoreSynthesizer.StopWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TextToSpeechCoreSynthesizer) Stop(ctx context.Context) error {
-	done := make(chan error, 1)
-	t.StopWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	t.StopWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // VoiceWithIdentifier is a synchronous wrapper around [TextToSpeechCoreSynthesizer.VoiceWithIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TextToSpeechCoreSynthesizer) VoiceWithIdentifier(ctx context.Context, identifier string) error {
-	done := make(chan error, 1)
-	t.VoiceWithIdentifierCompletionHandler(identifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	t.VoiceWithIdentifierCompletionHandler(identifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // VoiceWithLocale is a synchronous wrapper around [TextToSpeechCoreSynthesizer.VoiceWithLocaleCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TextToSpeechCoreSynthesizer) VoiceWithLocale(ctx context.Context, locale foundation.NSLocale) error {
-	done := make(chan error, 1)
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	t.VoiceWithLocaleCompletionHandler(locale, func(err error) {
-		done <- err
+		done.Deliver(&err)
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
-}
-
-// WriteToBufferCallbackSynth is a synchronous wrapper around [TextToSpeechCoreSynthesizer.WriteToBufferCallbackSynthCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackSynth(ctx context.Context, write avfaudio.AVSpeechUtterance, callback ErrorHandler, synth avfaudio.AVSpeechSynthesizer) error {
-	done := make(chan error, 1)
-	t.WriteToBufferCallbackSynthCompletionHandler(write, callback, synth, func(err error) {
-		done <- err
-	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// WriteToBufferCallbackToMarkerCallbackSynth is a synchronous wrapper around [TextToSpeechCoreSynthesizer.WriteToBufferCallbackToMarkerCallbackSynthCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t TextToSpeechCoreSynthesizer) WriteToBufferCallbackToMarkerCallbackSynth(ctx context.Context, write avfaudio.AVSpeechUtterance, callback ErrorHandler, callback2 ErrorHandler, synth avfaudio.AVSpeechSynthesizer) error {
-	done := make(chan error, 1)
-	t.WriteToBufferCallbackToMarkerCallbackSynthCompletionHandler(write, callback, callback2, synth, func(err error) {
-		done <- err
-	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	return *_errp
 }
 
 // WriteWithSpeechPhraseToAudioFileWithAudioSettings is a synchronous wrapper around [TextToSpeechCoreSynthesizer.WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TextToSpeechCoreSynthesizer) WriteWithSpeechPhraseToAudioFileWithAudioSettings(ctx context.Context, phrase string, file foundation.NSURL, settings foundation.INSDictionary) error {
-	done := make(chan error, 1)
-	t.WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler(phrase, file, settings, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	t.WriteWithSpeechPhraseToAudioFileWithAudioSettingsCompletionHandler(phrase, file, settings, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

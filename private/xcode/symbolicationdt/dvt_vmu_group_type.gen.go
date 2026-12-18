@@ -83,6 +83,10 @@ func NewDvtVMUGroupType() DvtVMUGroupType {
 
 func NewDvtVMUGroupTypeWithGraph(graph objectivec.IObject) DvtVMUGroupType {
 	instance := getDvtVMUGroupTypeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUGroupType{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUGroupTypeFromID(rv)
 }

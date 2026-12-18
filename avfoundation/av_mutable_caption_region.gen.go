@@ -129,8 +129,12 @@ func NewAVMutableCaptionRegion() AVMutableCaptionRegion {
 	return rv
 }
 
-// Deprecated: use NewAVMutableCaptionRegion instead.
-var NewMutableCaptionRegion = NewAVMutableCaptionRegion
+// Deprecated: Use [NewAVMutableCaptionRegion] instead.
+//
+//go:fix inline
+func NewMutableCaptionRegion() AVMutableCaptionRegion {
+	return NewAVMutableCaptionRegion()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaptionRegion/init(coder:)
 func NewAVMutableCaptionRegionWithCoder(coder foundation.INSCoder) AVMutableCaptionRegion {
@@ -139,8 +143,12 @@ func NewAVMutableCaptionRegionWithCoder(coder foundation.INSCoder) AVMutableCapt
 	return AVMutableCaptionRegionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableCaptionRegionWithCoder instead.
-var NewMutableCaptionRegionWithCoder = NewAVMutableCaptionRegionWithCoder
+// Deprecated: Use [NewAVMutableCaptionRegionWithCoder] instead.
+//
+//go:fix inline
+func NewMutableCaptionRegionWithCoder(coder foundation.INSCoder) AVMutableCaptionRegion {
+	return NewAVMutableCaptionRegionWithCoder(coder)
+}
 
 // Creates a caption region that has an identifier.
 //
@@ -153,8 +161,12 @@ func NewAVMutableCaptionRegionWithIdentifier(identifier string) AVMutableCaption
 	return AVMutableCaptionRegionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableCaptionRegionWithIdentifier instead.
-var NewMutableCaptionRegionWithIdentifier = NewAVMutableCaptionRegionWithIdentifier
+// Deprecated: Use [NewAVMutableCaptionRegionWithIdentifier] instead.
+//
+//go:fix inline
+func NewMutableCaptionRegionWithIdentifier(identifier string) AVMutableCaptionRegion {
+	return NewAVMutableCaptionRegionWithIdentifier(identifier)
+}
 
 // Creates a caption region that has an identifier.
 //

@@ -120,8 +120,12 @@ func NewNSTrackingSeparatorToolbarItem() NSTrackingSeparatorToolbarItem {
 	return rv
 }
 
-// Deprecated: use NewNSTrackingSeparatorToolbarItem instead.
-var NewTrackingSeparatorToolbarItem = NewNSTrackingSeparatorToolbarItem
+// Deprecated: Use [NewNSTrackingSeparatorToolbarItem] instead.
+//
+//go:fix inline
+func NewTrackingSeparatorToolbarItem() NSTrackingSeparatorToolbarItem {
+	return NewNSTrackingSeparatorToolbarItem()
+}
 
 // Creates a new tracking separator toolbar item and configures it to align
 // with the divider of the split view.
@@ -138,8 +142,12 @@ func NewNSTrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex(identi
 	return NSTrackingSeparatorToolbarItemFromID(rv)
 }
 
-// Deprecated: use NewNSTrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex instead.
-var NewTrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex = NewNSTrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex
+// Deprecated: Use [NewNSTrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex] instead.
+//
+//go:fix inline
+func NewTrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex(identifier NSToolbarItemIdentifier, splitView INSSplitView, dividerIndex int) NSTrackingSeparatorToolbarItem {
+	return NewNSTrackingSeparatorToolbarItemWithIdentifierSplitViewDividerIndex(identifier, splitView, dividerIndex)
+}
 
 // Creates a toolbar item with the specified identifier.
 //
@@ -158,8 +166,12 @@ func NewNSTrackingSeparatorToolbarItemWithItemIdentifier(itemIdentifier NSToolba
 	return NSTrackingSeparatorToolbarItemFromID(rv)
 }
 
-// Deprecated: use NewNSTrackingSeparatorToolbarItemWithItemIdentifier instead.
-var NewTrackingSeparatorToolbarItemWithItemIdentifier = NewNSTrackingSeparatorToolbarItemWithItemIdentifier
+// Deprecated: Use [NewNSTrackingSeparatorToolbarItemWithItemIdentifier] instead.
+//
+//go:fix inline
+func NewTrackingSeparatorToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSTrackingSeparatorToolbarItem {
+	return NewNSTrackingSeparatorToolbarItemWithItemIdentifier(itemIdentifier)
+}
 
 // The index of the split view divider to align with the tracking separator.
 //

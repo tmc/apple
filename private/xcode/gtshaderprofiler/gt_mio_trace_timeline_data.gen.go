@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -68,6 +69,7 @@ func (gc GTMioTraceTimelineDataClass) Alloc() GTMioTraceTimelineData {
 //   - [GTMioTraceTimelineData.DataType]
 //   - [GTMioTraceTimelineData.DatabaseInternal]
 //   - [GTMioTraceTimelineData.DrawCount]
+//   - [GTMioTraceTimelineData.DrawIndexFromFunctionIndexSubCommandIndex]
 //   - [GTMioTraceTimelineData.DrawTraceCount]
 //   - [GTMioTraceTimelineData.DrawTraces]
 //   - [GTMioTraceTimelineData.Draws]
@@ -89,6 +91,7 @@ func (gc GTMioTraceTimelineDataClass) Alloc() GTMioTraceTimelineData {
 //   - [GTMioTraceTimelineData.EnumerateInstructionsForCliqueUscDataEnumerator]
 //   - [GTMioTraceTimelineData.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator]
 //   - [GTMioTraceTimelineData.EnumerateKickAtFunctionIndexEnumerator]
+//   - [GTMioTraceTimelineData.EnumerateKicksForEncoderCallback]
 //   - [GTMioTraceTimelineData.EnumeratePipelineStates]
 //   - [GTMioTraceTimelineData.EnumerateUniqueTracesForBinaryEnumerator]
 //   - [GTMioTraceTimelineData.ExecutionHistoryForCliqueUscDelegate]
@@ -191,6 +194,7 @@ var _ IGTMioTraceTimelineData = GTMioTraceTimelineData{}
 //   - [IGTMioTraceTimelineData.DataType]
 //   - [IGTMioTraceTimelineData.DatabaseInternal]
 //   - [IGTMioTraceTimelineData.DrawCount]
+//   - [IGTMioTraceTimelineData.DrawIndexFromFunctionIndexSubCommandIndex]
 //   - [IGTMioTraceTimelineData.DrawTraceCount]
 //   - [IGTMioTraceTimelineData.DrawTraces]
 //   - [IGTMioTraceTimelineData.Draws]
@@ -212,6 +216,7 @@ var _ IGTMioTraceTimelineData = GTMioTraceTimelineData{}
 //   - [IGTMioTraceTimelineData.EnumerateInstructionsForCliqueUscDataEnumerator]
 //   - [IGTMioTraceTimelineData.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator]
 //   - [IGTMioTraceTimelineData.EnumerateKickAtFunctionIndexEnumerator]
+//   - [IGTMioTraceTimelineData.EnumerateKicksForEncoderCallback]
 //   - [IGTMioTraceTimelineData.EnumeratePipelineStates]
 //   - [IGTMioTraceTimelineData.EnumerateUniqueTracesForBinaryEnumerator]
 //   - [IGTMioTraceTimelineData.ExecutionHistoryForCliqueUscDelegate]
@@ -303,6 +308,7 @@ type IGTMioTraceTimelineData interface {
 	DataType() uint32
 	DatabaseInternal() uint64
 	DrawCount() uint64
+	DrawIndexFromFunctionIndexSubCommandIndex(index uint64, index2 int32) uint64
 	DrawTraceCount() uint64
 	DrawTraces() *GTMioDrawTrace
 	Draws() *GTMioDrawMetadata
@@ -324,6 +330,7 @@ type IGTMioTraceTimelineData interface {
 	EnumerateInstructionsForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator VoidHandler)
 	EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler)
 	EnumerateKickAtFunctionIndexEnumerator(index uint32, enumerator VoidHandler)
+	EnumerateKicksForEncoderCallback(encoder uint32, callback VoidHandler)
 	EnumeratePipelineStates(states VoidHandler)
 	EnumerateUniqueTracesForBinaryEnumerator(binary uint32, enumerator VoidHandler)
 	ExecutionHistoryForCliqueUscDelegate(clique *GTMioUSCCliqueMetadata, usc unsafe.Pointer, delegate objectivec.IObject)
@@ -412,24 +419,40 @@ func NewGTMioTraceTimelineData() GTMioTraceTimelineData {
 
 func NewGTMioTraceTimelineDataWithAPSTraceDataTimelineDataStreamDataTimelineTypeOptionsParentData(data unsafe.Pointer, data2 unsafe.Pointer, data3 objectivec.IObject, type_ uint32, options GTMioTraceDataBuilderOptions, data4 objectivec.IObject) GTMioTraceTimelineData {
 	instance := getGTMioTraceTimelineDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAPSTraceData:timelineData:streamData:timelineType:options:parentData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceTimelineData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAPSTraceData:timelineData:streamData:timelineType:options:parentData:"), data, data2, data3, type_, options, data4)
 	return GTMioTraceTimelineDataFromID(rv)
 }
 
 func NewGTMioTraceTimelineDataWithCoder(coder objectivec.IObject) GTMioTraceTimelineData {
 	instance := getGTMioTraceTimelineDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceTimelineData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTMioTraceTimelineDataFromID(rv)
 }
 
 func NewGTMioTraceTimelineDataWithDecodedDictionaryStreamDataParentData(dictionary objectivec.IObject, data objectivec.IObject, data2 objectivec.IObject) GTMioTraceTimelineData {
 	instance := getGTMioTraceTimelineDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDecodedDictionary:streamData:parentData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceTimelineData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDecodedDictionary:streamData:parentData:"), dictionary, data, data2)
 	return GTMioTraceTimelineDataFromID(rv)
 }
 
 func NewGTMioTraceTimelineDataWithSerializedDataStreamDataParentData(data objectivec.IObject, data2 objectivec.IObject, data3 objectivec.IObject) GTMioTraceTimelineData {
 	instance := getGTMioTraceTimelineDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSerializedData:streamData:parentData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceTimelineData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializedData:streamData:parentData:"), data, data2, data3)
 	return GTMioTraceTimelineDataFromID(rv)
 }
@@ -478,7 +501,6 @@ func (g GTMioTraceTimelineData) ArchivedDataWithCompressionOriginalSizeError(com
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedDataWithCompression:originalSize:error:"), compression, unsafe.Pointer(size), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -516,6 +538,10 @@ func (g GTMioTraceTimelineData) CostForScopeScopeIdentifierCost(scope uint16, id
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("costForScope:scopeIdentifier:cost:"), scope, identifier, unsafe.Pointer(cost))
 	return rv
 }
+func (g GTMioTraceTimelineData) DrawIndexFromFunctionIndexSubCommandIndex(index uint64, index2 int32) uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("drawIndexFromFunctionIndex:subCommandIndex:"), index, index2)
+	return rv
+}
 func (g GTMioTraceTimelineData) DurationForDrawDataMaster(draw uint32, master uint16) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("durationForDraw:dataMaster:"), draw, master)
 	return rv
@@ -524,7 +550,6 @@ func (g GTMioTraceTimelineData) EncodeError(encode bool) (objectivec.IObject, er
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encode:error:"), encode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -538,59 +563,78 @@ func (g GTMioTraceTimelineData) EncoderFromFunctionIndex(index uint32) *GTMioEnc
 	return (*GTMioEncoderMetadata)(rv)
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForDrawEnumerator(draw uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForDraw:enumerator:"), draw, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForEncoderEnumerator(encoder uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForEncoder:enumerator:"), encoder, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateBinariesForPipelineStateEnumerator(state uint64, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForPipelineState:enumerator:"), state, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateBinaryRangesForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForClique:uscData:enumerator:"), clique, data, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateDrawsForEncoderEnumerator(encoder uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsForEncoder:enumerator:"), encoder, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateDrawsForPipelineStateEnumerator(state uint64, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsForPipelineState:enumerator:"), state, _block1)
 }
 func (g GTMioTraceTimelineData) EnumerateEncoders(encoders VoidHandler) {
-	_block0, _ := NewVoidBlock(encoders)
+	_block0, _cleanup0 := NewVoidBlock(encoders)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateEncoders:"), _block0)
 }
 func (g GTMioTraceTimelineData) EnumerateInstructionsForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForClique:uscData:enumerator:"), clique, data, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceTimelineData) EnumerateKickAtFunctionIndexEnumerator(index uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, _block1)
 }
+func (g GTMioTraceTimelineData) EnumerateKicksForEncoderCallback(encoder uint32, callback VoidHandler) {
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKicksForEncoder:callback:"), encoder, _block1)
+}
 func (g GTMioTraceTimelineData) EnumeratePipelineStates(states VoidHandler) {
-	_block0, _ := NewVoidBlock(states)
+	_block0, _cleanup0 := NewVoidBlock(states)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePipelineStates:"), _block0)
 }
 func (g GTMioTraceTimelineData) EnumerateUniqueTracesForBinaryEnumerator(binary uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUniqueTracesForBinary:enumerator:"), binary, _block1)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForCliqueUscDelegate(clique *GTMioUSCCliqueMetadata, usc unsafe.Pointer, delegate objectivec.IObject) {
@@ -606,7 +650,8 @@ func (g GTMioTraceTimelineData) ExecutionHistoryForDrawProgramTypeDelegateProgre
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForDraw:programType:delegate:progressController:"), draw, type_, delegate, controller)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilter(state uint64, delegate objectivec.IObject, controller objectivec.IObject, filter VoidHandler) {
-	_block3, _ := NewVoidBlock(filter)
+	_block3, _cleanup3 := NewVoidBlock(filter)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("executionHistoryForPipelineState:delegate:progressController:cliqueFilter:"), state, delegate, controller, _block3)
 }
 func (g GTMioTraceTimelineData) ExecutionHistoryForPipelineStateProgramTypeDelegateProgressController(state uint64, type_ uint16, delegate objectivec.IObject, controller objectivec.IObject) {
@@ -671,7 +716,8 @@ func (g GTMioTraceTimelineData) InitWithSerializedDataStreamDataParentData(data 
 var _gtmiotracetimelinedata_initwithtracedatabase_deallocator_parentdata_p1_key byte
 
 func (g GTMioTraceTimelineData) InitWithTraceDatabaseDeallocatorParentData(database uint64, deallocator VoidHandler, data objectivec.IObject) GTMioTraceTimelineData {
-	_block1, _ := NewVoidBlock(deallocator)
+	_block1, _cleanup1 := NewVoidBlock(deallocator)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[GTMioTraceTimelineData](g.ID, objc.Sel("initWithTraceDatabase:deallocator:parentData:"), database, _block1, data)
 	return rv
 }
@@ -908,224 +954,175 @@ func (g GTMioTraceTimelineData) Uscs() foundation.INSArray {
 // EnumerateBinariesForDrawEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateBinariesForDrawEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateBinariesForDrawEnumeratorSync(ctx context.Context, draw uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForDrawEnumerator(draw, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinariesForEncoderEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateBinariesForEncoderEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateBinariesForEncoderEnumeratorSync(ctx context.Context, encoder uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForEncoderEnumerator(encoder, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinariesForForCliqueAtIndexUscIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateBinariesForForCliqueAtIndexUscIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateBinariesForForCliqueAtIndexUscIndexEnumeratorSync(ctx context.Context, index uint32, index2 uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForForCliqueAtIndexUscIndexEnumerator(index, index2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinariesForPipelineStateEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateBinariesForPipelineStateEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateBinariesForPipelineStateEnumeratorSync(ctx context.Context, state uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForPipelineStateEnumerator(state, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinaryRangesForCliqueUscDataEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateBinaryRangesForCliqueUscDataEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateBinaryRangesForCliqueUscDataEnumeratorSync(ctx context.Context, clique *GTMioUSCCliqueMetadata, data objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinaryRangesForCliqueUscDataEnumerator(clique, data, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumeratorSync(ctx context.Context, index uint32, index2 uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator(index, index2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDrawsForEncoderEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateDrawsForEncoderEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateDrawsForEncoderEnumeratorSync(ctx context.Context, encoder uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateDrawsForEncoderEnumerator(encoder, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDrawsForPipelineStateEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateDrawsForPipelineStateEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateDrawsForPipelineStateEnumeratorSync(ctx context.Context, state uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateDrawsForPipelineStateEnumerator(state, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEncodersSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateEncoders].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateEncodersSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateEncoders(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateInstructionsForCliqueUscDataEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateInstructionsForCliqueUscDataEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateInstructionsForCliqueUscDataEnumeratorSync(ctx context.Context, clique *GTMioUSCCliqueMetadata, data objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateInstructionsForCliqueUscDataEnumerator(clique, data, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateInstructionsForCliqueAtIndexUscIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateInstructionsForCliqueAtIndexUscIndexEnumeratorSync(ctx context.Context, index uint32, index2 uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator(index, index2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateKickAtFunctionIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateKickAtFunctionIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateKickAtFunctionIndexEnumeratorSync(ctx context.Context, index uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKickAtFunctionIndexEnumerator(index, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// EnumerateKicksForEncoderCallbackSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateKicksForEncoderCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTMioTraceTimelineData) EnumerateKicksForEncoderCallbackSync(ctx context.Context, encoder uint32) error {
+	done := objcresult.New(func(*struct{}) {})
+	g.EnumerateKicksForEncoderCallback(encoder, func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumeratePipelineStatesSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumeratePipelineStates].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumeratePipelineStatesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumeratePipelineStates(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateUniqueTracesForBinaryEnumeratorSync is a synchronous wrapper around [GTMioTraceTimelineData.EnumerateUniqueTracesForBinaryEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) EnumerateUniqueTracesForBinaryEnumeratorSync(ctx context.Context, binary uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateUniqueTracesForBinaryEnumerator(binary, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilterSync is a synchronous wrapper around [GTMioTraceTimelineData.ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilter].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceTimelineData) ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilterSync(ctx context.Context, state uint64, delegate objectivec.IObject, controller objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilter(state, delegate, controller, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

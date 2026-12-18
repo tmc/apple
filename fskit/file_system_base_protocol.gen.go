@@ -58,7 +58,8 @@ func FSFileSystemBaseObjectFromID(id objc.ID) FSFileSystemBaseObject {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSFileSystemBase/wipe(_:completionHandler:)
 func (o FSFileSystemBaseObject) WipeResourceCompletionHandler(resource IFSBlockDeviceResource, completion ErrorHandler) {
-	_block1, _ := NewErrorBlock(completion)
+	_block1, _cleanup1 := NewErrorBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("wipeResource:completionHandler:"), resource, _block1)
 }
 

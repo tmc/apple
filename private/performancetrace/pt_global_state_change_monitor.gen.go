@@ -3,7 +3,6 @@
 package performancetrace
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/foundation"
@@ -47,7 +46,6 @@ func (pc PTGlobalStateChangeMonitorClass) Alloc() PTGlobalStateChangeMonitor {
 // # Methods
 //
 //   - [PTGlobalStateChangeMonitor.Notify_token]
-//   - [PTGlobalStateChangeMonitor.StateChangeBlock]
 //   - [PTGlobalStateChangeMonitor.TargetQueue]
 //   - [PTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock]
 type PTGlobalStateChangeMonitor struct {
@@ -67,7 +65,6 @@ var _ IPTGlobalStateChangeMonitor = PTGlobalStateChangeMonitor{}
 // # Methods
 //
 //   - [IPTGlobalStateChangeMonitor.Notify_token]
-//   - [IPTGlobalStateChangeMonitor.StateChangeBlock]
 //   - [IPTGlobalStateChangeMonitor.TargetQueue]
 //   - [IPTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock]
 type IPTGlobalStateChangeMonitor interface {
@@ -76,7 +73,6 @@ type IPTGlobalStateChangeMonitor interface {
 	// Topic: Methods
 
 	Notify_token() foundation.NSNumber
-	StateChangeBlock() VoidHandler
 	TargetQueue() objectivec.Object
 	InitWithQueueStateChangeBlock(queue objectivec.IObject, block VoidHandler) PTGlobalStateChangeMonitor
 }
@@ -101,7 +97,8 @@ func NewPTGlobalStateChangeMonitor() PTGlobalStateChangeMonitor {
 }
 
 func (p PTGlobalStateChangeMonitor) InitWithQueueStateChangeBlock(queue objectivec.IObject, block VoidHandler) PTGlobalStateChangeMonitor {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[PTGlobalStateChangeMonitor](p.ID, objc.Sel("initWithQueue:stateChangeBlock:"), queue, _block1)
 	return rv
 }
@@ -110,27 +107,7 @@ func (p PTGlobalStateChangeMonitor) Notify_token() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("notify_token"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
-func (p PTGlobalStateChangeMonitor) StateChangeBlock() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("stateChangeBlock"))
-	_ = rv
-	return nil
-}
 func (p PTGlobalStateChangeMonitor) TargetQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("targetQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
-}
-
-// InitWithQueueStateChangeBlockSync is a synchronous wrapper around [PTGlobalStateChangeMonitor.InitWithQueueStateChangeBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PTGlobalStateChangeMonitor) InitWithQueueStateChangeBlockSync(ctx context.Context, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithQueueStateChangeBlock(queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

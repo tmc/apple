@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -544,14 +545,17 @@ func (o AVAudioInputNode) SetPan(value float32) {
 // SetMutedSpeechActivityEventListenerSync is a synchronous wrapper around [AVAudioInputNode.SetMutedSpeechActivityEventListener].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioInputNode) SetMutedSpeechActivityEventListenerSync(ctx context.Context) (AVAudioVoiceProcessingSpeechActivityEvent, error) {
-	done := make(chan AVAudioVoiceProcessingSpeechActivityEvent, 1)
-	a.SetMutedSpeechActivityEventListener(func(val AVAudioVoiceProcessingSpeechActivityEvent) {
-		done <- val
+	done := objcresult.New(func(r *AVAudioVoiceProcessingSpeechActivityEvent) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(AVAudioVoiceProcessingSpeechActivityEvent), ctx.Err()
+	a.SetMutedSpeechActivityEventListener(func(val AVAudioVoiceProcessingSpeechActivityEvent) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(AVAudioVoiceProcessingSpeechActivityEvent), _err
 	}
+	return *_res, nil
 }

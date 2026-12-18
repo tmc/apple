@@ -62,6 +62,13 @@ type CAStreamBasicDescription struct {
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
+// ComponentInstanceRecord
+type ComponentInstanceRecord struct {
+	Field1 [1]int64
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // ControllerImpl
 type ControllerImpl struct {
 }
@@ -146,6 +153,16 @@ type Opaque_pthread_mutex_t = OpaquePthreadMutex
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
+// OSUnfairLockS
+type OSUnfairLockS struct {
+	_os_unfair_lock_opaque uint32
+}
+
+// Os_unfair_lock_s is a type alias for OSUnfairLockS for use in objc.Send[T] calls.
+type Os_unfair_lock_s = OSUnfairLockS
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // RecursiveMutex
 type RecursiveMutex struct {
 	__m_ [8]uint64
@@ -153,6 +170,16 @@ type RecursiveMutex struct {
 
 // Recursive_mutex is a type alias for RecursiveMutex for use in objc.Send[T] calls.
 type Recursive_mutex = RecursiveMutex
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// UnfairLock
+type UnfairLock struct {
+	M_lock OSUnfairLockS
+}
+
+// Unfair_lock is a type alias for UnfairLock for use in objc.Send[T] calls.
+type Unfair_lock = UnfairLock
 
 // SPI: undocumented; may change or disappear between OS releases.
 //

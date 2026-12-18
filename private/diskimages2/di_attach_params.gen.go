@@ -80,6 +80,8 @@ func (dc DIAttachParamsClass) Alloc() DIAttachParams {
 //   - [DIAttachParams.SetInputStatFS]
 //   - [DIAttachParams.IsDeviceHighThroughputWithRegistryEntryID]
 //   - [DIAttachParams.IsDeviceSolidStateWithRegistryEntryID]
+//   - [DIAttachParams.PersistentAttach]
+//   - [DIAttachParams.SetPersistentAttach]
 //   - [DIAttachParams.ReOpenIfWritableWithError]
 //   - [DIAttachParams.ToDI1ParamsWithError]
 //   - [DIAttachParams.UpdateStatFSWithError]
@@ -134,6 +136,8 @@ var _ IDIAttachParams = DIAttachParams{}
 //   - [IDIAttachParams.SetInputStatFS]
 //   - [IDIAttachParams.IsDeviceHighThroughputWithRegistryEntryID]
 //   - [IDIAttachParams.IsDeviceSolidStateWithRegistryEntryID]
+//   - [IDIAttachParams.PersistentAttach]
+//   - [IDIAttachParams.SetPersistentAttach]
 //   - [IDIAttachParams.ReOpenIfWritableWithError]
 //   - [IDIAttachParams.ToDI1ParamsWithError]
 //   - [IDIAttachParams.UpdateStatFSWithError]
@@ -177,6 +181,8 @@ type IDIAttachParams interface {
 	SetInputStatFS(value IDIStatFS)
 	IsDeviceHighThroughputWithRegistryEntryID(id uint64) bool
 	IsDeviceSolidStateWithRegistryEntryID(id uint64) bool
+	PersistentAttach() bool
+	SetPersistentAttach(value bool)
 	ReOpenIfWritableWithError() (bool, error)
 	ToDI1ParamsWithError() (objectivec.IObject, error)
 	UpdateStatFSWithError() (bool, error)
@@ -222,7 +228,6 @@ func NewDIAttachParamsWithExistingParamsError(params IDIAttachParams) (DIAttachP
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -240,7 +245,6 @@ func NewDIAttachParamsWithURLError(url foundation.NSURL) (DIAttachParams, error)
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -258,7 +262,6 @@ func NewDIAttachParamsWithURLShadowURLsError(url foundation.NSURL, shadowURLs fo
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:shadowURLs:error:"), url, shadowURLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -271,7 +274,6 @@ func (d DIAttachParams) SetPassphraseError(passphrase string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setPassphrase:error:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -284,7 +286,6 @@ func (d DIAttachParams) NewAttachWithError() (IDIDeviceHandle, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("newAttachWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIDeviceHandle{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIDeviceHandleFromID(rv), nil
@@ -305,7 +306,6 @@ func (d DIAttachParams) ReOpenIfWritableWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("reOpenIfWritableWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -318,7 +318,6 @@ func (d DIAttachParams) ToDI1ParamsWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("toDI1ParamsWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -328,7 +327,6 @@ func (d DIAttachParams) UpdateStatFSWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("updateStatFSWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -341,7 +339,6 @@ func (d DIAttachParams) InitWithURLShadowURLsError(url foundation.NSURL, shadowU
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:shadowURLs:error:"), url, shadowURLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIAttachParamsFromID(rv), nil
@@ -351,7 +348,6 @@ func (d DIAttachParams) InitWithExistingParamsError(params IDIAttachParams) (DIA
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIAttachParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIAttachParamsFromID(rv), nil
@@ -362,7 +358,6 @@ func (_DIAttachParamsClass DIAttachParamsClass) CopyWithURLOutURLStrMaxLenError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DIAttachParamsClass.class), objc.Sel("copyWithURL:outURLStr:maxLen:error:"), url, unsafe.Pointer(unsafe.StringData(uRLStr+"\x00")), len_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -469,4 +464,11 @@ func (d DIAttachParams) InputStatFS() IDIStatFS {
 }
 func (d DIAttachParams) SetInputStatFS(value IDIStatFS) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setInputStatFS:"), value)
+}
+func (d DIAttachParams) PersistentAttach() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("persistentAttach"))
+	return rv
+}
+func (d DIAttachParams) SetPersistentAttach(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPersistentAttach:"), value)
 }

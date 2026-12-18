@@ -63,7 +63,8 @@ func METrackReaderObjectFromID(id objc.ID) METrackReaderObject {
 //
 // See: https://developer.apple.com/documentation/MediaExtension/METrackReader/loadTrackInfo(completionHandler:)
 func (o METrackReaderObject) LoadTrackInfoWithCompletionHandler(completionHandler METrackInfoErrorHandler) {
-	_block0, _ := NewMETrackInfoErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewMETrackInfoErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("loadTrackInfoWithCompletionHandler:"), _block0)
 }
 
@@ -82,7 +83,8 @@ func (o METrackReaderObject) LoadTrackInfoWithCompletionHandler(completionHandle
 //
 // See: https://developer.apple.com/documentation/MediaExtension/METrackReader/generateSampleCursor(atPresentationTimeStamp:completionHandler:)
 func (o METrackReaderObject) GenerateSampleCursorAtPresentationTimeStampCompletionHandler(presentationTimeStamp coremedia.CMTime, completionHandler MESampleCursorErrorHandler) {
-	_block1, _ := NewMESampleCursorErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMESampleCursorErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("generateSampleCursorAtPresentationTimeStamp:completionHandler:"), presentationTimeStamp, _block1)
 }
 
@@ -98,7 +100,8 @@ func (o METrackReaderObject) GenerateSampleCursorAtPresentationTimeStampCompleti
 //
 // See: https://developer.apple.com/documentation/MediaExtension/METrackReader/generateSampleCursorAtFirstSampleInDecodeOrder(completionHandler:)
 func (o METrackReaderObject) GenerateSampleCursorAtFirstSampleInDecodeOrderWithCompletionHandler(completionHandler MESampleCursorErrorHandler) {
-	_block0, _ := NewMESampleCursorErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewMESampleCursorErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("generateSampleCursorAtFirstSampleInDecodeOrderWithCompletionHandler:"), _block0)
 }
 
@@ -114,7 +117,8 @@ func (o METrackReaderObject) GenerateSampleCursorAtFirstSampleInDecodeOrderWithC
 //
 // See: https://developer.apple.com/documentation/MediaExtension/METrackReader/generateSampleCursorAtLastSampleInDecodeOrder(completionHandler:)
 func (o METrackReaderObject) GenerateSampleCursorAtLastSampleInDecodeOrderWithCompletionHandler(completionHandler MESampleCursorErrorHandler) {
-	_block0, _ := NewMESampleCursorErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewMESampleCursorErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("generateSampleCursorAtLastSampleInDecodeOrderWithCompletionHandler:"), _block0)
 }
 
@@ -124,7 +128,8 @@ func (o METrackReaderObject) GenerateSampleCursorAtLastSampleInDecodeOrderWithCo
 //
 // See: https://developer.apple.com/documentation/MediaExtension/METrackReader/loadTotalSampleDataLength(completionHandler:)
 func (o METrackReaderObject) LoadTotalSampleDataLengthWithCompletionHandler(completionHandler int64_tErrorHandler) {
-	_block0, _ := Newint64_tErrorBlock(completionHandler)
+	_block0, _cleanup0 := Newint64_tErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("loadTotalSampleDataLengthWithCompletionHandler:"), _block0)
 }
 
@@ -139,7 +144,8 @@ func (o METrackReaderObject) LoadTotalSampleDataLengthWithCompletionHandler(comp
 //
 // See: https://developer.apple.com/documentation/MediaExtension/METrackReader/loadEstimatedDataRate(completionHandler:)
 func (o METrackReaderObject) LoadEstimatedDataRateWithCompletionHandler(completionHandler Float32ErrorHandler) {
-	_block0, _ := NewFloat32ErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewFloat32ErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("loadEstimatedDataRateWithCompletionHandler:"), _block0)
 }
 
@@ -149,6 +155,7 @@ func (o METrackReaderObject) LoadEstimatedDataRateWithCompletionHandler(completi
 //
 // See: https://developer.apple.com/documentation/MediaExtension/METrackReader/loadMetadata(completionHandler:)
 func (o METrackReaderObject) LoadMetadataWithCompletionHandler(completionHandler AVMetadataItemArrayErrorHandler) {
-	_block0, _ := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("loadMetadataWithCompletionHandler:"), _block0)
 }

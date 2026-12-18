@@ -111,8 +111,12 @@ func NewNSUnitAccelerationWithCoder(coder INSCoder) UnitAcceleration {
 	return UnitAccelerationFromID(rv)
 }
 
-// Deprecated: use NewNSUnitAccelerationWithCoder instead.
-var NewUnitAccelerationWithCoder = NewNSUnitAccelerationWithCoder
+// Deprecated: Use [NewNSUnitAccelerationWithCoder] instead.
+//
+//go:fix inline
+func NewUnitAccelerationWithCoder(coder INSCoder) UnitAcceleration {
+	return NewNSUnitAccelerationWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -129,8 +133,12 @@ func NewNSUnitAccelerationWithSymbol(symbol string) UnitAcceleration {
 	return UnitAccelerationFromID(rv)
 }
 
-// Deprecated: use NewNSUnitAccelerationWithSymbol instead.
-var NewUnitAccelerationWithSymbol = NewNSUnitAccelerationWithSymbol
+// Deprecated: Use [NewNSUnitAccelerationWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitAccelerationWithSymbol(symbol string) UnitAcceleration {
+	return NewNSUnitAccelerationWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -155,8 +163,12 @@ func NewNSUnitAccelerationWithSymbolConverter(symbol string, converter INSUnitCo
 	return UnitAccelerationFromID(rv)
 }
 
-// Deprecated: use NewNSUnitAccelerationWithSymbolConverter instead.
-var NewUnitAccelerationWithSymbolConverter = NewNSUnitAccelerationWithSymbolConverter
+// Deprecated: Use [NewNSUnitAccelerationWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitAccelerationWithSymbolConverter(symbol string, converter INSUnitConverter) UnitAcceleration {
+	return NewNSUnitAccelerationWithSymbolConverter(symbol, converter)
+}
 
 // Returns the meter per second squared unit of acceleration.
 //

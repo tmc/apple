@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -62,6 +63,7 @@ func (gc GTShaderProfilerStreamDataClass) Alloc() GTShaderProfilerStreamData {
 //   - [GTShaderProfilerStreamData.GPUCommandInfoFromFunctionIndexSubCommandIndex]
 //   - [GTShaderProfilerStreamData._setupDataPath]
 //   - [GTShaderProfilerStreamData._writeLocalDataDataPathTo]
+//   - [GTShaderProfilerStreamData.ArchivedPerDrawRawCounterData]
 //   - [GTShaderProfilerStreamData.BatchIdFilterableCounters]
 //   - [GTShaderProfilerStreamData.BlitCallCount]
 //   - [GTShaderProfilerStreamData.CommandBufferInfoCount]
@@ -151,6 +153,7 @@ var _ IGTShaderProfilerStreamData = GTShaderProfilerStreamData{}
 //   - [IGTShaderProfilerStreamData.GPUCommandInfoFromFunctionIndexSubCommandIndex]
 //   - [IGTShaderProfilerStreamData._setupDataPath]
 //   - [IGTShaderProfilerStreamData._writeLocalDataDataPathTo]
+//   - [IGTShaderProfilerStreamData.ArchivedPerDrawRawCounterData]
 //   - [IGTShaderProfilerStreamData.BatchIdFilterableCounters]
 //   - [IGTShaderProfilerStreamData.BlitCallCount]
 //   - [IGTShaderProfilerStreamData.CommandBufferInfoCount]
@@ -229,6 +232,7 @@ type IGTShaderProfilerStreamData interface {
 	GPUCommandInfoFromFunctionIndexSubCommandIndex(index uint32, index2 int32) unsafe.Pointer
 	_setupDataPath() objectivec.IObject
 	_writeLocalDataDataPathTo(data objectivec.IObject, path objectivec.IObject, to objectivec.IObject)
+	ArchivedPerDrawRawCounterData() foundation.NSData
 	BatchIdFilterableCounters() foundation.INSArray
 	BlitCallCount() uint64
 	CommandBufferInfoCount() uint64
@@ -310,18 +314,30 @@ func NewGTShaderProfilerStreamData() GTShaderProfilerStreamData {
 
 func NewGTShaderProfilerStreamDataWithCoder(coder objectivec.IObject) GTShaderProfilerStreamData {
 	instance := getGTShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTShaderProfilerStreamDataFromID(rv)
 }
 
 func NewGTShaderProfilerStreamDataWithNewFileFormatV2Support(v2Support bool) GTShaderProfilerStreamData {
 	instance := getGTShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNewFileFormatV2Support:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return GTShaderProfilerStreamDataFromID(rv)
 }
 
 func NewGTShaderProfilerStreamDataWithPreSiBundle(bundle objectivec.IObject) GTShaderProfilerStreamData {
 	instance := getGTShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPreSiBundle:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPreSiBundle:"), bundle)
 	return GTShaderProfilerStreamDataFromID(rv)
 }
@@ -380,7 +396,6 @@ func (g GTShaderProfilerStreamData) EncodeError(encode objectivec.IObject) (obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("encode:error:"), encode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -397,15 +412,18 @@ func (g GTShaderProfilerStreamData) EncoderInfoFromFunctionIndex(index uint32) u
 	return rv
 }
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedBatchIdFilteredCounterData(data VoidHandler) {
-	_block0, _ := NewVoidBlock(data)
+	_block0, _cleanup0 := NewVoidBlock(data)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUnarchivedBatchIdFilteredCounterData:"), _block0)
 }
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedGPUTimelineData(data VoidHandler) {
-	_block0, _ := NewVoidBlock(data)
+	_block0, _cleanup0 := NewVoidBlock(data)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUnarchivedGPUTimelineData:"), _block0)
 }
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedShaderProfilerData(data VoidHandler) {
-	_block0, _ := NewVoidBlock(data)
+	_block0, _cleanup0 := NewVoidBlock(data)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUnarchivedShaderProfilerData:"), _block0)
 }
 func (g GTShaderProfilerStreamData) PatchObjectIds(ids objectivec.IObject) {
@@ -493,6 +511,10 @@ func (g GTShaderProfilerStreamData) ArchivedBatchIdFilteredCounterData() foundat
 func (g GTShaderProfilerStreamData) ArchivedGPUTimelineData() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedGPUTimelineData"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerStreamData) ArchivedPerDrawRawCounterData() foundation.NSData {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedPerDrawRawCounterData"))
+	return foundation.NSDataFromID(objc.ID(rv))
 }
 func (g GTShaderProfilerStreamData) ArchivedShaderProfilerData() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedShaderProfilerData"))
@@ -669,44 +691,32 @@ func (g GTShaderProfilerStreamData) Version() uint64 {
 // EnumerateUnarchivedBatchIdFilteredCounterDataSync is a synchronous wrapper around [GTShaderProfilerStreamData.EnumerateUnarchivedBatchIdFilteredCounterData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedBatchIdFilteredCounterDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateUnarchivedBatchIdFilteredCounterData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateUnarchivedGPUTimelineDataSync is a synchronous wrapper around [GTShaderProfilerStreamData.EnumerateUnarchivedGPUTimelineData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedGPUTimelineDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateUnarchivedGPUTimelineData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateUnarchivedShaderProfilerDataSync is a synchronous wrapper around [GTShaderProfilerStreamData.EnumerateUnarchivedShaderProfilerData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTShaderProfilerStreamData) EnumerateUnarchivedShaderProfilerDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateUnarchivedShaderProfilerData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

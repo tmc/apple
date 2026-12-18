@@ -104,8 +104,12 @@ func NewAVVideoCompositionCoreAnimationTool() AVVideoCompositionCoreAnimationToo
 	return rv
 }
 
-// Deprecated: use NewAVVideoCompositionCoreAnimationTool instead.
-var NewVideoCompositionCoreAnimationTool = NewAVVideoCompositionCoreAnimationTool
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationTool] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationTool() AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationTool()
+}
 
 // Adds a Core Animation layer to the video composition.
 //
@@ -133,8 +137,12 @@ func NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer qu
 	return AVVideoCompositionCoreAnimationToolFromID(rv)
 }
 
-// Deprecated: use NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID instead.
-var NewVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID = NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer quartzcore.CALayer, trackID coremedia.CMPersistentTrackID) AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationToolWithAdditionalLayerAsTrackID(layer, trackID)
+}
 
 // Composes the composited video frame with a Core Animation layer.
 //
@@ -160,8 +168,12 @@ func NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer
 	return AVVideoCompositionCoreAnimationToolFromID(rv)
 }
 
-// Deprecated: use NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer instead.
-var NewVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer = NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer(videoLayer quartzcore.CALayer, animationLayer quartzcore.CALayer) AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayerInLayer(videoLayer, animationLayer)
+}
 
 // Composes the composited video frames with the Core Animation layer.
 //
@@ -189,5 +201,9 @@ func NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLaye
 	return AVVideoCompositionCoreAnimationToolFromID(rv)
 }
 
-// Deprecated: use NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer instead.
-var NewVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer = NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer
+// Deprecated: Use [NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer] instead.
+//
+//go:fix inline
+func NewVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer(videoLayers []quartzcore.CALayer, animationLayer quartzcore.CALayer) AVVideoCompositionCoreAnimationTool {
+	return NewAVVideoCompositionCoreAnimationToolWithPostProcessingAsVideoLayersInLayer(videoLayers, animationLayer)
+}

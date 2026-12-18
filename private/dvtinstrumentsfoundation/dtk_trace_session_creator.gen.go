@@ -107,7 +107,6 @@ func NewDTKTraceSessionCreatorWithFDConfigurationError(fd int32, configuration o
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFD:configuration:error:"), fd, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DTKTraceSessionCreator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -138,7 +137,6 @@ func (d DTKTraceSessionCreator) StopWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("stopWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -151,7 +149,6 @@ func (d DTKTraceSessionCreator) InitWithFDConfigurationError(fd int32, configura
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithFD:configuration:error:"), fd, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DTKTraceSessionCreator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DTKTraceSessionCreatorFromID(rv), nil

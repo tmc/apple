@@ -70,17 +70,16 @@ func (dc DTProcessControlServiceClass) Alloc() DTProcessControlService {
 //   - [DTProcessControlService.Hash]
 //   - [DTProcessControlService.Superclass]
 type DTProcessControlService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTProcessControlServiceFromID constructs a [DTProcessControlService] from an objc.ID.
 func DTProcessControlServiceFromID(id objc.ID) DTProcessControlService {
-	return DTProcessControlService{objectivec.Object{ID: id}}
+	return DTProcessControlService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTProcessControlService embeds objectivec.Object because the parent type is
-// unavailable, but IDTProcessControlService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTProcessControlService implements IDTProcessControlService.
+var _ IDTProcessControlService = DTProcessControlService{}
 
 // An interface definition for the [DTProcessControlService] class.
 //

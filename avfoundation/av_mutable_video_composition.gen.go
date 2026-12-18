@@ -3,11 +3,13 @@
 package avfoundation
 
 import (
+	"context"
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -206,8 +208,12 @@ func NewAVMutableVideoComposition() AVMutableVideoComposition {
 	return rv
 }
 
-// Deprecated: use NewAVMutableVideoComposition instead.
-var NewMutableVideoComposition = NewAVMutableVideoComposition
+// Deprecated: Use [NewAVMutableVideoComposition] instead.
+//
+//go:fix inline
+func NewMutableVideoComposition() AVMutableVideoComposition {
+	return NewAVMutableVideoComposition()
+}
 
 // Creates a mutable video composition with the specified asset properties.
 //
@@ -239,8 +245,12 @@ func NewAVMutableVideoCompositionWithPropertiesOfAsset(asset IAVAsset) AVMutable
 	return AVMutableVideoCompositionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableVideoCompositionWithPropertiesOfAsset instead.
-var NewMutableVideoCompositionWithPropertiesOfAsset = NewAVMutableVideoCompositionWithPropertiesOfAsset
+// Deprecated: Use [NewAVMutableVideoCompositionWithPropertiesOfAsset] instead.
+//
+//go:fix inline
+func NewMutableVideoCompositionWithPropertiesOfAsset(asset IAVAsset) AVMutableVideoComposition {
+	return NewAVMutableVideoCompositionWithPropertiesOfAsset(asset)
+}
 
 // Creates a mutable video composition with the specified asset properties and
 // a prototype video composition instruction.
@@ -257,8 +267,65 @@ func NewAVMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction(asset
 	return AVMutableVideoCompositionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction instead.
-var NewMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction = NewAVMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction
+// Deprecated: Use [NewAVMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction] instead.
+//
+//go:fix inline
+func NewMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction(asset IAVAsset, prototypeInstruction IAVVideoCompositionInstruction) AVMutableVideoComposition {
+	return NewAVMutableVideoCompositionWithPropertiesOfAssetPrototypeInstruction(asset, prototypeInstruction)
+}
+
+// Returns a new video composition that’s configured to apply Core Image
+// filters to each video frame of the specified asset.
+//
+// asset: The asset whose configuration matches the intended use of the video
+// composition.
+//
+// applier: A block that AVFoundation calls when processing each video frame.
+//
+// The block takes a single parameter and has no return value:
+//
+// request: An [AVAsynchronousCIImageFilteringRequest] object representing the
+// frame to be processed.
+//
+// completionHandler: A block the system calls when it finishes creating the new video
+// composition.
+//
+// # Discussion
+//
+// The composition calls the specified handler one time for each frame to
+// display (or processed for export) from the asset’s first enabled video
+// track. In that block, you access the video frame and return a filtered
+// result using the provided [AVAsynchronousCIImageFilteringRequest] object.
+// Use that object’s [AVAsynchronousCIImageFilteringRequest.SourceImage]
+// property to get the video frame in the form of a [CIImage] object you can
+// apply filters to. Pass the result of your filters to the `request`
+// object’s [finish(with:context:)] method. (If your filter rendering fails,
+// call the `request` object’s [finish(with:)] method if you can’t apply
+// filters).
+//
+// Creating a composition with this method sets values for the following
+// properties:
+//
+// - The value of the [AVVideoComposition.FrameDuration] property accommodates
+// the [AVAssetTrack.NominalFrameRate] value for the asset’s first enabled
+// video track. If the nominal frame rate is zero, AVFoundation uses a default
+// frame rate of 30 fps. - The [AVVideoComposition.RenderSize] property value
+// a size that encompasses the asset’s first enabled video track, respecting
+// the track’s [AVAssetTrack.PreferredTransform] property. - The
+// [AVVideoComposition.RenderScale] property value is `1.0`.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/videoComposition(with:applyingCIFiltersWithHandler:completionHandler:)
+//
+// [CIImage]: https://developer.apple.com/documentation/CoreImage/CIImage
+// [finish(with:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousCIImageFilteringRequest/finish(with:)
+// [finish(with:context:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousCIImageFilteringRequest/finish(with:context:)
+func (_AVMutableVideoCompositionClass AVMutableVideoCompositionClass) VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler(asset IAVAsset, applier AVAsynchronousCIImageFilteringRequestHandler, completionHandler AVMutableVideoCompositionErrorHandler) {
+	_block1, _cleanup1 := NewAVAsynchronousCIImageFilteringRequestBlock(applier)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewAVMutableVideoCompositionErrorBlock(completionHandler)
+	defer _cleanup2()
+	objc.Send[struct{}](objc.ID(_AVMutableVideoCompositionClass.class), objc.Sel("videoCompositionWithAsset:applyingCIFiltersWithHandler:completionHandler:"), asset, _block1, _block2)
+}
 
 // Creates a new mutable video composition.
 //
@@ -372,4 +439,33 @@ func (m AVMutableVideoComposition) SetCustomVideoCompositorClass(value objc.Clas
 // See: https://developer.apple.com/documentation/AVFoundation/AVMutableVideoComposition/outputBufferDescription
 func (m AVMutableVideoComposition) SetOutputBufferDescription(value foundation.INSArray) {
 	objc.Send[struct{}](m.ID, objc.Sel("setOutputBufferDescription:"), value)
+}
+
+// VideoCompositionWithAssetApplyingCIFiltersWithHandler is a synchronous wrapper around [AVMutableVideoComposition.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler].
+// It blocks until the completion handler fires or the context is cancelled.
+func (mc AVMutableVideoCompositionClass) VideoCompositionWithAssetApplyingCIFiltersWithHandler(ctx context.Context, asset IAVAsset, applier AVAsynchronousCIImageFilteringRequestHandler) (*AVMutableVideoComposition, error) {
+	type result struct {
+		val *AVMutableVideoComposition
+		err error
+	}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
+	mc.VideoCompositionWithAssetApplyingCIFiltersWithHandlerCompletionHandler(asset, applier, func(val *AVMutableVideoComposition, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
+	}
+	return _res.val, _res.err
 }

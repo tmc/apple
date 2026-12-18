@@ -140,8 +140,12 @@ func NewNSLock() NSLock {
 	return rv
 }
 
-// Deprecated: use NewNSLock instead.
-var NewLock = NewNSLock
+// Deprecated: Use [NewNSLock] instead.
+//
+//go:fix inline
+func NewLock() NSLock {
+	return NewNSLock()
+}
 
 // Attempts to acquire a lock before a given time and returns a Boolean value
 // indicating whether the attempt was successful.

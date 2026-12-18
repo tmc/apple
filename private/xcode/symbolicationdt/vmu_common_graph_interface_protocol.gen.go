@@ -97,6 +97,9 @@ type VMUCommonGraphInterface interface {
 	// ShortLabelForNode protocol.
 	ShortLabelForNode(node uint32) objectivec.IObject
 
+	// ThreadCount protocol.
+	ThreadCount() uint32
+
 	// VmPageSize protocol.
 	VmPageSize() uint32
 
@@ -251,6 +254,10 @@ func (o VMUCommonGraphInterfaceObject) RegionCount() uint32 {
 func (o VMUCommonGraphInterfaceObject) ShortLabelForNode(node uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("shortLabelForNode:"), node)
 	return objectivec.Object{ID: rv}
+}
+func (o VMUCommonGraphInterfaceObject) ThreadCount() uint32 {
+	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("threadCount"))
+	return rv
 }
 func (o VMUCommonGraphInterfaceObject) VmPageSize() uint32 {
 	rv := objc.SendIfResponds[uint32](o.ID, objc.Sel("vmPageSize"))

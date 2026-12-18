@@ -71,9 +71,23 @@ func (sc SSCAMetalLayerClientSessionClass) Alloc() SSCAMetalLayerClientSession {
 //   - [SSCAMetalLayerClientSession.EndMs]
 //   - [SSCAMetalLayerClientSession.EndNanoseconds]
 //   - [SSCAMetalLayerClientSession.EndSeconds]
+//   - [SSCAMetalLayerClientSession.GameModeSupported]
+//   - [SSCAMetalLayerClientSession.SetGameModeSupported]
 //   - [SSCAMetalLayerClientSession.GameSession]
 //   - [SSCAMetalLayerClientSession.SetGameSession]
+//   - [SSCAMetalLayerClientSession.GptkBundleVersion]
+//   - [SSCAMetalLayerClientSession.SetGptkBundleVersion]
+//   - [SSCAMetalLayerClientSession.GptkExecName]
+//   - [SSCAMetalLayerClientSession.SetGptkExecName]
+//   - [SSCAMetalLayerClientSession.GptkGraphicsAPI]
+//   - [SSCAMetalLayerClientSession.SetGptkGraphicsAPI]
+//   - [SSCAMetalLayerClientSession.GptkMPLBundleVersion]
+//   - [SSCAMetalLayerClientSession.SetGptkMPLBundleVersion]
+//   - [SSCAMetalLayerClientSession.HasMetal4APIUsage]
+//   - [SSCAMetalLayerClientSession.SetHasMetal4APIUsage]
 //   - [SSCAMetalLayerClientSession.IncludeTimelines]
+//   - [SSCAMetalLayerClientSession.IsProcessTranslated]
+//   - [SSCAMetalLayerClientSession.SetIsProcessTranslated]
 //   - [SSCAMetalLayerClientSession.JsonDescription]
 //   - [SSCAMetalLayerClientSession.LatestSnapshot]
 //   - [SSCAMetalLayerClientSession.SetLatestSnapshot]
@@ -140,9 +154,23 @@ var _ ISSCAMetalLayerClientSession = SSCAMetalLayerClientSession{}
 //   - [ISSCAMetalLayerClientSession.EndMs]
 //   - [ISSCAMetalLayerClientSession.EndNanoseconds]
 //   - [ISSCAMetalLayerClientSession.EndSeconds]
+//   - [ISSCAMetalLayerClientSession.GameModeSupported]
+//   - [ISSCAMetalLayerClientSession.SetGameModeSupported]
 //   - [ISSCAMetalLayerClientSession.GameSession]
 //   - [ISSCAMetalLayerClientSession.SetGameSession]
+//   - [ISSCAMetalLayerClientSession.GptkBundleVersion]
+//   - [ISSCAMetalLayerClientSession.SetGptkBundleVersion]
+//   - [ISSCAMetalLayerClientSession.GptkExecName]
+//   - [ISSCAMetalLayerClientSession.SetGptkExecName]
+//   - [ISSCAMetalLayerClientSession.GptkGraphicsAPI]
+//   - [ISSCAMetalLayerClientSession.SetGptkGraphicsAPI]
+//   - [ISSCAMetalLayerClientSession.GptkMPLBundleVersion]
+//   - [ISSCAMetalLayerClientSession.SetGptkMPLBundleVersion]
+//   - [ISSCAMetalLayerClientSession.HasMetal4APIUsage]
+//   - [ISSCAMetalLayerClientSession.SetHasMetal4APIUsage]
 //   - [ISSCAMetalLayerClientSession.IncludeTimelines]
+//   - [ISSCAMetalLayerClientSession.IsProcessTranslated]
+//   - [ISSCAMetalLayerClientSession.SetIsProcessTranslated]
 //   - [ISSCAMetalLayerClientSession.JsonDescription]
 //   - [ISSCAMetalLayerClientSession.LatestSnapshot]
 //   - [ISSCAMetalLayerClientSession.SetLatestSnapshot]
@@ -198,9 +226,23 @@ type ISSCAMetalLayerClientSession interface {
 	EndMs() float64
 	EndNanoseconds() uint64
 	EndSeconds() float64
+	GameModeSupported() int32
+	SetGameModeSupported(value int32)
 	GameSession() ISSGameSessionInterval
 	SetGameSession(value ISSGameSessionInterval)
+	GptkBundleVersion() string
+	SetGptkBundleVersion(value string)
+	GptkExecName() string
+	SetGptkExecName(value string)
+	GptkGraphicsAPI() string
+	SetGptkGraphicsAPI(value string)
+	GptkMPLBundleVersion() string
+	SetGptkMPLBundleVersion(value string)
+	HasMetal4APIUsage() foundation.NSNumber
+	SetHasMetal4APIUsage(value foundation.NSNumber)
 	IncludeTimelines() bool
+	IsProcessTranslated() foundation.NSNumber
+	SetIsProcessTranslated(value foundation.NSNumber)
 	JsonDescription(description uint64) objectivec.IObject
 	LatestSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot
 	SetLatestSnapshot(value ISSCAMetalLayerClientResourceUsageSnapshot)
@@ -428,12 +470,54 @@ func (s SSCAMetalLayerClientSession) EndDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("endDate"))
 	return foundation.NSDateFromID(objc.ID(rv))
 }
+func (s SSCAMetalLayerClientSession) GameModeSupported() int32 {
+	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("gameModeSupported"))
+	return rv
+}
+func (s SSCAMetalLayerClientSession) SetGameModeSupported(value int32) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGameModeSupported:"), value)
+}
 func (s SSCAMetalLayerClientSession) GameSession() ISSGameSessionInterval {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gameSession"))
 	return SSGameSessionIntervalFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerClientSession) SetGameSession(value ISSGameSessionInterval) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGameSession:"), value)
+}
+func (s SSCAMetalLayerClientSession) GptkBundleVersion() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gptkBundleVersion"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientSession) SetGptkBundleVersion(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGptkBundleVersion:"), objc.String(value))
+}
+func (s SSCAMetalLayerClientSession) GptkExecName() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gptkExecName"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientSession) SetGptkExecName(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGptkExecName:"), objc.String(value))
+}
+func (s SSCAMetalLayerClientSession) GptkGraphicsAPI() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gptkGraphicsAPI"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientSession) SetGptkGraphicsAPI(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGptkGraphicsAPI:"), objc.String(value))
+}
+func (s SSCAMetalLayerClientSession) GptkMPLBundleVersion() string {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gptkMPLBundleVersion"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (s SSCAMetalLayerClientSession) SetGptkMPLBundleVersion(value string) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGptkMPLBundleVersion:"), objc.String(value))
+}
+func (s SSCAMetalLayerClientSession) HasMetal4APIUsage() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("hasMetal4APIUsage"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientSession) SetHasMetal4APIUsage(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHasMetal4APIUsage:"), value)
 }
 func (s SSCAMetalLayerClientSession) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
@@ -442,6 +526,13 @@ func (s SSCAMetalLayerClientSession) Hash() uint64 {
 func (s SSCAMetalLayerClientSession) IncludeTimelines() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("includeTimelines"))
 	return rv
+}
+func (s SSCAMetalLayerClientSession) IsProcessTranslated() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("isProcessTranslated"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientSession) SetIsProcessTranslated(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsProcessTranslated:"), value)
 }
 func (s SSCAMetalLayerClientSession) LatestSnapshot() ISSCAMetalLayerClientResourceUsageSnapshot {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("latestSnapshot"))

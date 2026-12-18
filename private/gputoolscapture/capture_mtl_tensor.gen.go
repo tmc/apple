@@ -49,6 +49,7 @@ func (cc CaptureMTLTensorClass) Alloc() CaptureMTLTensor {
 //
 //   - [CaptureMTLTensor.AllocatedSize]
 //   - [CaptureMTLTensor.AllocationID]
+//   - [CaptureMTLTensor.AuxiliaryPlanes]
 //   - [CaptureMTLTensor.GetBaseObject]
 //   - [CaptureMTLTensor.Buffer]
 //   - [CaptureMTLTensor.BufferOffset]
@@ -60,11 +61,11 @@ func (cc CaptureMTLTensorClass) Alloc() CaptureMTLTensor {
 //   - [CaptureMTLTensor.DoesAliasAnyResourcesCount]
 //   - [CaptureMTLTensor.DoesAliasResource]
 //   - [CaptureMTLTensor.GetBytesStridesFromSliceOriginSliceDimensions]
+//   - [CaptureMTLTensor.GetBytesStridesFromSliceOriginSliceDimensionsPlane]
 //   - [CaptureMTLTensor.GpuResourceID]
 //   - [CaptureMTLTensor.HazardTrackingMode]
 //   - [CaptureMTLTensor.Heap]
 //   - [CaptureMTLTensor.HeapOffset]
-//   - [CaptureMTLTensor.InternalMTLBuffer]
 //   - [CaptureMTLTensor.IsAliasable]
 //   - [CaptureMTLTensor.IsComplete]
 //   - [CaptureMTLTensor.IsPurgeable]
@@ -79,6 +80,7 @@ func (cc CaptureMTLTensorClass) Alloc() CaptureMTLTensor {
 //   - [CaptureMTLTensor.OriginalObject]
 //   - [CaptureMTLTensor.ParentTensor]
 //   - [CaptureMTLTensor.ProtectionOptions]
+//   - [CaptureMTLTensor.ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides]
 //   - [CaptureMTLTensor.ReplaceSliceOriginSliceDimensionsWithBytesStrides]
 //   - [CaptureMTLTensor.ResourceIndex]
 //   - [CaptureMTLTensor.ResourceOptions]
@@ -95,6 +97,8 @@ func (cc CaptureMTLTensorClass) Alloc() CaptureMTLTensor {
 //   - [CaptureMTLTensor.UnfilteredResourceOptions]
 //   - [CaptureMTLTensor.Usage]
 //   - [CaptureMTLTensor.WaitUntilComplete]
+//   - [CaptureMTLTensor.WrapAuxiliaryPlanesWithAttachments]
+//   - [CaptureMTLTensor.InitWithBaseObjectAttachments]
 //   - [CaptureMTLTensor.InitWithBaseObjectCaptureBuffer]
 //   - [CaptureMTLTensor.InitWithBaseObjectCaptureDevice]
 //   - [CaptureMTLTensor.InitWithBaseObjectCaptureTensor]
@@ -120,6 +124,7 @@ var _ ICaptureMTLTensor = CaptureMTLTensor{}
 //
 //   - [ICaptureMTLTensor.AllocatedSize]
 //   - [ICaptureMTLTensor.AllocationID]
+//   - [ICaptureMTLTensor.AuxiliaryPlanes]
 //   - [ICaptureMTLTensor.GetBaseObject]
 //   - [ICaptureMTLTensor.Buffer]
 //   - [ICaptureMTLTensor.BufferOffset]
@@ -131,11 +136,11 @@ var _ ICaptureMTLTensor = CaptureMTLTensor{}
 //   - [ICaptureMTLTensor.DoesAliasAnyResourcesCount]
 //   - [ICaptureMTLTensor.DoesAliasResource]
 //   - [ICaptureMTLTensor.GetBytesStridesFromSliceOriginSliceDimensions]
+//   - [ICaptureMTLTensor.GetBytesStridesFromSliceOriginSliceDimensionsPlane]
 //   - [ICaptureMTLTensor.GpuResourceID]
 //   - [ICaptureMTLTensor.HazardTrackingMode]
 //   - [ICaptureMTLTensor.Heap]
 //   - [ICaptureMTLTensor.HeapOffset]
-//   - [ICaptureMTLTensor.InternalMTLBuffer]
 //   - [ICaptureMTLTensor.IsAliasable]
 //   - [ICaptureMTLTensor.IsComplete]
 //   - [ICaptureMTLTensor.IsPurgeable]
@@ -150,6 +155,7 @@ var _ ICaptureMTLTensor = CaptureMTLTensor{}
 //   - [ICaptureMTLTensor.OriginalObject]
 //   - [ICaptureMTLTensor.ParentTensor]
 //   - [ICaptureMTLTensor.ProtectionOptions]
+//   - [ICaptureMTLTensor.ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides]
 //   - [ICaptureMTLTensor.ReplaceSliceOriginSliceDimensionsWithBytesStrides]
 //   - [ICaptureMTLTensor.ResourceIndex]
 //   - [ICaptureMTLTensor.ResourceOptions]
@@ -166,6 +172,8 @@ var _ ICaptureMTLTensor = CaptureMTLTensor{}
 //   - [ICaptureMTLTensor.UnfilteredResourceOptions]
 //   - [ICaptureMTLTensor.Usage]
 //   - [ICaptureMTLTensor.WaitUntilComplete]
+//   - [ICaptureMTLTensor.WrapAuxiliaryPlanesWithAttachments]
+//   - [ICaptureMTLTensor.InitWithBaseObjectAttachments]
 //   - [ICaptureMTLTensor.InitWithBaseObjectCaptureBuffer]
 //   - [ICaptureMTLTensor.InitWithBaseObjectCaptureDevice]
 //   - [ICaptureMTLTensor.InitWithBaseObjectCaptureTensor]
@@ -180,6 +188,7 @@ type ICaptureMTLTensor interface {
 
 	AllocatedSize() uint64
 	AllocationID() uint64
+	AuxiliaryPlanes() foundation.INSArray
 	GetBaseObject() unsafe.Pointer
 	Buffer() unsafe.Pointer
 	BufferOffset() uint64
@@ -191,11 +200,11 @@ type ICaptureMTLTensor interface {
 	DoesAliasAnyResourcesCount(resources []objectivec.IObject, count uint64) bool
 	DoesAliasResource(resource objectivec.IObject) bool
 	GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject)
+	GetBytesStridesFromSliceOriginSliceDimensionsPlane(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64)
 	GpuResourceID() metal.MTLResourceID
 	HazardTrackingMode() uint64
 	Heap() unsafe.Pointer
 	HeapOffset() uint64
-	InternalMTLBuffer() objectivec.IObject
 	IsAliasable() bool
 	IsComplete() bool
 	IsPurgeable() bool
@@ -210,6 +219,7 @@ type ICaptureMTLTensor interface {
 	OriginalObject() objectivec.IObject
 	ParentTensor() objectivec.IObject
 	ProtectionOptions() uint64
+	ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, plane int64, bytes unsafe.Pointer, strides objectivec.IObject)
 	ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject)
 	ResourceIndex() uint64
 	ResourceOptions() uint64
@@ -226,6 +236,8 @@ type ICaptureMTLTensor interface {
 	UnfilteredResourceOptions() uint64
 	Usage() uint64
 	WaitUntilComplete()
+	WrapAuxiliaryPlanesWithAttachments(attachments objectivec.IObject)
+	InitWithBaseObjectAttachments(object objectivec.IObject, attachments objectivec.IObject) CaptureMTLTensor
 	InitWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLTensor
 	InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLTensor
 	InitWithBaseObjectCaptureTensor(object objectivec.IObject, tensor objectivec.IObject) CaptureMTLTensor
@@ -252,6 +264,16 @@ func NewCaptureMTLTensor() CaptureMTLTensor {
 	class := getCaptureMTLTensorClass()
 	rv := objc.SendIfResponds[CaptureMTLTensor](objc.ID(class.class), objc.Sel("new"))
 	return rv
+}
+
+func NewCaptureMTLTensorWithBaseObjectAttachments(object objectivec.IObject, attachments objectivec.IObject) CaptureMTLTensor {
+	instance := getCaptureMTLTensorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:attachments:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTensor{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:attachments:"), object, attachments)
+	return CaptureMTLTensorFromID(rv)
 }
 
 func NewCaptureMTLTensorWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLTensor {
@@ -299,9 +321,8 @@ func (c CaptureMTLTensor) DoesAliasResource(resource objectivec.IObject) bool {
 func (c CaptureMTLTensor) GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:"), bytes, strides, origin, dimensions)
 }
-func (c CaptureMTLTensor) InternalMTLBuffer() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("internalMTLBuffer"))
-	return objectivec.Object{ID: rv}
+func (c CaptureMTLTensor) GetBytesStridesFromSliceOriginSliceDimensionsPlane(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:plane:"), bytes, strides, origin, dimensions, plane)
 }
 func (c CaptureMTLTensor) IsAliasable() bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("isAliasable"))
@@ -330,7 +351,6 @@ func (c CaptureMTLTensor) NewTensorViewWithReshapedDescriptorError(descriptor ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newTensorViewWithReshapedDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -340,7 +360,6 @@ func (c CaptureMTLTensor) NewTensorViewWithSliceError(slice MTLTensorSlice) (obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newTensorViewWithSlice:error:"), slice, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -357,6 +376,9 @@ func (c CaptureMTLTensor) OriginalObject() objectivec.IObject {
 func (c CaptureMTLTensor) ParentTensor() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("parentTensor"))
 	return objectivec.Object{ID: rv}
+}
+func (c CaptureMTLTensor) ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, plane int64, bytes unsafe.Pointer, strides objectivec.IObject) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:plane:withBytes:strides:"), origin, dimensions, plane, bytes, strides)
 }
 func (c CaptureMTLTensor) ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:withBytes:strides:"), origin, dimensions, bytes, strides)
@@ -379,6 +401,13 @@ func (c CaptureMTLTensor) Touch() {
 func (c CaptureMTLTensor) WaitUntilComplete() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitUntilComplete"))
 }
+func (c CaptureMTLTensor) WrapAuxiliaryPlanesWithAttachments(attachments objectivec.IObject) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("wrapAuxiliaryPlanesWithAttachments:"), attachments)
+}
+func (c CaptureMTLTensor) InitWithBaseObjectAttachments(object objectivec.IObject, attachments objectivec.IObject) CaptureMTLTensor {
+	rv := objc.SendIfResponds[CaptureMTLTensor](c.ID, objc.Sel("initWithBaseObject:attachments:"), object, attachments)
+	return rv
+}
 func (c CaptureMTLTensor) InitWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLTensor {
 	rv := objc.SendIfResponds[CaptureMTLTensor](c.ID, objc.Sel("initWithBaseObject:captureBuffer:"), object, buffer)
 	return rv
@@ -399,6 +428,10 @@ func (c CaptureMTLTensor) AllocatedSize() uint64 {
 func (c CaptureMTLTensor) AllocationID() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("allocationID"))
 	return rv
+}
+func (c CaptureMTLTensor) AuxiliaryPlanes() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("auxiliaryPlanes"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }
 func (c CaptureMTLTensor) GetBaseObject() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("baseObject"))

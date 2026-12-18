@@ -116,7 +116,6 @@ func NewDIStatsParamsWithURLError(url foundation.NSURL) (DIStatsParams, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIStatsParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -134,7 +133,6 @@ func NewDIStatsParamsWithURLInstanceIdError(url foundation.NSURL, id objectivec.
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:instanceId:error:"), url, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIStatsParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -147,7 +145,6 @@ func (d DIStatsParams) StatsWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("statsWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -157,7 +154,6 @@ func (d DIStatsParams) InitWithURLInstanceIdError(url foundation.NSURL, id objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:instanceId:error:"), url, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIStatsParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIStatsParamsFromID(rv), nil

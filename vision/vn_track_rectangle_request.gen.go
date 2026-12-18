@@ -3,7 +3,6 @@
 package vision
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -205,23 +204,4 @@ func (t VNTrackRectangleRequest) InitWithRectangleObservationCompletionHandler(o
 	defer _cleanup1()
 	rv := objc.Send[VNTrackRectangleRequest](t.ID, objc.Sel("initWithRectangleObservation:completionHandler:"), observation, _block1)
 	return rv
-}
-
-// InitWithRectangleObservationSync is a synchronous wrapper around [VNTrackRectangleRequest.InitWithRectangleObservationCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t VNTrackRectangleRequest) InitWithRectangleObservationSync(ctx context.Context, observation IVNRectangleObservation) (*VNRequest, error) {
-	type result struct {
-		val *VNRequest
-		err error
-	}
-	done := make(chan result, 1)
-	t.InitWithRectangleObservationCompletionHandler(observation, func(val *VNRequest, err error) {
-		done <- result{val, err}
-	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

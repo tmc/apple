@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -132,7 +133,6 @@ func NewGTFileWriterSessionUncompressedWithFileEntriesRelativeToURLOptionsError(
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileEntries:relativeToURL:options:error:"), entries, url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return GTFileWriterSessionUncompressed{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -199,7 +199,6 @@ func (g GTFileWriterSessionUncompressed) _writeUncompressedFileDataLengthError(d
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_writeUncompressedFileData:length:error:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -227,14 +226,14 @@ func (g GTFileWriterSessionUncompressed) Finish(finish *objc.ID) bool {
 	return rv
 }
 func (g GTFileWriterSessionUncompressed) WriteFileDataCompletionHandler(data objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("writeFileData:completionHandler:"), data, _block1)
 }
 func (g GTFileWriterSessionUncompressed) InitWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (GTFileWriterSessionUncompressed, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initWithFileEntries:relativeToURL:options:error:"), entries, url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return GTFileWriterSessionUncompressed{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return GTFileWriterSessionUncompressedFromID(rv), nil
@@ -245,7 +244,6 @@ func (_GTFileWriterSessionUncompressedClass GTFileWriterSessionUncompressedClass
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTFileWriterSessionUncompressedClass.class), objc.Sel("sessionWithFileEntries:relativeToURL:options:error:"), entries, url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -272,14 +270,19 @@ func (g GTFileWriterSessionUncompressed) Superclass() objc.Class {
 // WriteFileData is a synchronous wrapper around [GTFileWriterSessionUncompressed.WriteFileDataCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTFileWriterSessionUncompressed) WriteFileData(ctx context.Context, data objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.WriteFileDataCompletionHandler(data, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.WriteFileDataCompletionHandler(data, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

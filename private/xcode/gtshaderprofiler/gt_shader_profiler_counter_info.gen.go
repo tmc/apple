@@ -60,6 +60,7 @@ func (gc GTShaderProfilerCounterInfoClass) Alloc() GTShaderProfilerCounterInfo {
 //   - [GTShaderProfilerCounterInfo.SetNonOverlappingEncoderDataIndex]
 //   - [GTShaderProfilerCounterInfo.NonOverlappingGPUCommandDataIndex]
 //   - [GTShaderProfilerCounterInfo.SetNonOverlappingGPUCommandDataIndex]
+//   - [GTShaderProfilerCounterInfo.PerBatchIdEncoderContribution]
 //   - [GTShaderProfilerCounterInfo.RequiresBatchIDFiltering]
 //   - [GTShaderProfilerCounterInfo.SetRequiresBatchIDFiltering]
 //   - [GTShaderProfilerCounterInfo.StringFromMemoryByteCount]
@@ -99,6 +100,7 @@ var _ IGTShaderProfilerCounterInfo = GTShaderProfilerCounterInfo{}
 //   - [IGTShaderProfilerCounterInfo.SetNonOverlappingEncoderDataIndex]
 //   - [IGTShaderProfilerCounterInfo.NonOverlappingGPUCommandDataIndex]
 //   - [IGTShaderProfilerCounterInfo.SetNonOverlappingGPUCommandDataIndex]
+//   - [IGTShaderProfilerCounterInfo.PerBatchIdEncoderContribution]
 //   - [IGTShaderProfilerCounterInfo.RequiresBatchIDFiltering]
 //   - [IGTShaderProfilerCounterInfo.SetRequiresBatchIDFiltering]
 //   - [IGTShaderProfilerCounterInfo.StringFromMemoryByteCount]
@@ -127,6 +129,7 @@ type IGTShaderProfilerCounterInfo interface {
 	SetNonOverlappingEncoderDataIndex(value int32)
 	NonOverlappingGPUCommandDataIndex() int32
 	SetNonOverlappingGPUCommandDataIndex(value int32)
+	PerBatchIdEncoderContribution() bool
 	RequiresBatchIDFiltering() bool
 	SetRequiresBatchIDFiltering(value bool)
 	StringFromMemoryByteCount(count uint64) objectivec.IObject
@@ -158,6 +161,10 @@ func NewGTShaderProfilerCounterInfo() GTShaderProfilerCounterInfo {
 
 func NewGTShaderProfilerCounterInfoWithSpecParent(spec objectivec.IObject, parent objectivec.IObject) GTShaderProfilerCounterInfo {
 	instance := getGTShaderProfilerCounterInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpec:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerCounterInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpec:parent:"), spec, parent)
 	return GTShaderProfilerCounterInfoFromID(rv)
 }
@@ -240,6 +247,10 @@ func (g GTShaderProfilerCounterInfo) NonOverlappingGPUCommandDataIndex() int32 {
 }
 func (g GTShaderProfilerCounterInfo) SetNonOverlappingGPUCommandDataIndex(value int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNonOverlappingGPUCommandDataIndex:"), value)
+}
+func (g GTShaderProfilerCounterInfo) PerBatchIdEncoderContribution() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("perBatchIdEncoderContribution"))
+	return rv
 }
 func (g GTShaderProfilerCounterInfo) RequiresBatchIDFiltering() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("requiresBatchIDFiltering"))

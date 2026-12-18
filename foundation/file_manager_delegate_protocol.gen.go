@@ -567,9 +567,12 @@ type NSFileManagerDelegateConfig struct {
 
 // NewNSFileManagerDelegate creates an Objective-C object implementing the [NSFileManagerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSFileManagerDelegateObject] satisfies the [NSFileManagerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -578,234 +581,242 @@ type NSFileManagerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/foundation/nsfilemanagerdelegate
 func NewNSFileManagerDelegate(config NSFileManagerDelegateConfig) NSFileManagerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSFileManagerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.FileManagerShouldMoveItemAtURLToURL != nil {
-		fn := config.FileManagerShouldMoveItemAtURLToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldMoveItemAtURL:toURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, srcURLID objc.ID, dstURLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldMoveItemAtURL:toURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				srcURL := objectivec.ObjectFromID(srcURLID)
-				dstURL := objectivec.ObjectFromID(dstURLID)
-				_delegateResult := fn(fileManager, srcURL, dstURL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.FileManagerShouldProceedAfterErrorMovingItemAtURLToURL != nil {
-		fn := config.FileManagerShouldProceedAfterErrorMovingItemAtURLToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldProceedAfterError:movingItemAtURL:toURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, srcURLID objc.ID, dstURLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:movingItemAtURL:toURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				error_ := objectivec.ObjectFromID(error_ID)
-				srcURL := objectivec.ObjectFromID(srcURLID)
-				dstURL := objectivec.ObjectFromID(dstURLID)
-				_delegateResult := fn(fileManager, error_, srcURL, dstURL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.FileManagerShouldCopyItemAtURLToURL != nil {
-		fn := config.FileManagerShouldCopyItemAtURLToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldCopyItemAtURL:toURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, srcURLID objc.ID, dstURLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldCopyItemAtURL:toURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				srcURL := objectivec.ObjectFromID(srcURLID)
-				dstURL := objectivec.ObjectFromID(dstURLID)
-				_delegateResult := fn(fileManager, srcURL, dstURL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.FileManagerShouldProceedAfterErrorCopyingItemAtURLToURL != nil {
-		fn := config.FileManagerShouldProceedAfterErrorCopyingItemAtURLToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldProceedAfterError:copyingItemAtURL:toURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, srcURLID objc.ID, dstURLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:copyingItemAtURL:toURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				error_ := objectivec.ObjectFromID(error_ID)
-				srcURL := objectivec.ObjectFromID(srcURLID)
-				dstURL := objectivec.ObjectFromID(dstURLID)
-				_delegateResult := fn(fileManager, error_, srcURL, dstURL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.FileManagerShouldRemoveItemAtURL != nil {
-		fn := config.FileManagerShouldRemoveItemAtURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldRemoveItemAtURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, URLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldRemoveItemAtURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				URL := objectivec.ObjectFromID(URLID)
-				_delegateResult := fn(fileManager, URL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.FileManagerShouldProceedAfterErrorRemovingItemAtURL != nil {
-		fn := config.FileManagerShouldProceedAfterErrorRemovingItemAtURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldProceedAfterError:removingItemAtURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, URLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:removingItemAtURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				error_ := objectivec.ObjectFromID(error_ID)
-				URL := objectivec.ObjectFromID(URLID)
-				_delegateResult := fn(fileManager, error_, URL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.FileManagerShouldLinkItemAtURLToURL != nil {
-		fn := config.FileManagerShouldLinkItemAtURLToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldLinkItemAtURL:toURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, srcURLID objc.ID, dstURLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldLinkItemAtURL:toURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				srcURL := objectivec.ObjectFromID(srcURLID)
-				dstURL := objectivec.ObjectFromID(dstURLID)
-				_delegateResult := fn(fileManager, srcURL, dstURL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.FileManagerShouldProceedAfterErrorLinkingItemAtURLToURL != nil {
-		fn := config.FileManagerShouldProceedAfterErrorLinkingItemAtURLToURL
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("fileManager:shouldProceedAfterError:linkingItemAtURL:toURL:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, srcURLID objc.ID, dstURLID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:linkingItemAtURL:toURL:")
-					}
-				}()
-				fileManager := NSFileManagerFromID(fileManagerID)
-				error_ := objectivec.ObjectFromID(error_ID)
-				srcURL := objectivec.ObjectFromID(srcURLID)
-				dstURL := objectivec.ObjectFromID(dstURLID)
-				_delegateResult := fn(fileManager, error_, srcURL, dstURL)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSFileManagerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSFileManagerDelegate.New(&config, []bool{
+		config.FileManagerShouldMoveItemAtURLToURL != nil,
+		config.FileManagerShouldProceedAfterErrorMovingItemAtURLToURL != nil,
+		config.FileManagerShouldCopyItemAtURLToURL != nil,
+		config.FileManagerShouldProceedAfterErrorCopyingItemAtURLToURL != nil,
+		config.FileManagerShouldRemoveItemAtURL != nil,
+		config.FileManagerShouldProceedAfterErrorRemovingItemAtURL != nil,
+		config.FileManagerShouldLinkItemAtURLToURL != nil,
+		config.FileManagerShouldProceedAfterErrorLinkingItemAtURLToURL != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSFileManagerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSFileManagerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSFileManagerDelegateObjectFromID(instance)
 }
+
+// delegateClassNSFileManagerDelegate holds the Objective-C classes behind
+// [NewNSFileManagerDelegate]. Its methods are shared by every object and find the
+// object's [NSFileManagerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSFileManagerDelegate = objc.NewDelegateClass("NSFileManagerDelegate",
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldMoveItemAtURL:toURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, srcURLID objc.ID, dstURLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldMoveItemAtURLToURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldMoveItemAtURLToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldMoveItemAtURL:toURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			srcURL := objectivec.ObjectFromID(srcURLID)
+			dstURL := objectivec.ObjectFromID(dstURLID)
+			_delegateResult = fn(fileManager, srcURL, dstURL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldProceedAfterError:movingItemAtURL:toURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, srcURLID objc.ID, dstURLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldProceedAfterErrorMovingItemAtURLToURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldProceedAfterErrorMovingItemAtURLToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:movingItemAtURL:toURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			error_ := objectivec.ObjectFromID(error_ID)
+			srcURL := objectivec.ObjectFromID(srcURLID)
+			dstURL := objectivec.ObjectFromID(dstURLID)
+			_delegateResult = fn(fileManager, error_, srcURL, dstURL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldCopyItemAtURL:toURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, srcURLID objc.ID, dstURLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldCopyItemAtURLToURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldCopyItemAtURLToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldCopyItemAtURL:toURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			srcURL := objectivec.ObjectFromID(srcURLID)
+			dstURL := objectivec.ObjectFromID(dstURLID)
+			_delegateResult = fn(fileManager, srcURL, dstURL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldProceedAfterError:copyingItemAtURL:toURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, srcURLID objc.ID, dstURLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldProceedAfterErrorCopyingItemAtURLToURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldProceedAfterErrorCopyingItemAtURLToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:copyingItemAtURL:toURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			error_ := objectivec.ObjectFromID(error_ID)
+			srcURL := objectivec.ObjectFromID(srcURLID)
+			dstURL := objectivec.ObjectFromID(dstURLID)
+			_delegateResult = fn(fileManager, error_, srcURL, dstURL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldRemoveItemAtURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, URLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldRemoveItemAtURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldRemoveItemAtURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldRemoveItemAtURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			URL := objectivec.ObjectFromID(URLID)
+			_delegateResult = fn(fileManager, URL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldProceedAfterError:removingItemAtURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, URLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldProceedAfterErrorRemovingItemAtURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldProceedAfterErrorRemovingItemAtURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:removingItemAtURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			error_ := objectivec.ObjectFromID(error_ID)
+			URL := objectivec.ObjectFromID(URLID)
+			_delegateResult = fn(fileManager, error_, URL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldLinkItemAtURL:toURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, srcURLID objc.ID, dstURLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldLinkItemAtURLToURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldLinkItemAtURLToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldLinkItemAtURL:toURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			srcURL := objectivec.ObjectFromID(srcURLID)
+			dstURL := objectivec.ObjectFromID(dstURLID)
+			_delegateResult = fn(fileManager, srcURL, dstURL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "fileManager:shouldProceedAfterError:linkingItemAtURL:toURL:",
+		Fn: func(self objc.ID, _cmd objc.SEL, fileManagerID objc.ID, error_ID objc.ID, srcURLID objc.ID, dstURLID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSFileManagerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.FileManagerShouldProceedAfterErrorLinkingItemAtURLToURL == nil {
+				return
+			}
+			fn := _delegateConfig.FileManagerShouldProceedAfterErrorLinkingItemAtURLToURL
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSFileManagerDelegate", "fileManager:shouldProceedAfterError:linkingItemAtURL:toURL:")
+				}
+			}()
+			fileManager := NSFileManagerFromID(fileManagerID)
+			error_ := objectivec.ObjectFromID(error_ID)
+			srcURL := objectivec.ObjectFromID(srcURLID)
+			dstURL := objectivec.ObjectFromID(dstURLID)
+			_delegateResult = fn(fileManager, error_, srcURL, dstURL)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

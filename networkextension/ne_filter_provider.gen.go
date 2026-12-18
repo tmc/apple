@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -196,7 +197,8 @@ func NewFilterProvider() NEFilterProvider {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterProvider/startFilter(completionHandler:)
 func (f NEFilterProvider) StartFilterWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](f.ID, objc.Sel("startFilterWithCompletionHandler:"), _block0)
 }
 
@@ -215,7 +217,8 @@ func (f NEFilterProvider) StartFilterWithCompletionHandler(completionHandler Err
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEFilterProvider/stopFilter(with:completionHandler:)
 func (f NEFilterProvider) StopFilterWithReasonCompletionHandler(reason NEProviderStopReason, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("stopFilterWithReason:completionHandler:"), reason, _block1)
 }
 
@@ -254,29 +257,30 @@ func (f NEFilterProvider) FilterConfiguration() INEFilterProviderConfiguration {
 // StartFilter is a synchronous wrapper around [NEFilterProvider.StartFilterWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NEFilterProvider) StartFilter(ctx context.Context) error {
-	done := make(chan error, 1)
-	f.StartFilterWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.StartFilterWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // StopFilterWithReason is a synchronous wrapper around [NEFilterProvider.StopFilterWithReasonCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NEFilterProvider) StopFilterWithReason(ctx context.Context, reason NEProviderStopReason) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	f.StopFilterWithReasonCompletionHandler(reason, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

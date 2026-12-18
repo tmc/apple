@@ -240,8 +240,12 @@ func NewNSTimeZone() NSTimeZone {
 	return rv
 }
 
-// Deprecated: use NewNSTimeZone instead.
-var NewTimeZone = NewNSTimeZone
+// Deprecated: Use [NewNSTimeZone] instead.
+//
+//go:fix inline
+func NewTimeZone() NSTimeZone {
+	return NewNSTimeZone()
+}
 
 // Returns a time zone object offset from Greenwich Mean Time by a given
 // number of seconds.
@@ -264,8 +268,12 @@ func NewNSTimeZoneForSecondsFromGMT(seconds int) NSTimeZone {
 	return NSTimeZoneFromID(rv)
 }
 
-// Deprecated: use NewNSTimeZoneForSecondsFromGMT instead.
-var NewTimeZoneForSecondsFromGMT = NewNSTimeZoneForSecondsFromGMT
+// Deprecated: Use [NewNSTimeZoneForSecondsFromGMT] instead.
+//
+//go:fix inline
+func NewTimeZoneForSecondsFromGMT(seconds int) NSTimeZone {
+	return NewNSTimeZoneForSecondsFromGMT(seconds)
+}
 
 // Returns the time zone object identified by a given abbreviation.
 //
@@ -291,8 +299,12 @@ func NewNSTimeZoneWithAbbreviation(abbreviation string) NSTimeZone {
 	return NSTimeZoneFromID(rv)
 }
 
-// Deprecated: use NewNSTimeZoneWithAbbreviation instead.
-var NewTimeZoneWithAbbreviation = NewNSTimeZoneWithAbbreviation
+// Deprecated: Use [NewNSTimeZoneWithAbbreviation] instead.
+//
+//go:fix inline
+func NewTimeZoneWithAbbreviation(abbreviation string) NSTimeZone {
+	return NewNSTimeZoneWithAbbreviation(abbreviation)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSTimeZone/init(coder:)
 func NewNSTimeZoneWithCoder(coder INSCoder) NSTimeZone {
@@ -301,8 +313,12 @@ func NewNSTimeZoneWithCoder(coder INSCoder) NSTimeZone {
 	return NSTimeZoneFromID(rv)
 }
 
-// Deprecated: use NewNSTimeZoneWithCoder instead.
-var NewTimeZoneWithCoder = NewNSTimeZoneWithCoder
+// Deprecated: Use [NewNSTimeZoneWithCoder] instead.
+//
+//go:fix inline
+func NewTimeZoneWithCoder(coder INSCoder) NSTimeZone {
+	return NewNSTimeZoneWithCoder(coder)
+}
 
 // Returns a time zone initialized with a given identifier.
 //
@@ -325,8 +341,12 @@ func NewNSTimeZoneWithName(tzName string) NSTimeZone {
 	return NSTimeZoneFromID(rv)
 }
 
-// Deprecated: use NewNSTimeZoneWithName instead.
-var NewTimeZoneWithName = NewNSTimeZoneWithName
+// Deprecated: Use [NewNSTimeZoneWithName] instead.
+//
+//go:fix inline
+func NewTimeZoneWithName(tzName string) NSTimeZone {
+	return NewNSTimeZoneWithName(tzName)
+}
 
 // Initializes a time zone with a given identifier and time zone data.
 //
@@ -347,8 +367,12 @@ func NewNSTimeZoneWithNameData(tzName string, aData INSData) NSTimeZone {
 	return NSTimeZoneFromID(rv)
 }
 
-// Deprecated: use NewNSTimeZoneWithNameData instead.
-var NewTimeZoneWithNameData = NewNSTimeZoneWithNameData
+// Deprecated: Use [NewNSTimeZoneWithNameData] instead.
+//
+//go:fix inline
+func NewTimeZoneWithNameData(tzName string, aData INSData) NSTimeZone {
+	return NewNSTimeZoneWithNameData(tzName, aData)
+}
 
 // Returns a time zone initialized with a given identifier.
 //

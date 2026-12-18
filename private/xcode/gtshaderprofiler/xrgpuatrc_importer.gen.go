@@ -122,6 +122,10 @@ func NewXRGPUATRCImporter() XRGPUATRCImporter {
 
 func NewXRGPUATRCImporterWithkTraceFile(file objectivec.IObject) XRGPUATRCImporter {
 	instance := getXRGPUATRCImporterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithkTraceFile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRGPUATRCImporter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithkTraceFile:"), file)
 	return XRGPUATRCImporterFromID(rv)
 }

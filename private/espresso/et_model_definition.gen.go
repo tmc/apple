@@ -130,7 +130,6 @@ func NewETModelDefinitionWithInferenceNetworkPathError(path objectivec.IObject) 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInferenceNetworkPath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETModelDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -148,7 +147,6 @@ func NewETModelDefinitionWithInferenceNetworkPathInferenceInputsInferenceOutputs
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInferenceNetworkPath:inferenceInputs:inferenceOutputs:error:"), path, inputs, outputs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETModelDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -166,7 +164,6 @@ func NewETModelDefinitionWithTrainingNetworkPathInferenceInputsInferenceOutputsT
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTrainingNetworkPath:inferenceInputs:inferenceOutputs:trainingInputs:trainingOutputs:trainingControlVariableName:withInitializer:error:"), path, inputs, outputs, inputs2, outputs2, name, initializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETModelDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -179,7 +176,6 @@ func (e ETModelDefinition) InitWithInferenceNetworkPathError(path objectivec.IOb
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithInferenceNetworkPath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETModelDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ETModelDefinitionFromID(rv), nil
@@ -189,7 +185,6 @@ func (e ETModelDefinition) InitWithInferenceNetworkPathInferenceInputsInferenceO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithInferenceNetworkPath:inferenceInputs:inferenceOutputs:error:"), path, inputs, outputs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETModelDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ETModelDefinitionFromID(rv), nil
@@ -199,7 +194,6 @@ func (e ETModelDefinition) InitWithTrainingNetworkPathInferenceInputsInferenceOu
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithTrainingNetworkPath:inferenceInputs:inferenceOutputs:trainingInputs:trainingOutputs:trainingControlVariableName:withInitializer:error:"), path, inputs, outputs, inputs2, outputs2, name, initializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETModelDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ETModelDefinitionFromID(rv), nil

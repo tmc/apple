@@ -155,6 +155,10 @@ func NewDvtVMURangeArray() DvtVMURangeArray {
 
 func NewDvtVMURangeArrayWithRangesCount(ranges []VMURange, count uint32) DvtVMURangeArray {
 	instance := getDvtVMURangeArrayClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRanges:count:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMURangeArray{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRanges:count:"), objc.CArray(ranges), count)
 	return DvtVMURangeArrayFromID(rv)
 }

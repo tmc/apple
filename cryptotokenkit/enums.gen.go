@@ -22,7 +22,8 @@ const (
 	// TKErrorCodeCommunicationError: A communication error occurred.
 	TKErrorCodeCommunicationError TKErrorCode = -2
 	// TKErrorCodeCorruptedData: The data was corrupted.
-	TKErrorCodeCorruptedData TKErrorCode = -3
+	TKErrorCodeCorruptedData        TKErrorCode = -3
+	TKErrorCodeInvalidatedDeviceKey TKErrorCode = -10
 	// TKErrorCodeNotImplemented: The functionality is not implemented.
 	TKErrorCodeNotImplemented TKErrorCode = -1
 	// TKErrorCodeObjectNotFound: The object was not found.
@@ -47,6 +48,8 @@ func (e TKErrorCode) String() string {
 		return "TKErrorCodeCommunicationError"
 	case TKErrorCodeCorruptedData:
 		return "TKErrorCodeCorruptedData"
+	case TKErrorCodeInvalidatedDeviceKey:
+		return "TKErrorCodeInvalidatedDeviceKey"
 	case TKErrorCodeNotImplemented:
 		return "TKErrorCodeNotImplemented"
 	case TKErrorCodeObjectNotFound:

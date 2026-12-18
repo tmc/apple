@@ -181,7 +181,7 @@ func (d DTKPKDebugCodeSet) CreateFilterMask(mask bool) string {
 	return objc.GoString(rv)
 }
 func (d DTKPKDebugCodeSet) CreateKperfFilter() KperfKdebugFilterRef {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createKperfFilter"))
+	rv := objc.SendIfResponds[KperfKdebugFilterRef](d.ID, objc.Sel("createKperfFilter"))
 	return KperfKdebugFilterRef(rv)
 }
 func (d DTKPKDebugCodeSet) LegacyXML() objectivec.IObject {

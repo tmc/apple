@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -297,7 +298,8 @@ func (w WKWebExtension) SupportsManifestVersion(manifestVersion float64) bool {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/extensionWithAppExtensionBundle:completionHandler:
 func (_WKWebExtensionClass WKWebExtensionClass) ExtensionWithAppExtensionBundleCompletionHandler(appExtensionBundle foundation.NSBundle, completionHandler WKWebExtensionErrorHandler) {
-	_block1, _ := NewWKWebExtensionErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewWKWebExtensionErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_WKWebExtensionClass.class), objc.Sel("extensionWithAppExtensionBundle:completionHandler:"), appExtensionBundle, _block1)
 }
 
@@ -318,7 +320,8 @@ func (_WKWebExtensionClass WKWebExtensionClass) ExtensionWithAppExtensionBundleC
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/extensionWithResourceBaseURL:completionHandler:
 func (_WKWebExtensionClass WKWebExtensionClass) ExtensionWithResourceBaseURLCompletionHandler(resourceBaseURL foundation.NSURL, completionHandler WKWebExtensionErrorHandler) {
-	_block1, _ := NewWKWebExtensionErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewWKWebExtensionErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_WKWebExtensionClass.class), objc.Sel("extensionWithResourceBaseURL:completionHandler:"), resourceBaseURL, _block1)
 }
 
@@ -605,16 +608,26 @@ func (wc WKWebExtensionClass) ExtensionWithAppExtensionBundle(ctx context.Contex
 		val *WKWebExtension
 		err error
 	}
-	done := make(chan result, 1)
-	wc.ExtensionWithAppExtensionBundleCompletionHandler(appExtensionBundle, func(val *WKWebExtension, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	wc.ExtensionWithAppExtensionBundleCompletionHandler(appExtensionBundle, func(val *WKWebExtension, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // ExtensionWithResourceBaseURL is a synchronous wrapper around [WKWebExtension.ExtensionWithResourceBaseURLCompletionHandler].
@@ -624,14 +637,24 @@ func (wc WKWebExtensionClass) ExtensionWithResourceBaseURL(ctx context.Context, 
 		val *WKWebExtension
 		err error
 	}
-	done := make(chan result, 1)
-	wc.ExtensionWithResourceBaseURLCompletionHandler(resourceBaseURL, func(val *WKWebExtension, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	wc.ExtensionWithResourceBaseURLCompletionHandler(resourceBaseURL, func(val *WKWebExtension, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

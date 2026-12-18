@@ -173,6 +173,10 @@ func NewGTAGX2StreamDataShaderProfilerProcessor() GTAGX2StreamDataShaderProfiler
 
 func NewGTAGX2StreamDataShaderProfilerProcessorWithStreamData(data objectivec.IObject) GTAGX2StreamDataShaderProfilerProcessor {
 	instance := getGTAGX2StreamDataShaderProfilerProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2StreamDataShaderProfilerProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamData:"), data)
 	return GTAGX2StreamDataShaderProfilerProcessorFromID(rv)
 }

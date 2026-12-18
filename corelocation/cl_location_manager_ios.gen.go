@@ -62,7 +62,8 @@ func (l CLLocationManager) StopUpdatingHeading() {
 // [CLLocationPushServiceError]: https://developer.apple.com/documentation/CoreLocation/CLLocationPushServiceError-swift.struct
 // [Creating a location push service extension]: https://developer.apple.com/documentation/CoreLocation/creating-a-location-push-service-extension
 func (l CLLocationManager) StartMonitoringLocationPushesWithCompletion(completion DataErrorHandler) {
-	_block0, _ := NewDataErrorBlock(completion)
+	_block0, _cleanup0 := NewDataErrorBlock(completion)
+	defer _cleanup0()
 	objc.Send[struct{}](l.ID, objc.Sel("startMonitoringLocationPushesWithCompletion:"), _block0)
 }
 
@@ -84,7 +85,8 @@ func (l CLLocationManager) StopMonitoringLocationPushes() {
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/requestHistoricalLocations(purposeKey:sampleCount:completionHandler:)
 func (l CLLocationManager) RequestHistoricalLocationsWithPurposeKeySampleCountCompletionHandler(purposeKey string, sampleCount int, handler CLLocationArrayErrorHandler) {
-	_block2, _ := NewCLLocationArrayErrorBlock(handler)
+	_block2, _cleanup2 := NewCLLocationArrayErrorBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](l.ID, objc.Sel("requestHistoricalLocationsWithPurposeKey:sampleCount:completionHandler:"), objc.String(purposeKey), sampleCount, _block2)
 }
 

@@ -110,8 +110,12 @@ func NewNSUnitIlluminanceWithCoder(coder INSCoder) UnitIlluminance {
 	return UnitIlluminanceFromID(rv)
 }
 
-// Deprecated: use NewNSUnitIlluminanceWithCoder instead.
-var NewUnitIlluminanceWithCoder = NewNSUnitIlluminanceWithCoder
+// Deprecated: Use [NewNSUnitIlluminanceWithCoder] instead.
+//
+//go:fix inline
+func NewUnitIlluminanceWithCoder(coder INSCoder) UnitIlluminance {
+	return NewNSUnitIlluminanceWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -128,8 +132,12 @@ func NewNSUnitIlluminanceWithSymbol(symbol string) UnitIlluminance {
 	return UnitIlluminanceFromID(rv)
 }
 
-// Deprecated: use NewNSUnitIlluminanceWithSymbol instead.
-var NewUnitIlluminanceWithSymbol = NewNSUnitIlluminanceWithSymbol
+// Deprecated: Use [NewNSUnitIlluminanceWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitIlluminanceWithSymbol(symbol string) UnitIlluminance {
+	return NewNSUnitIlluminanceWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -154,8 +162,12 @@ func NewNSUnitIlluminanceWithSymbolConverter(symbol string, converter INSUnitCon
 	return UnitIlluminanceFromID(rv)
 }
 
-// Deprecated: use NewNSUnitIlluminanceWithSymbolConverter instead.
-var NewUnitIlluminanceWithSymbolConverter = NewNSUnitIlluminanceWithSymbolConverter
+// Deprecated: Use [NewNSUnitIlluminanceWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitIlluminanceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitIlluminance {
+	return NewNSUnitIlluminanceWithSymbolConverter(symbol, converter)
+}
 
 // The lux unit of illuminance.
 //

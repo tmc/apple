@@ -160,8 +160,12 @@ func NewAVPlayerLooper() AVPlayerLooper {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerLooper instead.
-var NewPlayerLooper = NewAVPlayerLooper
+// Deprecated: Use [NewAVPlayerLooper] instead.
+//
+//go:fix inline
+func NewPlayerLooper() AVPlayerLooper {
+	return NewAVPlayerLooper()
+}
 
 // Creates a player looper that continuously plays the full duration of a
 // player item.
@@ -188,8 +192,12 @@ func NewAVPlayerLooperWithPlayerTemplateItem(player IAVQueuePlayer, itemToLoop I
 	return AVPlayerLooperFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerLooperWithPlayerTemplateItem instead.
-var NewPlayerLooperWithPlayerTemplateItem = NewAVPlayerLooperWithPlayerTemplateItem
+// Deprecated: Use [NewAVPlayerLooperWithPlayerTemplateItem] instead.
+//
+//go:fix inline
+func NewPlayerLooperWithPlayerTemplateItem(player IAVQueuePlayer, itemToLoop IAVPlayerItem) AVPlayerLooper {
+	return NewAVPlayerLooperWithPlayerTemplateItem(player, itemToLoop)
+}
 
 // Creates a player looper that continuously plays the specified time range of
 // a player item.
@@ -242,8 +250,12 @@ func NewAVPlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, ite
 	return AVPlayerLooperFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerLooperWithPlayerTemplateItemTimeRange instead.
-var NewPlayerLooperWithPlayerTemplateItemTimeRange = NewAVPlayerLooperWithPlayerTemplateItemTimeRange
+// Deprecated: Use [NewAVPlayerLooperWithPlayerTemplateItemTimeRange] instead.
+//
+//go:fix inline
+func NewPlayerLooperWithPlayerTemplateItemTimeRange(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange) AVPlayerLooper {
+	return NewAVPlayerLooperWithPlayerTemplateItemTimeRange(player, itemToLoop, loopRange)
+}
 
 // Creates a player looper that continuously plays the full duration of a
 // player item while adhering to the specified ordering of existing items in
@@ -276,8 +288,12 @@ func NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(playe
 	return AVPlayerLooperFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering instead.
-var NewPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering = NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering
+// Deprecated: Use [NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering] instead.
+//
+//go:fix inline
+func NewPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player IAVQueuePlayer, itemToLoop IAVPlayerItem, loopRange coremedia.CMTimeRange, itemOrdering AVPlayerLooperItemOrdering) AVPlayerLooper {
+	return NewAVPlayerLooperWithPlayerTemplateItemTimeRangeExistingItemsOrdering(player, itemToLoop, loopRange, itemOrdering)
+}
 
 // Creates a player looper that continuously plays the full duration of a
 // player item while adhering to the specified ordering of existing items in

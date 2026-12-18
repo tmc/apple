@@ -4,16 +4,16 @@
 //
 // # Key Types
 //
-//   - [SignpostEvent]
 //   - [SignpostSupportObjectExtractor]
+//   - [SignpostEvent]
 //   - [SignpostAnimationInterval]
-//   - [SignpostFrameLifetimeInterval]
-//   - [SignpostCAInstrumentationProcessor]
-//   - [SignpostSupportObject]
 //   - [SSCAMetalLayerClientSession]
+//   - [SSInFlightCAMetalDrawableInterval]
+//   - [SSVMStatsDeltas]
+//   - [SignpostFrameLifetimeInterval]
+//   - [SignpostSupportLogMessage]
+//   - [SSCAMetalLayerClientResourceUsageInterval]
 //   - [SSCAMetalLayerStats]
-//   - [SignpostIntervalBuilder]
-//   - [SignpostAggregation]
 package signpostsupport
 
 import (

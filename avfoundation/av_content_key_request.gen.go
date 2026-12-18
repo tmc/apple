@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -195,8 +196,12 @@ func NewAVContentKeyRequest() AVContentKeyRequest {
 	return rv
 }
 
-// Deprecated: use NewAVContentKeyRequest instead.
-var NewContentKeyRequest = NewAVContentKeyRequest
+// Deprecated: Use [NewAVContentKeyRequest] instead.
+//
+//go:fix inline
+func NewContentKeyRequest() AVContentKeyRequest {
+	return NewAVContentKeyRequest()
+}
 
 // Obtains encrypted key request data for a specific combination of app and
 // content.
@@ -280,7 +285,6 @@ func (c AVContentKeyRequest) RespondByRequestingPersistableContentKeyRequestAndR
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("respondByRequestingPersistableContentKeyRequestAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -454,14 +458,24 @@ func (c AVContentKeyRequest) MakeStreamingContentKeyRequestDataForAppContentIden
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.MakeStreamingContentKeyRequestDataForAppContentIdentifierOptionsCompletionHandler(appIdentifier, contentIdentifier, options, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.MakeStreamingContentKeyRequestDataForAppContentIdentifierOptionsCompletionHandler(appIdentifier, contentIdentifier, options, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

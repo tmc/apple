@@ -102,8 +102,12 @@ func NewMTLBinaryArchiveDescriptor() MTLBinaryArchiveDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLBinaryArchiveDescriptor instead.
-var NewBinaryArchiveDescriptor = NewMTLBinaryArchiveDescriptor
+// Deprecated: Use [NewMTLBinaryArchiveDescriptor] instead.
+//
+//go:fix inline
+func NewBinaryArchiveDescriptor() MTLBinaryArchiveDescriptor {
+	return NewMTLBinaryArchiveDescriptor()
+}
 
 // A URL to a Metal binary archive file.
 //
@@ -114,8 +118,8 @@ var NewBinaryArchiveDescriptor = NewMTLBinaryArchiveDescriptor
 //
 // See: https://developer.apple.com/documentation/Metal/MTLBinaryArchiveDescriptor/url
 func (b MTLBinaryArchiveDescriptor) Url() foundation.NSURL {
-	rv := objc.Send[foundation.NSURL](b.ID, objc.Sel("url"))
-	return foundation.NSURL(rv)
+	rv := objc.Send[objc.ID](b.ID, objc.Sel("url"))
+	return foundation.NSURLFromID(objc.ID(rv))
 }
 func (b MTLBinaryArchiveDescriptor) SetUrl(value foundation.NSURL) {
 	objc.Send[struct{}](b.ID, objc.Sel("setUrl:"), value)

@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/coremedia"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -106,7 +107,8 @@ func NewScreenshotManager() SCScreenshotManager {
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCScreenshotManager/captureImage(contentFilter:configuration:completionHandler:)
 func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureImageWithFilterConfigurationCompletionHandler(contentFilter ISCContentFilter, config ISCStreamConfiguration, completionHandler CGImageRefErrorHandler) {
-	_block2, _ := NewCGImageRefErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewCGImageRefErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SCScreenshotManagerClass.class), objc.Sel("captureImageWithFilter:configuration:completionHandler:"), contentFilter, config, _block2)
 }
 
@@ -120,7 +122,8 @@ func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureImageWithFilter
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCScreenshotManager/captureSampleBuffer(contentFilter:configuration:completionHandler:)
 func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureSampleBufferWithFilterConfigurationCompletionHandler(contentFilter ISCContentFilter, config ISCStreamConfiguration, completionHandler CMSampleBufferRefErrorHandler) {
-	_block2, _ := NewCMSampleBufferRefErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewCMSampleBufferRefErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SCScreenshotManagerClass.class), objc.Sel("captureSampleBufferWithFilter:configuration:completionHandler:"), contentFilter, config, _block2)
 }
 
@@ -138,7 +141,8 @@ func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureSampleBufferWit
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCScreenshotManager/captureImage(in:completionHandler:)
 func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureImageInRectCompletionHandler(rect corefoundation.CGRect, completionHandler CGImageRefErrorHandler) {
-	_block1, _ := NewCGImageRefErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewCGImageRefErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_SCScreenshotManagerClass.class), objc.Sel("captureImageInRect:completionHandler:"), rect, _block1)
 }
 
@@ -159,7 +163,8 @@ func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureImageInRectComp
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCScreenshotManager/captureScreenshot(contentFilter:configuration:completionHandler:)
 func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureScreenshotWithFilterConfigurationCompletionHandler(contentFilter ISCContentFilter, config ISCScreenshotConfiguration, completionHandler SCScreenshotOutputErrorHandler) {
-	_block2, _ := NewSCScreenshotOutputErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewSCScreenshotOutputErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SCScreenshotManagerClass.class), objc.Sel("captureScreenshotWithFilter:configuration:completionHandler:"), contentFilter, config, _block2)
 }
 
@@ -181,7 +186,8 @@ func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureScreenshotWithF
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCScreenshotManager/captureScreenshot(rect:configuration:completionHandler:)
 func (_SCScreenshotManagerClass SCScreenshotManagerClass) CaptureScreenshotWithRectConfigurationCompletionHandler(rect corefoundation.CGRect, config ISCScreenshotConfiguration, completionHandler SCScreenshotOutputErrorHandler) {
-	_block2, _ := NewSCScreenshotOutputErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewSCScreenshotOutputErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_SCScreenshotManagerClass.class), objc.Sel("captureScreenshotWithRect:configuration:completionHandler:"), rect, config, _block2)
 }
 
@@ -192,16 +198,24 @@ func (sc SCScreenshotManagerClass) CaptureImageWithFilterConfiguration(ctx conte
 		val coregraphics.CGImageRef
 		err error
 	}
-	done := make(chan result, 1)
-	sc.CaptureImageWithFilterConfigurationCompletionHandler(contentFilter, config, func(val coregraphics.CGImageRef, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(coregraphics.CGImageRef), ctx.Err()
+	sc.CaptureImageWithFilterConfigurationCompletionHandler(contentFilter, config, func(val coregraphics.CGImageRef, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(coregraphics.CGImageRef), _err
 	}
+	return _res.val, _res.err
 }
 
 // CaptureSampleBufferWithFilterConfiguration is a synchronous wrapper around [SCScreenshotManager.CaptureSampleBufferWithFilterConfigurationCompletionHandler].
@@ -211,16 +225,24 @@ func (sc SCScreenshotManagerClass) CaptureSampleBufferWithFilterConfiguration(ct
 		val coremedia.CMSampleBufferRef
 		err error
 	}
-	done := make(chan result, 1)
-	sc.CaptureSampleBufferWithFilterConfigurationCompletionHandler(contentFilter, config, func(val coremedia.CMSampleBufferRef, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(coremedia.CMSampleBufferRef), ctx.Err()
+	sc.CaptureSampleBufferWithFilterConfigurationCompletionHandler(contentFilter, config, func(val coremedia.CMSampleBufferRef, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(coremedia.CMSampleBufferRef), _err
 	}
+	return _res.val, _res.err
 }
 
 // CaptureImageInRect is a synchronous wrapper around [SCScreenshotManager.CaptureImageInRectCompletionHandler].
@@ -230,16 +252,24 @@ func (sc SCScreenshotManagerClass) CaptureImageInRect(ctx context.Context, rect 
 		val coregraphics.CGImageRef
 		err error
 	}
-	done := make(chan result, 1)
-	sc.CaptureImageInRectCompletionHandler(rect, func(val coregraphics.CGImageRef, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(coregraphics.CGImageRef), ctx.Err()
+	sc.CaptureImageInRectCompletionHandler(rect, func(val coregraphics.CGImageRef, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(coregraphics.CGImageRef), _err
 	}
+	return _res.val, _res.err
 }
 
 // CaptureScreenshotWithFilterConfiguration is a synchronous wrapper around [SCScreenshotManager.CaptureScreenshotWithFilterConfigurationCompletionHandler].
@@ -249,16 +279,26 @@ func (sc SCScreenshotManagerClass) CaptureScreenshotWithFilterConfiguration(ctx 
 		val *SCScreenshotOutput
 		err error
 	}
-	done := make(chan result, 1)
-	sc.CaptureScreenshotWithFilterConfigurationCompletionHandler(contentFilter, config, func(val *SCScreenshotOutput, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	sc.CaptureScreenshotWithFilterConfigurationCompletionHandler(contentFilter, config, func(val *SCScreenshotOutput, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // CaptureScreenshotWithRectConfiguration is a synchronous wrapper around [SCScreenshotManager.CaptureScreenshotWithRectConfigurationCompletionHandler].
@@ -268,14 +308,24 @@ func (sc SCScreenshotManagerClass) CaptureScreenshotWithRectConfiguration(ctx co
 		val *SCScreenshotOutput
 		err error
 	}
-	done := make(chan result, 1)
-	sc.CaptureScreenshotWithRectConfigurationCompletionHandler(rect, config, func(val *SCScreenshotOutput, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	sc.CaptureScreenshotWithRectConfigurationCompletionHandler(rect, config, func(val *SCScreenshotOutput, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -67,9 +67,8 @@ func (nc NSPathControlClass) Alloc() NSPathControl {
 // [NSURLPboardType]. When the URL value in the [NSPathControl] object changes
 // because of an automatic drag and drop operation or the user selecting a new
 // path via the open panel, the action is sent. In OS X v10.5 the value
-// returned by [NSPathControl.ClickedPathComponentCell] is `nil`, in macOS
-// 10.6 and later, [NSPathControl.ClickedPathComponentCell] returns the
-// clicked cell.
+// returned by [clickedPathComponentCell()] is `nil`, in macOS 10.6 and later,
+// [clickedPathComponentCell()] returns the clicked cell.
 //
 // # Setting the Control Style
 //
@@ -119,6 +118,7 @@ func (nc NSPathControlClass) Alloc() NSPathControl {
 // [NSFilenamesPboardType]: https://developer.apple.com/documentation/AppKit/NSFilenamesPboardType
 // [NSPathControl.Style]: https://developer.apple.com/documentation/AppKit/NSPathControl/Style
 // [NSURLPboardType]: https://developer.apple.com/documentation/AppKit/NSURLPboardType
+// [clickedPathComponentCell()]: https://developer.apple.com/documentation/AppKit/NSPathControl/clickedPathComponentCell()
 type NSPathControl struct {
 	NSControl
 }
@@ -251,8 +251,12 @@ func NewNSPathControl() NSPathControl {
 	return rv
 }
 
-// Deprecated: use NewNSPathControl instead.
-var NewPathControl = NewNSPathControl
+// Deprecated: Use [NewNSPathControl] instead.
+//
+//go:fix inline
+func NewPathControl() NSPathControl {
+	return NewNSPathControl()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -263,8 +267,12 @@ func NewNSPathControlWithCoder(coder foundation.INSCoder) NSPathControl {
 	return NSPathControlFromID(rv)
 }
 
-// Deprecated: use NewNSPathControlWithCoder instead.
-var NewPathControlWithCoder = NewNSPathControlWithCoder
+// Deprecated: Use [NewNSPathControlWithCoder] instead.
+//
+//go:fix inline
+func NewPathControlWithCoder(coder foundation.INSCoder) NSPathControl {
+	return NewNSPathControlWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -292,8 +300,12 @@ func NewNSPathControlWithFrame(frameRect corefoundation.CGRect) NSPathControl {
 	return NSPathControlFromID(rv)
 }
 
-// Deprecated: use NewNSPathControlWithFrame instead.
-var NewPathControlWithFrame = NewNSPathControlWithFrame
+// Deprecated: Use [NewNSPathControlWithFrame] instead.
+//
+//go:fix inline
+func NewPathControlWithFrame(frameRect corefoundation.CGRect) NSPathControl {
+	return NewNSPathControlWithFrame(frameRect)
+}
 
 // Configures the drag operation mask.
 //

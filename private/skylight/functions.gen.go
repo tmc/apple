@@ -10,6 +10,7 @@ import (
 	"github.com/tmc/apple/applicationservices"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/objectivec"
 )
 
@@ -103,6 +104,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the skylight C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the skylight C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the skylight symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -145,14 +160,15 @@ func CGEventSetWindowLocation(event coregraphics.CGEvent, point corefoundation.C
 	return tryCGEventSetWindowLocation(event, point)
 }
 
-var _cGSMainConnectionID func() CGSConnectionID
+var _cGSMainConnectionIDSymbol uintptr
 var _cGSMainConnectionIDErr error
 
 func tryCGSMainConnectionID() (CGSConnectionID, error) {
-	if _cGSMainConnectionID == nil {
+	if _cGSMainConnectionIDSymbol == 0 {
 		return *new(CGSConnectionID), symbolCallError("CGSMainConnectionID", "", _cGSMainConnectionIDErr)
 	}
-	return _cGSMainConnectionID(), nil
+	_r1 := appleffi.Call0(_cGSMainConnectionIDSymbol)
+	return CGSConnectionID(_r1), nil
 }
 
 // CGSMainConnectionID signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -237,14 +253,15 @@ func SLPSPostEventRecordTo(psn *applicationservices.ProcessSerialNumber, record 
 	return trySLPSPostEventRecordTo(psn, record)
 }
 
-var _sLSCopySpacesForWindows func(cid CGSConnectionID, mask uint, wids corefoundation.CFArrayRef) corefoundation.CFArrayRef
+var _sLSCopySpacesForWindowsSymbol uintptr
 var _sLSCopySpacesForWindowsErr error
 
 func trySLSCopySpacesForWindows(cid CGSConnectionID, mask uint, wids corefoundation.CFArrayRef) (corefoundation.CFArrayRef, error) {
-	if _sLSCopySpacesForWindows == nil {
+	if _sLSCopySpacesForWindowsSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SLSCopySpacesForWindows", "", _sLSCopySpacesForWindowsErr)
 	}
-	return _sLSCopySpacesForWindows(cid, mask, wids), nil
+	_r1 := appleffi.Call3(_sLSCopySpacesForWindowsSymbol, uintptr(cid), uintptr(mask), uintptr(wids))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // SLSCopySpacesForWindows signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -252,14 +269,15 @@ func SLSCopySpacesForWindows(cid CGSConnectionID, mask uint, wids corefoundation
 	return trySLSCopySpacesForWindows(cid, mask, wids)
 }
 
-var _sLSGetActiveSpace func(cid CGSConnectionID) uint64
+var _sLSGetActiveSpaceSymbol uintptr
 var _sLSGetActiveSpaceErr error
 
 func trySLSGetActiveSpace(cid CGSConnectionID) (uint64, error) {
-	if _sLSGetActiveSpace == nil {
+	if _sLSGetActiveSpaceSymbol == 0 {
 		return 0, symbolCallError("SLSGetActiveSpace", "", _sLSGetActiveSpaceErr)
 	}
-	return _sLSGetActiveSpace(cid), nil
+	_r1 := appleffi.Call1(_sLSGetActiveSpaceSymbol, uintptr(cid))
+	return uint64(_r1), nil
 }
 
 // SLSGetActiveSpace signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -267,14 +285,15 @@ func SLSGetActiveSpace(cid CGSConnectionID) (uint64, error) {
 	return trySLSGetActiveSpace(cid)
 }
 
-var _sLSGetConnectionPSN func(cid CGSConnectionID, psn *applicationservices.ProcessSerialNumber) coregraphics.CGError
+var _sLSGetConnectionPSNSymbol uintptr
 var _sLSGetConnectionPSNErr error
 
 func trySLSGetConnectionPSN(cid CGSConnectionID, psn *applicationservices.ProcessSerialNumber) (coregraphics.CGError, error) {
-	if _sLSGetConnectionPSN == nil {
+	if _sLSGetConnectionPSNSymbol == 0 {
 		return *new(coregraphics.CGError), symbolCallError("SLSGetConnectionPSN", "", _sLSGetConnectionPSNErr)
 	}
-	return _sLSGetConnectionPSN(cid, psn), nil
+	_r1 := appleffi.Call2(_sLSGetConnectionPSNSymbol, uintptr(cid), uintptr(unsafe.Pointer(psn)))
+	return coregraphics.CGError(_r1), nil
 }
 
 // SLSGetConnectionPSN signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -297,14 +316,15 @@ func SLSGetWindowOwner(cid CGSConnectionID, wid coregraphics.CGWindowID, owner *
 	return trySLSGetWindowOwner(cid, wid, owner)
 }
 
-var _sLSMainConnectionID func() CGSConnectionID
+var _sLSMainConnectionIDSymbol uintptr
 var _sLSMainConnectionIDErr error
 
 func trySLSMainConnectionID() (CGSConnectionID, error) {
-	if _sLSMainConnectionID == nil {
+	if _sLSMainConnectionIDSymbol == 0 {
 		return *new(CGSConnectionID), symbolCallError("SLSMainConnectionID", "", _sLSMainConnectionIDErr)
 	}
-	return _sLSMainConnectionID(), nil
+	_r1 := appleffi.Call0(_sLSMainConnectionIDSymbol)
+	return CGSConnectionID(_r1), nil
 }
 
 // SLSMainConnectionID signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -312,14 +332,15 @@ func SLSMainConnectionID() (CGSConnectionID, error) {
 	return trySLSMainConnectionID()
 }
 
-var _sLPSGetFrontProcess func(psn *applicationservices.ProcessSerialNumber) int32
+var _sLPSGetFrontProcessSymbol uintptr
 var _sLPSGetFrontProcessErr error
 
 func trySLPSGetFrontProcess(psn *applicationservices.ProcessSerialNumber) (int32, error) {
-	if _sLPSGetFrontProcess == nil {
+	if _sLPSGetFrontProcessSymbol == 0 {
 		return 0, symbolCallError("_SLPSGetFrontProcess", "", _sLPSGetFrontProcessErr)
 	}
-	return _sLPSGetFrontProcess(psn), nil
+	_r1 := appleffi.Call1(_sLPSGetFrontProcessSymbol, uintptr(unsafe.Pointer(psn)))
+	return int32(_r1), nil
 }
 
 // SLPSGetFrontProcess signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -327,14 +348,15 @@ func SLPSGetFrontProcess(psn *applicationservices.ProcessSerialNumber) (int32, e
 	return trySLPSGetFrontProcess(psn)
 }
 
-var _sLPSSetFrontProcessWithOptions func(psn *applicationservices.ProcessSerialNumber, wid uint32, mode uint32) int32
+var _sLPSSetFrontProcessWithOptionsSymbol uintptr
 var _sLPSSetFrontProcessWithOptionsErr error
 
 func trySLPSSetFrontProcessWithOptions(psn *applicationservices.ProcessSerialNumber, wid uint32, mode uint32) (int32, error) {
-	if _sLPSSetFrontProcessWithOptions == nil {
+	if _sLPSSetFrontProcessWithOptionsSymbol == 0 {
 		return 0, symbolCallError("_SLPSSetFrontProcessWithOptions", "", _sLPSSetFrontProcessWithOptionsErr)
 	}
-	return _sLPSSetFrontProcessWithOptions(psn, wid, mode), nil
+	_r1 := appleffi.Call3(_sLPSSetFrontProcessWithOptionsSymbol, uintptr(unsafe.Pointer(psn)), uintptr(wid), uintptr(mode))
+	return int32(_r1), nil
 }
 
 // SLPSSetFrontProcessWithOptions signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -347,17 +369,17 @@ func init() {
 		return
 	}
 	registerFunc(&_cGEventSetWindowLocation, &_cGEventSetWindowLocationErr, frameworkHandle, "CGEventSetWindowLocation", "")
-	registerFunc(&_cGSMainConnectionID, &_cGSMainConnectionIDErr, frameworkHandle, "CGSMainConnectionID", "")
+	registerSymbol(&_cGSMainConnectionIDSymbol, &_cGSMainConnectionIDErr, frameworkHandle, "CGSMainConnectionID", "")
 	registerFunc(&_sLEventPostToPSN, &_sLEventPostToPSNErr, frameworkHandle, "SLEventPostToPSN", "")
 	registerFunc(&_sLEventPostToPid, &_sLEventPostToPidErr, frameworkHandle, "SLEventPostToPid", "")
 	registerFunc(&_sLEventSetAuthenticationMessage, &_sLEventSetAuthenticationMessageErr, frameworkHandle, "SLEventSetAuthenticationMessage", "")
 	registerFunc(&_sLEventSetIntegerValueField, &_sLEventSetIntegerValueFieldErr, frameworkHandle, "SLEventSetIntegerValueField", "")
 	registerFunc(&_sLPSPostEventRecordTo, &_sLPSPostEventRecordToErr, frameworkHandle, "SLPSPostEventRecordTo", "")
-	registerFunc(&_sLSCopySpacesForWindows, &_sLSCopySpacesForWindowsErr, frameworkHandle, "SLSCopySpacesForWindows", "")
-	registerFunc(&_sLSGetActiveSpace, &_sLSGetActiveSpaceErr, frameworkHandle, "SLSGetActiveSpace", "")
-	registerFunc(&_sLSGetConnectionPSN, &_sLSGetConnectionPSNErr, frameworkHandle, "SLSGetConnectionPSN", "")
+	registerSymbol(&_sLSCopySpacesForWindowsSymbol, &_sLSCopySpacesForWindowsErr, frameworkHandle, "SLSCopySpacesForWindows", "")
+	registerSymbol(&_sLSGetActiveSpaceSymbol, &_sLSGetActiveSpaceErr, frameworkHandle, "SLSGetActiveSpace", "")
+	registerSymbol(&_sLSGetConnectionPSNSymbol, &_sLSGetConnectionPSNErr, frameworkHandle, "SLSGetConnectionPSN", "")
 	registerFunc(&_sLSGetWindowOwner, &_sLSGetWindowOwnerErr, frameworkHandle, "SLSGetWindowOwner", "")
-	registerFunc(&_sLSMainConnectionID, &_sLSMainConnectionIDErr, frameworkHandle, "SLSMainConnectionID", "")
-	registerFunc(&_sLPSGetFrontProcess, &_sLPSGetFrontProcessErr, frameworkHandle, "_SLPSGetFrontProcess", "")
-	registerFunc(&_sLPSSetFrontProcessWithOptions, &_sLPSSetFrontProcessWithOptionsErr, frameworkHandle, "_SLPSSetFrontProcessWithOptions", "")
+	registerSymbol(&_sLSMainConnectionIDSymbol, &_sLSMainConnectionIDErr, frameworkHandle, "SLSMainConnectionID", "")
+	registerSymbol(&_sLPSGetFrontProcessSymbol, &_sLPSGetFrontProcessErr, frameworkHandle, "_SLPSGetFrontProcess", "")
+	registerSymbol(&_sLPSSetFrontProcessWithOptionsSymbol, &_sLPSSetFrontProcessWithOptionsErr, frameworkHandle, "_SLPSSetFrontProcessWithOptions", "")
 }

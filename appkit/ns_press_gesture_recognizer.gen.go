@@ -138,8 +138,12 @@ func NewNSPressGestureRecognizer() NSPressGestureRecognizer {
 	return rv
 }
 
-// Deprecated: use NewNSPressGestureRecognizer instead.
-var NewPressGestureRecognizer = NewNSPressGestureRecognizer
+// Deprecated: Use [NewNSPressGestureRecognizer] instead.
+//
+//go:fix inline
+func NewPressGestureRecognizer() NSPressGestureRecognizer {
+	return NewNSPressGestureRecognizer()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
 func NewNSPressGestureRecognizerWithCoder(coder foundation.INSCoder) NSPressGestureRecognizer {
@@ -148,8 +152,12 @@ func NewNSPressGestureRecognizerWithCoder(coder foundation.INSCoder) NSPressGest
 	return NSPressGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSPressGestureRecognizerWithCoder instead.
-var NewPressGestureRecognizerWithCoder = NewNSPressGestureRecognizerWithCoder
+// Deprecated: Use [NewNSPressGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewPressGestureRecognizerWithCoder(coder foundation.INSCoder) NSPressGestureRecognizer {
+	return NewNSPressGestureRecognizerWithCoder(coder)
+}
 
 // Initializes the gesture recognizer with the specified target and action
 // information.
@@ -183,8 +191,12 @@ func NewNSPressGestureRecognizerWithTargetAction(target objectivec.IObject, acti
 	return NSPressGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSPressGestureRecognizerWithTargetAction instead.
-var NewPressGestureRecognizerWithTargetAction = NewNSPressGestureRecognizerWithTargetAction
+// Deprecated: Use [NewNSPressGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewPressGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSPressGestureRecognizer {
+	return NewNSPressGestureRecognizerWithTargetAction(target, action)
+}
 
 // The maximum movement of the mouse in the view before the gesture fails.
 //

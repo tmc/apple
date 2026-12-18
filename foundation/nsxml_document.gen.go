@@ -136,6 +136,7 @@ func (xc XMLDocumentClass) Alloc() XMLDocument {
 //   - [XMLDocument.InsertChildrenAtIndex]: Inserts an array of children at a specified position in the receiver’s array of children.
 //   - [XMLDocument.RemoveChildAtIndex]: Removes the child node of the receiver located at a specified position in its array of children.
 //   - [XMLDocument.ReplaceChildAtIndexWithNode]: Replaces the child node of the receiver located at a specified position in its array of children with another node.
+//   - [XMLDocument.SetChildren]: Sets the child nodes of the receiver.
 //
 // # Transforming a Document Using XSLT
 //
@@ -208,6 +209,7 @@ func NSXMLDocumentFromID(id objc.ID) XMLDocument { return XMLDocumentFromID(id) 
 //   - [IXMLDocument.InsertChildrenAtIndex]: Inserts an array of children at a specified position in the receiver’s array of children.
 //   - [IXMLDocument.RemoveChildAtIndex]: Removes the child node of the receiver located at a specified position in its array of children.
 //   - [IXMLDocument.ReplaceChildAtIndexWithNode]: Replaces the child node of the receiver located at a specified position in its array of children with another node.
+//   - [IXMLDocument.SetChildren]: Sets the child nodes of the receiver.
 //
 // # Transforming a Document Using XSLT
 //
@@ -279,6 +281,8 @@ type IXMLDocument interface {
 	RemoveChildAtIndex(index uint)
 	// Replaces the child node of the receiver located at a specified position in its array of children with another node.
 	ReplaceChildAtIndexWithNode(index uint, node INSXMLNode)
+	// Sets the child nodes of the receiver.
+	SetChildren(children []NSXMLNode)
 
 	// Topic: Transforming a Document Using XSLT
 
@@ -342,7 +346,6 @@ func NewNSXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOpt
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, mask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return XMLDocument{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -351,8 +354,12 @@ func NewNSXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOpt
 	return XMLDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSXMLDocumentWithContentsOfURLOptionsError instead.
-var NewXMLDocumentWithContentsOfURLOptionsError = NewNSXMLDocumentWithContentsOfURLOptionsError
+// Deprecated: Use [NewNSXMLDocumentWithContentsOfURLOptionsError] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithContentsOfURLOptionsError(url INSURL, mask NSXMLNodeOptions) (XMLDocument, error) {
+	return NewNSXMLDocumentWithContentsOfURLOptionsError(url, mask)
+}
 
 // Initializes and returns an [NSXMLDocument] object created from an [NSData]
 // object.
@@ -382,7 +389,6 @@ func NewNSXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:error:"), data, mask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return XMLDocument{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -391,8 +397,12 @@ func NewNSXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (
 	return XMLDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSXMLDocumentWithDataOptionsError instead.
-var NewXMLDocumentWithDataOptionsError = NewNSXMLDocumentWithDataOptionsError
+// Deprecated: Use [NewNSXMLDocumentWithDataOptionsError] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithDataOptionsError(data INSData, mask NSXMLNodeOptions) (XMLDocument, error) {
+	return NewNSXMLDocumentWithDataOptionsError(data, mask)
+}
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind.
@@ -425,8 +435,12 @@ func NewNSXMLDocumentWithKind(kind NSXMLNodeKind) XMLDocument {
 	return XMLDocumentFromID(rv)
 }
 
-// Deprecated: use NewNSXMLDocumentWithKind instead.
-var NewXMLDocumentWithKind = NewNSXMLDocumentWithKind
+// Deprecated: Use [NewNSXMLDocumentWithKind] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithKind(kind NSXMLNodeKind) XMLDocument {
+	return NewNSXMLDocumentWithKind(kind)
+}
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind and one or more initialization options.
@@ -463,8 +477,12 @@ func NewNSXMLDocumentWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOption
 	return XMLDocumentFromID(rv)
 }
 
-// Deprecated: use NewNSXMLDocumentWithKindOptions instead.
-var NewXMLDocumentWithKindOptions = NewNSXMLDocumentWithKindOptions
+// Deprecated: Use [NewNSXMLDocumentWithKindOptions] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLDocument {
+	return NewNSXMLDocumentWithKindOptions(kind, options)
+}
 
 // Returns an [NSXMLDocument] object initialized with a single child, the root
 // element.
@@ -483,8 +501,12 @@ func NewNSXMLDocumentWithRootElement(element INSXMLElement) XMLDocument {
 	return XMLDocumentFromID(rv)
 }
 
-// Deprecated: use NewNSXMLDocumentWithRootElement instead.
-var NewXMLDocumentWithRootElement = NewNSXMLDocumentWithRootElement
+// Deprecated: Use [NewNSXMLDocumentWithRootElement] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithRootElement(element INSXMLElement) XMLDocument {
+	return NewNSXMLDocumentWithRootElement(element)
+}
 
 // Initializes and returns an [NSXMLDocument] object created from a string
 // containing XML markup text.
@@ -509,7 +531,6 @@ func NewNSXMLDocumentWithXMLStringOptionsError(string_ string, mask NSXMLNodeOpt
 	instance := getXMLDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithXMLString:options:error:"), objc.String(string_), mask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return XMLDocument{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -518,8 +539,12 @@ func NewNSXMLDocumentWithXMLStringOptionsError(string_ string, mask NSXMLNodeOpt
 	return XMLDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSXMLDocumentWithXMLStringOptionsError instead.
-var NewXMLDocumentWithXMLStringOptionsError = NewNSXMLDocumentWithXMLStringOptionsError
+// Deprecated: Use [NewNSXMLDocumentWithXMLStringOptionsError] instead.
+//
+//go:fix inline
+func NewXMLDocumentWithXMLStringOptionsError(string_ string, mask NSXMLNodeOptions) (XMLDocument, error) {
+	return NewNSXMLDocumentWithXMLStringOptionsError(string_, mask)
+}
 
 // Initializes and returns an NSXMLDocument object created from the XML or
 // HTML contents of a URL-referenced source
@@ -541,7 +566,6 @@ func (x XMLDocument) InitWithContentsOfURLOptionsError(url INSURL, mask NSXMLNod
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, mask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(XMLDocument), NSErrorFrom(errorPtr)
 	}
 	return NSXMLDocumentFromID(rv), nil
@@ -575,7 +599,6 @@ func (x XMLDocument) InitWithDataOptionsError(data INSData, mask NSXMLNodeOption
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("initWithData:options:error:"), data, mask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(XMLDocument), NSErrorFrom(errorPtr)
 	}
 	return NSXMLDocumentFromID(rv), nil
@@ -620,7 +643,6 @@ func (x XMLDocument) InitWithXMLStringOptionsError(string_ string, mask NSXMLNod
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("initWithXMLString:options:error:"), objc.String(string_), mask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(XMLDocument), NSErrorFrom(errorPtr)
 	}
 	return NSXMLDocumentFromID(rv), nil
@@ -731,6 +753,17 @@ func (x XMLDocument) ReplaceChildAtIndexWithNode(index uint, node INSXMLNode) {
 	objc.Send[struct{}](x.ID, objc.Sel("replaceChildAtIndex:withNode:"), index, node)
 }
 
+// Sets the child nodes of the receiver.
+//
+// children: An array of [NSXMLNode] objects. Each of these objects must represent
+// comments, processing instructions, or the root element; otherwise, an
+// exception is raised. Pass in `nil` to remove all children.
+//
+// See: https://developer.apple.com/documentation/Foundation/XMLDocument/setChildren(_:)
+func (x XMLDocument) SetChildren(children []NSXMLNode) {
+	objc.Send[struct{}](x.ID, objc.Sel("setChildren:"), objectivec.IObjectSliceToNSArray(children))
+}
+
 // Applies the XSLT pattern rules and templates (specified as a data object)
 // to the receiver and returns a document object containing transformed XML or
 // HTML markup.
@@ -756,7 +789,6 @@ func (x XMLDocument) ObjectByApplyingXSLTArgumentsError(xslt INSData, arguments 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("objectByApplyingXSLT:arguments:error:"), xslt, arguments, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -788,7 +820,6 @@ func (x XMLDocument) ObjectByApplyingXSLTStringArgumentsError(xslt string, argum
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("objectByApplyingXSLTString:arguments:error:"), objc.String(xslt), arguments, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -820,7 +851,6 @@ func (x XMLDocument) ObjectByApplyingXSLTAtURLArgumentsError(xsltURL INSURL, arg
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("objectByApplyingXSLTAtURL:arguments:error:"), xsltURL, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -867,7 +897,6 @@ func (x XMLDocument) ValidateAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](x.ID, objc.Sel("validateAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {

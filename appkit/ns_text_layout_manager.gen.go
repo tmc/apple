@@ -329,8 +329,12 @@ func NewNSTextLayoutManager() NSTextLayoutManager {
 	return rv
 }
 
-// Deprecated: use NewNSTextLayoutManager instead.
-var NewTextLayoutManager = NewNSTextLayoutManager
+// Deprecated: Use [NewNSTextLayoutManager] instead.
+//
+//go:fix inline
+func NewTextLayoutManager() NSTextLayoutManager {
+	return NewNSTextLayoutManager()
+}
 
 // Creates a new text layout manager with the coder you provide.
 //
@@ -345,8 +349,12 @@ func NewNSTextLayoutManagerWithCoder(coder foundation.INSCoder) NSTextLayoutMana
 	return NSTextLayoutManagerFromID(rv)
 }
 
-// Deprecated: use NewNSTextLayoutManagerWithCoder instead.
-var NewTextLayoutManagerWithCoder = NewNSTextLayoutManagerWithCoder
+// Deprecated: Use [NewNSTextLayoutManagerWithCoder] instead.
+//
+//go:fix inline
+func NewTextLayoutManagerWithCoder(coder foundation.INSCoder) NSTextLayoutManager {
+	return NewNSTextLayoutManagerWithCoder(coder)
+}
 
 // Creates a new text layout manager with the coder you provide.
 //

@@ -363,8 +363,12 @@ func NewNSToolbarItem() NSToolbarItem {
 	return rv
 }
 
-// Deprecated: use NewNSToolbarItem instead.
-var NewToolbarItem = NewNSToolbarItem
+// Deprecated: Use [NewNSToolbarItem] instead.
+//
+//go:fix inline
+func NewToolbarItem() NSToolbarItem {
+	return NewNSToolbarItem()
+}
 
 // Creates a toolbar item with the specified identifier.
 //
@@ -383,8 +387,12 @@ func NewNSToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) 
 	return NSToolbarItemFromID(rv)
 }
 
-// Deprecated: use NewNSToolbarItemWithItemIdentifier instead.
-var NewToolbarItemWithItemIdentifier = NewNSToolbarItemWithItemIdentifier
+// Deprecated: Use [NewNSToolbarItemWithItemIdentifier] instead.
+//
+//go:fix inline
+func NewToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSToolbarItem {
+	return NewNSToolbarItemWithItemIdentifier(itemIdentifier)
+}
 
 // Creates a toolbar item with the specified identifier.
 //

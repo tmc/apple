@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -277,8 +278,12 @@ func NewNSThreadWithTargetSelectorObject(target objectivec.IObject, selector obj
 	return ThreadFromID(rv)
 }
 
-// Deprecated: use NewNSThreadWithTargetSelectorObject instead.
-var NewThreadWithTargetSelectorObject = NewNSThreadWithTargetSelectorObject
+// Deprecated: Use [NewNSThreadWithTargetSelectorObject] instead.
+//
+//go:fix inline
+func NewThreadWithTargetSelectorObject(target objectivec.IObject, selector objc.SEL, argument objectivec.IObject) Thread {
+	return NewNSThreadWithTargetSelectorObject(target, selector, argument)
+}
 
 // Returns an [NSThread] object initialized with the given arguments.
 //
@@ -708,14 +713,10 @@ func (_ThreadClass ThreadClass) CallStackSymbols() []string {
 // DetachNewThreadWithBlockSync is a synchronous wrapper around [Thread.DetachNewThreadWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (tc ThreadClass) DetachNewThreadWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	tc.DetachNewThreadWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

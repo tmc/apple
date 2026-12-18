@@ -138,8 +138,12 @@ func NewNSTextListElement() NSTextListElement {
 	return rv
 }
 
-// Deprecated: use NewNSTextListElement instead.
-var NewTextListElement = NewNSTextListElement
+// Deprecated: Use [NewNSTextListElement] instead.
+//
+//go:fix inline
+func NewTextListElement() NSTextListElement {
+	return NewNSTextListElement()
+}
 
 // Creates a new paragraph with the attributed string you provide.
 //
@@ -154,8 +158,12 @@ func NewNSTextListElementWithAttributedString(attributedString foundation.NSAttr
 	return NSTextListElementFromID(rv)
 }
 
-// Deprecated: use NewNSTextListElementWithAttributedString instead.
-var NewTextListElementWithAttributedString = NewNSTextListElementWithAttributedString
+// Deprecated: Use [NewNSTextListElementWithAttributedString] instead.
+//
+//go:fix inline
+func NewTextListElementWithAttributedString(attributedString foundation.NSAttributedString) NSTextListElement {
+	return NewNSTextListElementWithAttributedString(attributedString)
+}
 
 // Creates a text list element with the list elements and nesting level you
 // provide.
@@ -172,8 +180,12 @@ func NewNSTextListElementWithChildElementsTextListNestingLevel(children []NSText
 	return NSTextListElementFromID(rv)
 }
 
-// Deprecated: use NewNSTextListElementWithChildElementsTextListNestingLevel instead.
-var NewTextListElementWithChildElementsTextListNestingLevel = NewNSTextListElementWithChildElementsTextListNestingLevel
+// Deprecated: Use [NewNSTextListElementWithChildElementsTextListNestingLevel] instead.
+//
+//go:fix inline
+func NewTextListElementWithChildElementsTextListNestingLevel(children []NSTextListElement, textList INSTextList, nestingLevel int) NSTextListElement {
+	return NewNSTextListElementWithChildElementsTextListNestingLevel(children, textList, nestingLevel)
+}
 
 // Creates a text list element with the list elements, nesting level, and
 // marker attributes you provide.
@@ -197,8 +209,12 @@ func NewNSTextListElementWithContentsMarkerAttributesTextListChildElements(conte
 	return NSTextListElementFromID(rv)
 }
 
-// Deprecated: use NewNSTextListElementWithContentsMarkerAttributesTextListChildElements instead.
-var NewTextListElementWithContentsMarkerAttributesTextListChildElements = NewNSTextListElementWithContentsMarkerAttributesTextListChildElements
+// Deprecated: Use [NewNSTextListElementWithContentsMarkerAttributesTextListChildElements] instead.
+//
+//go:fix inline
+func NewTextListElementWithContentsMarkerAttributesTextListChildElements(contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, textList INSTextList, children []NSTextListElement) NSTextListElement {
+	return NewNSTextListElementWithContentsMarkerAttributesTextListChildElements(contents, markerAttributes, textList, children)
+}
 
 // Creates a text list element with the parent, list elements, nesting level,
 // and marker attributes you provide.
@@ -225,8 +241,12 @@ func NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildE
 	return NSTextListElementFromID(rv)
 }
 
-// Deprecated: use NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildElements instead.
-var NewTextListElementWithParentElementTextListContentsMarkerAttributesChildElements = NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildElements
+// Deprecated: Use [NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildElements] instead.
+//
+//go:fix inline
+func NewTextListElementWithParentElementTextListContentsMarkerAttributesChildElements(parent INSTextListElement, textList INSTextList, contents foundation.NSAttributedString, markerAttributes foundation.INSDictionary, children []NSTextListElement) NSTextListElement {
+	return NewNSTextListElementWithParentElementTextListContentsMarkerAttributesChildElements(parent, textList, contents, markerAttributes, children)
+}
 
 // Creates a new text element with the content manager you provide.
 //
@@ -239,8 +259,12 @@ func NewNSTextListElementWithTextContentManager(textContentManager INSTextConten
 	return NSTextListElementFromID(rv)
 }
 
-// Deprecated: use NewNSTextListElementWithTextContentManager instead.
-var NewTextListElementWithTextContentManager = NewNSTextListElementWithTextContentManager
+// Deprecated: Use [NewNSTextListElementWithTextContentManager] instead.
+//
+//go:fix inline
+func NewTextListElementWithTextContentManager(textContentManager INSTextContentManager) NSTextListElement {
+	return NewNSTextListElementWithTextContentManager(textContentManager)
+}
 
 // Creates a text list element with the parent, list elements, nesting level,
 // and marker attributes you provide.

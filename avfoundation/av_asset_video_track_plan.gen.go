@@ -115,8 +115,12 @@ func NewAVAssetVideoTrackPlan() AVAssetVideoTrackPlan {
 	return rv
 }
 
-// Deprecated: use NewAVAssetVideoTrackPlan instead.
-var NewAssetVideoTrackPlan = NewAVAssetVideoTrackPlan
+// Deprecated: Use [NewAVAssetVideoTrackPlan] instead.
+//
+//go:fix inline
+func NewAssetVideoTrackPlan() AVAssetVideoTrackPlan {
+	return NewAVAssetVideoTrackPlan()
+}
 
 // Returns an instance of AVAssetTrackPlan
 //
@@ -140,8 +144,12 @@ func NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(m
 	return AVAssetVideoTrackPlanFromID(rv)
 }
 
-// Deprecated: use NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID instead.
-var NewAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID = NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID
+// Deprecated: Use [NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID] instead.
+//
+//go:fix inline
+func NewAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) AVAssetVideoTrackPlan {
+	return NewAVAssetVideoTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType, segmentConfigurations, trackID)
+}
 
 // Video codec type of this track
 //

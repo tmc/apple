@@ -225,8 +225,12 @@ func NewNSProgressIndicator() NSProgressIndicator {
 	return rv
 }
 
-// Deprecated: use NewNSProgressIndicator instead.
-var NewProgressIndicator = NewNSProgressIndicator
+// Deprecated: Use [NewNSProgressIndicator] instead.
+//
+//go:fix inline
+func NewProgressIndicator() NSProgressIndicator {
+	return NewNSProgressIndicator()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -243,8 +247,12 @@ func NewNSProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndica
 	return NSProgressIndicatorFromID(rv)
 }
 
-// Deprecated: use NewNSProgressIndicatorWithCoder instead.
-var NewProgressIndicatorWithCoder = NewNSProgressIndicatorWithCoder
+// Deprecated: Use [NewNSProgressIndicatorWithCoder] instead.
+//
+//go:fix inline
+func NewProgressIndicatorWithCoder(coder foundation.INSCoder) NSProgressIndicator {
+	return NewNSProgressIndicatorWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -268,8 +276,12 @@ func NewNSProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgress
 	return NSProgressIndicatorFromID(rv)
 }
 
-// Deprecated: use NewNSProgressIndicatorWithFrame instead.
-var NewProgressIndicatorWithFrame = NewNSProgressIndicatorWithFrame
+// Deprecated: Use [NewNSProgressIndicatorWithFrame] instead.
+//
+//go:fix inline
+func NewProgressIndicatorWithFrame(frameRect corefoundation.CGRect) NSProgressIndicator {
+	return NewNSProgressIndicatorWithFrame(frameRect)
+}
 
 // Starts the animation of an indeterminate progress indicator.
 //

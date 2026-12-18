@@ -183,8 +183,12 @@ func NewAVCaptureMovieFileOutput() AVCaptureMovieFileOutput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureMovieFileOutput instead.
-var NewCaptureMovieFileOutput = NewAVCaptureMovieFileOutput
+// Deprecated: Use [NewAVCaptureMovieFileOutput] instead.
+//
+//go:fix inline
+func NewCaptureMovieFileOutput() AVCaptureMovieFileOutput {
+	return NewAVCaptureMovieFileOutput()
+}
 
 // Returns the settings the output uses to encode media from the specified
 // connection.

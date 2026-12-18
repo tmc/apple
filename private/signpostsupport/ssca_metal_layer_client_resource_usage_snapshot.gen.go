@@ -48,17 +48,25 @@ func (sc SSCAMetalLayerClientResourceUsageSnapshotClass) Alloc() SSCAMetalLayerC
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.DictionaryRepresentation]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.JsonDescription]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.MemoryLimitHeadroomMiB]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.MetalDeviceAllocatedSizeMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.PeakPhysicalFootprintMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.PhysicalFootprintMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.SnapshotDate]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.SnapshotMCT]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TimebaseRatio]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalCycles]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalDiskLogicalWritesMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalDiskReadsMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalDiskWritesMiB]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalInstructionCount]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalPCoreSysTimeSeconds]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalPCoreUserTimeSeconds]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalPcoreCycles]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalPcoreInstructionCount]
-//   - [SSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalSysTimeSeconds]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.TotalUserTimeSeconds]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomOptionalMetalDeviceAllocatedSizeTimebaseRatio]
+//   - [SSCAMetalLayerClientResourceUsageSnapshot.InitWithSnapshotEvent]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.DebugDescription]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.Description]
 //   - [SSCAMetalLayerClientResourceUsageSnapshot.Hash]
@@ -82,17 +90,25 @@ var _ ISSCAMetalLayerClientResourceUsageSnapshot = SSCAMetalLayerClientResourceU
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.DictionaryRepresentation]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.JsonDescription]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.MemoryLimitHeadroomMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.MetalDeviceAllocatedSizeMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.PeakPhysicalFootprintMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.PhysicalFootprintMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.SnapshotDate]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.SnapshotMCT]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TimebaseRatio]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalCycles]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalDiskLogicalWritesMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalDiskReadsMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalDiskWritesMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalInstructionCount]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalPCoreSysTimeSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalPCoreUserTimeSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalPcoreCycles]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalPcoreInstructionCount]
-//   - [ISSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalSysTimeSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.TotalUserTimeSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomOptionalMetalDeviceAllocatedSizeTimebaseRatio]
+//   - [ISSCAMetalLayerClientResourceUsageSnapshot.InitWithSnapshotEvent]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.DebugDescription]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.Description]
 //   - [ISSCAMetalLayerClientResourceUsageSnapshot.Hash]
@@ -105,17 +121,25 @@ type ISSCAMetalLayerClientResourceUsageSnapshot interface {
 	DictionaryRepresentation() objectivec.IObject
 	JsonDescription(description uint64) objectivec.IObject
 	MemoryLimitHeadroomMiB() foundation.NSNumber
+	MetalDeviceAllocatedSizeMiB() foundation.NSNumber
 	PeakPhysicalFootprintMiB() float64
 	PhysicalFootprintMiB() float64
 	SnapshotDate() foundation.NSDate
 	SnapshotMCT() uint64
 	TimebaseRatio() float64
+	TotalCycles() foundation.NSNumber
 	TotalDiskLogicalWritesMiB() float64
 	TotalDiskReadsMiB() float64
 	TotalDiskWritesMiB() float64
 	TotalInstructionCount() uint64
+	TotalPCoreSysTimeSeconds() foundation.NSNumber
+	TotalPCoreUserTimeSeconds() foundation.NSNumber
+	TotalPcoreCycles() foundation.NSNumber
 	TotalPcoreInstructionCount() uint64
-	InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot
+	TotalSysTimeSeconds() foundation.NSNumber
+	TotalUserTimeSeconds() foundation.NSNumber
+	InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomOptionalMetalDeviceAllocatedSizeTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, size objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot
+	InitWithSnapshotEvent(event objectivec.IObject) SSCAMetalLayerClientResourceUsageSnapshot
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -141,13 +165,23 @@ func NewSSCAMetalLayerClientResourceUsageSnapshot() SSCAMetalLayerClientResource
 	return rv
 }
 
-func NewSSCAMetalLayerClientResourceUsageSnapshotWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot {
+func NewSSCAMetalLayerClientResourceUsageSnapshotWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomOptionalMetalDeviceAllocatedSizeTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, size objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot {
 	instance := getSSCAMetalLayerClientResourceUsageSnapshotClass().Alloc()
-	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPhysicalFootprintMiB:peakPhysicalFootprint:totalDiskReads:totalDiskWrites:totalDiskLogicalWrites:totalInstructionCount:totalPcoreInstructionCount:date:mct:optionalMemoryLimitHeadroom:timebaseRatio:")) {
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPhysicalFootprintMiB:peakPhysicalFootprint:totalDiskReads:totalDiskWrites:totalDiskLogicalWrites:totalInstructionCount:totalPcoreInstructionCount:date:mct:optionalMemoryLimitHeadroom:optionalMetalDeviceAllocatedSize:timebaseRatio:")) {
 		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
 		return SSCAMetalLayerClientResourceUsageSnapshot{}
 	}
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPhysicalFootprintMiB:peakPhysicalFootprint:totalDiskReads:totalDiskWrites:totalDiskLogicalWrites:totalInstructionCount:totalPcoreInstructionCount:date:mct:optionalMemoryLimitHeadroom:timebaseRatio:"), b, footprint, reads, writes, writes2, count, count2, date, mct, headroom, ratio)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPhysicalFootprintMiB:peakPhysicalFootprint:totalDiskReads:totalDiskWrites:totalDiskLogicalWrites:totalInstructionCount:totalPcoreInstructionCount:date:mct:optionalMemoryLimitHeadroom:optionalMetalDeviceAllocatedSize:timebaseRatio:"), b, footprint, reads, writes, writes2, count, count2, date, mct, headroom, size, ratio)
+	return SSCAMetalLayerClientResourceUsageSnapshotFromID(rv)
+}
+
+func NewSSCAMetalLayerClientResourceUsageSnapshotWithSnapshotEvent(event objectivec.IObject) SSCAMetalLayerClientResourceUsageSnapshot {
+	instance := getSSCAMetalLayerClientResourceUsageSnapshotClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSnapshotEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerClientResourceUsageSnapshot{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSnapshotEvent:"), event)
 	return SSCAMetalLayerClientResourceUsageSnapshotFromID(rv)
 }
 
@@ -159,8 +193,12 @@ func (s SSCAMetalLayerClientResourceUsageSnapshot) JsonDescription(description u
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
 	return objectivec.Object{ID: rv}
 }
-func (s SSCAMetalLayerClientResourceUsageSnapshot) InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot {
-	rv := objc.SendIfResponds[SSCAMetalLayerClientResourceUsageSnapshot](s.ID, objc.Sel("initWithPhysicalFootprintMiB:peakPhysicalFootprint:totalDiskReads:totalDiskWrites:totalDiskLogicalWrites:totalInstructionCount:totalPcoreInstructionCount:date:mct:optionalMemoryLimitHeadroom:timebaseRatio:"), b, footprint, reads, writes, writes2, count, count2, date, mct, headroom, ratio)
+func (s SSCAMetalLayerClientResourceUsageSnapshot) InitWithPhysicalFootprintMiBPeakPhysicalFootprintTotalDiskReadsTotalDiskWritesTotalDiskLogicalWritesTotalInstructionCountTotalPcoreInstructionCountDateMctOptionalMemoryLimitHeadroomOptionalMetalDeviceAllocatedSizeTimebaseRatio(b objectivec.IObject, footprint objectivec.IObject, reads objectivec.IObject, writes objectivec.IObject, writes2 objectivec.IObject, count objectivec.IObject, count2 objectivec.IObject, date objectivec.IObject, mct uint64, headroom objectivec.IObject, size objectivec.IObject, ratio float64) SSCAMetalLayerClientResourceUsageSnapshot {
+	rv := objc.SendIfResponds[SSCAMetalLayerClientResourceUsageSnapshot](s.ID, objc.Sel("initWithPhysicalFootprintMiB:peakPhysicalFootprint:totalDiskReads:totalDiskWrites:totalDiskLogicalWrites:totalInstructionCount:totalPcoreInstructionCount:date:mct:optionalMemoryLimitHeadroom:optionalMetalDeviceAllocatedSize:timebaseRatio:"), b, footprint, reads, writes, writes2, count, count2, date, mct, headroom, size, ratio)
+	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) InitWithSnapshotEvent(event objectivec.IObject) SSCAMetalLayerClientResourceUsageSnapshot {
+	rv := objc.SendIfResponds[SSCAMetalLayerClientResourceUsageSnapshot](s.ID, objc.Sel("initWithSnapshotEvent:"), event)
 	return rv
 }
 
@@ -183,6 +221,10 @@ func (s SSCAMetalLayerClientResourceUsageSnapshot) Hash() uint64 {
 }
 func (s SSCAMetalLayerClientResourceUsageSnapshot) MemoryLimitHeadroomMiB() foundation.NSNumber {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("memoryLimitHeadroomMiB"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) MetalDeviceAllocatedSizeMiB() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalDeviceAllocatedSizeMiB"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerClientResourceUsageSnapshot) PeakPhysicalFootprintMiB() float64 {
@@ -209,6 +251,10 @@ func (s SSCAMetalLayerClientResourceUsageSnapshot) TimebaseRatio() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("timebaseRatio"))
 	return rv
 }
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalCycles() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalCycles"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalDiskLogicalWritesMiB() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDiskLogicalWritesMiB"))
 	return rv
@@ -225,7 +271,27 @@ func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalInstructionCount() uint6
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("totalInstructionCount"))
 	return rv
 }
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalPCoreSysTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalPCoreSysTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalPCoreUserTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalPCoreUserTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalPcoreCycles() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalPcoreCycles"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalPcoreInstructionCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("totalPcoreInstructionCount"))
 	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalSysTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalSysTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSnapshot) TotalUserTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("totalUserTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }

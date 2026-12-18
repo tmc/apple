@@ -106,6 +106,7 @@ func (gc GTReplayMTLFXTemporalDenoisedScalerClass) Alloc() GTReplayMTLFXTemporal
 //   - [GTReplayMTLFXTemporalDenoisedScaler.ReactiveMaskTexture]
 //   - [GTReplayMTLFXTemporalDenoisedScaler.SetReactiveMaskTexture]
 //   - [GTReplayMTLFXTemporalDenoisedScaler.ReactiveMaskTextureFormat]
+//   - [GTReplayMTLFXTemporalDenoisedScaler.ReactiveMaskTextureUsage]
 //   - [GTReplayMTLFXTemporalDenoisedScaler.ReactiveTextureUsage]
 //   - [GTReplayMTLFXTemporalDenoisedScaler.Reset]
 //   - [GTReplayMTLFXTemporalDenoisedScaler.SetReset]
@@ -210,6 +211,7 @@ var _ IGTReplayMTLFXTemporalDenoisedScaler = GTReplayMTLFXTemporalDenoisedScaler
 //   - [IGTReplayMTLFXTemporalDenoisedScaler.ReactiveMaskTexture]
 //   - [IGTReplayMTLFXTemporalDenoisedScaler.SetReactiveMaskTexture]
 //   - [IGTReplayMTLFXTemporalDenoisedScaler.ReactiveMaskTextureFormat]
+//   - [IGTReplayMTLFXTemporalDenoisedScaler.ReactiveMaskTextureUsage]
 //   - [IGTReplayMTLFXTemporalDenoisedScaler.ReactiveTextureUsage]
 //   - [IGTReplayMTLFXTemporalDenoisedScaler.Reset]
 //   - [IGTReplayMTLFXTemporalDenoisedScaler.SetReset]
@@ -303,6 +305,7 @@ type IGTReplayMTLFXTemporalDenoisedScaler interface {
 	ReactiveMaskTexture() unsafe.Pointer
 	SetReactiveMaskTexture(value unsafe.Pointer)
 	ReactiveMaskTextureFormat() uint64
+	ReactiveMaskTextureUsage() uint64
 	ReactiveTextureUsage() uint64
 	Reset() bool
 	SetReset(value bool)
@@ -609,6 +612,10 @@ func (g GTReplayMTLFXTemporalDenoisedScaler) SetReactiveMaskTexture(value unsafe
 }
 func (g GTReplayMTLFXTemporalDenoisedScaler) ReactiveMaskTextureFormat() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskTextureFormat"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalDenoisedScaler) ReactiveMaskTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskTextureUsage"))
 	return rv
 }
 func (g GTReplayMTLFXTemporalDenoisedScaler) ReactiveTextureUsage() uint64 {

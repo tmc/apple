@@ -130,8 +130,12 @@ func NewNSInvocationOperation() NSInvocationOperation {
 	return rv
 }
 
-// Deprecated: use NewNSInvocationOperation instead.
-var NewInvocationOperation = NewNSInvocationOperation
+// Deprecated: Use [NewNSInvocationOperation] instead.
+//
+//go:fix inline
+func NewInvocationOperation() NSInvocationOperation {
+	return NewNSInvocationOperation()
+}
 
 // Returns an [NSInvocationOperation] object initialized with the specified
 // invocation object.
@@ -156,8 +160,12 @@ func NewNSInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOpera
 	return NSInvocationOperationFromID(rv)
 }
 
-// Deprecated: use NewNSInvocationOperationWithInvocation instead.
-var NewInvocationOperationWithInvocation = NewNSInvocationOperationWithInvocation
+// Deprecated: Use [NewNSInvocationOperationWithInvocation] instead.
+//
+//go:fix inline
+func NewInvocationOperationWithInvocation(inv INSInvocation) NSInvocationOperation {
+	return NewNSInvocationOperationWithInvocation(inv)
+}
 
 // Returns an [NSInvocationOperation] object initialized with the specified
 // target and selector.
@@ -191,8 +199,12 @@ func NewNSInvocationOperationWithTargetSelectorObject(target objectivec.IObject,
 	return NSInvocationOperationFromID(rv)
 }
 
-// Deprecated: use NewNSInvocationOperationWithTargetSelectorObject instead.
-var NewInvocationOperationWithTargetSelectorObject = NewNSInvocationOperationWithTargetSelectorObject
+// Deprecated: Use [NewNSInvocationOperationWithTargetSelectorObject] instead.
+//
+//go:fix inline
+func NewInvocationOperationWithTargetSelectorObject(target objectivec.IObject, sel objc.SEL, arg objectivec.IObject) NSInvocationOperation {
+	return NewNSInvocationOperationWithTargetSelectorObject(target, sel, arg)
+}
 
 // Returns an [NSInvocationOperation] object initialized with the specified
 // target and selector.

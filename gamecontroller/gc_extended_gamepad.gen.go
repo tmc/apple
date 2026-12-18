@@ -71,8 +71,7 @@ func (gc GCExtendedGamepadClass) Alloc() GCExtendedGamepad {
 //
 // # Getting change information
 //
-//   - [GCExtendedGamepad.ValueChangedHandler]: The block that the profile calls when an element’s value changes.
-//   - [GCExtendedGamepad.SetValueChangedHandler]
+//   - [GCExtendedGamepad.SetValueChangedHandler]: The block that the profile calls when an element’s value changes.
 //
 // # Getting shoulder button inputs
 //
@@ -134,8 +133,7 @@ func GCExtendedGamepadFromID(id objc.ID) GCExtendedGamepad {
 //
 // # Getting change information
 //
-//   - [IGCExtendedGamepad.ValueChangedHandler]: The block that the profile calls when an element’s value changes.
-//   - [IGCExtendedGamepad.SetValueChangedHandler]
+//   - [IGCExtendedGamepad.SetValueChangedHandler]: The block that the profile calls when an element’s value changes.
 //
 // # Getting shoulder button inputs
 //
@@ -184,7 +182,6 @@ type IGCExtendedGamepad interface {
 	// Topic: Getting change information
 
 	// The block that the profile calls when an element’s value changes.
-	ValueChangedHandler() GCExtendedGamepadGCControllerElementHandler
 	SetValueChangedHandler(value GCExtendedGamepadGCControllerElementHandler)
 
 	// Topic: Getting shoulder button inputs
@@ -292,11 +289,6 @@ func (g GCExtendedGamepad) Controller() IGCController {
 // changes, the profile only calls the block for the containing element.
 //
 // See: https://developer.apple.com/documentation/GameController/GCExtendedGamepad/valueChangedHandler
-func (g GCExtendedGamepad) ValueChangedHandler() GCExtendedGamepadGCControllerElementHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCExtendedGamepad) SetValueChangedHandler(value GCExtendedGamepadGCControllerElementHandler) {
 	block, cleanup := NewGCExtendedGamepadGCControllerElementBlock(value)
 	defer cleanup()

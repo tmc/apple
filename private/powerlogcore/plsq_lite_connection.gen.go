@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -57,6 +58,7 @@ func (pc PLSQLiteConnectionClass) Alloc() PLSQLiteConnection {
 //   - [PLSQLiteConnection.SetCachedClassName]
 //   - [PLSQLiteConnection.CachedStatementForMetadataInsert]
 //   - [PLSQLiteConnection.CheckEmptyMasterTable]
+//   - [PLSQLiteConnection.ClearTableColumnPresenceCache]
 //   - [PLSQLiteConnection.ClearTableHasTimestampColumnCache]
 //   - [PLSQLiteConnection.CloseConnection]
 //   - [PLSQLiteConnection.CommonInitProcessWithFilePathWithCacheSize]
@@ -137,6 +139,7 @@ func (pc PLSQLiteConnectionClass) Alloc() PLSQLiteConnection {
 //   - [PLSQLiteConnection.SqlFormatedColumnNamesForTableSelectWithSystemOffset]
 //   - [PLSQLiteConnection.SqlPropertiesAsString]
 //   - [PLSQLiteConnection.TableExistsForTableName]
+//   - [PLSQLiteConnection.TableHasColumnInTable]
 //   - [PLSQLiteConnection.TableHasTimestampColumnWithColumn]
 //   - [PLSQLiteConnection.TableInfo]
 //   - [PLSQLiteConnection.TransactionInProgress]
@@ -186,6 +189,7 @@ var _ IPLSQLiteConnection = PLSQLiteConnection{}
 //   - [IPLSQLiteConnection.SetCachedClassName]
 //   - [IPLSQLiteConnection.CachedStatementForMetadataInsert]
 //   - [IPLSQLiteConnection.CheckEmptyMasterTable]
+//   - [IPLSQLiteConnection.ClearTableColumnPresenceCache]
 //   - [IPLSQLiteConnection.ClearTableHasTimestampColumnCache]
 //   - [IPLSQLiteConnection.CloseConnection]
 //   - [IPLSQLiteConnection.CommonInitProcessWithFilePathWithCacheSize]
@@ -266,6 +270,7 @@ var _ IPLSQLiteConnection = PLSQLiteConnection{}
 //   - [IPLSQLiteConnection.SqlFormatedColumnNamesForTableSelectWithSystemOffset]
 //   - [IPLSQLiteConnection.SqlPropertiesAsString]
 //   - [IPLSQLiteConnection.TableExistsForTableName]
+//   - [IPLSQLiteConnection.TableHasColumnInTable]
 //   - [IPLSQLiteConnection.TableHasTimestampColumnWithColumn]
 //   - [IPLSQLiteConnection.TableInfo]
 //   - [IPLSQLiteConnection.TransactionInProgress]
@@ -304,6 +309,7 @@ type IPLSQLiteConnection interface {
 	SetCachedClassName(value string)
 	CachedStatementForMetadataInsert() objectivec.IObject
 	CheckEmptyMasterTable(table objectivec.IObject) bool
+	ClearTableColumnPresenceCache()
 	ClearTableHasTimestampColumnCache()
 	CloseConnection()
 	CommonInitProcessWithFilePathWithCacheSize(path objectivec.IObject, size int64) bool
@@ -384,6 +390,7 @@ type IPLSQLiteConnection interface {
 	SqlFormatedColumnNamesForTableSelectWithSystemOffset(select_ objectivec.IObject, offset float64) objectivec.IObject
 	SqlPropertiesAsString(string_ objectivec.IObject) objectivec.IObject
 	TableExistsForTableName(name objectivec.IObject) bool
+	TableHasColumnInTable(column objectivec.IObject, table objectivec.IObject) bool
 	TableHasTimestampColumnWithColumn(column objectivec.IObject) bool
 	TableInfo(info objectivec.IObject) objectivec.IObject
 	TransactionInProgress() int32
@@ -490,6 +497,9 @@ func (p PLSQLiteConnection) CheckEmptyMasterTable(table objectivec.IObject) bool
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("checkEmptyMasterTable:"), table)
 	return rv
 }
+func (p PLSQLiteConnection) ClearTableColumnPresenceCache() {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("clearTableColumnPresenceCache"))
+}
 func (p PLSQLiteConnection) ClearTableHasTimestampColumnCache() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("clearTableHasTimestampColumnCache"))
 }
@@ -574,11 +584,13 @@ func (p PLSQLiteConnection) EntriesForKeyWithQuery(key objectivec.IObject, query
 	return objectivec.Object{ID: rv}
 }
 func (p PLSQLiteConnection) EnumerateAllTablesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateAllTablesWithBlock:"), _block0)
 }
 func (p PLSQLiteConnection) EnumerateTablesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateTablesWithBlock:"), _block0)
 }
 func (p PLSQLiteConnection) FreeMetadataState() {
@@ -709,6 +721,10 @@ func (p PLSQLiteConnection) TableExistsForTableName(name objectivec.IObject) boo
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("tableExistsForTableName:"), name)
 	return rv
 }
+func (p PLSQLiteConnection) TableHasColumnInTable(column objectivec.IObject, table objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("tableHasColumn:inTable:"), column, table)
+	return rv
+}
 func (p PLSQLiteConnection) TableHasTimestampColumnWithColumn(column objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("tableHasTimestampColumn:"), column)
 	return rv
@@ -790,6 +806,14 @@ func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) RemoveDBAtFilePath(path 
 func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) SharedSQLiteConnection() PLSQLiteConnection {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("sharedSQLiteConnection"))
 	return PLSQLiteConnectionFromID(rv)
+}
+func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) TableColumnPresenceCache() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("tableColumnPresenceCache"))
+	return objectivec.Object{ID: rv}
+}
+func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) TableColumnPresenceCacheSem() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("tableColumnPresenceCacheSem"))
+	return objectivec.Object{ID: rv}
 }
 func (_PLSQLiteConnectionClass PLSQLiteConnectionClass) TableHasTimestampColumn() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLSQLiteConnectionClass.class), objc.Sel("tableHasTimestampColumn"))
@@ -903,29 +927,21 @@ func (p PLSQLiteConnection) WorkQueue() objectivec.Object {
 // EnumerateAllTablesWithBlockSync is a synchronous wrapper around [PLSQLiteConnection.EnumerateAllTablesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLSQLiteConnection) EnumerateAllTablesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.EnumerateAllTablesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateTablesWithBlockSync is a synchronous wrapper around [PLSQLiteConnection.EnumerateTablesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLSQLiteConnection) EnumerateTablesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.EnumerateTablesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

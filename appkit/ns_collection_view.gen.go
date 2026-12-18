@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -728,8 +729,12 @@ func NewNSCollectionView() NSCollectionView {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionView instead.
-var NewCollectionView = NewNSCollectionView
+// Deprecated: Use [NewNSCollectionView] instead.
+//
+//go:fix inline
+func NewCollectionView() NSCollectionView {
+	return NewNSCollectionView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -746,8 +751,12 @@ func NewNSCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
 	return NSCollectionViewFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionViewWithCoder instead.
-var NewCollectionViewWithCoder = NewNSCollectionViewWithCoder
+// Deprecated: Use [NewNSCollectionViewWithCoder] instead.
+//
+//go:fix inline
+func NewCollectionViewWithCoder(coder foundation.INSCoder) NSCollectionView {
+	return NewNSCollectionViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -771,8 +780,12 @@ func NewNSCollectionViewWithFrame(frameRect corefoundation.CGRect) NSCollectionV
 	return NSCollectionViewFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionViewWithFrame instead.
-var NewCollectionViewWithFrame = NewNSCollectionViewWithFrame
+// Deprecated: Use [NewNSCollectionViewWithFrame] instead.
+//
+//go:fix inline
+func NewCollectionViewWithFrame(frameRect corefoundation.CGRect) NSCollectionView {
+	return NewNSCollectionViewWithFrame(frameRect)
+}
 
 // Creates or returns a reusable item object of the specified type.
 //
@@ -2290,14 +2303,17 @@ func (c NSCollectionView) SetMaxItemSize(value corefoundation.CGSize) {
 // PerformBatchUpdates is a synchronous wrapper around [NSCollectionView.PerformBatchUpdatesCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c NSCollectionView) PerformBatchUpdates(ctx context.Context, updates VoidHandler) (bool, error) {
-	done := make(chan bool, 1)
-	c.PerformBatchUpdatesCompletionHandler(updates, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	c.PerformBatchUpdatesCompletionHandler(updates, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

@@ -60,6 +60,7 @@ func (pc PTPassiveTraceConfigClass) Alloc() PTPassiveTraceConfig {
 //   - [PTPassiveTraceConfig.FetchCollectLoggingUserInteraction]
 //   - [PTPassiveTraceConfig.FetchCollectLookbackInterval]
 //   - [PTPassiveTraceConfig.FetchCollectMSS]
+//   - [PTPassiveTraceConfig.FetchCollectionConfiguration]
 //   - [PTPassiveTraceConfig.FetchCurrentSetting]
 //   - [PTPassiveTraceConfig.FetchMSSPMICycleInterval]
 //   - [PTPassiveTraceConfig.FetchMetalPerDrawableSignpostsEnabled]
@@ -78,6 +79,7 @@ func (pc PTPassiveTraceConfigClass) Alloc() PTPassiveTraceConfig {
 //   - [PTPassiveTraceConfig.UpdateCollectLoggingUserInteraction]
 //   - [PTPassiveTraceConfig.UpdateCollectLookbackInterval]
 //   - [PTPassiveTraceConfig.UpdateCollectMSS]
+//   - [PTPassiveTraceConfig.UpdateCollectionConfiguration]
 //   - [PTPassiveTraceConfig.UpdateMSSPMICycleInterval]
 //   - [PTPassiveTraceConfig.UpdateMetalPerDrawableSignpostsEnabled]
 //   - [PTPassiveTraceConfig.UpdatePerfPowerMetricMonitorEnabled]
@@ -114,6 +116,7 @@ var _ IPTPassiveTraceConfig = PTPassiveTraceConfig{}
 //   - [IPTPassiveTraceConfig.FetchCollectLoggingUserInteraction]
 //   - [IPTPassiveTraceConfig.FetchCollectLookbackInterval]
 //   - [IPTPassiveTraceConfig.FetchCollectMSS]
+//   - [IPTPassiveTraceConfig.FetchCollectionConfiguration]
 //   - [IPTPassiveTraceConfig.FetchCurrentSetting]
 //   - [IPTPassiveTraceConfig.FetchMSSPMICycleInterval]
 //   - [IPTPassiveTraceConfig.FetchMetalPerDrawableSignpostsEnabled]
@@ -132,6 +135,7 @@ var _ IPTPassiveTraceConfig = PTPassiveTraceConfig{}
 //   - [IPTPassiveTraceConfig.UpdateCollectLoggingUserInteraction]
 //   - [IPTPassiveTraceConfig.UpdateCollectLookbackInterval]
 //   - [IPTPassiveTraceConfig.UpdateCollectMSS]
+//   - [IPTPassiveTraceConfig.UpdateCollectionConfiguration]
 //   - [IPTPassiveTraceConfig.UpdateMSSPMICycleInterval]
 //   - [IPTPassiveTraceConfig.UpdateMetalPerDrawableSignpostsEnabled]
 //   - [IPTPassiveTraceConfig.UpdatePerfPowerMetricMonitorEnabled]
@@ -157,6 +161,7 @@ type IPTPassiveTraceConfig interface {
 	FetchCollectLoggingUserInteraction(interaction *objc.ID) objectivec.IObject
 	FetchCollectLookbackInterval(interval *objc.ID) objectivec.IObject
 	FetchCollectMSS(mss *objc.ID) objectivec.IObject
+	FetchCollectionConfiguration(configuration *objc.ID) objectivec.IObject
 	FetchCurrentSetting(setting *objc.ID) objectivec.IObject
 	FetchMSSPMICycleInterval(interval *objc.ID) objectivec.IObject
 	FetchMetalPerDrawableSignpostsEnabled(enabled *objc.ID) objectivec.IObject
@@ -175,6 +180,7 @@ type IPTPassiveTraceConfig interface {
 	UpdateCollectLoggingUserInteraction(interaction objectivec.IObject) objectivec.IObject
 	UpdateCollectLookbackInterval(interval objectivec.IObject) objectivec.IObject
 	UpdateCollectMSS(mss objectivec.IObject) objectivec.IObject
+	UpdateCollectionConfiguration(configuration objectivec.IObject) objectivec.IObject
 	UpdateMSSPMICycleInterval(interval objectivec.IObject) objectivec.IObject
 	UpdateMetalPerDrawableSignpostsEnabled(enabled objectivec.IObject) objectivec.IObject
 	UpdatePerfPowerMetricMonitorEnabled(enabled objectivec.IObject) objectivec.IObject
@@ -257,6 +263,10 @@ func (p PTPassiveTraceConfig) FetchCollectMSS(mss *objc.ID) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectMSS:"), unsafe.Pointer(mss))
 	return objectivec.Object{ID: rv}
 }
+func (p PTPassiveTraceConfig) FetchCollectionConfiguration(configuration *objc.ID) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCollectionConfiguration:"), unsafe.Pointer(configuration))
+	return objectivec.Object{ID: rv}
+}
 func (p PTPassiveTraceConfig) FetchCurrentSetting(setting *objc.ID) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fetchCurrentSetting:"), unsafe.Pointer(setting))
 	return objectivec.Object{ID: rv}
@@ -327,6 +337,10 @@ func (p PTPassiveTraceConfig) UpdateCollectLookbackInterval(interval objectivec.
 }
 func (p PTPassiveTraceConfig) UpdateCollectMSS(mss objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateCollectMSS:"), mss)
+	return objectivec.Object{ID: rv}
+}
+func (p PTPassiveTraceConfig) UpdateCollectionConfiguration(configuration objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateCollectionConfiguration:"), configuration)
 	return objectivec.Object{ID: rv}
 }
 func (p PTPassiveTraceConfig) UpdateMSSPMICycleInterval(interval objectivec.IObject) objectivec.IObject {

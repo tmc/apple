@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -430,8 +431,8 @@ type INSUserActivity interface {
 	// Topic: Sharing map item information
 
 	// Attaches the specified map item to a user activity object.
-	MapItem() unsafe.Pointer
-	SetMapItem(value unsafe.Pointer)
+	MapItem() objectivec.IObject
+	SetMapItem(value objectivec.IObject)
 
 	// Topic: Working with ClassKit
 
@@ -467,8 +468,12 @@ func NewNSUserActivity() NSUserActivity {
 	return rv
 }
 
-// Deprecated: use NewNSUserActivity instead.
-var NewUserActivity = NewNSUserActivity
+// Deprecated: Use [NewNSUserActivity] instead.
+//
+//go:fix inline
+func NewUserActivity() NSUserActivity {
+	return NewNSUserActivity()
+}
 
 // Creates a user activity object with the specified type.
 //
@@ -487,8 +492,12 @@ func NewNSUserActivityWithActivityType(activityType string) NSUserActivity {
 	return NSUserActivityFromID(rv)
 }
 
-// Deprecated: use NewNSUserActivityWithActivityType instead.
-var NewUserActivityWithActivityType = NewNSUserActivityWithActivityType
+// Deprecated: Use [NewNSUserActivityWithActivityType] instead.
+//
+//go:fix inline
+func NewUserActivityWithActivityType(activityType string) NSUserActivity {
+	return NewNSUserActivityWithActivityType(activityType)
+}
 
 // Creates a user activity object with the specified type.
 //
@@ -717,7 +726,6 @@ func (_NSUserActivityClass NSUserActivityClass) ObjectWithItemProviderDataTypeId
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSUserActivityClass.class), objc.Sel("objectWithItemProviderData:typeIdentifier:error:"), data, objc.String(typeIdentifier), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSUserActivity{}, NSErrorFrom(errorPtr)
 	}
 	return NSUserActivityFromID(rv), nil
@@ -1126,11 +1134,11 @@ func (u NSUserActivity) DetectedBarcodeDescriptor() objectivec.IObject {
 // See: https://developer.apple.com/documentation/Foundation/NSUserActivity/mapItem
 //
 // [App Search Programming Guide]: https://developer.apple.com/library/archive/documentation/General/Conceptual/AppSearch/index.html#//apple_ref/doc/uid/TP40016308
-func (u NSUserActivity) MapItem() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("mapItem"))
-	return rv
+func (u NSUserActivity) MapItem() objectivec.IObject {
+	rv := objc.Send[objc.ID](u.ID, objc.Sel("mapItem"))
+	return objectivec.Object{ID: rv}
 }
-func (u NSUserActivity) SetMapItem(value unsafe.Pointer) {
+func (u NSUserActivity) SetMapItem(value objectivec.IObject) {
 	objc.Send[struct{}](u.ID, objc.Sel("setMapItem:"), value)
 }
 
@@ -1181,16 +1189,12 @@ func (u NSUserActivity) ContextIdentifierPath() []string {
 // DeleteAllSavedUserActivities is a synchronous wrapper around [NSUserActivity.DeleteAllSavedUserActivitiesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (uc NSUserActivityClass) DeleteAllSavedUserActivities(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	uc.DeleteAllSavedUserActivitiesWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // LoadDataWithTypeIdentifierForItemProvider is a synchronous wrapper around [NSUserActivity.LoadDataWithTypeIdentifierForItemProviderCompletionHandler].
@@ -1200,14 +1204,24 @@ func (u NSUserActivity) LoadDataWithTypeIdentifierForItemProvider(ctx context.Co
 		val *NSData
 		err error
 	}
-	done := make(chan result, 1)
-	u.LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier, func(val *NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	u.LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier, func(val *NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

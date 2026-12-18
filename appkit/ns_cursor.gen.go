@@ -100,6 +100,11 @@ func (nc NSCursorClass) Alloc() NSCursor {
 //   - [NSCursor.Push]: Puts the receiver on top of the cursor stack and makes it the current cursor.
 //   - [NSCursor.Set]: Makes the receiver the current cursor.
 //
+// # Deprecated
+//
+//   - [NSCursor.IsSetOnMouseEntered]: A Boolean value indicating whether the receiver becomes current on receiving a [mouseEntered(with:)](<https://developer.apple.com/documentation/AppKit/NSCursor/mouseEntered(with:)>) message.
+//   - [NSCursor.IsSetOnMouseExited]: A Boolean value indicating whether the receiver becomes current when it receives a [mouseExited(with:)](<https://developer.apple.com/documentation/AppKit/NSCursor/mouseExited(with:)>) message.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSCursor
 //
 // [Mouse-Tracking and Cursor-Update Events]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/EventOverview/MouseTrackingEvents/MouseTrackingEvents.html#//apple_ref/doc/uid/10000060i-CH11
@@ -134,6 +139,11 @@ func NSCursorFromID(id objc.ID) NSCursor {
 //   - [INSCursor.Push]: Puts the receiver on top of the cursor stack and makes it the current cursor.
 //   - [INSCursor.Set]: Makes the receiver the current cursor.
 //
+// # Deprecated
+//
+//   - [INSCursor.IsSetOnMouseEntered]: A Boolean value indicating whether the receiver becomes current on receiving a [mouseEntered(with:)](<https://developer.apple.com/documentation/AppKit/NSCursor/mouseEntered(with:)>) message.
+//   - [INSCursor.IsSetOnMouseExited]: A Boolean value indicating whether the receiver becomes current when it receives a [mouseExited(with:)](<https://developer.apple.com/documentation/AppKit/NSCursor/mouseExited(with:)>) message.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSCursor
 type INSCursor interface {
 	objectivec.IObject
@@ -158,6 +168,13 @@ type INSCursor interface {
 	// Makes the receiver the current cursor.
 	Set()
 
+	// Topic: Deprecated
+
+	// A Boolean value indicating whether the receiver becomes current on receiving a [mouseEntered(with:)](<https://developer.apple.com/documentation/AppKit/NSCursor/mouseEntered(with:)>) message.
+	IsSetOnMouseEntered() bool
+	// A Boolean value indicating whether the receiver becomes current when it receives a [mouseExited(with:)](<https://developer.apple.com/documentation/AppKit/NSCursor/mouseExited(with:)>) message.
+	IsSetOnMouseExited() bool
+
 	EncodeWithCoder(coder foundation.INSCoder)
 }
 
@@ -180,8 +197,12 @@ func NewNSCursor() NSCursor {
 	return rv
 }
 
-// Deprecated: use NewNSCursor instead.
-var NewCursor = NewNSCursor
+// Deprecated: Use [NewNSCursor] instead.
+//
+//go:fix inline
+func NewCursor() NSCursor {
+	return NewNSCursor()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCursor/init(coder:)
 func NewNSCursorWithCoder(coder foundation.INSCoder) NSCursor {
@@ -190,8 +211,12 @@ func NewNSCursorWithCoder(coder foundation.INSCoder) NSCursor {
 	return NSCursorFromID(rv)
 }
 
-// Deprecated: use NewNSCursorWithCoder instead.
-var NewCursorWithCoder = NewNSCursorWithCoder
+// Deprecated: Use [NewNSCursorWithCoder] instead.
+//
+//go:fix inline
+func NewCursorWithCoder(coder foundation.INSCoder) NSCursor {
+	return NewNSCursorWithCoder(coder)
+}
 
 // Initializes the cursor with the specified image and hot spot.
 //
@@ -214,8 +239,12 @@ func NewNSCursorWithImageForegroundColorHintBackgroundColorHintHotSpot(newImage 
 	return NSCursorFromID(rv)
 }
 
-// Deprecated: use NewNSCursorWithImageForegroundColorHintBackgroundColorHintHotSpot instead.
-var NewCursorWithImageForegroundColorHintBackgroundColorHintHotSpot = NewNSCursorWithImageForegroundColorHintBackgroundColorHintHotSpot
+// Deprecated: Use [NewNSCursorWithImageForegroundColorHintBackgroundColorHintHotSpot] instead.
+//
+//go:fix inline
+func NewCursorWithImageForegroundColorHintBackgroundColorHintHotSpot(newImage INSImage, fg INSColor, bg INSColor, hotSpot corefoundation.CGPoint) NSCursor {
+	return NewNSCursorWithImageForegroundColorHintBackgroundColorHintHotSpot(newImage, fg, bg, hotSpot)
+}
 
 // Initializes a cursor with the given image and hot spot.
 //
@@ -238,8 +267,12 @@ func NewNSCursorWithImageHotSpot(newImage INSImage, point corefoundation.CGPoint
 	return NSCursorFromID(rv)
 }
 
-// Deprecated: use NewNSCursorWithImageHotSpot instead.
-var NewCursorWithImageHotSpot = NewNSCursorWithImageHotSpot
+// Deprecated: Use [NewNSCursorWithImageHotSpot] instead.
+//
+//go:fix inline
+func NewCursorWithImageHotSpot(newImage INSImage, point corefoundation.CGPoint) NSCursor {
+	return NewNSCursorWithImageHotSpot(newImage, point)
+}
 
 // Initializes a cursor with the given image and hot spot.
 //
@@ -417,6 +450,42 @@ func (c NSCursor) Image() INSImage {
 func (c NSCursor) HotSpot() corefoundation.CGPoint {
 	rv := objc.Send[corefoundation.CGPoint](c.ID, objc.Sel("hotSpot"))
 	return corefoundation.CGPoint(rv)
+}
+
+// A Boolean value indicating whether the receiver becomes current on
+// receiving a [mouseEntered(with:)] message.
+//
+// # Discussion
+//
+// true if the receiver will become current when it receives a
+// [mouseEntered(with:)] message; otherwise, false.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCursor/isSetOnMouseEntered
+//
+// [mouseEntered(with:)]: https://developer.apple.com/documentation/AppKit/NSCursor/mouseEntered(with:)
+//
+// [mouseEntered(with:)]: https://developer.apple.com/documentation/AppKit/NSCursor/mouseEntered(with:)
+func (c NSCursor) IsSetOnMouseEntered() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("isSetOnMouseEntered"))
+	return rv
+}
+
+// A Boolean value indicating whether the receiver becomes current when it
+// receives a [mouseExited(with:)] message.
+//
+// # Discussion
+//
+// true if the receiver becomes current when it receives a
+// [mouseExited(with:)] message; otherwise, false.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSCursor/isSetOnMouseExited
+//
+// [mouseExited(with:)]: https://developer.apple.com/documentation/AppKit/NSCursor/mouseExited(with:)
+//
+// [mouseExited(with:)]: https://developer.apple.com/documentation/AppKit/NSCursor/mouseExited(with:)
+func (c NSCursor) IsSetOnMouseExited() bool {
+	rv := objc.Send[bool](c.ID, objc.Sel("isSetOnMouseExited"))
+	return rv
 }
 
 // Returns the application’s current cursor.

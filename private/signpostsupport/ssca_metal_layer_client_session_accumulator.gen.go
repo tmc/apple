@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -50,6 +51,7 @@ func (sc SSCAMetalLayerClientSessionAccumulatorClass) Alloc() SSCAMetalLayerClie
 //   - [SSCAMetalLayerClientSessionAccumulator._processFPInterval]
 //   - [SSCAMetalLayerClientSessionAccumulator._processLayerMetadata]
 //   - [SSCAMetalLayerClientSessionAccumulator._processOnGlassDrawableInterval]
+//   - [SSCAMetalLayerClientSessionAccumulator._processShaderCompilerInterval]
 //   - [SSCAMetalLayerClientSessionAccumulator.BootSessions]
 //   - [SSCAMetalLayerClientSessionAccumulator.ConfiguredExtractor]
 //   - [SSCAMetalLayerClientSessionAccumulator.CoreAnalyticsEvents]
@@ -67,7 +69,9 @@ func (sc SSCAMetalLayerClientSessionAccumulatorClass) Alloc() SSCAMetalLayerClie
 //   - [SSCAMetalLayerClientSessionAccumulator.ProcessingBlockTargetQueue]
 //   - [SSCAMetalLayerClientSessionAccumulator.ProcessingErrors]
 //   - [SSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock]
+//   - [SSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlockWithClientSession]
 //   - [SSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock]
+//   - [SSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlockWithClientSession]
 //   - [SSCAMetalLayerClientSessionAccumulator.InitWithIncludeTimelines]
 //   - [SSCAMetalLayerClientSessionAccumulator.DebugDescription]
 //   - [SSCAMetalLayerClientSessionAccumulator.Description]
@@ -93,6 +97,7 @@ var _ ISSCAMetalLayerClientSessionAccumulator = SSCAMetalLayerClientSessionAccum
 //   - [ISSCAMetalLayerClientSessionAccumulator._processFPInterval]
 //   - [ISSCAMetalLayerClientSessionAccumulator._processLayerMetadata]
 //   - [ISSCAMetalLayerClientSessionAccumulator._processOnGlassDrawableInterval]
+//   - [ISSCAMetalLayerClientSessionAccumulator._processShaderCompilerInterval]
 //   - [ISSCAMetalLayerClientSessionAccumulator.BootSessions]
 //   - [ISSCAMetalLayerClientSessionAccumulator.ConfiguredExtractor]
 //   - [ISSCAMetalLayerClientSessionAccumulator.CoreAnalyticsEvents]
@@ -110,7 +115,9 @@ var _ ISSCAMetalLayerClientSessionAccumulator = SSCAMetalLayerClientSessionAccum
 //   - [ISSCAMetalLayerClientSessionAccumulator.ProcessingBlockTargetQueue]
 //   - [ISSCAMetalLayerClientSessionAccumulator.ProcessingErrors]
 //   - [ISSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock]
+//   - [ISSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlockWithClientSession]
 //   - [ISSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock]
+//   - [ISSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlockWithClientSession]
 //   - [ISSCAMetalLayerClientSessionAccumulator.InitWithIncludeTimelines]
 //   - [ISSCAMetalLayerClientSessionAccumulator.DebugDescription]
 //   - [ISSCAMetalLayerClientSessionAccumulator.Description]
@@ -125,6 +132,7 @@ type ISSCAMetalLayerClientSessionAccumulator interface {
 	_processFPInterval(fPInterval objectivec.IObject)
 	_processLayerMetadata(metadata objectivec.IObject)
 	_processOnGlassDrawableInterval(interval objectivec.IObject)
+	_processShaderCompilerInterval(interval objectivec.IObject)
 	BootSessions() foundation.INSArray
 	ConfiguredExtractor() objectivec.IObject
 	CoreAnalyticsEvents() objectivec.IObject
@@ -142,7 +150,9 @@ type ISSCAMetalLayerClientSessionAccumulator interface {
 	ProcessingBlockTargetQueue() objectivec.Object
 	ProcessingErrors() foundation.INSArray
 	SetLayerStatsProcessingBlock(block VoidHandler)
+	SetLayerStatsProcessingBlockWithClientSession(session VoidHandler)
 	SetResourceUsageStatsProcessingBlock(block VoidHandler)
+	SetResourceUsageStatsProcessingBlockWithClientSession(session VoidHandler)
 	InitWithIncludeTimelines(timelines bool) SSCAMetalLayerClientSessionAccumulator
 	DebugDescription() string
 	Description() string
@@ -251,6 +261,24 @@ func (s SSCAMetalLayerClientSessionAccumulator) ProcessOnGlassDrawableInterval(i
 func (s SSCAMetalLayerClientSessionAccumulator) CanProcessOnGlassDrawableInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_processOnGlassDrawableInterval:"))
 }
+func (s SSCAMetalLayerClientSessionAccumulator) _processShaderCompilerInterval(interval objectivec.IObject) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("_processShaderCompilerInterval:"), interval)
+}
+
+// ProcessShaderCompilerInterval is an exported wrapper for the private method _processShaderCompilerInterval.
+func (s SSCAMetalLayerClientSessionAccumulator) ProcessShaderCompilerInterval(interval objectivec.IObject) error {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_processShaderCompilerInterval:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_processShaderCompilerInterval:"}
+		return err
+	}
+	s._processShaderCompilerInterval(interval)
+	return nil
+}
+
+// CanProcessShaderCompilerInterval reports whether the receiver responds to the private selector _processShaderCompilerInterval:.
+func (s SSCAMetalLayerClientSessionAccumulator) CanProcessShaderCompilerInterval() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_processShaderCompilerInterval:"))
+}
 func (s SSCAMetalLayerClientSessionAccumulator) ConfiguredExtractor() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("configuredExtractor"))
 	return objectivec.Object{ID: rv}
@@ -280,15 +308,33 @@ func (s SSCAMetalLayerClientSessionAccumulator) ProcessInterval(interval objecti
 var _sscametallayerclientsessionaccumulator_setlayerstatsprocessingblock_p0_key byte
 
 func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLayerStatsProcessingBlock:"), _block0)
+}
+
+var _sscametallayerclientsessionaccumulator_setlayerstatsprocessingblockwithclientsession_p0_key byte
+
+func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlockWithClientSession(session VoidHandler) {
+	_block0, _cleanup0 := NewVoidBlock(session)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setLayerStatsProcessingBlockWithClientSession:"), _block0)
 }
 
 var _sscametallayerclientsessionaccumulator_setresourceusagestatsprocessingblock_p0_key byte
 
 func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setResourceUsageStatsProcessingBlock:"), _block0)
+}
+
+var _sscametallayerclientsessionaccumulator_setresourceusagestatsprocessingblockwithclientsession_p0_key byte
+
+func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlockWithClientSession(session VoidHandler) {
+	_block0, _cleanup0 := NewVoidBlock(session)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setResourceUsageStatsProcessingBlockWithClientSession:"), _block0)
 }
 func (s SSCAMetalLayerClientSessionAccumulator) InitWithIncludeTimelines(timelines bool) SSCAMetalLayerClientSessionAccumulator {
 	rv := objc.SendIfResponds[SSCAMetalLayerClientSessionAccumulator](s.ID, objc.Sel("initWithIncludeTimelines:"), timelines)
@@ -367,29 +413,43 @@ func (s SSCAMetalLayerClientSessionAccumulator) Superclass() objc.Class {
 // SetLayerStatsProcessingBlockSync is a synchronous wrapper around [SSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetLayerStatsProcessingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// SetLayerStatsProcessingBlockWithClientSessionSync is a synchronous wrapper around [SSCAMetalLayerClientSessionAccumulator.SetLayerStatsProcessingBlockWithClientSession].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SSCAMetalLayerClientSessionAccumulator) SetLayerStatsProcessingBlockWithClientSessionSync(ctx context.Context) error {
+	done := objcresult.New(func(*struct{}) {})
+	s.SetLayerStatsProcessingBlockWithClientSession(func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetResourceUsageStatsProcessingBlockSync is a synchronous wrapper around [SSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetResourceUsageStatsProcessingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// SetResourceUsageStatsProcessingBlockWithClientSessionSync is a synchronous wrapper around [SSCAMetalLayerClientSessionAccumulator.SetResourceUsageStatsProcessingBlockWithClientSession].
+// It blocks until the completion handler fires or the context is cancelled.
+func (s SSCAMetalLayerClientSessionAccumulator) SetResourceUsageStatsProcessingBlockWithClientSessionSync(ctx context.Context) error {
+	done := objcresult.New(func(*struct{}) {})
+	s.SetResourceUsageStatsProcessingBlockWithClientSession(func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -39,6 +39,12 @@ type MTLTensorSPI interface {
 
 	// ResourceIndex protocol.
 	ResourceIndex() uint64
+
+	// SetShaderValidationDataBufferIndex protocol.
+	SetShaderValidationDataBufferIndex(index uint64)
+
+	// SetShaderValidationScalesBufferIndex protocol.
+	SetShaderValidationScalesBufferIndex(index uint64)
 }
 
 // MTLTensorSPIObject wraps an existing Objective-C object that conforms to the MTLTensorSPI protocol.
@@ -70,6 +76,9 @@ func (o MTLTensorSPIObject) IsTensorViewableWithReshapedDescriptor(descriptor ob
 	return rv
 }
 func (o MTLTensorSPIObject) NewTensorViewWithReshapedDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newTensorViewWithReshapedDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newTensorViewWithReshapedDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newTensorViewWithReshapedDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -77,6 +86,9 @@ func (o MTLTensorSPIObject) NewTensorViewWithReshapedDescriptorError(descriptor 
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLTensorSPIObject) NewTensorViewWithSliceError(slice MTLTensorSlice) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newTensorViewWithSlice:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newTensorViewWithSlice:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newTensorViewWithSlice:error:"), slice)
 	if err != nil {
 		return nil, err
@@ -97,4 +109,10 @@ func (o MTLTensorSPIObject) ReplaceSliceWithBytesStrides(slice MTLTensorSlice, b
 func (o MTLTensorSPIObject) ResourceIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("resourceIndex"))
 	return rv
+}
+func (o MTLTensorSPIObject) SetShaderValidationDataBufferIndex(index uint64) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setShaderValidationDataBufferIndex:"), index)
+}
+func (o MTLTensorSPIObject) SetShaderValidationScalesBufferIndex(index uint64) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setShaderValidationScalesBufferIndex:"), index)
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -123,7 +124,8 @@ func NewTKSmartCardSlotManager() TKSmartCardSlotManager {
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKSmartCardSlotManager/getSlot(withName:reply:)
 func (t TKSmartCardSlotManager) GetSlotWithNameReply(name string, reply TKSmartCardSlotHandler) {
-	_block1, _ := NewTKSmartCardSlotBlock(reply)
+	_block1, _cleanup1 := NewTKSmartCardSlotBlock(reply)
+	defer _cleanup1()
 	objc.Send[struct{}](t.ID, objc.Sel("getSlotWithName:reply:"), objc.String(name), _block1)
 }
 
@@ -175,14 +177,13 @@ func (_TKSmartCardSlotManagerClass TKSmartCardSlotManagerClass) DefaultManager()
 // GetSlotWithNameReplySync is a synchronous wrapper around [TKSmartCardSlotManager.GetSlotWithNameReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TKSmartCardSlotManager) GetSlotWithNameReplySync(ctx context.Context, name string) (*TKSmartCardSlot, error) {
-	done := make(chan *TKSmartCardSlot, 1)
-	t.GetSlotWithNameReply(name, func(val *TKSmartCardSlot) {
-		done <- val
+	done := objcresult.New(func(val *TKSmartCardSlot) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	t.GetSlotWithNameReply(name, func(val *TKSmartCardSlot) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

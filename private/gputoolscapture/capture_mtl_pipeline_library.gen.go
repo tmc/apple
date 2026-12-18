@@ -174,7 +174,6 @@ func (c CaptureMTLPipelineLibrary) NewComputePipelineDescriptorWithNameError(nam
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineDescriptorWithName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -184,7 +183,6 @@ func (c CaptureMTLPipelineLibrary) NewComputePipelineStateWithNameOptionsReflect
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -194,7 +192,6 @@ func (c CaptureMTLPipelineLibrary) NewRenderPipelineDescriptorWithNameError(name
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineDescriptorWithName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -204,7 +201,6 @@ func (c CaptureMTLPipelineLibrary) NewRenderPipelineStateWithNameOptionsReflecti
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

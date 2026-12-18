@@ -42,6 +42,10 @@ func (gc GTReplayProfileBatchFilteredCountersClass) Alloc() GTReplayProfileBatch
 	return rv
 }
 
+// # Methods
+//
+//   - [GTReplayProfileBatchFilteredCounters.SaveProfilerRaw]
+//   - [GTReplayProfileBatchFilteredCounters.SetSaveProfilerRaw]
 type GTReplayProfileBatchFilteredCounters struct {
 	GTReplayProfileRequest
 }
@@ -55,8 +59,18 @@ func GTReplayProfileBatchFilteredCountersFromID(id objc.ID) GTReplayProfileBatch
 var _ IGTReplayProfileBatchFilteredCounters = GTReplayProfileBatchFilteredCounters{}
 
 // An interface definition for the [GTReplayProfileBatchFilteredCounters] class.
+//
+// # Methods
+//
+//   - [IGTReplayProfileBatchFilteredCounters.SaveProfilerRaw]
+//   - [IGTReplayProfileBatchFilteredCounters.SetSaveProfilerRaw]
 type IGTReplayProfileBatchFilteredCounters interface {
 	IGTReplayProfileRequest
+
+	// Topic: Methods
+
+	SaveProfilerRaw() bool
+	SetSaveProfilerRaw(value bool)
 }
 
 // Init initializes the instance.
@@ -96,4 +110,12 @@ func NewGTReplayProfileBatchFilteredCountersWithCoder(coder objectivec.IObject) 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayProfileBatchFilteredCountersFromID(rv)
+}
+
+func (g GTReplayProfileBatchFilteredCounters) SaveProfilerRaw() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("saveProfilerRaw"))
+	return rv
+}
+func (g GTReplayProfileBatchFilteredCounters) SetSaveProfilerRaw(value bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setSaveProfilerRaw:"), value)
 }

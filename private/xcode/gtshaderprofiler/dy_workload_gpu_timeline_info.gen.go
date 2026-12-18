@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -192,6 +193,10 @@ func NewDYWorkloadGPUTimelineInfo() DYWorkloadGPUTimelineInfo {
 
 func NewDYWorkloadGPUTimelineInfoWithCoder(coder objectivec.IObject) DYWorkloadGPUTimelineInfo {
 	instance := getDYWorkloadGPUTimelineInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DYWorkloadGPUTimelineInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DYWorkloadGPUTimelineInfoFromID(rv)
 }
@@ -204,11 +209,13 @@ func (d DYWorkloadGPUTimelineInfo) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedData(data VoidHandler) {
-	_block0, _ := NewVoidBlock(data)
+	_block0, _cleanup0 := NewVoidBlock(data)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateEncoderDerivedData:"), _block0)
 }
 func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateEncoderDerivedDataAtIndex:withBlock:"), index, _block1)
 }
 func (d DYWorkloadGPUTimelineInfo) IsMio() bool {
@@ -328,29 +335,21 @@ func (d DYWorkloadGPUTimelineInfo) SetVersion(value uint32) {
 // EnumerateEncoderDerivedDataSync is a synchronous wrapper around [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateEncoderDerivedData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEncoderDerivedDataAtIndexWithBlockSync is a synchronous wrapper around [DYWorkloadGPUTimelineInfo.EnumerateEncoderDerivedDataAtIndexWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DYWorkloadGPUTimelineInfo) EnumerateEncoderDerivedDataAtIndexWithBlockSync(ctx context.Context, index uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateEncoderDerivedDataAtIndexWithBlock(index, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

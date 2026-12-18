@@ -152,6 +152,10 @@ func NewXRGPUShaderInfo() XRGPUShaderInfo {
 
 func NewXRGPUShaderInfoWithShaderIdAddressLengthName(id uint32, address uint64, length uint64, name objectivec.IObject) XRGPUShaderInfo {
 	instance := getXRGPUShaderInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithShaderId:address:length:name:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRGPUShaderInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShaderId:address:length:name:"), id, address, length, name)
 	return XRGPUShaderInfoFromID(rv)
 }

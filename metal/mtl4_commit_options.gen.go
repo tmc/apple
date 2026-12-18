@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -122,14 +123,19 @@ func (m MTL4CommitOptions) AddFeedbackHandler(block MTL4CommitFeedbackHandler) {
 // AddFeedbackHandlerSync is a synchronous wrapper around [MTL4CommitOptions.AddFeedbackHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MTL4CommitOptions) AddFeedbackHandlerSync(ctx context.Context) (MTL4CommitFeedback, error) {
-	done := make(chan MTL4CommitFeedback, 1)
-	m.AddFeedbackHandler(func(val MTL4CommitFeedback) {
-		done <- val
+	done := objcresult.New(func(r *MTL4CommitFeedback) {
+		if *r != nil {
+			if rel, ok := any(*r).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	m.AddFeedbackHandler(func(val MTL4CommitFeedback) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }

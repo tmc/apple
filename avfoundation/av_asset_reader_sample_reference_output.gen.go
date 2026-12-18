@@ -131,8 +131,12 @@ func NewAVAssetReaderSampleReferenceOutput() AVAssetReaderSampleReferenceOutput 
 	return rv
 }
 
-// Deprecated: use NewAVAssetReaderSampleReferenceOutput instead.
-var NewAssetReaderSampleReferenceOutput = NewAVAssetReaderSampleReferenceOutput
+// Deprecated: Use [NewAVAssetReaderSampleReferenceOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderSampleReferenceOutput() AVAssetReaderSampleReferenceOutput {
+	return NewAVAssetReaderSampleReferenceOutput()
+}
 
 // Creates an object that supplies sample references.
 //
@@ -145,8 +149,12 @@ func NewAVAssetReaderSampleReferenceOutputWithTrack(track IAVAssetTrack) AVAsset
 	return AVAssetReaderSampleReferenceOutputFromID(rv)
 }
 
-// Deprecated: use NewAVAssetReaderSampleReferenceOutputWithTrack instead.
-var NewAssetReaderSampleReferenceOutputWithTrack = NewAVAssetReaderSampleReferenceOutputWithTrack
+// Deprecated: Use [NewAVAssetReaderSampleReferenceOutputWithTrack] instead.
+//
+//go:fix inline
+func NewAssetReaderSampleReferenceOutputWithTrack(track IAVAssetTrack) AVAssetReaderSampleReferenceOutput {
+	return NewAVAssetReaderSampleReferenceOutputWithTrack(track)
+}
 
 // Creates an object that supplies sample references.
 //

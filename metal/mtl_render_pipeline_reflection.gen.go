@@ -153,8 +153,12 @@ func NewMTLRenderPipelineReflection() MTLRenderPipelineReflection {
 	return rv
 }
 
-// Deprecated: use NewMTLRenderPipelineReflection instead.
-var NewRenderPipelineReflection = NewMTLRenderPipelineReflection
+// Deprecated: Use [NewMTLRenderPipelineReflection] instead.
+//
+//go:fix inline
+func NewRenderPipelineReflection() MTLRenderPipelineReflection {
+	return NewMTLRenderPipelineReflection()
+}
 
 // An array of binding instances, each of which represents a parameter of the
 // pipeline state’s fragment shader.

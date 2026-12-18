@@ -146,8 +146,12 @@ func NewNSDraggingImageComponent() NSDraggingImageComponent {
 	return rv
 }
 
-// Deprecated: use NewNSDraggingImageComponent instead.
-var NewDraggingImageComponent = NewNSDraggingImageComponent
+// Deprecated: Use [NewNSDraggingImageComponent] instead.
+//
+//go:fix inline
+func NewDraggingImageComponent() NSDraggingImageComponent {
+	return NewNSDraggingImageComponent()
+}
 
 // Initializes and returns a dragging image component with the specified key.
 //
@@ -168,8 +172,12 @@ func NewNSDraggingImageComponentWithKey(key NSDraggingImageComponentKey) NSDragg
 	return NSDraggingImageComponentFromID(rv)
 }
 
-// Deprecated: use NewNSDraggingImageComponentWithKey instead.
-var NewDraggingImageComponentWithKey = NewNSDraggingImageComponentWithKey
+// Deprecated: Use [NewNSDraggingImageComponentWithKey] instead.
+//
+//go:fix inline
+func NewDraggingImageComponentWithKey(key NSDraggingImageComponentKey) NSDraggingImageComponent {
+	return NewNSDraggingImageComponentWithKey(key)
+}
 
 // Initializes and returns a dragging image component with the specified key.
 //

@@ -244,9 +244,12 @@ func TryMIDIClientCreateWithBlock(name corefoundation.CFStringRef, outClient *MI
 	if _mIDIClientCreateWithBlock == nil {
 		return 0, symbolCallError("MIDIClientCreateWithBlock", "10.11", _mIDIClientCreateWithBlockErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *MIDINotification) { notifyBlock(blockArg0) })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if notifyBlock != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 *MIDINotification) { notifyBlock(blockArg0) })
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _mIDIClientCreateWithBlock(name, outClient, _block0), nil
 }
 
@@ -338,7 +341,7 @@ func TryMIDIDestinationCreateWithBlock(client MIDIClientRef, name corefoundation
 		readBlock(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _mIDIDestinationCreateWithBlock(client, name, outDest, _block0), nil
 }
 
@@ -373,7 +376,7 @@ func TryMIDIDestinationCreateWithProtocol(client MIDIClientRef, name corefoundat
 		readBlock(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _mIDIDestinationCreateWithProtocol(client, name, protocol_, outDest, _block0), nil
 }
 
@@ -1600,7 +1603,7 @@ func TryMIDIInputPortCreateWithBlock(client MIDIClientRef, portName corefoundati
 		readBlock(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _mIDIInputPortCreateWithBlock(client, portName, outPort, _block0), nil
 }
 
@@ -1635,7 +1638,7 @@ func TryMIDIInputPortCreateWithProtocol(client MIDIClientRef, portName corefound
 		receiveBlock(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _mIDIInputPortCreateWithProtocol(client, portName, protocol_, outPort, _block0), nil
 }
 

@@ -65,7 +65,8 @@ func NSFileProviderCustomActionObjectFromID(id objc.ID) NSFileProviderCustomActi
 //
 // [File Provider UI]: https://developer.apple.com/documentation/FileProviderUI
 func (o NSFileProviderCustomActionObject) PerformActionWithIdentifierOnItemsWithIdentifiersCompletionHandler(actionIdentifier NSFileProviderExtensionActionIdentifier, itemIdentifiers []string, completionHandler ErrorHandler) foundation.Progress {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("performActionWithIdentifier:onItemsWithIdentifiers:completionHandler:"), actionIdentifier, itemIdentifiers, _block2)
 	return foundation.NSProgressFromID(rv)
 }

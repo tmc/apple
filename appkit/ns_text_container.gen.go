@@ -252,8 +252,12 @@ func NewNSTextContainer() NSTextContainer {
 	return rv
 }
 
-// Deprecated: use NewNSTextContainer instead.
-var NewTextContainer = NewNSTextContainer
+// Deprecated: Use [NewNSTextContainer] instead.
+//
+//go:fix inline
+func NewTextContainer() NSTextContainer {
+	return NewNSTextContainer()
+}
 
 // Creates a text container from data in an unarchiver.
 //
@@ -268,8 +272,12 @@ func NewNSTextContainerWithCoder(coder foundation.INSCoder) NSTextContainer {
 	return NSTextContainerFromID(rv)
 }
 
-// Deprecated: use NewNSTextContainerWithCoder instead.
-var NewTextContainerWithCoder = NewNSTextContainerWithCoder
+// Deprecated: Use [NewNSTextContainerWithCoder] instead.
+//
+//go:fix inline
+func NewTextContainerWithCoder(coder foundation.INSCoder) NSTextContainer {
+	return NewNSTextContainerWithCoder(coder)
+}
 
 // Initializes a text container with a specified bounding rectangle.
 //
@@ -293,8 +301,12 @@ func NewNSTextContainerWithContainerSize(aContainerSize corefoundation.CGSize) N
 	return NSTextContainerFromID(rv)
 }
 
-// Deprecated: use NewNSTextContainerWithContainerSize instead.
-var NewTextContainerWithContainerSize = NewNSTextContainerWithContainerSize
+// Deprecated: Use [NewNSTextContainerWithContainerSize] instead.
+//
+//go:fix inline
+func NewTextContainerWithContainerSize(aContainerSize corefoundation.CGSize) NSTextContainer {
+	return NewNSTextContainerWithContainerSize(aContainerSize)
+}
 
 // Initializes a text container with a specified bounding rectangle.
 //
@@ -314,8 +326,12 @@ func NewNSTextContainerWithSize(size corefoundation.CGSize) NSTextContainer {
 	return NSTextContainerFromID(rv)
 }
 
-// Deprecated: use NewNSTextContainerWithSize instead.
-var NewTextContainerWithSize = NewNSTextContainerWithSize
+// Deprecated: Use [NewNSTextContainerWithSize] instead.
+//
+//go:fix inline
+func NewTextContainerWithSize(size corefoundation.CGSize) NSTextContainer {
+	return NewNSTextContainerWithSize(size)
+}
 
 // Initializes a text container with a specified bounding rectangle.
 //

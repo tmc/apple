@@ -133,8 +133,12 @@ func NewNSScrubberImageItemView() NSScrubberImageItemView {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberImageItemView instead.
-var NewScrubberImageItemView = NewNSScrubberImageItemView
+// Deprecated: Use [NewNSScrubberImageItemView] instead.
+//
+//go:fix inline
+func NewScrubberImageItemView() NSScrubberImageItemView {
+	return NewNSScrubberImageItemView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -151,8 +155,12 @@ func NewNSScrubberImageItemViewWithCoder(coder foundation.INSCoder) NSScrubberIm
 	return NSScrubberImageItemViewFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberImageItemViewWithCoder instead.
-var NewScrubberImageItemViewWithCoder = NewNSScrubberImageItemViewWithCoder
+// Deprecated: Use [NewNSScrubberImageItemViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberImageItemViewWithCoder(coder foundation.INSCoder) NSScrubberImageItemView {
+	return NewNSScrubberImageItemViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -176,8 +184,12 @@ func NewNSScrubberImageItemViewWithFrame(frameRect corefoundation.CGRect) NSScru
 	return NSScrubberImageItemViewFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberImageItemViewWithFrame instead.
-var NewScrubberImageItemViewWithFrame = NewNSScrubberImageItemViewWithFrame
+// Deprecated: Use [NewNSScrubberImageItemViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberImageItemViewWithFrame(frameRect corefoundation.CGRect) NSScrubberImageItemView {
+	return NewNSScrubberImageItemViewWithFrame(frameRect)
+}
 
 // The image displayed by the scrubber item.
 //

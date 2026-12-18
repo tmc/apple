@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -207,13 +208,16 @@ func (s SLSXPCService) CfStringToCStringPtr(ptr objectivec.IObject) string {
 	return objc.GoString(rv)
 }
 func (s SLSXPCService) CreateCancellableMachRecvSourceWithQueueErrorCancelAction(queue objectivec.IObject, error_ *objc.ID, action VoidHandler) objectivec.IObject {
-	_block2, _ := NewVoidBlock(action)
+	_block2, _cleanup2 := NewVoidBlock(action)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createCancellableMachRecvSourceWithQueue:error:cancelAction:"), queue, error_, _block2)
 	return objectivec.Object{ID: rv}
 }
 func (s SLSXPCService) CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler(queue objectivec.IObject, handler VoidHandler, handler2 VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
-	_block2, _ := NewVoidBlock(handler2)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewVoidBlock(handler2)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("createNoSenderRecvPairWithQueue:errorHandler:eventHandler:"), queue, _block1, _block2)
 }
 func (s SLSXPCService) CreateXPCDictionary(xPCDictionary uint64) objectivec.IObject {
@@ -270,39 +274,47 @@ func (s SLSXPCService) SendXPCDictionarySync(sync objectivec.IObject) objectivec
 var _slsxpcservice_setclienterrorblock_p0_key byte
 
 func (s SLSXPCService) SetClientErrorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientErrorBlock:"), _block0)
 }
 
 var _slsxpcservice_setclientnotificationblock_p0_key byte
 
 func (s SLSXPCService) SetClientNotificationBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientNotificationBlock:"), _block0)
 }
 
 var _slsxpcservice_seterrorblock_p0_key byte
 
 func (s SLSXPCService) SetErrorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setErrorBlock:"), _block0)
 }
 
 var _slsxpcservice_setnotificationblock_p0_key byte
 
 func (s SLSXPCService) SetNotificationBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNotificationBlock:"), _block0)
 }
 func (s SLSXPCService) InitConnectionWithNameNotificationQueueWithAutoreconnectErrorHandlerNotificationBlock(name objectivec.IObject, queue objectivec.IObject, autoreconnect bool, handler VoidHandler, block VoidHandler) SLSXPCService {
-	_block3, _ := NewVoidBlock(handler)
-	_block4, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(handler)
+	defer _cleanup3()
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[SLSXPCService](s.ID, objc.Sel("initConnectionWithName:notificationQueue:withAutoreconnect:errorHandler:notificationBlock:"), name, queue, autoreconnect, _block3, _block4)
 	return rv
 }
 func (s SLSXPCService) InitWithConnectionErrorHandlerNotificationBlock(connection objectivec.IObject, handler VoidHandler, block VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
-	_block2, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("initWithConnection:errorHandler:notificationBlock:"), connection, _block1, _block2)
 }
 
@@ -368,119 +380,76 @@ func (s SLSXPCService) Superclass() objc.Class {
 // CreateCancellableMachRecvSourceWithQueueErrorCancelActionSync is a synchronous wrapper around [SLSXPCService.CreateCancellableMachRecvSourceWithQueueErrorCancelAction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSXPCService) CreateCancellableMachRecvSourceWithQueueErrorCancelActionSync(ctx context.Context, queue objectivec.IObject, error_ *objc.ID) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.CreateCancellableMachRecvSourceWithQueueErrorCancelAction(queue, error_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // CreateNoSenderRecvPairWithQueueErrorHandlerEventHandlerSync is a synchronous wrapper around [SLSXPCService.CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSXPCService) CreateNoSenderRecvPairWithQueueErrorHandlerEventHandlerSync(ctx context.Context, queue objectivec.IObject, handler VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler(queue, handler, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetClientErrorBlockSync is a synchronous wrapper around [SLSXPCService.SetClientErrorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSXPCService) SetClientErrorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetClientErrorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetClientNotificationBlockSync is a synchronous wrapper around [SLSXPCService.SetClientNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSXPCService) SetClientNotificationBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetClientNotificationBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetErrorBlockSync is a synchronous wrapper around [SLSXPCService.SetErrorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSXPCService) SetErrorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetErrorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetNotificationBlockSync is a synchronous wrapper around [SLSXPCService.SetNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSXPCService) SetNotificationBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetNotificationBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitConnectionWithNameNotificationQueueWithAutoreconnectErrorHandlerNotificationBlockSync is a synchronous wrapper around [SLSXPCService.InitConnectionWithNameNotificationQueueWithAutoreconnectErrorHandlerNotificationBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s SLSXPCService) InitConnectionWithNameNotificationQueueWithAutoreconnectErrorHandlerNotificationBlockSync(ctx context.Context, name objectivec.IObject, queue objectivec.IObject, autoreconnect bool, handler VoidHandler) error {
-	done := make(chan struct{}, 1)
-	s.InitConnectionWithNameNotificationQueueWithAutoreconnectErrorHandlerNotificationBlock(name, queue, autoreconnect, handler, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // InitWithConnectionErrorHandlerNotificationBlockSync is a synchronous wrapper around [SLSXPCService.InitWithConnectionErrorHandlerNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSXPCService) InitWithConnectionErrorHandlerNotificationBlockSync(ctx context.Context, connection objectivec.IObject, handler VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.InitWithConnectionErrorHandlerNotificationBlock(connection, handler, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

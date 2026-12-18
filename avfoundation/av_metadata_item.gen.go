@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -250,8 +251,12 @@ func NewAVMetadataItem() AVMetadataItem {
 	return rv
 }
 
-// Deprecated: use NewAVMetadataItem instead.
-var NewMetadataItem = NewAVMetadataItem
+// Deprecated: Use [NewAVMetadataItem] instead.
+//
+//go:fix inline
+func NewMetadataItem() AVMetadataItem {
+	return NewAVMetadataItem()
+}
 
 // Tells the object to load the values of any of the specified keys that
 // aren’t already loaded.
@@ -298,7 +303,6 @@ func (m AVMetadataItem) StatusOfValueForKeyError(key string) (AVKeyValueStatus, 
 	var errorPtr objc.ID
 	rv := objc.Send[AVKeyValueStatus](m.ID, objc.Sel("statusOfValueForKey:error:"), objc.String(key), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(AVKeyValueStatus), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -696,14 +700,13 @@ func (m AVMetadataItem) DataValue() foundation.NSData {
 // MetadataItemWithPropertiesOfMetadataItemValueLoadingHandlerSync is a synchronous wrapper around [AVMetadataItem.MetadataItemWithPropertiesOfMetadataItemValueLoadingHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (mc AVMetadataItemClass) MetadataItemWithPropertiesOfMetadataItemValueLoadingHandlerSync(ctx context.Context, metadataItem IAVMetadataItem) (*AVMetadataItemValueRequest, error) {
-	done := make(chan *AVMetadataItemValueRequest, 1)
-	mc.MetadataItemWithPropertiesOfMetadataItemValueLoadingHandler(metadataItem, func(val *AVMetadataItemValueRequest) {
-		done <- val
+	done := objcresult.New(func(val *AVMetadataItemValueRequest) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	mc.MetadataItemWithPropertiesOfMetadataItemValueLoadingHandler(metadataItem, func(val *AVMetadataItemValueRequest) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

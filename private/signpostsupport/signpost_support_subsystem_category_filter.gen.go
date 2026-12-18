@@ -49,13 +49,11 @@ func (sc SignpostSupportSubsystemCategoryFilterClass) Alloc() SignpostSupportSub
 //   - [SignpostSupportSubsystemCategoryFilter._fixupToSupportFramerateCalculation]
 //   - [SignpostSupportSubsystemCategoryFilter._forceInclusionOfSubsystemCategory]
 //   - [SignpostSupportSubsystemCategoryFilter._initWithEntries]
-//   - [SignpostSupportSubsystemCategoryFilter._predicateEquivalent]
 //   - [SignpostSupportSubsystemCategoryFilter._subpredicatesForSubsystems]
 //   - [SignpostSupportSubsystemCategoryFilter._wantsNotSubsystem]
 //   - [SignpostSupportSubsystemCategoryFilter.AddEntry]
 //   - [SignpostSupportSubsystemCategoryFilter.AddFilter]
 //   - [SignpostSupportSubsystemCategoryFilter.AddSubsystemCategory]
-//   - [SignpostSupportSubsystemCategoryFilter.LiveStreamingPredicate]
 //   - [SignpostSupportSubsystemCategoryFilter.MatchesSubsystemCategory]
 //   - [SignpostSupportSubsystemCategoryFilter.PassesSubsystemCategory]
 //   - [SignpostSupportSubsystemCategoryFilter.PredicateEquivalent]
@@ -80,13 +78,11 @@ var _ ISignpostSupportSubsystemCategoryFilter = SignpostSupportSubsystemCategory
 //   - [ISignpostSupportSubsystemCategoryFilter._fixupToSupportFramerateCalculation]
 //   - [ISignpostSupportSubsystemCategoryFilter._forceInclusionOfSubsystemCategory]
 //   - [ISignpostSupportSubsystemCategoryFilter._initWithEntries]
-//   - [ISignpostSupportSubsystemCategoryFilter._predicateEquivalent]
 //   - [ISignpostSupportSubsystemCategoryFilter._subpredicatesForSubsystems]
 //   - [ISignpostSupportSubsystemCategoryFilter._wantsNotSubsystem]
 //   - [ISignpostSupportSubsystemCategoryFilter.AddEntry]
 //   - [ISignpostSupportSubsystemCategoryFilter.AddFilter]
 //   - [ISignpostSupportSubsystemCategoryFilter.AddSubsystemCategory]
-//   - [ISignpostSupportSubsystemCategoryFilter.LiveStreamingPredicate]
 //   - [ISignpostSupportSubsystemCategoryFilter.MatchesSubsystemCategory]
 //   - [ISignpostSupportSubsystemCategoryFilter.PassesSubsystemCategory]
 //   - [ISignpostSupportSubsystemCategoryFilter.PredicateEquivalent]
@@ -100,13 +96,11 @@ type ISignpostSupportSubsystemCategoryFilter interface {
 	_fixupToSupportFramerateCalculation()
 	_forceInclusionOfSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject)
 	_initWithEntries(entries objectivec.IObject) objectivec.IObject
-	_predicateEquivalent() objectivec.IObject
 	_subpredicatesForSubsystems() objectivec.IObject
 	_wantsNotSubsystem() bool
 	AddEntry(entry objectivec.IObject)
 	AddFilter(filter objectivec.IObject)
 	AddSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject)
-	LiveStreamingPredicate() objectivec.IObject
 	MatchesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool
 	PassesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool
 	PredicateEquivalent() foundation.NSPredicate
@@ -186,10 +180,6 @@ func (s SignpostSupportSubsystemCategoryFilter) InitWithEntries(entries objectiv
 func (s SignpostSupportSubsystemCategoryFilter) CanInitWithEntries() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_initWithEntries:"))
 }
-func (s SignpostSupportSubsystemCategoryFilter) _predicateEquivalent() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_predicateEquivalent"))
-	return objectivec.Object{ID: rv}
-}
 func (s SignpostSupportSubsystemCategoryFilter) _subpredicatesForSubsystems() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_subpredicatesForSubsystems"))
 	return objectivec.Object{ID: rv}
@@ -216,10 +206,6 @@ func (s SignpostSupportSubsystemCategoryFilter) AddFilter(filter objectivec.IObj
 }
 func (s SignpostSupportSubsystemCategoryFilter) AddSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("addSubsystem:category:"), subsystem, category)
-}
-func (s SignpostSupportSubsystemCategoryFilter) LiveStreamingPredicate() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("liveStreamingPredicate"))
-	return objectivec.Object{ID: rv}
 }
 func (s SignpostSupportSubsystemCategoryFilter) MatchesSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("matchesSubsystem:category:"), subsystem, category)

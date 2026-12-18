@@ -147,8 +147,12 @@ func NewSKTileGroup() SKTileGroup {
 	return rv
 }
 
-// Deprecated: use NewSKTileGroup instead.
-var NewTileGroup = NewSKTileGroup
+// Deprecated: Use [NewSKTileGroup] instead.
+//
+//go:fix inline
+func NewTileGroup() SKTileGroup {
+	return NewSKTileGroup()
+}
 
 // Creates and initializes a tile group with the specified tile group rules.
 //
@@ -165,8 +169,12 @@ func NewSKTileGroupWithRules(rules []SKTileGroupRule) SKTileGroup {
 	return SKTileGroupFromID(rv)
 }
 
-// Deprecated: use NewSKTileGroupWithRules instead.
-var NewTileGroupWithRules = NewSKTileGroupWithRules
+// Deprecated: Use [NewSKTileGroupWithRules] instead.
+//
+//go:fix inline
+func NewTileGroupWithRules(rules []SKTileGroupRule) SKTileGroup {
+	return NewSKTileGroupWithRules(rules)
+}
 
 // Creates and initializes a simple tile group with a single tile definition.
 //
@@ -183,8 +191,12 @@ func NewSKTileGroupWithTileDefinition(tileDefinition ISKTileDefinition) SKTileGr
 	return SKTileGroupFromID(rv)
 }
 
-// Deprecated: use NewSKTileGroupWithTileDefinition instead.
-var NewTileGroupWithTileDefinition = NewSKTileGroupWithTileDefinition
+// Deprecated: Use [NewSKTileGroupWithTileDefinition] instead.
+//
+//go:fix inline
+func NewTileGroupWithTileDefinition(tileDefinition ISKTileDefinition) SKTileGroup {
+	return NewSKTileGroupWithTileDefinition(tileDefinition)
+}
 
 // Creates and initializes a simple tile group with a single tile definition.
 //

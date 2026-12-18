@@ -512,8 +512,12 @@ func NewNSDictionary() NSDictionary {
 	return rv
 }
 
-// Deprecated: use NewNSDictionary instead.
-var NewDictionary = NewNSDictionary
+// Deprecated: Use [NewNSDictionary] instead.
+//
+//go:fix inline
+func NewDictionary() NSDictionary {
+	return NewNSDictionary()
+}
 
 // Creates a dictionary initialized from data in the provided unarchiver.
 //
@@ -526,8 +530,12 @@ func NewNSDictionaryWithCoder(coder INSCoder) NSDictionary {
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: use NewNSDictionaryWithCoder instead.
-var NewDictionaryWithCoder = NewNSDictionaryWithCoder
+// Deprecated: Use [NewNSDictionaryWithCoder] instead.
+//
+//go:fix inline
+func NewDictionaryWithCoder(coder INSCoder) NSDictionary {
+	return NewNSDictionaryWithCoder(coder)
+}
 
 // Initializes a newly allocated dictionary using the keys and values found at
 // a given URL.
@@ -563,7 +571,6 @@ func NewNSDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
 	instance := getNSDictionaryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDictionary{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -572,8 +579,12 @@ func NewNSDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
 	return NSDictionaryFromID(rv), nil
 }
 
-// Deprecated: use NewNSDictionaryWithContentsOfURLError instead.
-var NewDictionaryWithContentsOfURLError = NewNSDictionaryWithContentsOfURLError
+// Deprecated: Use [NewNSDictionaryWithContentsOfURLError] instead.
+//
+//go:fix inline
+func NewDictionaryWithContentsOfURLError(url INSURL) (NSDictionary, error) {
+	return NewNSDictionaryWithContentsOfURLError(url)
+}
 
 // Initializes a newly allocated dictionary by placing in it the keys and
 // values contained in another given dictionary.
@@ -593,8 +604,12 @@ func NewNSDictionaryWithDictionary(otherDictionary INSDictionary) NSDictionary {
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: use NewNSDictionaryWithDictionary instead.
-var NewDictionaryWithDictionary = NewNSDictionaryWithDictionary
+// Deprecated: Use [NewNSDictionaryWithDictionary] instead.
+//
+//go:fix inline
+func NewDictionaryWithDictionary(otherDictionary INSDictionary) NSDictionary {
+	return NewNSDictionaryWithDictionary(otherDictionary)
+}
 
 // Initializes a newly allocated dictionary using the objects contained in
 // another given dictionary.
@@ -637,8 +652,12 @@ func NewNSDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag 
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: use NewNSDictionaryWithDictionaryCopyItems instead.
-var NewDictionaryWithDictionaryCopyItems = NewNSDictionaryWithDictionaryCopyItems
+// Deprecated: Use [NewNSDictionaryWithDictionaryCopyItems] instead.
+//
+//go:fix inline
+func NewDictionaryWithDictionaryCopyItems(otherDictionary INSDictionary, flag bool) NSDictionary {
+	return NewNSDictionaryWithDictionaryCopyItems(otherDictionary, flag)
+}
 
 // Creates a dictionary containing a given key and value.
 //
@@ -665,8 +684,12 @@ func NewNSDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) N
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: use NewNSDictionaryWithObjectForKey instead.
-var NewDictionaryWithObjectForKey = NewNSDictionaryWithObjectForKey
+// Deprecated: Use [NewNSDictionaryWithObjectForKey] instead.
+//
+//go:fix inline
+func NewDictionaryWithObjectForKey(object objectivec.IObject, key NSCopying) NSDictionary {
+	return NewNSDictionaryWithObjectForKey(object, key)
+}
 
 // Initializes a newly allocated dictionary with entries constructed from the
 // specified set of values and keys.
@@ -693,8 +716,12 @@ func NewNSDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSDiction
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: use NewNSDictionaryWithObjectsAndKeys instead.
-var NewDictionaryWithObjectsAndKeys = NewNSDictionaryWithObjectsAndKeys
+// Deprecated: Use [NewNSDictionaryWithObjectsAndKeys] instead.
+//
+//go:fix inline
+func NewDictionaryWithObjectsAndKeys(firstObject objectivec.IObject) NSDictionary {
+	return NewNSDictionaryWithObjectsAndKeys(firstObject)
+}
 
 // Initializes a newly allocated dictionary with key-value pairs constructed
 // from the provided arrays of keys and objects.
@@ -718,8 +745,12 @@ func NewNSDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []obje
 	return NSDictionaryFromID(rv)
 }
 
-// Deprecated: use NewNSDictionaryWithObjectsForKeys instead.
-var NewDictionaryWithObjectsForKeys = NewNSDictionaryWithObjectsForKeys
+// Deprecated: Use [NewNSDictionaryWithObjectsForKeys] instead.
+//
+//go:fix inline
+func NewDictionaryWithObjectsForKeys(objects []objectivec.IObject, keys []objectivec.IObject) NSDictionary {
+	return NewNSDictionaryWithObjectsForKeys(objects, keys)
+}
 
 // Initializes a newly allocated dictionary with key-value pairs constructed
 // from the provided arrays of keys and objects.
@@ -832,7 +863,6 @@ func (d NSDictionary) InitWithContentsOfURLError(url INSURL) (NSDictionary, erro
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDictionary{}, NSErrorFrom(errorPtr)
 	}
 	return NSDictionaryFromID(rv), nil
@@ -1193,7 +1223,6 @@ func (d NSDictionary) WriteToURLError(url INSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1670,7 +1699,6 @@ func (_NSDictionaryClass NSDictionaryClass) DictionaryWithContentsOfURLError(url
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSDictionaryClass.class), objc.Sel("dictionaryWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return NSDictionaryFromID(rv), nil

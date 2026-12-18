@@ -246,8 +246,12 @@ func NewNSWritingToolsCoordinator() NSWritingToolsCoordinator {
 	return rv
 }
 
-// Deprecated: use NewNSWritingToolsCoordinator instead.
-var NewWritingToolsCoordinator = NewNSWritingToolsCoordinator
+// Deprecated: Use [NewNSWritingToolsCoordinator] instead.
+//
+//go:fix inline
+func NewWritingToolsCoordinator() NSWritingToolsCoordinator {
+	return NewNSWritingToolsCoordinator()
+}
 
 // Creates a writing tools coordinator and assigns the specified delegate
 // object to it.
@@ -269,8 +273,12 @@ func NewNSWritingToolsCoordinatorWithDelegate(delegate NSWritingToolsCoordinator
 	return NSWritingToolsCoordinatorFromID(rv)
 }
 
-// Deprecated: use NewNSWritingToolsCoordinatorWithDelegate instead.
-var NewWritingToolsCoordinatorWithDelegate = NewNSWritingToolsCoordinatorWithDelegate
+// Deprecated: Use [NewNSWritingToolsCoordinatorWithDelegate] instead.
+//
+//go:fix inline
+func NewWritingToolsCoordinatorWithDelegate(delegate NSWritingToolsCoordinatorDelegate) NSWritingToolsCoordinator {
+	return NewNSWritingToolsCoordinatorWithDelegate(delegate)
+}
 
 // Creates a writing tools coordinator and assigns the specified delegate
 // object to it.

@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -252,14 +253,14 @@ func (c CaptureMTLLibrary) NewExternFunctionWithName(name objectivec.IObject) ob
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLLibrary) NewFunctionWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLLibrary) NewFunctionWithDescriptorDestinationArchiveError(descriptor objectivec.IObject, archive objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithDescriptor:destinationArchive:error:"), descriptor, archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -269,7 +270,6 @@ func (c CaptureMTLLibrary) NewFunctionWithDescriptorError(descriptor objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -280,14 +280,14 @@ func (c CaptureMTLLibrary) NewFunctionWithName(name objectivec.IObject) objectiv
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesCompletionHandler(name objectivec.IObject, values objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newFunctionWithName:constantValues:completionHandler:"), name, values, _block2)
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesError(name objectivec.IObject, values objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithName:constantValues:error:"), name, values, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -297,35 +297,34 @@ func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesFunctionCacheError(n
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithName:constantValues:functionCache:error:"), name, values, cache, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesPipelineLibraryCompletionHandler(name objectivec.IObject, values objectivec.IObject, library objectivec.IObject, handler ErrorHandler) {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newFunctionWithName:constantValues:pipelineLibrary:completionHandler:"), name, values, library, _block3)
 }
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesPipelineLibraryError(name objectivec.IObject, values objectivec.IObject, library objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newFunctionWithName:constantValues:pipelineLibrary:error:"), name, values, library, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTLLibrary) NewIntersectionFunctionWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("newIntersectionFunctionWithDescriptor:completionHandler:"), descriptor, _block1)
 }
 func (c CaptureMTLLibrary) NewIntersectionFunctionWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newIntersectionFunctionWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -343,7 +342,6 @@ func (c CaptureMTLLibrary) SerializeToURLError(url foundation.NSURL) (bool, erro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("serializeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -460,59 +458,79 @@ func (c CaptureMTLLibrary) Type() int64 {
 // NewFunctionWithDescriptor is a synchronous wrapper around [CaptureMTLLibrary.NewFunctionWithDescriptorCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLLibrary) NewFunctionWithDescriptor(ctx context.Context, descriptor objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewFunctionWithDescriptorCompletionHandler(descriptor, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.NewFunctionWithDescriptorCompletionHandler(descriptor, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // NewFunctionWithNameConstantValues is a synchronous wrapper around [CaptureMTLLibrary.NewFunctionWithNameConstantValuesCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValues(ctx context.Context, name objectivec.IObject, values objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewFunctionWithNameConstantValuesCompletionHandler(name, values, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.NewFunctionWithNameConstantValuesCompletionHandler(name, values, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // NewFunctionWithNameConstantValuesPipelineLibrary is a synchronous wrapper around [CaptureMTLLibrary.NewFunctionWithNameConstantValuesPipelineLibraryCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLLibrary) NewFunctionWithNameConstantValuesPipelineLibrary(ctx context.Context, name objectivec.IObject, values objectivec.IObject, library objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewFunctionWithNameConstantValuesPipelineLibraryCompletionHandler(name, values, library, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.NewFunctionWithNameConstantValuesPipelineLibraryCompletionHandler(name, values, library, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // NewIntersectionFunctionWithDescriptor is a synchronous wrapper around [CaptureMTLLibrary.NewIntersectionFunctionWithDescriptorCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLLibrary) NewIntersectionFunctionWithDescriptor(ctx context.Context, descriptor objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewIntersectionFunctionWithDescriptorCompletionHandler(descriptor, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.NewIntersectionFunctionWithDescriptorCompletionHandler(descriptor, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

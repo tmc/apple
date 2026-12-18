@@ -123,8 +123,12 @@ func NewNSLogicalTest() NSLogicalTest {
 	return rv
 }
 
-// Deprecated: use NewNSLogicalTest instead.
-var NewLogicalTest = NewNSLogicalTest
+// Deprecated: Use [NewNSLogicalTest] instead.
+//
+//go:fix inline
+func NewLogicalTest() NSLogicalTest {
+	return NewNSLogicalTest()
+}
 
 // Returns an [NSLogicalTest] object initialized to perform an [AND] operation
 // with the [NSSpecifierTest] objects in a given array.
@@ -143,8 +147,12 @@ func NewNSLogicalTestAndTestWithTests(subTests []NSSpecifierTest) NSLogicalTest 
 	return NSLogicalTestFromID(rv)
 }
 
-// Deprecated: use NewNSLogicalTestAndTestWithTests instead.
-var NewLogicalTestAndTestWithTests = NewNSLogicalTestAndTestWithTests
+// Deprecated: Use [NewNSLogicalTestAndTestWithTests] instead.
+//
+//go:fix inline
+func NewLogicalTestAndTestWithTests(subTests []NSSpecifierTest) NSLogicalTest {
+	return NewNSLogicalTestAndTestWithTests(subTests)
+}
 
 // Returns an [NSLogicalTest] object initialized to perform a [NOT] operation
 // on the given [NSScriptWhoseTest] object.
@@ -163,8 +171,12 @@ func NewNSLogicalTestNotTestWithTest(subTest INSScriptWhoseTest) NSLogicalTest {
 	return NSLogicalTestFromID(rv)
 }
 
-// Deprecated: use NewNSLogicalTestNotTestWithTest instead.
-var NewLogicalTestNotTestWithTest = NewNSLogicalTestNotTestWithTest
+// Deprecated: Use [NewNSLogicalTestNotTestWithTest] instead.
+//
+//go:fix inline
+func NewLogicalTestNotTestWithTest(subTest INSScriptWhoseTest) NSLogicalTest {
+	return NewNSLogicalTestNotTestWithTest(subTest)
+}
 
 // Returns an [NSLogicalTest] object initialized to perform an [OR] operation
 // with the [NSSpecifierTest] objects in a given array.
@@ -183,8 +195,12 @@ func NewNSLogicalTestOrTestWithTests(subTests []NSSpecifierTest) NSLogicalTest {
 	return NSLogicalTestFromID(rv)
 }
 
-// Deprecated: use NewNSLogicalTestOrTestWithTests instead.
-var NewLogicalTestOrTestWithTests = NewNSLogicalTestOrTestWithTests
+// Deprecated: Use [NewNSLogicalTestOrTestWithTests] instead.
+//
+//go:fix inline
+func NewLogicalTestOrTestWithTests(subTests []NSSpecifierTest) NSLogicalTest {
+	return NewNSLogicalTestOrTestWithTests(subTests)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptWhoseTest/init(coder:)
 func NewNSLogicalTestWithCoder(inCoder INSCoder) NSLogicalTest {
@@ -193,8 +209,12 @@ func NewNSLogicalTestWithCoder(inCoder INSCoder) NSLogicalTest {
 	return NSLogicalTestFromID(rv)
 }
 
-// Deprecated: use NewNSLogicalTestWithCoder instead.
-var NewLogicalTestWithCoder = NewNSLogicalTestWithCoder
+// Deprecated: Use [NewNSLogicalTestWithCoder] instead.
+//
+//go:fix inline
+func NewLogicalTestWithCoder(inCoder INSCoder) NSLogicalTest {
+	return NewNSLogicalTestWithCoder(inCoder)
+}
 
 // Returns an [NSLogicalTest] object initialized to perform an [AND] operation
 // with the [NSSpecifierTest] objects in a given array.

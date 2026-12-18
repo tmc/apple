@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -254,7 +255,8 @@ func (f FIFinderSyncController) LastUsedDateForItemWithURL(itemURL foundation.NS
 //
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncController/setLastUsedDate(_:forItemWith:completion:)
 func (f FIFinderSyncController) SetLastUsedDateForItemWithURLCompletion(lastUsedDate foundation.NSDate, itemURL foundation.NSURL, completion ErrorHandler) {
-	_block2, _ := NewErrorBlock(completion)
+	_block2, _cleanup2 := NewErrorBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("setLastUsedDate:forItemWithURL:completion:"), lastUsedDate, itemURL, _block2)
 }
 
@@ -262,7 +264,8 @@ func (f FIFinderSyncController) SetLastUsedDateForItemWithURLCompletion(lastUsed
 //
 // See: https://developer.apple.com/documentation/FinderSync/FIFinderSyncController/setTagData(_:forItemWith:completion:)
 func (f FIFinderSyncController) SetTagDataForItemWithURLCompletion(tagData foundation.NSData, itemURL foundation.NSURL, completion ErrorHandler) {
-	_block2, _ := NewErrorBlock(completion)
+	_block2, _cleanup2 := NewErrorBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("setTagData:forItemWithURL:completion:"), tagData, itemURL, _block2)
 }
 
@@ -318,29 +321,39 @@ func (_FIFinderSyncControllerClass FIFinderSyncControllerClass) IsExtensionEnabl
 // SetLastUsedDateForItemWithURLCompletionSync is a synchronous wrapper around [FIFinderSyncController.SetLastUsedDateForItemWithURLCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f FIFinderSyncController) SetLastUsedDateForItemWithURLCompletionSync(ctx context.Context, lastUsedDate foundation.NSDate, itemURL foundation.NSURL) error {
-	done := make(chan error, 1)
-	f.SetLastUsedDateForItemWithURLCompletion(lastUsedDate, itemURL, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.SetLastUsedDateForItemWithURLCompletion(lastUsedDate, itemURL, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SetTagDataForItemWithURLCompletionSync is a synchronous wrapper around [FIFinderSyncController.SetTagDataForItemWithURLCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f FIFinderSyncController) SetTagDataForItemWithURLCompletionSync(ctx context.Context, tagData foundation.NSData, itemURL foundation.NSURL) error {
-	done := make(chan error, 1)
-	f.SetTagDataForItemWithURLCompletion(tagData, itemURL, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.SetTagDataForItemWithURLCompletion(tagData, itemURL, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

@@ -120,8 +120,12 @@ func NewNSSwitch() NSSwitch {
 	return rv
 }
 
-// Deprecated: use NewNSSwitch instead.
-var NewSwitch = NewNSSwitch
+// Deprecated: Use [NewNSSwitch] instead.
+//
+//go:fix inline
+func NewSwitch() NSSwitch {
+	return NewNSSwitch()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -132,8 +136,12 @@ func NewNSSwitchWithCoder(coder foundation.INSCoder) NSSwitch {
 	return NSSwitchFromID(rv)
 }
 
-// Deprecated: use NewNSSwitchWithCoder instead.
-var NewSwitchWithCoder = NewNSSwitchWithCoder
+// Deprecated: Use [NewNSSwitchWithCoder] instead.
+//
+//go:fix inline
+func NewSwitchWithCoder(coder foundation.INSCoder) NSSwitch {
+	return NewNSSwitchWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -161,8 +169,12 @@ func NewNSSwitchWithFrame(frameRect corefoundation.CGRect) NSSwitch {
 	return NSSwitchFromID(rv)
 }
 
-// Deprecated: use NewNSSwitchWithFrame instead.
-var NewSwitchWithFrame = NewNSSwitchWithFrame
+// Deprecated: Use [NewNSSwitchWithFrame] instead.
+//
+//go:fix inline
+func NewSwitchWithFrame(frameRect corefoundation.CGRect) NSSwitch {
+	return NewNSSwitchWithFrame(frameRect)
+}
 
 // The current position of the switch.
 //

@@ -141,12 +141,20 @@ func NewGTAGX2ShaderBinaryLocation() GTAGX2ShaderBinaryLocation {
 
 func NewGTAGX2ShaderBinaryLocationWithCoder(coder objectivec.IObject) GTAGX2ShaderBinaryLocation {
 	instance := getGTAGX2ShaderBinaryLocationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderBinaryLocation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTAGX2ShaderBinaryLocationFromID(rv)
 }
 
 func NewGTAGX2ShaderBinaryLocationWithFunctionNameIndexFullPathIndexLineColumnBinary(index uint64, index2 uint64, line int32, column int32, binary objectivec.IObject) GTAGX2ShaderBinaryLocation {
 	instance := getGTAGX2ShaderBinaryLocationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFunctionNameIndex:fullPathIndex:line:column:binary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderBinaryLocation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFunctionNameIndex:fullPathIndex:line:column:binary:"), index, index2, line, column, binary)
 	return GTAGX2ShaderBinaryLocationFromID(rv)
 }

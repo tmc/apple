@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -131,8 +132,10 @@ func (p PKGCoreUITransaction) CanLayerUpdateKeyForOptions() bool {
 	return objc.RespondsToSelector(p.ID, objc.Sel("_layerUpdateKeyForOptions:"))
 }
 func (p PKGCoreUITransaction) _scheduleRendererWorkMainThreadWork(work VoidHandler, work2 VoidHandler) {
-	_block0, _ := NewVoidBlock(work)
-	_block1, _ := NewVoidBlock(work2)
+	_block0, _cleanup0 := NewVoidBlock(work)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(work2)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_scheduleRendererWork:mainThreadWork:"), _block0, _block1)
 }
 
@@ -154,7 +157,8 @@ func (p PKGCoreUITransaction) Commit() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("commit"))
 }
 func (p PKGCoreUITransaction) UpdateLayerKeyRendererWork(layer objectivec.IObject, key objectivec.IObject, work VoidHandler) {
-	_block2, _ := NewVoidBlock(work)
+	_block2, _cleanup2 := NewVoidBlock(work)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateLayer:key:rendererWork:"), layer, key, _block2)
 }
 func (p PKGCoreUITransaction) InitWithThemeUseAX(theme uint32, ax bool) PKGCoreUITransaction {
@@ -165,29 +169,21 @@ func (p PKGCoreUITransaction) InitWithThemeUseAX(theme uint32, ax bool) PKGCoreU
 // _scheduleRendererWorkMainThreadWorkSync is a synchronous wrapper around [PKGCoreUITransaction._scheduleRendererWorkMainThreadWork].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PKGCoreUITransaction) _scheduleRendererWorkMainThreadWorkSync(ctx context.Context, work VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p._scheduleRendererWorkMainThreadWork(work, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // UpdateLayerKeyRendererWorkSync is a synchronous wrapper around [PKGCoreUITransaction.UpdateLayerKeyRendererWork].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PKGCoreUITransaction) UpdateLayerKeyRendererWorkSync(ctx context.Context, layer objectivec.IObject, key objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.UpdateLayerKeyRendererWork(layer, key, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

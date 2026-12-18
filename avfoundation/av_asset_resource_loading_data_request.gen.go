@@ -145,8 +145,12 @@ func NewAVAssetResourceLoadingDataRequest() AVAssetResourceLoadingDataRequest {
 	return rv
 }
 
-// Deprecated: use NewAVAssetResourceLoadingDataRequest instead.
-var NewAssetResourceLoadingDataRequest = NewAVAssetResourceLoadingDataRequest
+// Deprecated: Use [NewAVAssetResourceLoadingDataRequest] instead.
+//
+//go:fix inline
+func NewAssetResourceLoadingDataRequest() AVAssetResourceLoadingDataRequest {
+	return NewAVAssetResourceLoadingDataRequest()
+}
 
 // Provides data to the loading request.
 //

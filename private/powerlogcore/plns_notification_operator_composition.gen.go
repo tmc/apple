@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -137,26 +138,31 @@ func (p PLNSNotificationOperatorComposition) Notification(notification objective
 var _plnsnotificationoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLNSNotificationOperatorComposition) SetOperatorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationWithBlock(operator objectivec.IObject, notification objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotification:withBlock:"), operator, notification, _block2)
 	return rv
 }
 func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationsWithBlock(operator objectivec.IObject, notifications objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithOperator:forNotifications:withBlock:"), operator, notifications, _block2)
 	return rv
 }
 func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationWithBlock(queue objectivec.IObject, notification objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotification:withBlock:"), queue, notification, _block2)
 	return rv
 }
 func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationsWithBlock(queue objectivec.IObject, notifications objectivec.IObject, block VoidHandler) PLNSNotificationOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLNSNotificationOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:forNotifications:withBlock:"), queue, notifications, _block2)
 	return rv
 }
@@ -187,74 +193,10 @@ func (p PLNSNotificationOperatorComposition) SetWorkQueue(value objectivec.Objec
 // SetOperatorBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.SetOperatorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLNSNotificationOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetOperatorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithOperatorForNotificationWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationWithBlockSync(ctx context.Context, operator objectivec.IObject, notification objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorForNotificationWithBlock(operator, notification, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithOperatorForNotificationsWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithOperatorForNotificationsWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLNSNotificationOperatorComposition) InitWithOperatorForNotificationsWithBlockSync(ctx context.Context, operator objectivec.IObject, notifications objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorForNotificationsWithBlock(operator, notifications, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithWorkQueueForNotificationWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationWithBlockSync(ctx context.Context, queue objectivec.IObject, notification objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithWorkQueueForNotificationWithBlock(queue, notification, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithWorkQueueForNotificationsWithBlockSync is a synchronous wrapper around [PLNSNotificationOperatorComposition.InitWithWorkQueueForNotificationsWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLNSNotificationOperatorComposition) InitWithWorkQueueForNotificationsWithBlockSync(ctx context.Context, queue objectivec.IObject, notifications objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithWorkQueueForNotificationsWithBlock(queue, notifications, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

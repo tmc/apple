@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -246,7 +247,8 @@ func (d DTGPUDataSource) EnableShaderProfiler(profiler bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enableShaderProfiler:"), profiler)
 }
 func (d DTGPUDataSource) GetRemainingData(data VoidHandler) {
-	_block0, _ := NewVoidBlock(data)
+	_block0, _cleanup0 := NewVoidBlock(data)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("getRemainingData:"), _block0)
 }
 func (d DTGPUDataSource) OverideAPSConfig(aPSConfig objectivec.IObject) {
@@ -317,14 +319,10 @@ func (d DTGPUDataSource) WindowLimit() uint64 {
 // GetRemainingDataSync is a synchronous wrapper around [DTGPUDataSource.GetRemainingData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTGPUDataSource) GetRemainingDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.GetRemainingData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

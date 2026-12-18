@@ -102,6 +102,10 @@ func NewDvtVMUAttributeGraphTypeIdentifier() DvtVMUAttributeGraphTypeIdentifier 
 
 func NewDvtVMUAttributeGraphTypeIdentifierWithObjectIdentifier(identifier objectivec.IObject) DvtVMUAttributeGraphTypeIdentifier {
 	instance := getDvtVMUAttributeGraphTypeIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObjectIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUAttributeGraphTypeIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectIdentifier:"), identifier)
 	return DvtVMUAttributeGraphTypeIdentifierFromID(rv)
 }

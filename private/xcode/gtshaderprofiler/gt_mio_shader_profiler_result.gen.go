@@ -188,12 +188,20 @@ func NewGTMioShaderProfilerResult() GTMioShaderProfilerResult {
 
 func NewGTMioShaderProfilerResultWithCoder(coder objectivec.IObject) GTMioShaderProfilerResult {
 	instance := getGTMioShaderProfilerResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderProfilerResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTMioShaderProfilerResultFromID(rv)
 }
 
 func NewGTMioShaderProfilerResultWithTraceData(data objectivec.IObject) GTMioShaderProfilerResult {
 	instance := getGTMioShaderProfilerResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderProfilerResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:"), data)
 	return GTMioShaderProfilerResultFromID(rv)
 }
@@ -251,6 +259,10 @@ func (g GTMioShaderProfilerResult) InitWithTraceData(data objectivec.IObject) GT
 	return rv
 }
 
+func (_GTMioShaderProfilerResultClass GTMioShaderProfilerResultClass) SamplingProgramTypeFromMioProgramType(type_ uint16) uint32 {
+	rv := objc.SendIfResponds[uint32](objc.ID(_GTMioShaderProfilerResultClass.class), objc.Sel("samplingProgramTypeFromMioProgramType:"), type_)
+	return rv
+}
 func (_GTMioShaderProfilerResultClass GTMioShaderProfilerResultClass) SupportsSecureCoding() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_GTMioShaderProfilerResultClass.class), objc.Sel("supportsSecureCoding"))
 	return rv

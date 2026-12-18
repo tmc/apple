@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/uniformtypeidentifiers"
@@ -133,7 +134,7 @@ func (nc NSWorkspaceClass) Alloc() NSWorkspace {
 //
 // # Tracking Changes to the File System
 //
-//   - [NSWorkspace.NoteFileSystemChangedWithPath]: Informs the workspace object that the file system changed at the specified path.
+//   - [NSWorkspace.NoteFileSystemChanged]: Informs the workspace object that the file system changed at the specified path.
 //
 // # Requesting Additional Time Before Logout
 //
@@ -241,7 +242,7 @@ func NSWorkspaceFromID(id objc.ID) NSWorkspace {
 //
 // # Tracking Changes to the File System
 //
-//   - [INSWorkspace.NoteFileSystemChangedWithPath]: Informs the workspace object that the file system changed at the specified path.
+//   - [INSWorkspace.NoteFileSystemChanged]: Informs the workspace object that the file system changed at the specified path.
 //
 // # Requesting Additional Time Before Logout
 //
@@ -371,7 +372,7 @@ type INSWorkspace interface {
 	// Topic: Tracking Changes to the File System
 
 	// Informs the workspace object that the file system changed at the specified path.
-	NoteFileSystemChangedWithPath(path string)
+	NoteFileSystemChanged(path string)
 
 	// Topic: Requesting Additional Time Before Logout
 
@@ -420,8 +421,12 @@ func NewNSWorkspace() NSWorkspace {
 	return rv
 }
 
-// Deprecated: use NewNSWorkspace instead.
-var NewWorkspace = NewNSWorkspace
+// Deprecated: Use [NewNSWorkspace] instead.
+//
+//go:fix inline
+func NewWorkspace() NSWorkspace {
+	return NewNSWorkspace()
+}
 
 // Opens a URL asynchronously using the provided options.
 //
@@ -1004,7 +1009,6 @@ func (w NSWorkspace) UnmountAndEjectDeviceAtURLError(url foundation.NSURL) (bool
 	var errorPtr objc.ID
 	rv := objc.Send[bool](w.ID, objc.Sel("unmountAndEjectDeviceAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1056,7 +1060,6 @@ func (w NSWorkspace) SetDesktopImageURLForScreenOptionsError(url foundation.NSUR
 	var errorPtr objc.ID
 	rv := objc.Send[bool](w.ID, objc.Sel("setDesktopImageURL:forScreen:options:error:"), url, screen, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1121,7 +1124,7 @@ func (w NSWorkspace) ShowSearchResultsForQueryString(queryString string) bool {
 // and directories in which it is interested.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWorkspace/noteFileSystemChanged(_:)
-func (w NSWorkspace) NoteFileSystemChangedWithPath(path string) {
+func (w NSWorkspace) NoteFileSystemChanged(path string) {
 	objc.Send[struct{}](w.ID, objc.Sel("noteFileSystemChanged:"), objc.String(path))
 }
 
@@ -1449,16 +1452,26 @@ func (w NSWorkspace) OpenURLConfiguration(ctx context.Context, url foundation.NS
 		val *NSRunningApplication
 		err error
 	}
-	done := make(chan result, 1)
-	w.OpenURLConfigurationCompletionHandler(url, configuration, func(val *NSRunningApplication, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.OpenURLConfigurationCompletionHandler(url, configuration, func(val *NSRunningApplication, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // OpenApplicationAtURLConfiguration is a synchronous wrapper around [NSWorkspace.OpenApplicationAtURLConfigurationCompletionHandler].
@@ -1468,76 +1481,106 @@ func (w NSWorkspace) OpenApplicationAtURLConfiguration(ctx context.Context, appl
 		val *NSRunningApplication
 		err error
 	}
-	done := make(chan result, 1)
-	w.OpenApplicationAtURLConfigurationCompletionHandler(applicationURL, configuration, func(val *NSRunningApplication, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.OpenApplicationAtURLConfigurationCompletionHandler(applicationURL, configuration, func(val *NSRunningApplication, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SetDefaultApplicationAtURLToOpenFileAtURL is a synchronous wrapper around [NSWorkspace.SetDefaultApplicationAtURLToOpenFileAtURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenFileAtURL(ctx context.Context, applicationURL foundation.NSURL, url foundation.NSURL) error {
-	done := make(chan error, 1)
-	w.SetDefaultApplicationAtURLToOpenFileAtURLCompletionHandler(applicationURL, url, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.SetDefaultApplicationAtURLToOpenFileAtURLCompletionHandler(applicationURL, url, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SetDefaultApplicationAtURLToOpenContentType is a synchronous wrapper around [NSWorkspace.SetDefaultApplicationAtURLToOpenContentTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentType(ctx context.Context, applicationURL foundation.NSURL, contentType uniformtypeidentifiers.UTType) error {
-	done := make(chan error, 1)
-	w.SetDefaultApplicationAtURLToOpenContentTypeCompletionHandler(applicationURL, contentType, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.SetDefaultApplicationAtURLToOpenContentTypeCompletionHandler(applicationURL, contentType, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURL is a synchronous wrapper around [NSWorkspace.SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURL(ctx context.Context, applicationURL foundation.NSURL, url foundation.NSURL) error {
-	done := make(chan error, 1)
-	w.SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURLCompletionHandler(applicationURL, url, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.SetDefaultApplicationAtURLToOpenContentTypeOfFileAtURLCompletionHandler(applicationURL, url, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SetDefaultApplicationAtURLToOpenURLsWithScheme is a synchronous wrapper around [NSWorkspace.SetDefaultApplicationAtURLToOpenURLsWithSchemeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWorkspace) SetDefaultApplicationAtURLToOpenURLsWithScheme(ctx context.Context, applicationURL foundation.NSURL, urlScheme string) error {
-	done := make(chan error, 1)
-	w.SetDefaultApplicationAtURLToOpenURLsWithSchemeCompletionHandler(applicationURL, urlScheme, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.SetDefaultApplicationAtURLToOpenURLsWithSchemeCompletionHandler(applicationURL, urlScheme, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestAuthorizationOfType is a synchronous wrapper around [NSWorkspace.RequestAuthorizationOfTypeCompletionHandler].
@@ -1547,14 +1590,24 @@ func (w NSWorkspace) RequestAuthorizationOfType(ctx context.Context, type_ NSWor
 		val *NSWorkspaceAuthorization
 		err error
 	}
-	done := make(chan result, 1)
-	w.RequestAuthorizationOfTypeCompletionHandler(type_, func(val *NSWorkspaceAuthorization, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.RequestAuthorizationOfTypeCompletionHandler(type_, func(val *NSWorkspaceAuthorization, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

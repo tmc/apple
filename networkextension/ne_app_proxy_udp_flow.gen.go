@@ -130,13 +130,15 @@ func NewAppProxyUDPFlow() NEAppProxyUDPFlow {
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyUDPFlow/readDatagramsAndFlowEndpointsWithCompletionHandler:
 func (a NEAppProxyUDPFlow) ReadDatagramsAndFlowEndpointsWithCompletionHandler(completionHandler NSDataArrayObjectArrayErrorHandler) {
-	_block0, _ := NewNSDataArrayObjectArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewNSDataArrayObjectArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("readDatagramsAndFlowEndpointsWithCompletionHandler:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyUDPFlow/writeDatagrams:sentByFlowEndpoints:completionHandler:
 func (a NEAppProxyUDPFlow) WriteDatagramsSentByFlowEndpointsCompletionHandler(datagrams []foundation.NSData, remoteEndpoints NWEndpointArray, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](a.ID, objc.Sel("writeDatagrams:sentByFlowEndpoints:completionHandler:"), datagrams, remoteEndpoints, _block2)
 }
 

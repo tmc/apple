@@ -159,8 +159,12 @@ func NewNSAccessibilityCustomAction() NSAccessibilityCustomAction {
 	return rv
 }
 
-// Deprecated: use NewNSAccessibilityCustomAction instead.
-var NewAccessibilityCustomAction = NewNSAccessibilityCustomAction
+// Deprecated: Use [NewNSAccessibilityCustomAction] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomAction() NSAccessibilityCustomAction {
+	return NewNSAccessibilityCustomAction()
+}
 
 // Creates a custom action object with the specified name and handler.
 //
@@ -171,8 +175,12 @@ func NewNSAccessibilityCustomActionWithNameHandler(name string, handler bool) NS
 	return NSAccessibilityCustomActionFromID(rv)
 }
 
-// Deprecated: use NewNSAccessibilityCustomActionWithNameHandler instead.
-var NewAccessibilityCustomActionWithNameHandler = NewNSAccessibilityCustomActionWithNameHandler
+// Deprecated: Use [NewNSAccessibilityCustomActionWithNameHandler] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomActionWithNameHandler(name string, handler bool) NSAccessibilityCustomAction {
+	return NewNSAccessibilityCustomActionWithNameHandler(name, handler)
+}
 
 // Creates a custom action object with the specified name, target, and
 // selector.
@@ -184,8 +192,12 @@ func NewNSAccessibilityCustomActionWithNameTargetSelector(name string, target ob
 	return NSAccessibilityCustomActionFromID(rv)
 }
 
-// Deprecated: use NewNSAccessibilityCustomActionWithNameTargetSelector instead.
-var NewAccessibilityCustomActionWithNameTargetSelector = NewNSAccessibilityCustomActionWithNameTargetSelector
+// Deprecated: Use [NewNSAccessibilityCustomActionWithNameTargetSelector] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomActionWithNameTargetSelector(name string, target objectivec.NSObject, selector objc.SEL) NSAccessibilityCustomAction {
+	return NewNSAccessibilityCustomActionWithNameTargetSelector(name, target, selector)
+}
 
 // Creates a custom action object with the specified name and handler.
 //

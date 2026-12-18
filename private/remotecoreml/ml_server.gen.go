@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -149,35 +150,43 @@ func (m MLServer) DoReceiveContextIsCompleteError(receive objectivec.IObject, co
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("doReceive:context:isComplete:error:"), receive, context, complete, error_)
 }
 func (m MLServer) SetLoadCommand(command VoidHandler) {
-	_block0, _ := NewVoidBlock(command)
+	_block0, _cleanup0 := NewVoidBlock(command)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLoadCommand:"), _block0)
 }
 func (m MLServer) SetLoadFunction(function VoidHandler) {
-	_block0, _ := NewVoidBlock(function)
+	_block0, _cleanup0 := NewVoidBlock(function)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setLoadFunction:"), _block0)
 }
 func (m MLServer) SetPredictCommand(command VoidHandler) {
-	_block0, _ := NewVoidBlock(command)
+	_block0, _cleanup0 := NewVoidBlock(command)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPredictCommand:"), _block0)
 }
 func (m MLServer) SetPredictFunction(function VoidHandler) {
-	_block0, _ := NewVoidBlock(function)
+	_block0, _cleanup0 := NewVoidBlock(function)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setPredictFunction:"), _block0)
 }
 func (m MLServer) SetTextCommand(command VoidHandler) {
-	_block0, _ := NewVoidBlock(command)
+	_block0, _cleanup0 := NewVoidBlock(command)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTextCommand:"), _block0)
 }
 func (m MLServer) SetTextFunction(function VoidHandler) {
-	_block0, _ := NewVoidBlock(function)
+	_block0, _cleanup0 := NewVoidBlock(function)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setTextFunction:"), _block0)
 }
 func (m MLServer) SetUnLoadCommand(command VoidHandler) {
-	_block0, _ := NewVoidBlock(command)
+	_block0, _cleanup0 := NewVoidBlock(command)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUnLoadCommand:"), _block0)
 }
 func (m MLServer) SetUnLoadFunction(function VoidHandler) {
-	_block0, _ := NewVoidBlock(function)
+	_block0, _cleanup0 := NewVoidBlock(function)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setUnLoadFunction:"), _block0)
 }
 func (m MLServer) Start() {
@@ -211,119 +220,87 @@ func (m MLServer) Q() objectivec.Object {
 // SetLoadCommandSync is a synchronous wrapper around [MLServer.SetLoadCommand].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetLoadCommandSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetLoadCommand(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetLoadFunctionSync is a synchronous wrapper around [MLServer.SetLoadFunction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetLoadFunctionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetLoadFunction(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetPredictCommandSync is a synchronous wrapper around [MLServer.SetPredictCommand].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetPredictCommandSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetPredictCommand(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetPredictFunctionSync is a synchronous wrapper around [MLServer.SetPredictFunction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetPredictFunctionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetPredictFunction(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetTextCommandSync is a synchronous wrapper around [MLServer.SetTextCommand].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetTextCommandSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetTextCommand(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetTextFunctionSync is a synchronous wrapper around [MLServer.SetTextFunction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetTextFunctionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetTextFunction(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetUnLoadCommandSync is a synchronous wrapper around [MLServer.SetUnLoadCommand].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetUnLoadCommandSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetUnLoadCommand(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetUnLoadFunctionSync is a synchronous wrapper around [MLServer.SetUnLoadFunction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MLServer) SetUnLoadFunctionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.SetUnLoadFunction(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

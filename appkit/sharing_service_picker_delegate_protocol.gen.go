@@ -137,9 +137,12 @@ type NSSharingServicePickerDelegateConfig struct {
 
 // NewNSSharingServicePickerDelegate creates an Objective-C object implementing the [NSSharingServicePickerDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSSharingServicePickerDelegateObject] satisfies the [NSSharingServicePickerDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -148,48 +151,42 @@ type NSSharingServicePickerDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nssharingservicepickerdelegate
 func NewNSSharingServicePickerDelegate(config NSSharingServicePickerDelegateConfig) NSSharingServicePickerDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSSharingServicePickerDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DidChooseSharingService != nil {
-		fn := config.DidChooseSharingService
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sharingServicePicker:didChooseSharingService:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sharingServicePickerID objc.ID, serviceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSSharingServicePickerDelegate", "sharingServicePicker:didChooseSharingService:")
-					}
-				}()
-				sharingServicePicker := NSSharingServicePickerFromID(sharingServicePickerID)
-				service := NSSharingServiceFromID(serviceID)
-				fn(sharingServicePicker, service)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSSharingServicePickerDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSSharingServicePickerDelegate.New(&config, []bool{
+		config.DidChooseSharingService != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSSharingServicePickerDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSSharingServicePickerDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSSharingServicePickerDelegateObjectFromID(instance)
 }
+
+// delegateClassNSSharingServicePickerDelegate holds the Objective-C classes behind
+// [NewNSSharingServicePickerDelegate]. Its methods are shared by every object and find the
+// object's [NSSharingServicePickerDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSSharingServicePickerDelegate = objc.NewDelegateClass("NSSharingServicePickerDelegate",
+	objc.DelegateMethod{
+		Selector: "sharingServicePicker:didChooseSharingService:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sharingServicePickerID objc.ID, serviceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSSharingServicePickerDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChooseSharingService == nil {
+				return
+			}
+			fn := _delegateConfig.DidChooseSharingService
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSSharingServicePickerDelegate", "sharingServicePicker:didChooseSharingService:")
+				}
+			}()
+			sharingServicePicker := NSSharingServicePickerFromID(sharingServicePickerID)
+			service := NSSharingServiceFromID(serviceID)
+			fn(sharingServicePicker, service)
+			_delegateDone = true
+		},
+	},
+)

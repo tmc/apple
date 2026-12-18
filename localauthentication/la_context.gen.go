@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/security"
@@ -290,7 +291,6 @@ func (c LAContext) CanEvaluatePolicyError(policy LAPolicy) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("canEvaluatePolicy:error:"), policy, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -340,7 +340,8 @@ func (c LAContext) CanEvaluatePolicyError(policy LAPolicy) (bool, error) {
 // [LAPolicy]: https://developer.apple.com/documentation/LocalAuthentication/LAPolicy
 // [LAError.Code]: https://developer.apple.com/documentation/LocalAuthentication/LAError-swift.struct/Code
 func (c LAContext) EvaluatePolicyLocalizedReasonReply(policy LAPolicy, localizedReason string, reply BoolErrorHandler) {
-	_block2, _ := NewBoolErrorBlock(reply)
+	_block2, _cleanup2 := NewBoolErrorBlock(reply)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("evaluatePolicy:localizedReason:reply:"), policy, objc.String(localizedReason), _block2)
 }
 
@@ -389,7 +390,8 @@ func (c LAContext) EvaluatePolicyLocalizedReasonReply(policy LAPolicy, localized
 // [LAAccessControlOperation]: https://developer.apple.com/documentation/LocalAuthentication/LAAccessControlOperation
 // [LAError.Code]: https://developer.apple.com/documentation/LocalAuthentication/LAError-swift.struct/Code
 func (c LAContext) EvaluateAccessControlOperationLocalizedReasonReply(accessControl security.SecAccessControlRef, operation LAAccessControlOperation, localizedReason string, reply BoolErrorHandler) {
-	_block3, _ := NewBoolErrorBlock(reply)
+	_block3, _cleanup3 := NewBoolErrorBlock(reply)
+	defer _cleanup3()
 	objc.Send[struct{}](c.ID, objc.Sel("evaluateAccessControl:operation:localizedReason:reply:"), accessControl, operation, objc.String(localizedReason), _block3)
 }
 
@@ -639,16 +641,24 @@ func (c LAContext) EvaluatePolicyLocalizedReasonReplySync(ctx context.Context, p
 		val bool
 		err error
 	}
-	done := make(chan result, 1)
-	c.EvaluatePolicyLocalizedReasonReply(policy, localizedReason, func(val bool, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return false, ctx.Err()
+	c.EvaluatePolicyLocalizedReasonReply(policy, localizedReason, func(val bool, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return _res.val, _res.err
 }
 
 // EvaluateAccessControlOperationLocalizedReasonReplySync is a synchronous wrapper around [LAContext.EvaluateAccessControlOperationLocalizedReasonReply].
@@ -658,14 +668,22 @@ func (c LAContext) EvaluateAccessControlOperationLocalizedReasonReplySync(ctx co
 		val bool
 		err error
 	}
-	done := make(chan result, 1)
-	c.EvaluateAccessControlOperationLocalizedReasonReply(accessControl, operation, localizedReason, func(val bool, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return false, ctx.Err()
+	c.EvaluateAccessControlOperationLocalizedReasonReply(accessControl, operation, localizedReason, func(val bool, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return _res.val, _res.err
 }

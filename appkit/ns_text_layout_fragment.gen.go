@@ -238,8 +238,12 @@ func NewNSTextLayoutFragment() NSTextLayoutFragment {
 	return rv
 }
 
-// Deprecated: use NewNSTextLayoutFragment instead.
-var NewTextLayoutFragment = NewNSTextLayoutFragment
+// Deprecated: Use [NewNSTextLayoutFragment] instead.
+//
+//go:fix inline
+func NewTextLayoutFragment() NSTextLayoutFragment {
+	return NewNSTextLayoutFragment()
+}
 
 // Creates a new layout fragment with the coder you provide.
 //
@@ -254,8 +258,12 @@ func NewNSTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFra
 	return NSTextLayoutFragmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextLayoutFragmentWithCoder instead.
-var NewTextLayoutFragmentWithCoder = NewNSTextLayoutFragmentWithCoder
+// Deprecated: Use [NewNSTextLayoutFragmentWithCoder] instead.
+//
+//go:fix inline
+func NewTextLayoutFragmentWithCoder(coder foundation.INSCoder) NSTextLayoutFragment {
+	return NewNSTextLayoutFragmentWithCoder(coder)
+}
 
 // Create a new layout fragment using the provided text element and range.
 //
@@ -271,8 +279,12 @@ func NewNSTextLayoutFragmentWithTextElementRange(textElement INSTextElement, ran
 	return NSTextLayoutFragmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextLayoutFragmentWithTextElementRange instead.
-var NewTextLayoutFragmentWithTextElementRange = NewNSTextLayoutFragmentWithTextElementRange
+// Deprecated: Use [NewNSTextLayoutFragmentWithTextElementRange] instead.
+//
+//go:fix inline
+func NewTextLayoutFragmentWithTextElementRange(textElement INSTextElement, rangeInElement INSTextRange) NSTextLayoutFragment {
+	return NewNSTextLayoutFragmentWithTextElementRange(textElement, rangeInElement)
+}
 
 // Creates a new layout fragment with the coder you provide.
 //

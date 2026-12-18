@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -125,7 +126,8 @@ func (r RemoteBundleLoader) CanLookupFunctionAddresses() bool {
 	return objc.RespondsToSelector(r.ID, objc.Sel("_lookupFunctionAddresses:"))
 }
 func (r RemoteBundleLoader) ScheduleLibraryLoadCallingArgumentsCallback(load objectivec.IObject, calling objectivec.IObject, arguments objectivec.IObject, callback VoidHandler) {
-	_block3, _ := NewVoidBlock(callback)
+	_block3, _cleanup3 := NewVoidBlock(callback)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](r.ID, objc.Sel("scheduleLibraryLoad:calling:arguments:callback:"), load, calling, arguments, _block3)
 }
 func (r RemoteBundleLoader) InitWithTask(task uint32) RemoteBundleLoader {
@@ -136,14 +138,10 @@ func (r RemoteBundleLoader) InitWithTask(task uint32) RemoteBundleLoader {
 // ScheduleLibraryLoadCallingArgumentsCallbackSync is a synchronous wrapper around [RemoteBundleLoader.ScheduleLibraryLoadCallingArgumentsCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r RemoteBundleLoader) ScheduleLibraryLoadCallingArgumentsCallbackSync(ctx context.Context, load objectivec.IObject, calling objectivec.IObject, arguments objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	r.ScheduleLibraryLoadCallingArgumentsCallback(load, calling, arguments, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

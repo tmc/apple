@@ -152,8 +152,12 @@ func NewSKRegion() SKRegion {
 	return rv
 }
 
-// Deprecated: use NewSKRegion instead.
-var NewRegion = NewSKRegion
+// Deprecated: Use [NewSKRegion] instead.
+//
+//go:fix inline
+func NewRegion() SKRegion {
+	return NewSKRegion()
+}
 
 // Initializes a new region using a Core Graphics path.
 //
@@ -171,8 +175,12 @@ func NewSKRegionWithPath(path coregraphics.CGPathRef) SKRegion {
 	return SKRegionFromID(rv)
 }
 
-// Deprecated: use NewSKRegionWithPath instead.
-var NewRegionWithPath = NewSKRegionWithPath
+// Deprecated: Use [NewSKRegionWithPath] instead.
+//
+//go:fix inline
+func NewRegionWithPath(path coregraphics.CGPathRef) SKRegion {
+	return NewSKRegionWithPath(path)
+}
 
 // Initializes a new region with a circular area.
 //
@@ -190,8 +198,12 @@ func NewSKRegionWithRadius(radius float32) SKRegion {
 	return SKRegionFromID(rv)
 }
 
-// Deprecated: use NewSKRegionWithRadius instead.
-var NewRegionWithRadius = NewSKRegionWithRadius
+// Deprecated: Use [NewSKRegionWithRadius] instead.
+//
+//go:fix inline
+func NewRegionWithRadius(radius float32) SKRegion {
+	return NewSKRegionWithRadius(radius)
+}
 
 // Initializes a new region with a rectangular area.
 //
@@ -209,8 +221,12 @@ func NewSKRegionWithSize(size corefoundation.CGSize) SKRegion {
 	return SKRegionFromID(rv)
 }
 
-// Deprecated: use NewSKRegionWithSize instead.
-var NewRegionWithSize = NewSKRegionWithSize
+// Deprecated: Use [NewSKRegionWithSize] instead.
+//
+//go:fix inline
+func NewRegionWithSize(size corefoundation.CGSize) SKRegion {
+	return NewSKRegionWithSize(size)
+}
 
 // Initializes a new region with a rectangular area.
 //

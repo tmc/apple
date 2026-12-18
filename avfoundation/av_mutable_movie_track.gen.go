@@ -90,11 +90,13 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 //   - [AVMutableMovieTrack.SetEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [AVMutableMovieTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
 //   - [AVMutableMovieTrack.HasProtectedContent]: A Boolean value that indicates whether a track contains protected content.
+//   - [AVMutableMovieTrack.HasMediaCharacteristic]: Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
 //
 // # Accessing temporal information
 //
 //   - [AVMutableMovieTrack.Timescale]: The time scale for tracks that contain the `moov` atom.
 //   - [AVMutableMovieTrack.SetTimescale]
+//   - [AVMutableMovieTrack.SamplePresentationTimeForTrackTime]: Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
 //
 // # Accessing language support
 //
@@ -121,9 +123,15 @@ func (ac AVMutableMovieTrackClass) Alloc() AVMutableMovieTrack {
 // # Accessing metadata
 //
 //   - [AVMutableMovieTrack.SetMetadata]: An array of metadata stored by the track.
+//   - [AVMutableMovieTrack.MetadataForFormat]: Returns metadata items that a track contains for the specified format.
+//
+// # Accessing track segments
+//
+//   - [AVMutableMovieTrack.SegmentForTrackTime]: Returns a segment whose target time range contains, or is closest to, the specified track time.
 //
 // # Managing track associations
 //
+//   - [AVMutableMovieTrack.AssociatedTracksOfType]: Returns an array of associated tracks that have the specified association type.
 //   - [AVMutableMovieTrack.AddTrackAssociationToTrackType]: Creates a specific type of track association between two tracks.
 //   - [AVMutableMovieTrack.RemoveTrackAssociationToTrackType]: Removes a specific type of track association between two tracks.
 //
@@ -185,11 +193,13 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 //   - [IAVMutableMovieTrack.SetEnabled]: A Boolean value that indicates whether the track’s container enables it.
 //   - [IAVMutableMovieTrack.IsSelfContained]: A Boolean value that indicates whether this track references sample data only within its container file.
 //   - [IAVMutableMovieTrack.HasProtectedContent]: A Boolean value that indicates whether a track contains protected content.
+//   - [IAVMutableMovieTrack.HasMediaCharacteristic]: Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
 //
 // # Accessing temporal information
 //
 //   - [IAVMutableMovieTrack.Timescale]: The time scale for tracks that contain the `moov` atom.
 //   - [IAVMutableMovieTrack.SetTimescale]
+//   - [IAVMutableMovieTrack.SamplePresentationTimeForTrackTime]: Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
 //
 // # Accessing language support
 //
@@ -216,9 +226,15 @@ func AVMutableMovieTrackFromID(id objc.ID) AVMutableMovieTrack {
 // # Accessing metadata
 //
 //   - [IAVMutableMovieTrack.SetMetadata]: An array of metadata stored by the track.
+//   - [IAVMutableMovieTrack.MetadataForFormat]: Returns metadata items that a track contains for the specified format.
+//
+// # Accessing track segments
+//
+//   - [IAVMutableMovieTrack.SegmentForTrackTime]: Returns a segment whose target time range contains, or is closest to, the specified track time.
 //
 // # Managing track associations
 //
+//   - [IAVMutableMovieTrack.AssociatedTracksOfType]: Returns an array of associated tracks that have the specified association type.
 //   - [IAVMutableMovieTrack.AddTrackAssociationToTrackType]: Creates a specific type of track association between two tracks.
 //   - [IAVMutableMovieTrack.RemoveTrackAssociationToTrackType]: Removes a specific type of track association between two tracks.
 //
@@ -284,12 +300,16 @@ type IAVMutableMovieTrack interface {
 	IsSelfContained() bool
 	// A Boolean value that indicates whether a track contains protected content.
 	HasProtectedContent() bool
+	// Returns a Boolean value that indicates whether the track references media with the specified media characteristic.
+	HasMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) bool
 
 	// Topic: Accessing temporal information
 
 	// The time scale for tracks that contain the `moov` atom.
 	Timescale() coremedia.CMTimeScale
 	SetTimescale(value coremedia.CMTimeScale)
+	// Maps the specified track time through the appropriate time mapping and returns the resulting sample presentation time.
+	SamplePresentationTimeForTrackTime(trackTime coremedia.CMTime) coremedia.CMTime
 
 	// Topic: Accessing language support
 
@@ -326,9 +346,18 @@ type IAVMutableMovieTrack interface {
 
 	// An array of metadata stored by the track.
 	SetMetadata(value []AVMetadataItem)
+	// Returns metadata items that a track contains for the specified format.
+	MetadataForFormat(format AVMetadataFormat) []AVMetadataItem
+
+	// Topic: Accessing track segments
+
+	// Returns a segment whose target time range contains, or is closest to, the specified track time.
+	SegmentForTrackTime(trackTime coremedia.CMTime) IAVAssetTrackSegment
 
 	// Topic: Managing track associations
 
+	// Returns an array of associated tracks that have the specified association type.
+	AssociatedTracksOfType(trackAssociationType AVTrackAssociationType) []AVAssetTrack
 	// Creates a specific type of track association between two tracks.
 	AddTrackAssociationToTrackType(movieTrack IAVMovieTrack, trackAssociationType AVTrackAssociationType)
 	// Removes a specific type of track association between two tracks.
@@ -354,8 +383,12 @@ func NewAVMutableMovieTrack() AVMutableMovieTrack {
 	return rv
 }
 
-// Deprecated: use NewAVMutableMovieTrack instead.
-var NewMutableMovieTrack = NewAVMutableMovieTrack
+// Deprecated: Use [NewAVMutableMovieTrack] instead.
+//
+//go:fix inline
+func NewMutableMovieTrack() AVMutableMovieTrack {
+	return NewAVMutableMovieTrack()
+}
 
 // Inserts a portion of an asset track into the target movie.
 //
@@ -379,7 +412,6 @@ func (m AVMutableMovieTrack) InsertTimeRangeOfTrackAtTimeCopySampleDataError(tim
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("insertTimeRange:ofTrack:atTime:copySampleData:error:"), timeRange, track, startTime, copySampleData, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -475,6 +507,99 @@ func (m AVMutableMovieTrack) InsertMediaTimeRangeIntoTimeRange(mediaTimeRange co
 // [CMFormatDescription]: https://developer.apple.com/documentation/CoreMedia/CMFormatDescription
 func (m AVMutableMovieTrack) ReplaceFormatDescriptionWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef, newFormatDescription coremedia.CMFormatDescriptionRef) {
 	objc.Send[struct{}](m.ID, objc.Sel("replaceFormatDescription:withFormatDescription:"), formatDescription, newFormatDescription)
+}
+
+// Returns a Boolean value that indicates whether the track references media
+// with the specified media characteristic.
+//
+// mediaCharacteristic: The media characteristic of interest.
+//
+// # Return Value
+//
+// true if the track references media with the specified characteristic;
+// otherwise, false.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/hasMediaCharacteristic(_:)
+func (m AVMutableMovieTrack) HasMediaCharacteristic(mediaCharacteristic AVMediaCharacteristic) bool {
+	rv := objc.Send[bool](m.ID, objc.Sel("hasMediaCharacteristic:"), objc.String(string(mediaCharacteristic)))
+	return rv
+}
+
+// Maps the specified track time through the appropriate time mapping and
+// returns the resulting sample presentation time.
+//
+// trackTime: The track time for which to request the sample presentation time.
+//
+// # Return Value
+//
+// The sample presentation time corresponding to the specified time; otherwise
+// [invalid] if the time is out of range.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/samplePresentationTime(forTrackTime:)
+//
+// [invalid]: https://developer.apple.com/documentation/CoreMedia/CMTime/invalid
+func (m AVMutableMovieTrack) SamplePresentationTimeForTrackTime(trackTime coremedia.CMTime) coremedia.CMTime {
+	rv := objc.Send[coremedia.CMTime](m.ID, objc.Sel("samplePresentationTimeForTrackTime:"), trackTime)
+	return coremedia.CMTime(rv)
+}
+
+// Returns metadata items that a track contains for the specified format.
+//
+// format: The format of the metadata items to retrieve.
+//
+// # Return Value
+//
+// An array of metadata items matching the specified format, or an empty array
+// if none are found.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/metadata(forFormat:)
+func (m AVMutableMovieTrack) MetadataForFormat(format AVMetadataFormat) []AVMetadataItem {
+	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("metadataForFormat:"), objc.String(string(format)))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVMetadataItem {
+		return AVMetadataItemFromID(id)
+	})
+}
+
+// Returns a segment whose target time range contains, or is closest to, the
+// specified track time.
+//
+// trackTime: The track time of the segment to return.
+//
+// # Return Value
+//
+// The [AVCompositionTrackSegment] associated with the track time.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/segment(forTrackTime:)
+func (m AVMutableMovieTrack) SegmentForTrackTime(trackTime coremedia.CMTime) IAVAssetTrackSegment {
+	rv := objc.Send[objc.ID](m.ID, objc.Sel("segmentForTrackTime:"), trackTime)
+	return AVAssetTrackSegmentFromID(rv)
+}
+
+// Returns an array of associated tracks that have the specified association
+// type.
+//
+// trackAssociationType: The requested track association type.
+//
+// # Return Value
+//
+// An array of tracks matching the specified track association type, or an
+// empty array if none are found.
+//
+// # Discussion
+//
+// Apple discourages using this method in iOS 15, tvOS 15, macOS 12, and
+// watchOS 8 or later. Load associated tracks asynchronously using
+// [AVAssetTrack.LoadAssociatedTracksOfTypeCompletionHandler] instead.
+//
+// You can call this method without blocking the current thread after you’ve
+// loaded the [AVAssetTrack.AvailableTrackAssociationTypes] property.
+//
+// See: https://developer.apple.com/documentation/AVFoundation/AVMutableMovieTrack/associatedTracks(ofType:)
+func (m AVMutableMovieTrack) AssociatedTracksOfType(trackAssociationType AVTrackAssociationType) []AVAssetTrack {
+	rv := objc.Send[[]objc.ID](m.ID, objc.Sel("associatedTracksOfType:"), objc.String(string(trackAssociationType)))
+	return objc.ConvertSlice(rv, func(id objc.ID) AVAssetTrack {
+		return AVAssetTrackFromID(id)
+	})
 }
 
 // Creates a specific type of track association between two tracks.

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	publicapi "github.com/tmc/apple/virtualization"
@@ -172,29 +173,39 @@ func (v VZGraphicsDevice) DisplayPortCount() (uint64, error) {
 // _attachDisplay is a synchronous wrapper around [VZGraphicsDevice._attachDisplayCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZGraphicsDevice) _attachDisplay(ctx context.Context, display objectivec.IObject) error {
-	done := make(chan error, 1)
-	v._attachDisplayCompletionHandler(display, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._attachDisplayCompletionHandler(display, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _detachDisplay is a synchronous wrapper around [VZGraphicsDevice._detachDisplayCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZGraphicsDevice) _detachDisplay(ctx context.Context, display objectivec.IObject) error {
-	done := make(chan error, 1)
-	v._detachDisplayCompletionHandler(display, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._detachDisplayCompletionHandler(display, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

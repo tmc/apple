@@ -104,8 +104,10 @@ func NSFileProviderThumbnailingObjectFromID(id objc.ID) NSFileProviderThumbnaili
 // [NSImage]: https://developer.apple.com/documentation/AppKit/NSImage
 // [UIImage]: https://developer.apple.com/documentation/UIKit/UIImage
 func (o NSFileProviderThumbnailingObject) FetchThumbnailsForItemIdentifiersRequestedSizePerThumbnailCompletionHandlerCompletionHandler(itemIdentifiers []string, size corefoundation.CGSize, perThumbnailCompletionHandler StringDataErrorHandler, completionHandler ErrorHandler) foundation.Progress {
-	_block2, _ := NewStringDataErrorBlock(perThumbnailCompletionHandler)
-	_block3, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewStringDataErrorBlock(perThumbnailCompletionHandler)
+	defer _cleanup2()
+	_block3, _cleanup3 := NewErrorBlock(completionHandler)
+	defer _cleanup3()
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("fetchThumbnailsForItemIdentifiers:requestedSize:perThumbnailCompletionHandler:completionHandler:"), itemIdentifiers, size, _block2, _block3)
 	return foundation.NSProgressFromID(rv)
 }

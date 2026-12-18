@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -383,8 +384,12 @@ func NewNSDocumentController() NSDocumentController {
 	return rv
 }
 
-// Deprecated: use NewNSDocumentController instead.
-var NewDocumentController = NewNSDocumentController
+// Deprecated: Use [NewNSDocumentController] instead.
+//
+//go:fix inline
+func NewDocumentController() NSDocumentController {
+	return NewNSDocumentController()
+}
 
 // This method initializes a new NSDocumentController from the coder.
 //
@@ -395,8 +400,12 @@ func NewNSDocumentControllerWithCoder(coder foundation.INSCoder) NSDocumentContr
 	return NSDocumentControllerFromID(rv)
 }
 
-// Deprecated: use NewNSDocumentControllerWithCoder instead.
-var NewDocumentControllerWithCoder = NewNSDocumentControllerWithCoder
+// Deprecated: Use [NewNSDocumentControllerWithCoder] instead.
+//
+//go:fix inline
+func NewDocumentControllerWithCoder(coder foundation.INSCoder) NSDocumentController {
+	return NewNSDocumentControllerWithCoder(coder)
+}
 
 // This method initializes a new NSDocumentController from the coder.
 //
@@ -479,7 +488,6 @@ func (d NSDocumentController) DuplicateDocumentWithContentsOfURLCopyingDisplayNa
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("duplicateDocumentWithContentsOfURL:copying:displayName:error:"), url, duplicateByCopying, objc.String(displayNameOrNil), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -547,15 +555,15 @@ func (d NSDocumentController) DuplicateDocumentWithContentsOfURLCopyingDisplayNa
 //
 // For backward binary compatibility with OS X v10.6 and earlier, the default
 // implementation of this method calls `[self url displayDocument &anError]`
-// if that method or the even older
-// [NSDocumentController.OpenDocumentWithContentsOfFileDisplay] method is
-// overridden and this one is not, instead of calling
+// if that method or the even older [openDocumentWithContentsOfFile:display:]
+// method is overridden and this one is not, instead of calling
 // [NSDocumentController.DocumentWithContentsOfURLOfTypeError] and all the
 // rest.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/openDocument(withContentsOf:display:completionHandler:)
 //
 // [addFilePresenter(_:)]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/addFilePresenter(_:)
+// [openDocumentWithContentsOfFile:display:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/openDocumentWithContentsOfFile:display:
 // [removeFilePresenter(_:)]: https://developer.apple.com/documentation/Foundation/NSFileCoordinator/removeFilePresenter(_:)
 func (d NSDocumentController) OpenDocumentWithContentsOfURLDisplayCompletionHandler(url foundation.NSURL, displayDocument bool, completionHandler DocumentBoolErrorHandler) {
 	_block2, _cleanup2 := NewDocumentBoolErrorBlock(completionHandler)
@@ -593,7 +601,6 @@ func (d NSDocumentController) OpenUntitledDocumentAndDisplayError(displayDocumen
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("openUntitledDocumentAndDisplay:error:"), displayDocument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -632,7 +639,6 @@ func (d NSDocumentController) MakeDocumentForURLWithContentsOfURLOfTypeError(url
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("makeDocumentForURL:withContentsOfURL:ofType:error:"), urlOrNil, contentsURL, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -667,7 +673,6 @@ func (d NSDocumentController) MakeDocumentWithContentsOfURLOfTypeError(url found
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("makeDocumentWithContentsOfURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -694,7 +699,6 @@ func (d NSDocumentController) MakeUntitledDocumentOfTypeError(typeName string) (
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("makeUntitledDocumentOfType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -873,7 +877,6 @@ func (d NSDocumentController) TypeForContentsOfURLError(url foundation.NSURL) (s
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("typeForContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return "", foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.IDToString(rv), nil
@@ -1076,12 +1079,14 @@ func (d NSDocumentController) BeginOpenPanelForTypesCompletionHandler(openPanel 
 //
 // This method is called by the
 // [NSDocumentController.URLsFromRunningOpenPanel] method. It calls the
-// [NSOpenPanel] [NSOpenPanel.RunModalForTypes] method, passing the
-// `openPanel` object and the file extensions associated with a document type.
-// The `extensions` parameter may also contain encoded HFS file types as well
-// as filename extensions.
+// [NSOpenPanel] [runModalForTypes:] method, passing the `openPanel` object
+// and the file extensions associated with a document type. The `extensions`
+// parameter may also contain encoded HFS file types as well as filename
+// extensions.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocumentController/runModalOpenPanel(_:forTypes:)
+//
+// [runModalForTypes:]: https://developer.apple.com/documentation/AppKit/NSOpenPanel/runModalForTypes:
 func (d NSDocumentController) RunModalOpenPanelForTypes(openPanel INSOpenPanel, types []string) int {
 	rv := objc.Send[int](d.ID, objc.Sel("runModalOpenPanel:forTypes:"), openPanel, objectivec.StringSliceToNSArray(types))
 	return rv
@@ -1568,20 +1573,19 @@ func (_NSDocumentControllerClass NSDocumentControllerClass) SharedDocumentContro
 // BeginOpenPanel is a synchronous wrapper around [NSDocumentController.BeginOpenPanelWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocumentController) BeginOpenPanel(ctx context.Context) ([]foundation.NSURL, error) {
-	done := make(chan []foundation.NSURL, 1)
+	done := objcresult.New(func(*[]foundation.NSURL) {})
 	d.BeginOpenPanelWithCompletionHandler(func(val *[]foundation.NSURL) {
 		var out []foundation.NSURL
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // RestoreWindowWithIdentifierState is a synchronous wrapper around [NSDocumentController.RestoreWindowWithIdentifierStateCompletionHandler].
@@ -1591,14 +1595,24 @@ func (dc NSDocumentControllerClass) RestoreWindowWithIdentifierState(ctx context
 		val *NSWindow
 		err error
 	}
-	done := make(chan result, 1)
-	dc.RestoreWindowWithIdentifierStateCompletionHandler(identifier, state, func(val *NSWindow, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	dc.RestoreWindowWithIdentifierStateCompletionHandler(identifier, state, func(val *NSWindow, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

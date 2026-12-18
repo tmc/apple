@@ -245,8 +245,12 @@ func NewAVCaptureDeviceInput() AVCaptureDeviceInput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureDeviceInput instead.
-var NewCaptureDeviceInput = NewAVCaptureDeviceInput
+// Deprecated: Use [NewAVCaptureDeviceInput] instead.
+//
+//go:fix inline
+func NewCaptureDeviceInput() AVCaptureDeviceInput {
+	return NewAVCaptureDeviceInput()
+}
 
 // Creates an input for the specified capture device.
 //
@@ -258,7 +262,6 @@ func NewAVCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureD
 	instance := getAVCaptureDeviceInputClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVCaptureDeviceInput{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -267,8 +270,12 @@ func NewAVCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureD
 	return AVCaptureDeviceInputFromID(rv), nil
 }
 
-// Deprecated: use NewAVCaptureDeviceInputWithDeviceError instead.
-var NewCaptureDeviceInputWithDeviceError = NewAVCaptureDeviceInputWithDeviceError
+// Deprecated: Use [NewAVCaptureDeviceInputWithDeviceError] instead.
+//
+//go:fix inline
+func NewCaptureDeviceInputWithDeviceError(device IAVCaptureDevice) (AVCaptureDeviceInput, error) {
+	return NewAVCaptureDeviceInputWithDeviceError(device)
+}
 
 // Creates an input for the specified capture device.
 //
@@ -279,7 +286,6 @@ func (c AVCaptureDeviceInput) InitWithDeviceError(device IAVCaptureDevice) (AVCa
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("initWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVCaptureDeviceInput{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVCaptureDeviceInputFromID(rv), nil
@@ -386,7 +392,6 @@ func (_AVCaptureDeviceInputClass AVCaptureDeviceInputClass) DeviceInputWithDevic
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_AVCaptureDeviceInputClass.class), objc.Sel("deviceInputWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVCaptureDeviceInput{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVCaptureDeviceInputFromID(rv), nil

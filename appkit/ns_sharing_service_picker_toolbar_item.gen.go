@@ -114,8 +114,12 @@ func NewNSSharingServicePickerToolbarItem() NSSharingServicePickerToolbarItem {
 	return rv
 }
 
-// Deprecated: use NewNSSharingServicePickerToolbarItem instead.
-var NewSharingServicePickerToolbarItem = NewNSSharingServicePickerToolbarItem
+// Deprecated: Use [NewNSSharingServicePickerToolbarItem] instead.
+//
+//go:fix inline
+func NewSharingServicePickerToolbarItem() NSSharingServicePickerToolbarItem {
+	return NewNSSharingServicePickerToolbarItem()
+}
 
 // Creates a toolbar item with the specified identifier.
 //
@@ -134,8 +138,12 @@ func NewNSSharingServicePickerToolbarItemWithItemIdentifier(itemIdentifier NSToo
 	return NSSharingServicePickerToolbarItemFromID(rv)
 }
 
-// Deprecated: use NewNSSharingServicePickerToolbarItemWithItemIdentifier instead.
-var NewSharingServicePickerToolbarItemWithItemIdentifier = NewNSSharingServicePickerToolbarItemWithItemIdentifier
+// Deprecated: Use [NewNSSharingServicePickerToolbarItemWithItemIdentifier] instead.
+//
+//go:fix inline
+func NewSharingServicePickerToolbarItemWithItemIdentifier(itemIdentifier NSToolbarItemIdentifier) NSSharingServicePickerToolbarItem {
+	return NewNSSharingServicePickerToolbarItemWithItemIdentifier(itemIdentifier)
+}
 
 // The custom object from your app that provides the items to share.
 //

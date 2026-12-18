@@ -110,8 +110,12 @@ func NewMTLComputePassSampleBufferAttachmentDescriptorArray() MTLComputePassSamp
 	return rv
 }
 
-// Deprecated: use NewMTLComputePassSampleBufferAttachmentDescriptorArray instead.
-var NewComputePassSampleBufferAttachmentDescriptorArray = NewMTLComputePassSampleBufferAttachmentDescriptorArray
+// Deprecated: Use [NewMTLComputePassSampleBufferAttachmentDescriptorArray] instead.
+//
+//go:fix inline
+func NewComputePassSampleBufferAttachmentDescriptorArray() MTLComputePassSampleBufferAttachmentDescriptorArray {
+	return NewMTLComputePassSampleBufferAttachmentDescriptorArray()
+}
 
 // Returns the descriptor object for the specified sample buffer attachment.
 //

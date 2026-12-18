@@ -48,12 +48,20 @@ func (cc CaptureMTLFXTemporalScalerClass) Alloc() CaptureMTLFXTemporalScaler {
 // # Methods
 //
 //   - [CaptureMTLFXTemporalScaler.GetBaseObject]
+//   - [CaptureMTLFXTemporalScaler.ColorContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.SetColorContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.ColorContentOffsetY]
+//   - [CaptureMTLFXTemporalScaler.SetColorContentOffsetY]
 //   - [CaptureMTLFXTemporalScaler.ColorTexture]
 //   - [CaptureMTLFXTemporalScaler.SetColorTexture]
 //   - [CaptureMTLFXTemporalScaler.ColorTextureFormat]
 //   - [CaptureMTLFXTemporalScaler.ColorTextureUsage]
 //   - [CaptureMTLFXTemporalScaler.DebugTexture]
 //   - [CaptureMTLFXTemporalScaler.SetDebugTexture]
+//   - [CaptureMTLFXTemporalScaler.DepthContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.SetDepthContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.DepthContentOffsetY]
+//   - [CaptureMTLFXTemporalScaler.SetDepthContentOffsetY]
 //   - [CaptureMTLFXTemporalScaler.DepthTexture]
 //   - [CaptureMTLFXTemporalScaler.SetDepthTexture]
 //   - [CaptureMTLFXTemporalScaler.DepthTextureFormat]
@@ -78,6 +86,10 @@ func (cc CaptureMTLFXTemporalScalerClass) Alloc() CaptureMTLFXTemporalScaler {
 //   - [CaptureMTLFXTemporalScaler.SetJitterOffsetX]
 //   - [CaptureMTLFXTemporalScaler.JitterOffsetY]
 //   - [CaptureMTLFXTemporalScaler.SetJitterOffsetY]
+//   - [CaptureMTLFXTemporalScaler.MotionContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.SetMotionContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.MotionContentOffsetY]
+//   - [CaptureMTLFXTemporalScaler.SetMotionContentOffsetY]
 //   - [CaptureMTLFXTemporalScaler.MotionTexture]
 //   - [CaptureMTLFXTemporalScaler.SetMotionTexture]
 //   - [CaptureMTLFXTemporalScaler.MotionTextureFormat]
@@ -88,6 +100,10 @@ func (cc CaptureMTLFXTemporalScalerClass) Alloc() CaptureMTLFXTemporalScaler {
 //   - [CaptureMTLFXTemporalScaler.SetMotionVectorScaleY]
 //   - [CaptureMTLFXTemporalScaler.OriginalObject]
 //   - [CaptureMTLFXTemporalScaler.OutputHeight]
+//   - [CaptureMTLFXTemporalScaler.OutputOffsetX]
+//   - [CaptureMTLFXTemporalScaler.SetOutputOffsetX]
+//   - [CaptureMTLFXTemporalScaler.OutputOffsetY]
+//   - [CaptureMTLFXTemporalScaler.SetOutputOffsetY]
 //   - [CaptureMTLFXTemporalScaler.OutputTexture]
 //   - [CaptureMTLFXTemporalScaler.SetOutputTexture]
 //   - [CaptureMTLFXTemporalScaler.OutputTextureFormat]
@@ -96,9 +112,14 @@ func (cc CaptureMTLFXTemporalScalerClass) Alloc() CaptureMTLFXTemporalScaler {
 //   - [CaptureMTLFXTemporalScaler.PreExposure]
 //   - [CaptureMTLFXTemporalScaler.SetPreExposure]
 //   - [CaptureMTLFXTemporalScaler.PreviousJitterOffset]
+//   - [CaptureMTLFXTemporalScaler.ReactiveMaskContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.SetReactiveMaskContentOffsetX]
+//   - [CaptureMTLFXTemporalScaler.ReactiveMaskContentOffsetY]
+//   - [CaptureMTLFXTemporalScaler.SetReactiveMaskContentOffsetY]
 //   - [CaptureMTLFXTemporalScaler.ReactiveMaskTexture]
 //   - [CaptureMTLFXTemporalScaler.SetReactiveMaskTexture]
 //   - [CaptureMTLFXTemporalScaler.ReactiveMaskTextureFormat]
+//   - [CaptureMTLFXTemporalScaler.ReactiveMaskTextureUsage]
 //   - [CaptureMTLFXTemporalScaler.ReactiveTextureUsage]
 //   - [CaptureMTLFXTemporalScaler.Reset]
 //   - [CaptureMTLFXTemporalScaler.SetReset]
@@ -130,12 +151,20 @@ var _ ICaptureMTLFXTemporalScaler = CaptureMTLFXTemporalScaler{}
 // # Methods
 //
 //   - [ICaptureMTLFXTemporalScaler.GetBaseObject]
+//   - [ICaptureMTLFXTemporalScaler.ColorContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.SetColorContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.ColorContentOffsetY]
+//   - [ICaptureMTLFXTemporalScaler.SetColorContentOffsetY]
 //   - [ICaptureMTLFXTemporalScaler.ColorTexture]
 //   - [ICaptureMTLFXTemporalScaler.SetColorTexture]
 //   - [ICaptureMTLFXTemporalScaler.ColorTextureFormat]
 //   - [ICaptureMTLFXTemporalScaler.ColorTextureUsage]
 //   - [ICaptureMTLFXTemporalScaler.DebugTexture]
 //   - [ICaptureMTLFXTemporalScaler.SetDebugTexture]
+//   - [ICaptureMTLFXTemporalScaler.DepthContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.SetDepthContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.DepthContentOffsetY]
+//   - [ICaptureMTLFXTemporalScaler.SetDepthContentOffsetY]
 //   - [ICaptureMTLFXTemporalScaler.DepthTexture]
 //   - [ICaptureMTLFXTemporalScaler.SetDepthTexture]
 //   - [ICaptureMTLFXTemporalScaler.DepthTextureFormat]
@@ -160,6 +189,10 @@ var _ ICaptureMTLFXTemporalScaler = CaptureMTLFXTemporalScaler{}
 //   - [ICaptureMTLFXTemporalScaler.SetJitterOffsetX]
 //   - [ICaptureMTLFXTemporalScaler.JitterOffsetY]
 //   - [ICaptureMTLFXTemporalScaler.SetJitterOffsetY]
+//   - [ICaptureMTLFXTemporalScaler.MotionContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.SetMotionContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.MotionContentOffsetY]
+//   - [ICaptureMTLFXTemporalScaler.SetMotionContentOffsetY]
 //   - [ICaptureMTLFXTemporalScaler.MotionTexture]
 //   - [ICaptureMTLFXTemporalScaler.SetMotionTexture]
 //   - [ICaptureMTLFXTemporalScaler.MotionTextureFormat]
@@ -170,6 +203,10 @@ var _ ICaptureMTLFXTemporalScaler = CaptureMTLFXTemporalScaler{}
 //   - [ICaptureMTLFXTemporalScaler.SetMotionVectorScaleY]
 //   - [ICaptureMTLFXTemporalScaler.OriginalObject]
 //   - [ICaptureMTLFXTemporalScaler.OutputHeight]
+//   - [ICaptureMTLFXTemporalScaler.OutputOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.SetOutputOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.OutputOffsetY]
+//   - [ICaptureMTLFXTemporalScaler.SetOutputOffsetY]
 //   - [ICaptureMTLFXTemporalScaler.OutputTexture]
 //   - [ICaptureMTLFXTemporalScaler.SetOutputTexture]
 //   - [ICaptureMTLFXTemporalScaler.OutputTextureFormat]
@@ -178,9 +215,14 @@ var _ ICaptureMTLFXTemporalScaler = CaptureMTLFXTemporalScaler{}
 //   - [ICaptureMTLFXTemporalScaler.PreExposure]
 //   - [ICaptureMTLFXTemporalScaler.SetPreExposure]
 //   - [ICaptureMTLFXTemporalScaler.PreviousJitterOffset]
+//   - [ICaptureMTLFXTemporalScaler.ReactiveMaskContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.SetReactiveMaskContentOffsetX]
+//   - [ICaptureMTLFXTemporalScaler.ReactiveMaskContentOffsetY]
+//   - [ICaptureMTLFXTemporalScaler.SetReactiveMaskContentOffsetY]
 //   - [ICaptureMTLFXTemporalScaler.ReactiveMaskTexture]
 //   - [ICaptureMTLFXTemporalScaler.SetReactiveMaskTexture]
 //   - [ICaptureMTLFXTemporalScaler.ReactiveMaskTextureFormat]
+//   - [ICaptureMTLFXTemporalScaler.ReactiveMaskTextureUsage]
 //   - [ICaptureMTLFXTemporalScaler.ReactiveTextureUsage]
 //   - [ICaptureMTLFXTemporalScaler.Reset]
 //   - [ICaptureMTLFXTemporalScaler.SetReset]
@@ -201,12 +243,20 @@ type ICaptureMTLFXTemporalScaler interface {
 	// Topic: Methods
 
 	GetBaseObject() unsafe.Pointer
+	ColorContentOffsetX() uint64
+	SetColorContentOffsetX(value uint64)
+	ColorContentOffsetY() uint64
+	SetColorContentOffsetY(value uint64)
 	ColorTexture() unsafe.Pointer
 	SetColorTexture(value unsafe.Pointer)
 	ColorTextureFormat() uint64
 	ColorTextureUsage() uint64
 	DebugTexture() unsafe.Pointer
 	SetDebugTexture(value unsafe.Pointer)
+	DepthContentOffsetX() uint64
+	SetDepthContentOffsetX(value uint64)
+	DepthContentOffsetY() uint64
+	SetDepthContentOffsetY(value uint64)
 	DepthTexture() unsafe.Pointer
 	SetDepthTexture(value unsafe.Pointer)
 	DepthTextureFormat() uint64
@@ -231,6 +281,10 @@ type ICaptureMTLFXTemporalScaler interface {
 	SetJitterOffsetX(value float32)
 	JitterOffsetY() float32
 	SetJitterOffsetY(value float32)
+	MotionContentOffsetX() uint64
+	SetMotionContentOffsetX(value uint64)
+	MotionContentOffsetY() uint64
+	SetMotionContentOffsetY(value uint64)
 	MotionTexture() unsafe.Pointer
 	SetMotionTexture(value unsafe.Pointer)
 	MotionTextureFormat() uint64
@@ -241,6 +295,10 @@ type ICaptureMTLFXTemporalScaler interface {
 	SetMotionVectorScaleY(value float32)
 	OriginalObject() objectivec.IObject
 	OutputHeight() uint64
+	OutputOffsetX() uint64
+	SetOutputOffsetX(value uint64)
+	OutputOffsetY() uint64
+	SetOutputOffsetY(value uint64)
 	OutputTexture() unsafe.Pointer
 	SetOutputTexture(value unsafe.Pointer)
 	OutputTextureFormat() uint64
@@ -249,9 +307,14 @@ type ICaptureMTLFXTemporalScaler interface {
 	PreExposure() float32
 	SetPreExposure(value float32)
 	PreviousJitterOffset() corefoundation.CGPoint
+	ReactiveMaskContentOffsetX() uint64
+	SetReactiveMaskContentOffsetX(value uint64)
+	ReactiveMaskContentOffsetY() uint64
+	SetReactiveMaskContentOffsetY(value uint64)
 	ReactiveMaskTexture() unsafe.Pointer
 	SetReactiveMaskTexture(value unsafe.Pointer)
 	ReactiveMaskTextureFormat() uint64
+	ReactiveMaskTextureUsage() uint64
 	ReactiveTextureUsage() uint64
 	Reset() bool
 	SetReset(value bool)
@@ -319,6 +382,20 @@ func (c CaptureMTLFXTemporalScaler) GetBaseObject() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("baseObject"))
 	return rv
 }
+func (c CaptureMTLFXTemporalScaler) ColorContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("colorContentOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetColorContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setColorContentOffsetX:"), value)
+}
+func (c CaptureMTLFXTemporalScaler) ColorContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("colorContentOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetColorContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setColorContentOffsetY:"), value)
+}
 func (c CaptureMTLFXTemporalScaler) ColorTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("colorTexture"))
 	return rv
@@ -344,6 +421,20 @@ func (c CaptureMTLFXTemporalScaler) DebugTexture() unsafe.Pointer {
 }
 func (c CaptureMTLFXTemporalScaler) SetDebugTexture(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDebugTexture:"), value)
+}
+func (c CaptureMTLFXTemporalScaler) DepthContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("depthContentOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetDepthContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthContentOffsetX:"), value)
+}
+func (c CaptureMTLFXTemporalScaler) DepthContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("depthContentOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetDepthContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthContentOffsetY:"), value)
 }
 func (c CaptureMTLFXTemporalScaler) IsDepthReversed() bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("isDepthReversed"))
@@ -441,6 +532,20 @@ func (c CaptureMTLFXTemporalScaler) JitterOffsetY() float32 {
 func (c CaptureMTLFXTemporalScaler) SetJitterOffsetY(value float32) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setJitterOffsetY:"), value)
 }
+func (c CaptureMTLFXTemporalScaler) MotionContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("motionContentOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetMotionContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMotionContentOffsetX:"), value)
+}
+func (c CaptureMTLFXTemporalScaler) MotionContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("motionContentOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetMotionContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMotionContentOffsetY:"), value)
+}
 func (c CaptureMTLFXTemporalScaler) MotionTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("motionTexture"))
 	return rv
@@ -474,6 +579,20 @@ func (c CaptureMTLFXTemporalScaler) OutputHeight() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("outputHeight"))
 	return rv
 }
+func (c CaptureMTLFXTemporalScaler) OutputOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("outputOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetOutputOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOutputOffsetX:"), value)
+}
+func (c CaptureMTLFXTemporalScaler) OutputOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("outputOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetOutputOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOutputOffsetY:"), value)
+}
 func (c CaptureMTLFXTemporalScaler) OutputTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("outputTexture"))
 	return rv
@@ -504,6 +623,20 @@ func (c CaptureMTLFXTemporalScaler) PreviousJitterOffset() corefoundation.CGPoin
 	rv := objc.SendIfResponds[corefoundation.CGPoint](c.ID, objc.Sel("previousJitterOffset"))
 	return corefoundation.CGPoint(rv)
 }
+func (c CaptureMTLFXTemporalScaler) ReactiveMaskContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("reactiveMaskContentOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetReactiveMaskContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setReactiveMaskContentOffsetX:"), value)
+}
+func (c CaptureMTLFXTemporalScaler) ReactiveMaskContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("reactiveMaskContentOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) SetReactiveMaskContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setReactiveMaskContentOffsetY:"), value)
+}
 func (c CaptureMTLFXTemporalScaler) ReactiveMaskTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("reactiveMaskTexture"))
 	return rv
@@ -513,6 +646,10 @@ func (c CaptureMTLFXTemporalScaler) SetReactiveMaskTexture(value unsafe.Pointer)
 }
 func (c CaptureMTLFXTemporalScaler) ReactiveMaskTextureFormat() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("reactiveMaskTextureFormat"))
+	return rv
+}
+func (c CaptureMTLFXTemporalScaler) ReactiveMaskTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("reactiveMaskTextureUsage"))
 	return rv
 }
 func (c CaptureMTLFXTemporalScaler) ReactiveTextureUsage() uint64 {

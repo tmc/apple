@@ -119,7 +119,6 @@ func NewVMUClassPatternMatcherWithPatternForArgumentError(pattern objectivec.IOb
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUClassPatternMatcher{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -150,7 +149,6 @@ func (v VMUClassPatternMatcher) _parseMallocSizePatternError(pattern objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("_parseMallocSizePattern:error:"), pattern, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -198,7 +196,6 @@ func (v VMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUClassPatternMatcher{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VMUClassPatternMatcherFromID(rv), nil

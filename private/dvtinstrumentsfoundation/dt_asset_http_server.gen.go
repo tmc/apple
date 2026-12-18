@@ -49,16 +49,18 @@ func (dc DTAssetHTTPServerClass) Alloc() DTAssetHTTPServer {
 //
 //   - [DTAssetHTTPServer.AllowedResources]
 //   - [DTAssetHTTPServer.SetAllowedResources]
+//   - [DTAssetHTTPServer.BasicAuthExpectedHeaderValue]
+//   - [DTAssetHTTPServer.SetBasicAuthExpectedHeaderValue]
+//   - [DTAssetHTTPServer.BasicAuthRealm]
+//   - [DTAssetHTTPServer.SetBasicAuthRealm]
 //   - [DTAssetHTTPServer.Channel]
 //   - [DTAssetHTTPServer.SetChannel]
 //   - [DTAssetHTTPServer.Port]
-//   - [DTAssetHTTPServer.Socket]
-//   - [DTAssetHTTPServer.SetSocket]
-//   - [DTAssetHTTPServer.SocketDidAcceptNewSocket]
-//   - [DTAssetHTTPServer.SocketDelegateQueue]
-//   - [DTAssetHTTPServer.SetSocketDelegateQueue]
-//   - [DTAssetHTTPServer.StartListeningWithError]
+//   - [DTAssetHTTPServer.SetPort]
+//   - [DTAssetHTTPServer.StartListeningAndReturnError]
 //   - [DTAssetHTTPServer.StopListening]
+//   - [DTAssetHTTPServer.TrustMaterial]
+//   - [DTAssetHTTPServer.SetTrustMaterial]
 type DTAssetHTTPServer struct {
 	objectivec.Object
 }
@@ -77,16 +79,18 @@ var _ IDTAssetHTTPServer = DTAssetHTTPServer{}
 //
 //   - [IDTAssetHTTPServer.AllowedResources]
 //   - [IDTAssetHTTPServer.SetAllowedResources]
+//   - [IDTAssetHTTPServer.BasicAuthExpectedHeaderValue]
+//   - [IDTAssetHTTPServer.SetBasicAuthExpectedHeaderValue]
+//   - [IDTAssetHTTPServer.BasicAuthRealm]
+//   - [IDTAssetHTTPServer.SetBasicAuthRealm]
 //   - [IDTAssetHTTPServer.Channel]
 //   - [IDTAssetHTTPServer.SetChannel]
 //   - [IDTAssetHTTPServer.Port]
-//   - [IDTAssetHTTPServer.Socket]
-//   - [IDTAssetHTTPServer.SetSocket]
-//   - [IDTAssetHTTPServer.SocketDidAcceptNewSocket]
-//   - [IDTAssetHTTPServer.SocketDelegateQueue]
-//   - [IDTAssetHTTPServer.SetSocketDelegateQueue]
-//   - [IDTAssetHTTPServer.StartListeningWithError]
+//   - [IDTAssetHTTPServer.SetPort]
+//   - [IDTAssetHTTPServer.StartListeningAndReturnError]
 //   - [IDTAssetHTTPServer.StopListening]
+//   - [IDTAssetHTTPServer.TrustMaterial]
+//   - [IDTAssetHTTPServer.SetTrustMaterial]
 type IDTAssetHTTPServer interface {
 	objectivec.IObject
 
@@ -94,16 +98,18 @@ type IDTAssetHTTPServer interface {
 
 	AllowedResources() foundation.INSSet
 	SetAllowedResources(value foundation.INSSet)
+	BasicAuthExpectedHeaderValue() string
+	SetBasicAuthExpectedHeaderValue(value string)
+	BasicAuthRealm() string
+	SetBasicAuthRealm(value string)
 	Channel() unsafe.Pointer
 	SetChannel(value unsafe.Pointer)
-	Port() uint64
-	Socket() IDtGCDAsyncSocket
-	SetSocket(value IDtGCDAsyncSocket)
-	SocketDidAcceptNewSocket(socket objectivec.IObject, socket2 objectivec.IObject)
-	SocketDelegateQueue() objectivec.Object
-	SetSocketDelegateQueue(value objectivec.Object)
-	StartListeningWithError() (bool, error)
+	Port() uint16
+	SetPort(value uint16)
+	StartListeningAndReturnError() (bool, error)
 	StopListening()
+	TrustMaterial() unsafe.Pointer
+	SetTrustMaterial(value unsafe.Pointer)
 }
 
 // Init initializes the instance.
@@ -125,18 +131,14 @@ func NewDTAssetHTTPServer() DTAssetHTTPServer {
 	return rv
 }
 
-func (d DTAssetHTTPServer) SocketDidAcceptNewSocket(socket objectivec.IObject, socket2 objectivec.IObject) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("socket:didAcceptNewSocket:"), socket, socket2)
-}
-func (d DTAssetHTTPServer) StartListeningWithError() (bool, error) {
+func (d DTAssetHTTPServer) StartListeningAndReturnError() (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("startListeningWithError:"), unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("startListeningAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
-		return false, errors.New("startListeningWithError: returned NO with nil NSError")
+		return false, errors.New("startListeningAndReturnError: returned NO with nil NSError")
 	}
 	return rv, nil
 
@@ -152,6 +154,20 @@ func (d DTAssetHTTPServer) AllowedResources() foundation.INSSet {
 func (d DTAssetHTTPServer) SetAllowedResources(value foundation.INSSet) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setAllowedResources:"), value)
 }
+func (d DTAssetHTTPServer) BasicAuthExpectedHeaderValue() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("basicAuthExpectedHeaderValue"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DTAssetHTTPServer) SetBasicAuthExpectedHeaderValue(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBasicAuthExpectedHeaderValue:"), objc.String(value))
+}
+func (d DTAssetHTTPServer) BasicAuthRealm() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("basicAuthRealm"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DTAssetHTTPServer) SetBasicAuthRealm(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBasicAuthRealm:"), objc.String(value))
+}
 func (d DTAssetHTTPServer) Channel() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("channel"))
 	return rv
@@ -159,21 +175,17 @@ func (d DTAssetHTTPServer) Channel() unsafe.Pointer {
 func (d DTAssetHTTPServer) SetChannel(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setChannel:"), value)
 }
-func (d DTAssetHTTPServer) Port() uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("port"))
+func (d DTAssetHTTPServer) Port() uint16 {
+	rv := objc.SendIfResponds[uint16](d.ID, objc.Sel("port"))
 	return rv
 }
-func (d DTAssetHTTPServer) Socket() IDtGCDAsyncSocket {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("socket"))
-	return DtGCDAsyncSocketFromID(objc.ID(rv))
+func (d DTAssetHTTPServer) SetPort(value uint16) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPort:"), value)
 }
-func (d DTAssetHTTPServer) SetSocket(value IDtGCDAsyncSocket) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSocket:"), value)
+func (d DTAssetHTTPServer) TrustMaterial() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("trustMaterial"))
+	return rv
 }
-func (d DTAssetHTTPServer) SocketDelegateQueue() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("socketDelegateQueue"))
-	return objectivec.ObjectFromID(objc.ID(rv))
-}
-func (d DTAssetHTTPServer) SetSocketDelegateQueue(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSocketDelegateQueue:"), value)
+func (d DTAssetHTTPServer) SetTrustMaterial(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTrustMaterial:"), value)
 }

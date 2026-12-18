@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -184,6 +185,10 @@ func NewGTMioShaderExecutionHistoryNode() GTMioShaderExecutionHistoryNode {
 
 func NewGTMioShaderExecutionHistoryNodeWithTypeParent(type_ uint32, parent objectivec.IObject) GTMioShaderExecutionHistoryNode {
 	instance := getGTMioShaderExecutionHistoryNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:parent:"), type_, parent)
 	return GTMioShaderExecutionHistoryNodeFromID(rv)
 }
@@ -207,7 +212,8 @@ func (g GTMioShaderExecutionHistoryNode) CanCostForScopeScopeIdentifierCacheCost
 	return objc.RespondsToSelector(g.ID, objc.Sel("_costForScope:scopeIdentifier:cacheCost:"))
 }
 func (g GTMioShaderExecutionHistoryNode) _dfsEnumerator(_dfs uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_dfs:enumerator:"), _dfs, _block1)
 }
 
@@ -247,14 +253,16 @@ func (g GTMioShaderExecutionHistoryNode) CostForScopeScopeIdentifierCost(scope u
 	return rv
 }
 func (g GTMioShaderExecutionHistoryNode) Dfs(dfs VoidHandler) {
-	_block0, _ := NewVoidBlock(dfs)
+	_block0, _cleanup0 := NewVoidBlock(dfs)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dfs:"), _block0)
 }
 func (g GTMioShaderExecutionHistoryNode) EndTimestamp(timestamp uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("endTimestamp:"), timestamp)
 }
 func (g GTMioShaderExecutionHistoryNode) EnumerateInstructions(instructions VoidHandler) {
-	_block0, _ := NewVoidBlock(instructions)
+	_block0, _cleanup0 := NewVoidBlock(instructions)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructions:"), _block0)
 }
 func (g GTMioShaderExecutionHistoryNode) FunctionForIdentifier(identifier uint64) objectivec.IObject {
@@ -342,44 +350,32 @@ func (g GTMioShaderExecutionHistoryNode) Type() uint32 {
 // _dfsEnumeratorSync is a synchronous wrapper around [GTMioShaderExecutionHistoryNode._dfsEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderExecutionHistoryNode) _dfsEnumeratorSync(ctx context.Context, _dfs uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g._dfsEnumerator(_dfs, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // DfsSync is a synchronous wrapper around [GTMioShaderExecutionHistoryNode.Dfs].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderExecutionHistoryNode) DfsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.Dfs(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateInstructionsSync is a synchronous wrapper around [GTMioShaderExecutionHistoryNode.EnumerateInstructions].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderExecutionHistoryNode) EnumerateInstructionsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateInstructions(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -60,6 +60,7 @@ func (nc NSFormCellClass) Alloc() NSFormCell {
 //   - [NSFormCell.SetTitleBaseWritingDirection]
 //   - [NSFormCell.TitleFont]: The font used to draw cell’s title.
 //   - [NSFormCell.SetTitleFont]
+//   - [NSFormCell.SetTitleWidth]: The width of the title field.
 //
 // # Asking About Placeholder Values
 //
@@ -102,6 +103,7 @@ func NSFormCellFromID(id objc.ID) NSFormCell {
 //   - [INSFormCell.SetTitleBaseWritingDirection]
 //   - [INSFormCell.TitleFont]: The font used to draw cell’s title.
 //   - [INSFormCell.SetTitleFont]
+//   - [INSFormCell.SetTitleWidth]: The width of the title field.
 //
 // # Asking About Placeholder Values
 //
@@ -133,6 +135,8 @@ type INSFormCell interface {
 	// The font used to draw cell’s title.
 	TitleFont() INSFont
 	SetTitleFont(value INSFont)
+	// The width of the title field.
+	SetTitleWidth(value float64)
 
 	// Topic: Asking About Placeholder Values
 
@@ -169,8 +173,12 @@ func NewNSFormCell() NSFormCell {
 	return rv
 }
 
-// Deprecated: use NewNSFormCell instead.
-var NewFormCell = NewNSFormCell
+// Deprecated: Use [NewNSFormCell] instead.
+//
+//go:fix inline
+func NewFormCell() NSFormCell {
+	return NewNSFormCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -194,8 +202,12 @@ func NewNSFormCellImageCell(image INSImage) NSFormCell {
 	return NSFormCellFromID(rv)
 }
 
-// Deprecated: use NewNSFormCellImageCell instead.
-var NewFormCellImageCell = NewNSFormCellImageCell
+// Deprecated: Use [NewNSFormCellImageCell] instead.
+//
+//go:fix inline
+func NewFormCellImageCell(image INSImage) NSFormCell {
+	return NewNSFormCellImageCell(image)
+}
 
 // Returns an [NSFormCell] object initialized with the specified title string.
 //
@@ -219,8 +231,12 @@ func NewNSFormCellTextCell(string_ string) NSFormCell {
 	return NSFormCellFromID(rv)
 }
 
-// Deprecated: use NewNSFormCellTextCell instead.
-var NewFormCellTextCell = NewNSFormCellTextCell
+// Deprecated: Use [NewNSFormCellTextCell] instead.
+//
+//go:fix inline
+func NewFormCellTextCell(string_ string) NSFormCell {
+	return NewNSFormCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSFormCell/init(coder:)
 func NewNSFormCellWithCoder(coder foundation.INSCoder) NSFormCell {
@@ -229,8 +245,12 @@ func NewNSFormCellWithCoder(coder foundation.INSCoder) NSFormCell {
 	return NSFormCellFromID(rv)
 }
 
-// Deprecated: use NewNSFormCellWithCoder instead.
-var NewFormCellWithCoder = NewNSFormCellWithCoder
+// Deprecated: Use [NewNSFormCellWithCoder] instead.
+//
+//go:fix inline
+func NewFormCellWithCoder(coder foundation.INSCoder) NSFormCell {
+	return NewNSFormCellWithCoder(coder)
+}
 
 // The title of the cell as an attributed string.
 //
@@ -285,6 +305,13 @@ func (f NSFormCell) TitleFont() INSFont {
 }
 func (f NSFormCell) SetTitleFont(value INSFont) {
 	objc.Send[struct{}](f.ID, objc.Sel("setTitleFont:"), value)
+}
+
+// SetTitleWidth sets the titleWidth property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSFormCell/titleWidth
+func (f NSFormCell) SetTitleWidth(value float64) {
+	objc.Send[struct{}](f.ID, objc.Sel("setTitleWidth:"), value)
 }
 
 // The cell’s attributed placeholder string.

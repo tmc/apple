@@ -88,8 +88,12 @@ func NewAVContentKeyResponse() AVContentKeyResponse {
 	return rv
 }
 
-// Deprecated: use NewAVContentKeyResponse instead.
-var NewContentKeyResponse = NewAVContentKeyResponse
+// Deprecated: Use [NewAVContentKeyResponse] instead.
+//
+//go:fix inline
+func NewContentKeyResponse() AVContentKeyResponse {
+	return NewAVContentKeyResponse()
+}
 
 // Creates a content key response with an authorization token.
 //
@@ -101,8 +105,12 @@ func NewAVContentKeyResponseWithAuthorizationTokenData(authorizationTokenData fo
 	return AVContentKeyResponseFromID(rv)
 }
 
-// Deprecated: use NewAVContentKeyResponseWithAuthorizationTokenData instead.
-var NewContentKeyResponseWithAuthorizationTokenData = NewAVContentKeyResponseWithAuthorizationTokenData
+// Deprecated: Use [NewAVContentKeyResponseWithAuthorizationTokenData] instead.
+//
+//go:fix inline
+func NewContentKeyResponseWithAuthorizationTokenData(authorizationTokenData foundation.NSData) AVContentKeyResponse {
+	return NewAVContentKeyResponseWithAuthorizationTokenData(authorizationTokenData)
+}
 
 // Creates a new key response object for key data and initialization vector
 // sent in the clear.
@@ -131,8 +139,12 @@ func NewAVContentKeyResponseWithClearKeyDataInitializationVector(keyData foundat
 	return AVContentKeyResponseFromID(rv)
 }
 
-// Deprecated: use NewAVContentKeyResponseWithClearKeyDataInitializationVector instead.
-var NewContentKeyResponseWithClearKeyDataInitializationVector = NewAVContentKeyResponseWithClearKeyDataInitializationVector
+// Deprecated: Use [NewAVContentKeyResponseWithClearKeyDataInitializationVector] instead.
+//
+//go:fix inline
+func NewContentKeyResponseWithClearKeyDataInitializationVector(keyData foundation.NSData, initializationVector foundation.NSData) AVContentKeyResponse {
+	return NewAVContentKeyResponseWithClearKeyDataInitializationVector(keyData, initializationVector)
+}
 
 // Creates a content key response with an encrypted key response data blob
 // when FairPlay Streaming is the key delivery method.
@@ -158,5 +170,9 @@ func NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData(keyResponseData
 	return AVContentKeyResponseFromID(rv)
 }
 
-// Deprecated: use NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData instead.
-var NewContentKeyResponseWithFairPlayStreamingKeyResponseData = NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData
+// Deprecated: Use [NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData] instead.
+//
+//go:fix inline
+func NewContentKeyResponseWithFairPlayStreamingKeyResponseData(keyResponseData foundation.NSData) AVContentKeyResponse {
+	return NewAVContentKeyResponseWithFairPlayStreamingKeyResponseData(keyResponseData)
+}

@@ -109,8 +109,12 @@ func NewNSUnarchiver() NSUnarchiver {
 	return rv
 }
 
-// Deprecated: use NewNSUnarchiver instead.
-var NewUnarchiver = NewNSUnarchiver
+// Deprecated: Use [NewNSUnarchiver] instead.
+//
+//go:fix inline
+func NewUnarchiver() NSUnarchiver {
+	return NewNSUnarchiver()
+}
 
 // Returns an [NSUnarchiver] object initialized to read an archive from a
 // given data object.
@@ -137,8 +141,12 @@ func NewNSUnarchiverForReadingWithData(data INSData) NSUnarchiver {
 	return NSUnarchiverFromID(rv)
 }
 
-// Deprecated: use NewNSUnarchiverForReadingWithData instead.
-var NewUnarchiverForReadingWithData = NewNSUnarchiverForReadingWithData
+// Deprecated: Use [NewNSUnarchiverForReadingWithData] instead.
+//
+//go:fix inline
+func NewUnarchiverForReadingWithData(data INSData) NSUnarchiver {
+	return NewNSUnarchiverForReadingWithData(data)
+}
 
 // A Boolean value that indicates whether the receiver has reached the end of
 // the encoded data while decoding.

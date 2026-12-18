@@ -501,8 +501,12 @@ func NewNSCoder() NSCoder {
 	return rv
 }
 
-// Deprecated: use NewNSCoder instead.
-var NewCoder = NewNSCoder
+// Deprecated: Use [NewNSCoder] instead.
+//
+//go:fix inline
+func NewCoder() NSCoder {
+	return NewNSCoder()
+}
 
 // Returns a Boolean value that indicates whether an encoded value is
 // available for a string.
@@ -863,7 +867,7 @@ func (c NSCoder) EncodeSizeForKey(size NSSize, key string) {
 // # Discussion
 //
 // Subclasses must override this method, and match it with a subsequent
-// [NSCoder.DecodeValueOfObjCTypeAt] message.
+// [decodeValue(ofObjCType:at:)] message.
 //
 // When calling this method, `valueType` must contain exactly one type code.
 //
@@ -878,6 +882,7 @@ func (c NSCoder) EncodeSizeForKey(size NSSize, key string) {
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/encodeValue(ofObjCType:at:)
 //
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) EncodeValueOfObjCTypeAt(type_ string, addr unsafe.Pointer) {
 	objc.Send[struct{}](c.ID, objc.Sel("encodeValueOfObjCType:at:"), unsafe.Pointer(unsafe.StringData(type_+"\x00")), addr)
 }
@@ -931,8 +936,8 @@ func (c NSCoder) EncodeCMTimeMappingForKey(timeMapping unsafe.Pointer, key strin
 //
 // The items are decoded into the buffer beginning at `address`, which must be
 // large enough to contain them all. `itemType` must contain exactly one type
-// code. [NSCoder]’s implementation invokes
-// [NSCoder.DecodeValueOfObjCTypeAt] to decode the entire array of items.
+// code. [NSCoder]’s implementation invokes [decodeValue(ofObjCType:at:)] to
+// decode the entire array of items.
 //
 // This method matches an [NSCoder.EncodeArrayOfObjCTypeCountAt] message used
 // during encoding.
@@ -950,6 +955,7 @@ func (c NSCoder) EncodeCMTimeMappingForKey(timeMapping unsafe.Pointer, key strin
 //
 // [CFRelease]: https://developer.apple.com/documentation/CoreFoundation/CFRelease
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeArrayOfObjCTypeCountAt(itemType []string, count uint, array unsafe.Pointer) {
 	objc.Send[struct{}](c.ID, objc.Sel("decodeArrayOfObjCType:count:at:"), objc.CArray(itemType), count, array)
 }
@@ -986,7 +992,7 @@ func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsa
 //
 // # Discussion
 //
-// [NSCoder]‘s implementation invokes [NSCoder.DecodeValueOfObjCTypeAt] to
+// [NSCoder]‘s implementation invokes [decodeValue(ofObjCType:at:)] to
 // decode the data as a series of bytes, which this method then places into a
 // buffer and returns. The buffer’s length is returned by reference in
 // `numBytes`. If you need the bytes beyond the scope of the current
@@ -996,6 +1002,8 @@ func (c NSCoder) DecodeBytesForKeyReturnedLength(key string, lengthp *uint) unsa
 // encoding.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeBytes(withReturnedLength:)
+//
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeBytesWithReturnedLength(lengthp *uint) unsafe.Pointer {
 	rv := objc.Send[unsafe.Pointer](c.ID, objc.Sel("decodeBytesWithReturnedLength:"), unsafe.Pointer(lengthp))
 	return rv
@@ -1121,7 +1129,7 @@ func (c NSCoder) DecodeInt64ForKey(key string) int64 {
 //
 // # Discussion
 //
-// [NSCoder]’s implementation invokes [NSCoder.DecodeValueOfObjCTypeAt] to
+// [NSCoder]’s implementation invokes [decodeValue(ofObjCType:at:)] to
 // decode the object data.
 //
 // Subclasses may need to override this method if they override any of the
@@ -1130,6 +1138,8 @@ func (c NSCoder) DecodeInt64ForKey(key string) int64 {
 // this method needs to check whether the object had actually been encoded.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeObject()
+//
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeObject() objectivec.IObject {
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeObject"))
 	return objectivec.Object{ID: rv}
@@ -1511,7 +1521,6 @@ func (c NSCoder) DecodeTopLevelObjectAndReturnError() (objectivec.IObject, error
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeTopLevelObjectAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -1535,7 +1544,6 @@ func (c NSCoder) DecodeTopLevelObjectForKeyError(key string) (objectivec.IObject
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeTopLevelObjectForKey:error:"), objc.String(key), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -1572,7 +1580,6 @@ func (c NSCoder) DecodeTopLevelObjectOfClassForKeyError(aClass objc.Class, key s
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeTopLevelObjectOfClass:forKey:error:"), aClass, objc.String(key), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -1608,7 +1615,6 @@ func (c NSCoder) DecodeTopLevelObjectOfClassesForKeyError(classes INSSet, key st
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("decodeTopLevelObjectOfClasses:forKey:error:"), classes, objc.String(key), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -1628,10 +1634,9 @@ func (c NSCoder) DecodeTopLevelObjectOfClassesForKeyError(classes INSSet, key st
 // This method matches an [NSCoder.EncodeValuesOfObjCTypes] message used
 // during encoding.
 //
-// [NSCoder]’s implementation invokes [NSCoder.DecodeValueOfObjCTypeAt] to
+// [NSCoder]’s implementation invokes [decodeValue(ofObjCType:at:)] to
 // decode individual types. Subclasses that implement the
-// [NSCoder.DecodeValueOfObjCTypeAt] method do not need to override this
-// method.
+// [decodeValue(ofObjCType:at:)] method do not need to override this method.
 //
 // For information on creating Objective-C type codes suitable for
 // `valueTypes`, see [Type Encodings].
@@ -1644,6 +1649,7 @@ func (c NSCoder) DecodeTopLevelObjectOfClassesForKeyError(classes INSSet, key st
 // See: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValuesOfObjCTypes:
 //
 // [Type Encodings]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/ObjCRuntimeGuide/Articles/ocrtTypeEncodings.html#//apple_ref/doc/uid/TP40008048-CH100
+// [decodeValue(ofObjCType:at:)]: https://developer.apple.com/documentation/Foundation/NSCoder/decodeValue(ofObjCType:at:)
 func (c NSCoder) DecodeValuesOfObjCTypes(types string) {
 	objc.Send[struct{}](c.ID, objc.Sel("decodeValuesOfObjCTypes:"), unsafe.Pointer(unsafe.StringData(types+"\x00")))
 }

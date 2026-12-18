@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -128,8 +129,8 @@ func (nc NSDocumentClass) Alloc() NSDocument {
 // usually more appropriate to invoke in your app code one of the [NSDocument]
 // `save...` methods than one of the `write...` methods. The `write...`
 // methods are there primarily for you to override. The
-// [NSDocument.SaveToURLOfTypeForSaveOperationError] method that is meant
-// always to be invoked during document saving, sets the
+// [saveToURL:ofType:forSaveOperation:error:] method that is meant always to
+// be invoked during document saving, sets the
 // [NSDocument.FileModificationDate] property with the file’s new
 // modification date after it has been written (for [NSSaveOperation] and
 // [NSSaveAsOperation] only).
@@ -403,6 +404,7 @@ func (nc NSDocumentClass) Alloc() NSDocument {
 // [Document-Based App Programming Guide for Mac]: https://developer.apple.com/library/archive/documentation/DataManagement/Conceptual/DocBasedAppProgrammingGuideForOSX/Introduction/Introduction.html#//apple_ref/doc/uid/TP40011179
 // [How iCloud Document Storage Works]: https://developer.apple.com/library/archive/documentation/General/Conceptual/iCloudDesignGuide/Chapters/DesigningForDocumentsIniCloud.html#//apple_ref/doc/uid/TP40012094-CH2-SW10
 // [iCloud Design Guide]: https://developer.apple.com/library/archive/documentation/General/Conceptual/iCloudDesignGuide/Chapters/Introduction.html#//apple_ref/doc/uid/TP40012094
+// [saveToURL:ofType:forSaveOperation:error:]: https://developer.apple.com/documentation/AppKit/NSDocument/saveToURL:ofType:forSaveOperation:error:
 type NSDocument struct {
 	objectivec.Object
 }
@@ -1039,8 +1041,12 @@ func NewNSDocument() NSDocument {
 	return rv
 }
 
-// Deprecated: use NewNSDocument instead.
-var NewDocument = NewNSDocument
+// Deprecated: Use [NewNSDocument] instead.
+//
+//go:fix inline
+func NewDocument() NSDocument {
+	return NewNSDocument()
+}
 
 // Initializes a document with the specified contents, and places the
 // resulting document’s file at the designated location.
@@ -1076,7 +1082,6 @@ func NewNSDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, 
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForURL:withContentsOfURL:ofType:error:"), urlOrNil, contentsURL, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -1085,8 +1090,12 @@ func NewNSDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, 
 	return NSDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSDocumentForURLWithContentsOfURLOfTypeError instead.
-var NewDocumentForURLWithContentsOfURLOfTypeError = NewNSDocumentForURLWithContentsOfURLOfTypeError
+// Deprecated: Use [NewNSDocumentForURLWithContentsOfURLOfTypeError] instead.
+//
+//go:fix inline
+func NewDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, contentsURL foundation.NSURL, typeName string) (NSDocument, error) {
+	return NewNSDocumentForURLWithContentsOfURLOfTypeError(urlOrNil, contentsURL, typeName)
+}
 
 // Initializes and returns a document object.
 //
@@ -1094,22 +1103,29 @@ var NewDocumentForURLWithContentsOfURLOfTypeError = NewNSDocumentForURLWithConte
 //
 // Initializes and returns an NSDocument object of document type `docType`
 // containing data stored in the file `fileName`. In opening the file, invokes
-// the [NSDocument.ReadFromFileOfType] method. If the document successfully
-// opens the file, it updates [NSDocument.FileURL] and [NSDocument.FileType].
-// If the file cannot be opened, or the document is unable to load the
-// contents of the file, this method returns `nil`. This initializer is
-// typically invoked by the [NSDocumentController] method
-// [NSDocumentController.DocumentWithContentsOfFileOfType].
+// the [readFromFile:ofType:] method. If the document successfully opens the
+// file, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If the
+// file cannot be opened, or the document is unable to load the contents of
+// the file, this method returns `nil`. This initializer is typically invoked
+// by the [NSDocumentController] method
+// [makeDocumentWithContentsOfFile:ofType:].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfFile:ofType:
+//
+// [makeDocumentWithContentsOfFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/makeDocumentWithContentsOfFile:ofType:
+// [readFromFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/readFromFile:ofType:
 func NewNSDocumentWithContentsOfFileOfType(absolutePath string, typeName string) NSDocument {
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:ofType:"), objc.String(absolutePath), objc.String(typeName))
 	return NSDocumentFromID(rv)
 }
 
-// Deprecated: use NewNSDocumentWithContentsOfFileOfType instead.
-var NewDocumentWithContentsOfFileOfType = NewNSDocumentWithContentsOfFileOfType
+// Deprecated: Use [NewNSDocumentWithContentsOfFileOfType] instead.
+//
+//go:fix inline
+func NewDocumentWithContentsOfFileOfType(absolutePath string, typeName string) NSDocument {
+	return NewNSDocumentWithContentsOfFileOfType(absolutePath, typeName)
+}
 
 // Initializes and returns a document object of a given type.
 //
@@ -1117,22 +1133,29 @@ var NewDocumentWithContentsOfFileOfType = NewNSDocumentWithContentsOfFileOfType
 //
 // Initializes and returns an [NSDocument] object of document type `docType`
 // containing data stored at `aURL`. In opening the location, invokes the
-// [NSDocument.ReadFromURLOfType] method. If the document successfully opens
-// the location, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If
-// the location cannot be opened, or the document is unable to load the
-// contents of the location, this method returns `nil`. This initializer is
-// typically invoked by the [NSDocumentController] method
-// [NSDocumentController.DocumentWithContentsOfURLOfType].
+// [readFromURL:ofType:] method. If the document successfully opens the
+// location, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If the
+// location cannot be opened, or the document is unable to load the contents
+// of the location, this method returns `nil`. This initializer is typically
+// invoked by the [NSDocumentController] method
+// [makeDocumentWithContentsOfURL:ofType:].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfURL:ofType:
+//
+// [makeDocumentWithContentsOfURL:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/makeDocumentWithContentsOfURL:ofType:
+// [readFromURL:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/readFromURL:ofType:
 func NewNSDocumentWithContentsOfURLOfType(url foundation.NSURL, typeName string) NSDocument {
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:ofType:"), url, objc.String(typeName))
 	return NSDocumentFromID(rv)
 }
 
-// Deprecated: use NewNSDocumentWithContentsOfURLOfType instead.
-var NewDocumentWithContentsOfURLOfType = NewNSDocumentWithContentsOfURLOfType
+// Deprecated: Use [NewNSDocumentWithContentsOfURLOfType] instead.
+//
+//go:fix inline
+func NewDocumentWithContentsOfURLOfType(url foundation.NSURL, typeName string) NSDocument {
+	return NewNSDocumentWithContentsOfURLOfType(url, typeName)
+}
 
 // Initializes a document located by a URL of a specified type.
 //
@@ -1169,7 +1192,6 @@ func NewNSDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName st
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -1178,8 +1200,12 @@ func NewNSDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName st
 	return NSDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSDocumentWithContentsOfURLOfTypeError instead.
-var NewDocumentWithContentsOfURLOfTypeError = NewNSDocumentWithContentsOfURLOfTypeError
+// Deprecated: Use [NewNSDocumentWithContentsOfURLOfTypeError] instead.
+//
+//go:fix inline
+func NewDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName string) (NSDocument, error) {
+	return NewNSDocumentWithContentsOfURLOfTypeError(url, typeName)
+}
 
 // Initializes a document of a specified type.
 //
@@ -1207,7 +1233,6 @@ func NewNSDocumentWithTypeError(typeName string) (NSDocument, error) {
 	instance := getNSDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -1216,8 +1241,12 @@ func NewNSDocumentWithTypeError(typeName string) (NSDocument, error) {
 	return NSDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSDocumentWithTypeError instead.
-var NewDocumentWithTypeError = NewNSDocumentWithTypeError
+// Deprecated: Use [NewNSDocumentWithTypeError] instead.
+//
+//go:fix inline
+func NewDocumentWithTypeError(typeName string) (NSDocument, error) {
+	return NewNSDocumentWithTypeError(typeName)
+}
 
 // Initializes a document located by a URL of a specified type.
 //
@@ -1253,7 +1282,6 @@ func (d NSDocument) InitWithContentsOfURLOfTypeError(url foundation.NSURL, typeN
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithContentsOfURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -1293,7 +1321,6 @@ func (d NSDocument) InitForURLWithContentsOfURLOfTypeError(urlOrNil foundation.N
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initForURL:withContentsOfURL:ofType:error:"), urlOrNil, contentsURL, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -1325,7 +1352,6 @@ func (d NSDocument) InitWithTypeError(typeName string) (NSDocument, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("initWithType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -1346,15 +1372,16 @@ func (d NSDocument) InitWithTypeError(typeName string) (NSDocument, error) {
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
 // implementation of this method instead invokes `[self [absoluteURL path]
-// typeName]` if [NSDocument.ReadFromFileOfType] is overridden and the URL
-// uses the “ scheme.
+// typeName]` if [readFromFile:ofType:] is overridden and the URL uses the “
+// scheme.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/read(from:ofType:)-1vttv
+//
+// [readFromFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/readFromFile:ofType:
 func (d NSDocument) ReadFromURLOfTypeError(url foundation.NSURL, typeName string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("readFromURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1378,14 +1405,15 @@ func (d NSDocument) ReadFromURLOfTypeError(url foundation.NSURL, typeName string
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
 // implementation of this method instead invokes `[self fileWrapper typeName]`
-// if [NSDocument.LoadFileWrapperRepresentationOfType] is overridden.
+// if [loadFileWrapperRepresentation:ofType:] is overridden.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/read(from:ofType:)-3rzsi
+//
+// [loadFileWrapperRepresentation:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/loadFileWrapperRepresentation:ofType:
 func (d NSDocument) ReadFromFileWrapperOfTypeError(fileWrapper foundation.NSFileWrapper, typeName string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("readFromFileWrapper:ofType:error:"), fileWrapper, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1415,7 +1443,6 @@ func (d NSDocument) ReadFromDataOfTypeError(data foundation.NSData, typeName str
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("readFromData:ofType:error:"), data, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1498,15 +1525,16 @@ func (d NSDocument) UnblockUserInteraction() {
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
 // implementation of this method instead invokes `[self [absoluteURL path]
-// typeName]` if [NSDocument.WriteToFileOfType] is overridden and the URL uses
-// the “ scheme.
+// typeName]` if [writeToFile:ofType:] is overridden and the URL uses the “
+// scheme.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/write(to:ofType:)
+//
+// [writeToFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/writeToFile:ofType:
 func (d NSDocument) WriteToURLOfTypeError(url foundation.NSURL, typeName string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("writeToURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1548,16 +1576,17 @@ func (d NSDocument) WriteToURLOfTypeError(url foundation.NSURL, typeName string)
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
 // implementation of this method instead invokes
-// [NSDocument.WriteWithBackupToFileOfTypeSaveOperation] if that method is is
+// [writeWithBackupToFile:ofType:saveOperation:] if that method is is
 // overridden and the URL uses the “ scheme. The save operation in this case
 // is never [NSAutosaveOperation]; [NSSaveToOperation] is used instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/writeSafely(to:ofType:for:)
+//
+// [writeWithBackupToFile:ofType:saveOperation:]: https://developer.apple.com/documentation/AppKit/NSDocument/writeWithBackupToFile:ofType:saveOperation:
 func (d NSDocument) WriteSafelyToURLOfTypeForSaveOperationError(url foundation.NSURL, typeName string, saveOperation NSSaveOperationType) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("writeSafelyToURL:ofType:forSaveOperation:error:"), url, objc.String(typeName), saveOperation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1580,15 +1609,16 @@ func (d NSDocument) WriteSafelyToURLOfTypeForSaveOperationError(url foundation.N
 // # Discussion
 //
 // For backward binary compatibility with OS X v10.3 and earlier, if
-// [NSDocument.FileWrapperRepresentationOfType] is overridden, the default
+// [fileWrapperRepresentationOfType:] is overridden, the default
 // implementation of this method instead invokes `[self typeName]`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/fileWrapper(ofType:)
+//
+// [fileWrapperRepresentationOfType:]: https://developer.apple.com/documentation/AppKit/NSDocument/fileWrapperRepresentationOfType:
 func (d NSDocument) FileWrapperOfTypeError(typeName string) (foundation.FileWrapper, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("fileWrapperOfType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(foundation.NSFileWrapper), foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSFileWrapperFromID(rv), nil
@@ -1622,7 +1652,6 @@ func (d NSDocument) DataOfTypeError(typeName string) (foundation.NSData, error) 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("dataOfType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDataFromID(rv), nil
@@ -1656,19 +1685,20 @@ func (d NSDocument) DataOfTypeError(typeName string) (foundation.NSData, error) 
 // file since it was opened.
 //
 // For backward binary compatibility with OS X v10.3 and earlier, if
-// [NSDocument.WriteToFileOfTypeOriginalFileSaveOperation] is overridden and
-// both URLs use the “ scheme, the default implementation of this method
-// instead invokes:
+// [writeToFile:ofType:originalFile:saveOperation:] is overridden and both
+// URLs use the “ scheme, the default implementation of this method instead
+// invokes:
 //
 // The save operation used in this case is never [NSAutosaveOperation];
 // [NSSaveToOperation] is used instead.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/write(to:ofType:for:originalContentsURL:)
+//
+// [writeToFile:ofType:originalFile:saveOperation:]: https://developer.apple.com/documentation/AppKit/NSDocument/writeToFile:ofType:originalFile:saveOperation:
 func (d NSDocument) WriteToURLOfTypeForSaveOperationOriginalContentsURLError(url foundation.NSURL, typeName string, saveOperation NSSaveOperationType, absoluteOriginalContentsURL foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("writeToURL:ofType:forSaveOperation:originalContentsURL:error:"), url, objc.String(typeName), saveOperation, absoluteOriginalContentsURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1755,11 +1785,12 @@ func (d NSDocument) SaveToURLOfTypeForSaveOperationDelegateDidSaveSelectorContex
 //
 // For backward binary compatibility with OS X v10.6 and earlier, the default
 // implementation of this method instead invokes
-// [NSDocument.SaveToURLOfTypeForSaveOperationError] if that method is
-// overridden and this one is not, and it passes any error to the completion
-// handler.
+// [saveToURL:ofType:forSaveOperation:error:] if that method is overridden and
+// this one is not, and it passes any error to the completion handler.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/save(to:ofType:for:completionHandler:)
+//
+// [saveToURL:ofType:forSaveOperation:error:]: https://developer.apple.com/documentation/AppKit/NSDocument/saveToURL:ofType:forSaveOperation:error:
 func (d NSDocument) SaveToURLOfTypeForSaveOperationCompletionHandler(url foundation.NSURL, typeName string, saveOperation NSSaveOperationType, completionHandler ErrorHandler) {
 	_block3, _cleanup3 := NewErrorBlock(completionHandler)
 	defer _cleanup3()
@@ -1803,10 +1834,10 @@ func (d NSDocument) SaveToURLOfTypeForSaveOperationCompletionHandler(url foundat
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
 // implementation of this method instead invokes `[self [url path] typeName
-// aSaveOperation]` if
-// [NSDocument.FileAttributesToWriteToFileOfTypeSaveOperation] is overridden
-// and the URL uses the “ scheme. The save operation used in this case is
-// never one of the autosaving ones: [NSSaveToOperation] is used instead.
+// aSaveOperation]` if [fileAttributesToWriteToFile:ofType:saveOperation:] is
+// overridden and the URL uses the “ scheme. The save operation used in this
+// case is never one of the autosaving ones: [NSSaveToOperation] is used
+// instead.
 //
 // The default implementation of
 // [NSDocument.WriteSafelyToURLOfTypeForSaveOperationError] automatically
@@ -1820,11 +1851,12 @@ func (d NSDocument) SaveToURLOfTypeForSaveOperationCompletionHandler(url foundat
 // them.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/fileAttributesToWrite(to:ofType:for:originalContentsURL:)
+//
+// [fileAttributesToWriteToFile:ofType:saveOperation:]: https://developer.apple.com/documentation/AppKit/NSDocument/fileAttributesToWriteToFile:ofType:saveOperation:
 func (d NSDocument) FileAttributesToWriteToURLOfTypeForSaveOperationOriginalContentsURLError(url foundation.NSURL, typeName string, saveOperation NSSaveOperationType, absoluteOriginalContentsURL foundation.NSURL) (foundation.INSDictionary, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("fileAttributesToWriteToURL:ofType:forSaveOperation:originalContentsURL:error:"), url, objc.String(typeName), saveOperation, absoluteOriginalContentsURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -1880,11 +1912,11 @@ func (d NSDocument) WritableTypesForSaveOperation(saveOperation NSSaveOperationT
 // # Discussion
 //
 // The default implementation of this method invokes
-// [NSWorkspace.PreferredFilenameExtensionForType] on the shared workspace
-// object if the type is a UTI or, if it is not, for backward binary
-// compatibility with OS X v10.4 and earlier, invokes
-// [NSDocumentController.FileExtensionsFromType] on the shared document
-// controller and chooses the first filename extension in the returned array.
+// [preferredFilenameExtension(forType:)] on the shared workspace object if
+// the type is a UTI or, if it is not, for backward binary compatibility with
+// OS X v10.4 and earlier, invokes [fileExtensionsFromType:] on the shared
+// document controller and chooses the first filename extension in the
+// returned array.
 //
 // You can override this method to customize the appending of extensions to
 // filenames by [NSDocument]. Starting in OS X v10.5, it is invoked from only
@@ -1900,6 +1932,9 @@ func (d NSDocument) WritableTypesForSaveOperation(saveOperation NSSaveOperationT
 // specified by the user with the Save panel (whether they know it or not).
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/fileNameExtension(forType:saveOperation:)
+//
+// [fileExtensionsFromType:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/fileExtensionsFromType:
+// [preferredFilenameExtension(forType:)]: https://developer.apple.com/documentation/AppKit/NSWorkspace/preferredFilenameExtension(forType:)
 func (d NSDocument) FileNameExtensionForTypeSaveOperation(typeName string, saveOperation NSSaveOperationType) string {
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("fileNameExtensionForType:saveOperation:"), objc.String(typeName), saveOperation)
 	return foundation.NSStringFromID(rv).String()
@@ -2194,7 +2229,6 @@ func (d NSDocument) CheckAutosavingSafetyAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("checkAutosavingSafetyAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2584,10 +2618,12 @@ func (d NSDocument) RestoreDocumentWindowWithIdentifierStateCompletionHandler(id
 //
 // For backward binary compatibility with Mac OS v10.3 and earlier, the
 // default implementation of this method instead invokes the deprecated
-// [NSDocument.SaveToFileSaveOperationDelegateDidSaveSelectorContextInfo] if
-// it is overridden, even if the user cancels the panel.
+// [saveToFile:saveOperation:delegate:didSaveSelector:contextInfo:] if it is
+// overridden, even if the user cancels the panel.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/runModalSavePanel(for:delegate:didSave:contextInfo:)
+//
+// [saveToFile:saveOperation:delegate:didSaveSelector:contextInfo:]: https://developer.apple.com/documentation/AppKit/NSDocument/saveToFile:saveOperation:delegate:didSaveSelector:contextInfo:
 func (d NSDocument) RunModalSavePanelForSaveOperationDelegateDidSaveSelectorContextInfo(saveOperation NSSaveOperationType, delegate objectivec.IObject, didSaveSelector objc.SEL, contextInfo uintptr) {
 	objc.Send[struct{}](d.ID, objc.Sel("runModalSavePanelForSaveOperation:delegate:didSaveSelector:contextInfo:"), saveOperation, delegate, didSaveSelector, contextInfo)
 }
@@ -3109,7 +3145,6 @@ func (d NSDocument) RevertToContentsOfURLOfTypeError(url foundation.NSURL, typeN
 	var errorPtr objc.ID
 	rv := objc.Send[bool](d.ID, objc.Sel("revertToContentsOfURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -3148,7 +3183,6 @@ func (d NSDocument) DuplicateAndReturnError() (INSDocument, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("duplicateAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSDocumentFromID(rv), nil
@@ -3403,7 +3437,7 @@ func (d NSDocument) UnlockWithCompletionHandler(completionHandler ErrorHandler) 
 //
 // # Discussion
 //
-// The [NSDocument.RunModalPageLayoutWithPrintInfo] and
+// The [runModalPageLayoutWithPrintInfo:] and
 // [NSDocument.RunModalPageLayoutWithPrintInfoDelegateDidRunSelectorContextInfo]
 // methods call this method to allow the document to customize the Page Layout
 // panel `pageLayout`. You might use this method to add a document-related
@@ -3412,6 +3446,8 @@ func (d NSDocument) UnlockWithCompletionHandler(completionHandler ErrorHandler) 
 // The default implementation returns true.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/preparePageLayout(_:)
+//
+// [runModalPageLayoutWithPrintInfo:]: https://developer.apple.com/documentation/AppKit/NSDocument/runModalPageLayoutWithPrintInfo:
 func (d NSDocument) PreparePageLayout(pageLayout INSPageLayout) bool {
 	rv := objc.Send[bool](d.ID, objc.Sel("preparePageLayout:"), pageLayout)
 	return rv
@@ -3456,13 +3492,15 @@ func (d NSDocument) RunModalPageLayoutWithPrintInfoDelegateDidRunSelectorContext
 //
 // # Discussion
 //
-// Overrides of [NSDocument.PrintShowingPrintPanel] can invoke this method.
+// Overrides of [printShowingPrintPanel:] can invoke this method.
 //
 // When the panel is dismissed, `delegate` is sent a `didRunSelector` message.
 // Pass the `contextInfo` object with the callback. The `didRunSelector`
 // callback method should have the following signature:
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/runModalPrintOperation(_:delegate:didRun:contextInfo:)
+//
+// [printShowingPrintPanel:]: https://developer.apple.com/documentation/AppKit/NSDocument/printShowingPrintPanel:
 func (d NSDocument) RunModalPrintOperationDelegateDidRunSelectorContextInfo(printOperation INSPrintOperation, delegate objectivec.IObject, didRunSelector objc.SEL, contextInfo uintptr) {
 	objc.Send[struct{}](d.ID, objc.Sel("runModalPrintOperation:delegate:didRunSelector:contextInfo:"), printOperation, delegate, didRunSelector, contextInfo)
 }
@@ -3521,15 +3559,17 @@ func (d NSDocument) ShouldChangePrintInfo(newPrintInfo INSPrintInfo) bool {
 // then `[self thePrintOperation delegate didPrintSelector contextInfo]`.
 //
 // For backward binary compatibility with OS X v10.3 and earlier, the default
-// implementation of this method invokes [NSDocument.PrintShowingPrintPanel]
-// if it is overridden. When doing this it uses private functionality to
-// arrange for the print settings to take effect (despite the fact that the
-// override of [NSDocument.PrintShowingPrintPanel] can’t possibly know about
-// them) and to get notified when the print operation has been completed, so
-// it can message the delegate at the correct time. Correct messaging of the
-// delegate is necessary for correct handling of the Print Apple event.
+// implementation of this method invokes [printShowingPrintPanel:] if it is
+// overridden. When doing this it uses private functionality to arrange for
+// the print settings to take effect (despite the fact that the override of
+// [printShowingPrintPanel:] can’t possibly know about them) and to get
+// notified when the print operation has been completed, so it can message the
+// delegate at the correct time. Correct messaging of the delegate is
+// necessary for correct handling of the Print Apple event.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/print(withSettings:showPrintPanel:delegate:didPrint:contextInfo:)
+//
+// [printShowingPrintPanel:]: https://developer.apple.com/documentation/AppKit/NSDocument/printShowingPrintPanel:
 func (d NSDocument) PrintDocumentWithSettingsShowPrintPanelDelegateDidPrintSelectorContextInfo(printSettings foundation.INSDictionary, showPrintPanel bool, delegate objectivec.IObject, didPrintSelector objc.SEL, contextInfo uintptr) {
 	objc.Send[struct{}](d.ID, objc.Sel("printDocumentWithSettings:showPrintPanel:delegate:didPrintSelector:contextInfo:"), printSettings, showPrintPanel, delegate, didPrintSelector, contextInfo)
 }
@@ -3554,7 +3594,6 @@ func (d NSDocument) PrintOperationWithSettingsError(printSettings foundation.INS
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("printOperationWithSettings:error:"), printSettings, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPrintOperation{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSPrintOperationFromID(rv), nil
@@ -4897,46 +4936,52 @@ func (_NSDocumentClass NSDocumentClass) RestorableStateKeyPaths() []string {
 // SaveToURLOfTypeForSaveOperation is a synchronous wrapper around [NSDocument.SaveToURLOfTypeForSaveOperationCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) SaveToURLOfTypeForSaveOperation(ctx context.Context, url foundation.NSURL, typeName string, saveOperation NSSaveOperationType) error {
-	done := make(chan error, 1)
-	d.SaveToURLOfTypeForSaveOperationCompletionHandler(url, typeName, saveOperation, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.SaveToURLOfTypeForSaveOperationCompletionHandler(url, typeName, saveOperation, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // AutosaveWithImplicitCancellability is a synchronous wrapper around [NSDocument.AutosaveWithImplicitCancellabilityCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) AutosaveWithImplicitCancellability(ctx context.Context, autosavingIsImplicitlyCancellable bool) error {
-	done := make(chan error, 1)
-	d.AutosaveWithImplicitCancellabilityCompletionHandler(autosavingIsImplicitlyCancellable, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.AutosaveWithImplicitCancellabilityCompletionHandler(autosavingIsImplicitlyCancellable, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // StopBrowsingVersions is a synchronous wrapper around [NSDocument.StopBrowsingVersionsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) StopBrowsingVersions(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.StopBrowsingVersionsWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RestoreDocumentWindowWithIdentifierState is a synchronous wrapper around [NSDocument.RestoreDocumentWindowWithIdentifierStateCompletionHandler].
@@ -4946,194 +4991,229 @@ func (d NSDocument) RestoreDocumentWindowWithIdentifierState(ctx context.Context
 		val *NSWindow
 		err error
 	}
-	done := make(chan result, 1)
-	d.RestoreDocumentWindowWithIdentifierStateCompletionHandler(identifier, state, func(val *NSWindow, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	d.RestoreDocumentWindowWithIdentifierStateCompletionHandler(identifier, state, func(val *NSWindow, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // PerformSynchronousFileAccessUsingBlockSync is a synchronous wrapper around [NSDocument.PerformSynchronousFileAccessUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) PerformSynchronousFileAccessUsingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.PerformSynchronousFileAccessUsingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ContinueActivityUsingBlockSync is a synchronous wrapper around [NSDocument.ContinueActivityUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) ContinueActivityUsingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.ContinueActivityUsingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ContinueAsynchronousWorkOnMainThreadUsingBlockSync is a synchronous wrapper around [NSDocument.ContinueAsynchronousWorkOnMainThreadUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) ContinueAsynchronousWorkOnMainThreadUsingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.ContinueAsynchronousWorkOnMainThreadUsingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // MoveDocumentSync is a synchronous wrapper around [NSDocument.MoveDocumentWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) MoveDocumentSync(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	d.MoveDocumentWithCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	d.MoveDocumentWithCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // MoveToURL is a synchronous wrapper around [NSDocument.MoveToURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) MoveToURL(ctx context.Context, url foundation.NSURL) error {
-	done := make(chan error, 1)
-	d.MoveToURLCompletionHandler(url, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.MoveToURLCompletionHandler(url, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // LockDocumentSync is a synchronous wrapper around [NSDocument.LockDocumentWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) LockDocumentSync(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	d.LockDocumentWithCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	d.LockDocumentWithCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // Lock is a synchronous wrapper around [NSDocument.LockWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) Lock(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.LockWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.LockWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // UnlockDocumentSync is a synchronous wrapper around [NSDocument.UnlockDocumentWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) UnlockDocumentSync(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	d.UnlockDocumentWithCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	d.UnlockDocumentWithCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // Unlock is a synchronous wrapper around [NSDocument.UnlockWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) Unlock(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.UnlockWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.UnlockWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // ShareDocumentWithSharingService is a synchronous wrapper around [NSDocument.ShareDocumentWithSharingServiceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) ShareDocumentWithSharingService(ctx context.Context, sharingService INSSharingService) (bool, error) {
-	done := make(chan bool, 1)
-	d.ShareDocumentWithSharingServiceCompletionHandler(sharingService, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	d.ShareDocumentWithSharingServiceCompletionHandler(sharingService, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // AccommodatePresentedItemDeletion is a synchronous wrapper around [NSDocument.AccommodatePresentedItemDeletionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) AccommodatePresentedItemDeletion(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.AccommodatePresentedItemDeletionWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.AccommodatePresentedItemDeletionWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SavePresentedItemChanges is a synchronous wrapper around [NSDocument.SavePresentedItemChangesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NSDocument) SavePresentedItemChanges(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.SavePresentedItemChangesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.SavePresentedItemChangesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

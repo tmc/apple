@@ -155,8 +155,12 @@ func NewAVOutputSettingsAssistant() AVOutputSettingsAssistant {
 	return rv
 }
 
-// Deprecated: use NewAVOutputSettingsAssistant instead.
-var NewOutputSettingsAssistant = NewAVOutputSettingsAssistant
+// Deprecated: Use [NewAVOutputSettingsAssistant] instead.
+//
+//go:fix inline
+func NewOutputSettingsAssistant() AVOutputSettingsAssistant {
+	return NewAVOutputSettingsAssistant()
+}
 
 // Creates an output setting assistant with a preset configuration.
 //
@@ -170,8 +174,12 @@ func NewAVOutputSettingsAssistantWithPreset(presetIdentifier AVOutputSettingsPre
 	return AVOutputSettingsAssistantFromID(rv)
 }
 
-// Deprecated: use NewAVOutputSettingsAssistantWithPreset instead.
-var NewOutputSettingsAssistantWithPreset = NewAVOutputSettingsAssistantWithPreset
+// Deprecated: Use [NewAVOutputSettingsAssistantWithPreset] instead.
+//
+//go:fix inline
+func NewOutputSettingsAssistantWithPreset(presetIdentifier AVOutputSettingsPreset) AVOutputSettingsAssistant {
+	return NewAVOutputSettingsAssistantWithPreset(presetIdentifier)
+}
 
 // Returns an array of preset values to use to initialize an output settings
 // assistant.

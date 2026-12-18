@@ -196,8 +196,12 @@ func NewMTLCaptureManager() MTLCaptureManager {
 	return rv
 }
 
-// Deprecated: use NewMTLCaptureManager instead.
-var NewCaptureManager = NewMTLCaptureManager
+// Deprecated: Use [NewMTLCaptureManager] instead.
+//
+//go:fix inline
+func NewCaptureManager() MTLCaptureManager {
+	return NewMTLCaptureManager()
+}
 
 // Checks to see whether a particular capture destination is supported.
 //
@@ -244,7 +248,6 @@ func (c MTLCaptureManager) StartCaptureWithDescriptorError(descriptor IMTLCaptur
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("startCaptureWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -1033,8 +1033,12 @@ func NewNSMenuItem() NSMenuItem {
 	return rv
 }
 
-// Deprecated: use NewNSMenuItem instead.
-var NewMenuItem = NewNSMenuItem
+// Deprecated: Use [NewNSMenuItem] instead.
+//
+//go:fix inline
+func NewMenuItem() NSMenuItem {
+	return NewNSMenuItem()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSMenuItem/init(coder:)
 func NewNSMenuItemWithCoder(coder foundation.INSCoder) NSMenuItem {
@@ -1043,8 +1047,12 @@ func NewNSMenuItemWithCoder(coder foundation.INSCoder) NSMenuItem {
 	return NSMenuItemFromID(rv)
 }
 
-// Deprecated: use NewNSMenuItemWithCoder instead.
-var NewMenuItemWithCoder = NewNSMenuItemWithCoder
+// Deprecated: Use [NewNSMenuItemWithCoder] instead.
+//
+//go:fix inline
+func NewMenuItemWithCoder(coder foundation.INSCoder) NSMenuItem {
+	return NewNSMenuItemWithCoder(coder)
+}
 
 // Returns an initialized instance of [NSMenuItem].
 //
@@ -1075,8 +1083,12 @@ func NewNSMenuItemWithTitleActionKeyEquivalent(string_ string, selector objc.SEL
 	return NSMenuItemFromID(rv)
 }
 
-// Deprecated: use NewNSMenuItemWithTitleActionKeyEquivalent instead.
-var NewMenuItemWithTitleActionKeyEquivalent = NewNSMenuItemWithTitleActionKeyEquivalent
+// Deprecated: Use [NewNSMenuItemWithTitleActionKeyEquivalent] instead.
+//
+//go:fix inline
+func NewMenuItemWithTitleActionKeyEquivalent(string_ string, selector objc.SEL, charCode string) NSMenuItem {
+	return NewNSMenuItemWithTitleActionKeyEquivalent(string_, selector, charCode)
+}
 
 // Returns an initialized instance of [NSMenuItem].
 //

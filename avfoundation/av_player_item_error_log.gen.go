@@ -107,8 +107,12 @@ func NewAVPlayerItemErrorLog() AVPlayerItemErrorLog {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemErrorLog instead.
-var NewPlayerItemErrorLog = NewAVPlayerItemErrorLog
+// Deprecated: Use [NewAVPlayerItemErrorLog] instead.
+//
+//go:fix inline
+func NewPlayerItemErrorLog() AVPlayerItemErrorLog {
+	return NewAVPlayerItemErrorLog()
+}
 
 // Returns a serialized representation of the error log in the Extended Log
 // File Format.

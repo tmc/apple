@@ -231,8 +231,12 @@ func NewNSRunningApplication() NSRunningApplication {
 	return rv
 }
 
-// Deprecated: use NewNSRunningApplication instead.
-var NewRunningApplication = NewNSRunningApplication
+// Deprecated: Use [NewNSRunningApplication] instead.
+//
+//go:fix inline
+func NewRunningApplication() NSRunningApplication {
+	return NewNSRunningApplication()
+}
 
 // Returns the running application with the given process identifier, or nil
 // if no application has that pid.
@@ -254,8 +258,12 @@ func NewNSRunningApplicationWithProcessIdentifier(pid int32) NSRunningApplicatio
 	return NSRunningApplicationFromID(rv)
 }
 
-// Deprecated: use NewNSRunningApplicationWithProcessIdentifier instead.
-var NewRunningApplicationWithProcessIdentifier = NewNSRunningApplicationWithProcessIdentifier
+// Deprecated: Use [NewNSRunningApplicationWithProcessIdentifier] instead.
+//
+//go:fix inline
+func NewRunningApplicationWithProcessIdentifier(pid int32) NSRunningApplication {
+	return NewNSRunningApplicationWithProcessIdentifier(pid)
+}
 
 // Attempts to activate the application using the specified options.
 //

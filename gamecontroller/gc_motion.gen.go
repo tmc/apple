@@ -63,8 +63,7 @@ func (gc GCMotionClass) Alloc() GCMotion {
 //
 // # Receiving a Callback When Input Values Change
 //
-//   - [GCMotion.ValueChangedHandler]: The block that the profile calls when an element’s value changes.
-//   - [GCMotion.SetValueChangedHandler]
+//   - [GCMotion.SetValueChangedHandler]: The block that the profile calls when an element’s value changes.
 //
 // # Verifying Capabilities
 //
@@ -122,8 +121,7 @@ func GCMotionFromID(id objc.ID) GCMotion {
 //
 // # Receiving a Callback When Input Values Change
 //
-//   - [IGCMotion.ValueChangedHandler]: The block that the profile calls when an element’s value changes.
-//   - [IGCMotion.SetValueChangedHandler]
+//   - [IGCMotion.SetValueChangedHandler]: The block that the profile calls when an element’s value changes.
 //
 // # Verifying Capabilities
 //
@@ -170,7 +168,6 @@ type IGCMotion interface {
 	// Topic: Receiving a Callback When Input Values Change
 
 	// The block that the profile calls when an element’s value changes.
-	ValueChangedHandler() GCMotionHandler
 	SetValueChangedHandler(value GCMotionHandler)
 
 	// Topic: Verifying Capabilities
@@ -317,11 +314,6 @@ func (g GCMotion) Controller() IGCController {
 // changes, the profile only calls the block for the containing element.
 //
 // See: https://developer.apple.com/documentation/GameController/GCMotion/valueChangedHandler
-func (g GCMotion) ValueChangedHandler() GCMotionHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCMotion) SetValueChangedHandler(value GCMotionHandler) {
 	block, cleanup := NewGCMotionBlock(value)
 	defer cleanup()

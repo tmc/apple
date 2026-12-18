@@ -145,8 +145,12 @@ func NewNSTableViewRowAction() NSTableViewRowAction {
 	return rv
 }
 
-// Deprecated: use NewNSTableViewRowAction instead.
-var NewTableViewRowAction = NewNSTableViewRowAction
+// Deprecated: Use [NewNSTableViewRowAction] instead.
+//
+//go:fix inline
+func NewTableViewRowAction() NSTableViewRowAction {
+	return NewNSTableViewRowAction()
+}
 
 // Creates and returns a new table view row action object.
 //

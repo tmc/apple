@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -99,8 +100,12 @@ func NewAVAssetPlaybackAssistant() AVAssetPlaybackAssistant {
 	return rv
 }
 
-// Deprecated: use NewAVAssetPlaybackAssistant instead.
-var NewAssetPlaybackAssistant = NewAVAssetPlaybackAssistant
+// Deprecated: Use [NewAVAssetPlaybackAssistant] instead.
+//
+//go:fix inline
+func NewAssetPlaybackAssistant() AVAssetPlaybackAssistant {
+	return NewAVAssetPlaybackAssistant()
+}
 
 // Creates a playback assistant to inspect the specified asset.
 //
@@ -112,8 +117,12 @@ func NewAVAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssista
 	return AVAssetPlaybackAssistantFromID(rv)
 }
 
-// Deprecated: use NewAVAssetPlaybackAssistantWithAsset instead.
-var NewAssetPlaybackAssistantWithAsset = NewAVAssetPlaybackAssistantWithAsset
+// Deprecated: Use [NewAVAssetPlaybackAssistantWithAsset] instead.
+//
+//go:fix inline
+func NewAssetPlaybackAssistantWithAsset(asset IAVAsset) AVAssetPlaybackAssistant {
+	return NewAVAssetPlaybackAssistantWithAsset(asset)
+}
 
 // Loads playback configuration options for an asset.
 //
@@ -131,18 +140,17 @@ func (a AVAssetPlaybackAssistant) LoadPlaybackConfigurationOptionsWithCompletion
 // LoadPlaybackConfigurationOptions is a synchronous wrapper around [AVAssetPlaybackAssistant.LoadPlaybackConfigurationOptionsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAssetPlaybackAssistant) LoadPlaybackConfigurationOptions(ctx context.Context) ([]string, error) {
-	done := make(chan []string, 1)
+	done := objcresult.New(func(*[]string) {})
 	a.LoadPlaybackConfigurationOptionsWithCompletionHandler(func(val *[]string) {
 		var out []string
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }

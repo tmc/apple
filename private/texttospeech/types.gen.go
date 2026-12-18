@@ -4,12 +4,8 @@ package texttospeech
 
 // C struct types
 
-// OpaqueATAudioProcessingNode
-type OpaqueATAudioProcessingNode struct {
-}
-
-// OpaqueAudioQueue
-type OpaqueAudioQueue struct {
+// OpaqueExtAudioFile
+type OpaqueExtAudioFile struct {
 }
 
 // URegularExpression

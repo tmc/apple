@@ -4,7 +4,6 @@ package fskit
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
@@ -61,8 +60,7 @@ func (fc FSTaskClass) Alloc() FSTask {
 //
 // # Handling task cancellation
 //
-//   - [FSTask.CancellationHandler]: A handler called by FSKit upon canceling the task.
-//   - [FSTask.SetCancellationHandler]
+//   - [FSTask.SetCancellationHandler]: A handler called by FSKit upon canceling the task.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSTask
 type FSTask struct {
@@ -92,8 +90,7 @@ func FSTaskFromID(id objc.ID) FSTask {
 //
 // # Handling task cancellation
 //
-//   - [IFSTask.CancellationHandler]: A handler called by FSKit upon canceling the task.
-//   - [IFSTask.SetCancellationHandler]
+//   - [IFSTask.SetCancellationHandler]: A handler called by FSKit upon canceling the task.
 //
 // See: https://developer.apple.com/documentation/FSKit/FSTask
 type IFSTask interface {
@@ -112,7 +109,6 @@ type IFSTask interface {
 	// Topic: Handling task cancellation
 
 	// A handler called by FSKit upon canceling the task.
-	CancellationHandler() unsafe.Pointer
 	SetCancellationHandler(value NSErrorVoidHandler)
 }
 
@@ -205,11 +201,6 @@ func (t FSTask) DidCompleteWithError(error_ foundation.NSError) {
 // [DispatchGroup]: https://developer.apple.com/documentation/Dispatch/DispatchGroup
 // [dispatch_group_wait]: https://developer.apple.com/documentation/Dispatch/dispatch_group_wait
 // [wait()]: https://developer.apple.com/documentation/Dispatch/DispatchGroup/wait()
-func (t FSTask) CancellationHandler() NSErrorVoidHandler {
-	rv := objc.Send[objc.ID](t.ID, objc.Sel("cancellationHandler"))
-	_ = rv
-	return nil
-}
 func (t FSTask) SetCancellationHandler(value NSErrorVoidHandler) {
 	block, cleanup := NewNSErrorVoidBlock(value)
 	defer cleanup()

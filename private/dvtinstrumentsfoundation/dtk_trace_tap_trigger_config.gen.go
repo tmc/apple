@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -259,15 +260,18 @@ func (d DTKTraceTapTriggerConfig) AddAction(action int32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addAction:"), action)
 }
 func (d DTKTraceTapTriggerConfig) EnumerateActions(actions VoidHandler) {
-	_block0, _ := NewVoidBlock(actions)
+	_block0, _cleanup0 := NewVoidBlock(actions)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateActions:"), _block0)
 }
 func (d DTKTraceTapTriggerConfig) EnumeratePIDsInFilter(filter VoidHandler) {
-	_block0, _ := NewVoidBlock(filter)
+	_block0, _cleanup0 := NewVoidBlock(filter)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumeratePIDsInFilter:"), _block0)
 }
 func (d DTKTraceTapTriggerConfig) EnumerateThreadStatesToInclude(include VoidHandler) {
-	_block0, _ := NewVoidBlock(include)
+	_block0, _cleanup0 := NewVoidBlock(include)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateThreadStatesToInclude:"), _block0)
 }
 func (d DTKTraceTapTriggerConfig) IncludePID(pid int32) {
@@ -389,44 +393,32 @@ func (d DTKTraceTapTriggerConfig) Uuid() string {
 // EnumerateActionsSync is a synchronous wrapper around [DTKTraceTapTriggerConfig.EnumerateActions].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTKTraceTapTriggerConfig) EnumerateActionsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateActions(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumeratePIDsInFilterSync is a synchronous wrapper around [DTKTraceTapTriggerConfig.EnumeratePIDsInFilter].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTKTraceTapTriggerConfig) EnumeratePIDsInFilterSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumeratePIDsInFilter(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateThreadStatesToIncludeSync is a synchronous wrapper around [DTKTraceTapTriggerConfig.EnumerateThreadStatesToInclude].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTKTraceTapTriggerConfig) EnumerateThreadStatesToIncludeSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateThreadStatesToInclude(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

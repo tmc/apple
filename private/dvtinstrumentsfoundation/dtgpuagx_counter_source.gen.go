@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -143,11 +144,13 @@ func (d DTGPUAGXCounterSource) Resume() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("resume"))
 }
 func (d DTGPUAGXCounterSource) SampleAPS(aps VoidHandler) {
-	_block0, _ := NewVoidBlock(aps)
+	_block0, _cleanup0 := NewVoidBlock(aps)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleAPS:"), _block0)
 }
 func (d DTGPUAGXCounterSource) SampleCountersCallback(counters uint64, callback VoidHandler) {
-	_block1, _ := NewVoidBlock(callback)
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("sampleCounters:callback:"), counters, _block1)
 }
 func (d DTGPUAGXCounterSource) Stop() {
@@ -178,29 +181,21 @@ func (d DTGPUAGXCounterSource) SourceIndex() uint32 {
 // SampleAPSSync is a synchronous wrapper around [DTGPUAGXCounterSource.SampleAPS].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTGPUAGXCounterSource) SampleAPSSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SampleAPS(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SampleCountersCallbackSync is a synchronous wrapper around [DTGPUAGXCounterSource.SampleCountersCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTGPUAGXCounterSource) SampleCountersCallbackSync(ctx context.Context, counters uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SampleCountersCallback(counters, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

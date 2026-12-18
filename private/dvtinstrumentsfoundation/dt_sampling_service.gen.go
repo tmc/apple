@@ -62,17 +62,16 @@ func (dc DTSamplingServiceClass) Alloc() DTSamplingService {
 //   - [DTSamplingService.Hash]
 //   - [DTSamplingService.Superclass]
 type DTSamplingService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTSamplingServiceFromID constructs a [DTSamplingService] from an objc.ID.
 func DTSamplingServiceFromID(id objc.ID) DTSamplingService {
-	return DTSamplingService{objectivec.Object{ID: id}}
+	return DTSamplingService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTSamplingService embeds objectivec.Object because the parent type is
-// unavailable, but IDTSamplingService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTSamplingService implements IDTSamplingService.
+var _ IDTSamplingService = DTSamplingService{}
 
 // An interface definition for the [DTSamplingService] class.
 //

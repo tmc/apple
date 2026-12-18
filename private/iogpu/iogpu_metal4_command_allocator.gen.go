@@ -46,8 +46,7 @@ func (ic IOGPUMetal4CommandAllocatorClass) Alloc() IOGPUMetal4CommandAllocator {
 
 // # Methods
 //
-//   - [IOGPUMetal4CommandAllocator.GetCommandBufferStorageRetainReferences]
-//   - [IOGPUMetal4CommandAllocator.GetGeneration]
+//   - [IOGPUMetal4CommandAllocator.GetCommandBufferStorageRetainReferencesGeneration]
 //   - [IOGPUMetal4CommandAllocator.ReturnCommandBufferStorageCommandAllocatorGeneration]
 //   - [IOGPUMetal4CommandAllocator.SetCurrentCommandEncoder]
 //   - [IOGPUMetal4CommandAllocator.SetHwResourcePoolCount]
@@ -71,8 +70,7 @@ var _ IIOGPUMetal4CommandAllocator = IOGPUMetal4CommandAllocator{}
 //
 // # Methods
 //
-//   - [IIOGPUMetal4CommandAllocator.GetCommandBufferStorageRetainReferences]
-//   - [IIOGPUMetal4CommandAllocator.GetGeneration]
+//   - [IIOGPUMetal4CommandAllocator.GetCommandBufferStorageRetainReferencesGeneration]
 //   - [IIOGPUMetal4CommandAllocator.ReturnCommandBufferStorageCommandAllocatorGeneration]
 //   - [IIOGPUMetal4CommandAllocator.SetCurrentCommandEncoder]
 //   - [IIOGPUMetal4CommandAllocator.SetHwResourcePoolCount]
@@ -85,8 +83,7 @@ type IIOGPUMetal4CommandAllocator interface {
 
 	// Topic: Methods
 
-	GetCommandBufferStorageRetainReferences(storage uint64, references bool) *IOGPUMetalCommandBufferStorage
-	GetGeneration() uint32
+	GetCommandBufferStorageRetainReferencesGeneration(storage uint64, references bool, generation *uint32) *IOGPUMetalCommandBufferStorage
 	ReturnCommandBufferStorageCommandAllocatorGeneration(storage *IOGPUMetalCommandBufferStorage, generation uint32)
 	SetCurrentCommandEncoder(encoder objectivec.IObject)
 	SetHwResourcePoolCount(pool []objectivec.IObject, count uint32)
@@ -145,13 +142,9 @@ func NewIOGPUMetal4CommandAllocatorWithDeviceDescriptor(device objectivec.IObjec
 	return IOGPUMetal4CommandAllocatorFromID(rv)
 }
 
-func (i IOGPUMetal4CommandAllocator) GetCommandBufferStorageRetainReferences(storage uint64, references bool) *IOGPUMetalCommandBufferStorage {
-	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("getCommandBufferStorage:retainReferences:"), storage, references)
+func (i IOGPUMetal4CommandAllocator) GetCommandBufferStorageRetainReferencesGeneration(storage uint64, references bool, generation *uint32) *IOGPUMetalCommandBufferStorage {
+	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("getCommandBufferStorage:retainReferences:generation:"), storage, references, unsafe.Pointer(generation))
 	return (*IOGPUMetalCommandBufferStorage)(rv)
-}
-func (i IOGPUMetal4CommandAllocator) GetGeneration() uint32 {
-	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("getGeneration"))
-	return rv
 }
 func (i IOGPUMetal4CommandAllocator) ReturnCommandBufferStorageCommandAllocatorGeneration(storage *IOGPUMetalCommandBufferStorage, generation uint32) {
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("returnCommandBufferStorage:commandAllocatorGeneration:"), unsafe.Pointer(storage), generation)

@@ -147,8 +147,12 @@ func NewAVPlayerItemVideoOutput() AVPlayerItemVideoOutput {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemVideoOutput instead.
-var NewPlayerItemVideoOutput = NewAVPlayerItemVideoOutput
+// Deprecated: Use [NewAVPlayerItemVideoOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemVideoOutput() AVPlayerItemVideoOutput {
+	return NewAVPlayerItemVideoOutput()
+}
 
 // Creates a video output object initialized with the specified output
 // settings.
@@ -172,8 +176,12 @@ func NewAVPlayerItemVideoOutputWithOutputSettings(outputSettings foundation.INSD
 	return AVPlayerItemVideoOutputFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemVideoOutputWithOutputSettings instead.
-var NewPlayerItemVideoOutputWithOutputSettings = NewAVPlayerItemVideoOutputWithOutputSettings
+// Deprecated: Use [NewAVPlayerItemVideoOutputWithOutputSettings] instead.
+//
+//go:fix inline
+func NewPlayerItemVideoOutputWithOutputSettings(outputSettings foundation.INSDictionary) AVPlayerItemVideoOutput {
+	return NewAVPlayerItemVideoOutputWithOutputSettings(outputSettings)
+}
 
 // Creates a video output object using the specified pixel buffer attributes.
 //
@@ -192,8 +200,12 @@ func NewAVPlayerItemVideoOutputWithPixelBufferAttributes(pixelBufferAttributes f
 	return AVPlayerItemVideoOutputFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemVideoOutputWithPixelBufferAttributes instead.
-var NewPlayerItemVideoOutputWithPixelBufferAttributes = NewAVPlayerItemVideoOutputWithPixelBufferAttributes
+// Deprecated: Use [NewAVPlayerItemVideoOutputWithPixelBufferAttributes] instead.
+//
+//go:fix inline
+func NewPlayerItemVideoOutputWithPixelBufferAttributes(pixelBufferAttributes foundation.INSDictionary) AVPlayerItemVideoOutput {
+	return NewAVPlayerItemVideoOutputWithPixelBufferAttributes(pixelBufferAttributes)
+}
 
 // Creates a video output object initialized with the specified output
 // settings.

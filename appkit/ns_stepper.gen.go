@@ -153,8 +153,12 @@ func NewNSStepper() NSStepper {
 	return rv
 }
 
-// Deprecated: use NewNSStepper instead.
-var NewStepper = NewNSStepper
+// Deprecated: Use [NewNSStepper] instead.
+//
+//go:fix inline
+func NewStepper() NSStepper {
+	return NewNSStepper()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -165,8 +169,12 @@ func NewNSStepperWithCoder(coder foundation.INSCoder) NSStepper {
 	return NSStepperFromID(rv)
 }
 
-// Deprecated: use NewNSStepperWithCoder instead.
-var NewStepperWithCoder = NewNSStepperWithCoder
+// Deprecated: Use [NewNSStepperWithCoder] instead.
+//
+//go:fix inline
+func NewStepperWithCoder(coder foundation.INSCoder) NSStepper {
+	return NewNSStepperWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -194,8 +202,12 @@ func NewNSStepperWithFrame(frameRect corefoundation.CGRect) NSStepper {
 	return NSStepperFromID(rv)
 }
 
-// Deprecated: use NewNSStepperWithFrame instead.
-var NewStepperWithFrame = NewNSStepperWithFrame
+// Deprecated: Use [NewNSStepperWithFrame] instead.
+//
+//go:fix inline
+func NewStepperWithFrame(frameRect corefoundation.CGRect) NSStepper {
+	return NewNSStepperWithFrame(frameRect)
+}
 
 // The stepper’s maximum value.
 //

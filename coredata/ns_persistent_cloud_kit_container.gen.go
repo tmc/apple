@@ -319,7 +319,6 @@ func (p NSPersistentCloudKitContainer) InitializeCloudKitSchemaWithOptionsError(
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("initializeCloudKitSchemaWithOptions:error:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

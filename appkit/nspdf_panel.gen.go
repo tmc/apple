@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -139,8 +140,12 @@ func NewNSPDFPanel() NSPDFPanel {
 	return rv
 }
 
-// Deprecated: use NewNSPDFPanel instead.
-var NewPDFPanel = NewNSPDFPanel
+// Deprecated: Use [NewNSPDFPanel] instead.
+//
+//go:fix inline
+func NewPDFPanel() NSPDFPanel {
+	return NewNSPDFPanel()
+}
 
 // Presents a document-modal PDF panel.
 //
@@ -235,14 +240,17 @@ func (p NSPDFPanel) SetDefaultFileName(value string) {
 // BeginSheetWithPDFInfoModalForWindow is a synchronous wrapper around [NSPDFPanel.BeginSheetWithPDFInfoModalForWindowCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NSPDFPanel) BeginSheetWithPDFInfoModalForWindow(ctx context.Context, pdfInfo INSPDFInfo, docWindow INSWindow) (int, error) {
-	done := make(chan int, 1)
-	p.BeginSheetWithPDFInfoModalForWindowCompletionHandler(pdfInfo, docWindow, func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	p.BeginSheetWithPDFInfoModalForWindowCompletionHandler(pdfInfo, docWindow, func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }

@@ -234,8 +234,12 @@ func NewNSPredicateEditorRowTemplate() NSPredicateEditorRowTemplate {
 	return rv
 }
 
-// Deprecated: use NewNSPredicateEditorRowTemplate instead.
-var NewPredicateEditorRowTemplate = NewNSPredicateEditorRowTemplate
+// Deprecated: Use [NewNSPredicateEditorRowTemplate] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplate() NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplate()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPredicateEditorRowTemplate/init(coder:)
 func NewNSPredicateEditorRowTemplateWithCoder(coder foundation.INSCoder) NSPredicateEditorRowTemplate {
@@ -244,8 +248,12 @@ func NewNSPredicateEditorRowTemplateWithCoder(coder foundation.INSCoder) NSPredi
 	return NSPredicateEditorRowTemplateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateEditorRowTemplateWithCoder instead.
-var NewPredicateEditorRowTemplateWithCoder = NewNSPredicateEditorRowTemplateWithCoder
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithCoder] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithCoder(coder foundation.INSCoder) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithCoder(coder)
+}
 
 // Initializes and returns a row template suitable for displaying compound
 // predicates.
@@ -272,8 +280,12 @@ func NewNSPredicateEditorRowTemplateWithCompoundTypes(compoundTypes []foundation
 	return NSPredicateEditorRowTemplateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateEditorRowTemplateWithCompoundTypes instead.
-var NewPredicateEditorRowTemplateWithCompoundTypes = NewNSPredicateEditorRowTemplateWithCompoundTypes
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithCompoundTypes] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithCompoundTypes(compoundTypes []foundation.NSNumber) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithCompoundTypes(compoundTypes)
+}
 
 // Initializes and returns a “pop-up-pop-up-view”–style row template.
 //
@@ -326,8 +338,12 @@ func NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeT
 	return NSPredicateEditorRowTemplateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions instead.
-var NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions = NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(leftExpressions []foundation.NSExpression, attributeType coredata.NSAttributeType, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionAttributeTypeModifierOperatorsOptions(leftExpressions, attributeType, modifier, operators, options)
+}
 
 // Initializes and returns a “pop-up-pop-up-pop-up”–style row template.
 //
@@ -368,8 +384,12 @@ func NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierO
 	return NSPredicateEditorRowTemplateFromID(rv)
 }
 
-// Deprecated: use NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions instead.
-var NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions = NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions
+// Deprecated: Use [NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions] instead.
+//
+//go:fix inline
+func NewPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions(leftExpressions []foundation.NSExpression, rightExpressions []foundation.NSExpression, modifier foundation.NSComparisonPredicateModifier, operators []foundation.NSNumber, options uint) NSPredicateEditorRowTemplate {
+	return NewNSPredicateEditorRowTemplateWithLeftExpressionsRightExpressionsModifierOperatorsOptions(leftExpressions, rightExpressions, modifier, operators, options)
+}
 
 // Initializes and returns a “pop-up-pop-up-pop-up”–style row template.
 //

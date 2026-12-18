@@ -310,7 +310,7 @@ func TryCMIOObjectAddPropertyListenerBlock(objectID CMIOObjectID, address *CMIOO
 		listener(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _cMIOObjectAddPropertyListenerBlock(objectID, address, uintptr(dispatchQueue.Handle()), _block0), nil
 }
 
@@ -549,7 +549,7 @@ func TryCMIOObjectRemovePropertyListenerBlock(objectID CMIOObjectID, address *CM
 		listener(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _cMIOObjectRemovePropertyListenerBlock(objectID, address, uintptr(dispatchQueue.Handle()), _block0), nil
 }
 

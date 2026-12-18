@@ -247,8 +247,12 @@ func NewNSDatePicker() NSDatePicker {
 	return rv
 }
 
-// Deprecated: use NewNSDatePicker instead.
-var NewDatePicker = NewNSDatePicker
+// Deprecated: Use [NewNSDatePicker] instead.
+//
+//go:fix inline
+func NewDatePicker() NSDatePicker {
+	return NewNSDatePicker()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -259,8 +263,12 @@ func NewNSDatePickerWithCoder(coder foundation.INSCoder) NSDatePicker {
 	return NSDatePickerFromID(rv)
 }
 
-// Deprecated: use NewNSDatePickerWithCoder instead.
-var NewDatePickerWithCoder = NewNSDatePickerWithCoder
+// Deprecated: Use [NewNSDatePickerWithCoder] instead.
+//
+//go:fix inline
+func NewDatePickerWithCoder(coder foundation.INSCoder) NSDatePicker {
+	return NewNSDatePickerWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -288,8 +296,12 @@ func NewNSDatePickerWithFrame(frameRect corefoundation.CGRect) NSDatePicker {
 	return NSDatePickerFromID(rv)
 }
 
-// Deprecated: use NewNSDatePickerWithFrame instead.
-var NewDatePickerWithFrame = NewNSDatePickerWithFrame
+// Deprecated: Use [NewNSDatePickerWithFrame] instead.
+//
+//go:fix inline
+func NewDatePickerWithFrame(frameRect corefoundation.CGRect) NSDatePicker {
+	return NewNSDatePickerWithFrame(frameRect)
+}
 
 // A Boolean value that indicates whether the date picker draws a bezeled
 // border.

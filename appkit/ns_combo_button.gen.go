@@ -146,8 +146,12 @@ func NewNSComboButton() NSComboButton {
 	return rv
 }
 
-// Deprecated: use NewNSComboButton instead.
-var NewComboButton = NewNSComboButton
+// Deprecated: Use [NewNSComboButton] instead.
+//
+//go:fix inline
+func NewComboButton() NSComboButton {
+	return NewNSComboButton()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -158,8 +162,12 @@ func NewNSComboButtonWithCoder(coder foundation.INSCoder) NSComboButton {
 	return NSComboButtonFromID(rv)
 }
 
-// Deprecated: use NewNSComboButtonWithCoder instead.
-var NewComboButtonWithCoder = NewNSComboButtonWithCoder
+// Deprecated: Use [NewNSComboButtonWithCoder] instead.
+//
+//go:fix inline
+func NewComboButtonWithCoder(coder foundation.INSCoder) NSComboButton {
+	return NewNSComboButtonWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -187,8 +195,12 @@ func NewNSComboButtonWithFrame(frameRect corefoundation.CGRect) NSComboButton {
 	return NSComboButtonFromID(rv)
 }
 
-// Deprecated: use NewNSComboButtonWithFrame instead.
-var NewComboButtonWithFrame = NewNSComboButtonWithFrame
+// Deprecated: Use [NewNSComboButtonWithFrame] instead.
+//
+//go:fix inline
+func NewComboButtonWithFrame(frameRect corefoundation.CGRect) NSComboButton {
+	return NewNSComboButtonWithFrame(frameRect)
+}
 
 // Creates a combo button that displays an image.
 //
@@ -215,8 +227,12 @@ func NewNSComboButtonWithImageMenuTargetAction(image INSImage, menu INSMenu, tar
 	return NSComboButtonFromID(rv)
 }
 
-// Deprecated: use NewNSComboButtonWithImageMenuTargetAction instead.
-var NewComboButtonWithImageMenuTargetAction = NewNSComboButtonWithImageMenuTargetAction
+// Deprecated: Use [NewNSComboButtonWithImageMenuTargetAction] instead.
+//
+//go:fix inline
+func NewComboButtonWithImageMenuTargetAction(image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+	return NewNSComboButtonWithImageMenuTargetAction(image, menu, target, action)
+}
 
 // Creates a combo button that displays both a title and image.
 //
@@ -242,8 +258,12 @@ func NewNSComboButtonWithTitleImageMenuTargetAction(title string, image INSImage
 	return NSComboButtonFromID(rv)
 }
 
-// Deprecated: use NewNSComboButtonWithTitleImageMenuTargetAction instead.
-var NewComboButtonWithTitleImageMenuTargetAction = NewNSComboButtonWithTitleImageMenuTargetAction
+// Deprecated: Use [NewNSComboButtonWithTitleImageMenuTargetAction] instead.
+//
+//go:fix inline
+func NewComboButtonWithTitleImageMenuTargetAction(title string, image INSImage, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+	return NewNSComboButtonWithTitleImageMenuTargetAction(title, image, menu, target, action)
+}
 
 // Creates a combo button that displays a title.
 //
@@ -271,8 +291,12 @@ func NewNSComboButtonWithTitleMenuTargetAction(title string, menu INSMenu, targe
 	return NSComboButtonFromID(rv)
 }
 
-// Deprecated: use NewNSComboButtonWithTitleMenuTargetAction instead.
-var NewComboButtonWithTitleMenuTargetAction = NewNSComboButtonWithTitleMenuTargetAction
+// Deprecated: Use [NewNSComboButtonWithTitleMenuTargetAction] instead.
+//
+//go:fix inline
+func NewComboButtonWithTitleMenuTargetAction(title string, menu INSMenu, target objectivec.IObject, action objc.SEL) NSComboButton {
+	return NewNSComboButtonWithTitleMenuTargetAction(title, menu, target, action)
+}
 
 // The appearance setting that determines how the button presents its menu .
 //

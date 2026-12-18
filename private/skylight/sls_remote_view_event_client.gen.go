@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -142,8 +143,10 @@ func NewSLSRemoteViewEventClientWithConfig(config objectivec.IObject) SLSRemoteV
 }
 
 func (s SLSRemoteViewEventClient) ActivateWithHandlerInvalidationHandler(handler VoidHandler, handler2 VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
-	_block1, _ := NewVoidBlock(handler2)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(handler2)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("activateWithHandler:invalidationHandler:"), _block0, _block1)
 }
 func (s SLSRemoteViewEventClient) DeferringEnvironmentFromEvent(event *CGEvent) objectivec.IObject {
@@ -158,11 +161,13 @@ func (s SLSRemoteViewEventClient) Invalidate() {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("invalidate"))
 }
 func (s SLSRemoteViewEventClient) SendEventToHostFullDispatchReply(host objectivec.IObject, dispatch objectivec.IObject, reply VoidHandler) {
-	_block2, _ := NewVoidBlock(reply)
+	_block2, _cleanup2 := NewVoidBlock(reply)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("sendEventToHost:fullDispatch:reply:"), host, dispatch, _block2)
 }
 func (s SLSRemoteViewEventClient) ServicePassEventUpstreamToHostFullDispatchReply(host *CGEvent, dispatch bool, reply VoidHandler) {
-	_block2, _ := NewVoidBlock(reply)
+	_block2, _cleanup2 := NewVoidBlock(reply)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("servicePassEventUpstreamToHost:fullDispatch:reply:"), host, dispatch, _block2)
 }
 func (s SLSRemoteViewEventClient) SetDeferringTokenAndEnvironmentInEvent(token objectivec.IObject, environment objectivec.IObject, event *CGEvent) {
@@ -209,44 +214,32 @@ func (s SLSRemoteViewEventClient) Superclass() objc.Class {
 // ActivateWithHandlerInvalidationHandlerSync is a synchronous wrapper around [SLSRemoteViewEventClient.ActivateWithHandlerInvalidationHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSRemoteViewEventClient) ActivateWithHandlerInvalidationHandlerSync(ctx context.Context, handler VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.ActivateWithHandlerInvalidationHandler(handler, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SendEventToHostFullDispatchReplySync is a synchronous wrapper around [SLSRemoteViewEventClient.SendEventToHostFullDispatchReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSRemoteViewEventClient) SendEventToHostFullDispatchReplySync(ctx context.Context, host objectivec.IObject, dispatch objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SendEventToHostFullDispatchReply(host, dispatch, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ServicePassEventUpstreamToHostFullDispatchReplySync is a synchronous wrapper around [SLSRemoteViewEventClient.ServicePassEventUpstreamToHostFullDispatchReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSRemoteViewEventClient) ServicePassEventUpstreamToHostFullDispatchReplySync(ctx context.Context, host *CGEvent, dispatch bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.ServicePassEventUpstreamToHostFullDispatchReply(host, dispatch, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -164,8 +164,12 @@ func NewNSTextTab() NSTextTab {
 	return rv
 }
 
-// Deprecated: use NewNSTextTab instead.
-var NewTextTab = NewNSTextTab
+// Deprecated: Use [NewNSTextTab] instead.
+//
+//go:fix inline
+func NewTextTab() NSTextTab {
+	return NewNSTextTab()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextTab/init(coder:)
 func NewNSTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
@@ -174,8 +178,12 @@ func NewNSTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
 	return NSTextTabFromID(rv)
 }
 
-// Deprecated: use NewNSTextTabWithCoder instead.
-var NewTextTabWithCoder = NewNSTextTabWithCoder
+// Deprecated: Use [NewNSTextTabWithCoder] instead.
+//
+//go:fix inline
+func NewTextTabWithCoder(coder foundation.INSCoder) NSTextTab {
+	return NewNSTextTabWithCoder(coder)
+}
 
 // Initializes a text tab with the specified text alignment, location, and
 // options.
@@ -205,8 +213,12 @@ func NewNSTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc
 	return NSTextTabFromID(rv)
 }
 
-// Deprecated: use NewNSTextTabWithTextAlignmentLocationOptions instead.
-var NewTextTabWithTextAlignmentLocationOptions = NewNSTextTabWithTextAlignmentLocationOptions
+// Deprecated: Use [NewNSTextTabWithTextAlignmentLocationOptions] instead.
+//
+//go:fix inline
+func NewTextTabWithTextAlignmentLocationOptions(alignment NSTextAlignment, loc float64, options foundation.INSDictionary) NSTextTab {
+	return NewNSTextTabWithTextAlignmentLocationOptions(alignment, loc, options)
+}
 
 // Initializes a newly allocated text tab with the specified alignment and
 // location.
@@ -226,8 +238,12 @@ func NewNSTextTabWithTypeLocation(type_ NSTextTabType, loc float64) NSTextTab {
 	return NSTextTabFromID(rv)
 }
 
-// Deprecated: use NewNSTextTabWithTypeLocation instead.
-var NewTextTabWithTypeLocation = NewNSTextTabWithTypeLocation
+// Deprecated: Use [NewNSTextTabWithTypeLocation] instead.
+//
+//go:fix inline
+func NewTextTabWithTypeLocation(type_ NSTextTabType, loc float64) NSTextTab {
+	return NewNSTextTabWithTypeLocation(type_, loc)
+}
 
 // Initializes a text tab with the specified text alignment, location, and
 // options.

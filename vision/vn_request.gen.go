@@ -3,7 +3,6 @@
 package vision
 
 import (
-	"context"
 	"sync"
 	"unsafe"
 
@@ -268,7 +267,6 @@ func (r VNRequest) SupportedComputeStageDevicesAndReturnError() (foundation.INSD
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](r.ID, objc.Sel("supportedComputeStageDevicesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -370,23 +368,4 @@ func (_VNRequestClass VNRequestClass) DefaultRevision() uint {
 func (_VNRequestClass VNRequestClass) SupportedRevisions() foundation.NSIndexSet {
 	rv := objc.Send[objc.ID](objc.ID(_VNRequestClass.class), objc.Sel("supportedRevisions"))
 	return foundation.NSIndexSetFromID(objc.ID(rv))
-}
-
-// InitSync is a synchronous wrapper around [VNRequest.InitWithCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (r VNRequest) InitSync(ctx context.Context) (*VNRequest, error) {
-	type result struct {
-		val *VNRequest
-		err error
-	}
-	done := make(chan result, 1)
-	r.InitWithCompletionHandler(func(val *VNRequest, err error) {
-		done <- result{val, err}
-	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

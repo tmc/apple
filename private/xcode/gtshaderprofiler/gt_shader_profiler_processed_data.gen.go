@@ -130,12 +130,20 @@ func NewGTShaderProfilerProcessedData() GTShaderProfilerProcessedData {
 
 func NewGTShaderProfilerProcessedDataWithCoder(coder objectivec.IObject) GTShaderProfilerProcessedData {
 	instance := getGTShaderProfilerProcessedDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerProcessedData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTShaderProfilerProcessedDataFromID(rv)
 }
 
 func NewGTShaderProfilerProcessedDataWithMioData(data objectivec.IObject) GTShaderProfilerProcessedData {
 	instance := getGTShaderProfilerProcessedDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMioData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerProcessedData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMioData:"), data)
 	return GTShaderProfilerProcessedDataFromID(rv)
 }
@@ -144,7 +152,6 @@ func (g GTShaderProfilerProcessedData) ArchiveToURLError(url foundation.NSURL) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("archiveToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -169,7 +176,6 @@ func (_GTShaderProfilerProcessedDataClass GTShaderProfilerProcessedDataClass) Da
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTShaderProfilerProcessedDataClass.class), objc.Sel("dataFromData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -179,7 +185,6 @@ func (_GTShaderProfilerProcessedDataClass GTShaderProfilerProcessedDataClass) Da
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTShaderProfilerProcessedDataClass.class), objc.Sel("dataFromURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

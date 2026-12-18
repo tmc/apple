@@ -253,8 +253,12 @@ func NewNSSplitView() NSSplitView {
 	return rv
 }
 
-// Deprecated: use NewNSSplitView instead.
-var NewSplitView = NewNSSplitView
+// Deprecated: Use [NewNSSplitView] instead.
+//
+//go:fix inline
+func NewSplitView() NSSplitView {
+	return NewNSSplitView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -271,8 +275,12 @@ func NewNSSplitViewWithCoder(coder foundation.INSCoder) NSSplitView {
 	return NSSplitViewFromID(rv)
 }
 
-// Deprecated: use NewNSSplitViewWithCoder instead.
-var NewSplitViewWithCoder = NewNSSplitViewWithCoder
+// Deprecated: Use [NewNSSplitViewWithCoder] instead.
+//
+//go:fix inline
+func NewSplitViewWithCoder(coder foundation.INSCoder) NSSplitView {
+	return NewNSSplitViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -296,8 +304,12 @@ func NewNSSplitViewWithFrame(frameRect corefoundation.CGRect) NSSplitView {
 	return NSSplitViewFromID(rv)
 }
 
-// Deprecated: use NewNSSplitViewWithFrame instead.
-var NewSplitViewWithFrame = NewNSSplitViewWithFrame
+// Deprecated: Use [NewNSSplitViewWithFrame] instead.
+//
+//go:fix inline
+func NewSplitViewWithFrame(frameRect corefoundation.CGRect) NSSplitView {
+	return NewNSSplitViewWithFrame(frameRect)
+}
 
 // Adds a view as an arranged split pane.
 //

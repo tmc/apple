@@ -281,8 +281,12 @@ func NewAVPlayerInterstitialEvent() AVPlayerInterstitialEvent {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerInterstitialEvent instead.
-var NewPlayerInterstitialEvent = NewAVPlayerInterstitialEvent
+// Deprecated: Use [NewAVPlayerInterstitialEvent] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEvent() AVPlayerInterstitialEvent {
+	return NewAVPlayerInterstitialEvent()
+}
 
 // Creates an interstitial event for the specified date.
 //
@@ -300,8 +304,12 @@ func NewAVPlayerInterstitialEventWithPrimaryItemDate(primaryItem IAVPlayerItem, 
 	return AVPlayerInterstitialEventFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerInterstitialEventWithPrimaryItemDate instead.
-var NewPlayerInterstitialEventWithPrimaryItemDate = NewAVPlayerInterstitialEventWithPrimaryItemDate
+// Deprecated: Use [NewAVPlayerInterstitialEventWithPrimaryItemDate] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventWithPrimaryItemDate(primaryItem IAVPlayerItem, date foundation.NSDate) AVPlayerInterstitialEvent {
+	return NewAVPlayerInterstitialEventWithPrimaryItemDate(primaryItem, date)
+}
 
 // Creates an interstitial event for the specified time.
 //
@@ -319,8 +327,12 @@ func NewAVPlayerInterstitialEventWithPrimaryItemTime(primaryItem IAVPlayerItem, 
 	return AVPlayerInterstitialEventFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerInterstitialEventWithPrimaryItemTime instead.
-var NewPlayerInterstitialEventWithPrimaryItemTime = NewAVPlayerInterstitialEventWithPrimaryItemTime
+// Deprecated: Use [NewAVPlayerInterstitialEventWithPrimaryItemTime] instead.
+//
+//go:fix inline
+func NewPlayerInterstitialEventWithPrimaryItemTime(primaryItem IAVPlayerItem, time coremedia.CMTime) AVPlayerInterstitialEvent {
+	return NewAVPlayerInterstitialEventWithPrimaryItemTime(primaryItem, time)
+}
 
 // An identifier for the event.
 //

@@ -5,6 +5,7 @@ package foundation
 import (
 	"math"
 	"math/bits"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
@@ -18,7 +19,8 @@ func cfBridgingRelease(X corefoundation.CFTypeRef) objectivec.Object {
 }
 
 func cfBridgingRetain(X objectivec.Object) corefoundation.CFTypeRef {
-	return corefoundation.CFTypeRef(X.ID)
+	id := X.ID
+	return *(*corefoundation.CFTypeRef)(unsafe.Pointer(&id))
 }
 
 func nsMakeCollectable(cf corefoundation.CFTypeRef) objectivec.Object {

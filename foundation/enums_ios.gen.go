@@ -39,5 +39,3 @@ func (e NSURLSessionMultipathServiceType) String() string {
 
 // See: https://developer.apple.com/documentation/Foundation/NSItemProvider/PreferredPresentationStyle-swift.enum
 type UIPreferredPresentationStyle int
-
-const ()

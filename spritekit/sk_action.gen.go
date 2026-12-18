@@ -99,8 +99,8 @@ type ISKAction interface {
 	// Topic: Controlling Action Timing
 
 	// The duration required to complete an action.
-	Duration() foundation.NSTimeInterval
-	SetDuration(value foundation.NSTimeInterval)
+	Duration() foundation.TimeInterval
+	SetDuration(value foundation.TimeInterval)
 	// A setting that controls the speed curve of an animation.
 	TimingMode() SKActionTimingMode
 	SetTimingMode(value SKActionTimingMode)
@@ -133,8 +133,12 @@ func NewSKAction() SKAction {
 	return rv
 }
 
-// Deprecated: use NewSKAction instead.
-var NewAction = NewSKAction
+// Deprecated: Use [NewSKAction] instead.
+//
+//go:fix inline
+func NewAction() SKAction {
+	return NewSKAction()
+}
 
 func (a SKAction) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)
@@ -150,11 +154,11 @@ func (a SKAction) EncodeWithCoder(coder foundation.INSCoder) {
 // executes.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKAction/duration
-func (a SKAction) Duration() foundation.NSTimeInterval {
+func (a SKAction) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a SKAction) SetDuration(value foundation.NSTimeInterval) {
+func (a SKAction) SetDuration(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setDuration:"), value)
 }
 

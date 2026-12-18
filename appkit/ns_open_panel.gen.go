@@ -175,8 +175,12 @@ func NewNSOpenPanel() NSOpenPanel {
 	return rv
 }
 
-// Deprecated: use NewNSOpenPanel instead.
-var NewOpenPanel = NewNSOpenPanel
+// Deprecated: Use [NewNSOpenPanel] instead.
+//
+//go:fix inline
+func NewOpenPanel() NSOpenPanel {
+	return NewNSOpenPanel()
+}
 
 // Creates a titled window that contains the specified content view
 // controller.
@@ -208,8 +212,12 @@ func NewNSOpenPanelWindowWithContentViewController(contentViewController INSView
 	return NSOpenPanelFromID(rv)
 }
 
-// Deprecated: use NewNSOpenPanelWindowWithContentViewController instead.
-var NewOpenPanelWindowWithContentViewController = NewNSOpenPanelWindowWithContentViewController
+// Deprecated: Use [NewNSOpenPanelWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewOpenPanelWindowWithContentViewController(contentViewController INSViewController) NSOpenPanel {
+	return NewNSOpenPanelWindowWithContentViewController(contentViewController)
+}
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -222,8 +230,12 @@ func NewNSOpenPanelWithCoder(coder foundation.INSCoder) NSOpenPanel {
 	return NSOpenPanelFromID(rv)
 }
 
-// Deprecated: use NewNSOpenPanelWithCoder instead.
-var NewOpenPanelWithCoder = NewNSOpenPanelWithCoder
+// Deprecated: Use [NewNSOpenPanelWithCoder] instead.
+//
+//go:fix inline
+func NewOpenPanelWithCoder(coder foundation.INSCoder) NSOpenPanel {
+	return NewNSOpenPanelWithCoder(coder)
+}
 
 // Initializes the window with the specified values.
 //
@@ -273,8 +285,12 @@ func NewNSOpenPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundati
 	return NSOpenPanelFromID(rv)
 }
 
-// Deprecated: use NewNSOpenPanelWithContentRectStyleMaskBackingDefer instead.
-var NewOpenPanelWithContentRectStyleMaskBackingDefer = NewNSOpenPanelWithContentRectStyleMaskBackingDefer
+// Deprecated: Use [NewNSOpenPanelWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewOpenPanelWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSOpenPanel {
+	return NewNSOpenPanelWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
+}
 
 // Initializes an allocated window with the specified values.
 //
@@ -327,8 +343,12 @@ func NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefo
 	return NSOpenPanelFromID(rv)
 }
 
-// Deprecated: use NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen instead.
-var NewOpenPanelWithContentRectStyleMaskBackingDeferScreen = NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen
+// Deprecated: Use [NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewOpenPanelWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSOpenPanel {
+	return NewNSOpenPanelWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
+}
 
 // Creates a new Open panel and initializes it with a default configuration.
 //

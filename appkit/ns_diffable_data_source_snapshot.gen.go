@@ -292,8 +292,12 @@ func NewNSDiffableDataSourceSnapshot() NSDiffableDataSourceSnapshot {
 	return rv
 }
 
-// Deprecated: use NewNSDiffableDataSourceSnapshot instead.
-var NewDiffableDataSourceSnapshot = NewNSDiffableDataSourceSnapshot
+// Deprecated: Use [NewNSDiffableDataSourceSnapshot] instead.
+//
+//go:fix inline
+func NewDiffableDataSourceSnapshot() NSDiffableDataSourceSnapshot {
+	return NewNSDiffableDataSourceSnapshot()
+}
 
 // Adds the sections with the specified identifiers to the snapshot.
 //

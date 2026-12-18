@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -166,6 +167,10 @@ func NewDvtVMUDuplicatesAnalyzer() DvtVMUDuplicatesAnalyzer {
 
 func NewDvtVMUDuplicatesAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUDuplicatesAnalyzer {
 	instance := getDvtVMUDuplicatesAnalyzerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDuplicatesAnalyzer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUDuplicatesAnalyzerFromID(rv)
 }
@@ -189,27 +194,32 @@ func (d DvtVMUDuplicatesAnalyzer) CanAnalysisSummaryWithGraphOrScanner() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_analysisSummaryWithGraphOrScanner:"))
 }
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findStringDupsByStack:stackLogReader:block:"), stack, reader, _block2)
 	return rv
 }
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderFieldBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findStringDupsByStack:stackLogReader:fieldBlock:"), stack, reader, _block2)
 	return rv
 }
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:block:"), graph, symbolicator, reader, _block3)
 	return rv
 }
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:fieldBlock:"), graph, symbolicator, reader, _block3)
 	return rv
 }
 func (d DvtVMUDuplicatesAnalyzer) SummaryWithGraphBlock(graph objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("summaryWithGraph:block:"), graph, _block1)
 }
 
@@ -280,74 +290,54 @@ func (d DvtVMUDuplicatesAnalyzer) SetStringsOnly(value bool) {
 // FindStringDupsByStackStackLogReaderBlockSync is a synchronous wrapper around [DvtVMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderBlockSync(ctx context.Context, stack objectivec.IObject, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.FindStringDupsByStackStackLogReaderBlock(stack, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FindStringDupsByStackStackLogReaderFieldBlockSync is a synchronous wrapper around [DvtVMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderFieldBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderFieldBlockSync(ctx context.Context, stack objectivec.IObject, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.FindStringDupsByStackStackLogReaderFieldBlock(stack, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FindStringDupsInGraphSymbolicatorStackLogReaderBlockSync is a synchronous wrapper around [DvtVMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderBlockSync(ctx context.Context, graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph, symbolicator, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlockSync is a synchronous wrapper around [DvtVMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlockSync(ctx context.Context, graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph, symbolicator, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SummaryWithGraphBlockSync is a synchronous wrapper around [DvtVMUDuplicatesAnalyzer.SummaryWithGraphBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDuplicatesAnalyzer) SummaryWithGraphBlockSync(ctx context.Context, graph objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SummaryWithGraphBlock(graph, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

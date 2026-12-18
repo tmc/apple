@@ -10,6 +10,7 @@ import (
 	"github.com/tmc/apple/corevideo"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -184,8 +185,12 @@ func NewAVSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
 	return rv
 }
 
-// Deprecated: use NewAVSampleBufferVideoRenderer instead.
-var NewSampleBufferVideoRenderer = NewAVSampleBufferVideoRenderer
+// Deprecated: Use [NewAVSampleBufferVideoRenderer] instead.
+//
+//go:fix inline
+func NewSampleBufferVideoRenderer() AVSampleBufferVideoRenderer {
+	return NewAVSampleBufferVideoRenderer()
+}
 
 // Tells the video renderer to discard pending enqueued sample buffers.
 //
@@ -420,44 +425,35 @@ func (s AVSampleBufferVideoRenderer) RecommendedPixelBufferAttributes() foundati
 // FlushWithRemovalOfDisplayedImage is a synchronous wrapper around [AVSampleBufferVideoRenderer.FlushWithRemovalOfDisplayedImageCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSampleBufferVideoRenderer) FlushWithRemovalOfDisplayedImage(ctx context.Context, removeDisplayedImage bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.FlushWithRemovalOfDisplayedImageCompletionHandler(removeDisplayedImage, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // LoadVideoPerformanceMetrics is a synchronous wrapper around [AVSampleBufferVideoRenderer.LoadVideoPerformanceMetricsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSampleBufferVideoRenderer) LoadVideoPerformanceMetrics(ctx context.Context) (*AVVideoPerformanceMetrics, error) {
-	done := make(chan *AVVideoPerformanceMetrics, 1)
-	s.LoadVideoPerformanceMetricsWithCompletionHandler(func(val *AVVideoPerformanceMetrics) {
-		done <- val
+	done := objcresult.New(func(val *AVVideoPerformanceMetrics) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	s.LoadVideoPerformanceMetricsWithCompletionHandler(func(val *AVVideoPerformanceMetrics) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
 
 // RequestMediaDataWhenReadyOnQueueUsingBlockSync is a synchronous wrapper around [AVSampleBufferVideoRenderer.RequestMediaDataWhenReadyOnQueueUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSampleBufferVideoRenderer) RequestMediaDataWhenReadyOnQueueUsingBlockSync(ctx context.Context, queue dispatch.Queue) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.RequestMediaDataWhenReadyOnQueueUsingBlock(queue, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

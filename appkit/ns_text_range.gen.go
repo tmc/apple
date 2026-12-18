@@ -177,8 +177,12 @@ func NewNSTextRange() NSTextRange {
 	return rv
 }
 
-// Deprecated: use NewNSTextRange instead.
-var NewTextRange = NewNSTextRange
+// Deprecated: Use [NewNSTextRange] instead.
+//
+//go:fix inline
+func NewTextRange() NSTextRange {
+	return NewNSTextRange()
+}
 
 // Creates a new text range at the location you specify.
 //
@@ -191,8 +195,12 @@ func NewNSTextRangeWithLocation(location NSTextLocation) NSTextRange {
 	return NSTextRangeFromID(rv)
 }
 
-// Deprecated: use NewNSTextRangeWithLocation instead.
-var NewTextRangeWithLocation = NewNSTextRangeWithLocation
+// Deprecated: Use [NewNSTextRangeWithLocation] instead.
+//
+//go:fix inline
+func NewTextRangeWithLocation(location NSTextLocation) NSTextRange {
+	return NewNSTextRangeWithLocation(location)
+}
 
 // Creates a new text range with the starting and ending locations you
 // specify.
@@ -208,8 +216,12 @@ func NewNSTextRangeWithLocationEndLocation(location NSTextLocation, endLocation 
 	return NSTextRangeFromID(rv)
 }
 
-// Deprecated: use NewNSTextRangeWithLocationEndLocation instead.
-var NewTextRangeWithLocationEndLocation = NewNSTextRangeWithLocationEndLocation
+// Deprecated: Use [NewNSTextRangeWithLocationEndLocation] instead.
+//
+//go:fix inline
+func NewTextRangeWithLocationEndLocation(location NSTextLocation, endLocation NSTextLocation) NSTextRange {
+	return NewNSTextRangeWithLocationEndLocation(location, endLocation)
+}
 
 // Creates a new text range at the location you specify.
 //

@@ -68,6 +68,8 @@ func (dc DvtVMUProcessDescriptionClass) Alloc() DvtVMUProcessDescription {
 //   - [DvtVMUProcessDescription.DateAndVersionDescription]
 //   - [DvtVMUProcessDescription.DisplayName]
 //   - [DvtVMUProcessDescription.ExecutablePath]
+//   - [DvtVMUProcessDescription.HasRootsPresent]
+//   - [DvtVMUProcessDescription.SetHasRootsPresent]
 //   - [DvtVMUProcessDescription.IdleExitStatus]
 //   - [DvtVMUProcessDescription.Is64Bit]
 //   - [DvtVMUProcessDescription.IsTranslated]
@@ -85,9 +87,9 @@ func (dc DvtVMUProcessDescriptionClass) Alloc() DvtVMUProcessDescription {
 //   - [DvtVMUProcessDescription.ProcessVersion]
 //   - [DvtVMUProcessDescription.ProcessVersionDictionary]
 //   - [DvtVMUProcessDescription.SetCrashReporterInfo]
-//   - [DvtVMUProcessDescription.TargetUsesExtraPointerBits]
 //   - [DvtVMUProcessDescription.Task]
 //   - [DvtVMUProcessDescription.TaskIsCorpse]
+//   - [DvtVMUProcessDescription.UsesMTE]
 //   - [DvtVMUProcessDescription.ValueForEnvVar]
 //   - [DvtVMUProcessDescription.InitFromCorpseOrCore]
 //   - [DvtVMUProcessDescription.InitFromLiveProcess]
@@ -139,6 +141,8 @@ var _ IDvtVMUProcessDescription = DvtVMUProcessDescription{}
 //   - [IDvtVMUProcessDescription.DateAndVersionDescription]
 //   - [IDvtVMUProcessDescription.DisplayName]
 //   - [IDvtVMUProcessDescription.ExecutablePath]
+//   - [IDvtVMUProcessDescription.HasRootsPresent]
+//   - [IDvtVMUProcessDescription.SetHasRootsPresent]
 //   - [IDvtVMUProcessDescription.IdleExitStatus]
 //   - [IDvtVMUProcessDescription.Is64Bit]
 //   - [IDvtVMUProcessDescription.IsTranslated]
@@ -156,9 +160,9 @@ var _ IDvtVMUProcessDescription = DvtVMUProcessDescription{}
 //   - [IDvtVMUProcessDescription.ProcessVersion]
 //   - [IDvtVMUProcessDescription.ProcessVersionDictionary]
 //   - [IDvtVMUProcessDescription.SetCrashReporterInfo]
-//   - [IDvtVMUProcessDescription.TargetUsesExtraPointerBits]
 //   - [IDvtVMUProcessDescription.Task]
 //   - [IDvtVMUProcessDescription.TaskIsCorpse]
+//   - [IDvtVMUProcessDescription.UsesMTE]
 //   - [IDvtVMUProcessDescription.ValueForEnvVar]
 //   - [IDvtVMUProcessDescription.InitFromCorpseOrCore]
 //   - [IDvtVMUProcessDescription.InitFromLiveProcess]
@@ -194,6 +198,8 @@ type IDvtVMUProcessDescription interface {
 	DateAndVersionDescription() objectivec.IObject
 	DisplayName() objectivec.IObject
 	ExecutablePath() objectivec.IObject
+	HasRootsPresent() bool
+	SetHasRootsPresent(value bool)
 	IdleExitStatus() uint32
 	Is64Bit() bool
 	IsTranslated() bool
@@ -211,9 +217,9 @@ type IDvtVMUProcessDescription interface {
 	ProcessVersion() objectivec.IObject
 	ProcessVersionDictionary() objectivec.IObject
 	SetCrashReporterInfo()
-	TargetUsesExtraPointerBits(bits uint32) bool
 	Task() uint32
 	TaskIsCorpse() bool
+	UsesMTE() bool
 	ValueForEnvVar(var_ objectivec.IObject) objectivec.IObject
 	InitFromCorpseOrCore() bool
 	InitFromLiveProcess()
@@ -243,18 +249,30 @@ func NewDvtVMUProcessDescription() DvtVMUProcessDescription {
 
 func NewDvtVMUProcessDescriptionWithPidOrTask(pid int32, task uint32) DvtVMUProcessDescription {
 	instance := getDvtVMUProcessDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPid:orTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUProcessDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPid:orTask:"), pid, task)
 	return DvtVMUProcessDescriptionFromID(rv)
 }
 
 func NewDvtVMUProcessDescriptionWithTaskGetBinariesList(task uint32, list bool) DvtVMUProcessDescription {
 	instance := getDvtVMUProcessDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:getBinariesList:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUProcessDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:getBinariesList:"), task, list)
 	return DvtVMUProcessDescriptionFromID(rv)
 }
 
 func NewDvtVMUProcessDescriptionWithVMUTaskMemoryCacheGetBinariesList(cache objectivec.IObject, list bool) DvtVMUProcessDescription {
 	instance := getDvtVMUProcessDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTaskMemoryCache:getBinariesList:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUProcessDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTaskMemoryCache:getBinariesList:"), cache, list)
 	return DvtVMUProcessDescriptionFromID(rv)
 }
@@ -576,16 +594,16 @@ func (d DvtVMUProcessDescription) ProcessVersionDictionary() objectivec.IObject 
 func (d DvtVMUProcessDescription) SetCrashReporterInfo() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCrashReporterInfo"))
 }
-func (d DvtVMUProcessDescription) TargetUsesExtraPointerBits(bits uint32) bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("targetUsesExtraPointerBits:"), bits)
-	return rv
-}
 func (d DvtVMUProcessDescription) Task() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("task"))
 	return rv
 }
 func (d DvtVMUProcessDescription) TaskIsCorpse() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("taskIsCorpse"))
+	return rv
+}
+func (d DvtVMUProcessDescription) UsesMTE() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("usesMTE"))
 	return rv
 }
 func (d DvtVMUProcessDescription) ValueForEnvVar(var_ objectivec.IObject) objectivec.IObject {
@@ -629,6 +647,13 @@ func (_DvtVMUProcessDescriptionClass DvtVMUProcessDescriptionClass) Symbolicator
 	return CSTypeRef(rv)
 }
 
+func (d DvtVMUProcessDescription) HasRootsPresent() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasRootsPresent"))
+	return rv
+}
+func (d DvtVMUProcessDescription) SetHasRootsPresent(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHasRootsPresent:"), value)
+}
 func (d DvtVMUProcessDescription) IdleExitStatus() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("idleExitStatus"))
 	return rv

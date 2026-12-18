@@ -47,9 +47,13 @@ func (sc SLSWindowManagerDragContextClass) Alloc() SLSWindowManagerDragContext {
 //
 //   - [SLSWindowManagerDragContext.AccessibilityState]
 //   - [SLSWindowManagerDragContext.SetAccessibilityState]
+//   - [SLSWindowManagerDragContext.CommitTime]
+//   - [SLSWindowManagerDragContext.SetCommitTime]
 //   - [SLSWindowManagerDragContext.DefaultWindowOrigin]
 //   - [SLSWindowManagerDragContext.DragOffset]
 //   - [SLSWindowManagerDragContext.SetDragOffset]
+//   - [SLSWindowManagerDragContext.IsMouseDrag]
+//   - [SLSWindowManagerDragContext.SetIsMouseDrag]
 //   - [SLSWindowManagerDragContext.MouseLocation]
 //   - [SLSWindowManagerDragContext.SetMouseLocation]
 //   - [SLSWindowManagerDragContext.ProposedWindowOrigin]
@@ -76,9 +80,13 @@ var _ ISLSWindowManagerDragContext = SLSWindowManagerDragContext{}
 //
 //   - [ISLSWindowManagerDragContext.AccessibilityState]
 //   - [ISLSWindowManagerDragContext.SetAccessibilityState]
+//   - [ISLSWindowManagerDragContext.CommitTime]
+//   - [ISLSWindowManagerDragContext.SetCommitTime]
 //   - [ISLSWindowManagerDragContext.DefaultWindowOrigin]
 //   - [ISLSWindowManagerDragContext.DragOffset]
 //   - [ISLSWindowManagerDragContext.SetDragOffset]
+//   - [ISLSWindowManagerDragContext.IsMouseDrag]
+//   - [ISLSWindowManagerDragContext.SetIsMouseDrag]
 //   - [ISLSWindowManagerDragContext.MouseLocation]
 //   - [ISLSWindowManagerDragContext.SetMouseLocation]
 //   - [ISLSWindowManagerDragContext.ProposedWindowOrigin]
@@ -94,9 +102,13 @@ type ISLSWindowManagerDragContext interface {
 
 	AccessibilityState() uint64
 	SetAccessibilityState(value uint64)
+	CommitTime() float64
+	SetCommitTime(value float64)
 	DefaultWindowOrigin() corefoundation.CGPoint
 	DragOffset() corefoundation.CGPoint
 	SetDragOffset(value corefoundation.CGPoint)
+	IsMouseDrag() bool
+	SetIsMouseDrag(value bool)
 	MouseLocation() corefoundation.CGPoint
 	SetMouseLocation(value corefoundation.CGPoint)
 	ProposedWindowOrigin() corefoundation.CGPoint
@@ -133,6 +145,13 @@ func (s SLSWindowManagerDragContext) AccessibilityState() uint64 {
 func (s SLSWindowManagerDragContext) SetAccessibilityState(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setAccessibilityState:"), value)
 }
+func (s SLSWindowManagerDragContext) CommitTime() float64 {
+	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("commitTime"))
+	return rv
+}
+func (s SLSWindowManagerDragContext) SetCommitTime(value float64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCommitTime:"), value)
+}
 func (s SLSWindowManagerDragContext) DefaultWindowOrigin() corefoundation.CGPoint {
 	rv := objc.SendIfResponds[corefoundation.CGPoint](s.ID, objc.Sel("defaultWindowOrigin"))
 	return corefoundation.CGPoint(rv)
@@ -143,6 +162,13 @@ func (s SLSWindowManagerDragContext) DragOffset() corefoundation.CGPoint {
 }
 func (s SLSWindowManagerDragContext) SetDragOffset(value corefoundation.CGPoint) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDragOffset:"), value)
+}
+func (s SLSWindowManagerDragContext) IsMouseDrag() bool {
+	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isMouseDrag"))
+	return rv
+}
+func (s SLSWindowManagerDragContext) SetIsMouseDrag(value bool) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setIsMouseDrag:"), value)
 }
 func (s SLSWindowManagerDragContext) MouseLocation() corefoundation.CGPoint {
 	rv := objc.SendIfResponds[corefoundation.CGPoint](s.ID, objc.Sel("mouseLocation"))

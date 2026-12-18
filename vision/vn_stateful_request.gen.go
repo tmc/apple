@@ -3,7 +3,6 @@
 package vision
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/coremedia"
@@ -221,23 +220,4 @@ func (s VNStatefulRequest) MinimumLatencyFrameCount() int {
 func (s VNStatefulRequest) FrameAnalysisSpacing() coremedia.CMTime {
 	rv := objc.Send[coremedia.CMTime](s.ID, objc.Sel("frameAnalysisSpacing"))
 	return coremedia.CMTime(rv)
-}
-
-// InitWithFrameAnalysisSpacing is a synchronous wrapper around [VNStatefulRequest.InitWithFrameAnalysisSpacingCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s VNStatefulRequest) InitWithFrameAnalysisSpacing(ctx context.Context, frameAnalysisSpacing coremedia.CMTime) (*VNRequest, error) {
-	type result struct {
-		val *VNRequest
-		err error
-	}
-	done := make(chan result, 1)
-	s.InitWithFrameAnalysisSpacingCompletionHandler(frameAnalysisSpacing, func(val *VNRequest, err error) {
-		done <- result{val, err}
-	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

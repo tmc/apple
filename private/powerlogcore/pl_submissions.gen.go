@@ -97,6 +97,7 @@ func (pc PLSubmissionsClass) Alloc() PLSubmissions {
 //   - [PLSubmissions.SetRequest]
 //   - [PLSubmissions.SendSubmissionIssueSignature]
 //   - [PLSubmissions.SetupDRTasking]
+//   - [PLSubmissions.ShouldNotifyTaskingReceivedAndCompletedForConfig]
 //   - [PLSubmissions.StopDRTasking]
 //   - [PLSubmissions.StopWatchdogForSubmissionActivity]
 //   - [PLSubmissions.StorageOperator]
@@ -109,6 +110,7 @@ func (pc PLSubmissionsClass) Alloc() PLSubmissions {
 //   - [PLSubmissions.SubmitWithTaskingConfig]
 //   - [PLSubmissions.TaskingBlobDRExists]
 //   - [PLSubmissions.TaskingBlobExists]
+//   - [PLSubmissions.TaskingBlobHasTrialsConfiguration]
 //   - [PLSubmissions.TaskingBlobLegacyExists]
 //   - [PLSubmissions.TaskingCleanup]
 //   - [PLSubmissions.TaskingModeSafeguard]
@@ -190,6 +192,7 @@ var _ IPLSubmissions = PLSubmissions{}
 //   - [IPLSubmissions.SetRequest]
 //   - [IPLSubmissions.SendSubmissionIssueSignature]
 //   - [IPLSubmissions.SetupDRTasking]
+//   - [IPLSubmissions.ShouldNotifyTaskingReceivedAndCompletedForConfig]
 //   - [IPLSubmissions.StopDRTasking]
 //   - [IPLSubmissions.StopWatchdogForSubmissionActivity]
 //   - [IPLSubmissions.StorageOperator]
@@ -202,6 +205,7 @@ var _ IPLSubmissions = PLSubmissions{}
 //   - [IPLSubmissions.SubmitWithTaskingConfig]
 //   - [IPLSubmissions.TaskingBlobDRExists]
 //   - [IPLSubmissions.TaskingBlobExists]
+//   - [IPLSubmissions.TaskingBlobHasTrialsConfiguration]
 //   - [IPLSubmissions.TaskingBlobLegacyExists]
 //   - [IPLSubmissions.TaskingCleanup]
 //   - [IPLSubmissions.TaskingModeSafeguard]
@@ -272,6 +276,7 @@ type IPLSubmissions interface {
 	SetRequest(value string)
 	SendSubmissionIssueSignature(signature objectivec.IObject)
 	SetupDRTasking()
+	ShouldNotifyTaskingReceivedAndCompletedForConfig(config objectivec.IObject) bool
 	StopDRTasking()
 	StopWatchdogForSubmissionActivity(activity objectivec.IObject)
 	StorageOperator() IPLStorageOperator
@@ -284,6 +289,7 @@ type IPLSubmissions interface {
 	SubmitWithTaskingConfig(config objectivec.IObject)
 	TaskingBlobDRExists() bool
 	TaskingBlobExists() bool
+	TaskingBlobHasTrialsConfiguration() bool
 	TaskingBlobLegacyExists() bool
 	TaskingCleanup()
 	TaskingModeSafeguard()
@@ -445,6 +451,10 @@ func (p PLSubmissions) SendSubmissionIssueSignature(signature objectivec.IObject
 func (p PLSubmissions) SetupDRTasking() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setupDRTasking"))
 }
+func (p PLSubmissions) ShouldNotifyTaskingReceivedAndCompletedForConfig(config objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("shouldNotifyTaskingReceivedAndCompletedForConfig:"), config)
+	return rv
+}
 func (p PLSubmissions) StopDRTasking() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopDRTasking"))
 }
@@ -470,6 +480,10 @@ func (p PLSubmissions) TaskingBlobDRExists() bool {
 }
 func (p PLSubmissions) TaskingBlobExists() bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("taskingBlobExists"))
+	return rv
+}
+func (p PLSubmissions) TaskingBlobHasTrialsConfiguration() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("taskingBlobHasTrialsConfiguration"))
 	return rv
 }
 func (p PLSubmissions) TaskingBlobLegacyExists() bool {

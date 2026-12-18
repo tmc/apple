@@ -109,7 +109,6 @@ func NewSerializedDiskImageGraphWithBaseImageURLNewPstackURLTagError(url foundat
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:newPstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -127,7 +126,6 @@ func NewSerializedDiskImageGraphWithBaseImageURLPstackURLTagError(url foundation
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:pstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -145,7 +143,6 @@ func NewSerializedDiskImageGraphWithBaseImageURLTagError(url foundation.NSURL, t
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -163,7 +160,6 @@ func NewSerializedDiskImageGraphWithGraphDBError(db objectivec.IObject) (Seriali
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:error:"), db, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -181,7 +177,6 @@ func NewSerializedDiskImageGraphWithGraphDBPstackURLError(db objectivec.IObject,
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:pstackURL:error:"), db, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -199,7 +194,6 @@ func NewSerializedDiskImageGraphWithGraphDBWorkDirError(db objectivec.IObject, d
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:workDir:error:"), db, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -217,7 +211,6 @@ func NewSerializedDiskImageGraphWithPluginNamePluginParamsPstackURLTagError(name
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginParams:pstackURL:tag:error:"), name, params, url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -235,7 +228,6 @@ func NewSerializedDiskImageGraphWithPluginNamePluginParamsTagError(name objectiv
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginParams:tag:error:"), name, params, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -253,7 +245,6 @@ func NewSerializedDiskImageGraphWithPstackURLError(url foundation.NSURL) (Serial
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPstackURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -266,7 +257,6 @@ func (s SerializedDiskImageGraph) InitWithBaseImageURLPstackURLTagError(url foun
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithBaseImageURL:pstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SerializedDiskImageGraphFromID(rv), nil
@@ -276,7 +266,6 @@ func (s SerializedDiskImageGraph) InitWithGraphDBPstackURLError(db objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithGraphDB:pstackURL:error:"), db, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SerializedDiskImageGraphFromID(rv), nil
@@ -286,7 +275,6 @@ func (s SerializedDiskImageGraph) InitWithPluginNamePluginParamsPstackURLTagErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithPluginName:pluginParams:pstackURL:tag:error:"), name, params, url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SerializedDiskImageGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SerializedDiskImageGraphFromID(rv), nil

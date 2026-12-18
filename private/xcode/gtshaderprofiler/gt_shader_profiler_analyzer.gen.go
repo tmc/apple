@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -113,6 +114,10 @@ func NewGTShaderProfilerAnalyzer() GTShaderProfilerAnalyzer {
 
 func NewGTShaderProfilerAnalyzerWithToolchainBinaryGpu(toolchain objectivec.IObject, binary objectivec.IObject, gpu uint32) GTShaderProfilerAnalyzer {
 	instance := getGTShaderProfilerAnalyzerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithToolchain:binary:gpu:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerAnalyzer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithToolchain:binary:gpu:"), toolchain, binary, gpu)
 	return GTShaderProfilerAnalyzerFromID(rv)
 }
@@ -121,7 +126,6 @@ func (g GTShaderProfilerAnalyzer) _executeTaskArgumentsEnvironmentStandardOutput
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_executeTask:arguments:environment:standardOutput:workingDirectory:description:error:"), task, arguments, environment, unsafe.Pointer(output), directory, description, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -163,15 +167,18 @@ func (g GTShaderProfilerAnalyzer) CanGenerateMCAOutputSync() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_generateMCAOutputSync:"))
 }
 func (g GTShaderProfilerAnalyzer) GenerateFullMCAReport(mCAReport VoidHandler) {
-	_block0, _ := NewVoidBlock(mCAReport)
+	_block0, _cleanup0 := NewVoidBlock(mCAReport)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("generateFullMCAReport:"), _block0)
 }
 func (g GTShaderProfilerAnalyzer) GenerateMCAOutputCallback(mCAOutput bool, callback VoidHandler) {
-	_block1, _ := NewVoidBlock(callback)
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("generateMCAOutput:callback:"), mCAOutput, _block1)
 }
 func (g GTShaderProfilerAnalyzer) GenerateRegisterPressureView(view VoidHandler) {
-	_block0, _ := NewVoidBlock(view)
+	_block0, _cleanup0 := NewVoidBlock(view)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("generateRegisterPressureView:"), _block0)
 }
 func (g GTShaderProfilerAnalyzer) InitWithToolchainBinaryGpu(toolchain objectivec.IObject, binary objectivec.IObject, gpu uint32) GTShaderProfilerAnalyzer {
@@ -187,44 +194,32 @@ func (g GTShaderProfilerAnalyzer) Binary() unsafe.Pointer {
 // GenerateFullMCAReportSync is a synchronous wrapper around [GTShaderProfilerAnalyzer.GenerateFullMCAReport].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTShaderProfilerAnalyzer) GenerateFullMCAReportSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.GenerateFullMCAReport(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // GenerateMCAOutputCallbackSync is a synchronous wrapper around [GTShaderProfilerAnalyzer.GenerateMCAOutputCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTShaderProfilerAnalyzer) GenerateMCAOutputCallbackSync(ctx context.Context, mCAOutput bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.GenerateMCAOutputCallback(mCAOutput, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // GenerateRegisterPressureViewSync is a synchronous wrapper around [GTShaderProfilerAnalyzer.GenerateRegisterPressureView].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTShaderProfilerAnalyzer) GenerateRegisterPressureViewSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.GenerateRegisterPressureView(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

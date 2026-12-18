@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -263,9 +264,12 @@ func NewDvtVMUDirectedGraph() DvtVMUDirectedGraph {
 func NewDvtVMUDirectedGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDirectedGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithArchived:version:options:diskLogs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUDirectedGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -276,12 +280,20 @@ func NewDvtVMUDirectedGraphWithArchivedVersionOptionsDiskLogsError(archived obje
 
 func NewDvtVMUDirectedGraphWithNodes(nodes uint32) DvtVMUDirectedGraph {
 	instance := getDvtVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNodes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDirectedGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodes:"), nodes)
 	return DvtVMUDirectedGraphFromID(rv)
 }
 
 func NewDvtVMUDirectedGraphWithPlistRepresentation(representation objectivec.IObject) DvtVMUDirectedGraph {
 	instance := getDvtVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDirectedGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:"), representation)
 	return DvtVMUDirectedGraphFromID(rv)
 }
@@ -289,9 +301,12 @@ func NewDvtVMUDirectedGraphWithPlistRepresentation(representation objectivec.IOb
 func NewDvtVMUDirectedGraphWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUDirectedGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDirectedGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPlistRepresentation:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUDirectedGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -319,8 +334,10 @@ func (d DvtVMUDirectedGraph) CanAdjustAdjacencyMap() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_adjustAdjacencyMap"))
 }
 func (d DvtVMUDirectedGraph) _bfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
-	_block3, _ := NewVoidBlock(block2)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
+	_block3, _cleanup3 := NewVoidBlock(block2)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_bfsCore:colors:visitBlock:examineBlock:"), core, unsafe.Pointer(unsafe.StringData(colors+"\x00")), _block2, _block3)
 }
 
@@ -339,8 +356,10 @@ func (d DvtVMUDirectedGraph) CanBfsCoreColorsVisitBlockExamineBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_bfsCore:colors:visitBlock:examineBlock:"))
 }
 func (d DvtVMUDirectedGraph) _dfsCoreColorsVisitBlockExamineBlock(core uint32, colors string, block VoidHandler, block2 VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
-	_block3, _ := NewVoidBlock(block2)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
+	_block3, _cleanup3 := NewVoidBlock(block2)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_dfsCore:colors:visitBlock:examineBlock:"), core, unsafe.Pointer(unsafe.StringData(colors+"\x00")), _block2, _block3)
 }
 
@@ -395,7 +414,8 @@ func (d DvtVMUDirectedGraph) CanFaultDeadNodeMap() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_faultDeadNodeMap"))
 }
 func (d DvtVMUDirectedGraph) _internalAccessRawEdgesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:"), _block0)
 }
 
@@ -414,7 +434,8 @@ func (d DvtVMUDirectedGraph) CanInternalAccessRawEdgesWithBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_internalAccessRawEdgesWithBlock:"))
 }
 func (d DvtVMUDirectedGraph) _internalEnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:"), node, _block1)
 	return rv
 }
@@ -433,7 +454,8 @@ func (d DvtVMUDirectedGraph) CanInternalEnumerateEdgesOfNodeWithBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_internalEnumerateEdgesOfNode:withBlock:"))
 }
 func (d DvtVMUDirectedGraph) _removeEdges(edges VoidHandler) {
-	_block0, _ := NewVoidBlock(edges)
+	_block0, _cleanup0 := NewVoidBlock(edges)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_removeEdges:"), _block0)
 }
 
@@ -506,7 +528,8 @@ func (d DvtVMUDirectedGraph) CanReorderEdgesNaturally() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_reorderEdgesNaturally"))
 }
 func (d DvtVMUDirectedGraph) _searchMainLoopAction(loop uint32, action VoidHandler) {
-	_block1, _ := NewVoidBlock(action)
+	_block1, _cleanup1 := NewVoidBlock(action)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_searchMainLoop:action:"), loop, _block1)
 }
 
@@ -540,8 +563,10 @@ func (d DvtVMUDirectedGraph) ArchiveDictionaryRepresentationOptions(representati
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("archiveDictionaryRepresentation:options:"), representation, options)
 }
 func (d DvtVMUDirectedGraph) BreadthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block VoidHandler, block2 VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	_block2, _ := NewVoidBlock(block2)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewVoidBlock(block2)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("breadthFirstSearch:nodeVisitBlock:edgeVisitBlock:"), search, _block1, _block2)
 }
 func (d DvtVMUDirectedGraph) DeadNodeMap() unsafe.Pointer {
@@ -552,7 +577,6 @@ func (d DvtVMUDirectedGraph) DecapsulateIPSheaderInDataError(data objectivec.IOb
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("decapsulateIPSheaderInData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -562,7 +586,6 @@ func (d DvtVMUDirectedGraph) DecapsulatePlistDataError(data objectivec.IObject) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("decapsulatePlistData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -573,27 +596,33 @@ func (d DvtVMUDirectedGraph) DecapsulateSupplementalDataForTag(data objectivec.I
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUDirectedGraph) DepthFirstSearchNodeVisitBlockEdgeVisitBlock(search uint32, block VoidHandler, block2 VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
-	_block2, _ := NewVoidBlock(block2)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewVoidBlock(block2)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("depthFirstSearch:nodeVisitBlock:edgeVisitBlock:"), search, _block1, _block2)
 }
 func (d DvtVMUDirectedGraph) EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, _block1)
 	return rv
 }
 func (d DvtVMUDirectedGraph) EnumerateEdgesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateEdgesWithBlock:"), _block0)
 	return rv
 }
 func (d DvtVMUDirectedGraph) EnumerateMembersOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateMembersOfGroupNode:withBlock:"), node, _block1)
 	return rv
 }
 func (d DvtVMUDirectedGraph) EnumerateNodesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
 	return rv
 }
@@ -631,7 +660,8 @@ func (d DvtVMUDirectedGraph) RenormalizedGraph() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUDirectedGraph) ReverseEnumerateNodesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("reverseEnumerateNodesWithBlock:"), _block0)
 	return rv
 }
@@ -649,18 +679,19 @@ func (d DvtVMUDirectedGraph) UngroupNode(node uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("ungroupNode:"), node)
 }
 func (d DvtVMUDirectedGraph) WithEdgeMarkingMap(map_ VoidHandler) {
-	_block0, _ := NewVoidBlock(map_)
+	_block0, _cleanup0 := NewVoidBlock(map_)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("withEdgeMarkingMap:"), _block0)
 }
 func (d DvtVMUDirectedGraph) WithNodeMarkingMap(map_ VoidHandler) {
-	_block0, _ := NewVoidBlock(map_)
+	_block0, _cleanup0 := NewVoidBlock(map_)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("withNodeMarkingMap:"), _block0)
 }
 func (d DvtVMUDirectedGraph) InitWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUDirectedGraph, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUDirectedGraph), foundation.NSErrorFrom(errorPtr)
 	}
 	return DvtVMUDirectedGraphFromID(rv), nil
@@ -678,7 +709,6 @@ func (d DvtVMUDirectedGraph) InitWithPlistRepresentationError(representation obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUDirectedGraph), foundation.NSErrorFrom(errorPtr)
 	}
 	return DvtVMUDirectedGraphFromID(rv), nil
@@ -779,14 +809,14 @@ func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) DirectedGraphWithDataE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("directedGraphWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (_DvtVMUDirectedGraphClass DvtVMUDirectedGraphClass) EncapsulateDataToWithSupplementalDataTagErrorDataGeneratorBlock(data objectivec.IObject, to objectivec.IObject, tag string, error_ *objc.ID, block VoidHandler) bool {
-	_block4, _ := NewVoidBlock(block)
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[bool](objc.ID(_DvtVMUDirectedGraphClass.class), objc.Sel("encapsulateData:to:withSupplementalDataTag:error:dataGeneratorBlock:"), data, to, unsafe.Pointer(unsafe.StringData(tag+"\x00")), error_, _block4)
 	return rv
 }
@@ -833,239 +863,175 @@ func (d DvtVMUDirectedGraph) PointerSize() uint32 {
 // _bfsCoreColorsVisitBlockExamineBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._bfsCoreColorsVisitBlockExamineBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) _bfsCoreColorsVisitBlockExamineBlockSync(ctx context.Context, core uint32, colors string, block VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._bfsCoreColorsVisitBlockExamineBlock(core, colors, block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _dfsCoreColorsVisitBlockExamineBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._dfsCoreColorsVisitBlockExamineBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) _dfsCoreColorsVisitBlockExamineBlockSync(ctx context.Context, core uint32, colors string, block VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._dfsCoreColorsVisitBlockExamineBlock(core, colors, block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _internalAccessRawEdgesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._internalAccessRawEdgesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) _internalAccessRawEdgesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._internalAccessRawEdgesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _internalEnumerateEdgesOfNodeWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph._internalEnumerateEdgesOfNodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) _internalEnumerateEdgesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._internalEnumerateEdgesOfNodeWithBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _removeEdgesSync is a synchronous wrapper around [DvtVMUDirectedGraph._removeEdges].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) _removeEdgesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._removeEdges(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _searchMainLoopActionSync is a synchronous wrapper around [DvtVMUDirectedGraph._searchMainLoopAction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) _searchMainLoopActionSync(ctx context.Context, loop uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._searchMainLoopAction(loop, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // BreadthFirstSearchNodeVisitBlockEdgeVisitBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) BreadthFirstSearchNodeVisitBlockEdgeVisitBlockSync(ctx context.Context, search uint32, block VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.BreadthFirstSearchNodeVisitBlockEdgeVisitBlock(search, block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // DepthFirstSearchNodeVisitBlockEdgeVisitBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.DepthFirstSearchNodeVisitBlockEdgeVisitBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) DepthFirstSearchNodeVisitBlockEdgeVisitBlockSync(ctx context.Context, search uint32, block VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.DepthFirstSearchNodeVisitBlockEdgeVisitBlock(search, block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEdgesOfNodeWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateEdgesOfNodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) EnumerateEdgesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateEdgesOfNodeWithBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEdgesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateEdgesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) EnumerateEdgesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateEdgesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateMembersOfGroupNodeWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateMembersOfGroupNodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) EnumerateMembersOfGroupNodeWithBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateMembersOfGroupNodeWithBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateNodesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EnumerateNodesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) EnumerateNodesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateNodesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ReverseEnumerateNodesWithBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.ReverseEnumerateNodesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) ReverseEnumerateNodesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.ReverseEnumerateNodesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WithEdgeMarkingMapSync is a synchronous wrapper around [DvtVMUDirectedGraph.WithEdgeMarkingMap].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) WithEdgeMarkingMapSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.WithEdgeMarkingMap(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WithNodeMarkingMapSync is a synchronous wrapper around [DvtVMUDirectedGraph.WithNodeMarkingMap].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDirectedGraph) WithNodeMarkingMapSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.WithNodeMarkingMap(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EncapsulateDataToWithSupplementalDataTagErrorDataGeneratorBlockSync is a synchronous wrapper around [DvtVMUDirectedGraph.EncapsulateDataToWithSupplementalDataTagErrorDataGeneratorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (dc DvtVMUDirectedGraphClass) EncapsulateDataToWithSupplementalDataTagErrorDataGeneratorBlockSync(ctx context.Context, data objectivec.IObject, to objectivec.IObject, tag string, error_ *objc.ID) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	dc.EncapsulateDataToWithSupplementalDataTagErrorDataGeneratorBlock(data, to, tag, error_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

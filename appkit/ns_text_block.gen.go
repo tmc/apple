@@ -230,8 +230,12 @@ func NewNSTextBlock() NSTextBlock {
 	return rv
 }
 
-// Deprecated: use NewNSTextBlock instead.
-var NewTextBlock = NewNSTextBlock
+// Deprecated: Use [NewNSTextBlock] instead.
+//
+//go:fix inline
+func NewTextBlock() NSTextBlock {
+	return NewNSTextBlock()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextBlock/init(coder:)
 func NewNSTextBlockWithCoder(coder foundation.INSCoder) NSTextBlock {
@@ -240,8 +244,12 @@ func NewNSTextBlockWithCoder(coder foundation.INSCoder) NSTextBlock {
 	return NSTextBlockFromID(rv)
 }
 
-// Deprecated: use NewNSTextBlockWithCoder instead.
-var NewTextBlockWithCoder = NewNSTextBlockWithCoder
+// Deprecated: Use [NewNSTextBlockWithCoder] instead.
+//
+//go:fix inline
+func NewTextBlockWithCoder(coder foundation.INSCoder) NSTextBlock {
+	return NewNSTextBlockWithCoder(coder)
+}
 
 // Sets a dimension of the text block.
 //

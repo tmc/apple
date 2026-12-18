@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -141,11 +142,13 @@ func (v VMUHeapAndVMAggregator) AnalyzeMemgraph() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("analyzeMemgraph"))
 }
 func (v VMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
 func (v VMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (v VMUHeapAndVMAggregator) InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) VMUHeapAndVMAggregator {
@@ -165,29 +168,21 @@ func (v VMUHeapAndVMAggregator) HeapZoneAggregates() foundation.INSArray {
 // EnumerateBinaryCountDataSortedByWithBlockSync is a synchronous wrapper around [VMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateBinaryCountDataSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateHeapAndVMSortedByWithBlockSync is a synchronous wrapper around [VMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateHeapAndVMSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

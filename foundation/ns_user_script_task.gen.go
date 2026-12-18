@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -128,8 +129,12 @@ func NewNSUserScriptTask() NSUserScriptTask {
 	return rv
 }
 
-// Deprecated: use NewNSUserScriptTask instead.
-var NewUserScriptTask = NewNSUserScriptTask
+// Deprecated: Use [NewNSUserScriptTask] instead.
+//
+//go:fix inline
+func NewUserScriptTask() NSUserScriptTask {
+	return NewNSUserScriptTask()
+}
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -154,7 +159,6 @@ func NewNSUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
 	instance := getNSUserScriptTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSUserScriptTask{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -163,8 +167,12 @@ func NewNSUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
 	return NSUserScriptTaskFromID(rv), nil
 }
 
-// Deprecated: use NewNSUserScriptTaskWithURLError instead.
-var NewUserScriptTaskWithURLError = NewNSUserScriptTaskWithURLError
+// Deprecated: Use [NewNSUserScriptTaskWithURLError] instead.
+//
+//go:fix inline
+func NewUserScriptTaskWithURLError(url INSURL) (NSUserScriptTask, error) {
+	return NewNSUserScriptTaskWithURLError(url)
+}
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -188,7 +196,6 @@ func (u NSUserScriptTask) InitWithURLError(url INSURL) (NSUserScriptTask, error)
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSUserScriptTask{}, NSErrorFrom(errorPtr)
 	}
 	return NSUserScriptTaskFromID(rv), nil
@@ -230,14 +237,19 @@ func (u NSUserScriptTask) ScriptURL() INSURL {
 // Execute is a synchronous wrapper around [NSUserScriptTask.ExecuteWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u NSUserScriptTask) Execute(ctx context.Context) error {
-	done := make(chan error, 1)
-	u.ExecuteWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.ExecuteWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

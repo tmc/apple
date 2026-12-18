@@ -132,8 +132,12 @@ func NewAVTimedMetadataGroup() AVTimedMetadataGroup {
 	return rv
 }
 
-// Deprecated: use NewAVTimedMetadataGroup instead.
-var NewTimedMetadataGroup = NewAVTimedMetadataGroup
+// Deprecated: Use [NewAVTimedMetadataGroup] instead.
+//
+//go:fix inline
+func NewTimedMetadataGroup() AVTimedMetadataGroup {
+	return NewAVTimedMetadataGroup()
+}
 
 // Creates a timed metadata group initialized with the given metadata items.
 //
@@ -152,8 +156,12 @@ func NewAVTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange
 	return AVTimedMetadataGroupFromID(rv)
 }
 
-// Deprecated: use NewAVTimedMetadataGroupWithItemsTimeRange instead.
-var NewTimedMetadataGroupWithItemsTimeRange = NewAVTimedMetadataGroupWithItemsTimeRange
+// Deprecated: Use [NewAVTimedMetadataGroupWithItemsTimeRange] instead.
+//
+//go:fix inline
+func NewTimedMetadataGroupWithItemsTimeRange(items []AVMetadataItem, timeRange coremedia.CMTimeRange) AVTimedMetadataGroup {
+	return NewAVTimedMetadataGroupWithItemsTimeRange(items, timeRange)
+}
 
 // sampleBuffer: A CMSampleBuffer with media type kCMMediaType_Metadata.
 //
@@ -172,8 +180,12 @@ func NewAVTimedMetadataGroupWithSampleBuffer(sampleBuffer coremedia.CMSampleBuff
 	return AVTimedMetadataGroupFromID(rv)
 }
 
-// Deprecated: use NewAVTimedMetadataGroupWithSampleBuffer instead.
-var NewTimedMetadataGroupWithSampleBuffer = NewAVTimedMetadataGroupWithSampleBuffer
+// Deprecated: Use [NewAVTimedMetadataGroupWithSampleBuffer] instead.
+//
+//go:fix inline
+func NewTimedMetadataGroupWithSampleBuffer(sampleBuffer coremedia.CMSampleBufferRef) AVTimedMetadataGroup {
+	return NewAVTimedMetadataGroupWithSampleBuffer(sampleBuffer)
+}
 
 // Creates a timed metadata group initialized with the given metadata items.
 //

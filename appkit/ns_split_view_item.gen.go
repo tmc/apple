@@ -306,8 +306,12 @@ func NewNSSplitViewItem() NSSplitViewItem {
 	return rv
 }
 
-// Deprecated: use NewNSSplitViewItem instead.
-var NewSplitViewItem = NewNSSplitViewItem
+// Deprecated: Use [NewNSSplitViewItem] instead.
+//
+//go:fix inline
+func NewSplitViewItem() NSSplitViewItem {
+	return NewNSSplitViewItem()
+}
 
 // Creates a split view item that represents a content list for the specified
 // view controller.
@@ -331,8 +335,12 @@ func NewNSSplitViewItemContentListWithViewController(viewController INSViewContr
 	return NSSplitViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSSplitViewItemContentListWithViewController instead.
-var NewSplitViewItemContentListWithViewController = NewNSSplitViewItemContentListWithViewController
+// Deprecated: Use [NewNSSplitViewItemContentListWithViewController] instead.
+//
+//go:fix inline
+func NewSplitViewItemContentListWithViewController(viewController INSViewController) NSSplitViewItem {
+	return NewNSSplitViewItemContentListWithViewController(viewController)
+}
 
 // Creates a split view item that represents an inspector for the specified
 // view controller.
@@ -353,8 +361,12 @@ func NewNSSplitViewItemInspectorWithViewController(viewController INSViewControl
 	return NSSplitViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSSplitViewItemInspectorWithViewController instead.
-var NewSplitViewItemInspectorWithViewController = NewNSSplitViewItemInspectorWithViewController
+// Deprecated: Use [NewNSSplitViewItemInspectorWithViewController] instead.
+//
+//go:fix inline
+func NewSplitViewItemInspectorWithViewController(viewController INSViewController) NSSplitViewItem {
+	return NewNSSplitViewItemInspectorWithViewController(viewController)
+}
 
 // Creates a split view item that represents a sidebar for the specified view
 // controller.
@@ -383,8 +395,12 @@ func NewNSSplitViewItemSidebarWithViewController(viewController INSViewControlle
 	return NSSplitViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSSplitViewItemSidebarWithViewController instead.
-var NewSplitViewItemSidebarWithViewController = NewNSSplitViewItemSidebarWithViewController
+// Deprecated: Use [NewNSSplitViewItemSidebarWithViewController] instead.
+//
+//go:fix inline
+func NewSplitViewItemSidebarWithViewController(viewController INSViewController) NSSplitViewItem {
+	return NewNSSplitViewItemSidebarWithViewController(viewController)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/init(coder:)
 func NewNSSplitViewItemWithCoder(coder foundation.INSCoder) NSSplitViewItem {
@@ -393,8 +409,12 @@ func NewNSSplitViewItemWithCoder(coder foundation.INSCoder) NSSplitViewItem {
 	return NSSplitViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSSplitViewItemWithCoder instead.
-var NewSplitViewItemWithCoder = NewNSSplitViewItemWithCoder
+// Deprecated: Use [NewNSSplitViewItemWithCoder] instead.
+//
+//go:fix inline
+func NewSplitViewItemWithCoder(coder foundation.INSCoder) NSSplitViewItem {
+	return NewNSSplitViewItemWithCoder(coder)
+}
 
 // Creates a split view item that represents the specified view controller.
 //
@@ -404,8 +424,12 @@ func NewNSSplitViewItemWithViewController(viewController INSViewController) NSSp
 	return NSSplitViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSSplitViewItemWithViewController instead.
-var NewSplitViewItemWithViewController = NewNSSplitViewItemWithViewController
+// Deprecated: Use [NewNSSplitViewItemWithViewController] instead.
+//
+//go:fix inline
+func NewSplitViewItemWithViewController(viewController INSViewController) NSSplitViewItem {
+	return NewNSSplitViewItemWithViewController(viewController)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSSplitViewItem/addTopAlignedAccessoryViewController(_:)
 func (s NSSplitViewItem) AddTopAlignedAccessoryViewController(childViewController INSSplitViewItemAccessoryViewController) {

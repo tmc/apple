@@ -115,8 +115,12 @@ func NewNSScrubberSelectionStyle() NSScrubberSelectionStyle {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberSelectionStyle instead.
-var NewScrubberSelectionStyle = NewNSScrubberSelectionStyle
+// Deprecated: Use [NewNSScrubberSelectionStyle] instead.
+//
+//go:fix inline
+func NewScrubberSelectionStyle() NSScrubberSelectionStyle {
+	return NewNSScrubberSelectionStyle()
+}
 
 // Initializes a scrubber selection style when included from a nib or
 // Storyboard.
@@ -132,8 +136,12 @@ func NewNSScrubberSelectionStyleWithCoder(coder foundation.INSCoder) NSScrubberS
 	return NSScrubberSelectionStyleFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberSelectionStyleWithCoder instead.
-var NewScrubberSelectionStyleWithCoder = NewNSScrubberSelectionStyleWithCoder
+// Deprecated: Use [NewNSScrubberSelectionStyleWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberSelectionStyleWithCoder(coder foundation.INSCoder) NSScrubberSelectionStyle {
+	return NewNSScrubberSelectionStyleWithCoder(coder)
+}
 
 // Initializes a scrubber selection style when included from a nib or
 // Storyboard.

@@ -47,7 +47,9 @@ func (gc GPURawCounterClass) Alloc() GPURawCounter {
 //
 //   - [GPURawCounter.CounterValueType]
 //   - [GPURawCounter.Name]
+//   - [GPURawCounter.SubEventList]
 //   - [GPURawCounter.InitWithNameDescriptionValueType]
+//   - [GPURawCounter.InitWithNameDescriptionValueTypeSubEventList]
 //   - [GPURawCounter.Description]
 type GPURawCounter struct {
 	objectivec.Object
@@ -67,7 +69,9 @@ var _ IGPURawCounter = GPURawCounter{}
 //
 //   - [IGPURawCounter.CounterValueType]
 //   - [IGPURawCounter.Name]
+//   - [IGPURawCounter.SubEventList]
 //   - [IGPURawCounter.InitWithNameDescriptionValueType]
+//   - [IGPURawCounter.InitWithNameDescriptionValueTypeSubEventList]
 //   - [IGPURawCounter.Description]
 type IGPURawCounter interface {
 	objectivec.IObject
@@ -76,7 +80,9 @@ type IGPURawCounter interface {
 
 	CounterValueType() uint64
 	Name() string
+	SubEventList() foundation.INSArray
 	InitWithNameDescriptionValueType(name objectivec.IObject, description objectivec.IObject, type_ uint64) GPURawCounter
+	InitWithNameDescriptionValueTypeSubEventList(name objectivec.IObject, description objectivec.IObject, type_ uint64, list objectivec.IObject) GPURawCounter
 	Description() string
 }
 
@@ -109,8 +115,22 @@ func NewGPURawCounterWithNameDescriptionValueType(name objectivec.IObject, descr
 	return GPURawCounterFromID(rv)
 }
 
+func NewGPURawCounterWithNameDescriptionValueTypeSubEventList(name objectivec.IObject, description objectivec.IObject, type_ uint64, list objectivec.IObject) GPURawCounter {
+	instance := getGPURawCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:description:valueType:subEventList:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GPURawCounter{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:description:valueType:subEventList:"), name, description, type_, list)
+	return GPURawCounterFromID(rv)
+}
+
 func (g GPURawCounter) InitWithNameDescriptionValueType(name objectivec.IObject, description objectivec.IObject, type_ uint64) GPURawCounter {
 	rv := objc.SendIfResponds[GPURawCounter](g.ID, objc.Sel("initWithName:description:valueType:"), name, description, type_)
+	return rv
+}
+func (g GPURawCounter) InitWithNameDescriptionValueTypeSubEventList(name objectivec.IObject, description objectivec.IObject, type_ uint64, list objectivec.IObject) GPURawCounter {
+	rv := objc.SendIfResponds[GPURawCounter](g.ID, objc.Sel("initWithName:description:valueType:subEventList:"), name, description, type_, list)
 	return rv
 }
 
@@ -125,4 +145,8 @@ func (g GPURawCounter) Description() string {
 func (g GPURawCounter) Name() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("name"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (g GPURawCounter) SubEventList() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("subEventList"))
+	return foundation.NSArrayFromID(objc.ID(rv))
 }

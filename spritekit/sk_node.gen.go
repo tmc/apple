@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -602,8 +603,12 @@ func NewSKNode() SKNode {
 	return rv
 }
 
-// Deprecated: use NewSKNode instead.
-var NewNode = NewSKNode
+// Deprecated: Use [NewSKNode] instead.
+//
+//go:fix inline
+func NewNode() SKNode {
+	return NewSKNode()
+}
 
 // Called when a node is initialized from an .sks file.
 //
@@ -614,8 +619,12 @@ func NewSKNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
 	return SKNodeFromID(rv)
 }
 
-// Deprecated: use NewSKNodeWithCoder instead.
-var NewNodeWithCoder = NewSKNodeWithCoder
+// Deprecated: Use [NewSKNodeWithCoder] instead.
+//
+//go:fix inline
+func NewNodeWithCoder(aDecoder foundation.INSCoder) SKNode {
+	return NewSKNodeWithCoder(aDecoder)
+}
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -640,15 +649,18 @@ func NewSKNodeWithFileNamed(filename string) SKNode {
 	return SKNodeFromID(rv)
 }
 
-// Deprecated: use NewSKNodeWithFileNamed instead.
-var NewNodeWithFileNamed = NewSKNodeWithFileNamed
+// Deprecated: Use [NewSKNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewNodeWithFileNamed(filename string) SKNode {
+	return NewSKNodeWithFileNamed(filename)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SKNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -657,8 +669,12 @@ func NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes 
 	return SKNodeFromID(rv), nil
 }
 
-// Deprecated: use NewSKNodeWithFileNamedSecurelyWithClassesAndError instead.
-var NewNodeWithFileNamedSecurelyWithClassesAndError = NewSKNodeWithFileNamedSecurelyWithClassesAndError
+// Deprecated: Use [NewSKNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKNode, error) {
+	return NewSKNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
 
 // Called when a node is initialized from an .sks file.
 //
@@ -1752,14 +1768,10 @@ func (n SKNode) SetAttributeValues(value foundation.INSDictionary) {
 // RunActionCompletionSync is a synchronous wrapper around [SKNode.RunActionCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (n SKNode) RunActionCompletionSync(ctx context.Context, action ISKAction) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	n.RunActionCompletion(action, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

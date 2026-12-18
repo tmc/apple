@@ -147,8 +147,12 @@ func NewAVFragmentedAssetMinder() AVFragmentedAssetMinder {
 	return rv
 }
 
-// Deprecated: use NewAVFragmentedAssetMinder instead.
-var NewFragmentedAssetMinder = NewAVFragmentedAssetMinder
+// Deprecated: Use [NewAVFragmentedAssetMinder] instead.
+//
+//go:fix inline
+func NewFragmentedAssetMinder() AVFragmentedAssetMinder {
+	return NewAVFragmentedAssetMinder()
+}
 
 // Creates a fragmented asset minder that monitors the specified asset at the
 // indicated minding interval.
@@ -169,8 +173,12 @@ func NewAVFragmentedAssetMinderWithAssetMindingInterval(asset IAVAsset, mindingI
 	return AVFragmentedAssetMinderFromID(rv)
 }
 
-// Deprecated: use NewAVFragmentedAssetMinderWithAssetMindingInterval instead.
-var NewFragmentedAssetMinderWithAssetMindingInterval = NewAVFragmentedAssetMinderWithAssetMindingInterval
+// Deprecated: Use [NewAVFragmentedAssetMinderWithAssetMindingInterval] instead.
+//
+//go:fix inline
+func NewFragmentedAssetMinderWithAssetMindingInterval(asset IAVAsset, mindingInterval foundation.NSTimeInterval) AVFragmentedAssetMinder {
+	return NewAVFragmentedAssetMinderWithAssetMindingInterval(asset, mindingInterval)
+}
 
 // Creates a fragmented asset minder that monitors the specified asset at the
 // indicated minding interval.

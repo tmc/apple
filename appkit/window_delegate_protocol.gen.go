@@ -866,7 +866,7 @@ func (o NSWindowDelegateObject) WindowDidChangeOcclusionState(notification found
 // dragging the window’s document icon. The delegate can prohibit the drag
 // by returning false. Before returning false, the delegate can implement its
 // own dragging behavior using
-// [NSWindow.DragImageAtOffsetEventPasteboardSourceSlideBack].
+// [drag(_:at:offset:event:pasteboard:source:slideBack:)].
 //
 // Alternatively, the delegate can enable a drag by returning true, for
 // example, to override the default [NSWindow] behavior of prohibiting the
@@ -874,6 +874,8 @@ func (o NSWindowDelegateObject) WindowDidChangeOcclusionState(notification found
 // pasteboard contents before returning true.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindowDelegate/window(_:shouldDragDocumentWith:from:with:)
+//
+// [drag(_:at:offset:event:pasteboard:source:slideBack:)]: https://developer.apple.com/documentation/AppKit/NSWindow/drag(_:at:offset:event:pasteboard:source:slideBack:)
 func (o NSWindowDelegateObject) WindowShouldDragDocumentWithEventFromWithPasteboard(window INSWindow, event INSEvent, dragImageLocation corefoundation.CGPoint, pasteboard INSPasteboard) bool {
 	rv := objc.Send[bool](o.ID, objc.Sel("window:shouldDragDocumentWithEvent:from:withPasteboard:"), window, event, dragImageLocation, pasteboard)
 	return rv
@@ -1180,9 +1182,12 @@ type NSWindowDelegateConfig struct {
 
 // NewNSWindowDelegate creates an Objective-C object implementing the [NSWindowDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSWindowDelegateObject] satisfies the [NSWindowDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -1191,976 +1196,1050 @@ type NSWindowDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nswindowdelegate
 func NewNSWindowDelegate(config NSWindowDelegateConfig) NSWindowDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSWindowDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.WillBeginSheet != nil {
-		fn := config.WillBeginSheet
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillBeginSheet:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillBeginSheet:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidEndSheet != nil {
-		fn := config.DidEndSheet
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidEndSheet:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEndSheet:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidResize != nil {
-		fn := config.DidResize
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidResize:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidResize:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillStartLiveResize != nil {
-		fn := config.WillStartLiveResize
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillStartLiveResize:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillStartLiveResize:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidEndLiveResize != nil {
-		fn := config.DidEndLiveResize
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidEndLiveResize:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEndLiveResize:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillMiniaturize != nil {
-		fn := config.WillMiniaturize
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillMiniaturize:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillMiniaturize:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidMiniaturize != nil {
-		fn := config.DidMiniaturize
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidMiniaturize:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidMiniaturize:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidDeminiaturize != nil {
-		fn := config.DidDeminiaturize
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidDeminiaturize:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidDeminiaturize:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillUseFullScreenPresentationOptions != nil {
-		fn := config.WillUseFullScreenPresentationOptions
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("window:willUseFullScreenPresentationOptions:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, proposedOptions NSApplicationPresentationOptions) NSApplicationPresentationOptions {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "window:willUseFullScreenPresentationOptions:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				_delegateResult := fn(window, proposedOptions)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillEnterFullScreen != nil {
-		fn := config.WillEnterFullScreen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillEnterFullScreen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillEnterFullScreen:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidEnterFullScreen != nil {
-		fn := config.DidEnterFullScreen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidEnterFullScreen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEnterFullScreen:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillExitFullScreen != nil {
-		fn := config.WillExitFullScreen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillExitFullScreen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillExitFullScreen:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidExitFullScreen != nil {
-		fn := config.DidExitFullScreen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidExitFullScreen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidExitFullScreen:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.StartCustomAnimationToEnterFullScreenWithDuration != nil {
-		fn := config.StartCustomAnimationToEnterFullScreenWithDuration
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("window:startCustomAnimationToEnterFullScreenWithDuration:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, duration foundation.NSTimeInterval) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "window:startCustomAnimationToEnterFullScreenWithDuration:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				fn(window, duration)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.StartCustomAnimationToEnterFullScreenOnScreenWithDuration != nil {
-		fn := config.StartCustomAnimationToEnterFullScreenOnScreenWithDuration
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("window:startCustomAnimationToEnterFullScreenOnScreen:withDuration:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, screenID objc.ID, duration foundation.NSTimeInterval) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "window:startCustomAnimationToEnterFullScreenOnScreen:withDuration:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				screen := NSScreenFromID(screenID)
-				fn(window, screen, duration)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidFailToEnterFullScreen != nil {
-		fn := config.DidFailToEnterFullScreen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidFailToEnterFullScreen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidFailToEnterFullScreen:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				fn(window)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.StartCustomAnimationToExitFullScreenWithDuration != nil {
-		fn := config.StartCustomAnimationToExitFullScreenWithDuration
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("window:startCustomAnimationToExitFullScreenWithDuration:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, duration foundation.NSTimeInterval) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "window:startCustomAnimationToExitFullScreenWithDuration:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				fn(window, duration)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidFailToExitFullScreen != nil {
-		fn := config.DidFailToExitFullScreen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidFailToExitFullScreen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidFailToExitFullScreen:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				fn(window)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillMove != nil {
-		fn := config.WillMove
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillMove:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillMove:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidMove != nil {
-		fn := config.DidMove
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidMove:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidMove:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidChangeScreen != nil {
-		fn := config.DidChangeScreen
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidChangeScreen:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeScreen:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidChangeScreenProfile != nil {
-		fn := config.DidChangeScreenProfile
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidChangeScreenProfile:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeScreenProfile:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidChangeBackingProperties != nil {
-		fn := config.DidChangeBackingProperties
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidChangeBackingProperties:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeBackingProperties:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldClose != nil {
-		fn := config.ShouldClose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowShouldClose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowShouldClose:")
-					}
-				}()
-				sender := NSWindowFromID(senderID)
-				_delegateResult := fn(sender)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillClose != nil {
-		fn := config.WillClose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillClose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillClose:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidBecomeKey != nil {
-		fn := config.DidBecomeKey
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidBecomeKey:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidBecomeKey:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidResignKey != nil {
-		fn := config.DidResignKey
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidResignKey:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidResignKey:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidBecomeMain != nil {
-		fn := config.DidBecomeMain
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidBecomeMain:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidBecomeMain:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidResignMain != nil {
-		fn := config.DidResignMain
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidResignMain:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidResignMain:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidUpdate != nil {
-		fn := config.DidUpdate
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidUpdate:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidUpdate:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidExpose != nil {
-		fn := config.DidExpose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidExpose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidExpose:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidChangeOcclusionState != nil {
-		fn := config.DidChangeOcclusionState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidChangeOcclusionState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeOcclusionState:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillReturnUndoManager != nil {
-		fn := config.WillReturnUndoManager
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillReturnUndoManager:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillReturnUndoManager:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				_delegateResult := fn(window).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ShouldPopUpDocumentPathMenu != nil {
-		fn := config.ShouldPopUpDocumentPathMenu
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("window:shouldPopUpDocumentPathMenu:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, menuID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "window:shouldPopUpDocumentPathMenu:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				menu := NSMenuFromID(menuID)
-				_delegateResult := fn(window, menu)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillEncodeRestorableState != nil {
-		fn := config.WillEncodeRestorableState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("window:willEncodeRestorableState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, stateID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "window:willEncodeRestorableState:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				state := foundation.NSCoderFromID(stateID)
-				fn(window, state)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidDecodeRestorableState != nil {
-		fn := config.DidDecodeRestorableState
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("window:didDecodeRestorableState:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, stateID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "window:didDecodeRestorableState:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				state := foundation.NSCoderFromID(stateID)
-				fn(window, state)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillEnterVersionBrowser != nil {
-		fn := config.WillEnterVersionBrowser
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillEnterVersionBrowser:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillEnterVersionBrowser:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidEnterVersionBrowser != nil {
-		fn := config.DidEnterVersionBrowser
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidEnterVersionBrowser:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEnterVersionBrowser:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillExitVersionBrowser != nil {
-		fn := config.WillExitVersionBrowser
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowWillExitVersionBrowser:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowWillExitVersionBrowser:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidExitVersionBrowser != nil {
-		fn := config.DidExitVersionBrowser
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowDidExitVersionBrowser:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowDidExitVersionBrowser:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ForSharingRequestFromWindow != nil {
-		fn := config.ForSharingRequestFromWindow
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("windowForSharingRequestFromWindow:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSWindowDelegate", "windowForSharingRequestFromWindow:")
-					}
-				}()
-				window := NSWindowFromID(windowID)
-				_delegateResult := fn(window).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSWindowDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSWindowDelegate.New(&config, []bool{
+		config.WillBeginSheet != nil,
+		config.DidEndSheet != nil,
+		config.DidResize != nil,
+		config.WillStartLiveResize != nil,
+		config.DidEndLiveResize != nil,
+		config.WillMiniaturize != nil,
+		config.DidMiniaturize != nil,
+		config.DidDeminiaturize != nil,
+		config.WillUseFullScreenPresentationOptions != nil,
+		config.WillEnterFullScreen != nil,
+		config.DidEnterFullScreen != nil,
+		config.WillExitFullScreen != nil,
+		config.DidExitFullScreen != nil,
+		config.StartCustomAnimationToEnterFullScreenWithDuration != nil,
+		config.StartCustomAnimationToEnterFullScreenOnScreenWithDuration != nil,
+		config.DidFailToEnterFullScreen != nil,
+		config.StartCustomAnimationToExitFullScreenWithDuration != nil,
+		config.DidFailToExitFullScreen != nil,
+		config.WillMove != nil,
+		config.DidMove != nil,
+		config.DidChangeScreen != nil,
+		config.DidChangeScreenProfile != nil,
+		config.DidChangeBackingProperties != nil,
+		config.ShouldClose != nil,
+		config.WillClose != nil,
+		config.DidBecomeKey != nil,
+		config.DidResignKey != nil,
+		config.DidBecomeMain != nil,
+		config.DidResignMain != nil,
+		config.DidUpdate != nil,
+		config.DidExpose != nil,
+		config.DidChangeOcclusionState != nil,
+		config.WillReturnUndoManager != nil,
+		config.ShouldPopUpDocumentPathMenu != nil,
+		config.WillEncodeRestorableState != nil,
+		config.DidDecodeRestorableState != nil,
+		config.WillEnterVersionBrowser != nil,
+		config.DidEnterVersionBrowser != nil,
+		config.WillExitVersionBrowser != nil,
+		config.DidExitVersionBrowser != nil,
+		config.ForSharingRequestFromWindow != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSWindowDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSWindowDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSWindowDelegateObjectFromID(instance)
 }
+
+// delegateClassNSWindowDelegate holds the Objective-C classes behind
+// [NewNSWindowDelegate]. Its methods are shared by every object and find the
+// object's [NSWindowDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSWindowDelegate = objc.NewDelegateClass("NSWindowDelegate",
+	objc.DelegateMethod{
+		Selector: "windowWillBeginSheet:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillBeginSheet == nil {
+				return
+			}
+			fn := _delegateConfig.WillBeginSheet
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillBeginSheet:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidEndSheet:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidEndSheet == nil {
+				return
+			}
+			fn := _delegateConfig.DidEndSheet
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEndSheet:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidResize:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidResize == nil {
+				return
+			}
+			fn := _delegateConfig.DidResize
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidResize:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillStartLiveResize:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillStartLiveResize == nil {
+				return
+			}
+			fn := _delegateConfig.WillStartLiveResize
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillStartLiveResize:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidEndLiveResize:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidEndLiveResize == nil {
+				return
+			}
+			fn := _delegateConfig.DidEndLiveResize
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEndLiveResize:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillMiniaturize:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillMiniaturize == nil {
+				return
+			}
+			fn := _delegateConfig.WillMiniaturize
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillMiniaturize:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidMiniaturize:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidMiniaturize == nil {
+				return
+			}
+			fn := _delegateConfig.DidMiniaturize
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidMiniaturize:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidDeminiaturize:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidDeminiaturize == nil {
+				return
+			}
+			fn := _delegateConfig.DidDeminiaturize
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidDeminiaturize:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "window:willUseFullScreenPresentationOptions:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, proposedOptions NSApplicationPresentationOptions) (_delegateResult NSApplicationPresentationOptions) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillUseFullScreenPresentationOptions == nil {
+				return
+			}
+			fn := _delegateConfig.WillUseFullScreenPresentationOptions
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "window:willUseFullScreenPresentationOptions:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			_delegateResult = fn(window, proposedOptions)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillEnterFullScreen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillEnterFullScreen == nil {
+				return
+			}
+			fn := _delegateConfig.WillEnterFullScreen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillEnterFullScreen:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidEnterFullScreen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidEnterFullScreen == nil {
+				return
+			}
+			fn := _delegateConfig.DidEnterFullScreen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEnterFullScreen:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillExitFullScreen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillExitFullScreen == nil {
+				return
+			}
+			fn := _delegateConfig.WillExitFullScreen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillExitFullScreen:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidExitFullScreen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidExitFullScreen == nil {
+				return
+			}
+			fn := _delegateConfig.DidExitFullScreen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidExitFullScreen:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "window:startCustomAnimationToEnterFullScreenWithDuration:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, duration foundation.NSTimeInterval) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.StartCustomAnimationToEnterFullScreenWithDuration == nil {
+				return
+			}
+			fn := _delegateConfig.StartCustomAnimationToEnterFullScreenWithDuration
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "window:startCustomAnimationToEnterFullScreenWithDuration:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			fn(window, duration)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "window:startCustomAnimationToEnterFullScreenOnScreen:withDuration:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, screenID objc.ID, duration foundation.NSTimeInterval) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.StartCustomAnimationToEnterFullScreenOnScreenWithDuration == nil {
+				return
+			}
+			fn := _delegateConfig.StartCustomAnimationToEnterFullScreenOnScreenWithDuration
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "window:startCustomAnimationToEnterFullScreenOnScreen:withDuration:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			screen := NSScreenFromID(screenID)
+			fn(window, screen, duration)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidFailToEnterFullScreen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidFailToEnterFullScreen == nil {
+				return
+			}
+			fn := _delegateConfig.DidFailToEnterFullScreen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidFailToEnterFullScreen:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			fn(window)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "window:startCustomAnimationToExitFullScreenWithDuration:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, duration foundation.NSTimeInterval) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.StartCustomAnimationToExitFullScreenWithDuration == nil {
+				return
+			}
+			fn := _delegateConfig.StartCustomAnimationToExitFullScreenWithDuration
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "window:startCustomAnimationToExitFullScreenWithDuration:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			fn(window, duration)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidFailToExitFullScreen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidFailToExitFullScreen == nil {
+				return
+			}
+			fn := _delegateConfig.DidFailToExitFullScreen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidFailToExitFullScreen:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			fn(window)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillMove:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillMove == nil {
+				return
+			}
+			fn := _delegateConfig.WillMove
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillMove:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidMove:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidMove == nil {
+				return
+			}
+			fn := _delegateConfig.DidMove
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidMove:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidChangeScreen:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeScreen == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeScreen
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeScreen:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidChangeScreenProfile:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeScreenProfile == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeScreenProfile
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeScreenProfile:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidChangeBackingProperties:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeBackingProperties == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeBackingProperties
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeBackingProperties:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowShouldClose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, senderID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldClose == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldClose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowShouldClose:")
+				}
+			}()
+			sender := NSWindowFromID(senderID)
+			_delegateResult = fn(sender)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillClose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillClose == nil {
+				return
+			}
+			fn := _delegateConfig.WillClose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillClose:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidBecomeKey:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidBecomeKey == nil {
+				return
+			}
+			fn := _delegateConfig.DidBecomeKey
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidBecomeKey:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidResignKey:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidResignKey == nil {
+				return
+			}
+			fn := _delegateConfig.DidResignKey
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidResignKey:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidBecomeMain:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidBecomeMain == nil {
+				return
+			}
+			fn := _delegateConfig.DidBecomeMain
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidBecomeMain:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidResignMain:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidResignMain == nil {
+				return
+			}
+			fn := _delegateConfig.DidResignMain
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidResignMain:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidUpdate:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidUpdate == nil {
+				return
+			}
+			fn := _delegateConfig.DidUpdate
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidUpdate:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidExpose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidExpose == nil {
+				return
+			}
+			fn := _delegateConfig.DidExpose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidExpose:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidChangeOcclusionState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeOcclusionState == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeOcclusionState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidChangeOcclusionState:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillReturnUndoManager:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillReturnUndoManager == nil {
+				return
+			}
+			fn := _delegateConfig.WillReturnUndoManager
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillReturnUndoManager:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			_delegateResult = fn(window).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "window:shouldPopUpDocumentPathMenu:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, menuID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldPopUpDocumentPathMenu == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldPopUpDocumentPathMenu
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "window:shouldPopUpDocumentPathMenu:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			menu := NSMenuFromID(menuID)
+			_delegateResult = fn(window, menu)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "window:willEncodeRestorableState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, stateID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillEncodeRestorableState == nil {
+				return
+			}
+			fn := _delegateConfig.WillEncodeRestorableState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "window:willEncodeRestorableState:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			state := foundation.NSCoderFromID(stateID)
+			fn(window, state)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "window:didDecodeRestorableState:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID, stateID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidDecodeRestorableState == nil {
+				return
+			}
+			fn := _delegateConfig.DidDecodeRestorableState
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "window:didDecodeRestorableState:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			state := foundation.NSCoderFromID(stateID)
+			fn(window, state)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillEnterVersionBrowser:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillEnterVersionBrowser == nil {
+				return
+			}
+			fn := _delegateConfig.WillEnterVersionBrowser
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillEnterVersionBrowser:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidEnterVersionBrowser:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidEnterVersionBrowser == nil {
+				return
+			}
+			fn := _delegateConfig.DidEnterVersionBrowser
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidEnterVersionBrowser:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowWillExitVersionBrowser:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillExitVersionBrowser == nil {
+				return
+			}
+			fn := _delegateConfig.WillExitVersionBrowser
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowWillExitVersionBrowser:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowDidExitVersionBrowser:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidExitVersionBrowser == nil {
+				return
+			}
+			fn := _delegateConfig.DidExitVersionBrowser
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowDidExitVersionBrowser:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "windowForSharingRequestFromWindow:",
+		Fn: func(self objc.ID, _cmd objc.SEL, windowID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSWindowDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ForSharingRequestFromWindow == nil {
+				return
+			}
+			fn := _delegateConfig.ForSharingRequestFromWindow
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSWindowDelegate", "windowForSharingRequestFromWindow:")
+				}
+			}()
+			window := NSWindowFromID(windowID)
+			_delegateResult = fn(window).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

@@ -226,8 +226,12 @@ func NewNSImageRep() NSImageRep {
 	return rv
 }
 
-// Deprecated: use NewNSImageRep instead.
-var NewImageRep = NewNSImageRep
+// Deprecated: Use [NewNSImageRep] instead.
+//
+//go:fix inline
+func NewImageRep() NSImageRep {
+	return NewNSImageRep()
+}
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -239,8 +243,12 @@ func NewNSImageRepWithCoder(coder foundation.INSCoder) NSImageRep {
 	return NSImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSImageRepWithCoder instead.
-var NewImageRepWithCoder = NewNSImageRepWithCoder
+// Deprecated: Use [NewNSImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewImageRepWithCoder(coder foundation.INSCoder) NSImageRep {
+	return NewNSImageRepWithCoder(coder)
+}
 
 // Creates and returns an image representation object using the contents of
 // the specified file.
@@ -257,10 +265,10 @@ var NewImageRepWithCoder = NewNSImageRepWithCoder
 //
 // If sent to the [NSImageRep] class object, this method returns a newly
 // allocated instance of a subclass of [NSImageRep] (chosen through the use of
-// [NSImageRepClass.ImageRepClassForFileType]) initialized with the contents
-// of the specified file. If sent to a subclass of [NSImageRep] that
-// recognizes the type of data in the file, it returns an instance of that
-// subclass initialized with the contents of the file.
+// [class(forFileType:)]) initialized with the contents of the specified file.
+// If sent to a subclass of [NSImageRep] that recognizes the type of data in
+// the file, it returns an instance of that subclass initialized with the
+// contents of the file.
 //
 // This method returns `nil` in any of the following cases:
 //
@@ -277,13 +285,19 @@ var NewImageRepWithCoder = NewNSImageRepWithCoder
 // “`gif`”, “`jpg`”, “`pict`”, “`pdf`”, and “`eps`”.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/init(contentsOfFile:)
+//
+// [class(forFileType:)]: https://developer.apple.com/documentation/AppKit/NSImageRep/class(forFileType:)
 func NewNSImageRepWithContentsOfFile(filename string) NSImageRep {
 	rv := objc.Send[objc.ID](objc.ID(getNSImageRepClass().class), objc.Sel("imageRepWithContentsOfFile:"), objc.String(filename))
 	return NSImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSImageRepWithContentsOfFile instead.
-var NewImageRepWithContentsOfFile = NewNSImageRepWithContentsOfFile
+// Deprecated: Use [NewNSImageRepWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewImageRepWithContentsOfFile(filename string) NSImageRep {
+	return NewNSImageRepWithContentsOfFile(filename)
+}
 
 // Creates and returns an image representation object using the data at the
 // specified URL.
@@ -321,8 +335,12 @@ func NewNSImageRepWithContentsOfURL(url foundation.NSURL) NSImageRep {
 	return NSImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSImageRepWithContentsOfURL instead.
-var NewImageRepWithContentsOfURL = NewNSImageRepWithContentsOfURL
+// Deprecated: Use [NewNSImageRepWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewImageRepWithContentsOfURL(url foundation.NSURL) NSImageRep {
+	return NewNSImageRepWithContentsOfURL(url)
+}
 
 // Creates and returns an image representation object using the contents of
 // the specified pasteboard.
@@ -360,8 +378,12 @@ func NewNSImageRepWithPasteboard(pasteboard INSPasteboard) NSImageRep {
 	return NSImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSImageRepWithPasteboard instead.
-var NewImageRepWithPasteboard = NewNSImageRepWithPasteboard
+// Deprecated: Use [NewNSImageRepWithPasteboard] instead.
+//
+//go:fix inline
+func NewImageRepWithPasteboard(pasteboard INSPasteboard) NSImageRep {
+	return NewNSImageRepWithPasteboard(pasteboard)
+}
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -571,11 +593,11 @@ func (i NSImageRep) EncodeWithCoder(coder foundation.INSCoder) {
 //
 // If sent to the [NSImageRep] class object, this method returns an array of
 // objects (all newly allocated instances of a subclass of [NSImageRep],
-// chosen through the use of [NSImageRepClass.ImageRepClassForFileType]) that
-// have been initialized with the contents of the file. If sent to a subclass
-// of [NSImageRep] that recognizes the file type, this method returns an array
-// of objects (all instances of that subclass) that have been initialized with
-// the contents of the file.
+// chosen through the use of [class(forFileType:)]) that have been initialized
+// with the contents of the file. If sent to a subclass of [NSImageRep] that
+// recognizes the file type, this method returns an array of objects (all
+// instances of that subclass) that have been initialized with the contents of
+// the file.
 //
 // This method returns `nil` in any of the following cases:
 //
@@ -592,6 +614,8 @@ func (i NSImageRep) EncodeWithCoder(coder foundation.INSCoder) {
 // “`eps`”.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/imageReps(withContentsOfFile:)
+//
+// [class(forFileType:)]: https://developer.apple.com/documentation/AppKit/NSImageRep/class(forFileType:)
 func (_NSImageRepClass NSImageRepClass) ImageRepsWithContentsOfFile(filename string) []NSImageRep {
 	rv := objc.Send[[]objc.ID](objc.ID(_NSImageRepClass.class), objc.Sel("imageRepsWithContentsOfFile:"), objc.String(filename))
 	return objc.ConvertSlice(rv, func(id objc.ID) NSImageRep {
@@ -710,15 +734,16 @@ func (_NSImageRepClass NSImageRepClass) CanInitWithData(data foundation.NSData) 
 //
 // # Discussion
 //
-// This method invokes the [NSImageRepClass.ImageUnfilteredPasteboardTypes]
-// class method and checks the list of types returned by that method against
-// the data types in `pasteboard`. If it finds a match, it returns true. When
-// creating a subclass of [NSImageRep] that accepts image data from a
-// non-default pasteboard type, override the
-// [NSImageRepClass.ImageUnfilteredPasteboardTypes] method to assure this
-// method returns the correct response.
+// This method invokes the [imageUnfilteredPasteboardTypes()] class method and
+// checks the list of types returned by that method against the data types in
+// `pasteboard`. If it finds a match, it returns true. When creating a
+// subclass of [NSImageRep] that accepts image data from a non-default
+// pasteboard type, override the [imageUnfilteredPasteboardTypes()] method to
+// assure this method returns the correct response.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSImageRep/canInit(with:)-56pum
+//
+// [imageUnfilteredPasteboardTypes()]: https://developer.apple.com/documentation/AppKit/NSImageRep/imageUnfilteredPasteboardTypes()
 func (_NSImageRepClass NSImageRepClass) CanInitWithPasteboard(pasteboard INSPasteboard) bool {
 	rv := objc.Send[bool](objc.ID(_NSImageRepClass.class), objc.Sel("canInitWithPasteboard:"), pasteboard)
 	return rv

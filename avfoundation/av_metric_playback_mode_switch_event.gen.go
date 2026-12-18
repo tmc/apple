@@ -103,8 +103,12 @@ func NewAVMetricPlaybackModeSwitchEvent() AVMetricPlaybackModeSwitchEvent {
 	return rv
 }
 
-// Deprecated: use NewAVMetricPlaybackModeSwitchEvent instead.
-var NewMetricPlaybackModeSwitchEvent = NewAVMetricPlaybackModeSwitchEvent
+// Deprecated: Use [NewAVMetricPlaybackModeSwitchEvent] instead.
+//
+//go:fix inline
+func NewMetricPlaybackModeSwitchEvent() AVMetricPlaybackModeSwitchEvent {
+	return NewAVMetricPlaybackModeSwitchEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlaybackModeSwitchEventWithCoder(coder foundation.INSCoder) AVMetricPlaybackModeSwitchEvent {
@@ -113,8 +117,12 @@ func NewAVMetricPlaybackModeSwitchEventWithCoder(coder foundation.INSCoder) AVMe
 	return AVMetricPlaybackModeSwitchEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricPlaybackModeSwitchEventWithCoder instead.
-var NewMetricPlaybackModeSwitchEventWithCoder = NewAVMetricPlaybackModeSwitchEventWithCoder
+// Deprecated: Use [NewAVMetricPlaybackModeSwitchEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlaybackModeSwitchEventWithCoder(coder foundation.INSCoder) AVMetricPlaybackModeSwitchEvent {
+	return NewAVMetricPlaybackModeSwitchEventWithCoder(coder)
+}
 
 // Returns the mode into which playback entered.
 //

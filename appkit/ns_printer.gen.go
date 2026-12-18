@@ -146,8 +146,12 @@ func NewNSPrinter() NSPrinter {
 	return rv
 }
 
-// Deprecated: use NewNSPrinter instead.
-var NewPrinter = NewNSPrinter
+// Deprecated: Use [NewNSPrinter] instead.
+//
+//go:fix inline
+func NewPrinter() NSPrinter {
+	return NewNSPrinter()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPrinter/init(coder:)
 func NewNSPrinterWithCoder(coder foundation.INSCoder) NSPrinter {
@@ -156,8 +160,12 @@ func NewNSPrinterWithCoder(coder foundation.INSCoder) NSPrinter {
 	return NSPrinterFromID(rv)
 }
 
-// Deprecated: use NewNSPrinterWithCoder instead.
-var NewPrinterWithCoder = NewNSPrinterWithCoder
+// Deprecated: Use [NewNSPrinterWithCoder] instead.
+//
+//go:fix inline
+func NewPrinterWithCoder(coder foundation.INSCoder) NSPrinter {
+	return NewNSPrinterWithCoder(coder)
+}
 
 // Creates and returns a printer object initialized with the specified printer
 // name.
@@ -175,8 +183,12 @@ func NewNSPrinterWithName(name string) NSPrinter {
 	return NSPrinterFromID(rv)
 }
 
-// Deprecated: use NewNSPrinterWithName instead.
-var NewPrinterWithName = NewNSPrinterWithName
+// Deprecated: Use [NewNSPrinterWithName] instead.
+//
+//go:fix inline
+func NewPrinterWithName(name string) NSPrinter {
+	return NewNSPrinterWithName(name)
+}
 
 // Creates and returns a printer object initialized to the first available
 // printer with the specified make and model information.
@@ -195,8 +207,12 @@ func NewNSPrinterWithType(type_ NSPrinterTypeName) NSPrinter {
 	return NSPrinterFromID(rv)
 }
 
-// Deprecated: use NewNSPrinterWithType instead.
-var NewPrinterWithType = NewNSPrinterWithType
+// Deprecated: Use [NewNSPrinterWithType] instead.
+//
+//go:fix inline
+func NewPrinterWithType(type_ NSPrinterTypeName) NSPrinter {
+	return NewNSPrinterWithType(type_)
+}
 
 // Returns the size of the page for the specified paper type.
 //

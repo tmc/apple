@@ -262,10 +262,10 @@ type IAVAudioPlayer interface {
 	// Topic: Accessing player timing
 
 	// The current playback time, in seconds, within the audio timeline.
-	CurrentTime() foundation.NSTimeInterval
-	SetCurrentTime(value foundation.NSTimeInterval)
+	CurrentTime() foundation.TimeInterval
+	SetCurrentTime(value foundation.TimeInterval)
 	// The total duration, in seconds, of the player’s audio.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 
 	// Topic: Managing audio channels
 
@@ -307,7 +307,7 @@ type IAVAudioPlayer interface {
 	CurrentDevice() string
 	SetCurrentDevice(value string)
 	// The time value, in seconds, of the audio output device’s clock.
-	DeviceCurrentTime() foundation.NSTimeInterval
+	DeviceCurrentTime() foundation.TimeInterval
 }
 
 // Init initializes the instance.
@@ -354,7 +354,6 @@ func NewAVAudioPlayerWithContentsOfURLError(url foundation.NSURL) (AVAudioPlayer
 	instance := getAVAudioPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -394,7 +393,6 @@ func NewAVAudioPlayerWithContentsOfURLFileTypeHintError(url foundation.NSURL, ut
 	instance := getAVAudioPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:fileTypeHint:error:"), url, objc.String(utiString), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -428,7 +426,6 @@ func NewAVAudioPlayerWithDataError(data foundation.NSData) (AVAudioPlayer, error
 	instance := getAVAudioPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -468,7 +465,6 @@ func NewAVAudioPlayerWithDataFileTypeHintError(data foundation.NSData, utiString
 	instance := getAVAudioPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:fileTypeHint:error:"), data, objc.String(utiString), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -501,7 +497,6 @@ func (a AVAudioPlayer) InitWithContentsOfURLError(url foundation.NSURL) (AVAudio
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioPlayerFromID(rv), nil
@@ -531,7 +526,6 @@ func (a AVAudioPlayer) InitWithContentsOfURLFileTypeHintError(url foundation.NSU
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithContentsOfURL:fileTypeHint:error:"), url, objc.String(utiString), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioPlayerFromID(rv), nil
@@ -555,7 +549,6 @@ func (a AVAudioPlayer) InitWithDataError(data foundation.NSData) (AVAudioPlayer,
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioPlayerFromID(rv), nil
@@ -585,7 +578,6 @@ func (a AVAudioPlayer) InitWithDataFileTypeHintError(data foundation.NSData, uti
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithData:fileTypeHint:error:"), data, objc.String(utiString), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioPlayerFromID(rv), nil
@@ -870,20 +862,20 @@ func (a AVAudioPlayer) SetNumberOfLoops(value int) {
 // implement audio fast-forward and rewind functions.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/currentTime
-func (a AVAudioPlayer) CurrentTime() foundation.NSTimeInterval {
+func (a AVAudioPlayer) CurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("currentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (a AVAudioPlayer) SetCurrentTime(value foundation.NSTimeInterval) {
+func (a AVAudioPlayer) SetCurrentTime(value foundation.TimeInterval) {
 	objc.Send[struct{}](a.ID, objc.Sel("setCurrentTime:"), value)
 }
 
 // The total duration, in seconds, of the player’s audio.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/duration
-func (a AVAudioPlayer) Duration() foundation.NSTimeInterval {
+func (a AVAudioPlayer) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The number of audio channels in the player’s audio.
@@ -986,7 +978,7 @@ func (a AVAudioPlayer) SetCurrentDevice(value string) {
 // paused state, device time reverts to `0.0`.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioPlayer/deviceCurrentTime
-func (a AVAudioPlayer) DeviceCurrentTime() foundation.NSTimeInterval {
+func (a AVAudioPlayer) DeviceCurrentTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceCurrentTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

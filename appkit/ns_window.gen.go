@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/quartzcore"
@@ -2312,8 +2313,12 @@ func NewNSWindow() NSWindow {
 	return rv
 }
 
-// Deprecated: use NewNSWindow instead.
-var NewWindow = NewNSWindow
+// Deprecated: Use [NewNSWindow] instead.
+//
+//go:fix inline
+func NewWindow() NSWindow {
+	return NewNSWindow()
+}
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -2326,8 +2331,12 @@ func NewNSWindowWithCoder(coder foundation.INSCoder) NSWindow {
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: use NewNSWindowWithCoder instead.
-var NewWindowWithCoder = NewNSWindowWithCoder
+// Deprecated: Use [NewNSWindowWithCoder] instead.
+//
+//go:fix inline
+func NewWindowWithCoder(coder foundation.INSCoder) NSWindow {
+	return NewNSWindowWithCoder(coder)
+}
 
 // Initializes the window with the specified values.
 //
@@ -2377,8 +2386,12 @@ func NewNSWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: use NewNSWindowWithContentRectStyleMaskBackingDefer instead.
-var NewWindowWithContentRectStyleMaskBackingDefer = NewNSWindowWithContentRectStyleMaskBackingDefer
+// Deprecated: Use [NewNSWindowWithContentRectStyleMaskBackingDefer] instead.
+//
+//go:fix inline
+func NewWindowWithContentRectStyleMaskBackingDefer(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool) NSWindow {
+	return NewNSWindowWithContentRectStyleMaskBackingDefer(contentRect, style, backingStoreType, flag)
+}
 
 // Initializes an allocated window with the specified values.
 //
@@ -2431,8 +2444,12 @@ func NewNSWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefound
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: use NewNSWindowWithContentRectStyleMaskBackingDeferScreen instead.
-var NewWindowWithContentRectStyleMaskBackingDeferScreen = NewNSWindowWithContentRectStyleMaskBackingDeferScreen
+// Deprecated: Use [NewNSWindowWithContentRectStyleMaskBackingDeferScreen] instead.
+//
+//go:fix inline
+func NewWindowWithContentRectStyleMaskBackingDeferScreen(contentRect corefoundation.CGRect, style NSWindowStyleMask, backingStoreType NSBackingStoreType, flag bool, screen INSScreen) NSWindow {
+	return NewNSWindowWithContentRectStyleMaskBackingDeferScreen(contentRect, style, backingStoreType, flag, screen)
+}
 
 // Creates a titled window that contains the specified content view
 // controller.
@@ -2464,8 +2481,12 @@ func NewNSWindowWithContentViewController(contentViewController INSViewControlle
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: use NewNSWindowWithContentViewController instead.
-var NewWindowWithContentViewController = NewNSWindowWithContentViewController
+// Deprecated: Use [NewNSWindowWithContentViewController] instead.
+//
+//go:fix inline
+func NewWindowWithContentViewController(contentViewController INSViewController) NSWindow {
+	return NewNSWindowWithContentViewController(contentViewController)
+}
 
 // Returns a Cocoa window created from a Carbon window.
 //
@@ -2495,8 +2516,12 @@ func NewNSWindowWithWindowRef(windowRef WindowRef) NSWindow {
 	return NSWindowFromID(rv)
 }
 
-// Deprecated: use NewNSWindowWithWindowRef instead.
-var NewWindowWithWindowRef = NewNSWindowWithWindowRef
+// Deprecated: Use [NewNSWindowWithWindowRef] instead.
+//
+//go:fix inline
+func NewWindowWithWindowRef(windowRef WindowRef) NSWindow {
+	return NewNSWindowWithWindowRef(windowRef)
+}
 
 // Initializes the window with the specified values.
 //
@@ -2727,8 +2752,8 @@ func (w NSWindow) SetContentBorderThicknessForEdge(thickness float64, edge found
 //
 // See: https://developer.apple.com/documentation/AppKit/NSWindow/displayLink(target:selector:)
 func (w NSWindow) DisplayLinkWithTargetSelector(target objectivec.IObject, selector objc.SEL) quartzcore.CADisplayLink {
-	rv := objc.Send[quartzcore.CADisplayLink](w.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
-	return quartzcore.CADisplayLink(rv)
+	rv := objc.Send[objc.ID](w.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
+	return quartzcore.CADisplayLinkFromID(rv)
 }
 
 // Returns the window’s content rectangle with a given frame rectangle.
@@ -9763,74 +9788,95 @@ func (o NSWindow) SetIdentifier(value NSUserInterfaceItemIdentifier) {
 // BeginSheet is a synchronous wrapper around [NSWindow.BeginSheetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWindow) BeginSheet(ctx context.Context, sheetWindow INSWindow) (NSModalResponse, error) {
-	done := make(chan NSModalResponse, 1)
-	w.BeginSheetCompletionHandler(sheetWindow, func(val NSModalResponse) {
-		done <- val
+	done := objcresult.New(func(r *NSModalResponse) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(NSModalResponse), ctx.Err()
+	w.BeginSheetCompletionHandler(sheetWindow, func(val NSModalResponse) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NSModalResponse), _err
 	}
+	return *_res, nil
 }
 
 // BeginCriticalSheet is a synchronous wrapper around [NSWindow.BeginCriticalSheetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWindow) BeginCriticalSheet(ctx context.Context, sheetWindow INSWindow) (NSModalResponse, error) {
-	done := make(chan NSModalResponse, 1)
-	w.BeginCriticalSheetCompletionHandler(sheetWindow, func(val NSModalResponse) {
-		done <- val
+	done := objcresult.New(func(r *NSModalResponse) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(NSModalResponse), ctx.Err()
+	w.BeginCriticalSheetCompletionHandler(sheetWindow, func(val NSModalResponse) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NSModalResponse), _err
 	}
+	return *_res, nil
 }
 
 // TransferWindowSharingToWindow is a synchronous wrapper around [NSWindow.TransferWindowSharingToWindowCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWindow) TransferWindowSharingToWindow(ctx context.Context, window INSWindow) error {
-	done := make(chan error, 1)
-	w.TransferWindowSharingToWindowCompletionHandler(window, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.TransferWindowSharingToWindowCompletionHandler(window, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestSharingOfWindow is a synchronous wrapper around [NSWindow.RequestSharingOfWindowCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWindow) RequestSharingOfWindow(ctx context.Context, window INSWindow) error {
-	done := make(chan error, 1)
-	w.RequestSharingOfWindowCompletionHandler(window, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.RequestSharingOfWindowCompletionHandler(window, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestSharingOfWindowUsingPreviewTitle is a synchronous wrapper around [NSWindow.RequestSharingOfWindowUsingPreviewTitleCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w NSWindow) RequestSharingOfWindowUsingPreviewTitle(ctx context.Context, image INSImage, title string) error {
-	done := make(chan error, 1)
-	w.RequestSharingOfWindowUsingPreviewTitleCompletionHandler(image, title, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.RequestSharingOfWindowUsingPreviewTitleCompletionHandler(image, title, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

@@ -50,6 +50,8 @@ func (pc PLSubmissionFilePLLClass) Alloc() PLSubmissionFilePLL {
 //   - [PLSubmissionFilePLL.CopyLastArchiveToPath]
 //   - [PLSubmissionFilePLL.CopyPowerlogToPath]
 //   - [PLSubmissionFilePLL.CopyUpgradePowerlogToPath]
+//   - [PLSubmissionFilePLL.DeclaredRetentionIsExactly24HoursForLegacyEntryKeyConfig]
+//   - [PLSubmissionFilePLL.DeclaredRetentionIsExactly24HoursForTimeToLiveInDays]
 //   - [PLSubmissionFilePLL.EmitCopyResult]
 //   - [PLSubmissionFilePLL.EmitDecompressionResult]
 //   - [PLSubmissionFilePLL.EmitFileExists]
@@ -60,6 +62,8 @@ func (pc PLSubmissionFilePLLClass) Alloc() PLSubmissionFilePLL {
 //   - [PLSubmissionFilePLL.SetIsEnergyTasking]
 //   - [PLSubmissionFilePLL.LogSubmissionSizeToAnalyticsWithUncompressedSize]
 //   - [PLSubmissionFilePLL.PrepareDatabaseAtPath]
+//   - [PLSubmissionFilePLL.TableHas24HourRetention]
+//   - [PLSubmissionFilePLL.TrialsTaskingTrimFiltersForTablesBeforeDate]
 //   - [PLSubmissionFilePLL.UpdateSubmissionTagWithConnection]
 type PLSubmissionFilePLL struct {
 	PLSubmissionFile
@@ -83,6 +87,8 @@ var _ IPLSubmissionFilePLL = PLSubmissionFilePLL{}
 //   - [IPLSubmissionFilePLL.CopyLastArchiveToPath]
 //   - [IPLSubmissionFilePLL.CopyPowerlogToPath]
 //   - [IPLSubmissionFilePLL.CopyUpgradePowerlogToPath]
+//   - [IPLSubmissionFilePLL.DeclaredRetentionIsExactly24HoursForLegacyEntryKeyConfig]
+//   - [IPLSubmissionFilePLL.DeclaredRetentionIsExactly24HoursForTimeToLiveInDays]
 //   - [IPLSubmissionFilePLL.EmitCopyResult]
 //   - [IPLSubmissionFilePLL.EmitDecompressionResult]
 //   - [IPLSubmissionFilePLL.EmitFileExists]
@@ -93,6 +99,8 @@ var _ IPLSubmissionFilePLL = PLSubmissionFilePLL{}
 //   - [IPLSubmissionFilePLL.SetIsEnergyTasking]
 //   - [IPLSubmissionFilePLL.LogSubmissionSizeToAnalyticsWithUncompressedSize]
 //   - [IPLSubmissionFilePLL.PrepareDatabaseAtPath]
+//   - [IPLSubmissionFilePLL.TableHas24HourRetention]
+//   - [IPLSubmissionFilePLL.TrialsTaskingTrimFiltersForTablesBeforeDate]
 //   - [IPLSubmissionFilePLL.UpdateSubmissionTagWithConnection]
 type IPLSubmissionFilePLL interface {
 	IPLSubmissionFile
@@ -105,6 +113,8 @@ type IPLSubmissionFilePLL interface {
 	CopyLastArchiveToPath(path objectivec.IObject) bool
 	CopyPowerlogToPath(path objectivec.IObject) bool
 	CopyUpgradePowerlogToPath(path objectivec.IObject) bool
+	DeclaredRetentionIsExactly24HoursForLegacyEntryKeyConfig(config objectivec.IObject) bool
+	DeclaredRetentionIsExactly24HoursForTimeToLiveInDays(days uint64) bool
 	EmitCopyResult(result bool)
 	EmitDecompressionResult(result bool)
 	EmitFileExists(exists bool)
@@ -115,6 +125,8 @@ type IPLSubmissionFilePLL interface {
 	SetIsEnergyTasking(value bool)
 	LogSubmissionSizeToAnalyticsWithUncompressedSize(analytics uint64, size uint64)
 	PrepareDatabaseAtPath(path objectivec.IObject) bool
+	TableHas24HourRetention(retention objectivec.IObject) bool
+	TrialsTaskingTrimFiltersForTablesBeforeDate(tables objectivec.IObject, date objectivec.IObject) objectivec.IObject
 	UpdateSubmissionTagWithConnection(connection objectivec.IObject) objectivec.IObject
 }
 
@@ -171,6 +183,14 @@ func (p PLSubmissionFilePLL) CopyUpgradePowerlogToPath(path objectivec.IObject) 
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("copyUpgradePowerlogToPath:"), path)
 	return rv
 }
+func (p PLSubmissionFilePLL) DeclaredRetentionIsExactly24HoursForLegacyEntryKeyConfig(config objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("declaredRetentionIsExactly24HoursForLegacyEntryKeyConfig:"), config)
+	return rv
+}
+func (p PLSubmissionFilePLL) DeclaredRetentionIsExactly24HoursForTimeToLiveInDays(days uint64) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("declaredRetentionIsExactly24HoursForTimeToLiveInDays:"), days)
+	return rv
+}
 func (p PLSubmissionFilePLL) EmitCopyResult(result bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("emitCopyResult:"), result)
 }
@@ -195,6 +215,14 @@ func (p PLSubmissionFilePLL) LogSubmissionSizeToAnalyticsWithUncompressedSize(an
 func (p PLSubmissionFilePLL) PrepareDatabaseAtPath(path objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("prepareDatabaseAtPath:"), path)
 	return rv
+}
+func (p PLSubmissionFilePLL) TableHas24HourRetention(retention objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("tableHas24HourRetention:"), retention)
+	return rv
+}
+func (p PLSubmissionFilePLL) TrialsTaskingTrimFiltersForTablesBeforeDate(tables objectivec.IObject, date objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("trialsTaskingTrimFiltersForTables:beforeDate:"), tables, date)
+	return objectivec.Object{ID: rv}
 }
 func (p PLSubmissionFilePLL) UpdateSubmissionTagWithConnection(connection objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("updateSubmissionTagWithConnection:"), connection)

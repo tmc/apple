@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -120,7 +121,6 @@ func NewDiskImageCreatorFromFolderWithURLDefaultFormatError(url foundation.NSURL
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageCreatorFromFolder{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -138,7 +138,6 @@ func NewDiskImageCreatorFromFolderWithURLError(url foundation.NSURL) (DiskImageC
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageCreatorFromFolder{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -151,7 +150,6 @@ func (d DiskImageCreatorFromFolder) CompactAndEjectWithCreateParamsError(params 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("compactAndEjectWithCreateParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -170,7 +168,6 @@ func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderProgressCreateParams
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createImageWithSrcFolder:progress:createParams:convertParams:error:"), folder, progress, params, unsafe.Pointer(params2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -183,7 +180,6 @@ func (d DiskImageCreatorFromFolder) ResizeDataPartitionWithError() (bool, error)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeDataPartitionWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -199,7 +195,6 @@ func (d DiskImageCreatorFromFolder) UpdatePartitionMapWithError() (bool, error) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("updatePartitionMapWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -212,7 +207,6 @@ func (d DiskImageCreatorFromFolder) InitWithURLError(url foundation.NSURL) (Disk
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageCreatorFromFolder{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DiskImageCreatorFromFolderFromID(rv), nil
@@ -224,7 +218,6 @@ func (_DiskImageCreatorFromFolderClass DiskImageCreatorFromFolderClass) AllowPar
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageCreatorFromFolderClass.class), objc.Sel("allowParallelModeWithURL:outMode:error:"), url, unsafe.Pointer(&mode), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -236,14 +229,10 @@ func (_DiskImageCreatorFromFolderClass DiskImageCreatorFromFolderClass) AllowPar
 // CreateImageWithSrcFolderCompletionBlockSync is a synchronous wrapper around [DiskImageCreatorFromFolder.CreateImageWithSrcFolderCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DiskImageCreatorFromFolder) CreateImageWithSrcFolderCompletionBlockSync(ctx context.Context, folder objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.CreateImageWithSrcFolderCompletionBlock(folder, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

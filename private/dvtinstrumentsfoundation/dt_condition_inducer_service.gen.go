@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -65,17 +66,16 @@ func (dc DTConditionInducerServiceClass) Alloc() DTConditionInducerService {
 //   - [DTConditionInducerService.Hash]
 //   - [DTConditionInducerService.Superclass]
 type DTConditionInducerService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTConditionInducerServiceFromID constructs a [DTConditionInducerService] from an objc.ID.
 func DTConditionInducerServiceFromID(id objc.ID) DTConditionInducerService {
-	return DTConditionInducerService{objectivec.Object{ID: id}}
+	return DTConditionInducerService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTConditionInducerService embeds objectivec.Object because the parent type is
-// unavailable, but IDTConditionInducerService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTConditionInducerService implements IDTConditionInducerService.
+var _ IDTConditionInducerService = DTConditionInducerService{}
 
 // An interface definition for the [DTConditionInducerService] class.
 //
@@ -172,7 +172,8 @@ func (d DTConditionInducerService) CanDisconnectServiceConnection() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_disconnectServiceConnection"))
 }
 func (d DTConditionInducerService) _requestAvailableConditionInducersWithCompletion(completion VoidHandler) {
-	_block0, _ := NewVoidBlock(completion)
+	_block0, _cleanup0 := NewVoidBlock(completion)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestAvailableConditionInducersWithCompletion:"), _block0)
 }
 
@@ -191,7 +192,8 @@ func (d DTConditionInducerService) CanRequestAvailableConditionInducersWithCompl
 	return objc.RespondsToSelector(d.ID, objc.Sel("_requestAvailableConditionInducersWithCompletion:"))
 }
 func (d DTConditionInducerService) _requestDisableActiveConditionInducerWithCompletion(completion VoidHandler) {
-	_block0, _ := NewVoidBlock(completion)
+	_block0, _cleanup0 := NewVoidBlock(completion)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestDisableActiveConditionInducerWithCompletion:"), _block0)
 }
 
@@ -210,7 +212,8 @@ func (d DTConditionInducerService) CanRequestDisableActiveConditionInducerWithCo
 	return objc.RespondsToSelector(d.ID, objc.Sel("_requestDisableActiveConditionInducerWithCompletion:"))
 }
 func (d DTConditionInducerService) _requestDisableConditionInducerWithIdentifierCompletion(identifier objectivec.IObject, completion VoidHandler) {
-	_block1, _ := NewVoidBlock(completion)
+	_block1, _cleanup1 := NewVoidBlock(completion)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestDisableConditionInducerWithIdentifier:completion:"), identifier, _block1)
 }
 
@@ -229,7 +232,8 @@ func (d DTConditionInducerService) CanRequestDisableConditionInducerWithIdentifi
 	return objc.RespondsToSelector(d.ID, objc.Sel("_requestDisableConditionInducerWithIdentifier:completion:"))
 }
 func (d DTConditionInducerService) _requestEnableConditionInducerWithIdentifierProfileIdentifierCompletion(identifier objectivec.IObject, identifier2 objectivec.IObject, completion VoidHandler) {
-	_block2, _ := NewVoidBlock(completion)
+	_block2, _cleanup2 := NewVoidBlock(completion)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_requestEnableConditionInducerWithIdentifier:profileIdentifier:completion:"), identifier, identifier2, _block2)
 }
 
@@ -305,59 +309,43 @@ func (d DTConditionInducerService) Superclass() objc.Class {
 // _requestAvailableConditionInducers is a synchronous wrapper around [DTConditionInducerService._requestAvailableConditionInducersWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTConditionInducerService) _requestAvailableConditionInducers(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._requestAvailableConditionInducersWithCompletion(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _requestDisableActiveConditionInducer is a synchronous wrapper around [DTConditionInducerService._requestDisableActiveConditionInducerWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTConditionInducerService) _requestDisableActiveConditionInducer(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._requestDisableActiveConditionInducerWithCompletion(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _requestDisableConditionInducerWithIdentifierCompletionSync is a synchronous wrapper around [DTConditionInducerService._requestDisableConditionInducerWithIdentifierCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTConditionInducerService) _requestDisableConditionInducerWithIdentifierCompletionSync(ctx context.Context, identifier objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._requestDisableConditionInducerWithIdentifierCompletion(identifier, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _requestEnableConditionInducerWithIdentifierProfileIdentifierCompletionSync is a synchronous wrapper around [DTConditionInducerService._requestEnableConditionInducerWithIdentifierProfileIdentifierCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTConditionInducerService) _requestEnableConditionInducerWithIdentifierProfileIdentifierCompletionSync(ctx context.Context, identifier objectivec.IObject, identifier2 objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._requestEnableConditionInducerWithIdentifierProfileIdentifierCompletion(identifier, identifier2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

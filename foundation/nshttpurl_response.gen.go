@@ -147,8 +147,12 @@ func NewNSHTTPURLResponseWithCoder(coder INSCoder) HTTPURLResponse {
 	return HTTPURLResponseFromID(rv)
 }
 
-// Deprecated: use NewNSHTTPURLResponseWithCoder instead.
-var NewHTTPURLResponseWithCoder = NewNSHTTPURLResponseWithCoder
+// Deprecated: Use [NewNSHTTPURLResponseWithCoder] instead.
+//
+//go:fix inline
+func NewHTTPURLResponseWithCoder(coder INSCoder) HTTPURLResponse {
+	return NewNSHTTPURLResponseWithCoder(coder)
+}
 
 // Creates an initialized [NSURLResponse] object with the URL, MIME type,
 // length, and text encoding set to given values.
@@ -177,8 +181,12 @@ func NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(UR
 	return HTTPURLResponseFromID(rv)
 }
 
-// Deprecated: use NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName instead.
-var NewHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName = NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName
+// Deprecated: Use [NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName] instead.
+//
+//go:fix inline
+func NewHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) HTTPURLResponse {
+	return NewNSHTTPURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL, MIMEType, length, name)
+}
 
 // Initializes an HTTP URL response object with a status code, protocol
 // version, and response headers.
@@ -208,8 +216,12 @@ func NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url INSURL, st
 	return HTTPURLResponseFromID(rv)
 }
 
-// Deprecated: use NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields instead.
-var NewHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields = NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields
+// Deprecated: Use [NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields] instead.
+//
+//go:fix inline
+func NewHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url INSURL, statusCode int, HTTPVersion string, headerFields INSDictionary) HTTPURLResponse {
+	return NewNSHTTPURLResponseWithURLStatusCodeHTTPVersionHeaderFields(url, statusCode, HTTPVersion, headerFields)
+}
 
 // Initializes an HTTP URL response object with a status code, protocol
 // version, and response headers.

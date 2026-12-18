@@ -2023,6 +2023,33 @@ func NewUintBoolBlock(handler UintBoolHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
+// UnicharUintHandler handles completion with primitive and object results.
+//
+// Used by:
+//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
+type UnicharUintHandler = func(Unichar, uint)
+
+// NewUnicharUintBlock wraps a Go [UnicharUintHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
+//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
+func NewUnicharUintBlock(handler UnicharUintHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive Unichar, extra0 uint) {
+		handler(primitive, extra0)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // UnsafePointerNSRangeBoolHandler handles The block to apply to byte ranges in the array.
 //   - bytes: The bytes for the current range. This pointer is valid until the data object is deallocated.
 //   - byteRange: The range of the current data bytes.
@@ -2171,12 +2198,3 @@ func NewXPCConnectionErrorBlock(handler XPCConnectionErrorHandler) (objc.ID, fun
 	})
 	return objc.ID(block), func() { block.Release() }
 }
-
-// unsignedshortUintHandler is the signature for a completion handler block.
-//
-// Used by:
-//   - [NSConstantString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSMutableString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSSimpleCString.InitWithCharactersNoCopyLengthDeallocator]
-//   - [NSString.InitWithCharactersNoCopyLengthDeallocator]
-type unsignedshortUintHandler = func(uint16, uint)

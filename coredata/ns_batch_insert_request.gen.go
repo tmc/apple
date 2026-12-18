@@ -58,8 +58,7 @@ func (nc NSBatchInsertRequestClass) Alloc() NSBatchInsertRequest {
 //   - [NSBatchInsertRequest.SetDictionaryHandler]
 //   - [NSBatchInsertRequest.Entity]: The managed entity to insert data into.
 //   - [NSBatchInsertRequest.EntityName]: The name of the managed entity to insert data into.
-//   - [NSBatchInsertRequest.ManagedObjectHandler]: A closure that provides a managed object for your app to insert data into.
-//   - [NSBatchInsertRequest.SetManagedObjectHandler]
+//   - [NSBatchInsertRequest.SetManagedObjectHandler]: A closure that provides a managed object for your app to insert data into.
 //   - [NSBatchInsertRequest.ObjectsToInsert]: An array of dictionaries that represents the objects to insert with the keys as attribute names and their assigned values.
 //   - [NSBatchInsertRequest.SetObjectsToInsert]
 //   - [NSBatchInsertRequest.ResultType]: The type of result that Core Data returns from this request.
@@ -95,8 +94,7 @@ func NSBatchInsertRequestFromID(id objc.ID) NSBatchInsertRequest {
 //   - [INSBatchInsertRequest.SetDictionaryHandler]
 //   - [INSBatchInsertRequest.Entity]: The managed entity to insert data into.
 //   - [INSBatchInsertRequest.EntityName]: The name of the managed entity to insert data into.
-//   - [INSBatchInsertRequest.ManagedObjectHandler]: A closure that provides a managed object for your app to insert data into.
-//   - [INSBatchInsertRequest.SetManagedObjectHandler]
+//   - [INSBatchInsertRequest.SetManagedObjectHandler]: A closure that provides a managed object for your app to insert data into.
 //   - [INSBatchInsertRequest.ObjectsToInsert]: An array of dictionaries that represents the objects to insert with the keys as attribute names and their assigned values.
 //   - [INSBatchInsertRequest.SetObjectsToInsert]
 //   - [INSBatchInsertRequest.ResultType]: The type of result that Core Data returns from this request.
@@ -127,7 +125,6 @@ type INSBatchInsertRequest interface {
 	// The name of the managed entity to insert data into.
 	EntityName() string
 	// A closure that provides a managed object for your app to insert data into.
-	ManagedObjectHandler() BoolManagedObjectHandler
 	SetManagedObjectHandler(value BoolManagedObjectHandler)
 	// An array of dictionaries that represents the objects to insert with the keys as attribute names and their assigned values.
 	ObjectsToInsert() foundation.INSDictionary
@@ -329,11 +326,6 @@ func (b NSBatchInsertRequest) EntityName() string {
 // A closure that provides a managed object for your app to insert data into.
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchInsertRequest/managedObjectHandler
-func (b NSBatchInsertRequest) ManagedObjectHandler() BoolManagedObjectHandler {
-	rv := objc.Send[objc.ID](b.ID, objc.Sel("managedObjectHandler"))
-	_ = rv
-	return nil
-}
 func (b NSBatchInsertRequest) SetManagedObjectHandler(value BoolManagedObjectHandler) {
 	block, cleanup := NewBoolManagedObjectBlock(value)
 	defer cleanup()

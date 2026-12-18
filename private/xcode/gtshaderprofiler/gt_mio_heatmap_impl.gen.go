@@ -175,6 +175,10 @@ func NewGTMioHeatmapImpl() GTMioHeatmapImpl {
 
 func NewGTMioHeatmapImplWithEncoderInfoWitdhHeightDepthQuadDataType(info *GTMioEncoderMetadata, witdh uint64, height uint64, depth uint64, data objectivec.IObject, type_ uint64) GTMioHeatmapImpl {
 	instance := getGTMioHeatmapImplClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEncoderInfo:witdh:height:depth:quadData:type:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioHeatmapImpl{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEncoderInfo:witdh:height:depth:quadData:type:"), unsafe.Pointer(info), witdh, height, depth, data, type_)
 	return GTMioHeatmapImplFromID(rv)
 }

@@ -48,12 +48,6 @@ type Service struct {
 	Connect uint32
 }
 
-// Subscription
-type Subscription struct {
-	Subscription        IOReportSubscriptionCFRef
-	Subscribed_channels *foundation.NSMutableDictionary
-}
-
 // IOReportSubscriptionCF
 type IOReportSubscriptionCF struct {
 }

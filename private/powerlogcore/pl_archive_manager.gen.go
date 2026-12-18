@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -72,6 +73,8 @@ func (pc PLArchiveManagerClass) Alloc() PLArchiveManager {
 //   - [PLArchiveManager.Enable]
 //   - [PLArchiveManager.Enabled]
 //   - [PLArchiveManager.SetEnabled]
+//   - [PLArchiveManager.FireArchiveListener]
+//   - [PLArchiveManager.SetFireArchiveListener]
 //   - [PLArchiveManager.GetArchivingCriteria]
 //   - [PLArchiveManager.HandleFailureForArchiveEntry]
 //   - [PLArchiveManager.Interrupted]
@@ -145,6 +148,8 @@ var _ IPLArchiveManager = PLArchiveManager{}
 //   - [IPLArchiveManager.Enable]
 //   - [IPLArchiveManager.Enabled]
 //   - [IPLArchiveManager.SetEnabled]
+//   - [IPLArchiveManager.FireArchiveListener]
+//   - [IPLArchiveManager.SetFireArchiveListener]
 //   - [IPLArchiveManager.GetArchivingCriteria]
 //   - [IPLArchiveManager.HandleFailureForArchiveEntry]
 //   - [IPLArchiveManager.Interrupted]
@@ -207,6 +212,8 @@ type IPLArchiveManager interface {
 	Enable()
 	Enabled() bool
 	SetEnabled(value bool)
+	FireArchiveListener() IPLCFNotificationOperatorComposition
+	SetFireArchiveListener(value IPLCFNotificationOperatorComposition)
 	GetArchivingCriteria() objectivec.IObject
 	HandleFailureForArchiveEntry(failure int64, entry objectivec.IObject)
 	Interrupted() bool
@@ -305,7 +312,8 @@ func (p PLArchiveManager) Recover() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("recover"))
 }
 func (p PLArchiveManager) RegisterForArchivingNotificationUsingBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForArchivingNotificationUsingBlock:"), _block0)
 }
 func (p PLArchiveManager) RunActivityWithLastCompletedDate(date objectivec.IObject) {
@@ -444,6 +452,13 @@ func (p PLArchiveManager) Enabled() bool {
 func (p PLArchiveManager) SetEnabled(value bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setEnabled:"), value)
 }
+func (p PLArchiveManager) FireArchiveListener() IPLCFNotificationOperatorComposition {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("fireArchiveListener"))
+	return PLCFNotificationOperatorCompositionFromID(objc.ID(rv))
+}
+func (p PLArchiveManager) SetFireArchiveListener(value IPLCFNotificationOperatorComposition) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setFireArchiveListener:"), value)
+}
 func (p PLArchiveManager) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("hash"))
 	return rv
@@ -498,14 +513,10 @@ func (p PLArchiveManager) Superclass() objc.Class {
 // RegisterForArchivingNotificationUsingBlockSync is a synchronous wrapper around [PLArchiveManager.RegisterForArchivingNotificationUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLArchiveManager) RegisterForArchivingNotificationUsingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.RegisterForArchivingNotificationUsingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

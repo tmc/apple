@@ -47,6 +47,7 @@ func (gc GanacheTensorViewerGanacheTensorViewerFieldClass) Alloc() GanacheTensor
 //
 //   - [GanacheTensorViewerGanacheTensorViewerField.Components]
 //   - [GanacheTensorViewerGanacheTensorViewerField.FieldColor]
+//   - [GanacheTensorViewerGanacheTensorViewerField.FieldCompare]
 //   - [GanacheTensorViewerGanacheTensorViewerField.FieldFixed]
 //   - [GanacheTensorViewerGanacheTensorViewerField.FieldVisible]
 //   - [GanacheTensorViewerGanacheTensorViewerField.Rows]
@@ -72,6 +73,7 @@ var _ IGanacheTensorViewerGanacheTensorViewerField = GanacheTensorViewerGanacheT
 //
 //   - [IGanacheTensorViewerGanacheTensorViewerField.Components]
 //   - [IGanacheTensorViewerGanacheTensorViewerField.FieldColor]
+//   - [IGanacheTensorViewerGanacheTensorViewerField.FieldCompare]
 //   - [IGanacheTensorViewerGanacheTensorViewerField.FieldFixed]
 //   - [IGanacheTensorViewerGanacheTensorViewerField.FieldVisible]
 //   - [IGanacheTensorViewerGanacheTensorViewerField.Rows]
@@ -86,6 +88,7 @@ type IGanacheTensorViewerGanacheTensorViewerField interface {
 
 	Components() uint64
 	FieldColor() bool
+	FieldCompare() bool
 	FieldFixed() bool
 	FieldVisible() bool
 	Rows() uint64
@@ -107,6 +110,10 @@ func (g GanacheTensorViewerGanacheTensorViewerField) Components() uint64 {
 }
 func (g GanacheTensorViewerGanacheTensorViewerField) FieldColor() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("fieldColor"))
+	return rv
+}
+func (g GanacheTensorViewerGanacheTensorViewerField) FieldCompare() bool {
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("fieldCompare"))
 	return rv
 }
 func (g GanacheTensorViewerGanacheTensorViewerField) FieldFixed() bool {

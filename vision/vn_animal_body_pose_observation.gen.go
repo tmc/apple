@@ -147,7 +147,6 @@ func (a VNAnimalBodyPoseObservation) RecognizedPointForJointNameError(jointName 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("recognizedPointForJointName:error:"), jointName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNRecognizedPoint{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNRecognizedPointFromID(rv), nil
@@ -167,7 +166,6 @@ func (a VNAnimalBodyPoseObservation) RecognizedPointsForJointsGroupNameError(joi
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("recognizedPointsForJointsGroupName:error:"), jointsGroupName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil

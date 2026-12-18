@@ -65,7 +65,7 @@ func (nc NSUserNotificationCenterClass) Alloc() NSUserNotificationCenter {
 // A delivered user notification has an
 // [NSUserNotification.ActualDeliveryDate]. That’s the date when it moved
 // from being scheduled to delivered, or when it was manually delivered using
-// the [NSUserNotificationCenter.DeliverNotification] method.
+// the [deliver(_:)] method.
 //
 // The application and the user notification center are both ultimately
 // subject to the user’s preferences. If the user decides to hide all alerts
@@ -96,6 +96,8 @@ func (nc NSUserNotificationCenterClass) Alloc() NSUserNotificationCenter {
 //   - [NSUserNotificationCenter.SetDelegate]
 //
 // See: https://developer.apple.com/documentation/Foundation/NSUserNotificationCenter
+//
+// [deliver(_:)]: https://developer.apple.com/documentation/Foundation/NSUserNotificationCenter/deliver(_:)
 type NSUserNotificationCenter struct {
 	objectivec.Object
 }
@@ -167,8 +169,12 @@ func NewNSUserNotificationCenter() NSUserNotificationCenter {
 	return rv
 }
 
-// Deprecated: use NewNSUserNotificationCenter instead.
-var NewUserNotificationCenter = NewNSUserNotificationCenter
+// Deprecated: Use [NewNSUserNotificationCenter] instead.
+//
+//go:fix inline
+func NewUserNotificationCenter() NSUserNotificationCenter {
+	return NewNSUserNotificationCenter()
+}
 
 // Specifies an array of scheduled user notifications that have not yet been
 // delivered.

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -189,8 +190,12 @@ func NewNSExtensionContext() NSExtensionContext {
 	return rv
 }
 
-// Deprecated: use NewNSExtensionContext instead.
-var NewExtensionContext = NewNSExtensionContext
+// Deprecated: Use [NewNSExtensionContext] instead.
+//
+//go:fix inline
+func NewExtensionContext() NSExtensionContext {
+	return NewNSExtensionContext()
+}
 
 // Tells the host app to complete the app extension request with an array of
 // result items.
@@ -350,29 +355,35 @@ func (e NSExtensionContext) SetNotificationActions(value []objectivec.IObject) {
 // CompleteRequestReturningItems is a synchronous wrapper around [NSExtensionContext.CompleteRequestReturningItemsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e NSExtensionContext) CompleteRequestReturningItems(ctx context.Context, items INSArray) (bool, error) {
-	done := make(chan bool, 1)
-	e.CompleteRequestReturningItemsCompletionHandler(items, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	e.CompleteRequestReturningItemsCompletionHandler(items, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // OpenURL is a synchronous wrapper around [NSExtensionContext.OpenURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e NSExtensionContext) OpenURL(ctx context.Context, URL INSURL) (bool, error) {
-	done := make(chan bool, 1)
-	e.OpenURLCompletionHandler(URL, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	e.OpenURLCompletionHandler(URL, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

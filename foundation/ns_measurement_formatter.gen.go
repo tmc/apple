@@ -163,8 +163,12 @@ func NewNSMeasurementFormatterWithCoder(coder INSCoder) MeasurementFormatter {
 	return MeasurementFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSMeasurementFormatterWithCoder instead.
-var NewMeasurementFormatterWithCoder = NewNSMeasurementFormatterWithCoder
+// Deprecated: Use [NewNSMeasurementFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewMeasurementFormatterWithCoder(coder INSCoder) MeasurementFormatter {
+	return NewNSMeasurementFormatterWithCoder(coder)
+}
 
 // Creates and returns a localized string representation of the provided
 // measurement.

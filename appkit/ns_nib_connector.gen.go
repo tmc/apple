@@ -130,8 +130,12 @@ func NewNSNibConnector() NSNibConnector {
 	return rv
 }
 
-// Deprecated: use NewNSNibConnector instead.
-var NewNibConnector = NewNSNibConnector
+// Deprecated: Use [NewNSNibConnector] instead.
+//
+//go:fix inline
+func NewNibConnector() NSNibConnector {
+	return NewNSNibConnector()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSNibConnector/establishConnection
 func (n NSNibConnector) EstablishConnection() {

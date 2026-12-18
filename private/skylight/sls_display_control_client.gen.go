@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -203,16 +204,19 @@ func (s SLSDisplayControlClient) PayloadTypeToCFType(cFType uint64) uint64 {
 	return rv
 }
 func (s SLSDisplayControlClient) RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client *objc.ID, port uint32, queue objectivec.IObject, type_ uint64, block VoidHandler) {
-	_block4, _ := NewVoidBlock(block)
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("registerClient:port:notifyQueue:notificationType:notificationBlock:"), client, port, queue, type_, _block4)
 }
 func (s SLSDisplayControlClient) RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client objectivec.IObject, autoreconnect bool, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject {
-	_block5, _ := NewVoidBlock(block)
+	_block5, _cleanup5 := NewVoidBlock(block)
+	defer _cleanup5()
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("registerDaemonClient:withAutoreconnect:error:notifyQueue:notificationType:notificationBlock:"), client, autoreconnect, error_, queue, type_, _block5)
 	return objectivec.Object{ID: rv}
 }
 func (s SLSDisplayControlClient) RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient objectivec.IObject, port uint32, error_ *objc.ID, queue objectivec.IObject, type_ uint64, block VoidHandler) objectivec.IObject {
-	_block5, _ := NewVoidBlock(block)
+	_block5, _cleanup5 := NewVoidBlock(block)
+	defer _cleanup5()
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("registerGUIClient:connectionPort:error:notifyQueue:notificationType:notificationBlock:"), gUIClient, port, error_, queue, type_, _block5)
 	return objectivec.Object{ID: rv}
 }
@@ -224,7 +228,8 @@ func (s SLSDisplayControlClient) SemaphoreWait(wait byte) int32 {
 	return rv
 }
 func (s SLSDisplayControlClient) SetNotification(notification VoidHandler) {
-	_block0, _ := NewVoidBlock(notification)
+	_block0, _cleanup0 := NewVoidBlock(notification)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setNotification:"), _block0)
 }
 func (s SLSDisplayControlClient) TerminateConnection() {
@@ -276,59 +281,43 @@ func (s SLSDisplayControlClient) Superclass() objc.Class {
 // RegisterClientPortNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayControlClient.RegisterClientPortNotifyQueueNotificationTypeNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSDisplayControlClient) RegisterClientPortNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client *objc.ID, port uint32, queue objectivec.IObject, type_ uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.RegisterClientPortNotifyQueueNotificationTypeNotificationBlock(client, port, queue, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayControlClient.RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSDisplayControlClient) RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, client objectivec.IObject, autoreconnect bool, error_ *objc.ID, queue objectivec.IObject, type_ uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.RegisterDaemonClientWithAutoreconnectErrorNotifyQueueNotificationTypeNotificationBlock(client, autoreconnect, error_, queue, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlockSync is a synchronous wrapper around [SLSDisplayControlClient.RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSDisplayControlClient) RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlockSync(ctx context.Context, gUIClient objectivec.IObject, port uint32, error_ *objc.ID, queue objectivec.IObject, type_ uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.RegisterGUIClientConnectionPortErrorNotifyQueueNotificationTypeNotificationBlock(gUIClient, port, error_, queue, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetNotificationSync is a synchronous wrapper around [SLSDisplayControlClient.SetNotification].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSDisplayControlClient) SetNotificationSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetNotification(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

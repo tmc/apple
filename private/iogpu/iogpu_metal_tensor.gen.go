@@ -53,8 +53,10 @@ func (ic IOGPUMetalTensorClass) Alloc() IOGPUMetalTensor {
 //   - [IOGPUMetalTensor.Dimensions]
 //   - [IOGPUMetalTensor.GetBytesStridesFromSlice]
 //   - [IOGPUMetalTensor.GetBytesStridesFromSliceOriginSliceDimensions]
+//   - [IOGPUMetalTensor.GetBytesStridesFromSliceOriginSliceDimensionsPlane]
 //   - [IOGPUMetalTensor.GpuResourceID]
 //   - [IOGPUMetalTensor.InternalMTLBuffer]
+//   - [IOGPUMetalTensor.InternalScalesMTLBuffer]
 //   - [IOGPUMetalTensor.Iosurface]
 //   - [IOGPUMetalTensor.IsTensorViewableWithReshapedDescriptor]
 //   - [IOGPUMetalTensor.NewTensorViewWithReshapedDescriptorError]
@@ -63,6 +65,7 @@ func (ic IOGPUMetalTensorClass) Alloc() IOGPUMetalTensor {
 //   - [IOGPUMetalTensor.ParentTensor]
 //   - [IOGPUMetalTensor.Plane]
 //   - [IOGPUMetalTensor.ReplaceSliceWithBytesStrides]
+//   - [IOGPUMetalTensor.ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides]
 //   - [IOGPUMetalTensor.ReplaceSliceOriginSliceDimensionsWithBytesStrides]
 //   - [IOGPUMetalTensor.ResourceIndex]
 //   - [IOGPUMetalTensor.Strides]
@@ -90,8 +93,10 @@ var _ IIOGPUMetalTensor = IOGPUMetalTensor{}
 //   - [IIOGPUMetalTensor.Dimensions]
 //   - [IIOGPUMetalTensor.GetBytesStridesFromSlice]
 //   - [IIOGPUMetalTensor.GetBytesStridesFromSliceOriginSliceDimensions]
+//   - [IIOGPUMetalTensor.GetBytesStridesFromSliceOriginSliceDimensionsPlane]
 //   - [IIOGPUMetalTensor.GpuResourceID]
 //   - [IIOGPUMetalTensor.InternalMTLBuffer]
+//   - [IIOGPUMetalTensor.InternalScalesMTLBuffer]
 //   - [IIOGPUMetalTensor.Iosurface]
 //   - [IIOGPUMetalTensor.IsTensorViewableWithReshapedDescriptor]
 //   - [IIOGPUMetalTensor.NewTensorViewWithReshapedDescriptorError]
@@ -100,6 +105,7 @@ var _ IIOGPUMetalTensor = IOGPUMetalTensor{}
 //   - [IIOGPUMetalTensor.ParentTensor]
 //   - [IIOGPUMetalTensor.Plane]
 //   - [IIOGPUMetalTensor.ReplaceSliceWithBytesStrides]
+//   - [IIOGPUMetalTensor.ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides]
 //   - [IIOGPUMetalTensor.ReplaceSliceOriginSliceDimensionsWithBytesStrides]
 //   - [IIOGPUMetalTensor.ResourceIndex]
 //   - [IIOGPUMetalTensor.Strides]
@@ -116,8 +122,10 @@ type IIOGPUMetalTensor interface {
 	Dimensions() metal.MTLTensorExtents
 	GetBytesStridesFromSlice(bytes unsafe.Pointer, strides objectivec.IObject, slice MTLTensorSlice)
 	GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject)
+	GetBytesStridesFromSliceOriginSliceDimensionsPlane(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64)
 	GpuResourceID() metal.MTLResourceID
 	InternalMTLBuffer() objectivec.IObject
+	InternalScalesMTLBuffer() objectivec.IObject
 	Iosurface() iosurface.IOSurfaceRef
 	IsTensorViewableWithReshapedDescriptor(descriptor objectivec.IObject) bool
 	NewTensorViewWithReshapedDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error)
@@ -126,6 +134,7 @@ type IIOGPUMetalTensor interface {
 	ParentTensor() unsafe.Pointer
 	Plane() uint64
 	ReplaceSliceWithBytesStrides(slice MTLTensorSlice, bytes unsafe.Pointer, strides objectivec.IObject)
+	ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, plane int64, bytes unsafe.Pointer, strides objectivec.IObject)
 	ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject)
 	ResourceIndex() uint64
 	Strides() metal.MTLTensorExtents
@@ -219,8 +228,15 @@ func (i IOGPUMetalTensor) GetBytesStridesFromSlice(bytes unsafe.Pointer, strides
 func (i IOGPUMetalTensor) GetBytesStridesFromSliceOriginSliceDimensions(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject) {
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:"), bytes, strides, origin, dimensions)
 }
+func (i IOGPUMetalTensor) GetBytesStridesFromSliceOriginSliceDimensionsPlane(bytes unsafe.Pointer, strides objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("getBytes:strides:fromSliceOrigin:sliceDimensions:plane:"), bytes, strides, origin, dimensions, plane)
+}
 func (i IOGPUMetalTensor) InternalMTLBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("internalMTLBuffer"))
+	return objectivec.Object{ID: rv}
+}
+func (i IOGPUMetalTensor) InternalScalesMTLBuffer() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("internalScalesMTLBuffer"))
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalTensor) Iosurface() iosurface.IOSurfaceRef {
@@ -235,7 +251,6 @@ func (i IOGPUMetalTensor) NewTensorViewWithReshapedDescriptorError(descriptor ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newTensorViewWithReshapedDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -245,7 +260,6 @@ func (i IOGPUMetalTensor) NewTensorViewWithSliceError(slice MTLTensorSlice) (obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newTensorViewWithSlice:error:"), slice, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -253,6 +267,9 @@ func (i IOGPUMetalTensor) NewTensorViewWithSliceError(slice MTLTensorSlice) (obj
 }
 func (i IOGPUMetalTensor) ReplaceSliceWithBytesStrides(slice MTLTensorSlice, bytes unsafe.Pointer, strides objectivec.IObject) {
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("replaceSlice:withBytes:strides:"), slice, bytes, strides)
+}
+func (i IOGPUMetalTensor) ReplaceSliceOriginSliceDimensionsPlaneWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, plane int64, bytes unsafe.Pointer, strides objectivec.IObject) {
+	objc.SendIfResponds[struct{}](i.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:plane:withBytes:strides:"), origin, dimensions, plane, bytes, strides)
 }
 func (i IOGPUMetalTensor) ReplaceSliceOriginSliceDimensionsWithBytesStrides(origin objectivec.IObject, dimensions objectivec.IObject, bytes unsafe.Pointer, strides objectivec.IObject) {
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("replaceSliceOrigin:sliceDimensions:withBytes:strides:"), origin, dimensions, bytes, strides)

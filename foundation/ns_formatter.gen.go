@@ -162,8 +162,12 @@ func NewNSFormatterWithCoder(coder INSCoder) Formatter {
 	return FormatterFromID(rv)
 }
 
-// Deprecated: use NewNSFormatterWithCoder instead.
-var NewFormatterWithCoder = NewNSFormatterWithCoder
+// Deprecated: Use [NewNSFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewFormatterWithCoder(coder INSCoder) Formatter {
+	return NewNSFormatterWithCoder(coder)
+}
 
 // The default implementation of this method raises an exception.
 //

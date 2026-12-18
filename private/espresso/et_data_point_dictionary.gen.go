@@ -104,7 +104,6 @@ func (e ETDataPointDictionary) DataArrayForKeyError(key objectivec.IObject) (obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("dataArrayForKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -114,7 +113,6 @@ func (e ETDataPointDictionary) DataForKeyError(key objectivec.IObject) (unsafe.P
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](e.ID, objc.Sel("dataForKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

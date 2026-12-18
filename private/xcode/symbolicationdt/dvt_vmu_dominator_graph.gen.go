@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -183,18 +184,30 @@ func NewDvtVMUDominatorGraph() DvtVMUDominatorGraph {
 
 func NewDvtVMUDominatorGraphWithDict(dict objectivec.IObject) DvtVMUDominatorGraph {
 	instance := getDvtVMUDominatorGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDict:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDominatorGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDict:"), dict)
 	return DvtVMUDominatorGraphFromID(rv)
 }
 
 func NewDvtVMUDominatorGraphWithGraph(graph objectivec.IObject) DvtVMUDominatorGraph {
 	instance := getDvtVMUDominatorGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDominatorGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUDominatorGraphFromID(rv)
 }
 
 func NewDvtVMUDominatorGraphWithGraphDebugTimer(graph objectivec.IObject, timer objectivec.IObject) DvtVMUDominatorGraph {
 	instance := getDvtVMUDominatorGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDominatorGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:debugTimer:"), graph, timer)
 	return DvtVMUDominatorGraphFromID(rv)
 }
@@ -244,15 +257,18 @@ func (d DvtVMUDominatorGraph) Dominator(dominator uint32) uint32 {
 	return rv
 }
 func (d DvtVMUDominatorGraph) EnumerateDirectDomineesForNodeNameWithBlock(name uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateDirectDomineesForNodeName:withBlock:"), name, _block1)
 }
 func (d DvtVMUDominatorGraph) EnumerateDominatorRootsWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateDominatorRootsWithBlock:"), _block0)
 }
 func (d DvtVMUDominatorGraph) EnumerateDomineesForNodeNameWithBlock(name uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateDomineesForNodeName:withBlock:"), name, _block1)
 }
 func (d DvtVMUDominatorGraph) Export(export objectivec.IObject) objectivec.IObject {
@@ -260,7 +276,8 @@ func (d DvtVMUDominatorGraph) Export(export objectivec.IObject) objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUDominatorGraph) FastDFSGraph(dfs VoidHandler, graph objectivec.IObject) objectivec.IObject {
-	_block0, _ := NewVoidBlock(dfs)
+	_block0, _cleanup0 := NewVoidBlock(dfs)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("fastDFS:graph:"), _block0, graph)
 	return objectivec.Object{ID: rv}
 }
@@ -355,44 +372,32 @@ func (d DvtVMUDominatorGraph) SetNodeNamespaceSize(value uint32) {
 // EnumerateDirectDomineesForNodeNameWithBlockSync is a synchronous wrapper around [DvtVMUDominatorGraph.EnumerateDirectDomineesForNodeNameWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDominatorGraph) EnumerateDirectDomineesForNodeNameWithBlockSync(ctx context.Context, name uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateDirectDomineesForNodeNameWithBlock(name, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDominatorRootsWithBlockSync is a synchronous wrapper around [DvtVMUDominatorGraph.EnumerateDominatorRootsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDominatorGraph) EnumerateDominatorRootsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateDominatorRootsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDomineesForNodeNameWithBlockSync is a synchronous wrapper around [DvtVMUDominatorGraph.EnumerateDomineesForNodeNameWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUDominatorGraph) EnumerateDomineesForNodeNameWithBlockSync(ctx context.Context, name uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateDomineesForNodeNameWithBlock(name, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

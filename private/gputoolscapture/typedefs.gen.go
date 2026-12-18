@@ -8,11 +8,11 @@ type GTMTL4RenderPassDescriptorRef uintptr
 
 type GTMTLRenderPassDescriptorRef uintptr
 
-type GTMTLSMObjectRef uintptr
-
 type GTMTLVertexAmplificationViewMappingRef uintptr
 
 type GTResourceHarvesterRef uintptr
+
+type GTSMMTLObjectRef uintptr
 
 type GTTraceContextRef uintptr
 

@@ -129,8 +129,12 @@ func NewSKRange() SKRange {
 	return rv
 }
 
-// Deprecated: use NewSKRange instead.
-var NewRange = NewSKRange
+// Deprecated: Use [NewSKRange] instead.
+//
+//go:fix inline
+func NewRange() SKRange {
+	return NewSKRange()
+}
 
 // Creates and initializes a new range object that specifies a constant value.
 //
@@ -147,8 +151,12 @@ func NewSKRangeWithConstantValue(value float64) SKRange {
 	return SKRangeFromID(rv)
 }
 
-// Deprecated: use NewSKRangeWithConstantValue instead.
-var NewRangeWithConstantValue = NewSKRangeWithConstantValue
+// Deprecated: Use [NewSKRangeWithConstantValue] instead.
+//
+//go:fix inline
+func NewRangeWithConstantValue(value float64) SKRange {
+	return NewSKRangeWithConstantValue(value)
+}
 
 // Creates and initializes a new range object that specifies only a minimum
 // value.
@@ -166,8 +174,12 @@ func NewSKRangeWithLowerLimit(lower float64) SKRange {
 	return SKRangeFromID(rv)
 }
 
-// Deprecated: use NewSKRangeWithLowerLimit instead.
-var NewRangeWithLowerLimit = NewSKRangeWithLowerLimit
+// Deprecated: Use [NewSKRangeWithLowerLimit] instead.
+//
+//go:fix inline
+func NewRangeWithLowerLimit(lower float64) SKRange {
+	return NewSKRangeWithLowerLimit(lower)
+}
 
 // Initializes a new range object.
 //
@@ -186,8 +198,12 @@ func NewSKRangeWithLowerLimitUpperLimit(lower float64, upper float64) SKRange {
 	return SKRangeFromID(rv)
 }
 
-// Deprecated: use NewSKRangeWithLowerLimitUpperLimit instead.
-var NewRangeWithLowerLimitUpperLimit = NewSKRangeWithLowerLimitUpperLimit
+// Deprecated: Use [NewSKRangeWithLowerLimitUpperLimit] instead.
+//
+//go:fix inline
+func NewRangeWithLowerLimitUpperLimit(lower float64, upper float64) SKRange {
+	return NewSKRangeWithLowerLimitUpperLimit(lower, upper)
+}
 
 // Creates and initializes a new range object that specifies only a maximum
 // value.
@@ -205,8 +221,12 @@ func NewSKRangeWithUpperLimit(upper float64) SKRange {
 	return SKRangeFromID(rv)
 }
 
-// Deprecated: use NewSKRangeWithUpperLimit instead.
-var NewRangeWithUpperLimit = NewSKRangeWithUpperLimit
+// Deprecated: Use [NewSKRangeWithUpperLimit] instead.
+//
+//go:fix inline
+func NewRangeWithUpperLimit(upper float64) SKRange {
+	return NewSKRangeWithUpperLimit(upper)
+}
 
 // Creates and initializes a new range object using a value and a maximum
 // distance from that value.
@@ -226,8 +246,12 @@ func NewSKRangeWithValueVariance(value float64, variance float64) SKRange {
 	return SKRangeFromID(rv)
 }
 
-// Deprecated: use NewSKRangeWithValueVariance instead.
-var NewRangeWithValueVariance = NewSKRangeWithValueVariance
+// Deprecated: Use [NewSKRangeWithValueVariance] instead.
+//
+//go:fix inline
+func NewRangeWithValueVariance(value float64, variance float64) SKRange {
+	return NewSKRangeWithValueVariance(value, variance)
+}
 
 // Initializes a new range object.
 //

@@ -103,8 +103,12 @@ func NewAVAssetDownloadStorageManager() AVAssetDownloadStorageManager {
 	return rv
 }
 
-// Deprecated: use NewAVAssetDownloadStorageManager instead.
-var NewAssetDownloadStorageManager = NewAVAssetDownloadStorageManager
+// Deprecated: Use [NewAVAssetDownloadStorageManager] instead.
+//
+//go:fix inline
+func NewAssetDownloadStorageManager() AVAssetDownloadStorageManager {
+	return NewAVAssetDownloadStorageManager()
+}
 
 // Returns the storage management policy for a downloaded asset.
 //

@@ -101,8 +101,12 @@ func NewAVMutableVideoCompositionLayerInstruction() AVMutableVideoCompositionLay
 	return rv
 }
 
-// Deprecated: use NewAVMutableVideoCompositionLayerInstruction instead.
-var NewMutableVideoCompositionLayerInstruction = NewAVMutableVideoCompositionLayerInstruction
+// Deprecated: Use [NewAVMutableVideoCompositionLayerInstruction] instead.
+//
+//go:fix inline
+func NewMutableVideoCompositionLayerInstruction() AVMutableVideoCompositionLayerInstruction {
+	return NewAVMutableVideoCompositionLayerInstruction()
+}
 
 // Creates a new mutable video composition layer instruction for the given
 // track.
@@ -121,8 +125,12 @@ func NewAVMutableVideoCompositionLayerInstructionWithAssetTrack(track IAVAssetTr
 	return AVMutableVideoCompositionLayerInstructionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableVideoCompositionLayerInstructionWithAssetTrack instead.
-var NewMutableVideoCompositionLayerInstructionWithAssetTrack = NewAVMutableVideoCompositionLayerInstructionWithAssetTrack
+// Deprecated: Use [NewAVMutableVideoCompositionLayerInstructionWithAssetTrack] instead.
+//
+//go:fix inline
+func NewMutableVideoCompositionLayerInstructionWithAssetTrack(track IAVAssetTrack) AVMutableVideoCompositionLayerInstruction {
+	return NewAVMutableVideoCompositionLayerInstructionWithAssetTrack(track)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionLayerInstruction/init(coder:)
 func NewAVMutableVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) AVMutableVideoCompositionLayerInstruction {
@@ -131,8 +139,12 @@ func NewAVMutableVideoCompositionLayerInstructionWithCoder(coder foundation.INSC
 	return AVMutableVideoCompositionLayerInstructionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableVideoCompositionLayerInstructionWithCoder instead.
-var NewMutableVideoCompositionLayerInstructionWithCoder = NewAVMutableVideoCompositionLayerInstructionWithCoder
+// Deprecated: Use [NewAVMutableVideoCompositionLayerInstructionWithCoder] instead.
+//
+//go:fix inline
+func NewMutableVideoCompositionLayerInstructionWithCoder(coder foundation.INSCoder) AVMutableVideoCompositionLayerInstruction {
+	return NewAVMutableVideoCompositionLayerInstructionWithCoder(coder)
+}
 
 // Returns a new mutable video composition layer instruction.
 //

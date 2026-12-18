@@ -208,8 +208,12 @@ func NewAVMutableCompositionTrack() AVMutableCompositionTrack {
 	return rv
 }
 
-// Deprecated: use NewAVMutableCompositionTrack instead.
-var NewMutableCompositionTrack = NewAVMutableCompositionTrack
+// Deprecated: Use [NewAVMutableCompositionTrack] instead.
+//
+//go:fix inline
+func NewMutableCompositionTrack() AVMutableCompositionTrack {
+	return NewAVMutableCompositionTrack()
+}
 
 // Adds or extends an empty time range within the track.
 //
@@ -239,7 +243,6 @@ func (m AVMutableCompositionTrack) InsertTimeRangeOfTrackAtTimeError(timeRange c
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("insertTimeRange:ofTrack:atTime:error:"), timeRange, track, startTime, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -263,7 +266,6 @@ func (m AVMutableCompositionTrack) InsertTimeRangesOfTracksAtTimeError(timeRange
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("insertTimeRanges:ofTracks:atTime:error:"), objectivec.IObjectSliceToNSArray(timeRanges), objectivec.IObjectSliceToNSArray(tracks), startTime, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -337,7 +339,6 @@ func (m AVMutableCompositionTrack) ValidateTrackSegmentsError(trackSegments []AV
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("validateTrackSegments:error:"), objectivec.IObjectSliceToNSArray(trackSegments), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

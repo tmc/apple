@@ -4,6 +4,8 @@ package videotoolbox
 
 import (
 	"fmt"
+	"math"
+	"runtime"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -11,6 +13,7 @@ import (
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/corevideo"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/objc"
 )
 
@@ -104,6 +107,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the VideoToolbox C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the VideoToolbox C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the VideoToolbox symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -130,22 +147,25 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _vTCompressionSessionBeginPass func(session VTCompressionSessionRef, beginPassFlags VTCompressionSessionOptionFlags, reserved *uint32) int32
+var _vTCompressionSessionBeginPassSymbol uintptr
 var _vTCompressionSessionBeginPassErr error
 
 // TryVTCompressionSessionBeginPass is like [VTCompressionSessionBeginPass] but returns an error
 // instead of panicking if VTCompressionSessionBeginPass is unavailable at run time.
 func TryVTCompressionSessionBeginPass(session VTCompressionSessionRef, beginPassFlags VTCompressionSessionOptionFlags, reserved *uint32) (int32, error) {
-	if _vTCompressionSessionBeginPass == nil {
+	if _vTCompressionSessionBeginPassSymbol == 0 {
 		return 0, symbolCallError("VTCompressionSessionBeginPass", "10.10", _vTCompressionSessionBeginPassErr)
 	}
-	return _vTCompressionSessionBeginPass(session, beginPassFlags, reserved), nil
+	_r1 := appleffi.Call3(_vTCompressionSessionBeginPassSymbol, uintptr(session), uintptr(beginPassFlags), uintptr(unsafe.Pointer(reserved)))
+	return int32(_r1), nil
 }
 
 // VTCompressionSessionBeginPass marks the start of a specific compression pass.
 //
 // It panics if VTCompressionSessionBeginPass is unavailable at run time;
 // use [TryVTCompressionSessionBeginPass] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionBeginPass(_:flags:_:)
 func VTCompressionSessionBeginPass(session VTCompressionSessionRef, beginPassFlags VTCompressionSessionOptionFlags, reserved *uint32) int32 {
@@ -173,6 +193,8 @@ func TryVTCompressionSessionCompleteFrames(session VTCompressionSessionRef, comp
 // It panics if VTCompressionSessionCompleteFrames is unavailable at run time;
 // use [TryVTCompressionSessionCompleteFrames] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionCompleteFrames(_:untilPresentationTimeStamp:)
 func VTCompressionSessionCompleteFrames(session VTCompressionSessionRef, completeUntilPresentationTimeStamp coremedia.CMTime) int32 {
 	result, callErr := TryVTCompressionSessionCompleteFrames(session, completeUntilPresentationTimeStamp)
@@ -198,6 +220,8 @@ func TryVTCompressionSessionCreate(allocator corefoundation.CFAllocatorRef, widt
 //
 // It panics if VTCompressionSessionCreate is unavailable at run time;
 // use [TryVTCompressionSessionCreate] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionCreate(allocator:width:height:codecType:encoderSpecification:imageBufferAttributes:compressedDataAllocator:outputCallback:refcon:compressionSessionOut:)
 func VTCompressionSessionCreate(allocator corefoundation.CFAllocatorRef, width int32, height int32, codecType uint32, encoderSpecification corefoundation.CFDictionaryRef, sourceImageBufferAttributes corefoundation.CFDictionaryRef, compressedDataAllocator corefoundation.CFAllocatorRef, outputCallback VTCompressionOutputCallback, outputCallbackRefCon unsafe.Pointer, compressionSessionOut *VTCompressionSessionRef) int32 {
@@ -225,6 +249,8 @@ func TryVTCompressionSessionEncodeFrame(session VTCompressionSessionRef, imageBu
 // It panics if VTCompressionSessionEncodeFrame is unavailable at run time;
 // use [TryVTCompressionSessionEncodeFrame] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionEncodeFrame(_:imageBuffer:presentationTimeStamp:duration:frameProperties:sourceFrameRefcon:infoFlagsOut:)
 func VTCompressionSessionEncodeFrame(session VTCompressionSessionRef, imageBuffer corevideo.CVImageBufferRef, presentationTimeStamp coremedia.CMTime, duration coremedia.CMTime, frameProperties corefoundation.CFDictionaryRef, sourceFrameRefcon unsafe.Pointer, infoFlagsOut *VTEncodeInfoFlags) int32 {
 	result, callErr := TryVTCompressionSessionEncodeFrame(session, imageBuffer, presentationTimeStamp, duration, frameProperties, sourceFrameRefcon, infoFlagsOut)
@@ -247,7 +273,7 @@ func TryVTCompressionSessionEncodeFrameWithOutputHandler(session VTCompressionSe
 		outputHandler(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vTCompressionSessionEncodeFrameWithOutputHandler(session, imageBuffer, presentationTimeStamp, duration, frameProperties, infoFlagsOut, _block0), nil
 }
 
@@ -255,6 +281,8 @@ func TryVTCompressionSessionEncodeFrameWithOutputHandler(session VTCompressionSe
 //
 // It panics if VTCompressionSessionEncodeFrameWithOutputHandler is unavailable at run time;
 // use [TryVTCompressionSessionEncodeFrameWithOutputHandler] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionEncodeFrame(_:imageBuffer:presentationTimeStamp:duration:frameProperties:infoFlagsOut:outputHandler:)
 func VTCompressionSessionEncodeFrameWithOutputHandler(session VTCompressionSessionRef, imageBuffer corevideo.CVImageBufferRef, presentationTimeStamp coremedia.CMTime, duration coremedia.CMTime, frameProperties corefoundation.CFDictionaryRef, infoFlagsOut *VTEncodeInfoFlags, outputHandler VTCompressionOutputHandler) int32 {
@@ -282,6 +310,8 @@ func TryVTCompressionSessionEncodeMultiImageFrame(session VTCompressionSessionRe
 // It panics if VTCompressionSessionEncodeMultiImageFrame is unavailable at run time;
 // use [TryVTCompressionSessionEncodeMultiImageFrame] to get an error instead.
 //
+// Introduced in macOS 14.0.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionEncodeMultiImageFrame
 func VTCompressionSessionEncodeMultiImageFrame(session VTCompressionSessionRef, taggedBufferGroup coremedia.CMTaggedBufferGroupRef, presentationTimeStamp coremedia.CMTime, duration coremedia.CMTime, frameProperties corefoundation.CFDictionaryRef, sourceFrameRefcon unsafe.Pointer, infoFlagsOut *VTEncodeInfoFlags) int32 {
 	result, callErr := TryVTCompressionSessionEncodeMultiImageFrame(session, taggedBufferGroup, presentationTimeStamp, duration, frameProperties, sourceFrameRefcon, infoFlagsOut)
@@ -304,7 +334,7 @@ func TryVTCompressionSessionEncodeMultiImageFrameWithOutputHandler(session VTCom
 		outputHandler(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vTCompressionSessionEncodeMultiImageFrameWithOutputHandler(session, taggedBufferGroup, presentationTimeStamp, duration, frameProperties, infoFlagsOut, _block0), nil
 }
 
@@ -312,6 +342,8 @@ func TryVTCompressionSessionEncodeMultiImageFrameWithOutputHandler(session VTCom
 //
 // It panics if VTCompressionSessionEncodeMultiImageFrameWithOutputHandler is unavailable at run time;
 // use [TryVTCompressionSessionEncodeMultiImageFrameWithOutputHandler] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionEncodeMultiImageFrameWithOutputHandler
 func VTCompressionSessionEncodeMultiImageFrameWithOutputHandler(session VTCompressionSessionRef, taggedBufferGroup coremedia.CMTaggedBufferGroupRef, presentationTimeStamp coremedia.CMTime, duration coremedia.CMTime, frameProperties corefoundation.CFDictionaryRef, infoFlagsOut *VTEncodeInfoFlags, outputHandler VTCompressionOutputHandler) int32 {
@@ -322,22 +354,25 @@ func VTCompressionSessionEncodeMultiImageFrameWithOutputHandler(session VTCompre
 	return result
 }
 
-var _vTCompressionSessionEndPass func(session VTCompressionSessionRef, furtherPassesRequestedOut *bool, reserved *uint32) int32
+var _vTCompressionSessionEndPassSymbol uintptr
 var _vTCompressionSessionEndPassErr error
 
 // TryVTCompressionSessionEndPass is like [VTCompressionSessionEndPass] but returns an error
 // instead of panicking if VTCompressionSessionEndPass is unavailable at run time.
 func TryVTCompressionSessionEndPass(session VTCompressionSessionRef, furtherPassesRequestedOut *bool, reserved *uint32) (int32, error) {
-	if _vTCompressionSessionEndPass == nil {
+	if _vTCompressionSessionEndPassSymbol == 0 {
 		return 0, symbolCallError("VTCompressionSessionEndPass", "10.10", _vTCompressionSessionEndPassErr)
 	}
-	return _vTCompressionSessionEndPass(session, furtherPassesRequestedOut, reserved), nil
+	_r1 := appleffi.Call3(_vTCompressionSessionEndPassSymbol, uintptr(session), uintptr(unsafe.Pointer(furtherPassesRequestedOut)), uintptr(unsafe.Pointer(reserved)))
+	return int32(_r1), nil
 }
 
 // VTCompressionSessionEndPass marks the end of a compression pass.
 //
 // It panics if VTCompressionSessionEndPass is unavailable at run time;
 // use [TryVTCompressionSessionEndPass] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionEndPass(_:furtherPassesRequestedOut:_:)
 func VTCompressionSessionEndPass(session VTCompressionSessionRef, furtherPassesRequestedOut *bool, reserved *uint32) int32 {
@@ -348,22 +383,25 @@ func VTCompressionSessionEndPass(session VTCompressionSessionRef, furtherPassesR
 	return result
 }
 
-var _vTCompressionSessionGetPixelBufferPool func(session VTCompressionSessionRef) corevideo.CVPixelBufferPoolRef
+var _vTCompressionSessionGetPixelBufferPoolSymbol uintptr
 var _vTCompressionSessionGetPixelBufferPoolErr error
 
 // TryVTCompressionSessionGetPixelBufferPool is like [VTCompressionSessionGetPixelBufferPool] but returns an error
 // instead of panicking if VTCompressionSessionGetPixelBufferPool is unavailable at run time.
 func TryVTCompressionSessionGetPixelBufferPool(session VTCompressionSessionRef) (corevideo.CVPixelBufferPoolRef, error) {
-	if _vTCompressionSessionGetPixelBufferPool == nil {
+	if _vTCompressionSessionGetPixelBufferPoolSymbol == 0 {
 		return *new(corevideo.CVPixelBufferPoolRef), symbolCallError("VTCompressionSessionGetPixelBufferPool", "10.8", _vTCompressionSessionGetPixelBufferPoolErr)
 	}
-	return _vTCompressionSessionGetPixelBufferPool(session), nil
+	_r1 := appleffi.Call1(_vTCompressionSessionGetPixelBufferPoolSymbol, uintptr(session))
+	return corevideo.CVPixelBufferPoolRef(_r1), nil
 }
 
 // VTCompressionSessionGetPixelBufferPool returns a pool that provides ideal source pixel buffers for a compression session.
 //
 // It panics if VTCompressionSessionGetPixelBufferPool is unavailable at run time;
 // use [TryVTCompressionSessionGetPixelBufferPool] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionGetPixelBufferPool(_:)
 func VTCompressionSessionGetPixelBufferPool(session VTCompressionSessionRef) corevideo.CVPixelBufferPoolRef {
@@ -374,16 +412,17 @@ func VTCompressionSessionGetPixelBufferPool(session VTCompressionSessionRef) cor
 	return result
 }
 
-var _vTCompressionSessionGetTimeRangesForNextPass func(session VTCompressionSessionRef, timeRangeCountOut *int, timeRangeArrayOut *objc.ID) int32
+var _vTCompressionSessionGetTimeRangesForNextPassSymbol uintptr
 var _vTCompressionSessionGetTimeRangesForNextPassErr error
 
 // TryVTCompressionSessionGetTimeRangesForNextPass is like [VTCompressionSessionGetTimeRangesForNextPass] but returns an error
 // instead of panicking if VTCompressionSessionGetTimeRangesForNextPass is unavailable at run time.
-func TryVTCompressionSessionGetTimeRangesForNextPass(session VTCompressionSessionRef, timeRangeCountOut *int, timeRangeArrayOut *objc.ID) (int32, error) {
-	if _vTCompressionSessionGetTimeRangesForNextPass == nil {
+func TryVTCompressionSessionGetTimeRangesForNextPass(session VTCompressionSessionRef, timeRangeCountOut *int, timeRangeArrayOut unsafe.Pointer) (int32, error) {
+	if _vTCompressionSessionGetTimeRangesForNextPassSymbol == 0 {
 		return 0, symbolCallError("VTCompressionSessionGetTimeRangesForNextPass", "10.10", _vTCompressionSessionGetTimeRangesForNextPassErr)
 	}
-	return _vTCompressionSessionGetTimeRangesForNextPass(session, timeRangeCountOut, timeRangeArrayOut), nil
+	_r1 := appleffi.Call3(_vTCompressionSessionGetTimeRangesForNextPassSymbol, uintptr(session), uintptr(unsafe.Pointer(timeRangeCountOut)), uintptr(timeRangeArrayOut))
+	return int32(_r1), nil
 }
 
 // VTCompressionSessionGetTimeRangesForNextPass retrieves the time ranges for the next pass.
@@ -391,8 +430,10 @@ func TryVTCompressionSessionGetTimeRangesForNextPass(session VTCompressionSessio
 // It panics if VTCompressionSessionGetTimeRangesForNextPass is unavailable at run time;
 // use [TryVTCompressionSessionGetTimeRangesForNextPass] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionGetTimeRangesForNextPass(_:timeRangeCountOut:timeRangeArrayOut:)
-func VTCompressionSessionGetTimeRangesForNextPass(session VTCompressionSessionRef, timeRangeCountOut *int, timeRangeArrayOut *objc.ID) int32 {
+func VTCompressionSessionGetTimeRangesForNextPass(session VTCompressionSessionRef, timeRangeCountOut *int, timeRangeArrayOut unsafe.Pointer) int32 {
 	result, callErr := TryVTCompressionSessionGetTimeRangesForNextPass(session, timeRangeCountOut, timeRangeArrayOut)
 	if callErr != nil {
 		panic(callErr)
@@ -400,22 +441,25 @@ func VTCompressionSessionGetTimeRangesForNextPass(session VTCompressionSessionRe
 	return result
 }
 
-var _vTCompressionSessionGetTypeID func() uint
+var _vTCompressionSessionGetTypeIDSymbol uintptr
 var _vTCompressionSessionGetTypeIDErr error
 
 // TryVTCompressionSessionGetTypeID is like [VTCompressionSessionGetTypeID] but returns an error
 // instead of panicking if VTCompressionSessionGetTypeID is unavailable at run time.
 func TryVTCompressionSessionGetTypeID() (uint, error) {
-	if _vTCompressionSessionGetTypeID == nil {
+	if _vTCompressionSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTCompressionSessionGetTypeID", "10.8", _vTCompressionSessionGetTypeIDErr)
 	}
-	return _vTCompressionSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTCompressionSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTCompressionSessionGetTypeID retrieves the Core Foundation type identifier for the compression session.
 //
 // It panics if VTCompressionSessionGetTypeID is unavailable at run time;
 // use [TryVTCompressionSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionGetTypeID()
 func VTCompressionSessionGetTypeID() uint {
@@ -426,16 +470,16 @@ func VTCompressionSessionGetTypeID() uint {
 	return result
 }
 
-var _vTCompressionSessionInvalidate func(session VTCompressionSessionRef)
+var _vTCompressionSessionInvalidateSymbol uintptr
 var _vTCompressionSessionInvalidateErr error
 
 // TryVTCompressionSessionInvalidate is like [VTCompressionSessionInvalidate] but returns an error
 // instead of panicking if VTCompressionSessionInvalidate is unavailable at run time.
 func TryVTCompressionSessionInvalidate(session VTCompressionSessionRef) error {
-	if _vTCompressionSessionInvalidate == nil {
+	if _vTCompressionSessionInvalidateSymbol == 0 {
 		return symbolCallError("VTCompressionSessionInvalidate", "10.8", _vTCompressionSessionInvalidateErr)
 	}
-	_vTCompressionSessionInvalidate(session)
+	appleffi.Call1(_vTCompressionSessionInvalidateSymbol, uintptr(session))
 	return nil
 }
 
@@ -444,6 +488,8 @@ func TryVTCompressionSessionInvalidate(session VTCompressionSessionRef) error {
 // It panics if VTCompressionSessionInvalidate is unavailable at run time;
 // use [TryVTCompressionSessionInvalidate] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionInvalidate(_:)
 func VTCompressionSessionInvalidate(session VTCompressionSessionRef) {
 	if callErr := TryVTCompressionSessionInvalidate(session); callErr != nil {
@@ -451,22 +497,25 @@ func VTCompressionSessionInvalidate(session VTCompressionSessionRef) {
 	}
 }
 
-var _vTCompressionSessionPrepareToEncodeFrames func(session VTCompressionSessionRef) int32
+var _vTCompressionSessionPrepareToEncodeFramesSymbol uintptr
 var _vTCompressionSessionPrepareToEncodeFramesErr error
 
 // TryVTCompressionSessionPrepareToEncodeFrames is like [VTCompressionSessionPrepareToEncodeFrames] but returns an error
 // instead of panicking if VTCompressionSessionPrepareToEncodeFrames is unavailable at run time.
 func TryVTCompressionSessionPrepareToEncodeFrames(session VTCompressionSessionRef) (int32, error) {
-	if _vTCompressionSessionPrepareToEncodeFrames == nil {
+	if _vTCompressionSessionPrepareToEncodeFramesSymbol == 0 {
 		return 0, symbolCallError("VTCompressionSessionPrepareToEncodeFrames", "10.9", _vTCompressionSessionPrepareToEncodeFramesErr)
 	}
-	return _vTCompressionSessionPrepareToEncodeFrames(session), nil
+	_r1 := appleffi.Call1(_vTCompressionSessionPrepareToEncodeFramesSymbol, uintptr(session))
+	return int32(_r1), nil
 }
 
 // VTCompressionSessionPrepareToEncodeFrames enables the encoder to perform any necessary resource allocation before the encoder begins encoding frames (optional).
 //
 // It panics if VTCompressionSessionPrepareToEncodeFrames is unavailable at run time;
 // use [TryVTCompressionSessionPrepareToEncodeFrames] to get an error instead.
+//
+// Introduced in macOS 10.9.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionPrepareToEncodeFrames(_:)
 func VTCompressionSessionPrepareToEncodeFrames(session VTCompressionSessionRef) int32 {
@@ -477,22 +526,25 @@ func VTCompressionSessionPrepareToEncodeFrames(session VTCompressionSessionRef) 
 	return result
 }
 
-var _vTCopyRAWProcessorExtensionProperties func(formatDesc uintptr, mediaExtensionPropertiesOut *corefoundation.CFDictionaryRef) int32
+var _vTCopyRAWProcessorExtensionPropertiesSymbol uintptr
 var _vTCopyRAWProcessorExtensionPropertiesErr error
 
 // TryVTCopyRAWProcessorExtensionProperties is like [VTCopyRAWProcessorExtensionProperties] but returns an error
 // instead of panicking if VTCopyRAWProcessorExtensionProperties is unavailable at run time.
 func TryVTCopyRAWProcessorExtensionProperties(formatDesc uintptr, mediaExtensionPropertiesOut *corefoundation.CFDictionaryRef) (int32, error) {
-	if _vTCopyRAWProcessorExtensionProperties == nil {
+	if _vTCopyRAWProcessorExtensionPropertiesSymbol == 0 {
 		return 0, symbolCallError("VTCopyRAWProcessorExtensionProperties", "15.0", _vTCopyRAWProcessorExtensionPropertiesErr)
 	}
-	return _vTCopyRAWProcessorExtensionProperties(formatDesc, mediaExtensionPropertiesOut), nil
+	_r1 := appleffi.Call2(_vTCopyRAWProcessorExtensionPropertiesSymbol, formatDesc, uintptr(unsafe.Pointer(mediaExtensionPropertiesOut)))
+	return int32(_r1), nil
 }
 
 // VTCopyRAWProcessorExtensionProperties returns information about the Media Extension RAW processor supporting the specified format.
 //
 // It panics if VTCopyRAWProcessorExtensionProperties is unavailable at run time;
 // use [TryVTCopyRAWProcessorExtensionProperties] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCopyRAWProcessorExtensionProperties
 func VTCopyRAWProcessorExtensionProperties(formatDesc uintptr, mediaExtensionPropertiesOut *corefoundation.CFDictionaryRef) int32 {
@@ -503,22 +555,25 @@ func VTCopyRAWProcessorExtensionProperties(formatDesc uintptr, mediaExtensionPro
 	return result
 }
 
-var _vTCopySupportedPropertyDictionaryForEncoder func(width int32, height int32, codecType uint32, encoderSpecification corefoundation.CFDictionaryRef, encoderIDOut *corefoundation.CFStringRef, supportedPropertiesOut *corefoundation.CFDictionaryRef) int32
+var _vTCopySupportedPropertyDictionaryForEncoderSymbol uintptr
 var _vTCopySupportedPropertyDictionaryForEncoderErr error
 
 // TryVTCopySupportedPropertyDictionaryForEncoder is like [VTCopySupportedPropertyDictionaryForEncoder] but returns an error
 // instead of panicking if VTCopySupportedPropertyDictionaryForEncoder is unavailable at run time.
 func TryVTCopySupportedPropertyDictionaryForEncoder(width int32, height int32, codecType uint32, encoderSpecification corefoundation.CFDictionaryRef, encoderIDOut *corefoundation.CFStringRef, supportedPropertiesOut *corefoundation.CFDictionaryRef) (int32, error) {
-	if _vTCopySupportedPropertyDictionaryForEncoder == nil {
+	if _vTCopySupportedPropertyDictionaryForEncoderSymbol == 0 {
 		return 0, symbolCallError("VTCopySupportedPropertyDictionaryForEncoder", "10.13", _vTCopySupportedPropertyDictionaryForEncoderErr)
 	}
-	return _vTCopySupportedPropertyDictionaryForEncoder(width, height, codecType, encoderSpecification, encoderIDOut, supportedPropertiesOut), nil
+	_r1 := appleffi.Call6(_vTCopySupportedPropertyDictionaryForEncoderSymbol, uintptr(width), uintptr(height), uintptr(codecType), uintptr(encoderSpecification), uintptr(unsafe.Pointer(encoderIDOut)), uintptr(unsafe.Pointer(supportedPropertiesOut)))
+	return int32(_r1), nil
 }
 
 // VTCopySupportedPropertyDictionaryForEncoder builds a list of supported properties and encoder ID for an encoder.
 //
 // It panics if VTCopySupportedPropertyDictionaryForEncoder is unavailable at run time;
 // use [TryVTCopySupportedPropertyDictionaryForEncoder] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCopySupportedPropertyDictionaryForEncoder(width:height:codecType:encoderSpecification:encoderIDOut:supportedPropertiesOut:)
 func VTCopySupportedPropertyDictionaryForEncoder(width int32, height int32, codecType uint32, encoderSpecification corefoundation.CFDictionaryRef, encoderIDOut *corefoundation.CFStringRef, supportedPropertiesOut *corefoundation.CFDictionaryRef) int32 {
@@ -529,22 +584,25 @@ func VTCopySupportedPropertyDictionaryForEncoder(width int32, height int32, code
 	return result
 }
 
-var _vTCopyVideoDecoderExtensionProperties func(formatDesc uintptr, mediaExtensionPropertiesOut *corefoundation.CFDictionaryRef) int32
+var _vTCopyVideoDecoderExtensionPropertiesSymbol uintptr
 var _vTCopyVideoDecoderExtensionPropertiesErr error
 
 // TryVTCopyVideoDecoderExtensionProperties is like [VTCopyVideoDecoderExtensionProperties] but returns an error
 // instead of panicking if VTCopyVideoDecoderExtensionProperties is unavailable at run time.
 func TryVTCopyVideoDecoderExtensionProperties(formatDesc uintptr, mediaExtensionPropertiesOut *corefoundation.CFDictionaryRef) (int32, error) {
-	if _vTCopyVideoDecoderExtensionProperties == nil {
+	if _vTCopyVideoDecoderExtensionPropertiesSymbol == 0 {
 		return 0, symbolCallError("VTCopyVideoDecoderExtensionProperties", "15.0", _vTCopyVideoDecoderExtensionPropertiesErr)
 	}
-	return _vTCopyVideoDecoderExtensionProperties(formatDesc, mediaExtensionPropertiesOut), nil
+	_r1 := appleffi.Call2(_vTCopyVideoDecoderExtensionPropertiesSymbol, formatDesc, uintptr(unsafe.Pointer(mediaExtensionPropertiesOut)))
+	return int32(_r1), nil
 }
 
 // VTCopyVideoDecoderExtensionProperties returns information about the Media Extension video decoder required to decode the specified format.
 //
 // It panics if VTCopyVideoDecoderExtensionProperties is unavailable at run time;
 // use [TryVTCopyVideoDecoderExtensionProperties] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCopyVideoDecoderExtensionProperties
 func VTCopyVideoDecoderExtensionProperties(formatDesc uintptr, mediaExtensionPropertiesOut *corefoundation.CFDictionaryRef) int32 {
@@ -555,22 +613,25 @@ func VTCopyVideoDecoderExtensionProperties(formatDesc uintptr, mediaExtensionPro
 	return result
 }
 
-var _vTCopyVideoEncoderList func(options corefoundation.CFDictionaryRef, listOfVideoEncodersOut *corefoundation.CFArrayRef) int32
+var _vTCopyVideoEncoderListSymbol uintptr
 var _vTCopyVideoEncoderListErr error
 
 // TryVTCopyVideoEncoderList is like [VTCopyVideoEncoderList] but returns an error
 // instead of panicking if VTCopyVideoEncoderList is unavailable at run time.
 func TryVTCopyVideoEncoderList(options corefoundation.CFDictionaryRef, listOfVideoEncodersOut *corefoundation.CFArrayRef) (int32, error) {
-	if _vTCopyVideoEncoderList == nil {
+	if _vTCopyVideoEncoderListSymbol == 0 {
 		return 0, symbolCallError("VTCopyVideoEncoderList", "10.8", _vTCopyVideoEncoderListErr)
 	}
-	return _vTCopyVideoEncoderList(options, listOfVideoEncodersOut), nil
+	_r1 := appleffi.Call2(_vTCopyVideoEncoderListSymbol, uintptr(options), uintptr(unsafe.Pointer(listOfVideoEncodersOut)))
+	return int32(_r1), nil
 }
 
 // VTCopyVideoEncoderList builds a list of available video encoders.
 //
 // It panics if VTCopyVideoEncoderList is unavailable at run time;
 // use [TryVTCopyVideoEncoderList] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCopyVideoEncoderList(_:_:)
 func VTCopyVideoEncoderList(options corefoundation.CFDictionaryRef, listOfVideoEncodersOut *corefoundation.CFArrayRef) int32 {
@@ -598,6 +659,8 @@ func TryVTCreateCGImageFromCVPixelBuffer(pixelBuffer corevideo.CVPixelBufferRef,
 // It panics if VTCreateCGImageFromCVPixelBuffer is unavailable at run time;
 // use [TryVTCreateCGImageFromCVPixelBuffer] to get an error instead.
 //
+// Introduced in macOS 10.11.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCreateCGImageFromCVPixelBuffer(_:options:imageOut:)
 func VTCreateCGImageFromCVPixelBuffer(pixelBuffer corevideo.CVPixelBufferRef, options corefoundation.CFDictionaryRef, imageOut *coregraphics.CGImageRef) int32 {
 	result, callErr := TryVTCreateCGImageFromCVPixelBuffer(pixelBuffer, options, imageOut)
@@ -607,22 +670,25 @@ func VTCreateCGImageFromCVPixelBuffer(pixelBuffer corevideo.CVPixelBufferRef, op
 	return result
 }
 
-var _vTDecompressionSessionCanAcceptFormatDescription func(session VTDecompressionSessionRef, newFormatDesc uintptr) bool
+var _vTDecompressionSessionCanAcceptFormatDescriptionSymbol uintptr
 var _vTDecompressionSessionCanAcceptFormatDescriptionErr error
 
 // TryVTDecompressionSessionCanAcceptFormatDescription is like [VTDecompressionSessionCanAcceptFormatDescription] but returns an error
 // instead of panicking if VTDecompressionSessionCanAcceptFormatDescription is unavailable at run time.
 func TryVTDecompressionSessionCanAcceptFormatDescription(session VTDecompressionSessionRef, newFormatDesc uintptr) (bool, error) {
-	if _vTDecompressionSessionCanAcceptFormatDescription == nil {
+	if _vTDecompressionSessionCanAcceptFormatDescriptionSymbol == 0 {
 		return false, symbolCallError("VTDecompressionSessionCanAcceptFormatDescription", "10.8", _vTDecompressionSessionCanAcceptFormatDescriptionErr)
 	}
-	return _vTDecompressionSessionCanAcceptFormatDescription(session, newFormatDesc), nil
+	_r1 := appleffi.Call2(_vTDecompressionSessionCanAcceptFormatDescriptionSymbol, uintptr(session), newFormatDesc)
+	return byte(_r1) != 0, nil
 }
 
 // VTDecompressionSessionCanAcceptFormatDescription indicates whether the session can decode frames with the given format description.
 //
 // It panics if VTDecompressionSessionCanAcceptFormatDescription is unavailable at run time;
 // use [TryVTDecompressionSessionCanAcceptFormatDescription] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionCanAcceptFormatDescription(_:formatDescription:)
 func VTDecompressionSessionCanAcceptFormatDescription(session VTDecompressionSessionRef, newFormatDesc uintptr) bool {
@@ -633,22 +699,25 @@ func VTDecompressionSessionCanAcceptFormatDescription(session VTDecompressionSes
 	return result
 }
 
-var _vTDecompressionSessionCopyBlackPixelBuffer func(session VTDecompressionSessionRef, pixelBufferOut *corevideo.CVImageBufferRef) int32
+var _vTDecompressionSessionCopyBlackPixelBufferSymbol uintptr
 var _vTDecompressionSessionCopyBlackPixelBufferErr error
 
 // TryVTDecompressionSessionCopyBlackPixelBuffer is like [VTDecompressionSessionCopyBlackPixelBuffer] but returns an error
 // instead of panicking if VTDecompressionSessionCopyBlackPixelBuffer is unavailable at run time.
 func TryVTDecompressionSessionCopyBlackPixelBuffer(session VTDecompressionSessionRef, pixelBufferOut *corevideo.CVImageBufferRef) (int32, error) {
-	if _vTDecompressionSessionCopyBlackPixelBuffer == nil {
+	if _vTDecompressionSessionCopyBlackPixelBufferSymbol == 0 {
 		return 0, symbolCallError("VTDecompressionSessionCopyBlackPixelBuffer", "10.8", _vTDecompressionSessionCopyBlackPixelBufferErr)
 	}
-	return _vTDecompressionSessionCopyBlackPixelBuffer(session, pixelBufferOut), nil
+	_r1 := appleffi.Call2(_vTDecompressionSessionCopyBlackPixelBufferSymbol, uintptr(session), uintptr(unsafe.Pointer(pixelBufferOut)))
+	return int32(_r1), nil
 }
 
 // VTDecompressionSessionCopyBlackPixelBuffer copies a black pixel buffer from the decompression session.
 //
 // It panics if VTDecompressionSessionCopyBlackPixelBuffer is unavailable at run time;
 // use [TryVTDecompressionSessionCopyBlackPixelBuffer] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionCopyBlackPixelBuffer(_:pixelBufferOut:)
 func VTDecompressionSessionCopyBlackPixelBuffer(session VTDecompressionSessionRef, pixelBufferOut *corevideo.CVImageBufferRef) int32 {
@@ -659,22 +728,25 @@ func VTDecompressionSessionCopyBlackPixelBuffer(session VTDecompressionSessionRe
 	return result
 }
 
-var _vTDecompressionSessionCreate func(allocator corefoundation.CFAllocatorRef, videoFormatDescription uintptr, videoDecoderSpecification corefoundation.CFDictionaryRef, destinationImageBufferAttributes corefoundation.CFDictionaryRef, outputCallback *VTDecompressionOutputCallbackRecord, decompressionSessionOut *VTDecompressionSessionRef) int32
+var _vTDecompressionSessionCreateSymbol uintptr
 var _vTDecompressionSessionCreateErr error
 
 // TryVTDecompressionSessionCreate is like [VTDecompressionSessionCreate] but returns an error
 // instead of panicking if VTDecompressionSessionCreate is unavailable at run time.
 func TryVTDecompressionSessionCreate(allocator corefoundation.CFAllocatorRef, videoFormatDescription uintptr, videoDecoderSpecification corefoundation.CFDictionaryRef, destinationImageBufferAttributes corefoundation.CFDictionaryRef, outputCallback *VTDecompressionOutputCallbackRecord, decompressionSessionOut *VTDecompressionSessionRef) (int32, error) {
-	if _vTDecompressionSessionCreate == nil {
+	if _vTDecompressionSessionCreateSymbol == 0 {
 		return 0, symbolCallError("VTDecompressionSessionCreate", "10.8", _vTDecompressionSessionCreateErr)
 	}
-	return _vTDecompressionSessionCreate(allocator, videoFormatDescription, videoDecoderSpecification, destinationImageBufferAttributes, outputCallback, decompressionSessionOut), nil
+	_r1 := appleffi.Call6(_vTDecompressionSessionCreateSymbol, uintptr(allocator), videoFormatDescription, uintptr(videoDecoderSpecification), uintptr(destinationImageBufferAttributes), uintptr(unsafe.Pointer(outputCallback)), uintptr(unsafe.Pointer(decompressionSessionOut)))
+	return int32(_r1), nil
 }
 
 // VTDecompressionSessionCreate creates a session for decompressing video frames.
 //
 // It panics if VTDecompressionSessionCreate is unavailable at run time;
 // use [TryVTDecompressionSessionCreate] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionCreate(allocator:formatDescription:decoderSpecification:imageBufferAttributes:outputCallback:decompressionSessionOut:)
 func VTDecompressionSessionCreate(allocator corefoundation.CFAllocatorRef, videoFormatDescription uintptr, videoDecoderSpecification corefoundation.CFDictionaryRef, destinationImageBufferAttributes corefoundation.CFDictionaryRef, outputCallback *VTDecompressionOutputCallbackRecord, decompressionSessionOut *VTDecompressionSessionRef) int32 {
@@ -685,22 +757,25 @@ func VTDecompressionSessionCreate(allocator corefoundation.CFAllocatorRef, video
 	return result
 }
 
-var _vTDecompressionSessionDecodeFrame func(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, sourceFrameRefCon unsafe.Pointer, infoFlagsOut *VTDecodeInfoFlags) int32
+var _vTDecompressionSessionDecodeFrameSymbol uintptr
 var _vTDecompressionSessionDecodeFrameErr error
 
 // TryVTDecompressionSessionDecodeFrame is like [VTDecompressionSessionDecodeFrame] but returns an error
 // instead of panicking if VTDecompressionSessionDecodeFrame is unavailable at run time.
 func TryVTDecompressionSessionDecodeFrame(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, sourceFrameRefCon unsafe.Pointer, infoFlagsOut *VTDecodeInfoFlags) (int32, error) {
-	if _vTDecompressionSessionDecodeFrame == nil {
+	if _vTDecompressionSessionDecodeFrameSymbol == 0 {
 		return 0, symbolCallError("VTDecompressionSessionDecodeFrame", "10.8", _vTDecompressionSessionDecodeFrameErr)
 	}
-	return _vTDecompressionSessionDecodeFrame(session, sampleBuffer, decodeFlags, sourceFrameRefCon, infoFlagsOut), nil
+	_r1 := appleffi.Call5(_vTDecompressionSessionDecodeFrameSymbol, uintptr(session), sampleBuffer, uintptr(decodeFlags), uintptr(sourceFrameRefCon), uintptr(unsafe.Pointer(infoFlagsOut)))
+	return int32(_r1), nil
 }
 
 // VTDecompressionSessionDecodeFrame decompresses a video frame.
 //
 // It panics if VTDecompressionSessionDecodeFrame is unavailable at run time;
 // use [TryVTDecompressionSessionDecodeFrame] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionDecodeFrame(_:sampleBuffer:flags:frameRefcon:infoFlagsOut:)
 func VTDecompressionSessionDecodeFrame(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, sourceFrameRefCon unsafe.Pointer, infoFlagsOut *VTDecodeInfoFlags) int32 {
@@ -724,7 +799,7 @@ func TryVTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(sess
 		multiImageCapableOutputHandler(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4, blockArg5)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(session, sampleBuffer, decodeFlags, infoFlagsOut, _block0), nil
 }
 
@@ -732,6 +807,8 @@ func TryVTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(sess
 //
 // It panics if VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler is unavailable at run time;
 // use [TryVTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler
 func VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, infoFlagsOut *VTDecodeInfoFlags, multiImageCapableOutputHandler VTDecompressionMultiImageCapableOutputHandler) int32 {
@@ -742,22 +819,25 @@ func VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler(session
 	return result
 }
 
-var _vTDecompressionSessionDecodeFrameWithOptions func(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, frameOptions corefoundation.CFDictionaryRef, sourceFrameRefCon unsafe.Pointer, infoFlagsOut *VTDecodeInfoFlags) int32
+var _vTDecompressionSessionDecodeFrameWithOptionsSymbol uintptr
 var _vTDecompressionSessionDecodeFrameWithOptionsErr error
 
 // TryVTDecompressionSessionDecodeFrameWithOptions is like [VTDecompressionSessionDecodeFrameWithOptions] but returns an error
 // instead of panicking if VTDecompressionSessionDecodeFrameWithOptions is unavailable at run time.
 func TryVTDecompressionSessionDecodeFrameWithOptions(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, frameOptions corefoundation.CFDictionaryRef, sourceFrameRefCon unsafe.Pointer, infoFlagsOut *VTDecodeInfoFlags) (int32, error) {
-	if _vTDecompressionSessionDecodeFrameWithOptions == nil {
+	if _vTDecompressionSessionDecodeFrameWithOptionsSymbol == 0 {
 		return 0, symbolCallError("VTDecompressionSessionDecodeFrameWithOptions", "15.0", _vTDecompressionSessionDecodeFrameWithOptionsErr)
 	}
-	return _vTDecompressionSessionDecodeFrameWithOptions(session, sampleBuffer, decodeFlags, frameOptions, sourceFrameRefCon, infoFlagsOut), nil
+	_r1 := appleffi.Call6(_vTDecompressionSessionDecodeFrameWithOptionsSymbol, uintptr(session), sampleBuffer, uintptr(decodeFlags), uintptr(frameOptions), uintptr(sourceFrameRefCon), uintptr(unsafe.Pointer(infoFlagsOut)))
+	return int32(_r1), nil
 }
 
 // VTDecompressionSessionDecodeFrameWithOptions.
 //
 // It panics if VTDecompressionSessionDecodeFrameWithOptions is unavailable at run time;
 // use [TryVTDecompressionSessionDecodeFrameWithOptions] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionDecodeFrame(_:sampleBuffer:flags:frameOptions:frameRefcon:infoFlagsOut:)
 func VTDecompressionSessionDecodeFrameWithOptions(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, frameOptions corefoundation.CFDictionaryRef, sourceFrameRefCon unsafe.Pointer, infoFlagsOut *VTDecodeInfoFlags) int32 {
@@ -781,7 +861,7 @@ func TryVTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler(session VTD
 		outputHandler(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler(session, sampleBuffer, decodeFlags, frameOptions, infoFlagsOut, _block0), nil
 }
 
@@ -789,6 +869,8 @@ func TryVTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler(session VTD
 //
 // It panics if VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler is unavailable at run time;
 // use [TryVTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionDecodeFrame(_:sampleBuffer:flags:frameOptions:infoFlagsOut:outputHandler:)
 func VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, frameOptions corefoundation.CFDictionaryRef, infoFlagsOut *VTDecodeInfoFlags, outputHandler VTDecompressionOutputHandler) int32 {
@@ -812,7 +894,7 @@ func TryVTDecompressionSessionDecodeFrameWithOutputHandler(session VTDecompressi
 		outputHandler(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vTDecompressionSessionDecodeFrameWithOutputHandler(session, sampleBuffer, decodeFlags, infoFlagsOut, _block0), nil
 }
 
@@ -820,6 +902,8 @@ func TryVTDecompressionSessionDecodeFrameWithOutputHandler(session VTDecompressi
 //
 // It panics if VTDecompressionSessionDecodeFrameWithOutputHandler is unavailable at run time;
 // use [TryVTDecompressionSessionDecodeFrameWithOutputHandler] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionDecodeFrame(_:sampleBuffer:flags:infoFlagsOut:outputHandler:)
 func VTDecompressionSessionDecodeFrameWithOutputHandler(session VTDecompressionSessionRef, sampleBuffer uintptr, decodeFlags VTDecodeFrameFlags, infoFlagsOut *VTDecodeInfoFlags, outputHandler VTDecompressionOutputHandler) int32 {
@@ -830,22 +914,25 @@ func VTDecompressionSessionDecodeFrameWithOutputHandler(session VTDecompressionS
 	return result
 }
 
-var _vTDecompressionSessionFinishDelayedFrames func(session VTDecompressionSessionRef) int32
+var _vTDecompressionSessionFinishDelayedFramesSymbol uintptr
 var _vTDecompressionSessionFinishDelayedFramesErr error
 
 // TryVTDecompressionSessionFinishDelayedFrames is like [VTDecompressionSessionFinishDelayedFrames] but returns an error
 // instead of panicking if VTDecompressionSessionFinishDelayedFrames is unavailable at run time.
 func TryVTDecompressionSessionFinishDelayedFrames(session VTDecompressionSessionRef) (int32, error) {
-	if _vTDecompressionSessionFinishDelayedFrames == nil {
+	if _vTDecompressionSessionFinishDelayedFramesSymbol == 0 {
 		return 0, symbolCallError("VTDecompressionSessionFinishDelayedFrames", "10.8", _vTDecompressionSessionFinishDelayedFramesErr)
 	}
-	return _vTDecompressionSessionFinishDelayedFrames(session), nil
+	_r1 := appleffi.Call1(_vTDecompressionSessionFinishDelayedFramesSymbol, uintptr(session))
+	return int32(_r1), nil
 }
 
 // VTDecompressionSessionFinishDelayedFrames directs the decompression session to emit all delayed frames.
 //
 // It panics if VTDecompressionSessionFinishDelayedFrames is unavailable at run time;
 // use [TryVTDecompressionSessionFinishDelayedFrames] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionFinishDelayedFrames(_:)
 func VTDecompressionSessionFinishDelayedFrames(session VTDecompressionSessionRef) int32 {
@@ -856,22 +943,25 @@ func VTDecompressionSessionFinishDelayedFrames(session VTDecompressionSessionRef
 	return result
 }
 
-var _vTDecompressionSessionGetTypeID func() uint
+var _vTDecompressionSessionGetTypeIDSymbol uintptr
 var _vTDecompressionSessionGetTypeIDErr error
 
 // TryVTDecompressionSessionGetTypeID is like [VTDecompressionSessionGetTypeID] but returns an error
 // instead of panicking if VTDecompressionSessionGetTypeID is unavailable at run time.
 func TryVTDecompressionSessionGetTypeID() (uint, error) {
-	if _vTDecompressionSessionGetTypeID == nil {
+	if _vTDecompressionSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTDecompressionSessionGetTypeID", "10.8", _vTDecompressionSessionGetTypeIDErr)
 	}
-	return _vTDecompressionSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTDecompressionSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTDecompressionSessionGetTypeID returns the Core Foundation type identifier for the decompression session.
 //
 // It panics if VTDecompressionSessionGetTypeID is unavailable at run time;
 // use [TryVTDecompressionSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionGetTypeID()
 func VTDecompressionSessionGetTypeID() uint {
@@ -882,16 +972,16 @@ func VTDecompressionSessionGetTypeID() uint {
 	return result
 }
 
-var _vTDecompressionSessionInvalidate func(session VTDecompressionSessionRef)
+var _vTDecompressionSessionInvalidateSymbol uintptr
 var _vTDecompressionSessionInvalidateErr error
 
 // TryVTDecompressionSessionInvalidate is like [VTDecompressionSessionInvalidate] but returns an error
 // instead of panicking if VTDecompressionSessionInvalidate is unavailable at run time.
 func TryVTDecompressionSessionInvalidate(session VTDecompressionSessionRef) error {
-	if _vTDecompressionSessionInvalidate == nil {
+	if _vTDecompressionSessionInvalidateSymbol == 0 {
 		return symbolCallError("VTDecompressionSessionInvalidate", "10.8", _vTDecompressionSessionInvalidateErr)
 	}
-	_vTDecompressionSessionInvalidate(session)
+	appleffi.Call1(_vTDecompressionSessionInvalidateSymbol, uintptr(session))
 	return nil
 }
 
@@ -899,6 +989,8 @@ func TryVTDecompressionSessionInvalidate(session VTDecompressionSessionRef) erro
 //
 // It panics if VTDecompressionSessionInvalidate is unavailable at run time;
 // use [TryVTDecompressionSessionInvalidate] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionInvalidate(_:)
 func VTDecompressionSessionInvalidate(session VTDecompressionSessionRef) {
@@ -924,6 +1016,8 @@ func TryVTDecompressionSessionSetMultiImageCallback(decompressionSession VTDecom
 // It panics if VTDecompressionSessionSetMultiImageCallback is unavailable at run time;
 // use [TryVTDecompressionSessionSetMultiImageCallback] to get an error instead.
 //
+// Introduced in macOS 14.0.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionSetMultiImageCallback
 func VTDecompressionSessionSetMultiImageCallback(decompressionSession VTDecompressionSessionRef, outputMultiImageCallback VTDecompressionOutputMultiImageCallback, outputMultiImageRefcon unsafe.Pointer) int32 {
 	result, callErr := TryVTDecompressionSessionSetMultiImageCallback(decompressionSession, outputMultiImageCallback, outputMultiImageRefcon)
@@ -933,22 +1027,25 @@ func VTDecompressionSessionSetMultiImageCallback(decompressionSession VTDecompre
 	return result
 }
 
-var _vTDecompressionSessionWaitForAsynchronousFrames func(session VTDecompressionSessionRef) int32
+var _vTDecompressionSessionWaitForAsynchronousFramesSymbol uintptr
 var _vTDecompressionSessionWaitForAsynchronousFramesErr error
 
 // TryVTDecompressionSessionWaitForAsynchronousFrames is like [VTDecompressionSessionWaitForAsynchronousFrames] but returns an error
 // instead of panicking if VTDecompressionSessionWaitForAsynchronousFrames is unavailable at run time.
 func TryVTDecompressionSessionWaitForAsynchronousFrames(session VTDecompressionSessionRef) (int32, error) {
-	if _vTDecompressionSessionWaitForAsynchronousFrames == nil {
+	if _vTDecompressionSessionWaitForAsynchronousFramesSymbol == 0 {
 		return 0, symbolCallError("VTDecompressionSessionWaitForAsynchronousFrames", "10.8", _vTDecompressionSessionWaitForAsynchronousFramesErr)
 	}
-	return _vTDecompressionSessionWaitForAsynchronousFrames(session), nil
+	_r1 := appleffi.Call1(_vTDecompressionSessionWaitForAsynchronousFramesSymbol, uintptr(session))
+	return int32(_r1), nil
 }
 
 // VTDecompressionSessionWaitForAsynchronousFrames waits for any and all outstanding asynchronous and delayed frames to complete, then returns.
 //
 // It panics if VTDecompressionSessionWaitForAsynchronousFrames is unavailable at run time;
 // use [TryVTDecompressionSessionWaitForAsynchronousFrames] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTDecompressionSessionWaitForAsynchronousFrames(_:)
 func VTDecompressionSessionWaitForAsynchronousFrames(session VTDecompressionSessionRef) int32 {
@@ -959,22 +1056,25 @@ func VTDecompressionSessionWaitForAsynchronousFrames(session VTDecompressionSess
 	return result
 }
 
-var _vTFrameSiloAddSampleBuffer func(silo VTFrameSiloRef, sampleBuffer uintptr) int32
+var _vTFrameSiloAddSampleBufferSymbol uintptr
 var _vTFrameSiloAddSampleBufferErr error
 
 // TryVTFrameSiloAddSampleBuffer is like [VTFrameSiloAddSampleBuffer] but returns an error
 // instead of panicking if VTFrameSiloAddSampleBuffer is unavailable at run time.
 func TryVTFrameSiloAddSampleBuffer(silo VTFrameSiloRef, sampleBuffer uintptr) (int32, error) {
-	if _vTFrameSiloAddSampleBuffer == nil {
+	if _vTFrameSiloAddSampleBufferSymbol == 0 {
 		return 0, symbolCallError("VTFrameSiloAddSampleBuffer", "10.10", _vTFrameSiloAddSampleBufferErr)
 	}
-	return _vTFrameSiloAddSampleBuffer(silo, sampleBuffer), nil
+	_r1 := appleffi.Call2(_vTFrameSiloAddSampleBufferSymbol, uintptr(silo), sampleBuffer)
+	return int32(_r1), nil
 }
 
 // VTFrameSiloAddSampleBuffer adds a sample buffer to a frame silo object.
 //
 // It panics if VTFrameSiloAddSampleBuffer is unavailable at run time;
 // use [TryVTFrameSiloAddSampleBuffer] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameSiloAddSampleBuffer(_:sampleBuffer:)
 func VTFrameSiloAddSampleBuffer(silo VTFrameSiloRef, sampleBuffer uintptr) int32 {
@@ -1002,6 +1102,8 @@ func TryVTFrameSiloCallBlockForEachSampleBuffer(silo VTFrameSiloRef, timeRange c
 // It panics if VTFrameSiloCallBlockForEachSampleBuffer is unavailable at run time;
 // use [TryVTFrameSiloCallBlockForEachSampleBuffer] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameSiloCallBlockForEachSampleBuffer(_:in:handler:)
 func VTFrameSiloCallBlockForEachSampleBuffer(silo VTFrameSiloRef, timeRange coremedia.CMTimeRange, handler func(uintptr) int32) int32 {
 	result, callErr := TryVTFrameSiloCallBlockForEachSampleBuffer(silo, timeRange, handler)
@@ -1027,6 +1129,8 @@ func TryVTFrameSiloCallFunctionForEachSampleBuffer(silo VTFrameSiloRef, timeRang
 //
 // It panics if VTFrameSiloCallFunctionForEachSampleBuffer is unavailable at run time;
 // use [TryVTFrameSiloCallFunctionForEachSampleBuffer] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameSiloCallFunctionForEachSampleBuffer(_:in:refcon:callback:)
 func VTFrameSiloCallFunctionForEachSampleBuffer(silo VTFrameSiloRef, timeRange coremedia.CMTimeRange, refcon uintptr, callback func(unsafe.Pointer, uintptr) int32) int32 {
@@ -1054,6 +1158,8 @@ func TryVTFrameSiloCreate(allocator corefoundation.CFAllocatorRef, fileURL coref
 // It panics if VTFrameSiloCreate is unavailable at run time;
 // use [TryVTFrameSiloCreate] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameSiloCreate(allocator:fileURL:timeRange:options:frameSiloOut:)
 func VTFrameSiloCreate(allocator corefoundation.CFAllocatorRef, fileURL corefoundation.CFURLRef, timeRange coremedia.CMTimeRange, options corefoundation.CFDictionaryRef, frameSiloOut *VTFrameSiloRef) int32 {
 	result, callErr := TryVTFrameSiloCreate(allocator, fileURL, timeRange, options, frameSiloOut)
@@ -1063,22 +1169,25 @@ func VTFrameSiloCreate(allocator corefoundation.CFAllocatorRef, fileURL corefoun
 	return result
 }
 
-var _vTFrameSiloGetProgressOfCurrentPass func(silo VTFrameSiloRef, progressOut *float32) int32
+var _vTFrameSiloGetProgressOfCurrentPassSymbol uintptr
 var _vTFrameSiloGetProgressOfCurrentPassErr error
 
 // TryVTFrameSiloGetProgressOfCurrentPass is like [VTFrameSiloGetProgressOfCurrentPass] but returns an error
 // instead of panicking if VTFrameSiloGetProgressOfCurrentPass is unavailable at run time.
 func TryVTFrameSiloGetProgressOfCurrentPass(silo VTFrameSiloRef, progressOut *float32) (int32, error) {
-	if _vTFrameSiloGetProgressOfCurrentPass == nil {
+	if _vTFrameSiloGetProgressOfCurrentPassSymbol == 0 {
 		return 0, symbolCallError("VTFrameSiloGetProgressOfCurrentPass", "10.10", _vTFrameSiloGetProgressOfCurrentPassErr)
 	}
-	return _vTFrameSiloGetProgressOfCurrentPass(silo, progressOut), nil
+	_r1 := appleffi.Call2(_vTFrameSiloGetProgressOfCurrentPassSymbol, uintptr(silo), uintptr(unsafe.Pointer(progressOut)))
+	return int32(_r1), nil
 }
 
 // VTFrameSiloGetProgressOfCurrentPass gets the progress of the current pass.
 //
 // It panics if VTFrameSiloGetProgressOfCurrentPass is unavailable at run time;
 // use [TryVTFrameSiloGetProgressOfCurrentPass] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameSiloGetProgressOfCurrentPass(_:progressOut:)
 func VTFrameSiloGetProgressOfCurrentPass(silo VTFrameSiloRef, progressOut *float32) int32 {
@@ -1089,22 +1198,25 @@ func VTFrameSiloGetProgressOfCurrentPass(silo VTFrameSiloRef, progressOut *float
 	return result
 }
 
-var _vTFrameSiloGetTypeID func() uint
+var _vTFrameSiloGetTypeIDSymbol uintptr
 var _vTFrameSiloGetTypeIDErr error
 
 // TryVTFrameSiloGetTypeID is like [VTFrameSiloGetTypeID] but returns an error
 // instead of panicking if VTFrameSiloGetTypeID is unavailable at run time.
 func TryVTFrameSiloGetTypeID() (uint, error) {
-	if _vTFrameSiloGetTypeID == nil {
+	if _vTFrameSiloGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTFrameSiloGetTypeID", "10.10", _vTFrameSiloGetTypeIDErr)
 	}
-	return _vTFrameSiloGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTFrameSiloGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTFrameSiloGetTypeID retrieves the Core Foundation type identifier for the frame silo object.
 //
 // It panics if VTFrameSiloGetTypeID is unavailable at run time;
 // use [TryVTFrameSiloGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameSiloGetTypeID()
 func VTFrameSiloGetTypeID() uint {
@@ -1115,22 +1227,25 @@ func VTFrameSiloGetTypeID() uint {
 	return result
 }
 
-var _vTFrameSiloSetTimeRangesForNextPass func(silo VTFrameSiloRef, timeRangeCount int, timeRangeArray *coremedia.CMTimeRange) int32
+var _vTFrameSiloSetTimeRangesForNextPassSymbol uintptr
 var _vTFrameSiloSetTimeRangesForNextPassErr error
 
 // TryVTFrameSiloSetTimeRangesForNextPass is like [VTFrameSiloSetTimeRangesForNextPass] but returns an error
 // instead of panicking if VTFrameSiloSetTimeRangesForNextPass is unavailable at run time.
 func TryVTFrameSiloSetTimeRangesForNextPass(silo VTFrameSiloRef, timeRangeCount int, timeRangeArray *coremedia.CMTimeRange) (int32, error) {
-	if _vTFrameSiloSetTimeRangesForNextPass == nil {
+	if _vTFrameSiloSetTimeRangesForNextPassSymbol == 0 {
 		return 0, symbolCallError("VTFrameSiloSetTimeRangesForNextPass", "10.10", _vTFrameSiloSetTimeRangesForNextPassErr)
 	}
-	return _vTFrameSiloSetTimeRangesForNextPass(silo, timeRangeCount, timeRangeArray), nil
+	_r1 := appleffi.Call3(_vTFrameSiloSetTimeRangesForNextPassSymbol, uintptr(silo), uintptr(timeRangeCount), uintptr(unsafe.Pointer(timeRangeArray)))
+	return int32(_r1), nil
 }
 
 // VTFrameSiloSetTimeRangesForNextPass begins a new pass of samples to be added to a frame silo object.
 //
 // It panics if VTFrameSiloSetTimeRangesForNextPass is unavailable at run time;
 // use [TryVTFrameSiloSetTimeRangesForNextPass] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameSiloSetTimeRangesForNextPass(_:timeRangeCount:timeRangeArray:)
 func VTFrameSiloSetTimeRangesForNextPass(silo VTFrameSiloRef, timeRangeCount int, timeRangeArray *coremedia.CMTimeRange) int32 {
@@ -1158,6 +1273,8 @@ func TryVTHDRPerFrameMetadataGenerationSessionAttachMetadata(hdrPerFrameMetadata
 // It panics if VTHDRPerFrameMetadataGenerationSessionAttachMetadata is unavailable at run time;
 // use [TryVTHDRPerFrameMetadataGenerationSessionAttachMetadata] to get an error instead.
 //
+// Introduced in macOS 15.0.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTHDRPerFrameMetadataGenerationSessionAttachMetadata
 func VTHDRPerFrameMetadataGenerationSessionAttachMetadata(hdrPerFrameMetadataGenerationSession VTHDRPerFrameMetadataGenerationSessionRef, pixelBuffer corevideo.CVPixelBufferRef, sceneChange bool) int32 {
 	result, callErr := TryVTHDRPerFrameMetadataGenerationSessionAttachMetadata(hdrPerFrameMetadataGenerationSession, pixelBuffer, sceneChange)
@@ -1167,22 +1284,35 @@ func VTHDRPerFrameMetadataGenerationSessionAttachMetadata(hdrPerFrameMetadataGen
 	return result
 }
 
-var _vTHDRPerFrameMetadataGenerationSessionCreate func(allocator corefoundation.CFAllocatorRef, framesPerSecond float32, options corefoundation.CFDictionaryRef, hdrPerFrameMetadataGenerationSessionOut *VTHDRPerFrameMetadataGenerationSessionRef) int32
+var _vTHDRPerFrameMetadataGenerationSessionCreateSymbol uintptr
 var _vTHDRPerFrameMetadataGenerationSessionCreateErr error
 
 // TryVTHDRPerFrameMetadataGenerationSessionCreate is like [VTHDRPerFrameMetadataGenerationSessionCreate] but returns an error
 // instead of panicking if VTHDRPerFrameMetadataGenerationSessionCreate is unavailable at run time.
 func TryVTHDRPerFrameMetadataGenerationSessionCreate(allocator corefoundation.CFAllocatorRef, framesPerSecond float32, options corefoundation.CFDictionaryRef, hdrPerFrameMetadataGenerationSessionOut *VTHDRPerFrameMetadataGenerationSessionRef) (int32, error) {
-	if _vTHDRPerFrameMetadataGenerationSessionCreate == nil {
+	if _vTHDRPerFrameMetadataGenerationSessionCreateSymbol == 0 {
 		return 0, symbolCallError("VTHDRPerFrameMetadataGenerationSessionCreate", "15.0", _vTHDRPerFrameMetadataGenerationSessionCreateErr)
 	}
-	return _vTHDRPerFrameMetadataGenerationSessionCreate(allocator, framesPerSecond, options, hdrPerFrameMetadataGenerationSessionOut), nil
+	var _args [appleffi.MaxArgs]uintptr
+	var _pinner runtime.Pinner
+	defer _pinner.Unpin()
+	if hdrPerFrameMetadataGenerationSessionOut != nil {
+		_pinner.Pin(hdrPerFrameMetadataGenerationSessionOut)
+	}
+	_args[0] = uintptr(allocator)
+	_args[1] = uintptr(math.Float32bits(framesPerSecond))
+	_args[2] = uintptr(options)
+	_args[3] = uintptr(unsafe.Pointer(hdrPerFrameMetadataGenerationSessionOut))
+	_r1, _, _ := appleffi.Call(_vTHDRPerFrameMetadataGenerationSessionCreateSymbol, 4, &_args, 0x2)
+	return int32(_r1), nil
 }
 
 // VTHDRPerFrameMetadataGenerationSessionCreate creates a metadata generation session object.
 //
 // It panics if VTHDRPerFrameMetadataGenerationSessionCreate is unavailable at run time;
 // use [TryVTHDRPerFrameMetadataGenerationSessionCreate] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTHDRPerFrameMetadataGenerationSessionCreate
 func VTHDRPerFrameMetadataGenerationSessionCreate(allocator corefoundation.CFAllocatorRef, framesPerSecond float32, options corefoundation.CFDictionaryRef, hdrPerFrameMetadataGenerationSessionOut *VTHDRPerFrameMetadataGenerationSessionRef) int32 {
@@ -1193,22 +1323,25 @@ func VTHDRPerFrameMetadataGenerationSessionCreate(allocator corefoundation.CFAll
 	return result
 }
 
-var _vTHDRPerFrameMetadataGenerationSessionGetTypeID func() uint
+var _vTHDRPerFrameMetadataGenerationSessionGetTypeIDSymbol uintptr
 var _vTHDRPerFrameMetadataGenerationSessionGetTypeIDErr error
 
 // TryVTHDRPerFrameMetadataGenerationSessionGetTypeID is like [VTHDRPerFrameMetadataGenerationSessionGetTypeID] but returns an error
 // instead of panicking if VTHDRPerFrameMetadataGenerationSessionGetTypeID is unavailable at run time.
 func TryVTHDRPerFrameMetadataGenerationSessionGetTypeID() (uint, error) {
-	if _vTHDRPerFrameMetadataGenerationSessionGetTypeID == nil {
+	if _vTHDRPerFrameMetadataGenerationSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTHDRPerFrameMetadataGenerationSessionGetTypeID", "15.0", _vTHDRPerFrameMetadataGenerationSessionGetTypeIDErr)
 	}
-	return _vTHDRPerFrameMetadataGenerationSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTHDRPerFrameMetadataGenerationSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTHDRPerFrameMetadataGenerationSessionGetTypeID retrieves the Core Foundation type identifier for the session.
 //
 // It panics if VTHDRPerFrameMetadataGenerationSessionGetTypeID is unavailable at run time;
 // use [TryVTHDRPerFrameMetadataGenerationSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTHDRPerFrameMetadataGenerationSessionGetTypeID
 func VTHDRPerFrameMetadataGenerationSessionGetTypeID() uint {
@@ -1219,22 +1352,25 @@ func VTHDRPerFrameMetadataGenerationSessionGetTypeID() uint {
 	return result
 }
 
-var _vTIsHardwareDecodeSupported func(codecType uint32) bool
+var _vTIsHardwareDecodeSupportedSymbol uintptr
 var _vTIsHardwareDecodeSupportedErr error
 
 // TryVTIsHardwareDecodeSupported is like [VTIsHardwareDecodeSupported] but returns an error
 // instead of panicking if VTIsHardwareDecodeSupported is unavailable at run time.
 func TryVTIsHardwareDecodeSupported(codecType uint32) (bool, error) {
-	if _vTIsHardwareDecodeSupported == nil {
+	if _vTIsHardwareDecodeSupportedSymbol == 0 {
 		return false, symbolCallError("VTIsHardwareDecodeSupported", "10.13", _vTIsHardwareDecodeSupportedErr)
 	}
-	return _vTIsHardwareDecodeSupported(codecType), nil
+	_r1 := appleffi.Call1(_vTIsHardwareDecodeSupportedSymbol, uintptr(codecType))
+	return byte(_r1) != 0, nil
 }
 
 // VTIsHardwareDecodeSupported returns a Boolean value that indicates whether the current system supports hardware decode for the specified codec.
 //
 // It panics if VTIsHardwareDecodeSupported is unavailable at run time;
 // use [TryVTIsHardwareDecodeSupported] to get an error instead.
+//
+// Introduced in macOS 10.13.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTIsHardwareDecodeSupported(_:)
 func VTIsHardwareDecodeSupported(codecType uint32) bool {
@@ -1245,22 +1381,25 @@ func VTIsHardwareDecodeSupported(codecType uint32) bool {
 	return result
 }
 
-var _vTIsStereoMVHEVCDecodeSupported func() bool
+var _vTIsStereoMVHEVCDecodeSupportedSymbol uintptr
 var _vTIsStereoMVHEVCDecodeSupportedErr error
 
 // TryVTIsStereoMVHEVCDecodeSupported is like [VTIsStereoMVHEVCDecodeSupported] but returns an error
 // instead of panicking if VTIsStereoMVHEVCDecodeSupported is unavailable at run time.
 func TryVTIsStereoMVHEVCDecodeSupported() (bool, error) {
-	if _vTIsStereoMVHEVCDecodeSupported == nil {
+	if _vTIsStereoMVHEVCDecodeSupportedSymbol == 0 {
 		return false, symbolCallError("VTIsStereoMVHEVCDecodeSupported", "14.0", _vTIsStereoMVHEVCDecodeSupportedErr)
 	}
-	return _vTIsStereoMVHEVCDecodeSupported(), nil
+	_r1 := appleffi.Call0(_vTIsStereoMVHEVCDecodeSupportedSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // VTIsStereoMVHEVCDecodeSupported returns a Boolean value that indicates whether the system supports MV-HEVC decoding.
 //
 // It panics if VTIsStereoMVHEVCDecodeSupported is unavailable at run time;
 // use [TryVTIsStereoMVHEVCDecodeSupported] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTIsStereoMVHEVCDecodeSupported()
 func VTIsStereoMVHEVCDecodeSupported() bool {
@@ -1271,22 +1410,25 @@ func VTIsStereoMVHEVCDecodeSupported() bool {
 	return result
 }
 
-var _vTIsStereoMVHEVCEncodeSupported func() bool
+var _vTIsStereoMVHEVCEncodeSupportedSymbol uintptr
 var _vTIsStereoMVHEVCEncodeSupportedErr error
 
 // TryVTIsStereoMVHEVCEncodeSupported is like [VTIsStereoMVHEVCEncodeSupported] but returns an error
 // instead of panicking if VTIsStereoMVHEVCEncodeSupported is unavailable at run time.
 func TryVTIsStereoMVHEVCEncodeSupported() (bool, error) {
-	if _vTIsStereoMVHEVCEncodeSupported == nil {
+	if _vTIsStereoMVHEVCEncodeSupportedSymbol == 0 {
 		return false, symbolCallError("VTIsStereoMVHEVCEncodeSupported", "14.0", _vTIsStereoMVHEVCEncodeSupportedErr)
 	}
-	return _vTIsStereoMVHEVCEncodeSupported(), nil
+	_r1 := appleffi.Call0(_vTIsStereoMVHEVCEncodeSupportedSymbol)
+	return byte(_r1) != 0, nil
 }
 
 // VTIsStereoMVHEVCEncodeSupported returns a Boolean value that indicates whether the system supports MV-HEVC encoding.
 //
 // It panics if VTIsStereoMVHEVCEncodeSupported is unavailable at run time;
 // use [TryVTIsStereoMVHEVCEncodeSupported] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTIsStereoMVHEVCEncodeSupported()
 func VTIsStereoMVHEVCEncodeSupported() bool {
@@ -1297,22 +1439,25 @@ func VTIsStereoMVHEVCEncodeSupported() bool {
 	return result
 }
 
-var _vTMotionEstimationSessionCompleteFrames func(session VTMotionEstimationSessionRef) int32
+var _vTMotionEstimationSessionCompleteFramesSymbol uintptr
 var _vTMotionEstimationSessionCompleteFramesErr error
 
 // TryVTMotionEstimationSessionCompleteFrames is like [VTMotionEstimationSessionCompleteFrames] but returns an error
 // instead of panicking if VTMotionEstimationSessionCompleteFrames is unavailable at run time.
 func TryVTMotionEstimationSessionCompleteFrames(session VTMotionEstimationSessionRef) (int32, error) {
-	if _vTMotionEstimationSessionCompleteFrames == nil {
+	if _vTMotionEstimationSessionCompleteFramesSymbol == 0 {
 		return 0, symbolCallError("VTMotionEstimationSessionCompleteFrames", "26.0", _vTMotionEstimationSessionCompleteFramesErr)
 	}
-	return _vTMotionEstimationSessionCompleteFrames(session), nil
+	_r1 := appleffi.Call1(_vTMotionEstimationSessionCompleteFramesSymbol, uintptr(session))
+	return int32(_r1), nil
 }
 
 // VTMotionEstimationSessionCompleteFrames directs the motion-estimation session to emit all pending frames and waits for completion.
 //
 // It panics if VTMotionEstimationSessionCompleteFrames is unavailable at run time;
 // use [TryVTMotionEstimationSessionCompleteFrames] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMotionEstimationSessionCompleteFrames
 func VTMotionEstimationSessionCompleteFrames(session VTMotionEstimationSessionRef) int32 {
@@ -1323,22 +1468,25 @@ func VTMotionEstimationSessionCompleteFrames(session VTMotionEstimationSessionRe
 	return result
 }
 
-var _vTMotionEstimationSessionCopySourcePixelBufferAttributes func(motionEstimationSession VTMotionEstimationSessionRef, attributesOut *corefoundation.CFDictionaryRef) int32
+var _vTMotionEstimationSessionCopySourcePixelBufferAttributesSymbol uintptr
 var _vTMotionEstimationSessionCopySourcePixelBufferAttributesErr error
 
 // TryVTMotionEstimationSessionCopySourcePixelBufferAttributes is like [VTMotionEstimationSessionCopySourcePixelBufferAttributes] but returns an error
 // instead of panicking if VTMotionEstimationSessionCopySourcePixelBufferAttributes is unavailable at run time.
 func TryVTMotionEstimationSessionCopySourcePixelBufferAttributes(motionEstimationSession VTMotionEstimationSessionRef, attributesOut *corefoundation.CFDictionaryRef) (int32, error) {
-	if _vTMotionEstimationSessionCopySourcePixelBufferAttributes == nil {
+	if _vTMotionEstimationSessionCopySourcePixelBufferAttributesSymbol == 0 {
 		return 0, symbolCallError("VTMotionEstimationSessionCopySourcePixelBufferAttributes", "26.0", _vTMotionEstimationSessionCopySourcePixelBufferAttributesErr)
 	}
-	return _vTMotionEstimationSessionCopySourcePixelBufferAttributes(motionEstimationSession, attributesOut), nil
+	_r1 := appleffi.Call2(_vTMotionEstimationSessionCopySourcePixelBufferAttributesSymbol, uintptr(motionEstimationSession), uintptr(unsafe.Pointer(attributesOut)))
+	return int32(_r1), nil
 }
 
 // VTMotionEstimationSessionCopySourcePixelBufferAttributes copies the attributes for source pixel buffers expected by motion-estimation session.
 //
 // It panics if VTMotionEstimationSessionCopySourcePixelBufferAttributes is unavailable at run time;
 // use [TryVTMotionEstimationSessionCopySourcePixelBufferAttributes] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMotionEstimationSessionCopySourcePixelBufferAttributes
 func VTMotionEstimationSessionCopySourcePixelBufferAttributes(motionEstimationSession VTMotionEstimationSessionRef, attributesOut *corefoundation.CFDictionaryRef) int32 {
@@ -1349,22 +1497,25 @@ func VTMotionEstimationSessionCopySourcePixelBufferAttributes(motionEstimationSe
 	return result
 }
 
-var _vTMotionEstimationSessionCreate func(allocator corefoundation.CFAllocatorRef, motionVectorProcessorSelectionOptions corefoundation.CFDictionaryRef, width uint32, height uint32, motionEstimationSessionOut *VTMotionEstimationSessionRef) int32
+var _vTMotionEstimationSessionCreateSymbol uintptr
 var _vTMotionEstimationSessionCreateErr error
 
 // TryVTMotionEstimationSessionCreate is like [VTMotionEstimationSessionCreate] but returns an error
 // instead of panicking if VTMotionEstimationSessionCreate is unavailable at run time.
 func TryVTMotionEstimationSessionCreate(allocator corefoundation.CFAllocatorRef, motionVectorProcessorSelectionOptions corefoundation.CFDictionaryRef, width uint32, height uint32, motionEstimationSessionOut *VTMotionEstimationSessionRef) (int32, error) {
-	if _vTMotionEstimationSessionCreate == nil {
+	if _vTMotionEstimationSessionCreateSymbol == 0 {
 		return 0, symbolCallError("VTMotionEstimationSessionCreate", "26.0", _vTMotionEstimationSessionCreateErr)
 	}
-	return _vTMotionEstimationSessionCreate(allocator, motionVectorProcessorSelectionOptions, width, height, motionEstimationSessionOut), nil
+	_r1 := appleffi.Call5(_vTMotionEstimationSessionCreateSymbol, uintptr(allocator), uintptr(motionVectorProcessorSelectionOptions), uintptr(width), uintptr(height), uintptr(unsafe.Pointer(motionEstimationSessionOut)))
+	return int32(_r1), nil
 }
 
 // VTMotionEstimationSessionCreate creates a session you use to generate a pixel buffer of motion vectors from two pixel buffers.
 //
 // It panics if VTMotionEstimationSessionCreate is unavailable at run time;
 // use [TryVTMotionEstimationSessionCreate] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMotionEstimationSessionCreate
 func VTMotionEstimationSessionCreate(allocator corefoundation.CFAllocatorRef, motionVectorProcessorSelectionOptions corefoundation.CFDictionaryRef, width uint32, height uint32, motionEstimationSessionOut *VTMotionEstimationSessionRef) int32 {
@@ -1388,7 +1539,7 @@ func TryVTMotionEstimationSessionEstimateMotionVectors(session VTMotionEstimatio
 		outputHandler(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vTMotionEstimationSessionEstimateMotionVectors(session, referenceImage, currentImage, motionEstimationFrameFlags, additionalFrameOptions, _block0), nil
 }
 
@@ -1396,6 +1547,8 @@ func TryVTMotionEstimationSessionEstimateMotionVectors(session VTMotionEstimatio
 //
 // It panics if VTMotionEstimationSessionEstimateMotionVectors is unavailable at run time;
 // use [TryVTMotionEstimationSessionEstimateMotionVectors] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMotionEstimationSessionEstimateMotionVectors
 func VTMotionEstimationSessionEstimateMotionVectors(session VTMotionEstimationSessionRef, referenceImage corevideo.CVPixelBufferRef, currentImage corevideo.CVPixelBufferRef, motionEstimationFrameFlags VTMotionEstimationFrameFlags, additionalFrameOptions corefoundation.CFDictionaryRef, outputHandler VTMotionEstimationOutputHandler) int32 {
@@ -1406,22 +1559,25 @@ func VTMotionEstimationSessionEstimateMotionVectors(session VTMotionEstimationSe
 	return result
 }
 
-var _vTMotionEstimationSessionGetTypeID func() uint
+var _vTMotionEstimationSessionGetTypeIDSymbol uintptr
 var _vTMotionEstimationSessionGetTypeIDErr error
 
 // TryVTMotionEstimationSessionGetTypeID is like [VTMotionEstimationSessionGetTypeID] but returns an error
 // instead of panicking if VTMotionEstimationSessionGetTypeID is unavailable at run time.
 func TryVTMotionEstimationSessionGetTypeID() (uint, error) {
-	if _vTMotionEstimationSessionGetTypeID == nil {
+	if _vTMotionEstimationSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTMotionEstimationSessionGetTypeID", "26.0", _vTMotionEstimationSessionGetTypeIDErr)
 	}
-	return _vTMotionEstimationSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTMotionEstimationSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTMotionEstimationSessionGetTypeID get the CoreFoundation type identifier for motion-estimation session type.
 //
 // It panics if VTMotionEstimationSessionGetTypeID is unavailable at run time;
 // use [TryVTMotionEstimationSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMotionEstimationSessionGetTypeID
 func VTMotionEstimationSessionGetTypeID() uint {
@@ -1432,16 +1588,16 @@ func VTMotionEstimationSessionGetTypeID() uint {
 	return result
 }
 
-var _vTMotionEstimationSessionInvalidate func(session VTMotionEstimationSessionRef)
+var _vTMotionEstimationSessionInvalidateSymbol uintptr
 var _vTMotionEstimationSessionInvalidateErr error
 
 // TryVTMotionEstimationSessionInvalidate is like [VTMotionEstimationSessionInvalidate] but returns an error
 // instead of panicking if VTMotionEstimationSessionInvalidate is unavailable at run time.
 func TryVTMotionEstimationSessionInvalidate(session VTMotionEstimationSessionRef) error {
-	if _vTMotionEstimationSessionInvalidate == nil {
+	if _vTMotionEstimationSessionInvalidateSymbol == 0 {
 		return symbolCallError("VTMotionEstimationSessionInvalidate", "26.0", _vTMotionEstimationSessionInvalidateErr)
 	}
-	_vTMotionEstimationSessionInvalidate(session)
+	appleffi.Call1(_vTMotionEstimationSessionInvalidateSymbol, uintptr(session))
 	return nil
 }
 
@@ -1450,6 +1606,8 @@ func TryVTMotionEstimationSessionInvalidate(session VTMotionEstimationSessionRef
 // It panics if VTMotionEstimationSessionInvalidate is unavailable at run time;
 // use [TryVTMotionEstimationSessionInvalidate] to get an error instead.
 //
+// Introduced in macOS 26.0.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMotionEstimationSessionInvalidate
 func VTMotionEstimationSessionInvalidate(session VTMotionEstimationSessionRef) {
 	if callErr := TryVTMotionEstimationSessionInvalidate(session); callErr != nil {
@@ -1457,22 +1615,25 @@ func VTMotionEstimationSessionInvalidate(session VTMotionEstimationSessionRef) {
 	}
 }
 
-var _vTMultiPassStorageClose func(multiPassStorage VTMultiPassStorageRef) int32
+var _vTMultiPassStorageCloseSymbol uintptr
 var _vTMultiPassStorageCloseErr error
 
 // TryVTMultiPassStorageClose is like [VTMultiPassStorageClose] but returns an error
 // instead of panicking if VTMultiPassStorageClose is unavailable at run time.
 func TryVTMultiPassStorageClose(multiPassStorage VTMultiPassStorageRef) (int32, error) {
-	if _vTMultiPassStorageClose == nil {
+	if _vTMultiPassStorageCloseSymbol == 0 {
 		return 0, symbolCallError("VTMultiPassStorageClose", "10.10", _vTMultiPassStorageCloseErr)
 	}
-	return _vTMultiPassStorageClose(multiPassStorage), nil
+	_r1 := appleffi.Call1(_vTMultiPassStorageCloseSymbol, uintptr(multiPassStorage))
+	return int32(_r1), nil
 }
 
 // VTMultiPassStorageClose ensures that any pending data is written to the multipass storage file and closes the file.
 //
 // It panics if VTMultiPassStorageClose is unavailable at run time;
 // use [TryVTMultiPassStorageClose] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMultiPassStorageClose(_:)
 func VTMultiPassStorageClose(multiPassStorage VTMultiPassStorageRef) int32 {
@@ -1500,6 +1661,8 @@ func TryVTMultiPassStorageCreate(allocator corefoundation.CFAllocatorRef, fileUR
 // It panics if VTMultiPassStorageCreate is unavailable at run time;
 // use [TryVTMultiPassStorageCreate] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMultiPassStorageCreate(allocator:fileURL:timeRange:options:multiPassStorageOut:)
 func VTMultiPassStorageCreate(allocator corefoundation.CFAllocatorRef, fileURL corefoundation.CFURLRef, timeRange coremedia.CMTimeRange, options corefoundation.CFDictionaryRef, multiPassStorageOut *VTMultiPassStorageRef) int32 {
 	result, callErr := TryVTMultiPassStorageCreate(allocator, fileURL, timeRange, options, multiPassStorageOut)
@@ -1509,22 +1672,25 @@ func VTMultiPassStorageCreate(allocator corefoundation.CFAllocatorRef, fileURL c
 	return result
 }
 
-var _vTMultiPassStorageGetTypeID func() uint
+var _vTMultiPassStorageGetTypeIDSymbol uintptr
 var _vTMultiPassStorageGetTypeIDErr error
 
 // TryVTMultiPassStorageGetTypeID is like [VTMultiPassStorageGetTypeID] but returns an error
 // instead of panicking if VTMultiPassStorageGetTypeID is unavailable at run time.
 func TryVTMultiPassStorageGetTypeID() (uint, error) {
-	if _vTMultiPassStorageGetTypeID == nil {
+	if _vTMultiPassStorageGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTMultiPassStorageGetTypeID", "10.10", _vTMultiPassStorageGetTypeIDErr)
 	}
-	return _vTMultiPassStorageGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTMultiPassStorageGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTMultiPassStorageGetTypeID retrieves the Core Foundation type identifier for the multipass storage object.
 //
 // It panics if VTMultiPassStorageGetTypeID is unavailable at run time;
 // use [TryVTMultiPassStorageGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTMultiPassStorageGetTypeID()
 func VTMultiPassStorageGetTypeID() uint {
@@ -1535,22 +1701,25 @@ func VTMultiPassStorageGetTypeID() uint {
 	return result
 }
 
-var _vTPixelRotationSessionCreate func(allocator corefoundation.CFAllocatorRef, pixelRotationSessionOut *VTPixelRotationSessionRef) int32
+var _vTPixelRotationSessionCreateSymbol uintptr
 var _vTPixelRotationSessionCreateErr error
 
 // TryVTPixelRotationSessionCreate is like [VTPixelRotationSessionCreate] but returns an error
 // instead of panicking if VTPixelRotationSessionCreate is unavailable at run time.
 func TryVTPixelRotationSessionCreate(allocator corefoundation.CFAllocatorRef, pixelRotationSessionOut *VTPixelRotationSessionRef) (int32, error) {
-	if _vTPixelRotationSessionCreate == nil {
+	if _vTPixelRotationSessionCreateSymbol == 0 {
 		return 0, symbolCallError("VTPixelRotationSessionCreate", "13.0", _vTPixelRotationSessionCreateErr)
 	}
-	return _vTPixelRotationSessionCreate(allocator, pixelRotationSessionOut), nil
+	_r1 := appleffi.Call2(_vTPixelRotationSessionCreateSymbol, uintptr(allocator), uintptr(unsafe.Pointer(pixelRotationSessionOut)))
+	return int32(_r1), nil
 }
 
 // VTPixelRotationSessionCreate creates a session to rotate images between pixel buffers.
 //
 // It panics if VTPixelRotationSessionCreate is unavailable at run time;
 // use [TryVTPixelRotationSessionCreate] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelRotationSessionCreate(_:_:)
 func VTPixelRotationSessionCreate(allocator corefoundation.CFAllocatorRef, pixelRotationSessionOut *VTPixelRotationSessionRef) int32 {
@@ -1561,22 +1730,25 @@ func VTPixelRotationSessionCreate(allocator corefoundation.CFAllocatorRef, pixel
 	return result
 }
 
-var _vTPixelRotationSessionGetTypeID func() uint
+var _vTPixelRotationSessionGetTypeIDSymbol uintptr
 var _vTPixelRotationSessionGetTypeIDErr error
 
 // TryVTPixelRotationSessionGetTypeID is like [VTPixelRotationSessionGetTypeID] but returns an error
 // instead of panicking if VTPixelRotationSessionGetTypeID is unavailable at run time.
 func TryVTPixelRotationSessionGetTypeID() (uint, error) {
-	if _vTPixelRotationSessionGetTypeID == nil {
+	if _vTPixelRotationSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTPixelRotationSessionGetTypeID", "13.0", _vTPixelRotationSessionGetTypeIDErr)
 	}
-	return _vTPixelRotationSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTPixelRotationSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTPixelRotationSessionGetTypeID returns the Core Foundation type identifier for the rotation session.
 //
 // It panics if VTPixelRotationSessionGetTypeID is unavailable at run time;
 // use [TryVTPixelRotationSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelRotationSessionGetTypeID()
 func VTPixelRotationSessionGetTypeID() uint {
@@ -1587,16 +1759,16 @@ func VTPixelRotationSessionGetTypeID() uint {
 	return result
 }
 
-var _vTPixelRotationSessionInvalidate func(session VTPixelRotationSessionRef)
+var _vTPixelRotationSessionInvalidateSymbol uintptr
 var _vTPixelRotationSessionInvalidateErr error
 
 // TryVTPixelRotationSessionInvalidate is like [VTPixelRotationSessionInvalidate] but returns an error
 // instead of panicking if VTPixelRotationSessionInvalidate is unavailable at run time.
 func TryVTPixelRotationSessionInvalidate(session VTPixelRotationSessionRef) error {
-	if _vTPixelRotationSessionInvalidate == nil {
+	if _vTPixelRotationSessionInvalidateSymbol == 0 {
 		return symbolCallError("VTPixelRotationSessionInvalidate", "13.0", _vTPixelRotationSessionInvalidateErr)
 	}
-	_vTPixelRotationSessionInvalidate(session)
+	appleffi.Call1(_vTPixelRotationSessionInvalidateSymbol, uintptr(session))
 	return nil
 }
 
@@ -1604,6 +1776,8 @@ func TryVTPixelRotationSessionInvalidate(session VTPixelRotationSessionRef) erro
 //
 // It panics if VTPixelRotationSessionInvalidate is unavailable at run time;
 // use [TryVTPixelRotationSessionInvalidate] to get an error instead.
+//
+// Introduced in macOS 13.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelRotationSessionInvalidate(_:)
 func VTPixelRotationSessionInvalidate(session VTPixelRotationSessionRef) {
@@ -1629,6 +1803,8 @@ func TryVTPixelRotationSessionRotateImage(session VTPixelRotationSessionRef, sou
 // It panics if VTPixelRotationSessionRotateImage is unavailable at run time;
 // use [TryVTPixelRotationSessionRotateImage] to get an error instead.
 //
+// Introduced in macOS 13.0.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelRotationSessionRotateImage(_:_:_:)
 func VTPixelRotationSessionRotateImage(session VTPixelRotationSessionRef, sourceBuffer corevideo.CVPixelBufferRef, destinationBuffer corevideo.CVPixelBufferRef) int32 {
 	result, callErr := TryVTPixelRotationSessionRotateImage(session, sourceBuffer, destinationBuffer)
@@ -1638,22 +1814,25 @@ func VTPixelRotationSessionRotateImage(session VTPixelRotationSessionRef, source
 	return result
 }
 
-var _vTPixelTransferSessionCreate func(allocator corefoundation.CFAllocatorRef, pixelTransferSessionOut *VTPixelTransferSessionRef) int32
+var _vTPixelTransferSessionCreateSymbol uintptr
 var _vTPixelTransferSessionCreateErr error
 
 // TryVTPixelTransferSessionCreate is like [VTPixelTransferSessionCreate] but returns an error
 // instead of panicking if VTPixelTransferSessionCreate is unavailable at run time.
 func TryVTPixelTransferSessionCreate(allocator corefoundation.CFAllocatorRef, pixelTransferSessionOut *VTPixelTransferSessionRef) (int32, error) {
-	if _vTPixelTransferSessionCreate == nil {
+	if _vTPixelTransferSessionCreateSymbol == 0 {
 		return 0, symbolCallError("VTPixelTransferSessionCreate", "10.8", _vTPixelTransferSessionCreateErr)
 	}
-	return _vTPixelTransferSessionCreate(allocator, pixelTransferSessionOut), nil
+	_r1 := appleffi.Call2(_vTPixelTransferSessionCreateSymbol, uintptr(allocator), uintptr(unsafe.Pointer(pixelTransferSessionOut)))
+	return int32(_r1), nil
 }
 
 // VTPixelTransferSessionCreate creates a session for transferring images between Core Video image buffers that hold pixels in main memory.
 //
 // It panics if VTPixelTransferSessionCreate is unavailable at run time;
 // use [TryVTPixelTransferSessionCreate] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelTransferSessionCreate(allocator:pixelTransferSessionOut:)
 func VTPixelTransferSessionCreate(allocator corefoundation.CFAllocatorRef, pixelTransferSessionOut *VTPixelTransferSessionRef) int32 {
@@ -1664,22 +1843,25 @@ func VTPixelTransferSessionCreate(allocator corefoundation.CFAllocatorRef, pixel
 	return result
 }
 
-var _vTPixelTransferSessionGetTypeID func() uint
+var _vTPixelTransferSessionGetTypeIDSymbol uintptr
 var _vTPixelTransferSessionGetTypeIDErr error
 
 // TryVTPixelTransferSessionGetTypeID is like [VTPixelTransferSessionGetTypeID] but returns an error
 // instead of panicking if VTPixelTransferSessionGetTypeID is unavailable at run time.
 func TryVTPixelTransferSessionGetTypeID() (uint, error) {
-	if _vTPixelTransferSessionGetTypeID == nil {
+	if _vTPixelTransferSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTPixelTransferSessionGetTypeID", "10.8", _vTPixelTransferSessionGetTypeIDErr)
 	}
-	return _vTPixelTransferSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTPixelTransferSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTPixelTransferSessionGetTypeID retrieves the Core Foundation type identifier for the pixel transfer session.
 //
 // It panics if VTPixelTransferSessionGetTypeID is unavailable at run time;
 // use [TryVTPixelTransferSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelTransferSessionGetTypeID()
 func VTPixelTransferSessionGetTypeID() uint {
@@ -1690,16 +1872,16 @@ func VTPixelTransferSessionGetTypeID() uint {
 	return result
 }
 
-var _vTPixelTransferSessionInvalidate func(session VTPixelTransferSessionRef)
+var _vTPixelTransferSessionInvalidateSymbol uintptr
 var _vTPixelTransferSessionInvalidateErr error
 
 // TryVTPixelTransferSessionInvalidate is like [VTPixelTransferSessionInvalidate] but returns an error
 // instead of panicking if VTPixelTransferSessionInvalidate is unavailable at run time.
 func TryVTPixelTransferSessionInvalidate(session VTPixelTransferSessionRef) error {
-	if _vTPixelTransferSessionInvalidate == nil {
+	if _vTPixelTransferSessionInvalidateSymbol == 0 {
 		return symbolCallError("VTPixelTransferSessionInvalidate", "10.8", _vTPixelTransferSessionInvalidateErr)
 	}
-	_vTPixelTransferSessionInvalidate(session)
+	appleffi.Call1(_vTPixelTransferSessionInvalidateSymbol, uintptr(session))
 	return nil
 }
 
@@ -1707,6 +1889,8 @@ func TryVTPixelTransferSessionInvalidate(session VTPixelTransferSessionRef) erro
 //
 // It panics if VTPixelTransferSessionInvalidate is unavailable at run time;
 // use [TryVTPixelTransferSessionInvalidate] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelTransferSessionInvalidate(_:)
 func VTPixelTransferSessionInvalidate(session VTPixelTransferSessionRef) {
@@ -1732,6 +1916,8 @@ func TryVTPixelTransferSessionTransferImage(session VTPixelTransferSessionRef, s
 // It panics if VTPixelTransferSessionTransferImage is unavailable at run time;
 // use [TryVTPixelTransferSessionTransferImage] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTPixelTransferSessionTransferImage(_:from:to:)
 func VTPixelTransferSessionTransferImage(session VTPixelTransferSessionRef, sourceBuffer corevideo.CVPixelBufferRef, destinationBuffer corevideo.CVPixelBufferRef) int32 {
 	result, callErr := TryVTPixelTransferSessionTransferImage(session, sourceBuffer, destinationBuffer)
@@ -1741,22 +1927,25 @@ func VTPixelTransferSessionTransferImage(session VTPixelTransferSessionRef, sour
 	return result
 }
 
-var _vTRAWProcessingSessionCompleteFrames func(session VTRAWProcessingSessionRef) int32
+var _vTRAWProcessingSessionCompleteFramesSymbol uintptr
 var _vTRAWProcessingSessionCompleteFramesErr error
 
 // TryVTRAWProcessingSessionCompleteFrames is like [VTRAWProcessingSessionCompleteFrames] but returns an error
 // instead of panicking if VTRAWProcessingSessionCompleteFrames is unavailable at run time.
 func TryVTRAWProcessingSessionCompleteFrames(session VTRAWProcessingSessionRef) (int32, error) {
-	if _vTRAWProcessingSessionCompleteFrames == nil {
+	if _vTRAWProcessingSessionCompleteFramesSymbol == 0 {
 		return 0, symbolCallError("VTRAWProcessingSessionCompleteFrames", "15.0", _vTRAWProcessingSessionCompleteFramesErr)
 	}
-	return _vTRAWProcessingSessionCompleteFrames(session), nil
+	_r1 := appleffi.Call1(_vTRAWProcessingSessionCompleteFramesSymbol, uintptr(session))
+	return int32(_r1), nil
 }
 
 // VTRAWProcessingSessionCompleteFrames forces the RAW Processor to complete processing frames.
 //
 // It panics if VTRAWProcessingSessionCompleteFrames is unavailable at run time;
 // use [TryVTRAWProcessingSessionCompleteFrames] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionCompleteFrames
 func VTRAWProcessingSessionCompleteFrames(session VTRAWProcessingSessionRef) int32 {
@@ -1767,22 +1956,25 @@ func VTRAWProcessingSessionCompleteFrames(session VTRAWProcessingSessionRef) int
 	return result
 }
 
-var _vTRAWProcessingSessionCopyProcessingParameters func(session VTRAWProcessingSessionRef, outParameterArray *corefoundation.CFArrayRef) int32
+var _vTRAWProcessingSessionCopyProcessingParametersSymbol uintptr
 var _vTRAWProcessingSessionCopyProcessingParametersErr error
 
 // TryVTRAWProcessingSessionCopyProcessingParameters is like [VTRAWProcessingSessionCopyProcessingParameters] but returns an error
 // instead of panicking if VTRAWProcessingSessionCopyProcessingParameters is unavailable at run time.
 func TryVTRAWProcessingSessionCopyProcessingParameters(session VTRAWProcessingSessionRef, outParameterArray *corefoundation.CFArrayRef) (int32, error) {
-	if _vTRAWProcessingSessionCopyProcessingParameters == nil {
+	if _vTRAWProcessingSessionCopyProcessingParametersSymbol == 0 {
 		return 0, symbolCallError("VTRAWProcessingSessionCopyProcessingParameters", "15.0", _vTRAWProcessingSessionCopyProcessingParametersErr)
 	}
-	return _vTRAWProcessingSessionCopyProcessingParameters(session, outParameterArray), nil
+	_r1 := appleffi.Call2(_vTRAWProcessingSessionCopyProcessingParametersSymbol, uintptr(session), uintptr(unsafe.Pointer(outParameterArray)))
+	return int32(_r1), nil
 }
 
 // VTRAWProcessingSessionCopyProcessingParameters copies an array of dictionaries describing the parameters provided by the RAW Processor for frame processing.
 //
 // It panics if VTRAWProcessingSessionCopyProcessingParameters is unavailable at run time;
 // use [TryVTRAWProcessingSessionCopyProcessingParameters] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionCopyProcessingParameters
 func VTRAWProcessingSessionCopyProcessingParameters(session VTRAWProcessingSessionRef, outParameterArray *corefoundation.CFArrayRef) int32 {
@@ -1793,22 +1985,25 @@ func VTRAWProcessingSessionCopyProcessingParameters(session VTRAWProcessingSessi
 	return result
 }
 
-var _vTRAWProcessingSessionCreate func(allocator corefoundation.CFAllocatorRef, formatDescription uintptr, outputPixelBufferAttributes corefoundation.CFDictionaryRef, processingSessionOptions corefoundation.CFDictionaryRef, processingSessionOut *VTRAWProcessingSessionRef) int32
+var _vTRAWProcessingSessionCreateSymbol uintptr
 var _vTRAWProcessingSessionCreateErr error
 
 // TryVTRAWProcessingSessionCreate is like [VTRAWProcessingSessionCreate] but returns an error
 // instead of panicking if VTRAWProcessingSessionCreate is unavailable at run time.
 func TryVTRAWProcessingSessionCreate(allocator corefoundation.CFAllocatorRef, formatDescription uintptr, outputPixelBufferAttributes corefoundation.CFDictionaryRef, processingSessionOptions corefoundation.CFDictionaryRef, processingSessionOut *VTRAWProcessingSessionRef) (int32, error) {
-	if _vTRAWProcessingSessionCreate == nil {
+	if _vTRAWProcessingSessionCreateSymbol == 0 {
 		return 0, symbolCallError("VTRAWProcessingSessionCreate", "15.0", _vTRAWProcessingSessionCreateErr)
 	}
-	return _vTRAWProcessingSessionCreate(allocator, formatDescription, outputPixelBufferAttributes, processingSessionOptions, processingSessionOut), nil
+	_r1 := appleffi.Call5(_vTRAWProcessingSessionCreateSymbol, uintptr(allocator), formatDescription, uintptr(outputPixelBufferAttributes), uintptr(processingSessionOptions), uintptr(unsafe.Pointer(processingSessionOut)))
+	return int32(_r1), nil
 }
 
 // VTRAWProcessingSessionCreate creates a RAW video frame processing session.
 //
 // It panics if VTRAWProcessingSessionCreate is unavailable at run time;
 // use [TryVTRAWProcessingSessionCreate] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionCreate
 func VTRAWProcessingSessionCreate(allocator corefoundation.CFAllocatorRef, formatDescription uintptr, outputPixelBufferAttributes corefoundation.CFDictionaryRef, processingSessionOptions corefoundation.CFDictionaryRef, processingSessionOut *VTRAWProcessingSessionRef) int32 {
@@ -1819,22 +2014,25 @@ func VTRAWProcessingSessionCreate(allocator corefoundation.CFAllocatorRef, forma
 	return result
 }
 
-var _vTRAWProcessingSessionGetTypeID func() uint
+var _vTRAWProcessingSessionGetTypeIDSymbol uintptr
 var _vTRAWProcessingSessionGetTypeIDErr error
 
 // TryVTRAWProcessingSessionGetTypeID is like [VTRAWProcessingSessionGetTypeID] but returns an error
 // instead of panicking if VTRAWProcessingSessionGetTypeID is unavailable at run time.
 func TryVTRAWProcessingSessionGetTypeID() (uint, error) {
-	if _vTRAWProcessingSessionGetTypeID == nil {
+	if _vTRAWProcessingSessionGetTypeIDSymbol == 0 {
 		return 0, symbolCallError("VTRAWProcessingSessionGetTypeID", "15.0", _vTRAWProcessingSessionGetTypeIDErr)
 	}
-	return _vTRAWProcessingSessionGetTypeID(), nil
+	_r1 := appleffi.Call0(_vTRAWProcessingSessionGetTypeIDSymbol)
+	return uint(_r1), nil
 }
 
 // VTRAWProcessingSessionGetTypeID returns the type identifier for a RAW processing session.
 //
 // It panics if VTRAWProcessingSessionGetTypeID is unavailable at run time;
 // use [TryVTRAWProcessingSessionGetTypeID] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionGetTypeID
 func VTRAWProcessingSessionGetTypeID() uint {
@@ -1845,16 +2043,16 @@ func VTRAWProcessingSessionGetTypeID() uint {
 	return result
 }
 
-var _vTRAWProcessingSessionInvalidate func(session VTRAWProcessingSessionRef)
+var _vTRAWProcessingSessionInvalidateSymbol uintptr
 var _vTRAWProcessingSessionInvalidateErr error
 
 // TryVTRAWProcessingSessionInvalidate is like [VTRAWProcessingSessionInvalidate] but returns an error
 // instead of panicking if VTRAWProcessingSessionInvalidate is unavailable at run time.
 func TryVTRAWProcessingSessionInvalidate(session VTRAWProcessingSessionRef) error {
-	if _vTRAWProcessingSessionInvalidate == nil {
+	if _vTRAWProcessingSessionInvalidateSymbol == 0 {
 		return symbolCallError("VTRAWProcessingSessionInvalidate", "15.0", _vTRAWProcessingSessionInvalidateErr)
 	}
-	_vTRAWProcessingSessionInvalidate(session)
+	appleffi.Call1(_vTRAWProcessingSessionInvalidateSymbol, uintptr(session))
 	return nil
 }
 
@@ -1862,6 +2060,8 @@ func TryVTRAWProcessingSessionInvalidate(session VTRAWProcessingSessionRef) erro
 //
 // It panics if VTRAWProcessingSessionInvalidate is unavailable at run time;
 // use [TryVTRAWProcessingSessionInvalidate] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionInvalidate
 func VTRAWProcessingSessionInvalidate(session VTRAWProcessingSessionRef) {
@@ -1883,7 +2083,7 @@ func TryVTRAWProcessingSessionProcessFrame(session VTRAWProcessingSessionRef, in
 		outputHandler(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vTRAWProcessingSessionProcessFrame(session, inputPixelBuffer, frameOptions, _block0), nil
 }
 
@@ -1891,6 +2091,8 @@ func TryVTRAWProcessingSessionProcessFrame(session VTRAWProcessingSessionRef, in
 //
 // It panics if VTRAWProcessingSessionProcessFrame is unavailable at run time;
 // use [TryVTRAWProcessingSessionProcessFrame] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionProcessFrame
 func VTRAWProcessingSessionProcessFrame(session VTRAWProcessingSessionRef, inputPixelBuffer corevideo.CVPixelBufferRef, frameOptions corefoundation.CFDictionaryRef, outputHandler VTRAWProcessingOutputHandler) int32 {
@@ -1910,9 +2112,12 @@ func TryVTRAWProcessingSessionSetParameterChangedHander(session VTRAWProcessingS
 	if _vTRAWProcessingSessionSetParameterChangedHander == nil {
 		return 0, symbolCallError("VTRAWProcessingSessionSetParameterChangedHander", "15.0", _vTRAWProcessingSessionSetParameterChangedHanderErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 corefoundation.CFArrayRef) { parameterChangeHandler(blockArg0) })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if parameterChangeHandler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 corefoundation.CFArrayRef) { parameterChangeHandler(blockArg0) })
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _vTRAWProcessingSessionSetParameterChangedHander(session, _block0), nil
 }
 
@@ -1920,6 +2125,8 @@ func TryVTRAWProcessingSessionSetParameterChangedHander(session VTRAWProcessingS
 //
 // It panics if VTRAWProcessingSessionSetParameterChangedHander is unavailable at run time;
 // use [TryVTRAWProcessingSessionSetParameterChangedHander] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // Deprecated: Deprecated since macOS 26.0.
 //
@@ -1941,9 +2148,12 @@ func TryVTRAWProcessingSessionSetParameterChangedHandler(session VTRAWProcessing
 	if _vTRAWProcessingSessionSetParameterChangedHandler == nil {
 		return 0, symbolCallError("VTRAWProcessingSessionSetParameterChangedHandler", "26.0", _vTRAWProcessingSessionSetParameterChangedHandlerErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 corefoundation.CFArrayRef) { parameterChangeHandler(blockArg0) })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if parameterChangeHandler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 corefoundation.CFArrayRef) { parameterChangeHandler(blockArg0) })
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _vTRAWProcessingSessionSetParameterChangedHandler(session, _block0), nil
 }
 
@@ -1951,6 +2161,8 @@ func TryVTRAWProcessingSessionSetParameterChangedHandler(session VTRAWProcessing
 //
 // It panics if VTRAWProcessingSessionSetParameterChangedHandler is unavailable at run time;
 // use [TryVTRAWProcessingSessionSetParameterChangedHandler] to get an error instead.
+//
+// Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionSetParameterChangedHandler
 func VTRAWProcessingSessionSetParameterChangedHandler(session VTRAWProcessingSessionRef, parameterChangeHandler VTRAWProcessingParameterChangeHandler) int32 {
@@ -1961,22 +2173,25 @@ func VTRAWProcessingSessionSetParameterChangedHandler(session VTRAWProcessingSes
 	return result
 }
 
-var _vTRAWProcessingSessionSetProcessingParameters func(session VTRAWProcessingSessionRef, processingParameters corefoundation.CFDictionaryRef) int32
+var _vTRAWProcessingSessionSetProcessingParametersSymbol uintptr
 var _vTRAWProcessingSessionSetProcessingParametersErr error
 
 // TryVTRAWProcessingSessionSetProcessingParameters is like [VTRAWProcessingSessionSetProcessingParameters] but returns an error
 // instead of panicking if VTRAWProcessingSessionSetProcessingParameters is unavailable at run time.
 func TryVTRAWProcessingSessionSetProcessingParameters(session VTRAWProcessingSessionRef, processingParameters corefoundation.CFDictionaryRef) (int32, error) {
-	if _vTRAWProcessingSessionSetProcessingParameters == nil {
+	if _vTRAWProcessingSessionSetProcessingParametersSymbol == 0 {
 		return 0, symbolCallError("VTRAWProcessingSessionSetProcessingParameters", "15.0", _vTRAWProcessingSessionSetProcessingParametersErr)
 	}
-	return _vTRAWProcessingSessionSetProcessingParameters(session, processingParameters), nil
+	_r1 := appleffi.Call2(_vTRAWProcessingSessionSetProcessingParametersSymbol, uintptr(session), uintptr(processingParameters))
+	return int32(_r1), nil
 }
 
 // VTRAWProcessingSessionSetProcessingParameters sets a collection of RAW Processing parameters.
 //
 // It panics if VTRAWProcessingSessionSetProcessingParameters is unavailable at run time;
 // use [TryVTRAWProcessingSessionSetProcessingParameters] to get an error instead.
+//
+// Introduced in macOS 15.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRAWProcessingSessionSetProcessingParameters
 func VTRAWProcessingSessionSetProcessingParameters(session VTRAWProcessingSessionRef, processingParameters corefoundation.CFDictionaryRef) int32 {
@@ -1987,16 +2202,16 @@ func VTRAWProcessingSessionSetProcessingParameters(session VTRAWProcessingSessio
 	return result
 }
 
-var _vTRegisterProfessionalVideoWorkflowVideoDecoders func()
+var _vTRegisterProfessionalVideoWorkflowVideoDecodersSymbol uintptr
 var _vTRegisterProfessionalVideoWorkflowVideoDecodersErr error
 
 // TryVTRegisterProfessionalVideoWorkflowVideoDecoders is like [VTRegisterProfessionalVideoWorkflowVideoDecoders] but returns an error
 // instead of panicking if VTRegisterProfessionalVideoWorkflowVideoDecoders is unavailable at run time.
 func TryVTRegisterProfessionalVideoWorkflowVideoDecoders() error {
-	if _vTRegisterProfessionalVideoWorkflowVideoDecoders == nil {
+	if _vTRegisterProfessionalVideoWorkflowVideoDecodersSymbol == 0 {
 		return symbolCallError("VTRegisterProfessionalVideoWorkflowVideoDecoders", "10.9", _vTRegisterProfessionalVideoWorkflowVideoDecodersErr)
 	}
-	_vTRegisterProfessionalVideoWorkflowVideoDecoders()
+	appleffi.Call0(_vTRegisterProfessionalVideoWorkflowVideoDecodersSymbol)
 	return nil
 }
 
@@ -2005,6 +2220,8 @@ func TryVTRegisterProfessionalVideoWorkflowVideoDecoders() error {
 // It panics if VTRegisterProfessionalVideoWorkflowVideoDecoders is unavailable at run time;
 // use [TryVTRegisterProfessionalVideoWorkflowVideoDecoders] to get an error instead.
 //
+// Introduced in macOS 10.9.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRegisterProfessionalVideoWorkflowVideoDecoders()
 func VTRegisterProfessionalVideoWorkflowVideoDecoders() {
 	if callErr := TryVTRegisterProfessionalVideoWorkflowVideoDecoders(); callErr != nil {
@@ -2012,16 +2229,16 @@ func VTRegisterProfessionalVideoWorkflowVideoDecoders() {
 	}
 }
 
-var _vTRegisterProfessionalVideoWorkflowVideoEncoders func()
+var _vTRegisterProfessionalVideoWorkflowVideoEncodersSymbol uintptr
 var _vTRegisterProfessionalVideoWorkflowVideoEncodersErr error
 
 // TryVTRegisterProfessionalVideoWorkflowVideoEncoders is like [VTRegisterProfessionalVideoWorkflowVideoEncoders] but returns an error
 // instead of panicking if VTRegisterProfessionalVideoWorkflowVideoEncoders is unavailable at run time.
 func TryVTRegisterProfessionalVideoWorkflowVideoEncoders() error {
-	if _vTRegisterProfessionalVideoWorkflowVideoEncoders == nil {
+	if _vTRegisterProfessionalVideoWorkflowVideoEncodersSymbol == 0 {
 		return symbolCallError("VTRegisterProfessionalVideoWorkflowVideoEncoders", "10.10", _vTRegisterProfessionalVideoWorkflowVideoEncodersErr)
 	}
-	_vTRegisterProfessionalVideoWorkflowVideoEncoders()
+	appleffi.Call0(_vTRegisterProfessionalVideoWorkflowVideoEncodersSymbol)
 	return nil
 }
 
@@ -2030,6 +2247,8 @@ func TryVTRegisterProfessionalVideoWorkflowVideoEncoders() error {
 // It panics if VTRegisterProfessionalVideoWorkflowVideoEncoders is unavailable at run time;
 // use [TryVTRegisterProfessionalVideoWorkflowVideoEncoders] to get an error instead.
 //
+// Introduced in macOS 10.10.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRegisterProfessionalVideoWorkflowVideoEncoders()
 func VTRegisterProfessionalVideoWorkflowVideoEncoders() {
 	if callErr := TryVTRegisterProfessionalVideoWorkflowVideoEncoders(); callErr != nil {
@@ -2037,16 +2256,16 @@ func VTRegisterProfessionalVideoWorkflowVideoEncoders() {
 	}
 }
 
-var _vTRegisterSupplementalVideoDecoderIfAvailable func(codecType uint32)
+var _vTRegisterSupplementalVideoDecoderIfAvailableSymbol uintptr
 var _vTRegisterSupplementalVideoDecoderIfAvailableErr error
 
 // TryVTRegisterSupplementalVideoDecoderIfAvailable is like [VTRegisterSupplementalVideoDecoderIfAvailable] but returns an error
 // instead of panicking if VTRegisterSupplementalVideoDecoderIfAvailable is unavailable at run time.
 func TryVTRegisterSupplementalVideoDecoderIfAvailable(codecType uint32) error {
-	if _vTRegisterSupplementalVideoDecoderIfAvailable == nil {
+	if _vTRegisterSupplementalVideoDecoderIfAvailableSymbol == 0 {
 		return symbolCallError("VTRegisterSupplementalVideoDecoderIfAvailable", "11.0", _vTRegisterSupplementalVideoDecoderIfAvailableErr)
 	}
-	_vTRegisterSupplementalVideoDecoderIfAvailable(codecType)
+	appleffi.Call1(_vTRegisterSupplementalVideoDecoderIfAvailableSymbol, uintptr(codecType))
 	return nil
 }
 
@@ -2054,6 +2273,8 @@ func TryVTRegisterSupplementalVideoDecoderIfAvailable(codecType uint32) error {
 //
 // It panics if VTRegisterSupplementalVideoDecoderIfAvailable is unavailable at run time;
 // use [TryVTRegisterSupplementalVideoDecoderIfAvailable] to get an error instead.
+//
+// Introduced in macOS 11.0.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTRegisterSupplementalVideoDecoderIfAvailable(_:)
 func VTRegisterSupplementalVideoDecoderIfAvailable(codecType uint32) {
@@ -2078,6 +2299,8 @@ func TryVTSessionCopyProperty(session VTSessionRef, propertyKey corefoundation.C
 //
 // It panics if VTSessionCopyProperty is unavailable at run time;
 // use [TryVTSessionCopyProperty] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTSessionCopyProperty(_:key:allocator:valueOut:)
 func VTSessionCopyProperty(session VTSessionRef, propertyKey corefoundation.CFStringRef, allocator corefoundation.CFAllocatorRef, propertyValueOut unsafe.Pointer) int32 {
@@ -2105,6 +2328,8 @@ func TryVTSessionCopySerializableProperties(session VTSessionRef, allocator core
 // It panics if VTSessionCopySerializableProperties is unavailable at run time;
 // use [TryVTSessionCopySerializableProperties] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTSessionCopySerializableProperties(_:allocator:dictionaryOut:)
 func VTSessionCopySerializableProperties(session VTSessionRef, allocator corefoundation.CFAllocatorRef, dictionaryOut *corefoundation.CFDictionaryRef) int32 {
 	result, callErr := TryVTSessionCopySerializableProperties(session, allocator, dictionaryOut)
@@ -2130,6 +2355,8 @@ func TryVTSessionCopySupportedPropertyDictionary(session VTSessionRef, supported
 //
 // It panics if VTSessionCopySupportedPropertyDictionary is unavailable at run time;
 // use [TryVTSessionCopySupportedPropertyDictionary] to get an error instead.
+//
+// Introduced in macOS 10.8.
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTSessionCopySupportedPropertyDictionary(_:supportedPropertyDictionaryOut:)
 func VTSessionCopySupportedPropertyDictionary(session VTSessionRef, supportedPropertyDictionaryOut *corefoundation.CFDictionaryRef) int32 {
@@ -2157,6 +2384,8 @@ func TryVTSessionSetProperties(session VTSessionRef, propertyDictionary corefoun
 // It panics if VTSessionSetProperties is unavailable at run time;
 // use [TryVTSessionSetProperties] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTSessionSetProperties(_:propertyDictionary:)
 func VTSessionSetProperties(session VTSessionRef, propertyDictionary corefoundation.CFDictionaryRef) int32 {
 	result, callErr := TryVTSessionSetProperties(session, propertyDictionary)
@@ -2183,6 +2412,8 @@ func TryVTSessionSetProperty(session VTSessionRef, propertyKey corefoundation.CF
 // It panics if VTSessionSetProperty is unavailable at run time;
 // use [TryVTSessionSetProperty] to get an error instead.
 //
+// Introduced in macOS 10.8.
+//
 // See: https://developer.apple.com/documentation/VideoToolbox/VTSessionSetProperty(_:key:value:)
 func VTSessionSetProperty(session VTSessionRef, propertyKey corefoundation.CFStringRef, propertyValue corefoundation.CFTypeRef) int32 {
 	result, callErr := TryVTSessionSetProperty(session, propertyKey, propertyValue)
@@ -2196,79 +2427,79 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_vTCompressionSessionBeginPass, &_vTCompressionSessionBeginPassErr, frameworkHandle, "VTCompressionSessionBeginPass", "10.10")
+	registerSymbol(&_vTCompressionSessionBeginPassSymbol, &_vTCompressionSessionBeginPassErr, frameworkHandle, "VTCompressionSessionBeginPass", "10.10")
 	registerFunc(&_vTCompressionSessionCompleteFrames, &_vTCompressionSessionCompleteFramesErr, frameworkHandle, "VTCompressionSessionCompleteFrames", "10.8")
 	registerFunc(&_vTCompressionSessionCreate, &_vTCompressionSessionCreateErr, frameworkHandle, "VTCompressionSessionCreate", "10.8")
 	registerFunc(&_vTCompressionSessionEncodeFrame, &_vTCompressionSessionEncodeFrameErr, frameworkHandle, "VTCompressionSessionEncodeFrame", "10.8")
 	registerFunc(&_vTCompressionSessionEncodeFrameWithOutputHandler, &_vTCompressionSessionEncodeFrameWithOutputHandlerErr, frameworkHandle, "VTCompressionSessionEncodeFrameWithOutputHandler", "10.11")
 	registerFunc(&_vTCompressionSessionEncodeMultiImageFrame, &_vTCompressionSessionEncodeMultiImageFrameErr, frameworkHandle, "VTCompressionSessionEncodeMultiImageFrame", "14.0")
 	registerFunc(&_vTCompressionSessionEncodeMultiImageFrameWithOutputHandler, &_vTCompressionSessionEncodeMultiImageFrameWithOutputHandlerErr, frameworkHandle, "VTCompressionSessionEncodeMultiImageFrameWithOutputHandler", "14.0")
-	registerFunc(&_vTCompressionSessionEndPass, &_vTCompressionSessionEndPassErr, frameworkHandle, "VTCompressionSessionEndPass", "10.10")
-	registerFunc(&_vTCompressionSessionGetPixelBufferPool, &_vTCompressionSessionGetPixelBufferPoolErr, frameworkHandle, "VTCompressionSessionGetPixelBufferPool", "10.8")
-	registerFunc(&_vTCompressionSessionGetTimeRangesForNextPass, &_vTCompressionSessionGetTimeRangesForNextPassErr, frameworkHandle, "VTCompressionSessionGetTimeRangesForNextPass", "10.10")
-	registerFunc(&_vTCompressionSessionGetTypeID, &_vTCompressionSessionGetTypeIDErr, frameworkHandle, "VTCompressionSessionGetTypeID", "10.8")
-	registerFunc(&_vTCompressionSessionInvalidate, &_vTCompressionSessionInvalidateErr, frameworkHandle, "VTCompressionSessionInvalidate", "10.8")
-	registerFunc(&_vTCompressionSessionPrepareToEncodeFrames, &_vTCompressionSessionPrepareToEncodeFramesErr, frameworkHandle, "VTCompressionSessionPrepareToEncodeFrames", "10.9")
-	registerFunc(&_vTCopyRAWProcessorExtensionProperties, &_vTCopyRAWProcessorExtensionPropertiesErr, frameworkHandle, "VTCopyRAWProcessorExtensionProperties", "15.0")
-	registerFunc(&_vTCopySupportedPropertyDictionaryForEncoder, &_vTCopySupportedPropertyDictionaryForEncoderErr, frameworkHandle, "VTCopySupportedPropertyDictionaryForEncoder", "10.13")
-	registerFunc(&_vTCopyVideoDecoderExtensionProperties, &_vTCopyVideoDecoderExtensionPropertiesErr, frameworkHandle, "VTCopyVideoDecoderExtensionProperties", "15.0")
-	registerFunc(&_vTCopyVideoEncoderList, &_vTCopyVideoEncoderListErr, frameworkHandle, "VTCopyVideoEncoderList", "10.8")
+	registerSymbol(&_vTCompressionSessionEndPassSymbol, &_vTCompressionSessionEndPassErr, frameworkHandle, "VTCompressionSessionEndPass", "10.10")
+	registerSymbol(&_vTCompressionSessionGetPixelBufferPoolSymbol, &_vTCompressionSessionGetPixelBufferPoolErr, frameworkHandle, "VTCompressionSessionGetPixelBufferPool", "10.8")
+	registerSymbol(&_vTCompressionSessionGetTimeRangesForNextPassSymbol, &_vTCompressionSessionGetTimeRangesForNextPassErr, frameworkHandle, "VTCompressionSessionGetTimeRangesForNextPass", "10.10")
+	registerSymbol(&_vTCompressionSessionGetTypeIDSymbol, &_vTCompressionSessionGetTypeIDErr, frameworkHandle, "VTCompressionSessionGetTypeID", "10.8")
+	registerSymbol(&_vTCompressionSessionInvalidateSymbol, &_vTCompressionSessionInvalidateErr, frameworkHandle, "VTCompressionSessionInvalidate", "10.8")
+	registerSymbol(&_vTCompressionSessionPrepareToEncodeFramesSymbol, &_vTCompressionSessionPrepareToEncodeFramesErr, frameworkHandle, "VTCompressionSessionPrepareToEncodeFrames", "10.9")
+	registerSymbol(&_vTCopyRAWProcessorExtensionPropertiesSymbol, &_vTCopyRAWProcessorExtensionPropertiesErr, frameworkHandle, "VTCopyRAWProcessorExtensionProperties", "15.0")
+	registerSymbol(&_vTCopySupportedPropertyDictionaryForEncoderSymbol, &_vTCopySupportedPropertyDictionaryForEncoderErr, frameworkHandle, "VTCopySupportedPropertyDictionaryForEncoder", "10.13")
+	registerSymbol(&_vTCopyVideoDecoderExtensionPropertiesSymbol, &_vTCopyVideoDecoderExtensionPropertiesErr, frameworkHandle, "VTCopyVideoDecoderExtensionProperties", "15.0")
+	registerSymbol(&_vTCopyVideoEncoderListSymbol, &_vTCopyVideoEncoderListErr, frameworkHandle, "VTCopyVideoEncoderList", "10.8")
 	registerFunc(&_vTCreateCGImageFromCVPixelBuffer, &_vTCreateCGImageFromCVPixelBufferErr, frameworkHandle, "VTCreateCGImageFromCVPixelBuffer", "10.11")
-	registerFunc(&_vTDecompressionSessionCanAcceptFormatDescription, &_vTDecompressionSessionCanAcceptFormatDescriptionErr, frameworkHandle, "VTDecompressionSessionCanAcceptFormatDescription", "10.8")
-	registerFunc(&_vTDecompressionSessionCopyBlackPixelBuffer, &_vTDecompressionSessionCopyBlackPixelBufferErr, frameworkHandle, "VTDecompressionSessionCopyBlackPixelBuffer", "10.8")
-	registerFunc(&_vTDecompressionSessionCreate, &_vTDecompressionSessionCreateErr, frameworkHandle, "VTDecompressionSessionCreate", "10.8")
-	registerFunc(&_vTDecompressionSessionDecodeFrame, &_vTDecompressionSessionDecodeFrameErr, frameworkHandle, "VTDecompressionSessionDecodeFrame", "10.8")
+	registerSymbol(&_vTDecompressionSessionCanAcceptFormatDescriptionSymbol, &_vTDecompressionSessionCanAcceptFormatDescriptionErr, frameworkHandle, "VTDecompressionSessionCanAcceptFormatDescription", "10.8")
+	registerSymbol(&_vTDecompressionSessionCopyBlackPixelBufferSymbol, &_vTDecompressionSessionCopyBlackPixelBufferErr, frameworkHandle, "VTDecompressionSessionCopyBlackPixelBuffer", "10.8")
+	registerSymbol(&_vTDecompressionSessionCreateSymbol, &_vTDecompressionSessionCreateErr, frameworkHandle, "VTDecompressionSessionCreate", "10.8")
+	registerSymbol(&_vTDecompressionSessionDecodeFrameSymbol, &_vTDecompressionSessionDecodeFrameErr, frameworkHandle, "VTDecompressionSessionDecodeFrame", "10.8")
 	registerFunc(&_vTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler, &_vTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandlerErr, frameworkHandle, "VTDecompressionSessionDecodeFrameWithMultiImageCapableOutputHandler", "14.0")
-	registerFunc(&_vTDecompressionSessionDecodeFrameWithOptions, &_vTDecompressionSessionDecodeFrameWithOptionsErr, frameworkHandle, "VTDecompressionSessionDecodeFrameWithOptions", "15.0")
+	registerSymbol(&_vTDecompressionSessionDecodeFrameWithOptionsSymbol, &_vTDecompressionSessionDecodeFrameWithOptionsErr, frameworkHandle, "VTDecompressionSessionDecodeFrameWithOptions", "15.0")
 	registerFunc(&_vTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler, &_vTDecompressionSessionDecodeFrameWithOptionsAndOutputHandlerErr, frameworkHandle, "VTDecompressionSessionDecodeFrameWithOptionsAndOutputHandler", "15.0")
 	registerFunc(&_vTDecompressionSessionDecodeFrameWithOutputHandler, &_vTDecompressionSessionDecodeFrameWithOutputHandlerErr, frameworkHandle, "VTDecompressionSessionDecodeFrameWithOutputHandler", "10.11")
-	registerFunc(&_vTDecompressionSessionFinishDelayedFrames, &_vTDecompressionSessionFinishDelayedFramesErr, frameworkHandle, "VTDecompressionSessionFinishDelayedFrames", "10.8")
-	registerFunc(&_vTDecompressionSessionGetTypeID, &_vTDecompressionSessionGetTypeIDErr, frameworkHandle, "VTDecompressionSessionGetTypeID", "10.8")
-	registerFunc(&_vTDecompressionSessionInvalidate, &_vTDecompressionSessionInvalidateErr, frameworkHandle, "VTDecompressionSessionInvalidate", "10.8")
+	registerSymbol(&_vTDecompressionSessionFinishDelayedFramesSymbol, &_vTDecompressionSessionFinishDelayedFramesErr, frameworkHandle, "VTDecompressionSessionFinishDelayedFrames", "10.8")
+	registerSymbol(&_vTDecompressionSessionGetTypeIDSymbol, &_vTDecompressionSessionGetTypeIDErr, frameworkHandle, "VTDecompressionSessionGetTypeID", "10.8")
+	registerSymbol(&_vTDecompressionSessionInvalidateSymbol, &_vTDecompressionSessionInvalidateErr, frameworkHandle, "VTDecompressionSessionInvalidate", "10.8")
 	registerFunc(&_vTDecompressionSessionSetMultiImageCallback, &_vTDecompressionSessionSetMultiImageCallbackErr, frameworkHandle, "VTDecompressionSessionSetMultiImageCallback", "14.0")
-	registerFunc(&_vTDecompressionSessionWaitForAsynchronousFrames, &_vTDecompressionSessionWaitForAsynchronousFramesErr, frameworkHandle, "VTDecompressionSessionWaitForAsynchronousFrames", "10.8")
-	registerFunc(&_vTFrameSiloAddSampleBuffer, &_vTFrameSiloAddSampleBufferErr, frameworkHandle, "VTFrameSiloAddSampleBuffer", "10.10")
+	registerSymbol(&_vTDecompressionSessionWaitForAsynchronousFramesSymbol, &_vTDecompressionSessionWaitForAsynchronousFramesErr, frameworkHandle, "VTDecompressionSessionWaitForAsynchronousFrames", "10.8")
+	registerSymbol(&_vTFrameSiloAddSampleBufferSymbol, &_vTFrameSiloAddSampleBufferErr, frameworkHandle, "VTFrameSiloAddSampleBuffer", "10.10")
 	registerFunc(&_vTFrameSiloCallBlockForEachSampleBuffer, &_vTFrameSiloCallBlockForEachSampleBufferErr, frameworkHandle, "VTFrameSiloCallBlockForEachSampleBuffer", "10.10")
 	registerFunc(&_vTFrameSiloCallFunctionForEachSampleBuffer, &_vTFrameSiloCallFunctionForEachSampleBufferErr, frameworkHandle, "VTFrameSiloCallFunctionForEachSampleBuffer", "10.10")
 	registerFunc(&_vTFrameSiloCreate, &_vTFrameSiloCreateErr, frameworkHandle, "VTFrameSiloCreate", "10.10")
-	registerFunc(&_vTFrameSiloGetProgressOfCurrentPass, &_vTFrameSiloGetProgressOfCurrentPassErr, frameworkHandle, "VTFrameSiloGetProgressOfCurrentPass", "10.10")
-	registerFunc(&_vTFrameSiloGetTypeID, &_vTFrameSiloGetTypeIDErr, frameworkHandle, "VTFrameSiloGetTypeID", "10.10")
-	registerFunc(&_vTFrameSiloSetTimeRangesForNextPass, &_vTFrameSiloSetTimeRangesForNextPassErr, frameworkHandle, "VTFrameSiloSetTimeRangesForNextPass", "10.10")
+	registerSymbol(&_vTFrameSiloGetProgressOfCurrentPassSymbol, &_vTFrameSiloGetProgressOfCurrentPassErr, frameworkHandle, "VTFrameSiloGetProgressOfCurrentPass", "10.10")
+	registerSymbol(&_vTFrameSiloGetTypeIDSymbol, &_vTFrameSiloGetTypeIDErr, frameworkHandle, "VTFrameSiloGetTypeID", "10.10")
+	registerSymbol(&_vTFrameSiloSetTimeRangesForNextPassSymbol, &_vTFrameSiloSetTimeRangesForNextPassErr, frameworkHandle, "VTFrameSiloSetTimeRangesForNextPass", "10.10")
 	registerFunc(&_vTHDRPerFrameMetadataGenerationSessionAttachMetadata, &_vTHDRPerFrameMetadataGenerationSessionAttachMetadataErr, frameworkHandle, "VTHDRPerFrameMetadataGenerationSessionAttachMetadata", "15.0")
-	registerFunc(&_vTHDRPerFrameMetadataGenerationSessionCreate, &_vTHDRPerFrameMetadataGenerationSessionCreateErr, frameworkHandle, "VTHDRPerFrameMetadataGenerationSessionCreate", "15.0")
-	registerFunc(&_vTHDRPerFrameMetadataGenerationSessionGetTypeID, &_vTHDRPerFrameMetadataGenerationSessionGetTypeIDErr, frameworkHandle, "VTHDRPerFrameMetadataGenerationSessionGetTypeID", "15.0")
-	registerFunc(&_vTIsHardwareDecodeSupported, &_vTIsHardwareDecodeSupportedErr, frameworkHandle, "VTIsHardwareDecodeSupported", "10.13")
-	registerFunc(&_vTIsStereoMVHEVCDecodeSupported, &_vTIsStereoMVHEVCDecodeSupportedErr, frameworkHandle, "VTIsStereoMVHEVCDecodeSupported", "14.0")
-	registerFunc(&_vTIsStereoMVHEVCEncodeSupported, &_vTIsStereoMVHEVCEncodeSupportedErr, frameworkHandle, "VTIsStereoMVHEVCEncodeSupported", "14.0")
-	registerFunc(&_vTMotionEstimationSessionCompleteFrames, &_vTMotionEstimationSessionCompleteFramesErr, frameworkHandle, "VTMotionEstimationSessionCompleteFrames", "26.0")
-	registerFunc(&_vTMotionEstimationSessionCopySourcePixelBufferAttributes, &_vTMotionEstimationSessionCopySourcePixelBufferAttributesErr, frameworkHandle, "VTMotionEstimationSessionCopySourcePixelBufferAttributes", "26.0")
-	registerFunc(&_vTMotionEstimationSessionCreate, &_vTMotionEstimationSessionCreateErr, frameworkHandle, "VTMotionEstimationSessionCreate", "26.0")
+	registerSymbol(&_vTHDRPerFrameMetadataGenerationSessionCreateSymbol, &_vTHDRPerFrameMetadataGenerationSessionCreateErr, frameworkHandle, "VTHDRPerFrameMetadataGenerationSessionCreate", "15.0")
+	registerSymbol(&_vTHDRPerFrameMetadataGenerationSessionGetTypeIDSymbol, &_vTHDRPerFrameMetadataGenerationSessionGetTypeIDErr, frameworkHandle, "VTHDRPerFrameMetadataGenerationSessionGetTypeID", "15.0")
+	registerSymbol(&_vTIsHardwareDecodeSupportedSymbol, &_vTIsHardwareDecodeSupportedErr, frameworkHandle, "VTIsHardwareDecodeSupported", "10.13")
+	registerSymbol(&_vTIsStereoMVHEVCDecodeSupportedSymbol, &_vTIsStereoMVHEVCDecodeSupportedErr, frameworkHandle, "VTIsStereoMVHEVCDecodeSupported", "14.0")
+	registerSymbol(&_vTIsStereoMVHEVCEncodeSupportedSymbol, &_vTIsStereoMVHEVCEncodeSupportedErr, frameworkHandle, "VTIsStereoMVHEVCEncodeSupported", "14.0")
+	registerSymbol(&_vTMotionEstimationSessionCompleteFramesSymbol, &_vTMotionEstimationSessionCompleteFramesErr, frameworkHandle, "VTMotionEstimationSessionCompleteFrames", "26.0")
+	registerSymbol(&_vTMotionEstimationSessionCopySourcePixelBufferAttributesSymbol, &_vTMotionEstimationSessionCopySourcePixelBufferAttributesErr, frameworkHandle, "VTMotionEstimationSessionCopySourcePixelBufferAttributes", "26.0")
+	registerSymbol(&_vTMotionEstimationSessionCreateSymbol, &_vTMotionEstimationSessionCreateErr, frameworkHandle, "VTMotionEstimationSessionCreate", "26.0")
 	registerFunc(&_vTMotionEstimationSessionEstimateMotionVectors, &_vTMotionEstimationSessionEstimateMotionVectorsErr, frameworkHandle, "VTMotionEstimationSessionEstimateMotionVectors", "26.0")
-	registerFunc(&_vTMotionEstimationSessionGetTypeID, &_vTMotionEstimationSessionGetTypeIDErr, frameworkHandle, "VTMotionEstimationSessionGetTypeID", "26.0")
-	registerFunc(&_vTMotionEstimationSessionInvalidate, &_vTMotionEstimationSessionInvalidateErr, frameworkHandle, "VTMotionEstimationSessionInvalidate", "26.0")
-	registerFunc(&_vTMultiPassStorageClose, &_vTMultiPassStorageCloseErr, frameworkHandle, "VTMultiPassStorageClose", "10.10")
+	registerSymbol(&_vTMotionEstimationSessionGetTypeIDSymbol, &_vTMotionEstimationSessionGetTypeIDErr, frameworkHandle, "VTMotionEstimationSessionGetTypeID", "26.0")
+	registerSymbol(&_vTMotionEstimationSessionInvalidateSymbol, &_vTMotionEstimationSessionInvalidateErr, frameworkHandle, "VTMotionEstimationSessionInvalidate", "26.0")
+	registerSymbol(&_vTMultiPassStorageCloseSymbol, &_vTMultiPassStorageCloseErr, frameworkHandle, "VTMultiPassStorageClose", "10.10")
 	registerFunc(&_vTMultiPassStorageCreate, &_vTMultiPassStorageCreateErr, frameworkHandle, "VTMultiPassStorageCreate", "10.10")
-	registerFunc(&_vTMultiPassStorageGetTypeID, &_vTMultiPassStorageGetTypeIDErr, frameworkHandle, "VTMultiPassStorageGetTypeID", "10.10")
-	registerFunc(&_vTPixelRotationSessionCreate, &_vTPixelRotationSessionCreateErr, frameworkHandle, "VTPixelRotationSessionCreate", "13.0")
-	registerFunc(&_vTPixelRotationSessionGetTypeID, &_vTPixelRotationSessionGetTypeIDErr, frameworkHandle, "VTPixelRotationSessionGetTypeID", "13.0")
-	registerFunc(&_vTPixelRotationSessionInvalidate, &_vTPixelRotationSessionInvalidateErr, frameworkHandle, "VTPixelRotationSessionInvalidate", "13.0")
+	registerSymbol(&_vTMultiPassStorageGetTypeIDSymbol, &_vTMultiPassStorageGetTypeIDErr, frameworkHandle, "VTMultiPassStorageGetTypeID", "10.10")
+	registerSymbol(&_vTPixelRotationSessionCreateSymbol, &_vTPixelRotationSessionCreateErr, frameworkHandle, "VTPixelRotationSessionCreate", "13.0")
+	registerSymbol(&_vTPixelRotationSessionGetTypeIDSymbol, &_vTPixelRotationSessionGetTypeIDErr, frameworkHandle, "VTPixelRotationSessionGetTypeID", "13.0")
+	registerSymbol(&_vTPixelRotationSessionInvalidateSymbol, &_vTPixelRotationSessionInvalidateErr, frameworkHandle, "VTPixelRotationSessionInvalidate", "13.0")
 	registerFunc(&_vTPixelRotationSessionRotateImage, &_vTPixelRotationSessionRotateImageErr, frameworkHandle, "VTPixelRotationSessionRotateImage", "13.0")
-	registerFunc(&_vTPixelTransferSessionCreate, &_vTPixelTransferSessionCreateErr, frameworkHandle, "VTPixelTransferSessionCreate", "10.8")
-	registerFunc(&_vTPixelTransferSessionGetTypeID, &_vTPixelTransferSessionGetTypeIDErr, frameworkHandle, "VTPixelTransferSessionGetTypeID", "10.8")
-	registerFunc(&_vTPixelTransferSessionInvalidate, &_vTPixelTransferSessionInvalidateErr, frameworkHandle, "VTPixelTransferSessionInvalidate", "10.8")
+	registerSymbol(&_vTPixelTransferSessionCreateSymbol, &_vTPixelTransferSessionCreateErr, frameworkHandle, "VTPixelTransferSessionCreate", "10.8")
+	registerSymbol(&_vTPixelTransferSessionGetTypeIDSymbol, &_vTPixelTransferSessionGetTypeIDErr, frameworkHandle, "VTPixelTransferSessionGetTypeID", "10.8")
+	registerSymbol(&_vTPixelTransferSessionInvalidateSymbol, &_vTPixelTransferSessionInvalidateErr, frameworkHandle, "VTPixelTransferSessionInvalidate", "10.8")
 	registerFunc(&_vTPixelTransferSessionTransferImage, &_vTPixelTransferSessionTransferImageErr, frameworkHandle, "VTPixelTransferSessionTransferImage", "10.8")
-	registerFunc(&_vTRAWProcessingSessionCompleteFrames, &_vTRAWProcessingSessionCompleteFramesErr, frameworkHandle, "VTRAWProcessingSessionCompleteFrames", "15.0")
-	registerFunc(&_vTRAWProcessingSessionCopyProcessingParameters, &_vTRAWProcessingSessionCopyProcessingParametersErr, frameworkHandle, "VTRAWProcessingSessionCopyProcessingParameters", "15.0")
-	registerFunc(&_vTRAWProcessingSessionCreate, &_vTRAWProcessingSessionCreateErr, frameworkHandle, "VTRAWProcessingSessionCreate", "15.0")
-	registerFunc(&_vTRAWProcessingSessionGetTypeID, &_vTRAWProcessingSessionGetTypeIDErr, frameworkHandle, "VTRAWProcessingSessionGetTypeID", "15.0")
-	registerFunc(&_vTRAWProcessingSessionInvalidate, &_vTRAWProcessingSessionInvalidateErr, frameworkHandle, "VTRAWProcessingSessionInvalidate", "15.0")
+	registerSymbol(&_vTRAWProcessingSessionCompleteFramesSymbol, &_vTRAWProcessingSessionCompleteFramesErr, frameworkHandle, "VTRAWProcessingSessionCompleteFrames", "15.0")
+	registerSymbol(&_vTRAWProcessingSessionCopyProcessingParametersSymbol, &_vTRAWProcessingSessionCopyProcessingParametersErr, frameworkHandle, "VTRAWProcessingSessionCopyProcessingParameters", "15.0")
+	registerSymbol(&_vTRAWProcessingSessionCreateSymbol, &_vTRAWProcessingSessionCreateErr, frameworkHandle, "VTRAWProcessingSessionCreate", "15.0")
+	registerSymbol(&_vTRAWProcessingSessionGetTypeIDSymbol, &_vTRAWProcessingSessionGetTypeIDErr, frameworkHandle, "VTRAWProcessingSessionGetTypeID", "15.0")
+	registerSymbol(&_vTRAWProcessingSessionInvalidateSymbol, &_vTRAWProcessingSessionInvalidateErr, frameworkHandle, "VTRAWProcessingSessionInvalidate", "15.0")
 	registerFunc(&_vTRAWProcessingSessionProcessFrame, &_vTRAWProcessingSessionProcessFrameErr, frameworkHandle, "VTRAWProcessingSessionProcessFrame", "15.0")
 	registerFunc(&_vTRAWProcessingSessionSetParameterChangedHander, &_vTRAWProcessingSessionSetParameterChangedHanderErr, frameworkHandle, "VTRAWProcessingSessionSetParameterChangedHander", "15.0")
 	registerFunc(&_vTRAWProcessingSessionSetParameterChangedHandler, &_vTRAWProcessingSessionSetParameterChangedHandlerErr, frameworkHandle, "VTRAWProcessingSessionSetParameterChangedHandler", "26.0")
-	registerFunc(&_vTRAWProcessingSessionSetProcessingParameters, &_vTRAWProcessingSessionSetProcessingParametersErr, frameworkHandle, "VTRAWProcessingSessionSetProcessingParameters", "15.0")
-	registerFunc(&_vTRegisterProfessionalVideoWorkflowVideoDecoders, &_vTRegisterProfessionalVideoWorkflowVideoDecodersErr, frameworkHandle, "VTRegisterProfessionalVideoWorkflowVideoDecoders", "10.9")
-	registerFunc(&_vTRegisterProfessionalVideoWorkflowVideoEncoders, &_vTRegisterProfessionalVideoWorkflowVideoEncodersErr, frameworkHandle, "VTRegisterProfessionalVideoWorkflowVideoEncoders", "10.10")
-	registerFunc(&_vTRegisterSupplementalVideoDecoderIfAvailable, &_vTRegisterSupplementalVideoDecoderIfAvailableErr, frameworkHandle, "VTRegisterSupplementalVideoDecoderIfAvailable", "11.0")
+	registerSymbol(&_vTRAWProcessingSessionSetProcessingParametersSymbol, &_vTRAWProcessingSessionSetProcessingParametersErr, frameworkHandle, "VTRAWProcessingSessionSetProcessingParameters", "15.0")
+	registerSymbol(&_vTRegisterProfessionalVideoWorkflowVideoDecodersSymbol, &_vTRegisterProfessionalVideoWorkflowVideoDecodersErr, frameworkHandle, "VTRegisterProfessionalVideoWorkflowVideoDecoders", "10.9")
+	registerSymbol(&_vTRegisterProfessionalVideoWorkflowVideoEncodersSymbol, &_vTRegisterProfessionalVideoWorkflowVideoEncodersErr, frameworkHandle, "VTRegisterProfessionalVideoWorkflowVideoEncoders", "10.10")
+	registerSymbol(&_vTRegisterSupplementalVideoDecoderIfAvailableSymbol, &_vTRegisterSupplementalVideoDecoderIfAvailableErr, frameworkHandle, "VTRegisterSupplementalVideoDecoderIfAvailable", "11.0")
 	registerFunc(&_vTSessionCopyProperty, &_vTSessionCopyPropertyErr, frameworkHandle, "VTSessionCopyProperty", "10.8")
 	registerFunc(&_vTSessionCopySerializableProperties, &_vTSessionCopySerializablePropertiesErr, frameworkHandle, "VTSessionCopySerializableProperties", "10.8")
 	registerFunc(&_vTSessionCopySupportedPropertyDictionary, &_vTSessionCopySupportedPropertyDictionaryErr, frameworkHandle, "VTSessionCopySupportedPropertyDictionary", "10.8")

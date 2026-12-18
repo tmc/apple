@@ -243,7 +243,7 @@ type SvmModel struct {
 	Field2  int32
 	Field3  int32
 	Field4  *SvmNodeRef
-	Field5  *float64
+	Field5  **float64
 	Field6  *float64
 	Field7  *float64
 	Field8  *float64

@@ -114,8 +114,12 @@ func NewNSURLSessionWebSocketMessage() NSURLSessionWebSocketMessage {
 	return rv
 }
 
-// Deprecated: use NewNSURLSessionWebSocketMessage instead.
-var NewURLSessionWebSocketMessage = NewNSURLSessionWebSocketMessage
+// Deprecated: Use [NewNSURLSessionWebSocketMessage] instead.
+//
+//go:fix inline
+func NewURLSessionWebSocketMessage() NSURLSessionWebSocketMessage {
+	return NewNSURLSessionWebSocketMessage()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketMessage/initWithData:
 func NewNSURLSessionWebSocketMessageWithData(data INSData) NSURLSessionWebSocketMessage {
@@ -124,8 +128,12 @@ func NewNSURLSessionWebSocketMessageWithData(data INSData) NSURLSessionWebSocket
 	return NSURLSessionWebSocketMessageFromID(rv)
 }
 
-// Deprecated: use NewNSURLSessionWebSocketMessageWithData instead.
-var NewURLSessionWebSocketMessageWithData = NewNSURLSessionWebSocketMessageWithData
+// Deprecated: Use [NewNSURLSessionWebSocketMessageWithData] instead.
+//
+//go:fix inline
+func NewURLSessionWebSocketMessageWithData(data INSData) NSURLSessionWebSocketMessage {
+	return NewNSURLSessionWebSocketMessageWithData(data)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketMessage/initWithString:
 func NewNSURLSessionWebSocketMessageWithString(string_ string) NSURLSessionWebSocketMessage {
@@ -134,8 +142,12 @@ func NewNSURLSessionWebSocketMessageWithString(string_ string) NSURLSessionWebSo
 	return NSURLSessionWebSocketMessageFromID(rv)
 }
 
-// Deprecated: use NewNSURLSessionWebSocketMessageWithString instead.
-var NewURLSessionWebSocketMessageWithString = NewNSURLSessionWebSocketMessageWithString
+// Deprecated: Use [NewNSURLSessionWebSocketMessageWithString] instead.
+//
+//go:fix inline
+func NewURLSessionWebSocketMessageWithString(string_ string) NSURLSessionWebSocketMessage {
+	return NewNSURLSessionWebSocketMessageWithString(string_)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURLSessionWebSocketMessage/initWithData:
 func (u NSURLSessionWebSocketMessage) InitWithData(data INSData) NSURLSessionWebSocketMessage {

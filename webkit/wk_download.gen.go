@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -154,7 +155,8 @@ func NewDownload() WKDownload {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKDownload/cancel(_:)
 func (d WKDownload) Cancel(completionHandler DataHandler) {
-	_block0, _ := NewDataBlock(completionHandler)
+	_block0, _cleanup0 := NewDataBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("cancel:"), _block0)
 }
 
@@ -201,14 +203,13 @@ func (d WKDownload) OriginatingFrame() IWKFrameInfo {
 // CancelSync is a synchronous wrapper around [WKDownload.Cancel].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d WKDownload) CancelSync(ctx context.Context) (*foundation.NSData, error) {
-	done := make(chan *foundation.NSData, 1)
-	d.Cancel(func(val *foundation.NSData) {
-		done <- val
+	done := objcresult.New(func(val *foundation.NSData) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	d.Cancel(func(val *foundation.NSData) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

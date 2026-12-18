@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -276,7 +277,8 @@ func NewWebsiteDataStoreWithCoder(coder foundation.INSCoder) WKWebsiteDataStore 
 //
 // [Data Store Record Types]: https://developer.apple.com/documentation/WebKit/data-store-record-types
 func (w WKWebsiteDataStore) FetchDataRecordsOfTypesCompletionHandler(dataTypes foundation.INSSet, completionHandler WKWebsiteDataRecordArrayHandler) {
-	_block1, _ := NewWKWebsiteDataRecordArrayBlock(completionHandler)
+	_block1, _cleanup1 := NewWKWebsiteDataRecordArrayBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("fetchDataRecordsOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
@@ -292,7 +294,8 @@ func (w WKWebsiteDataStore) FetchDataRecordsOfTypesCompletionHandler(dataTypes f
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/removeData(ofTypes:for:completionHandler:)
 func (w WKWebsiteDataStore) RemoveDataOfTypesForDataRecordsCompletionHandler(dataTypes foundation.INSSet, dataRecords []WKWebsiteDataRecord, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("removeDataOfTypes:forDataRecords:completionHandler:"), dataTypes, dataRecords, _block2)
 }
 
@@ -314,19 +317,22 @@ func (w WKWebsiteDataStore) RemoveDataOfTypesForDataRecordsCompletionHandler(dat
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/removeData(ofTypes:modifiedSince:completionHandler:)
 func (w WKWebsiteDataStore) RemoveDataOfTypesModifiedSinceCompletionHandler(dataTypes foundation.INSSet, date foundation.NSDate, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("removeDataOfTypes:modifiedSince:completionHandler:"), dataTypes, date, _block2)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/fetchData(of:completionHandler:)
 func (w WKWebsiteDataStore) FetchDataOfTypesCompletionHandler(dataTypes foundation.INSSet, completionHandler DataErrorHandler) {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("fetchDataOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/restoreData(_:completionHandler:)
 func (w WKWebsiteDataStore) RestoreDataCompletionHandler(data foundation.NSData, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("restoreData:completionHandler:"), data, _block1)
 }
 
@@ -383,7 +389,8 @@ func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) NonPersistentDataStore()
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/fetchAllDataStoreIdentifiers(_:)
 func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) FetchAllDataStoreIdentifiers(completionHandler NSUUIDArrayHandler) {
-	_block0, _ := NewNSUUIDArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewNSUUIDArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_WKWebsiteDataStoreClass.class), objc.Sel("fetchAllDataStoreIdentifiers:"), _block0)
 }
 
@@ -417,7 +424,8 @@ func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) AllWebsiteDataTypes() fo
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebsiteDataStore/remove(forIdentifier:completionHandler:)
 func (_WKWebsiteDataStoreClass WKWebsiteDataStoreClass) RemoveDataStoreForIdentifierCompletionHandler(identifier foundation.NSUUID, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_WKWebsiteDataStoreClass.class), objc.Sel("removeDataStoreForIdentifier:completionHandler:"), identifier, _block1)
 }
 
@@ -473,69 +481,68 @@ func (w WKWebsiteDataStore) SetProxyConfigurations(value []objectivec.Object) {
 // FetchAllDataStoreIdentifiersSync is a synchronous wrapper around [WKWebsiteDataStore.FetchAllDataStoreIdentifiers].
 // It blocks until the completion handler fires or the context is cancelled.
 func (wc WKWebsiteDataStoreClass) FetchAllDataStoreIdentifiersSync(ctx context.Context) ([]foundation.NSUUID, error) {
-	done := make(chan []foundation.NSUUID, 1)
+	done := objcresult.New(func(*[]foundation.NSUUID) {})
 	wc.FetchAllDataStoreIdentifiers(func(val *[]foundation.NSUUID) {
 		var out []foundation.NSUUID
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // FetchDataRecordsOfTypes is a synchronous wrapper around [WKWebsiteDataStore.FetchDataRecordsOfTypesCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebsiteDataStore) FetchDataRecordsOfTypes(ctx context.Context, dataTypes foundation.INSSet) ([]WKWebsiteDataRecord, error) {
-	done := make(chan []WKWebsiteDataRecord, 1)
+	done := objcresult.New(func(*[]WKWebsiteDataRecord) {})
 	w.FetchDataRecordsOfTypesCompletionHandler(dataTypes, func(val *[]WKWebsiteDataRecord) {
 		var out []WKWebsiteDataRecord
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // RemoveDataOfTypesModifiedSince is a synchronous wrapper around [WKWebsiteDataStore.RemoveDataOfTypesModifiedSinceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebsiteDataStore) RemoveDataOfTypesModifiedSince(ctx context.Context, dataTypes foundation.INSSet, date foundation.NSDate) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	w.RemoveDataOfTypesModifiedSinceCompletionHandler(dataTypes, date, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RemoveDataStoreForIdentifier is a synchronous wrapper around [WKWebsiteDataStore.RemoveDataStoreForIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (wc WKWebsiteDataStoreClass) RemoveDataStoreForIdentifier(ctx context.Context, identifier foundation.NSUUID) error {
-	done := make(chan error, 1)
-	wc.RemoveDataStoreForIdentifierCompletionHandler(identifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	wc.RemoveDataStoreForIdentifierCompletionHandler(identifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // FetchDataOfTypes is a synchronous wrapper around [WKWebsiteDataStore.FetchDataOfTypesCompletionHandler].
@@ -545,29 +552,44 @@ func (w WKWebsiteDataStore) FetchDataOfTypes(ctx context.Context, dataTypes foun
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	w.FetchDataOfTypesCompletionHandler(dataTypes, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.FetchDataOfTypesCompletionHandler(dataTypes, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RestoreData is a synchronous wrapper around [WKWebsiteDataStore.RestoreDataCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebsiteDataStore) RestoreData(ctx context.Context, data foundation.NSData) error {
-	done := make(chan error, 1)
-	w.RestoreDataCompletionHandler(data, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.RestoreDataCompletionHandler(data, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

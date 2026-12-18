@@ -52,6 +52,7 @@ func (ic IOGPUMetal4CommandBufferClass) Alloc() IOGPUMetal4CommandBuffer {
 //   - [IOGPUMetal4CommandBuffer.AllocCommandBufferResourceAtIndex]
 //   - [IOGPUMetal4CommandBuffer.AllocDebugBuffer]
 //   - [IOGPUMetal4CommandBuffer.AllocateSidebandBuffer]
+//   - [IOGPUMetal4CommandBuffer.AllocatorGeneration]
 //   - [IOGPUMetal4CommandBuffer.BeginIOGPUCommandBufferWithAllocatorOptions]
 //   - [IOGPUMetal4CommandBuffer.BeginSegment]
 //   - [IOGPUMetal4CommandBuffer.CommandBufferStorage]
@@ -103,6 +104,7 @@ var _ IIOGPUMetal4CommandBuffer = IOGPUMetal4CommandBuffer{}
 //   - [IIOGPUMetal4CommandBuffer.AllocCommandBufferResourceAtIndex]
 //   - [IIOGPUMetal4CommandBuffer.AllocDebugBuffer]
 //   - [IIOGPUMetal4CommandBuffer.AllocateSidebandBuffer]
+//   - [IIOGPUMetal4CommandBuffer.AllocatorGeneration]
 //   - [IIOGPUMetal4CommandBuffer.BeginIOGPUCommandBufferWithAllocatorOptions]
 //   - [IIOGPUMetal4CommandBuffer.BeginSegment]
 //   - [IIOGPUMetal4CommandBuffer.CommandBufferStorage]
@@ -143,6 +145,7 @@ type IIOGPUMetal4CommandBuffer interface {
 	AllocCommandBufferResourceAtIndex(index uint32)
 	AllocDebugBuffer()
 	AllocateSidebandBuffer(buffer uint32)
+	AllocatorGeneration() uint32
 	BeginIOGPUCommandBufferWithAllocatorOptions(allocator objectivec.IObject, options objectivec.IObject)
 	BeginSegment(segment unsafe.Pointer)
 	CommandBufferStorage() *IOGPUMetalCommandBufferStorage
@@ -237,6 +240,10 @@ func (i IOGPUMetal4CommandBuffer) AllocDebugBuffer() {
 }
 func (i IOGPUMetal4CommandBuffer) AllocateSidebandBuffer(buffer uint32) {
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("allocateSidebandBuffer:"), buffer)
+}
+func (i IOGPUMetal4CommandBuffer) AllocatorGeneration() uint32 {
+	rv := objc.SendIfResponds[uint32](i.ID, objc.Sel("allocatorGeneration"))
+	return rv
 }
 func (i IOGPUMetal4CommandBuffer) BeginIOGPUCommandBufferWithAllocatorOptions(allocator objectivec.IObject, options objectivec.IObject) {
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("beginIOGPUCommandBufferWithAllocator:options:"), allocator, options)

@@ -127,8 +127,12 @@ func NewSKPhysicsContact() SKPhysicsContact {
 	return rv
 }
 
-// Deprecated: use NewSKPhysicsContact instead.
-var NewPhysicsContact = NewSKPhysicsContact
+// Deprecated: Use [NewSKPhysicsContact] instead.
+//
+//go:fix inline
+func NewPhysicsContact() SKPhysicsContact {
+	return NewSKPhysicsContact()
+}
 
 // The first body in the contact.
 //

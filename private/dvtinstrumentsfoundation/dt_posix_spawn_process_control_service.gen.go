@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -90,7 +91,8 @@ func NewDTPosixSpawnProcessControlServiceWithChannel(channel objectivec.IObject)
 }
 
 func (_DTPosixSpawnProcessControlServiceClass DTPosixSpawnProcessControlServiceClass) PosixSpawnWithPathEnvironmentArgumentsOptionsFileDescriptorHandler(path objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject, handler VoidHandler) int32 {
-	_block4, _ := NewVoidBlock(handler)
+	_block4, _cleanup4 := NewVoidBlock(handler)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[int32](objc.ID(_DTPosixSpawnProcessControlServiceClass.class), objc.Sel("posixSpawnWithPath:environment:arguments:options:fileDescriptorHandler:"), path, environment, arguments, options, _block4)
 	return rv
 }
@@ -98,14 +100,10 @@ func (_DTPosixSpawnProcessControlServiceClass DTPosixSpawnProcessControlServiceC
 // PosixSpawnWithPathEnvironmentArgumentsOptionsFileDescriptorHandlerSync is a synchronous wrapper around [DTPosixSpawnProcessControlService.PosixSpawnWithPathEnvironmentArgumentsOptionsFileDescriptorHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (dc DTPosixSpawnProcessControlServiceClass) PosixSpawnWithPathEnvironmentArgumentsOptionsFileDescriptorHandlerSync(ctx context.Context, path objectivec.IObject, environment objectivec.IObject, arguments objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	dc.PosixSpawnWithPathEnvironmentArgumentsOptionsFileDescriptorHandler(path, environment, arguments, options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

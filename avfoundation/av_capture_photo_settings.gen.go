@@ -202,8 +202,12 @@ func NewAVCapturePhotoSettings() AVCapturePhotoSettings {
 	return rv
 }
 
-// Deprecated: use NewAVCapturePhotoSettings instead.
-var NewCapturePhotoSettings = NewAVCapturePhotoSettings
+// Deprecated: Use [NewAVCapturePhotoSettings] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettings() AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettings()
+}
 
 // Creates a unique photo settings object, copying all settings values from
 // the specified photo settings object.
@@ -234,8 +238,12 @@ func NewAVCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSet
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: use NewAVCapturePhotoSettingsFromPhotoSettings instead.
-var NewCapturePhotoSettingsFromPhotoSettings = NewAVCapturePhotoSettingsFromPhotoSettings
+// Deprecated: Use [NewAVCapturePhotoSettingsFromPhotoSettings] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsFromPhotoSettings(photoSettings IAVCapturePhotoSettings) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsFromPhotoSettings(photoSettings)
+}
 
 // Creates a photo settings object with the specified output format.
 //
@@ -278,8 +286,12 @@ func NewAVCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCapt
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: use NewAVCapturePhotoSettingsWithFormat instead.
-var NewCapturePhotoSettingsWithFormat = NewAVCapturePhotoSettingsWithFormat
+// Deprecated: Use [NewAVCapturePhotoSettingsWithFormat] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithFormat(format foundation.INSDictionary) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithFormat(format)
+}
 
 // Creates a photo settings object for RAW-format-only capture with the
 // specified pixel format.
@@ -313,8 +325,12 @@ func NewAVCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) 
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: use NewAVCapturePhotoSettingsWithRawPixelFormatType instead.
-var NewCapturePhotoSettingsWithRawPixelFormatType = NewAVCapturePhotoSettingsWithRawPixelFormatType
+// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatType] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType uint32) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithRawPixelFormatType(rawPixelFormatType)
+}
 
 // Creates a photo settings object for capture in both RAW format and a
 // processed format.
@@ -369,8 +385,12 @@ func NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelForm
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: use NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat instead.
-var NewCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat = NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat
+// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType uint32, processedFormat foundation.INSDictionary) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithRawPixelFormatTypeProcessedFormat(rawPixelFormatType, processedFormat)
+}
 
 // Creates a photo settings object for capture in both RAW format and a
 // processed format with the specified output file types.
@@ -437,8 +457,12 @@ func NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatPr
 	return AVCapturePhotoSettingsFromID(rv)
 }
 
-// Deprecated: use NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType instead.
-var NewCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType = NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType
+// Deprecated: Use [NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType] instead.
+//
+//go:fix inline
+func NewCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType uint32, rawFileType AVFileType, processedFormat foundation.INSDictionary, processedFileType AVFileType) AVCapturePhotoSettings {
+	return NewAVCapturePhotoSettingsWithRawPixelFormatTypeRawFileTypeProcessedFormatProcessedFileType(rawPixelFormatType, rawFileType, processedFormat, processedFileType)
+}
 
 // Creates a photo settings object with default settings.
 //

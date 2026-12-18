@@ -83,6 +83,9 @@ func (o MTLLibrarySPIObject) NewExternFunctionWithName(name objectivec.IObject) 
 	return objectivec.Object{ID: rv}
 }
 func (o MTLLibrarySPIObject) NewFunctionWithDescriptorDestinationArchiveError(descriptor objectivec.IObject, archive objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newFunctionWithDescriptor:destinationArchive:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newFunctionWithDescriptor:destinationArchive:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newFunctionWithDescriptor:destinationArchive:error:"), descriptor, archive)
 	if err != nil {
 		return nil, err
@@ -90,6 +93,9 @@ func (o MTLLibrarySPIObject) NewFunctionWithDescriptorDestinationArchiveError(de
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLLibrarySPIObject) NewFunctionWithNameConstantValuesFunctionCacheError(name objectivec.IObject, values objectivec.IObject, cache objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newFunctionWithName:constantValues:functionCache:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newFunctionWithName:constantValues:functionCache:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newFunctionWithName:constantValues:functionCache:error:"), name, values, cache)
 	if err != nil {
 		return nil, err
@@ -97,6 +103,9 @@ func (o MTLLibrarySPIObject) NewFunctionWithNameConstantValuesFunctionCacheError
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLLibrarySPIObject) NewFunctionWithNameConstantValuesPipelineLibraryError(name objectivec.IObject, values objectivec.IObject, library objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newFunctionWithName:constantValues:pipelineLibrary:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newFunctionWithName:constantValues:pipelineLibrary:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newFunctionWithName:constantValues:pipelineLibrary:error:"), name, values, library)
 	if err != nil {
 		return nil, err
@@ -108,6 +117,9 @@ func (o MTLLibrarySPIObject) OverrideTriple() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (o MTLLibrarySPIObject) SerializeToURLError(url foundation.NSURL) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("serializeToURL:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "serializeToURL:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("serializeToURL:error:"), url)
 	if err != nil {
 		return false, err

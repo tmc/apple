@@ -225,8 +225,12 @@ func NewAVDepthData() AVDepthData {
 	return rv
 }
 
-// Deprecated: use NewAVDepthData instead.
-var NewDepthData = NewAVDepthData
+// Deprecated: Use [NewAVDepthData] instead.
+//
+//go:fix inline
+func NewDepthData() AVDepthData {
+	return NewAVDepthData()
+}
 
 // Creates a depth data object from depth information such as that found in an
 // image file.
@@ -251,7 +255,6 @@ func NewAVDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDicti
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getAVDepthDataClass().class), objc.Sel("depthDataFromDictionaryRepresentation:error:"), imageSourceAuxDataInfoDictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVDepthData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -260,8 +263,12 @@ func NewAVDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDicti
 	return AVDepthDataFromID(rv), nil
 }
 
-// Deprecated: use NewAVDepthDataFromDictionaryRepresentationError instead.
-var NewDepthDataFromDictionaryRepresentationError = NewAVDepthDataFromDictionaryRepresentationError
+// Deprecated: Use [NewAVDepthDataFromDictionaryRepresentationError] instead.
+//
+//go:fix inline
+func NewDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVDepthData, error) {
+	return NewAVDepthDataFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary)
+}
 
 // Returns a dictionary representation of the depth data suitable for writing
 // into an image file.
@@ -362,7 +369,6 @@ func (d AVDepthData) DepthDataByReplacingDepthDataMapWithPixelBufferError(pixelB
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("depthDataByReplacingDepthDataMapWithPixelBuffer:error:"), pixelBuffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVDepthData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVDepthDataFromID(rv), nil

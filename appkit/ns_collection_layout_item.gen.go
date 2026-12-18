@@ -158,8 +158,12 @@ func NewNSCollectionLayoutItem() NSCollectionLayoutItem {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutItem instead.
-var NewCollectionLayoutItem = NewNSCollectionLayoutItem
+// Deprecated: Use [NewNSCollectionLayoutItem] instead.
+//
+//go:fix inline
+func NewCollectionLayoutItem() NSCollectionLayoutItem {
+	return NewNSCollectionLayoutItem()
+}
 
 // Creates an item of the specified size.
 //
@@ -169,8 +173,12 @@ func NewNSCollectionLayoutItemWithLayoutSize(layoutSize INSCollectionLayoutSize)
 	return NSCollectionLayoutItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutItemWithLayoutSize instead.
-var NewCollectionLayoutItemWithLayoutSize = NewNSCollectionLayoutItemWithLayoutSize
+// Deprecated: Use [NewNSCollectionLayoutItemWithLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutItemWithLayoutSize(layoutSize INSCollectionLayoutSize) NSCollectionLayoutItem {
+	return NewNSCollectionLayoutItemWithLayoutSize(layoutSize)
+}
 
 // Creates an item of the specified size with an array of supplementary items
 // to attach to the item.
@@ -181,8 +189,12 @@ func NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems(layoutSize INSCol
 	return NSCollectionLayoutItemFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems instead.
-var NewCollectionLayoutItemWithLayoutSizeSupplementaryItems = NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems
+// Deprecated: Use [NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems] instead.
+//
+//go:fix inline
+func NewCollectionLayoutItemWithLayoutSizeSupplementaryItems(layoutSize INSCollectionLayoutSize, supplementaryItems []NSCollectionLayoutSupplementaryItem) NSCollectionLayoutItem {
+	return NewNSCollectionLayoutItemWithLayoutSizeSupplementaryItems(layoutSize, supplementaryItems)
+}
 
 // The item’s size expressed in width and height dimensions.
 //

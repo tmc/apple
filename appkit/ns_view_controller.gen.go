@@ -10,6 +10,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -463,8 +464,12 @@ func NewNSViewController() NSViewController {
 	return rv
 }
 
-// Deprecated: use NewNSViewController instead.
-var NewViewController = NewNSViewController
+// Deprecated: Use [NewNSViewController] instead.
+//
+//go:fix inline
+func NewViewController() NSViewController {
+	return NewNSViewController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
@@ -473,8 +478,12 @@ func NewNSViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
 	return NSViewControllerFromID(rv)
 }
 
-// Deprecated: use NewNSViewControllerWithCoder instead.
-var NewViewControllerWithCoder = NewNSViewControllerWithCoder
+// Deprecated: Use [NewNSViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewViewControllerWithCoder(coder foundation.INSCoder) NSViewController {
+	return NewNSViewControllerWithCoder(coder)
+}
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -510,8 +519,12 @@ func NewNSViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil
 	return NSViewControllerFromID(rv)
 }
 
-// Deprecated: use NewNSViewControllerWithNibNameBundle instead.
-var NewViewControllerWithNibNameBundle = NewNSViewControllerWithNibNameBundle
+// Deprecated: Use [NewNSViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSViewController {
+	return NewNSViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
+}
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -1122,7 +1135,6 @@ func (v NSViewController) CommitEditingAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("commitEditingAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1528,14 +1540,10 @@ func (o NSViewController) SetIdentifier(value NSUserInterfaceItemIdentifier) {
 // TransitionFromViewControllerToViewControllerOptions is a synchronous wrapper around [NSViewController.TransitionFromViewControllerToViewControllerOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v NSViewController) TransitionFromViewControllerToViewControllerOptions(ctx context.Context, fromViewController INSViewController, toViewController INSViewController, options NSViewControllerTransitionOptions) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.TransitionFromViewControllerToViewControllerOptionsCompletionHandler(fromViewController, toViewController, options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

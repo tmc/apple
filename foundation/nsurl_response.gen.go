@@ -152,8 +152,12 @@ func NewNSURLResponseWithCoder(coder INSCoder) URLResponse {
 	return URLResponseFromID(rv)
 }
 
-// Deprecated: use NewNSURLResponseWithCoder instead.
-var NewURLResponseWithCoder = NewNSURLResponseWithCoder
+// Deprecated: Use [NewNSURLResponseWithCoder] instead.
+//
+//go:fix inline
+func NewURLResponseWithCoder(coder INSCoder) URLResponse {
+	return NewNSURLResponseWithCoder(coder)
+}
 
 // Creates an initialized [NSURLResponse] object with the URL, MIME type,
 // length, and text encoding set to given values.
@@ -182,8 +186,12 @@ func NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL IN
 	return URLResponseFromID(rv)
 }
 
-// Deprecated: use NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName instead.
-var NewURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName = NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName
+// Deprecated: Use [NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName] instead.
+//
+//go:fix inline
+func NewURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL INSURL, MIMEType string, length int, name string) URLResponse {
+	return NewNSURLResponseWithURLMIMETypeExpectedContentLengthTextEncodingName(URL, MIMEType, length, name)
+}
 
 // Creates an initialized [NSURLResponse] object with the URL, MIME type,
 // length, and text encoding set to given values.

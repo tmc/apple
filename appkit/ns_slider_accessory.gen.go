@@ -652,8 +652,12 @@ func NewNSSliderAccessory() NSSliderAccessory {
 	return rv
 }
 
-// Deprecated: use NewNSSliderAccessory instead.
-var NewSliderAccessory = NewNSSliderAccessory
+// Deprecated: Use [NewNSSliderAccessory] instead.
+//
+//go:fix inline
+func NewSliderAccessory() NSSliderAccessory {
+	return NewNSSliderAccessory()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessory/init(coder:)
 func NewNSSliderAccessoryWithCoder(coder foundation.INSCoder) NSSliderAccessory {
@@ -662,8 +666,12 @@ func NewNSSliderAccessoryWithCoder(coder foundation.INSCoder) NSSliderAccessory 
 	return NSSliderAccessoryFromID(rv)
 }
 
-// Deprecated: use NewNSSliderAccessoryWithCoder instead.
-var NewSliderAccessoryWithCoder = NewNSSliderAccessoryWithCoder
+// Deprecated: Use [NewNSSliderAccessoryWithCoder] instead.
+//
+//go:fix inline
+func NewSliderAccessoryWithCoder(coder foundation.INSCoder) NSSliderAccessory {
+	return NewNSSliderAccessoryWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessory/init(image:)
 func NewNSSliderAccessoryWithImage(image INSImage) NSSliderAccessory {
@@ -671,8 +679,12 @@ func NewNSSliderAccessoryWithImage(image INSImage) NSSliderAccessory {
 	return NSSliderAccessoryFromID(rv)
 }
 
-// Deprecated: use NewNSSliderAccessoryWithImage instead.
-var NewSliderAccessoryWithImage = NewNSSliderAccessoryWithImage
+// Deprecated: Use [NewNSSliderAccessoryWithImage] instead.
+//
+//go:fix inline
+func NewSliderAccessoryWithImage(image INSImage) NSSliderAccessory {
+	return NewNSSliderAccessoryWithImage(image)
+}
 
 // Returns the activation point for the user interface element.
 //

@@ -17,6 +17,9 @@ type GanacheBufferViewerField interface {
 	// FieldColor protocol.
 	FieldColor() bool
 
+	// FieldCompare protocol.
+	FieldCompare() bool
+
 	// FieldFixed protocol.
 	FieldFixed() bool
 
@@ -62,6 +65,10 @@ func (o GanacheBufferViewerFieldObject) Components() uint64 {
 }
 func (o GanacheBufferViewerFieldObject) FieldColor() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("fieldColor"))
+	return rv
+}
+func (o GanacheBufferViewerFieldObject) FieldCompare() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("fieldCompare"))
 	return rv
 }
 func (o GanacheBufferViewerFieldObject) FieldFixed() bool {

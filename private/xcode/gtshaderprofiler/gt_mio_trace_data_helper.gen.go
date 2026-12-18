@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -216,6 +217,10 @@ func NewGTMioTraceDataHelper() GTMioTraceDataHelper {
 
 func NewGTMioTraceDataHelperWithTraceData(data objectivec.IObject) GTMioTraceDataHelper {
 	instance := getGTMioTraceDataHelperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceDataHelper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:"), data)
 	return GTMioTraceDataHelperFromID(rv)
 }
@@ -355,7 +360,8 @@ func (g GTMioTraceDataHelper) GenerateTopRIATracks() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioTraceDataHelper) GenerateTrackForCliqueIndexesCountGroup(indexes *GTMioUSCCliqueIndex, count uint64, group VoidHandler) objectivec.IObject {
-	_block2, _ := NewVoidBlock(group)
+	_block2, _cleanup2 := NewVoidBlock(group)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("generateTrackForCliqueIndexes:count:group:"), indexes, count, _block2)
 	return objectivec.Object{ID: rv}
 }
@@ -404,14 +410,10 @@ func (g GTMioTraceDataHelper) TraceData() unsafe.Pointer {
 // GenerateTrackForCliqueIndexesCountGroupSync is a synchronous wrapper around [GTMioTraceDataHelper.GenerateTrackForCliqueIndexesCountGroup].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceDataHelper) GenerateTrackForCliqueIndexesCountGroupSync(ctx context.Context, indexes *GTMioUSCCliqueIndex, count uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.GenerateTrackForCliqueIndexesCountGroup(indexes, count, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

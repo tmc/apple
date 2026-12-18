@@ -268,8 +268,12 @@ func NewNSScreen() NSScreen {
 	return rv
 }
 
-// Deprecated: use NewNSScreen instead.
-var NewScreen = NewNSScreen
+// Deprecated: Use [NewNSScreen] instead.
+//
+//go:fix inline
+func NewScreen() NSScreen {
+	return NewNSScreen()
+}
 
 // A Boolean value indicating whether the color space of the screen is capable
 // of representing the specified display gamut.
@@ -350,8 +354,8 @@ func (s NSScreen) ConvertRectToBacking(rect corefoundation.CGRect) corefoundatio
 //
 // See: https://developer.apple.com/documentation/AppKit/NSScreen/displayLink(target:selector:)
 func (s NSScreen) DisplayLinkWithTargetSelector(target objectivec.IObject, selector objc.SEL) quartzcore.CADisplayLink {
-	rv := objc.Send[quartzcore.CADisplayLink](s.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
-	return quartzcore.CADisplayLink(rv)
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
+	return quartzcore.CADisplayLinkFromID(rv)
 }
 
 // The current bit depth and colorspace information of the screen.

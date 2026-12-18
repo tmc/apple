@@ -172,8 +172,12 @@ func NewAVMutableCaption() AVMutableCaption {
 	return rv
 }
 
-// Deprecated: use NewAVMutableCaption instead.
-var NewMutableCaption = NewAVMutableCaption
+// Deprecated: Use [NewAVMutableCaption] instead.
+//
+//go:fix inline
+func NewMutableCaption() AVMutableCaption {
+	return NewAVMutableCaption()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVCaption/init(coder:)
 func NewAVMutableCaptionWithCoder(coder foundation.INSCoder) AVMutableCaption {
@@ -182,8 +186,12 @@ func NewAVMutableCaptionWithCoder(coder foundation.INSCoder) AVMutableCaption {
 	return AVMutableCaptionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableCaptionWithCoder instead.
-var NewMutableCaptionWithCoder = NewAVMutableCaptionWithCoder
+// Deprecated: Use [NewAVMutableCaptionWithCoder] instead.
+//
+//go:fix inline
+func NewMutableCaptionWithCoder(coder foundation.INSCoder) AVMutableCaption {
+	return NewAVMutableCaptionWithCoder(coder)
+}
 
 // Creates a caption that contains text and a time range.
 //
@@ -198,8 +206,12 @@ func NewAVMutableCaptionWithTextTimeRange(text string, timeRange coremedia.CMTim
 	return AVMutableCaptionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableCaptionWithTextTimeRange instead.
-var NewMutableCaptionWithTextTimeRange = NewAVMutableCaptionWithTextTimeRange
+// Deprecated: Use [NewAVMutableCaptionWithTextTimeRange] instead.
+//
+//go:fix inline
+func NewMutableCaptionWithTextTimeRange(text string, timeRange coremedia.CMTimeRange) AVMutableCaption {
+	return NewAVMutableCaptionWithTextTimeRange(text, timeRange)
+}
 
 // Removes a background color from a range of text.
 //

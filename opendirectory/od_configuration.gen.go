@@ -245,7 +245,6 @@ func (o ODConfiguration) AddTrustTypeTrustAccountTrustPasswordUsernamePasswordJo
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("addTrustType:trustAccount:trustPassword:username:password:joinExisting:error:"), objc.String(trustType), objc.String(account), objc.String(accountPassword), objc.String(username), objc.String(password), join, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -260,7 +259,6 @@ func (o ODConfiguration) RemoveTrustUsingUsernamePasswordDeleteTrustAccountError
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("removeTrustUsingUsername:password:deleteTrustAccount:error:"), objc.String(username), objc.String(password), deleteAccount, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -277,7 +275,6 @@ func (o ODConfiguration) SaveUsingAuthorizationError(authorization objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("saveUsingAuthorization:error:"), authorization, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

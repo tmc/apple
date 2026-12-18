@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -179,9 +180,12 @@ func NewDvtVMUObjectGraph() DvtVMUObjectGraph {
 func NewDvtVMUObjectGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (DvtVMUObjectGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUObjectGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithArchived:version:options:diskLogs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUObjectGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -192,18 +196,30 @@ func NewDvtVMUObjectGraphWithArchivedVersionOptionsDiskLogsError(archived object
 
 func NewDvtVMUObjectGraphWithNodes(nodes uint32) DvtVMUObjectGraph {
 	instance := getDvtVMUObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNodes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUObjectGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodes:"), nodes)
 	return DvtVMUObjectGraphFromID(rv)
 }
 
 func NewDvtVMUObjectGraphWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) DvtVMUObjectGraph {
 	instance := getDvtVMUObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUObjectGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), unsafe.Pointer(copy_), count)
 	return DvtVMUObjectGraphFromID(rv)
 }
 
 func NewDvtVMUObjectGraphWithPlistRepresentation(representation objectivec.IObject) DvtVMUObjectGraph {
 	instance := getDvtVMUObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUObjectGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:"), representation)
 	return DvtVMUObjectGraphFromID(rv)
 }
@@ -211,9 +227,12 @@ func NewDvtVMUObjectGraphWithPlistRepresentation(representation objectivec.IObje
 func NewDvtVMUObjectGraphWithPlistRepresentationError(representation objectivec.IObject) (DvtVMUObjectGraph, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUObjectGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPlistRepresentation:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUObjectGraph{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -307,32 +326,38 @@ func (d DvtVMUObjectGraph) CreateMapForMinusGraph(graph objectivec.IObject) unsa
 	return rv
 }
 func (d DvtVMUObjectGraph) EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateMarkedObjects:withBlock:"), objects, _block1)
 	return rv
 }
 func (d DvtVMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlock(collection uint32, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsContainedInCollection:withBlock:"), collection, _block1)
 	return rv
 }
 func (d DvtVMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlock(node uint32, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsOfGroupNode:withBlock:"), node, _block1)
 	return rv
 }
 func (d DvtVMUObjectGraph) EnumerateObjectsWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsWithBlock:"), _block0)
 	return rv
 }
 func (d DvtVMUObjectGraph) EnumerateReferencesOfNodeWithBlock(node uint32, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateReferencesOfNode:withBlock:"), node, _block1)
 	return rv
 }
 func (d DvtVMUObjectGraph) EnumerateReferencesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateReferencesWithBlock:"), _block0)
 	return rv
 }
@@ -367,7 +392,8 @@ func (d DvtVMUObjectGraph) SetClassInfoIndexForNode(index uint32, node uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setClassInfoIndex:forNode:"), index, node)
 }
 func (d DvtVMUObjectGraph) StronglyConnectedComponentSearchWithRecorder(search uint32, recorder VoidHandler) {
-	_block1, _ := NewVoidBlock(recorder)
+	_block1, _cleanup1 := NewVoidBlock(recorder)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stronglyConnectedComponentSearch:withRecorder:"), search, _block1)
 }
 func (d DvtVMUObjectGraph) SubgraphWithShortestPathsFromNodeToNodes(node uint32, nodes unsafe.Pointer) objectivec.IObject {
@@ -379,7 +405,8 @@ func (d DvtVMUObjectGraph) SubgraphWithUniquePathsFromNodeToNodes(node uint32, n
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUObjectGraph) InitWithNodeCountNodeProvider(count uint32, provider VoidHandler) DvtVMUObjectGraph {
-	_block1, _ := NewVoidBlock(provider)
+	_block1, _cleanup1 := NewVoidBlock(provider)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[DvtVMUObjectGraph](d.ID, objc.Sel("initWithNodeCount:nodeProvider:"), count, _block1)
 	return rv
 }
@@ -399,119 +426,76 @@ func (d DvtVMUObjectGraph) SetIndexedClassInfos(value IDvtVMUClassInfoMap) {
 // EnumerateMarkedObjectsWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateMarkedObjectsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUObjectGraph) EnumerateMarkedObjectsWithBlockSync(ctx context.Context, objects unsafe.Pointer) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateMarkedObjectsWithBlock(objects, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateObjectsContainedInCollectionWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateObjectsContainedInCollectionWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUObjectGraph) EnumerateObjectsContainedInCollectionWithBlockSync(ctx context.Context, collection uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateObjectsContainedInCollectionWithBlock(collection, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateObjectsOfGroupNodeWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateObjectsOfGroupNodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUObjectGraph) EnumerateObjectsOfGroupNodeWithBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateObjectsOfGroupNodeWithBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateObjectsWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateObjectsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUObjectGraph) EnumerateObjectsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateObjectsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateReferencesOfNodeWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateReferencesOfNodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUObjectGraph) EnumerateReferencesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateReferencesOfNodeWithBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateReferencesWithBlockSync is a synchronous wrapper around [DvtVMUObjectGraph.EnumerateReferencesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUObjectGraph) EnumerateReferencesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateReferencesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // StronglyConnectedComponentSearchWithRecorderSync is a synchronous wrapper around [DvtVMUObjectGraph.StronglyConnectedComponentSearchWithRecorder].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUObjectGraph) StronglyConnectedComponentSearchWithRecorderSync(ctx context.Context, search uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.StronglyConnectedComponentSearchWithRecorder(search, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithNodeCountNodeProviderSync is a synchronous wrapper around [DvtVMUObjectGraph.InitWithNodeCountNodeProvider].
-// It blocks until the completion handler fires or the context is cancelled.
-func (d DvtVMUObjectGraph) InitWithNodeCountNodeProviderSync(ctx context.Context, count uint32) error {
-	done := make(chan struct{}, 1)
-	d.InitWithNodeCountNodeProvider(count, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

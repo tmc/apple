@@ -8,6 +8,7 @@ import (
 
 	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/private/texttospeech"
@@ -188,16 +189,12 @@ func (a AVSpeechUtterance) SetSpeechString(value string) {
 // SetAudioBufferCallbackSync is a synchronous wrapper around [AVSpeechUtterance.SetAudioBufferCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVSpeechUtterance) SetAudioBufferCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SetAudioBufferCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -205,14 +202,10 @@ func (a AVSpeechUtterance) SetAudioBufferCallbackSync(ctx context.Context) error
 // SetMarkerCallbackSync is a synchronous wrapper around [AVSpeechUtterance.SetMarkerCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVSpeechUtterance) SetMarkerCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SetMarkerCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

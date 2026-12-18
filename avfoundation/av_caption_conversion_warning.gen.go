@@ -107,8 +107,12 @@ func NewAVCaptionConversionWarning() AVCaptionConversionWarning {
 	return rv
 }
 
-// Deprecated: use NewAVCaptionConversionWarning instead.
-var NewCaptionConversionWarning = NewAVCaptionConversionWarning
+// Deprecated: Use [NewAVCaptionConversionWarning] instead.
+//
+//go:fix inline
+func NewCaptionConversionWarning() AVCaptionConversionWarning {
+	return NewAVCaptionConversionWarning()
+}
 
 // A type that indicates the nature of the validation warning.
 //

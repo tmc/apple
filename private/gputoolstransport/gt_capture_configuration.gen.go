@@ -54,6 +54,8 @@ func (gc GTCaptureConfigurationClass) Alloc() GTCaptureConfiguration {
 //   - [GTCaptureConfiguration.EncodeWithCoder]
 //   - [GTCaptureConfiguration.MaxDownloadCommandBuffers]
 //   - [GTCaptureConfiguration.SetMaxDownloadCommandBuffers]
+//   - [GTCaptureConfiguration.MemWatchMode]
+//   - [GTCaptureConfiguration.SetMemWatchMode]
 //   - [GTCaptureConfiguration.PresentDownloadSize]
 //   - [GTCaptureConfiguration.SetPresentDownloadSize]
 //   - [GTCaptureConfiguration.WaitEventTimeout]
@@ -84,6 +86,8 @@ var _ IGTCaptureConfiguration = GTCaptureConfiguration{}
 //   - [IGTCaptureConfiguration.EncodeWithCoder]
 //   - [IGTCaptureConfiguration.MaxDownloadCommandBuffers]
 //   - [IGTCaptureConfiguration.SetMaxDownloadCommandBuffers]
+//   - [IGTCaptureConfiguration.MemWatchMode]
+//   - [IGTCaptureConfiguration.SetMemWatchMode]
 //   - [IGTCaptureConfiguration.PresentDownloadSize]
 //   - [IGTCaptureConfiguration.SetPresentDownloadSize]
 //   - [IGTCaptureConfiguration.WaitEventTimeout]
@@ -103,6 +107,8 @@ type IGTCaptureConfiguration interface {
 	EncodeWithCoder(coder foundation.INSCoder)
 	MaxDownloadCommandBuffers() uint32
 	SetMaxDownloadCommandBuffers(value uint32)
+	MemWatchMode() uint32
+	SetMemWatchMode(value uint32)
 	PresentDownloadSize() uint32
 	SetPresentDownloadSize(value uint32)
 	WaitEventTimeout() uint32
@@ -179,6 +185,13 @@ func (g GTCaptureConfiguration) MaxDownloadCommandBuffers() uint32 {
 }
 func (g GTCaptureConfiguration) SetMaxDownloadCommandBuffers(value uint32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMaxDownloadCommandBuffers:"), value)
+}
+func (g GTCaptureConfiguration) MemWatchMode() uint32 {
+	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("memWatchMode"))
+	return rv
+}
+func (g GTCaptureConfiguration) SetMemWatchMode(value uint32) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMemWatchMode:"), value)
 }
 func (g GTCaptureConfiguration) PresentDownloadSize() uint32 {
 	rv := objc.SendIfResponds[uint32](g.ID, objc.Sel("presentDownloadSize"))

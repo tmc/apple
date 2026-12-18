@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -102,11 +103,13 @@ func NewOperatorTask() OperatorTask {
 var _operatortask_setoperatorblock_p0_key byte
 
 func (o OperatorTask) SetOperatorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (o OperatorTask) InitWithQueueWithBlock(queue objectivec.IObject, block VoidHandler) OperatorTask {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[OperatorTask](o.ID, objc.Sel("initWithQueue:withBlock:"), queue, _block1)
 	return rv
 }
@@ -122,29 +125,10 @@ func (o OperatorTask) SetOperatorQueue(value objectivec.Object) {
 // SetOperatorBlockSync is a synchronous wrapper around [OperatorTask.SetOperatorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (o OperatorTask) SetOperatorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	o.SetOperatorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithQueueWithBlockSync is a synchronous wrapper around [OperatorTask.InitWithQueueWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (o OperatorTask) InitWithQueueWithBlockSync(ctx context.Context, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	o.InitWithQueueWithBlock(queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

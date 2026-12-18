@@ -108,8 +108,12 @@ func NewNSItemBadge() NSItemBadge {
 	return rv
 }
 
-// Deprecated: use NewNSItemBadge instead.
-var NewItemBadge = NewNSItemBadge
+// Deprecated: Use [NewNSItemBadge] instead.
+//
+//go:fix inline
+func NewItemBadge() NSItemBadge {
+	return NewNSItemBadge()
+}
 
 // Creates a badge displaying a localized numerical count.
 //

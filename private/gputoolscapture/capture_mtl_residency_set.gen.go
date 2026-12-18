@@ -48,24 +48,13 @@ func (cc CaptureMTLResidencySetClass) Alloc() CaptureMTLResidencySet {
 //
 //   - [CaptureMTLResidencySet.AddAllocation]
 //   - [CaptureMTLResidencySet.AddAllocationsCount]
-//   - [CaptureMTLResidencySet.AddHeapsCount]
-//   - [CaptureMTLResidencySet.AddResource]
-//   - [CaptureMTLResidencySet.AddResourcesCount]
 //   - [CaptureMTLResidencySet.AllAllocations]
 //   - [CaptureMTLResidencySet.AllCommittedAllocations]
-//   - [CaptureMTLResidencySet.AllCommittedHeaps]
-//   - [CaptureMTLResidencySet.AllCommittedResources]
-//   - [CaptureMTLResidencySet.AllHeaps]
-//   - [CaptureMTLResidencySet.AllResources]
 //   - [CaptureMTLResidencySet.AllocatedSize]
 //   - [CaptureMTLResidencySet.AllocationCount]
 //   - [CaptureMTLResidencySet.GetBaseObject]
 //   - [CaptureMTLResidencySet.Commit]
 //   - [CaptureMTLResidencySet.ContainsAllocation]
-//   - [CaptureMTLResidencySet.ContainsHeap]
-//   - [CaptureMTLResidencySet.ContainsResource]
-//   - [CaptureMTLResidencySet.CountForHeap]
-//   - [CaptureMTLResidencySet.CountForResource]
 //   - [CaptureMTLResidencySet.CurrentGeneration]
 //   - [CaptureMTLResidencySet.SetCurrentGeneration]
 //   - [CaptureMTLResidencySet.Device]
@@ -73,19 +62,11 @@ func (cc CaptureMTLResidencySetClass) Alloc() CaptureMTLResidencySet {
 //   - [CaptureMTLResidencySet.ExpiredGeneration]
 //   - [CaptureMTLResidencySet.SetExpiredGeneration]
 //   - [CaptureMTLResidencySet.GenerationForAllocation]
-//   - [CaptureMTLResidencySet.GenerationForHeap]
-//   - [CaptureMTLResidencySet.GenerationForResource]
 //   - [CaptureMTLResidencySet.Label]
 //   - [CaptureMTLResidencySet.OriginalObject]
 //   - [CaptureMTLResidencySet.RemoveAllAllocations]
-//   - [CaptureMTLResidencySet.RemoveAllHeaps]
-//   - [CaptureMTLResidencySet.RemoveAllResources]
 //   - [CaptureMTLResidencySet.RemoveAllocation]
 //   - [CaptureMTLResidencySet.RemoveAllocationsCount]
-//   - [CaptureMTLResidencySet.RemoveHeap]
-//   - [CaptureMTLResidencySet.RemoveHeapsCount]
-//   - [CaptureMTLResidencySet.RemoveResource]
-//   - [CaptureMTLResidencySet.RemoveResourcesCount]
 //   - [CaptureMTLResidencySet.RequestResidency]
 //   - [CaptureMTLResidencySet.StreamReference]
 //   - [CaptureMTLResidencySet.Touch]
@@ -114,24 +95,13 @@ var _ ICaptureMTLResidencySet = CaptureMTLResidencySet{}
 //
 //   - [ICaptureMTLResidencySet.AddAllocation]
 //   - [ICaptureMTLResidencySet.AddAllocationsCount]
-//   - [ICaptureMTLResidencySet.AddHeapsCount]
-//   - [ICaptureMTLResidencySet.AddResource]
-//   - [ICaptureMTLResidencySet.AddResourcesCount]
 //   - [ICaptureMTLResidencySet.AllAllocations]
 //   - [ICaptureMTLResidencySet.AllCommittedAllocations]
-//   - [ICaptureMTLResidencySet.AllCommittedHeaps]
-//   - [ICaptureMTLResidencySet.AllCommittedResources]
-//   - [ICaptureMTLResidencySet.AllHeaps]
-//   - [ICaptureMTLResidencySet.AllResources]
 //   - [ICaptureMTLResidencySet.AllocatedSize]
 //   - [ICaptureMTLResidencySet.AllocationCount]
 //   - [ICaptureMTLResidencySet.GetBaseObject]
 //   - [ICaptureMTLResidencySet.Commit]
 //   - [ICaptureMTLResidencySet.ContainsAllocation]
-//   - [ICaptureMTLResidencySet.ContainsHeap]
-//   - [ICaptureMTLResidencySet.ContainsResource]
-//   - [ICaptureMTLResidencySet.CountForHeap]
-//   - [ICaptureMTLResidencySet.CountForResource]
 //   - [ICaptureMTLResidencySet.CurrentGeneration]
 //   - [ICaptureMTLResidencySet.SetCurrentGeneration]
 //   - [ICaptureMTLResidencySet.Device]
@@ -139,19 +109,11 @@ var _ ICaptureMTLResidencySet = CaptureMTLResidencySet{}
 //   - [ICaptureMTLResidencySet.ExpiredGeneration]
 //   - [ICaptureMTLResidencySet.SetExpiredGeneration]
 //   - [ICaptureMTLResidencySet.GenerationForAllocation]
-//   - [ICaptureMTLResidencySet.GenerationForHeap]
-//   - [ICaptureMTLResidencySet.GenerationForResource]
 //   - [ICaptureMTLResidencySet.Label]
 //   - [ICaptureMTLResidencySet.OriginalObject]
 //   - [ICaptureMTLResidencySet.RemoveAllAllocations]
-//   - [ICaptureMTLResidencySet.RemoveAllHeaps]
-//   - [ICaptureMTLResidencySet.RemoveAllResources]
 //   - [ICaptureMTLResidencySet.RemoveAllocation]
 //   - [ICaptureMTLResidencySet.RemoveAllocationsCount]
-//   - [ICaptureMTLResidencySet.RemoveHeap]
-//   - [ICaptureMTLResidencySet.RemoveHeapsCount]
-//   - [ICaptureMTLResidencySet.RemoveResource]
-//   - [ICaptureMTLResidencySet.RemoveResourcesCount]
 //   - [ICaptureMTLResidencySet.RequestResidency]
 //   - [ICaptureMTLResidencySet.StreamReference]
 //   - [ICaptureMTLResidencySet.Touch]
@@ -169,24 +131,13 @@ type ICaptureMTLResidencySet interface {
 
 	AddAllocation(allocation objectivec.IObject)
 	AddAllocationsCount(allocations []objectivec.IObject, count uint64)
-	AddHeapsCount(heaps []objectivec.IObject, count uint64)
-	AddResource(resource objectivec.IObject)
-	AddResourcesCount(resources []objectivec.IObject, count uint64)
 	AllAllocations() foundation.INSArray
 	AllCommittedAllocations() foundation.INSArray
-	AllCommittedHeaps() objectivec.IObject
-	AllCommittedResources() objectivec.IObject
-	AllHeaps() objectivec.IObject
-	AllResources() objectivec.IObject
 	AllocatedSize() uint64
 	AllocationCount() uint64
 	GetBaseObject() unsafe.Pointer
 	Commit()
 	ContainsAllocation(allocation objectivec.IObject) bool
-	ContainsHeap(heap objectivec.IObject) bool
-	ContainsResource(resource objectivec.IObject) bool
-	CountForHeap(heap objectivec.IObject) uint64
-	CountForResource(resource objectivec.IObject) uint64
 	CurrentGeneration() uint64
 	SetCurrentGeneration(value uint64)
 	Device() unsafe.Pointer
@@ -194,19 +145,11 @@ type ICaptureMTLResidencySet interface {
 	ExpiredGeneration() uint64
 	SetExpiredGeneration(value uint64)
 	GenerationForAllocation(allocation objectivec.IObject) uint64
-	GenerationForHeap(heap objectivec.IObject) uint64
-	GenerationForResource(resource objectivec.IObject) uint64
 	Label() string
 	OriginalObject() objectivec.IObject
 	RemoveAllAllocations()
-	RemoveAllHeaps()
-	RemoveAllResources()
 	RemoveAllocation(allocation objectivec.IObject)
 	RemoveAllocationsCount(allocations []objectivec.IObject, count uint64)
-	RemoveHeap(heap objectivec.IObject)
-	RemoveHeapsCount(heaps []objectivec.IObject, count uint64)
-	RemoveResource(resource objectivec.IObject)
-	RemoveResourcesCount(resources []objectivec.IObject, count uint64)
 	RequestResidency()
 	StreamReference() uint64
 	Touch()
@@ -254,52 +197,11 @@ func (c CaptureMTLResidencySet) AddAllocation(allocation objectivec.IObject) {
 func (c CaptureMTLResidencySet) AddAllocationsCount(allocations []objectivec.IObject, count uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addAllocations:count:"), objc.CArray(allocations), count)
 }
-func (c CaptureMTLResidencySet) AddHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addHeaps:count:"), objc.CArray(heaps), count)
-}
-func (c CaptureMTLResidencySet) AddResource(resource objectivec.IObject) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResource:"), resource)
-}
-func (c CaptureMTLResidencySet) AddResourcesCount(resources []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResources:count:"), objc.CArray(resources), count)
-}
-func (c CaptureMTLResidencySet) AllCommittedHeaps() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("allCommittedHeaps"))
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLResidencySet) AllCommittedResources() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("allCommittedResources"))
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLResidencySet) AllHeaps() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("allHeaps"))
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLResidencySet) AllResources() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("allResources"))
-	return objectivec.Object{ID: rv}
-}
 func (c CaptureMTLResidencySet) Commit() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commit"))
 }
 func (c CaptureMTLResidencySet) ContainsAllocation(allocation objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("containsAllocation:"), allocation)
-	return rv
-}
-func (c CaptureMTLResidencySet) ContainsHeap(heap objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("containsHeap:"), heap)
-	return rv
-}
-func (c CaptureMTLResidencySet) ContainsResource(resource objectivec.IObject) bool {
-	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("containsResource:"), resource)
-	return rv
-}
-func (c CaptureMTLResidencySet) CountForHeap(heap objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("countForHeap:"), heap)
-	return rv
-}
-func (c CaptureMTLResidencySet) CountForResource(resource objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("countForResource:"), resource)
 	return rv
 }
 func (c CaptureMTLResidencySet) EndResidency() {
@@ -309,14 +211,6 @@ func (c CaptureMTLResidencySet) GenerationForAllocation(allocation objectivec.IO
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("generationForAllocation:"), allocation)
 	return rv
 }
-func (c CaptureMTLResidencySet) GenerationForHeap(heap objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("generationForHeap:"), heap)
-	return rv
-}
-func (c CaptureMTLResidencySet) GenerationForResource(resource objectivec.IObject) uint64 {
-	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("generationForResource:"), resource)
-	return rv
-}
 func (c CaptureMTLResidencySet) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
@@ -324,29 +218,11 @@ func (c CaptureMTLResidencySet) OriginalObject() objectivec.IObject {
 func (c CaptureMTLResidencySet) RemoveAllAllocations() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllAllocations"))
 }
-func (c CaptureMTLResidencySet) RemoveAllHeaps() {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllHeaps"))
-}
-func (c CaptureMTLResidencySet) RemoveAllResources() {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllResources"))
-}
 func (c CaptureMTLResidencySet) RemoveAllocation(allocation objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllocation:"), allocation)
 }
 func (c CaptureMTLResidencySet) RemoveAllocationsCount(allocations []objectivec.IObject, count uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeAllocations:count:"), objc.CArray(allocations), count)
-}
-func (c CaptureMTLResidencySet) RemoveHeap(heap objectivec.IObject) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeHeap:"), heap)
-}
-func (c CaptureMTLResidencySet) RemoveHeapsCount(heaps []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeHeaps:count:"), objc.CArray(heaps), count)
-}
-func (c CaptureMTLResidencySet) RemoveResource(resource objectivec.IObject) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResource:"), resource)
-}
-func (c CaptureMTLResidencySet) RemoveResourcesCount(resources []objectivec.IObject, count uint64) {
-	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResources:count:"), objc.CArray(resources), count)
 }
 func (c CaptureMTLResidencySet) RequestResidency() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("requestResidency"))

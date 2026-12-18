@@ -153,8 +153,12 @@ func NewAVAudioMixInputParameters() AVAudioMixInputParameters {
 	return rv
 }
 
-// Deprecated: use NewAVAudioMixInputParameters instead.
-var NewAudioMixInputParameters = NewAVAudioMixInputParameters
+// Deprecated: Use [NewAVAudioMixInputParameters] instead.
+//
+//go:fix inline
+func NewAudioMixInputParameters() AVAudioMixInputParameters {
+	return NewAVAudioMixInputParameters()
+}
 
 // Retrieves the volume ramp that includes the specified time.
 //

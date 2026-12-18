@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -165,11 +166,13 @@ func (p PLSemaphore) SignalStartListening() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("signalStartListening"))
 }
 func (p PLSemaphore) WaitWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("waitWithBlock:"), _block0)
 }
 func (p PLSemaphore) WaitWithBlockSync(sync VoidHandler) {
-	_block0, _ := NewVoidBlock(sync)
+	_block0, _cleanup0 := NewVoidBlock(sync)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("waitWithBlockSync:"), _block0)
 }
 func (p PLSemaphore) InitWithKey(key objectivec.IObject) PLSemaphore {
@@ -225,29 +228,21 @@ func (p PLSemaphore) SetTimeout(value float64) {
 // WaitWithBlockSyncSync is a synchronous wrapper around [PLSemaphore.WaitWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLSemaphore) WaitWithBlockSyncSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.WaitWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WaitWithBlockSyncSyncSync is a synchronous wrapper around [PLSemaphore.WaitWithBlockSync].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLSemaphore) WaitWithBlockSyncSyncSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.WaitWithBlockSync(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

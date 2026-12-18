@@ -4,8 +4,10 @@ package espresso
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -96,6 +98,20 @@ func SymbolAddress(name string) (uintptr, error) {
 		return 0, missingSymbolError(name, "", err)
 	}
 	return sym, nil
+}
+
+// SymbolAvailable reports whether the espresso C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the espresso C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
 }
 
 // BindFunc binds the espresso symbol name into fptr, which must be a
@@ -2194,14 +2210,15 @@ func E5rtExecutionStreamSubmitAsyncWithTimeout(a0 uintptr, a1 uintptr, a2 uintpt
 	return tryE5rtExecutionStreamSubmitAsyncWithTimeout(a0, a1, a2)
 }
 
-var _e5rtGetLastErrorMessage func() *byte
+var _e5rtGetLastErrorMessageSymbol uintptr
 var _e5rtGetLastErrorMessageErr error
 
 func tryE5rtGetLastErrorMessage() (*byte, error) {
-	if _e5rtGetLastErrorMessage == nil {
+	if _e5rtGetLastErrorMessageSymbol == 0 {
 		return nil, symbolCallError("e5rt_get_last_error_message", "", _e5rtGetLastErrorMessageErr)
 	}
-	return _e5rtGetLastErrorMessage(), nil
+	_r1 := appleffi.Call0(_e5rtGetLastErrorMessageSymbol)
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // E5rtGetLastErrorMessage signature constrained, not determined, by the recovered C declaration at ane_bridge_last_error_message: github.com/electricapp/ane-bridge-rs/c/include/espresso.h:299 C function declaration (incoming X0 is overwritten in the directly called TLS accessor before any read) says 0; machine origin-use analysis proves incoming X0 is never read while following __ZTWN4E5RT19thread_error_bufferE; incoming X0 is overwritten at __ZTWN4E5RT19thread_error_bufferE+0xc before any read; 22 of 22 compiled call sites in AVConference, CoreML, EmbeddedAcousticRecognition and 1 more leave X0 populated, but the callee does not consume it; return type constrained as byte * by the recovered C declaration at ane_bridge_last_error_message: github.com/electricapp/ane-bridge-rs/c/include/espresso.h:299 function result (incoming X0 is overwritten in the directly called TLS accessor before any read), replacing the family fallback int32; parameter types constrained by the recovered C declaration at ane_bridge_last_error_message: github.com/electricapp/ane-bridge-rs/c/include/espresso.h:299 C function declaration (incoming X0 is overwritten in the directly called TLS accessor before any read).
@@ -4234,14 +4251,15 @@ func EspressoBlobSetIntOption(a0 EspressoNetworkCStruct, a1 uintptr, a2 *byte, a
 	return tryEspressoBlobSetIntOption(a0, a1, a2, a3)
 }
 
-var _espressoBufferGetCount func(a0 uintptr) uintptr
+var _espressoBufferGetCountSymbol uintptr
 var _espressoBufferGetCountErr error
 
 func tryEspressoBufferGetCount(a0 uintptr) (uintptr, error) {
-	if _espressoBufferGetCount == nil {
+	if _espressoBufferGetCountSymbol == 0 {
 		return 0, symbolCallError("espresso_buffer_get_count", "", _espressoBufferGetCountErr)
 	}
-	return _espressoBufferGetCount(a0), nil
+	_r1 := appleffi.Call1(_espressoBufferGetCountSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoBufferGetCount signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4249,14 +4267,15 @@ func EspressoBufferGetCount(a0 uintptr) (uintptr, error) {
 	return tryEspressoBufferGetCount(a0)
 }
 
-var _espressoBufferGetRank func(a0 uintptr) uintptr
+var _espressoBufferGetRankSymbol uintptr
 var _espressoBufferGetRankErr error
 
 func tryEspressoBufferGetRank(a0 uintptr) (uintptr, error) {
-	if _espressoBufferGetRank == nil {
+	if _espressoBufferGetRankSymbol == 0 {
 		return 0, symbolCallError("espresso_buffer_get_rank", "", _espressoBufferGetRankErr)
 	}
-	return _espressoBufferGetRank(a0), nil
+	_r1 := appleffi.Call1(_espressoBufferGetRankSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoBufferGetRank signature derived from the shim prologue and 1 of 1 compiled call sites in CVNLP independently say 1; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4264,14 +4283,15 @@ func EspressoBufferGetRank(a0 uintptr) (uintptr, error) {
 	return tryEspressoBufferGetRank(a0)
 }
 
-var _espressoBufferGetSize func(buf *EspressoBuffer, out *uint64) int32
+var _espressoBufferGetSizeSymbol uintptr
 var _espressoBufferGetSizeErr error
 
 func tryEspressoBufferGetSize(buf *EspressoBuffer, out *uint64) (int32, error) {
-	if _espressoBufferGetSize == nil {
+	if _espressoBufferGetSizeSymbol == 0 {
 		return 0, symbolCallError("espresso_buffer_get_size", "", _espressoBufferGetSizeErr)
 	}
-	return _espressoBufferGetSize(buf, out), nil
+	_r1 := appleffi.Call2(_espressoBufferGetSizeSymbol, uintptr(unsafe.Pointer(buf)), uintptr(unsafe.Pointer(out)))
+	return int32(_r1), nil
 }
 
 // EspressoBufferGetSize signature constrained, not determined, by disassembly and runtime verification on macOS 26.6.2 arm64: takes (espresso_buffer_t *buf, uint64_t *out), writes the byte size of buf into *out, and returns int32 status (0 on success, -1 on error).
@@ -4294,14 +4314,15 @@ func EspressoBufferPackTensorShape(a0 uintptr, a1 uint64, a2 uintptr) (uintptr, 
 	return tryEspressoBufferPackTensorShape(a0, a1, a2)
 }
 
-var _espressoBufferSetRank func(a0 uintptr, a1 uintptr) uintptr
+var _espressoBufferSetRankSymbol uintptr
 var _espressoBufferSetRankErr error
 
 func tryEspressoBufferSetRank(a0 uintptr, a1 uintptr) (uintptr, error) {
-	if _espressoBufferSetRank == nil {
+	if _espressoBufferSetRankSymbol == 0 {
 		return 0, symbolCallError("espresso_buffer_set_rank", "", _espressoBufferSetRankErr)
 	}
-	return _espressoBufferSetRank(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoBufferSetRankSymbol, a0, a1)
+	return _r1, nil
 }
 
 // EspressoBufferSetRank signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4309,14 +4330,15 @@ func EspressoBufferSetRank(a0 uintptr, a1 uintptr) (uintptr, error) {
 	return tryEspressoBufferSetRank(a0, a1)
 }
 
-var _espressoBufferUnpackTensorShape func(a0 uintptr, a1 uintptr, a2 uintptr) uintptr
+var _espressoBufferUnpackTensorShapeSymbol uintptr
 var _espressoBufferUnpackTensorShapeErr error
 
 func tryEspressoBufferUnpackTensorShape(a0 uintptr, a1 uintptr, a2 uintptr) (uintptr, error) {
-	if _espressoBufferUnpackTensorShape == nil {
+	if _espressoBufferUnpackTensorShapeSymbol == 0 {
 		return 0, symbolCallError("espresso_buffer_unpack_tensor_shape", "", _espressoBufferUnpackTensorShapeErr)
 	}
-	return _espressoBufferUnpackTensorShape(a0, a1, a2), nil
+	_r1 := appleffi.Call3(_espressoBufferUnpackTensorShapeSymbol, a0, a1, a2)
+	return _r1, nil
 }
 
 // EspressoBufferUnpackTensorShape signature constrained, not determined, by 14 of 15 compiled call sites in CVNLP, CoreML, CoreSuggestionsML and 4 more, with no reading of the shim prologue to corroborate them; conflicting caller by-address positions withheld; a derived out-parameter is not substituted; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; caller stack storage for argument 1 is 64 bits in 11 of 18 call sites.
@@ -4324,14 +4346,15 @@ func EspressoBufferUnpackTensorShape(a0 uintptr, a1 uintptr, a2 uintptr) (uintpt
 	return tryEspressoBufferUnpackTensorShape(a0, a1, a2)
 }
 
-var _espressoCompileMilToEir func(a0 uintptr, a1 uintptr) uintptr
+var _espressoCompileMilToEirSymbol uintptr
 var _espressoCompileMilToEirErr error
 
 func tryEspressoCompileMilToEir(a0 uintptr, a1 uintptr) (uintptr, error) {
-	if _espressoCompileMilToEir == nil {
+	if _espressoCompileMilToEirSymbol == 0 {
 		return 0, symbolCallError("espresso_compile_mil_to_eir", "", _espressoCompileMilToEirErr)
 	}
-	return _espressoCompileMilToEir(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoCompileMilToEirSymbol, a0, a1)
+	return _r1, nil
 }
 
 // EspressoCompileMilToEir signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4401,14 +4424,15 @@ func EspressoContextSetLowPrecisionAccumulation(a0 uintptr, a1 bool) (uintptr, e
 	return tryEspressoContextSetLowPrecisionAccumulation(a0, a1)
 }
 
-var _espressoCreateContext func(platform int32, options int32) EspressoContextRef
+var _espressoCreateContextSymbol uintptr
 var _espressoCreateContextErr error
 
 func tryEspressoCreateContext(platform int32, options int32) (EspressoContextRef, error) {
-	if _espressoCreateContext == nil {
+	if _espressoCreateContextSymbol == 0 {
 		return *new(EspressoContextRef), symbolCallError("espresso_create_context", "", _espressoCreateContextErr)
 	}
-	return _espressoCreateContext(platform, options), nil
+	_r1 := appleffi.Call2(_espressoCreateContextSymbol, uintptr(platform), uintptr(options))
+	return EspressoContextRef(_r1), nil
 }
 
 // EspressoCreateContext signature derived from the shim prologue and 42 of 42 compiled call sites in ANECompilerService, AVConference, AXMediaUtilities and 15 more independently say 2; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; the parameter types and the return type are hand-written, not measured -- the evidence covers the argument count.
@@ -4416,14 +4440,15 @@ func EspressoCreateContext(platform int32, options int32) (EspressoContextRef, e
 	return tryEspressoCreateContext(platform, options)
 }
 
-var _espressoCreateContextAuto func() uintptr
+var _espressoCreateContextAutoSymbol uintptr
 var _espressoCreateContextAutoErr error
 
 func tryEspressoCreateContextAuto() (uintptr, error) {
-	if _espressoCreateContextAuto == nil {
+	if _espressoCreateContextAutoSymbol == 0 {
 		return 0, symbolCallError("espresso_create_context_auto", "", _espressoCreateContextAutoErr)
 	}
-	return _espressoCreateContextAuto(), nil
+	_r1 := appleffi.Call0(_espressoCreateContextAutoSymbol)
+	return _r1, nil
 }
 
 // EspressoCreateContextAuto signature constrained, not determined, by the recovered C declaration at freedomtan_espresso: github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:8 C function declaration (the paired caller source in espresso/espresso_dims.c passes these declared arguments and consumes their results) says 0; no code oracle determined an arity; return type constrained as uintptr by the recovered C declaration at freedomtan_espresso: github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:8 function result (the paired caller source in espresso/espresso_dims.c passes these declared arguments and consumes their results); parameter types constrained by the recovered C declaration at freedomtan_espresso: github.com/freedomtan/coreml_to_ane_hwx/espresso/espresso_dims.h:8 C function declaration (the paired caller source in espresso/espresso_dims.c passes these declared arguments and consumes their results).
@@ -4431,14 +4456,15 @@ func EspressoCreateContextAuto() (uintptr, error) {
 	return tryEspressoCreateContextAuto()
 }
 
-var _espressoCreateContextWithArgs func(a0 uintptr, a1 uintptr, a2 uintptr) uintptr
+var _espressoCreateContextWithArgsSymbol uintptr
 var _espressoCreateContextWithArgsErr error
 
 func tryEspressoCreateContextWithArgs(a0 uintptr, a1 uintptr, a2 uintptr) (uintptr, error) {
-	if _espressoCreateContextWithArgs == nil {
+	if _espressoCreateContextWithArgsSymbol == 0 {
 		return 0, symbolCallError("espresso_create_context_with_args", "", _espressoCreateContextWithArgsErr)
 	}
-	return _espressoCreateContextWithArgs(a0, a1, a2), nil
+	_r1 := appleffi.Call3(_espressoCreateContextWithArgsSymbol, a0, a1, a2)
+	return _r1, nil
 }
 
 // EspressoCreateContextWithArgs signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4461,14 +4487,15 @@ func EspressoCreatePlan(ctx EspressoContextRef, platform int32) (EspressoPlanRef
 	return tryEspressoCreatePlan(ctx, platform)
 }
 
-var _espressoCreatePlanAndLoadNetwork func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) uintptr
+var _espressoCreatePlanAndLoadNetworkSymbol uintptr
 var _espressoCreatePlanAndLoadNetworkErr error
 
 func tryEspressoCreatePlanAndLoadNetwork(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) (uintptr, error) {
-	if _espressoCreatePlanAndLoadNetwork == nil {
+	if _espressoCreatePlanAndLoadNetworkSymbol == 0 {
 		return 0, symbolCallError("espresso_create_plan_and_load_network", "", _espressoCreatePlanAndLoadNetworkErr)
 	}
-	return _espressoCreatePlanAndLoadNetwork(a0, a1, a2, a3), nil
+	_r1 := appleffi.Call4(_espressoCreatePlanAndLoadNetworkSymbol, a0, a1, a2, a3)
+	return _r1, nil
 }
 
 // EspressoCreatePlanAndLoadNetwork signature constrained, not determined, by 1 of 1 compiled call sites in EmbeddedAcousticRecognition, with no reading of the shim prologue to corroborate them; the independent C declaration at ciinpainting_embedded_espresso: github.com/EthanArbuckle/iPhone18-3_26.1_23B85_Restore@90aa0cfe59d9682b4265e1354c8b19ec3c7823ab/System/Library/CoreImage/CIInpainting.cifilter/CIInpainting.mm:1524 compiler-embedded C signature (partial tolerant parse) (compiler-embedded C signature attributed to Apple EspressoWrapper.m in a recovered CIInpainting pseudocode artifact from iPhone18,3 26.1 build 23B85; repository commit 90aa0cfe59d9682b4265e1354c8b19ec3c7823ab) also says 4; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4476,14 +4503,15 @@ func EspressoCreatePlanAndLoadNetwork(a0 uintptr, a1 uintptr, a2 uintptr, a3 uin
 	return tryEspressoCreatePlanAndLoadNetwork(a0, a1, a2, a3)
 }
 
-var _espressoDeviceIDForMetalDevice func(a0 uintptr) uintptr
+var _espressoDeviceIDForMetalDeviceSymbol uintptr
 var _espressoDeviceIDForMetalDeviceErr error
 
 func tryEspressoDeviceIDForMetalDevice(a0 uintptr) (uintptr, error) {
-	if _espressoDeviceIDForMetalDevice == nil {
+	if _espressoDeviceIDForMetalDeviceSymbol == 0 {
 		return 0, symbolCallError("espresso_device_id_for_metal_device", "", _espressoDeviceIDForMetalDeviceErr)
 	}
-	return _espressoDeviceIDForMetalDevice(a0), nil
+	_r1 := appleffi.Call1(_espressoDeviceIDForMetalDeviceSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoDeviceIDForMetalDevice signature derived from the shim prologue and 3 of 3 compiled call sites in CoreML, TextRecognition, Vision independently say 1; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4491,14 +4519,15 @@ func EspressoDeviceIDForMetalDevice(a0 uintptr) (uintptr, error) {
 	return tryEspressoDeviceIDForMetalDevice(a0)
 }
 
-var _espressoDumpIr func(a0 uintptr, out **byte) uintptr
+var _espressoDumpIrSymbol uintptr
 var _espressoDumpIrErr error
 
 func tryEspressoDumpIr(a0 uintptr, out **byte) (uintptr, error) {
-	if _espressoDumpIr == nil {
+	if _espressoDumpIrSymbol == 0 {
 		return 0, symbolCallError("espresso_dump_ir", "", _espressoDumpIrErr)
 	}
-	return _espressoDumpIr(a0, out), nil
+	_r1 := appleffi.Call2(_espressoDumpIrSymbol, a0, uintptr(unsafe.Pointer(out)))
+	return _r1, nil
 }
 
 // EspressoDumpIr signature constrained, not determined, by the shim prologue and 1 of 1 compiled call sites in ANECompilerService independently say 2; argument 1 receives the address of a caller stack slot in 1 of 1 call sites; the independent C declaration at freedomtan_espresso_dump_ir: github.com/freedomtan/coreml_to_ane_hwx/coreml_util.h:13 C function declaration (historical caller coreml_util.m:23-29 passes &foo; the retained 2021 run produced IR consumed by ANECCompile) also says 2; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; parameter types constrained by the recovered C declaration at freedomtan_espresso_dump_ir: github.com/freedomtan/coreml_to_ane_hwx/coreml_util.h:13 C function declaration (historical caller coreml_util.m:23-29 passes &foo; the retained 2021 run produced IR consumed by ANECCompile).
@@ -4506,14 +4535,15 @@ func EspressoDumpIr(a0 uintptr, out **byte) (uintptr, error) {
 	return tryEspressoDumpIr(a0, out)
 }
 
-var _espressoEnableAutoinitialize func(a0 uintptr) uintptr
+var _espressoEnableAutoinitializeSymbol uintptr
 var _espressoEnableAutoinitializeErr error
 
 func tryEspressoEnableAutoinitialize(a0 uintptr) (uintptr, error) {
-	if _espressoEnableAutoinitialize == nil {
+	if _espressoEnableAutoinitializeSymbol == 0 {
 		return 0, symbolCallError("espresso_enable_autoinitialize", "", _espressoEnableAutoinitializeErr)
 	}
-	return _espressoEnableAutoinitialize(a0), nil
+	_r1 := appleffi.Call1(_espressoEnableAutoinitializeSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoEnableAutoinitialize signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4521,14 +4551,15 @@ func EspressoEnableAutoinitialize(a0 uintptr) (uintptr, error) {
 	return tryEspressoEnableAutoinitialize(a0)
 }
 
-var _espressoEnableTestVectorMode func(a0 uintptr, a1 uintptr) uintptr
+var _espressoEnableTestVectorModeSymbol uintptr
 var _espressoEnableTestVectorModeErr error
 
 func tryEspressoEnableTestVectorMode(a0 uintptr, a1 uintptr) (uintptr, error) {
-	if _espressoEnableTestVectorMode == nil {
+	if _espressoEnableTestVectorModeSymbol == 0 {
 		return 0, symbolCallError("espresso_enable_test_vector_mode", "", _espressoEnableTestVectorModeErr)
 	}
-	return _espressoEnableTestVectorMode(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoEnableTestVectorModeSymbol, a0, a1)
+	return _r1, nil
 }
 
 // EspressoEnableTestVectorMode signature constrained, not determined, by 1 of 1 compiled call sites in CoreML, with no reading of the shim prologue to corroborate them; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4536,14 +4567,15 @@ func EspressoEnableTestVectorMode(a0 uintptr, a1 uintptr) (uintptr, error) {
 	return tryEspressoEnableTestVectorMode(a0, a1)
 }
 
-var _espressoGenerateTrainingProgram func(a0 uintptr, a1 uintptr) uintptr
+var _espressoGenerateTrainingProgramSymbol uintptr
 var _espressoGenerateTrainingProgramErr error
 
 func tryEspressoGenerateTrainingProgram(a0 uintptr, a1 uintptr) (uintptr, error) {
-	if _espressoGenerateTrainingProgram == nil {
+	if _espressoGenerateTrainingProgramSymbol == 0 {
 		return 0, symbolCallError("espresso_generate_training_program", "", _espressoGenerateTrainingProgramErr)
 	}
-	return _espressoGenerateTrainingProgram(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoGenerateTrainingProgramSymbol, a0, a1)
+	return _r1, nil
 }
 
 // EspressoGenerateTrainingProgram signature derived from the shim prologue and 1 of 1 compiled call sites in CoreML independently say 2; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4596,14 +4628,15 @@ func EspressoGetMetadataForKey(a0 EspressoNetworkCStruct, a1 uintptr, a2 uintptr
 	return tryEspressoGetMetadataForKey(a0, a1, a2, a3)
 }
 
-var _espressoGetStatusString func(a0 uintptr) uintptr
+var _espressoGetStatusStringSymbol uintptr
 var _espressoGetStatusStringErr error
 
 func tryEspressoGetStatusString(a0 uintptr) (uintptr, error) {
-	if _espressoGetStatusString == nil {
+	if _espressoGetStatusStringSymbol == 0 {
 		return 0, symbolCallError("espresso_get_status_string", "", _espressoGetStatusStringErr)
 	}
-	return _espressoGetStatusString(a0), nil
+	_r1 := appleffi.Call1(_espressoGetStatusStringSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoGetStatusString signature constrained, not determined, by 12 of 12 compiled call sites in AppleCVA, CVNLP, Vision, with no reading of the shim prologue to corroborate them; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4611,14 +4644,15 @@ func EspressoGetStatusString(a0 uintptr) (uintptr, error) {
 	return tryEspressoGetStatusString(a0)
 }
 
-var _espressoGetVersionString func() *byte
+var _espressoGetVersionStringSymbol uintptr
 var _espressoGetVersionStringErr error
 
 func tryEspressoGetVersionString() (*byte, error) {
-	if _espressoGetVersionString == nil {
+	if _espressoGetVersionStringSymbol == 0 {
 		return nil, symbolCallError("espresso_get_version_string", "", _espressoGetVersionStringErr)
 	}
-	return _espressoGetVersionString(), nil
+	_r1 := appleffi.Call0(_espressoGetVersionStringSymbol)
+	return *(*(*byte))(unsafe.Pointer(&_r1)), nil
 }
 
 // EspressoGetVersionString signature evidence: hand-written assertion from published Espresso C API descriptions; no accepted code oracle currently determines its zero-argument arity.
@@ -4626,14 +4660,15 @@ func EspressoGetVersionString() (*byte, error) {
 	return tryEspressoGetVersionString()
 }
 
-var _espressoGPUPreferIntegrated func(a0 uintptr) uintptr
+var _espressoGPUPreferIntegratedSymbol uintptr
 var _espressoGPUPreferIntegratedErr error
 
 func tryEspressoGPUPreferIntegrated(a0 uintptr) (uintptr, error) {
-	if _espressoGPUPreferIntegrated == nil {
+	if _espressoGPUPreferIntegratedSymbol == 0 {
 		return 0, symbolCallError("espresso_gpu_prefer_integrated", "", _espressoGPUPreferIntegratedErr)
 	}
-	return _espressoGPUPreferIntegrated(a0), nil
+	_r1 := appleffi.Call1(_espressoGPUPreferIntegratedSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoGPUPreferIntegrated signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4656,14 +4691,15 @@ func EspressoIsAneArchGreaterThanOrEqual(a0 *byte, a1 uintptr) (uintptr, error) 
 	return tryEspressoIsAneArchGreaterThanOrEqual(a0, a1)
 }
 
-var _espressoNetworkBindBuffer func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr) int32
+var _espressoNetworkBindBufferSymbol uintptr
 var _espressoNetworkBindBufferErr error
 
 func tryEspressoNetworkBindBuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr) (int32, error) {
-	if _espressoNetworkBindBuffer == nil {
+	if _espressoNetworkBindBufferSymbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_buffer", "", _espressoNetworkBindBufferErr)
 	}
-	return _espressoNetworkBindBuffer(a0, a1, a2, a3, a4, a5, a6), nil
+	_r1 := appleffi.Call7(_espressoNetworkBindBufferSymbol, a0, a1, a2, a3, a4, a5, a6)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindBuffer signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated) says 7; 96 of 163 compiled call sites in AVConference, AXMediaUtilities, AppleCVA and 13 more say 1; the larger is taken, since a surplus argument register is ignored and a missing one is read as whatever it held; caller by-address claim at argument 3 withdrawn: only 4 of 67 covering call sites support it and no independent declaration confirms it; the recovered C declaration at ane_bridge_espresso_conflicts: github.com/electricapp/ane-bridge-rs/c/include/espresso.h:123 C function declaration says 3 and disagrees; the existing measured or corroborated arity is retained; return type constrained as int32 by the recovered C declaration at ane_bridge_espresso_conflicts: github.com/electricapp/ane-bridge-rs/c/include/espresso.h:123 function result, replacing the family fallback uintptr.
@@ -4671,14 +4707,15 @@ func EspressoNetworkBindBuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a
 	return tryEspressoNetworkBindBuffer(a0, a1, a2, a3, a4, a5, a6)
 }
 
-var _espressoNetworkBindCvpixelbuffer func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) int32
+var _espressoNetworkBindCvpixelbufferSymbol uintptr
 var _espressoNetworkBindCvpixelbufferErr error
 
 func tryEspressoNetworkBindCvpixelbuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) (int32, error) {
-	if _espressoNetworkBindCvpixelbuffer == nil {
+	if _espressoNetworkBindCvpixelbufferSymbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_cvpixelbuffer", "", _espressoNetworkBindCvpixelbufferErr)
 	}
-	return _espressoNetworkBindCvpixelbuffer(a0, a1, a2, a3, a4), nil
+	_r1 := appleffi.Call5(_espressoNetworkBindCvpixelbufferSymbol, a0, a1, a2, a3, a4)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindCvpixelbuffer signature constrained, not determined, by 3 of 4 compiled call sites in CVNLP, CoreML, Vision, with no reading of the shim prologue to corroborate them; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_cvpixelbuffer#entry+0xc0 reaching the normal return at espresso_network_bind_cvpixelbuffer#entry+0xdc, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:166 function result.
@@ -4686,14 +4723,15 @@ func EspressoNetworkBindCvpixelbuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uin
 	return tryEspressoNetworkBindCvpixelbuffer(a0, a1, a2, a3, a4)
 }
 
-var _espressoNetworkBindDirectCvpixelbuffer func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) int32
+var _espressoNetworkBindDirectCvpixelbufferSymbol uintptr
 var _espressoNetworkBindDirectCvpixelbufferErr error
 
 func tryEspressoNetworkBindDirectCvpixelbuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) (int32, error) {
-	if _espressoNetworkBindDirectCvpixelbuffer == nil {
+	if _espressoNetworkBindDirectCvpixelbufferSymbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_direct_cvpixelbuffer", "", _espressoNetworkBindDirectCvpixelbufferErr)
 	}
-	return _espressoNetworkBindDirectCvpixelbuffer(a0, a1, a2, a3), nil
+	_r1 := appleffi.Call4(_espressoNetworkBindDirectCvpixelbufferSymbol, a0, a1, a2, a3)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindDirectCvpixelbuffer signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_direct_cvpixelbuffer#entry+0xa8 reaching the normal return at espresso_network_bind_direct_cvpixelbuffer#entry+0xc8, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:169 function result.
@@ -4701,14 +4739,15 @@ func EspressoNetworkBindDirectCvpixelbuffer(a0 uintptr, a1 uintptr, a2 uintptr, 
 	return tryEspressoNetworkBindDirectCvpixelbuffer(a0, a1, a2, a3)
 }
 
-var _espressoNetworkBindInputCvpixelbuffer func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr) int32
+var _espressoNetworkBindInputCvpixelbufferSymbol uintptr
 var _espressoNetworkBindInputCvpixelbufferErr error
 
 func tryEspressoNetworkBindInputCvpixelbuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr) (int32, error) {
-	if _espressoNetworkBindInputCvpixelbuffer == nil {
+	if _espressoNetworkBindInputCvpixelbufferSymbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_input_cvpixelbuffer", "", _espressoNetworkBindInputCvpixelbufferErr)
 	}
-	return _espressoNetworkBindInputCvpixelbuffer(a0, a1, a2, a3, a4, a5, a6), nil
+	_r1 := appleffi.Call7(_espressoNetworkBindInputCvpixelbufferSymbol, a0, a1, a2, a3, a4, a5, a6)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindInputCvpixelbuffer signature constrained, not determined, by the shim prologue and 2 of 4 compiled call sites in Vision independently say 7; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_input_cvpixelbuffer#entry+0xd8 reaching the normal return at espresso_network_bind_input_cvpixelbuffer#entry+0x104, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:171 function result.
@@ -4716,14 +4755,15 @@ func EspressoNetworkBindInputCvpixelbuffer(a0 uintptr, a1 uintptr, a2 uintptr, a
 	return tryEspressoNetworkBindInputCvpixelbuffer(a0, a1, a2, a3, a4, a5, a6)
 }
 
-var _espressoNetworkBindInputMetaltexture func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr) int32
+var _espressoNetworkBindInputMetaltextureSymbol uintptr
 var _espressoNetworkBindInputMetaltextureErr error
 
 func tryEspressoNetworkBindInputMetaltexture(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr) (int32, error) {
-	if _espressoNetworkBindInputMetaltexture == nil {
+	if _espressoNetworkBindInputMetaltextureSymbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_input_metaltexture", "", _espressoNetworkBindInputMetaltextureErr)
 	}
-	return _espressoNetworkBindInputMetaltexture(a0, a1, a2, a3, a4, a5, a6), nil
+	_r1 := appleffi.Call7(_espressoNetworkBindInputMetaltextureSymbol, a0, a1, a2, a3, a4, a5, a6)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindInputMetaltexture signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_input_metaltexture#entry+0xe0 reaching the normal return at espresso_network_bind_input_metaltexture#entry+0x114, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:173 function result.
@@ -4731,14 +4771,15 @@ func EspressoNetworkBindInputMetaltexture(a0 uintptr, a1 uintptr, a2 uintptr, a3
 	return tryEspressoNetworkBindInputMetaltexture(a0, a1, a2, a3, a4, a5, a6)
 }
 
-var _espressoNetworkBindInputVimagebufferArgb8 func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, out *uintptr, a5 uintptr) int32
+var _espressoNetworkBindInputVimagebufferArgb8Symbol uintptr
 var _espressoNetworkBindInputVimagebufferArgb8Err error
 
 func tryEspressoNetworkBindInputVimagebufferArgb8(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, out *uintptr, a5 uintptr) (int32, error) {
-	if _espressoNetworkBindInputVimagebufferArgb8 == nil {
+	if _espressoNetworkBindInputVimagebufferArgb8Symbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_input_vimagebuffer_argb8", "", _espressoNetworkBindInputVimagebufferArgb8Err)
 	}
-	return _espressoNetworkBindInputVimagebufferArgb8(a0, a1, a2, a3, out, a5), nil
+	_r1 := appleffi.Call6(_espressoNetworkBindInputVimagebufferArgb8Symbol, a0, a1, a2, a3, uintptr(unsafe.Pointer(out)), a5)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindInputVimagebufferArgb8 signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated) says 6; 1 of 1 compiled call sites in CVNLP say 5; the larger is taken, since a surplus argument register is ignored and a missing one is read as whatever it held; argument 4 receives the address of a caller stack slot in 1 of 1 call sites; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_input_vimagebuffer_argb8#entry+0xc0 reaching the normal return at espresso_network_bind_input_vimagebuffer_argb8#entry+0xe4, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:175 function result.
@@ -4746,14 +4787,15 @@ func EspressoNetworkBindInputVimagebufferArgb8(a0 uintptr, a1 uintptr, a2 uintpt
 	return tryEspressoNetworkBindInputVimagebufferArgb8(a0, a1, a2, a3, out, a5)
 }
 
-var _espressoNetworkBindInputVimagebufferBgra8 func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr) int32
+var _espressoNetworkBindInputVimagebufferBgra8Symbol uintptr
 var _espressoNetworkBindInputVimagebufferBgra8Err error
 
 func tryEspressoNetworkBindInputVimagebufferBgra8(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr) (int32, error) {
-	if _espressoNetworkBindInputVimagebufferBgra8 == nil {
+	if _espressoNetworkBindInputVimagebufferBgra8Symbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_input_vimagebuffer_bgra8", "", _espressoNetworkBindInputVimagebufferBgra8Err)
 	}
-	return _espressoNetworkBindInputVimagebufferBgra8(a0, a1, a2, a3, a4, a5), nil
+	_r1 := appleffi.Call6(_espressoNetworkBindInputVimagebufferBgra8Symbol, a0, a1, a2, a3, a4, a5)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindInputVimagebufferBgra8 signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated) says 6; 7 of 12 compiled call sites in AXMediaUtilities, CVNLP, CoreML and 1 more say 1; the larger is taken, since a surplus argument register is ignored and a missing one is read as whatever it held; conflicting caller by-address positions withheld; a derived out-parameter is not substituted; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_input_vimagebuffer_bgra8#entry+0xc4 reaching the normal return at espresso_network_bind_input_vimagebuffer_bgra8#entry+0xe8, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:177 function result.
@@ -4761,14 +4803,15 @@ func EspressoNetworkBindInputVimagebufferBgra8(a0 uintptr, a1 uintptr, a2 uintpt
 	return tryEspressoNetworkBindInputVimagebufferBgra8(a0, a1, a2, a3, a4, a5)
 }
 
-var _espressoNetworkBindInputVimagebufferPlanar8 func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, out *uintptr, a5 uintptr) int32
+var _espressoNetworkBindInputVimagebufferPlanar8Symbol uintptr
 var _espressoNetworkBindInputVimagebufferPlanar8Err error
 
 func tryEspressoNetworkBindInputVimagebufferPlanar8(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, out *uintptr, a5 uintptr) (int32, error) {
-	if _espressoNetworkBindInputVimagebufferPlanar8 == nil {
+	if _espressoNetworkBindInputVimagebufferPlanar8Symbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_input_vimagebuffer_planar8", "", _espressoNetworkBindInputVimagebufferPlanar8Err)
 	}
-	return _espressoNetworkBindInputVimagebufferPlanar8(a0, a1, a2, a3, out, a5), nil
+	_r1 := appleffi.Call6(_espressoNetworkBindInputVimagebufferPlanar8Symbol, a0, a1, a2, a3, uintptr(unsafe.Pointer(out)), a5)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindInputVimagebufferPlanar8 signature constrained, not determined, by the shim prologue and 2 of 4 compiled call sites in CVNLP, CoreML, Vision independently say 6; argument 4 receives the address of a caller stack slot in 3 of 3 call sites; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_input_vimagebuffer_planar8#entry+0xe8 reaching the normal return at espresso_network_bind_input_vimagebuffer_planar8#entry+0x10c, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:179 function result.
@@ -4776,14 +4819,15 @@ func EspressoNetworkBindInputVimagebufferPlanar8(a0 uintptr, a1 uintptr, a2 uint
 	return tryEspressoNetworkBindInputVimagebufferPlanar8(a0, a1, a2, a3, out, a5)
 }
 
-var _espressoNetworkBindInputVimagebufferRgba8 func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, out *uintptr, a5 uintptr) int32
+var _espressoNetworkBindInputVimagebufferRgba8Symbol uintptr
 var _espressoNetworkBindInputVimagebufferRgba8Err error
 
 func tryEspressoNetworkBindInputVimagebufferRgba8(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, out *uintptr, a5 uintptr) (int32, error) {
-	if _espressoNetworkBindInputVimagebufferRgba8 == nil {
+	if _espressoNetworkBindInputVimagebufferRgba8Symbol == 0 {
 		return 0, symbolCallError("espresso_network_bind_input_vimagebuffer_rgba8", "", _espressoNetworkBindInputVimagebufferRgba8Err)
 	}
-	return _espressoNetworkBindInputVimagebufferRgba8(a0, a1, a2, a3, out, a5), nil
+	_r1 := appleffi.Call6(_espressoNetworkBindInputVimagebufferRgba8Symbol, a0, a1, a2, a3, uintptr(unsafe.Pointer(out)), a5)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkBindInputVimagebufferRgba8 signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated) says 6; 1 of 2 compiled call sites in CVNLP say 5; the larger is taken, since a surplus argument register is ignored and a missing one is read as whatever it held; argument 4 receives the address of a caller stack slot in 1 of 1 call sites; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_bind_input_vimagebuffer_rgba8#entry+0xc4 reaching the normal return at espresso_network_bind_input_vimagebuffer_rgba8#entry+0xe8, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:181 function result.
@@ -4791,14 +4835,15 @@ func EspressoNetworkBindInputVimagebufferRgba8(a0 uintptr, a1 uintptr, a2 uintpt
 	return tryEspressoNetworkBindInputVimagebufferRgba8(a0, a1, a2, a3, out, a5)
 }
 
-var _espressoNetworkChangeBlobShape func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr, a7 uintptr) uintptr
+var _espressoNetworkChangeBlobShapeSymbol uintptr
 var _espressoNetworkChangeBlobShapeErr error
 
 func tryEspressoNetworkChangeBlobShape(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr, a7 uintptr) (uintptr, error) {
-	if _espressoNetworkChangeBlobShape == nil {
+	if _espressoNetworkChangeBlobShapeSymbol == 0 {
 		return 0, symbolCallError("espresso_network_change_blob_shape", "", _espressoNetworkChangeBlobShapeErr)
 	}
-	return _espressoNetworkChangeBlobShape(a0, a1, a2, a3, a4, a5, a6, a7), nil
+	_r1 := appleffi.Call8(_espressoNetworkChangeBlobShapeSymbol, a0, a1, a2, a3, a4, a5, a6, a7)
+	return _r1, nil
 }
 
 // EspressoNetworkChangeBlobShape signature derived from the shim prologue and 1 of 1 compiled call sites in TextRecognition independently say 8; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4866,14 +4911,15 @@ func EspressoNetworkDumpTestVector(a0 EspressoNetworkCStruct, a1 uintptr) (int32
 	return tryEspressoNetworkDumpTestVector(a0, a1)
 }
 
-var _espressoNetworkGetVersion func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) uintptr
+var _espressoNetworkGetVersionSymbol uintptr
 var _espressoNetworkGetVersionErr error
 
 func tryEspressoNetworkGetVersion(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) (uintptr, error) {
-	if _espressoNetworkGetVersion == nil {
+	if _espressoNetworkGetVersionSymbol == 0 {
 		return 0, symbolCallError("espresso_network_get_version", "", _espressoNetworkGetVersionErr)
 	}
-	return _espressoNetworkGetVersion(a0, a1, a2, a3), nil
+	_r1 := appleffi.Call4(_espressoNetworkGetVersionSymbol, a0, a1, a2, a3)
+	return _r1, nil
 }
 
 // EspressoNetworkGetVersion signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; machine code returns a negative W-register status from espresso_network_get_version#entry+0x10c at espresso_network_get_version#entry+0x178, conflicting with recovered result byte * at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:153 function result.
@@ -4896,14 +4942,15 @@ func EspressoNetworkQueryBlobDimensions(a0 uintptr, a1 uintptr, a2 uintptr, out 
 	return tryEspressoNetworkQueryBlobDimensions(a0, a1, a2, out)
 }
 
-var _espressoNetworkQueryBlobShape func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) int32
+var _espressoNetworkQueryBlobShapeSymbol uintptr
 var _espressoNetworkQueryBlobShapeErr error
 
 func tryEspressoNetworkQueryBlobShape(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) (int32, error) {
-	if _espressoNetworkQueryBlobShape == nil {
+	if _espressoNetworkQueryBlobShapeSymbol == 0 {
 		return 0, symbolCallError("espresso_network_query_blob_shape", "", _espressoNetworkQueryBlobShapeErr)
 	}
-	return _espressoNetworkQueryBlobShape(a0, a1, a2, a3, a4), nil
+	_r1 := appleffi.Call5(_espressoNetworkQueryBlobShapeSymbol, a0, a1, a2, a3, a4)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkQueryBlobShape signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated) says 5; 6 of 10 compiled call sites in CVNLP, CoreML, Montreal say 1; the larger is taken, since a surplus argument register is ignored and a missing one is read as whatever it held; conflicting caller by-address positions withheld; a derived out-parameter is not substituted; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_query_blob_shape#entry+0xb4 reaching the normal return at espresso_network_query_blob_shape#entry+0xd8, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:149 function result.
@@ -4971,14 +5018,15 @@ func EspressoNetworkSyncCopyGlobal(a0 EspressoNetworkCStruct, a1 uintptr, a2 uin
 	return tryEspressoNetworkSyncCopyGlobal(a0, a1, a2)
 }
 
-var _espressoNetworkTemporalStateReset func(a0 uintptr, a1 uintptr, a2 uintptr) uintptr
+var _espressoNetworkTemporalStateResetSymbol uintptr
 var _espressoNetworkTemporalStateResetErr error
 
 func tryEspressoNetworkTemporalStateReset(a0 uintptr, a1 uintptr, a2 uintptr) (uintptr, error) {
-	if _espressoNetworkTemporalStateReset == nil {
+	if _espressoNetworkTemporalStateResetSymbol == 0 {
 		return 0, symbolCallError("espresso_network_temporal_state_reset", "", _espressoNetworkTemporalStateResetErr)
 	}
-	return _espressoNetworkTemporalStateReset(a0, a1, a2), nil
+	_r1 := appleffi.Call3(_espressoNetworkTemporalStateResetSymbol, a0, a1, a2)
+	return _r1, nil
 }
 
 // EspressoNetworkTemporalStateReset signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -4986,14 +5034,15 @@ func EspressoNetworkTemporalStateReset(a0 uintptr, a1 uintptr, a2 uintptr) (uint
 	return tryEspressoNetworkTemporalStateReset(a0, a1, a2)
 }
 
-var _espressoNetworkUnbindBuffer func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) int32
+var _espressoNetworkUnbindBufferSymbol uintptr
 var _espressoNetworkUnbindBufferErr error
 
 func tryEspressoNetworkUnbindBuffer(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr) (int32, error) {
-	if _espressoNetworkUnbindBuffer == nil {
+	if _espressoNetworkUnbindBufferSymbol == 0 {
 		return 0, symbolCallError("espresso_network_unbind_buffer", "", _espressoNetworkUnbindBufferErr)
 	}
-	return _espressoNetworkUnbindBuffer(a0, a1, a2, a3), nil
+	_r1 := appleffi.Call4(_espressoNetworkUnbindBufferSymbol, a0, a1, a2, a3)
+	return int32(_r1), nil
 }
 
 // EspressoNetworkUnbindBuffer signature constrained, not determined, by the shim prologue and 1 of 1 compiled call sites in CoreML independently say 4; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_network_unbind_buffer#entry+0xa8 reaching the normal return at espresso_network_unbind_buffer#entry+0xc8, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:127 function result.
@@ -5016,14 +5065,15 @@ func EspressoPlanAddNetwork(a0 uintptr, a1 *byte, a2 uint64, out *EspressoNetwor
 	return tryEspressoPlanAddNetwork(a0, a1, a2, out)
 }
 
-var _espressoPlanAutoProfile func(a0 uintptr) uintptr
+var _espressoPlanAutoProfileSymbol uintptr
 var _espressoPlanAutoProfileErr error
 
 func tryEspressoPlanAutoProfile(a0 uintptr) (uintptr, error) {
-	if _espressoPlanAutoProfile == nil {
+	if _espressoPlanAutoProfileSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_auto_profile", "", _espressoPlanAutoProfileErr)
 	}
-	return _espressoPlanAutoProfile(a0), nil
+	_r1 := appleffi.Call1(_espressoPlanAutoProfileSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoPlanAutoProfile signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5061,14 +5111,15 @@ func EspressoPlanBuildClean(a0 uintptr) (int32, error) {
 	return tryEspressoPlanBuildClean(a0)
 }
 
-var _espressoPlanBuildWithOptions func(a0 uintptr, a1 uintptr, a2 uintptr) int32
+var _espressoPlanBuildWithOptionsSymbol uintptr
 var _espressoPlanBuildWithOptionsErr error
 
 func tryEspressoPlanBuildWithOptions(a0 uintptr, a1 uintptr, a2 uintptr) (int32, error) {
-	if _espressoPlanBuildWithOptions == nil {
+	if _espressoPlanBuildWithOptionsSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_build_with_options", "", _espressoPlanBuildWithOptionsErr)
 	}
-	return _espressoPlanBuildWithOptions(a0, a1, a2), nil
+	_r1 := appleffi.Call3(_espressoPlanBuildWithOptionsSymbol, a0, a1, a2)
+	return int32(_r1), nil
 }
 
 // EspressoPlanBuildWithOptions signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_plan_build_with_options#entry+0x118 reaching the normal return at espresso_plan_build_with_options#entry+0x140, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:83 function result.
@@ -5076,14 +5127,15 @@ func EspressoPlanBuildWithOptions(a0 uintptr, a1 uintptr, a2 uintptr) (int32, er
 	return tryEspressoPlanBuildWithOptions(a0, a1, a2)
 }
 
-var _espressoPlanCanUseSubmit func(a0 uintptr) int32
+var _espressoPlanCanUseSubmitSymbol uintptr
 var _espressoPlanCanUseSubmitErr error
 
 func tryEspressoPlanCanUseSubmit(a0 uintptr) (int32, error) {
-	if _espressoPlanCanUseSubmit == nil {
+	if _espressoPlanCanUseSubmitSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_can_use_submit", "", _espressoPlanCanUseSubmitErr)
 	}
-	return _espressoPlanCanUseSubmit(a0), nil
+	_r1 := appleffi.Call1(_espressoPlanCanUseSubmitSymbol, a0)
+	return int32(_r1), nil
 }
 
 // EspressoPlanCanUseSubmit signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_plan_can_use_submit#entry+0x94 reaching the normal return at espresso_plan_can_use_submit#entry+0xa8, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:78 function result.
@@ -5122,14 +5174,15 @@ func EspressoPlanExecuteSync(plan EspressoPlanRef) (int32, error) {
 	return tryEspressoPlanExecuteSync(plan)
 }
 
-var _espressoPlanFinishProfiling func(a0 uintptr) uintptr
+var _espressoPlanFinishProfilingSymbol uintptr
 var _espressoPlanFinishProfilingErr error
 
 func tryEspressoPlanFinishProfiling(a0 uintptr) (uintptr, error) {
-	if _espressoPlanFinishProfiling == nil {
+	if _espressoPlanFinishProfilingSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_finish_profiling", "", _espressoPlanFinishProfilingErr)
 	}
-	return _espressoPlanFinishProfiling(a0), nil
+	_r1 := appleffi.Call1(_espressoPlanFinishProfilingSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoPlanFinishProfiling signature derived from the shim prologue and 1 of 1 compiled call sites in EmbeddedAcousticRecognition independently say 1; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5152,14 +5205,15 @@ func EspressoPlanGetErrorInfo(a0 uintptr) (EspressoErrorInfo, error) {
 	return tryEspressoPlanGetErrorInfo(a0)
 }
 
-var _espressoPlanGetPhase func(a0 uintptr) uintptr
+var _espressoPlanGetPhaseSymbol uintptr
 var _espressoPlanGetPhaseErr error
 
 func tryEspressoPlanGetPhase(a0 uintptr) (uintptr, error) {
-	if _espressoPlanGetPhase == nil {
+	if _espressoPlanGetPhaseSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_get_phase", "", _espressoPlanGetPhaseErr)
 	}
-	return _espressoPlanGetPhase(a0), nil
+	_r1 := appleffi.Call1(_espressoPlanGetPhaseSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoPlanGetPhase signature constrained, not determined, by 6 of 6 compiled call sites in CoreML, EmbeddedAcousticRecognition, TextRecognition and 1 more, with no reading of the shim prologue to corroborate them; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5167,14 +5221,15 @@ func EspressoPlanGetPhase(a0 uintptr) (uintptr, error) {
 	return tryEspressoPlanGetPhase(a0)
 }
 
-var _espressoPlanSetExecutionQueue func(a0 uintptr, a1 uintptr) int32
+var _espressoPlanSetExecutionQueueSymbol uintptr
 var _espressoPlanSetExecutionQueueErr error
 
 func tryEspressoPlanSetExecutionQueue(a0 uintptr, a1 uintptr) (int32, error) {
-	if _espressoPlanSetExecutionQueue == nil {
+	if _espressoPlanSetExecutionQueueSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_set_execution_queue", "", _espressoPlanSetExecutionQueueErr)
 	}
-	return _espressoPlanSetExecutionQueue(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoPlanSetExecutionQueueSymbol, a0, a1)
+	return int32(_r1), nil
 }
 
 // EspressoPlanSetExecutionQueue signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_plan_set_execution_queue#entry+0x104 reaching the normal return at espresso_plan_set_execution_queue#entry+0x12c, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:80 function result.
@@ -5197,14 +5252,15 @@ func EspressoPlanSetPriority(a0 uintptr, a1 int32) (int32, error) {
 	return tryEspressoPlanSetPriority(a0, a1)
 }
 
-var _espressoPlanShareIntermediateBuffer func(a0 uintptr, a1 uintptr) uintptr
+var _espressoPlanShareIntermediateBufferSymbol uintptr
 var _espressoPlanShareIntermediateBufferErr error
 
 func tryEspressoPlanShareIntermediateBuffer(a0 uintptr, a1 uintptr) (uintptr, error) {
-	if _espressoPlanShareIntermediateBuffer == nil {
+	if _espressoPlanShareIntermediateBufferSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_share_intermediate_buffer", "", _espressoPlanShareIntermediateBufferErr)
 	}
-	return _espressoPlanShareIntermediateBuffer(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoPlanShareIntermediateBufferSymbol, a0, a1)
+	return _r1, nil
 }
 
 // EspressoPlanShareIntermediateBuffer signature derived from the shim prologue and 1 of 1 compiled call sites in CVNLP independently say 2; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; machine code returns a negative W-register status from espresso_plan_share_intermediate_buffer#entry+0x2c at espresso_plan_share_intermediate_buffer#entry+0x17c, conflicting with recovered result void at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:93 function result.
@@ -5228,14 +5284,15 @@ func EspressoPlanStartProfiling(a0 uintptr) error {
 	return tryEspressoPlanStartProfiling(a0)
 }
 
-var _espressoPlanStartProfilingWithOptions func(a0 uintptr, a1 uintptr) uintptr
+var _espressoPlanStartProfilingWithOptionsSymbol uintptr
 var _espressoPlanStartProfilingWithOptionsErr error
 
 func tryEspressoPlanStartProfilingWithOptions(a0 uintptr, a1 uintptr) (uintptr, error) {
-	if _espressoPlanStartProfilingWithOptions == nil {
+	if _espressoPlanStartProfilingWithOptionsSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_start_profiling_with_options", "", _espressoPlanStartProfilingWithOptionsErr)
 	}
-	return _espressoPlanStartProfilingWithOptions(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoPlanStartProfilingWithOptionsSymbol, a0, a1)
+	return _r1, nil
 }
 
 // EspressoPlanStartProfilingWithOptions signature constrained, not determined, by 1 of 1 compiled call sites in EmbeddedAcousticRecognition, with no reading of the shim prologue to corroborate them; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5243,14 +5300,15 @@ func EspressoPlanStartProfilingWithOptions(a0 uintptr, a1 uintptr) (uintptr, err
 	return tryEspressoPlanStartProfilingWithOptions(a0, a1)
 }
 
-var _espressoPlanStaticProfilingInfo func(a0 uintptr) uintptr
+var _espressoPlanStaticProfilingInfoSymbol uintptr
 var _espressoPlanStaticProfilingInfoErr error
 
 func tryEspressoPlanStaticProfilingInfo(a0 uintptr) (uintptr, error) {
-	if _espressoPlanStaticProfilingInfo == nil {
+	if _espressoPlanStaticProfilingInfoSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_static_profiling_info", "", _espressoPlanStaticProfilingInfoErr)
 	}
-	return _espressoPlanStaticProfilingInfo(a0), nil
+	_r1 := appleffi.Call1(_espressoPlanStaticProfilingInfoSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoPlanStaticProfilingInfo signature derived from the shim prologue and 1 of 1 compiled call sites in CoreML independently say 1; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5273,14 +5331,15 @@ func EspressoPlanSubmit(a0 uintptr, a1 uintptr, a2 uintptr) (uintptr, error) {
 	return tryEspressoPlanSubmit(a0, a1, a2)
 }
 
-var _espressoPlanSubmitCamera func(a0 uintptr, a1 uintptr) uintptr
+var _espressoPlanSubmitCameraSymbol uintptr
 var _espressoPlanSubmitCameraErr error
 
 func tryEspressoPlanSubmitCamera(a0 uintptr, a1 uintptr) (uintptr, error) {
-	if _espressoPlanSubmitCamera == nil {
+	if _espressoPlanSubmitCameraSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_submit_camera", "", _espressoPlanSubmitCameraErr)
 	}
-	return _espressoPlanSubmitCamera(a0, a1), nil
+	_r1 := appleffi.Call2(_espressoPlanSubmitCameraSymbol, a0, a1)
+	return _r1, nil
 }
 
 // EspressoPlanSubmitCamera signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5303,14 +5362,15 @@ func EspressoPlanSubmitSetMultipleBuffering(a0 uintptr, a1 uint64) (int32, error
 	return tryEspressoPlanSubmitSetMultipleBuffering(a0, a1)
 }
 
-var _espressoPlanSubmitWithArgs func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) int32
+var _espressoPlanSubmitWithArgsSymbol uintptr
 var _espressoPlanSubmitWithArgsErr error
 
 func tryEspressoPlanSubmitWithArgs(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) (int32, error) {
-	if _espressoPlanSubmitWithArgs == nil {
+	if _espressoPlanSubmitWithArgsSymbol == 0 {
 		return 0, symbolCallError("espresso_plan_submit_with_args", "", _espressoPlanSubmitWithArgsErr)
 	}
-	return _espressoPlanSubmitWithArgs(a0, a1, a2, a3, a4), nil
+	_r1 := appleffi.Call5(_espressoPlanSubmitWithArgsSymbol, a0, a1, a2, a3, a4)
+	return int32(_r1), nil
 }
 
 // EspressoPlanSubmitWithArgs signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results; return type int32 constrained by a negative W-register status written at espresso_plan_submit_with_args#entry+0xf0 reaching the normal return at espresso_plan_submit_with_args#entry+0x124, corroborated by the independent C declaration at github.com/electricapp/ane-bridge-rs/c/include/espresso.h:88 function result.
@@ -5318,14 +5378,15 @@ func EspressoPlanSubmitWithArgs(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, 
 	return tryEspressoPlanSubmitWithArgs(a0, a1, a2, a3, a4)
 }
 
-var _espressoPlanWipeTempoary func(a0 uintptr) uintptr
+var _espressoPlanWipeTempoarySymbol uintptr
 var _espressoPlanWipeTempoaryErr error
 
 func tryEspressoPlanWipeTempoary(a0 uintptr) (uintptr, error) {
-	if _espressoPlanWipeTempoary == nil {
+	if _espressoPlanWipeTempoarySymbol == 0 {
 		return 0, symbolCallError("espresso_plan_wipe_tempoary", "", _espressoPlanWipeTempoaryErr)
 	}
-	return _espressoPlanWipeTempoary(a0), nil
+	_r1 := appleffi.Call1(_espressoPlanWipeTempoarySymbol, a0)
+	return _r1, nil
 }
 
 // EspressoPlanWipeTempoary signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5363,14 +5424,15 @@ func EspressoSetCompilationPlatform(a0 uint32, a1 uint32) (uintptr, error) {
 	return tryEspressoSetCompilationPlatform(a0, a1)
 }
 
-var _espressoSetMilConstValues func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr) uintptr
+var _espressoSetMilConstValuesSymbol uintptr
 var _espressoSetMilConstValuesErr error
 
 func tryEspressoSetMilConstValues(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr) (uintptr, error) {
-	if _espressoSetMilConstValues == nil {
+	if _espressoSetMilConstValuesSymbol == 0 {
 		return 0, symbolCallError("espresso_set_mil_const_values", "", _espressoSetMilConstValuesErr)
 	}
-	return _espressoSetMilConstValues(a0, a1, a2, a3, a4, a5), nil
+	_r1 := appleffi.Call6(_espressoSetMilConstValuesSymbol, a0, a1, a2, a3, a4, a5)
+	return _r1, nil
 }
 
 // EspressoSetMilConstValues signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5378,14 +5440,15 @@ func EspressoSetMilConstValues(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a
 	return tryEspressoSetMilConstValues(a0, a1, a2, a3, a4, a5)
 }
 
-var _espressoTmpEnableMontreal func(a0 uintptr) uintptr
+var _espressoTmpEnableMontrealSymbol uintptr
 var _espressoTmpEnableMontrealErr error
 
 func tryEspressoTmpEnableMontreal(a0 uintptr) (uintptr, error) {
-	if _espressoTmpEnableMontreal == nil {
+	if _espressoTmpEnableMontrealSymbol == 0 {
 		return 0, symbolCallError("espresso_tmp_enable_montreal", "", _espressoTmpEnableMontrealErr)
 	}
-	return _espressoTmpEnableMontreal(a0), nil
+	_r1 := appleffi.Call1(_espressoTmpEnableMontrealSymbol, a0)
+	return _r1, nil
 }
 
 // EspressoTmpEnableMontreal signature derived from the shim prologue and 1 of 1 compiled call sites in CoreML independently say 1; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5393,14 +5456,15 @@ func EspressoTmpEnableMontreal(a0 uintptr) (uintptr, error) {
 	return tryEspressoTmpEnableMontreal(a0)
 }
 
-var _espressoUpgradeEirToMil func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr, a7 uintptr) uintptr
+var _espressoUpgradeEirToMilSymbol uintptr
 var _espressoUpgradeEirToMilErr error
 
 func tryEspressoUpgradeEirToMil(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr, a5 uintptr, a6 uintptr, a7 uintptr) (uintptr, error) {
-	if _espressoUpgradeEirToMil == nil {
+	if _espressoUpgradeEirToMilSymbol == 0 {
 		return 0, symbolCallError("espresso_upgrade_eir_to_mil", "", _espressoUpgradeEirToMilErr)
 	}
-	return _espressoUpgradeEirToMil(a0, a1, a2, a3, a4, a5, a6, a7), nil
+	_r1 := appleffi.Call8(_espressoUpgradeEirToMilSymbol, a0, a1, a2, a3, a4, a5, a6, a7)
+	return _r1, nil
 }
 
 // EspressoUpgradeEirToMil signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5408,14 +5472,15 @@ func EspressoUpgradeEirToMil(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 
 	return tryEspressoUpgradeEirToMil(a0, a1, a2, a3, a4, a5, a6, a7)
 }
 
-var _espressoUpgradeNetToMil func(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) uintptr
+var _espressoUpgradeNetToMilSymbol uintptr
 var _espressoUpgradeNetToMilErr error
 
 func tryEspressoUpgradeNetToMil(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 uintptr) (uintptr, error) {
-	if _espressoUpgradeNetToMil == nil {
+	if _espressoUpgradeNetToMilSymbol == 0 {
 		return 0, symbolCallError("espresso_upgrade_net_to_mil", "", _espressoUpgradeNetToMilErr)
 	}
-	return _espressoUpgradeNetToMil(a0, a1, a2, a3, a4), nil
+	_r1 := appleffi.Call5(_espressoUpgradeNetToMilSymbol, a0, a1, a2, a3, a4)
+	return _r1, nil
 }
 
 // EspressoUpgradeNetToMil signature derived from the shim prologue and 1 of 1 compiled call sites in CoreML independently say 5; conflicting caller by-address positions withheld; a derived out-parameter is not substituted; return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5423,14 +5488,15 @@ func EspressoUpgradeNetToMil(a0 uintptr, a1 uintptr, a2 uintptr, a3 uintptr, a4 
 	return tryEspressoUpgradeNetToMil(a0, a1, a2, a3, a4)
 }
 
-var _espressoUpgradeNetToMilProgram func(a0 uintptr, a1 uintptr, a2 uintptr) uintptr
+var _espressoUpgradeNetToMilProgramSymbol uintptr
 var _espressoUpgradeNetToMilProgramErr error
 
 func tryEspressoUpgradeNetToMilProgram(a0 uintptr, a1 uintptr, a2 uintptr) (uintptr, error) {
-	if _espressoUpgradeNetToMilProgram == nil {
+	if _espressoUpgradeNetToMilProgramSymbol == 0 {
 		return 0, symbolCallError("espresso_upgrade_net_to_mil_program", "", _espressoUpgradeNetToMilProgramErr)
 	}
-	return _espressoUpgradeNetToMilProgram(a0, a1, a2), nil
+	_r1 := appleffi.Call3(_espressoUpgradeNetToMilProgramSymbol, a0, a1, a2)
+	return _r1, nil
 }
 
 // EspressoUpgradeNetToMilProgram signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5438,14 +5504,15 @@ func EspressoUpgradeNetToMilProgram(a0 uintptr, a1 uintptr, a2 uintptr) (uintptr
 	return tryEspressoUpgradeNetToMilProgram(a0, a1, a2)
 }
 
-var _espressoUpgradeToMil func(a0 uintptr, a1 uintptr, a2 uintptr) uintptr
+var _espressoUpgradeToMilSymbol uintptr
 var _espressoUpgradeToMilErr error
 
 func tryEspressoUpgradeToMil(a0 uintptr, a1 uintptr, a2 uintptr) (uintptr, error) {
-	if _espressoUpgradeToMil == nil {
+	if _espressoUpgradeToMilSymbol == 0 {
 		return 0, symbolCallError("espresso_upgrade_to_mil", "", _espressoUpgradeToMilErr)
 	}
-	return _espressoUpgradeToMil(a0, a1, a2), nil
+	_r1 := appleffi.Call3(_espressoUpgradeToMilSymbol, a0, a1, a2)
+	return _r1, nil
 }
 
 // EspressoUpgradeToMil signature constrained, not determined, by reading x0-x7 liveness in the shim prologue (shimtext, 75.9% accurate on this image, uncorroborated); return type override justified by espresso entry points do not share one return convention; reviewed headers refine known results.
@@ -5595,7 +5662,7 @@ func init() {
 	registerFunc(&_e5rtExecutionStreamStepExecuteSync, &_e5rtExecutionStreamStepExecuteSyncErr, frameworkHandle, "e5rt_execution_stream_step_execute_sync", "")
 	registerFunc(&_e5rtExecutionStreamSubmitAsync, &_e5rtExecutionStreamSubmitAsyncErr, frameworkHandle, "e5rt_execution_stream_submit_async", "")
 	registerFunc(&_e5rtExecutionStreamSubmitAsyncWithTimeout, &_e5rtExecutionStreamSubmitAsyncWithTimeoutErr, frameworkHandle, "e5rt_execution_stream_submit_async_with_timeout", "")
-	registerFunc(&_e5rtGetLastErrorMessage, &_e5rtGetLastErrorMessageErr, frameworkHandle, "e5rt_get_last_error_message", "")
+	registerSymbol(&_e5rtGetLastErrorMessageSymbol, &_e5rtGetLastErrorMessageErr, frameworkHandle, "e5rt_get_last_error_message", "")
 	registerFunc(&_e5rtIOPortBindBufferObject, &_e5rtIOPortBindBufferObjectErr, frameworkHandle, "e5rt_io_port_bind_buffer_object", "")
 	registerFunc(&_e5rtIOPortBindMemoryObject, &_e5rtIOPortBindMemoryObjectErr, frameworkHandle, "e5rt_io_port_bind_memory_object", "")
 	registerFunc(&_e5rtIOPortBindSurfaceObject, &_e5rtIOPortBindSurfaceObjectErr, frameworkHandle, "e5rt_io_port_bind_surface_object", "")
@@ -5731,85 +5798,85 @@ func init() {
 	registerFunc(&_espressoAneCacheHasNetwork, &_espressoAneCacheHasNetworkErr, frameworkHandle, "espresso_ane_cache_has_network", "")
 	registerFunc(&_espressoAneCachePurgeNetwork, &_espressoAneCachePurgeNetworkErr, frameworkHandle, "espresso_ane_cache_purge_network", "")
 	registerFunc(&_espressoBlobSetIntOption, &_espressoBlobSetIntOptionErr, frameworkHandle, "espresso_blob_set_int_option", "")
-	registerFunc(&_espressoBufferGetCount, &_espressoBufferGetCountErr, frameworkHandle, "espresso_buffer_get_count", "")
-	registerFunc(&_espressoBufferGetRank, &_espressoBufferGetRankErr, frameworkHandle, "espresso_buffer_get_rank", "")
-	registerFunc(&_espressoBufferGetSize, &_espressoBufferGetSizeErr, frameworkHandle, "espresso_buffer_get_size", "")
+	registerSymbol(&_espressoBufferGetCountSymbol, &_espressoBufferGetCountErr, frameworkHandle, "espresso_buffer_get_count", "")
+	registerSymbol(&_espressoBufferGetRankSymbol, &_espressoBufferGetRankErr, frameworkHandle, "espresso_buffer_get_rank", "")
+	registerSymbol(&_espressoBufferGetSizeSymbol, &_espressoBufferGetSizeErr, frameworkHandle, "espresso_buffer_get_size", "")
 	registerFunc(&_espressoBufferPackTensorShape, &_espressoBufferPackTensorShapeErr, frameworkHandle, "espresso_buffer_pack_tensor_shape", "")
-	registerFunc(&_espressoBufferSetRank, &_espressoBufferSetRankErr, frameworkHandle, "espresso_buffer_set_rank", "")
-	registerFunc(&_espressoBufferUnpackTensorShape, &_espressoBufferUnpackTensorShapeErr, frameworkHandle, "espresso_buffer_unpack_tensor_shape", "")
-	registerFunc(&_espressoCompileMilToEir, &_espressoCompileMilToEirErr, frameworkHandle, "espresso_compile_mil_to_eir", "")
+	registerSymbol(&_espressoBufferSetRankSymbol, &_espressoBufferSetRankErr, frameworkHandle, "espresso_buffer_set_rank", "")
+	registerSymbol(&_espressoBufferUnpackTensorShapeSymbol, &_espressoBufferUnpackTensorShapeErr, frameworkHandle, "espresso_buffer_unpack_tensor_shape", "")
+	registerSymbol(&_espressoCompileMilToEirSymbol, &_espressoCompileMilToEirErr, frameworkHandle, "espresso_compile_mil_to_eir", "")
 	registerFunc(&_espressoContextDestroy, &_espressoContextDestroyErr, frameworkHandle, "espresso_context_destroy", "")
 	registerFunc(&_espressoContextReportBench, &_espressoContextReportBenchErr, frameworkHandle, "espresso_context_report_bench", "")
 	registerFunc(&_espressoContextSetIntOption, &_espressoContextSetIntOptionErr, frameworkHandle, "espresso_context_set_int_option", "")
 	registerFunc(&_espressoContextSetLowPrecisionAccumulation, &_espressoContextSetLowPrecisionAccumulationErr, frameworkHandle, "espresso_context_set_low_precision_accumulation", "")
-	registerFunc(&_espressoCreateContext, &_espressoCreateContextErr, frameworkHandle, "espresso_create_context", "")
-	registerFunc(&_espressoCreateContextAuto, &_espressoCreateContextAutoErr, frameworkHandle, "espresso_create_context_auto", "")
-	registerFunc(&_espressoCreateContextWithArgs, &_espressoCreateContextWithArgsErr, frameworkHandle, "espresso_create_context_with_args", "")
+	registerSymbol(&_espressoCreateContextSymbol, &_espressoCreateContextErr, frameworkHandle, "espresso_create_context", "")
+	registerSymbol(&_espressoCreateContextAutoSymbol, &_espressoCreateContextAutoErr, frameworkHandle, "espresso_create_context_auto", "")
+	registerSymbol(&_espressoCreateContextWithArgsSymbol, &_espressoCreateContextWithArgsErr, frameworkHandle, "espresso_create_context_with_args", "")
 	registerFunc(&_espressoCreatePlan, &_espressoCreatePlanErr, frameworkHandle, "espresso_create_plan", "")
-	registerFunc(&_espressoCreatePlanAndLoadNetwork, &_espressoCreatePlanAndLoadNetworkErr, frameworkHandle, "espresso_create_plan_and_load_network", "")
-	registerFunc(&_espressoDeviceIDForMetalDevice, &_espressoDeviceIDForMetalDeviceErr, frameworkHandle, "espresso_device_id_for_metal_device", "")
-	registerFunc(&_espressoDumpIr, &_espressoDumpIrErr, frameworkHandle, "espresso_dump_ir", "")
-	registerFunc(&_espressoEnableAutoinitialize, &_espressoEnableAutoinitializeErr, frameworkHandle, "espresso_enable_autoinitialize", "")
-	registerFunc(&_espressoEnableTestVectorMode, &_espressoEnableTestVectorModeErr, frameworkHandle, "espresso_enable_test_vector_mode", "")
-	registerFunc(&_espressoGenerateTrainingProgram, &_espressoGenerateTrainingProgramErr, frameworkHandle, "espresso_generate_training_program", "")
+	registerSymbol(&_espressoCreatePlanAndLoadNetworkSymbol, &_espressoCreatePlanAndLoadNetworkErr, frameworkHandle, "espresso_create_plan_and_load_network", "")
+	registerSymbol(&_espressoDeviceIDForMetalDeviceSymbol, &_espressoDeviceIDForMetalDeviceErr, frameworkHandle, "espresso_device_id_for_metal_device", "")
+	registerSymbol(&_espressoDumpIrSymbol, &_espressoDumpIrErr, frameworkHandle, "espresso_dump_ir", "")
+	registerSymbol(&_espressoEnableAutoinitializeSymbol, &_espressoEnableAutoinitializeErr, frameworkHandle, "espresso_enable_autoinitialize", "")
+	registerSymbol(&_espressoEnableTestVectorModeSymbol, &_espressoEnableTestVectorModeErr, frameworkHandle, "espresso_enable_test_vector_mode", "")
+	registerSymbol(&_espressoGenerateTrainingProgramSymbol, &_espressoGenerateTrainingProgramErr, frameworkHandle, "espresso_generate_training_program", "")
 	registerFunc(&_espressoGetAnalysisModelMetadataForKey, &_espressoGetAnalysisModelMetadataForKeyErr, frameworkHandle, "espresso_get_analysis_model_metadata_for_key", "")
 	registerFunc(&_espressoGetDefaultStorageType, &_espressoGetDefaultStorageTypeErr, frameworkHandle, "espresso_get_default_storage_type", "")
 	registerFunc(&_espressoGetMetadataForKey, &_espressoGetMetadataForKeyErr, frameworkHandle, "espresso_get_metadata_for_key", "")
-	registerFunc(&_espressoGetStatusString, &_espressoGetStatusStringErr, frameworkHandle, "espresso_get_status_string", "")
-	registerFunc(&_espressoGetVersionString, &_espressoGetVersionStringErr, frameworkHandle, "espresso_get_version_string", "")
-	registerFunc(&_espressoGPUPreferIntegrated, &_espressoGPUPreferIntegratedErr, frameworkHandle, "espresso_gpu_prefer_integrated", "")
+	registerSymbol(&_espressoGetStatusStringSymbol, &_espressoGetStatusStringErr, frameworkHandle, "espresso_get_status_string", "")
+	registerSymbol(&_espressoGetVersionStringSymbol, &_espressoGetVersionStringErr, frameworkHandle, "espresso_get_version_string", "")
+	registerSymbol(&_espressoGPUPreferIntegratedSymbol, &_espressoGPUPreferIntegratedErr, frameworkHandle, "espresso_gpu_prefer_integrated", "")
 	registerFunc(&_espressoIsAneArchGreaterThanOrEqual, &_espressoIsAneArchGreaterThanOrEqualErr, frameworkHandle, "espresso_is_ane_arch_greater_than_or_equal", "")
-	registerFunc(&_espressoNetworkBindBuffer, &_espressoNetworkBindBufferErr, frameworkHandle, "espresso_network_bind_buffer", "")
-	registerFunc(&_espressoNetworkBindCvpixelbuffer, &_espressoNetworkBindCvpixelbufferErr, frameworkHandle, "espresso_network_bind_cvpixelbuffer", "")
-	registerFunc(&_espressoNetworkBindDirectCvpixelbuffer, &_espressoNetworkBindDirectCvpixelbufferErr, frameworkHandle, "espresso_network_bind_direct_cvpixelbuffer", "")
-	registerFunc(&_espressoNetworkBindInputCvpixelbuffer, &_espressoNetworkBindInputCvpixelbufferErr, frameworkHandle, "espresso_network_bind_input_cvpixelbuffer", "")
-	registerFunc(&_espressoNetworkBindInputMetaltexture, &_espressoNetworkBindInputMetaltextureErr, frameworkHandle, "espresso_network_bind_input_metaltexture", "")
-	registerFunc(&_espressoNetworkBindInputVimagebufferArgb8, &_espressoNetworkBindInputVimagebufferArgb8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_argb8", "")
-	registerFunc(&_espressoNetworkBindInputVimagebufferBgra8, &_espressoNetworkBindInputVimagebufferBgra8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_bgra8", "")
-	registerFunc(&_espressoNetworkBindInputVimagebufferPlanar8, &_espressoNetworkBindInputVimagebufferPlanar8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_planar8", "")
-	registerFunc(&_espressoNetworkBindInputVimagebufferRgba8, &_espressoNetworkBindInputVimagebufferRgba8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_rgba8", "")
-	registerFunc(&_espressoNetworkChangeBlobShape, &_espressoNetworkChangeBlobShapeErr, frameworkHandle, "espresso_network_change_blob_shape", "")
+	registerSymbol(&_espressoNetworkBindBufferSymbol, &_espressoNetworkBindBufferErr, frameworkHandle, "espresso_network_bind_buffer", "")
+	registerSymbol(&_espressoNetworkBindCvpixelbufferSymbol, &_espressoNetworkBindCvpixelbufferErr, frameworkHandle, "espresso_network_bind_cvpixelbuffer", "")
+	registerSymbol(&_espressoNetworkBindDirectCvpixelbufferSymbol, &_espressoNetworkBindDirectCvpixelbufferErr, frameworkHandle, "espresso_network_bind_direct_cvpixelbuffer", "")
+	registerSymbol(&_espressoNetworkBindInputCvpixelbufferSymbol, &_espressoNetworkBindInputCvpixelbufferErr, frameworkHandle, "espresso_network_bind_input_cvpixelbuffer", "")
+	registerSymbol(&_espressoNetworkBindInputMetaltextureSymbol, &_espressoNetworkBindInputMetaltextureErr, frameworkHandle, "espresso_network_bind_input_metaltexture", "")
+	registerSymbol(&_espressoNetworkBindInputVimagebufferArgb8Symbol, &_espressoNetworkBindInputVimagebufferArgb8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_argb8", "")
+	registerSymbol(&_espressoNetworkBindInputVimagebufferBgra8Symbol, &_espressoNetworkBindInputVimagebufferBgra8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_bgra8", "")
+	registerSymbol(&_espressoNetworkBindInputVimagebufferPlanar8Symbol, &_espressoNetworkBindInputVimagebufferPlanar8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_planar8", "")
+	registerSymbol(&_espressoNetworkBindInputVimagebufferRgba8Symbol, &_espressoNetworkBindInputVimagebufferRgba8Err, frameworkHandle, "espresso_network_bind_input_vimagebuffer_rgba8", "")
+	registerSymbol(&_espressoNetworkChangeBlobShapeSymbol, &_espressoNetworkChangeBlobShapeErr, frameworkHandle, "espresso_network_change_blob_shape", "")
 	registerFunc(&_espressoNetworkChangeInputBlobShapes, &_espressoNetworkChangeInputBlobShapesErr, frameworkHandle, "espresso_network_change_input_blob_shapes", "")
 	registerFunc(&_espressoNetworkDeclareInput, &_espressoNetworkDeclareInputErr, frameworkHandle, "espresso_network_declare_input", "")
 	registerFunc(&_espressoNetworkDeclareOutput, &_espressoNetworkDeclareOutputErr, frameworkHandle, "espresso_network_declare_output", "")
 	registerFunc(&_espressoNetworkDumpTestVector, &_espressoNetworkDumpTestVectorErr, frameworkHandle, "espresso_network_dump_test_vector", "")
-	registerFunc(&_espressoNetworkGetVersion, &_espressoNetworkGetVersionErr, frameworkHandle, "espresso_network_get_version", "")
+	registerSymbol(&_espressoNetworkGetVersionSymbol, &_espressoNetworkGetVersionErr, frameworkHandle, "espresso_network_get_version", "")
 	registerFunc(&_espressoNetworkQueryBlobDimensions, &_espressoNetworkQueryBlobDimensionsErr, frameworkHandle, "espresso_network_query_blob_dimensions", "")
-	registerFunc(&_espressoNetworkQueryBlobShape, &_espressoNetworkQueryBlobShapeErr, frameworkHandle, "espresso_network_query_blob_shape", "")
+	registerSymbol(&_espressoNetworkQueryBlobShapeSymbol, &_espressoNetworkQueryBlobShapeErr, frameworkHandle, "espresso_network_query_blob_shape", "")
 	registerFunc(&_espressoNetworkSetMemoryPoolID, &_espressoNetworkSetMemoryPoolIDErr, frameworkHandle, "espresso_network_set_memory_pool_id", "")
 	registerFunc(&_espressoNetworkSetTracingName, &_espressoNetworkSetTracingNameErr, frameworkHandle, "espresso_network_set_tracing_name", "")
 	registerFunc(&_espressoNetworkSwapGlobal, &_espressoNetworkSwapGlobalErr, frameworkHandle, "espresso_network_swap_global", "")
 	registerFunc(&_espressoNetworkSyncCopyGlobal, &_espressoNetworkSyncCopyGlobalErr, frameworkHandle, "espresso_network_sync_copy_global", "")
-	registerFunc(&_espressoNetworkTemporalStateReset, &_espressoNetworkTemporalStateResetErr, frameworkHandle, "espresso_network_temporal_state_reset", "")
-	registerFunc(&_espressoNetworkUnbindBuffer, &_espressoNetworkUnbindBufferErr, frameworkHandle, "espresso_network_unbind_buffer", "")
+	registerSymbol(&_espressoNetworkTemporalStateResetSymbol, &_espressoNetworkTemporalStateResetErr, frameworkHandle, "espresso_network_temporal_state_reset", "")
+	registerSymbol(&_espressoNetworkUnbindBufferSymbol, &_espressoNetworkUnbindBufferErr, frameworkHandle, "espresso_network_unbind_buffer", "")
 	registerFunc(&_espressoPlanAddNetwork, &_espressoPlanAddNetworkErr, frameworkHandle, "espresso_plan_add_network", "")
-	registerFunc(&_espressoPlanAutoProfile, &_espressoPlanAutoProfileErr, frameworkHandle, "espresso_plan_auto_profile", "")
+	registerSymbol(&_espressoPlanAutoProfileSymbol, &_espressoPlanAutoProfileErr, frameworkHandle, "espresso_plan_auto_profile", "")
 	registerFunc(&_espressoPlanBuild, &_espressoPlanBuildErr, frameworkHandle, "espresso_plan_build", "")
 	registerFunc(&_espressoPlanBuildClean, &_espressoPlanBuildCleanErr, frameworkHandle, "espresso_plan_build_clean", "")
-	registerFunc(&_espressoPlanBuildWithOptions, &_espressoPlanBuildWithOptionsErr, frameworkHandle, "espresso_plan_build_with_options", "")
-	registerFunc(&_espressoPlanCanUseSubmit, &_espressoPlanCanUseSubmitErr, frameworkHandle, "espresso_plan_can_use_submit", "")
+	registerSymbol(&_espressoPlanBuildWithOptionsSymbol, &_espressoPlanBuildWithOptionsErr, frameworkHandle, "espresso_plan_build_with_options", "")
+	registerSymbol(&_espressoPlanCanUseSubmitSymbol, &_espressoPlanCanUseSubmitErr, frameworkHandle, "espresso_plan_can_use_submit", "")
 	registerFunc(&_espressoPlanDestroy, &_espressoPlanDestroyErr, frameworkHandle, "espresso_plan_destroy", "")
 	registerFunc(&_espressoPlanExecuteSync, &_espressoPlanExecuteSyncErr, frameworkHandle, "espresso_plan_execute_sync", "")
-	registerFunc(&_espressoPlanFinishProfiling, &_espressoPlanFinishProfilingErr, frameworkHandle, "espresso_plan_finish_profiling", "")
+	registerSymbol(&_espressoPlanFinishProfilingSymbol, &_espressoPlanFinishProfilingErr, frameworkHandle, "espresso_plan_finish_profiling", "")
 	registerFunc(&_espressoPlanGetErrorInfo, &_espressoPlanGetErrorInfoErr, frameworkHandle, "espresso_plan_get_error_info", "")
-	registerFunc(&_espressoPlanGetPhase, &_espressoPlanGetPhaseErr, frameworkHandle, "espresso_plan_get_phase", "")
-	registerFunc(&_espressoPlanSetExecutionQueue, &_espressoPlanSetExecutionQueueErr, frameworkHandle, "espresso_plan_set_execution_queue", "")
+	registerSymbol(&_espressoPlanGetPhaseSymbol, &_espressoPlanGetPhaseErr, frameworkHandle, "espresso_plan_get_phase", "")
+	registerSymbol(&_espressoPlanSetExecutionQueueSymbol, &_espressoPlanSetExecutionQueueErr, frameworkHandle, "espresso_plan_set_execution_queue", "")
 	registerFunc(&_espressoPlanSetPriority, &_espressoPlanSetPriorityErr, frameworkHandle, "espresso_plan_set_priority", "")
-	registerFunc(&_espressoPlanShareIntermediateBuffer, &_espressoPlanShareIntermediateBufferErr, frameworkHandle, "espresso_plan_share_intermediate_buffer", "")
+	registerSymbol(&_espressoPlanShareIntermediateBufferSymbol, &_espressoPlanShareIntermediateBufferErr, frameworkHandle, "espresso_plan_share_intermediate_buffer", "")
 	registerFunc(&_espressoPlanStartProfiling, &_espressoPlanStartProfilingErr, frameworkHandle, "espresso_plan_start_profiling", "")
-	registerFunc(&_espressoPlanStartProfilingWithOptions, &_espressoPlanStartProfilingWithOptionsErr, frameworkHandle, "espresso_plan_start_profiling_with_options", "")
-	registerFunc(&_espressoPlanStaticProfilingInfo, &_espressoPlanStaticProfilingInfoErr, frameworkHandle, "espresso_plan_static_profiling_info", "")
+	registerSymbol(&_espressoPlanStartProfilingWithOptionsSymbol, &_espressoPlanStartProfilingWithOptionsErr, frameworkHandle, "espresso_plan_start_profiling_with_options", "")
+	registerSymbol(&_espressoPlanStaticProfilingInfoSymbol, &_espressoPlanStaticProfilingInfoErr, frameworkHandle, "espresso_plan_static_profiling_info", "")
 	registerFunc(&_espressoPlanSubmit, &_espressoPlanSubmitErr, frameworkHandle, "espresso_plan_submit", "")
-	registerFunc(&_espressoPlanSubmitCamera, &_espressoPlanSubmitCameraErr, frameworkHandle, "espresso_plan_submit_camera", "")
+	registerSymbol(&_espressoPlanSubmitCameraSymbol, &_espressoPlanSubmitCameraErr, frameworkHandle, "espresso_plan_submit_camera", "")
 	registerFunc(&_espressoPlanSubmitSetMultipleBuffering, &_espressoPlanSubmitSetMultipleBufferingErr, frameworkHandle, "espresso_plan_submit_set_multiple_buffering", "")
-	registerFunc(&_espressoPlanSubmitWithArgs, &_espressoPlanSubmitWithArgsErr, frameworkHandle, "espresso_plan_submit_with_args", "")
-	registerFunc(&_espressoPlanWipeTempoary, &_espressoPlanWipeTempoaryErr, frameworkHandle, "espresso_plan_wipe_tempoary", "")
+	registerSymbol(&_espressoPlanSubmitWithArgsSymbol, &_espressoPlanSubmitWithArgsErr, frameworkHandle, "espresso_plan_submit_with_args", "")
+	registerSymbol(&_espressoPlanWipeTempoarySymbol, &_espressoPlanWipeTempoaryErr, frameworkHandle, "espresso_plan_wipe_tempoary", "")
 	registerFunc(&_espressoSetAnalysisModelMetadataForKey, &_espressoSetAnalysisModelMetadataForKeyErr, frameworkHandle, "espresso_set_analysis_model_metadata_for_key", "")
 	registerFunc(&_espressoSetCompilationPlatform, &_espressoSetCompilationPlatformErr, frameworkHandle, "espresso_set_compilation_platform", "")
-	registerFunc(&_espressoSetMilConstValues, &_espressoSetMilConstValuesErr, frameworkHandle, "espresso_set_mil_const_values", "")
-	registerFunc(&_espressoTmpEnableMontreal, &_espressoTmpEnableMontrealErr, frameworkHandle, "espresso_tmp_enable_montreal", "")
-	registerFunc(&_espressoUpgradeEirToMil, &_espressoUpgradeEirToMilErr, frameworkHandle, "espresso_upgrade_eir_to_mil", "")
-	registerFunc(&_espressoUpgradeNetToMil, &_espressoUpgradeNetToMilErr, frameworkHandle, "espresso_upgrade_net_to_mil", "")
-	registerFunc(&_espressoUpgradeNetToMilProgram, &_espressoUpgradeNetToMilProgramErr, frameworkHandle, "espresso_upgrade_net_to_mil_program", "")
-	registerFunc(&_espressoUpgradeToMil, &_espressoUpgradeToMilErr, frameworkHandle, "espresso_upgrade_to_mil", "")
+	registerSymbol(&_espressoSetMilConstValuesSymbol, &_espressoSetMilConstValuesErr, frameworkHandle, "espresso_set_mil_const_values", "")
+	registerSymbol(&_espressoTmpEnableMontrealSymbol, &_espressoTmpEnableMontrealErr, frameworkHandle, "espresso_tmp_enable_montreal", "")
+	registerSymbol(&_espressoUpgradeEirToMilSymbol, &_espressoUpgradeEirToMilErr, frameworkHandle, "espresso_upgrade_eir_to_mil", "")
+	registerSymbol(&_espressoUpgradeNetToMilSymbol, &_espressoUpgradeNetToMilErr, frameworkHandle, "espresso_upgrade_net_to_mil", "")
+	registerSymbol(&_espressoUpgradeNetToMilProgramSymbol, &_espressoUpgradeNetToMilProgramErr, frameworkHandle, "espresso_upgrade_net_to_mil_program", "")
+	registerSymbol(&_espressoUpgradeToMilSymbol, &_espressoUpgradeToMilErr, frameworkHandle, "espresso_upgrade_to_mil", "")
 }

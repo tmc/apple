@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -821,119 +822,115 @@ func (o AVAudioPlayerNode) SetPan(value float32) {
 // ScheduleFileAtTime is a synchronous wrapper around [AVAudioPlayerNode.ScheduleFileAtTimeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleFileAtTime(ctx context.Context, file IAVAudioFile, when IAVAudioTime) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.ScheduleFileAtTimeCompletionHandler(file, when, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ScheduleFileAtTimeCompletionCallbackType is a synchronous wrapper around [AVAudioPlayerNode.ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleFileAtTimeCompletionCallbackType(ctx context.Context, file IAVAudioFile, when IAVAudioTime, callbackType AVAudioPlayerNodeCompletionCallbackType) (int, error) {
-	done := make(chan int, 1)
-	a.ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler(file, when, callbackType, func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	a.ScheduleFileAtTimeCompletionCallbackTypeCompletionHandler(file, when, callbackType, func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }
 
 // ScheduleSegmentStartingFrameFrameCountAtTime is a synchronous wrapper around [AVAudioPlayerNode.ScheduleSegmentStartingFrameFrameCountAtTimeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleSegmentStartingFrameFrameCountAtTime(ctx context.Context, file IAVAudioFile, startFrame AVAudioFramePosition, numberFrames AVAudioFrameCount, when IAVAudioTime) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.ScheduleSegmentStartingFrameFrameCountAtTimeCompletionHandler(file, startFrame, numberFrames, when, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackType is a synchronous wrapper around [AVAudioPlayerNode.ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackType(ctx context.Context, file IAVAudioFile, startFrame AVAudioFramePosition, numberFrames AVAudioFrameCount, when IAVAudioTime, callbackType AVAudioPlayerNodeCompletionCallbackType) (int, error) {
-	done := make(chan int, 1)
-	a.ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler(file, startFrame, numberFrames, when, callbackType, func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	a.ScheduleSegmentStartingFrameFrameCountAtTimeCompletionCallbackTypeCompletionHandler(file, startFrame, numberFrames, when, callbackType, func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }
 
 // ScheduleBufferAtTimeOptions is a synchronous wrapper around [AVAudioPlayerNode.ScheduleBufferAtTimeOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleBufferAtTimeOptions(ctx context.Context, buffer IAVAudioPCMBuffer, when IAVAudioTime, options AVAudioPlayerNodeBufferOptions) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.ScheduleBufferAtTimeOptionsCompletionHandler(buffer, when, options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ScheduleBuffer is a synchronous wrapper around [AVAudioPlayerNode.ScheduleBufferCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleBuffer(ctx context.Context, buffer IAVAudioPCMBuffer) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.ScheduleBufferCompletionHandler(buffer, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ScheduleBufferAtTimeOptionsCompletionCallbackType is a synchronous wrapper around [AVAudioPlayerNode.ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleBufferAtTimeOptionsCompletionCallbackType(ctx context.Context, buffer IAVAudioPCMBuffer, when IAVAudioTime, options AVAudioPlayerNodeBufferOptions, callbackType AVAudioPlayerNodeCompletionCallbackType) (int, error) {
-	done := make(chan int, 1)
-	a.ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler(buffer, when, options, callbackType, func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	a.ScheduleBufferAtTimeOptionsCompletionCallbackTypeCompletionHandler(buffer, when, options, callbackType, func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }
 
 // ScheduleBufferCompletionCallbackType is a synchronous wrapper around [AVAudioPlayerNode.ScheduleBufferCompletionCallbackTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioPlayerNode) ScheduleBufferCompletionCallbackType(ctx context.Context, buffer IAVAudioPCMBuffer, callbackType AVAudioPlayerNodeCompletionCallbackType) (int, error) {
-	done := make(chan int, 1)
-	a.ScheduleBufferCompletionCallbackTypeCompletionHandler(buffer, callbackType, func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	a.ScheduleBufferCompletionCallbackTypeCompletionHandler(buffer, callbackType, func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }

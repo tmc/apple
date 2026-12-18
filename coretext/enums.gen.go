@@ -163,8 +163,6 @@ func (e CTFontFormat) String() string {
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerAutoActivationSetting
 type CTFontManagerAutoActivationSetting uint32
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerError
 type CTFontManagerError int
 
@@ -744,12 +742,8 @@ func (e CTLineBoundsOptions) String() string {
 // See: https://developer.apple.com/documentation/CoreText/CTLineBreakMode
 type CTLineBreakMode uint8
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreText/CTLineTruncationType
 type CTLineTruncationType uint32
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreText/CTParagraphStyleSpecifier
 type CTParagraphStyleSpecifier uint32
@@ -1082,8 +1076,6 @@ func (e CTUnderlineStyleModifiers) String() string {
 
 // See: https://developer.apple.com/documentation/CoreText/CTWritingDirection
 type CTWritingDirection int8
-
-const ()
 
 type CmapFontTableTagConstants uint32
 
@@ -3152,58 +3144,58 @@ func (e KLowerCaseNumbersSelectorConstants) String() string {
 	}
 }
 
-type KMORTTagConstants int32
+type KMORT int32
 
 const (
-	KMORTContextualType          KMORTTagConstants = 1
-	KMORTCoverDescending         KMORTTagConstants = 0x4000
-	KMORTCoverIgnoreVertical     KMORTTagConstants = 0x2000
-	KMORTCoverTypeMask           KMORTTagConstants = 0xf
-	KMORTCoverVertical           KMORTTagConstants = 0x8000
-	KMORTCurrInsertBefore        KMORTTagConstants = 0x800
-	KMORTCurrInsertCountMask     KMORTTagConstants = 0x3e0
-	KMORTCurrInsertCountShift    KMORTTagConstants = 5
-	KMORTCurrInsertKashidaLike   KMORTTagConstants = 0x2000
-	KMORTCurrJustTableCountMask  KMORTTagConstants = 0x7f
-	KMORTCurrJustTableCountShift KMORTTagConstants = 0
-	KMORTCurrentVersion          KMORTTagConstants = 0x10000
-	KMORTDoInsertionsBefore      KMORTTagConstants = 0x80
-	KMORTInsertionType           KMORTTagConstants = 5
-	KMORTInsertionsCountMask     KMORTTagConstants = 0x3f
-	KMORTIsSplitVowelPiece       KMORTTagConstants = 0x40
-	KMORTLigFormOffsetMask       KMORTTagConstants = 0x3fffffff
-	KMORTLigFormOffsetShift      KMORTTagConstants = 2
-	KMORTLigLastAction           KMORTTagConstants = -2147483648
-	KMORTLigStoreLigature        KMORTTagConstants = 0x40000000
-	KMORTLigatureType            KMORTTagConstants = 2
-	KMORTMarkInsertBefore        KMORTTagConstants = 0x400
-	KMORTMarkInsertCountMask     KMORTTagConstants = 0x1f
-	KMORTMarkInsertCountShift    KMORTTagConstants = 0
-	KMORTMarkInsertKashidaLike   KMORTTagConstants = 0x1000
-	KMORTMarkJustTableCountMask  KMORTTagConstants = 0x3f80
-	KMORTMarkJustTableCountShift KMORTTagConstants = 7
-	KMORTRearrangementType       KMORTTagConstants = 0
-	KMORTSwashType               KMORTTagConstants = 4
-	KMORTTag                     KMORTTagConstants = 0x6d6f7274
-	KMORTraCDx                   KMORTTagConstants = 6
-	KMORTraCDxA                  KMORTTagConstants = 8
-	KMORTraCDxAB                 KMORTTagConstants = 12
-	KMORTraCDxBA                 KMORTTagConstants = 13
-	KMORTraDCx                   KMORTTagConstants = 7
-	KMORTraDCxA                  KMORTTagConstants = 9
-	KMORTraDCxAB                 KMORTTagConstants = 14
-	KMORTraDCxBA                 KMORTTagConstants = 15
-	KMORTraDx                    KMORTTagConstants = 2
-	KMORTraDxA                   KMORTTagConstants = 3
-	KMORTraDxAB                  KMORTTagConstants = 10
-	KMORTraDxBA                  KMORTTagConstants = 11
-	KMORTraNoAction              KMORTTagConstants = 0
-	KMORTraxA                    KMORTTagConstants = 1
-	KMORTraxAB                   KMORTTagConstants = 4
-	KMORTraxBA                   KMORTTagConstants = 5
+	KMORTContextualType          KMORT = 1
+	KMORTCoverDescending         KMORT = 0x4000
+	KMORTCoverIgnoreVertical     KMORT = 0x2000
+	KMORTCoverTypeMask           KMORT = 0xf
+	KMORTCoverVertical           KMORT = 0x8000
+	KMORTCurrInsertBefore        KMORT = 0x800
+	KMORTCurrInsertCountMask     KMORT = 0x3e0
+	KMORTCurrInsertCountShift    KMORT = 5
+	KMORTCurrInsertKashidaLike   KMORT = 0x2000
+	KMORTCurrJustTableCountMask  KMORT = 0x7f
+	KMORTCurrJustTableCountShift KMORT = 0
+	KMORTCurrentVersion          KMORT = 0x10000
+	KMORTDoInsertionsBefore      KMORT = 0x80
+	KMORTInsertionType           KMORT = 5
+	KMORTInsertionsCountMask     KMORT = 0x3f
+	KMORTIsSplitVowelPiece       KMORT = 0x40
+	KMORTLigFormOffsetMask       KMORT = 0x3fffffff
+	KMORTLigFormOffsetShift      KMORT = 2
+	KMORTLigLastAction           KMORT = -2147483648
+	KMORTLigStoreLigature        KMORT = 0x40000000
+	KMORTLigatureType            KMORT = 2
+	KMORTMarkInsertBefore        KMORT = 0x400
+	KMORTMarkInsertCountMask     KMORT = 0x1f
+	KMORTMarkInsertCountShift    KMORT = 0
+	KMORTMarkInsertKashidaLike   KMORT = 0x1000
+	KMORTMarkJustTableCountMask  KMORT = 0x3f80
+	KMORTMarkJustTableCountShift KMORT = 7
+	KMORTRearrangementType       KMORT = 0
+	KMORTSwashType               KMORT = 4
+	KMORTTag                     KMORT = 0x6d6f7274
+	KMORTraCDx                   KMORT = 6
+	KMORTraCDxA                  KMORT = 8
+	KMORTraCDxAB                 KMORT = 12
+	KMORTraCDxBA                 KMORT = 13
+	KMORTraDCx                   KMORT = 7
+	KMORTraDCxA                  KMORT = 9
+	KMORTraDCxAB                 KMORT = 14
+	KMORTraDCxBA                 KMORT = 15
+	KMORTraDx                    KMORT = 2
+	KMORTraDxA                   KMORT = 3
+	KMORTraDxAB                  KMORT = 10
+	KMORTraDxBA                  KMORT = 11
+	KMORTraNoAction              KMORT = 0
+	KMORTraxA                    KMORT = 1
+	KMORTraxAB                   KMORT = 4
+	KMORTraxBA                   KMORT = 5
 )
 
-func (e KMORTTagConstants) String() string {
+func (e KMORT) String() string {
 	switch e {
 	case KMORTContextualType:
 		return "KMORTContextualType"
@@ -3274,7 +3266,7 @@ func (e KMORTTagConstants) String() string {
 	case KMORTraDxBA:
 		return "KMORTraDxBA"
 	default:
-		return fmt.Sprintf("KMORTTagConstants(%d)", e)
+		return fmt.Sprintf("KMORT(%d)", e)
 	}
 }
 

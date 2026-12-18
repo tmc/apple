@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -54,11 +55,9 @@ func (wc WKWebExtensionMessagePortClass) Alloc() WKWebExtensionMessagePort {
 // # Instance Properties
 //
 //   - [WKWebExtensionMessagePort.ApplicationIdentifier]: The unique identifier for the app to which this port should be connected.
-//   - [WKWebExtensionMessagePort.DisconnectHandler]: The block to be executed when the port disconnects.
-//   - [WKWebExtensionMessagePort.SetDisconnectHandler]
+//   - [WKWebExtensionMessagePort.SetDisconnectHandler]: The block to be executed when the port disconnects.
 //   - [WKWebExtensionMessagePort.IsDisconnected]: Indicates whether the message port is disconnected.
-//   - [WKWebExtensionMessagePort.MessageHandler]: The block to be executed when a message is received from the web extension.
-//   - [WKWebExtensionMessagePort.SetMessageHandler]
+//   - [WKWebExtensionMessagePort.SetMessageHandler]: The block to be executed when a message is received from the web extension.
 //
 // # Instance Methods
 //
@@ -86,11 +85,9 @@ func WKWebExtensionMessagePortFromID(id objc.ID) WKWebExtensionMessagePort {
 // # Instance Properties
 //
 //   - [IWKWebExtensionMessagePort.ApplicationIdentifier]: The unique identifier for the app to which this port should be connected.
-//   - [IWKWebExtensionMessagePort.DisconnectHandler]: The block to be executed when the port disconnects.
-//   - [IWKWebExtensionMessagePort.SetDisconnectHandler]
+//   - [IWKWebExtensionMessagePort.SetDisconnectHandler]: The block to be executed when the port disconnects.
 //   - [IWKWebExtensionMessagePort.IsDisconnected]: Indicates whether the message port is disconnected.
-//   - [IWKWebExtensionMessagePort.MessageHandler]: The block to be executed when a message is received from the web extension.
-//   - [IWKWebExtensionMessagePort.SetMessageHandler]
+//   - [IWKWebExtensionMessagePort.SetMessageHandler]: The block to be executed when a message is received from the web extension.
 //
 // # Instance Methods
 //
@@ -107,12 +104,10 @@ type IWKWebExtensionMessagePort interface {
 	// The unique identifier for the app to which this port should be connected.
 	ApplicationIdentifier() string
 	// The block to be executed when the port disconnects.
-	DisconnectHandler() ErrorHandler
 	SetDisconnectHandler(value ErrorHandler)
 	// Indicates whether the message port is disconnected.
 	IsDisconnected() bool
 	// The block to be executed when a message is received from the web extension.
-	MessageHandler() ObjectErrorHandler
 	SetMessageHandler(value ObjectErrorHandler)
 
 	// Topic: Instance Methods
@@ -179,7 +174,8 @@ func (w WKWebExtensionMessagePort) DisconnectWithError(error_ foundation.NSError
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MessagePort/sendMessage(_:completionHandler:)
 func (w WKWebExtensionMessagePort) SendMessageCompletionHandler(message objectivec.IObject, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("sendMessage:completionHandler:"), message, _block1)
 }
 
@@ -205,11 +201,6 @@ func (w WKWebExtensionMessagePort) ApplicationIdentifier() string {
 // optional error that indicates if the disconnection was caused by an error.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MessagePort/disconnectHandler
-func (w WKWebExtensionMessagePort) DisconnectHandler() ErrorHandler {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("disconnectHandler"))
-	_ = rv
-	return nil
-}
 func (w WKWebExtensionMessagePort) SetDisconnectHandler(value ErrorHandler) {
 	block, cleanup := NewErrorBlock(value)
 	defer cleanup()
@@ -232,11 +223,6 @@ func (w WKWebExtensionMessagePort) IsDisconnected() bool {
 // parameters: the message and an optional error.
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtension/MessagePort/messageHandler
-func (w WKWebExtensionMessagePort) MessageHandler() ObjectErrorHandler {
-	rv := objc.Send[objc.ID](w.ID, objc.Sel("messageHandler"))
-	_ = rv
-	return nil
-}
 func (w WKWebExtensionMessagePort) SetMessageHandler(value ObjectErrorHandler) {
 	block, cleanup := NewObjectErrorBlock(value)
 	defer cleanup()
@@ -246,14 +232,19 @@ func (w WKWebExtensionMessagePort) SetMessageHandler(value ObjectErrorHandler) {
 // SendMessage is a synchronous wrapper around [WKWebExtensionMessagePort.SendMessageCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebExtensionMessagePort) SendMessage(ctx context.Context, message objectivec.IObject) error {
-	done := make(chan error, 1)
-	w.SendMessageCompletionHandler(message, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.SendMessageCompletionHandler(message, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

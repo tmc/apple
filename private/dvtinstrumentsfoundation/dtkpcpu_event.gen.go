@@ -146,7 +146,7 @@ func (d DTKPCPUEvent) DisplayName() string {
 	return foundation.NSStringFromID(rv).String()
 }
 func (d DTKPCPUEvent) KpepEvent() KpepEventRef {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("kpepEvent"))
+	rv := objc.SendIfResponds[KpepEventRef](d.ID, objc.Sel("kpepEvent"))
 	return KpepEventRef(rv)
 }
 func (d DTKPCPUEvent) Name() string {

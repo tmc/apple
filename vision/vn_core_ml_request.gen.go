@@ -3,7 +3,6 @@
 package vision
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -315,23 +314,4 @@ func (c VNCoreMLRequest) ImageCropAndScaleOption() VNImageCropAndScaleOption {
 }
 func (c VNCoreMLRequest) SetImageCropAndScaleOption(value VNImageCropAndScaleOption) {
 	objc.Send[struct{}](c.ID, objc.Sel("setImageCropAndScaleOption:"), value)
-}
-
-// InitWithModelSync is a synchronous wrapper around [VNCoreMLRequest.InitWithModelCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (c VNCoreMLRequest) InitWithModelSync(ctx context.Context, model IVNCoreMLModel) (*VNRequest, error) {
-	type result struct {
-		val *VNRequest
-		err error
-	}
-	done := make(chan result, 1)
-	c.InitWithModelCompletionHandler(model, func(val *VNRequest, err error) {
-		done <- result{val, err}
-	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

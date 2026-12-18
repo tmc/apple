@@ -116,8 +116,12 @@ func NewAVAssetReaderOutputCaptionAdaptor() AVAssetReaderOutputCaptionAdaptor {
 	return rv
 }
 
-// Deprecated: use NewAVAssetReaderOutputCaptionAdaptor instead.
-var NewAssetReaderOutputCaptionAdaptor = NewAVAssetReaderOutputCaptionAdaptor
+// Deprecated: Use [NewAVAssetReaderOutputCaptionAdaptor] instead.
+//
+//go:fix inline
+func NewAssetReaderOutputCaptionAdaptor() AVAssetReaderOutputCaptionAdaptor {
+	return NewAVAssetReaderOutputCaptionAdaptor()
+}
 
 // Creates a caption adaptor that reads from a track output.
 //
@@ -130,8 +134,12 @@ func NewAVAssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput(trackOutput 
 	return AVAssetReaderOutputCaptionAdaptorFromID(rv)
 }
 
-// Deprecated: use NewAVAssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput instead.
-var NewAssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput = NewAVAssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput
+// Deprecated: Use [NewAVAssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput(trackOutput IAVAssetReaderTrackOutput) AVAssetReaderOutputCaptionAdaptor {
+	return NewAVAssetReaderOutputCaptionAdaptorWithAssetReaderTrackOutput(trackOutput)
+}
 
 // A class method that creates a caption adaptor that reads from a track
 // output.

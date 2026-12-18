@@ -136,8 +136,12 @@ func NewAVCameraCalibrationData() AVCameraCalibrationData {
 	return rv
 }
 
-// Deprecated: use NewAVCameraCalibrationData instead.
-var NewCameraCalibrationData = NewAVCameraCalibrationData
+// Deprecated: Use [NewAVCameraCalibrationData] instead.
+//
+//go:fix inline
+func NewCameraCalibrationData() AVCameraCalibrationData {
+	return NewAVCameraCalibrationData()
+}
 
 // The image dimensions to which the camera’s intrinsic matrix values are
 // relative.

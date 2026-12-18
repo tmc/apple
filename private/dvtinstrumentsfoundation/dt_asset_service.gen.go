@@ -45,7 +45,10 @@ func (dc DTAssetServiceClass) Alloc() DTAssetService {
 
 // # Methods
 //
+//   - [DTAssetService._newBASession]
+//   - [DTAssetService._tearDownBASessionIfNeeded]
 //   - [DTAssetService.AppendAllowedResources]
+//   - [DTAssetService.ClearBackgroundAssetsOverride]
 //   - [DTAssetService.ConnectToOnDemandDaemon]
 //   - [DTAssetService.MessageReceived]
 //   - [DTAssetService.OndemandConnection]
@@ -55,28 +58,31 @@ func (dc DTAssetServiceClass) Alloc() DTAssetService {
 //   - [DTAssetService.SetServer]
 //   - [DTAssetService.StartServer]
 //   - [DTAssetService.StartServerForApplicationWithDevicePath]
+//   - [DTAssetService.StartServerForBackgroundAssets]
 //   - [DTAssetService.DebugDescription]
 //   - [DTAssetService.Description]
 //   - [DTAssetService.Hash]
 //   - [DTAssetService.Superclass]
 type DTAssetService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTAssetServiceFromID constructs a [DTAssetService] from an objc.ID.
 func DTAssetServiceFromID(id objc.ID) DTAssetService {
-	return DTAssetService{objectivec.Object{ID: id}}
+	return DTAssetService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTAssetService embeds objectivec.Object because the parent type is
-// unavailable, but IDTAssetService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTAssetService implements IDTAssetService.
+var _ IDTAssetService = DTAssetService{}
 
 // An interface definition for the [DTAssetService] class.
 //
 // # Methods
 //
+//   - [IDTAssetService._newBASession]
+//   - [IDTAssetService._tearDownBASessionIfNeeded]
 //   - [IDTAssetService.AppendAllowedResources]
+//   - [IDTAssetService.ClearBackgroundAssetsOverride]
 //   - [IDTAssetService.ConnectToOnDemandDaemon]
 //   - [IDTAssetService.MessageReceived]
 //   - [IDTAssetService.OndemandConnection]
@@ -86,6 +92,7 @@ func DTAssetServiceFromID(id objc.ID) DTAssetService {
 //   - [IDTAssetService.SetServer]
 //   - [IDTAssetService.StartServer]
 //   - [IDTAssetService.StartServerForApplicationWithDevicePath]
+//   - [IDTAssetService.StartServerForBackgroundAssets]
 //   - [IDTAssetService.DebugDescription]
 //   - [IDTAssetService.Description]
 //   - [IDTAssetService.Hash]
@@ -95,7 +102,10 @@ type IDTAssetService interface {
 
 	// Topic: Methods
 
+	_newBASession() objectivec.IObject
+	_tearDownBASessionIfNeeded()
 	AppendAllowedResources(resources objectivec.IObject)
+	ClearBackgroundAssetsOverride()
 	ConnectToOnDemandDaemon()
 	MessageReceived(received objectivec.IObject)
 	OndemandConnection() foundation.NSXPCConnection
@@ -105,6 +115,7 @@ type IDTAssetService interface {
 	SetServer(value IDTAssetHTTPServer)
 	StartServer() objectivec.IObject
 	StartServerForApplicationWithDevicePath(path objectivec.IObject) objectivec.IObject
+	StartServerForBackgroundAssets() objectivec.IObject
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -130,8 +141,47 @@ func NewDTAssetService() DTAssetService {
 	return rv
 }
 
+func (d DTAssetService) _newBASession() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_newBASession"))
+	return objectivec.Object{ID: rv}
+}
+
+// NewBASession is an exported wrapper for the private method _newBASession.
+func (d DTAssetService) NewBASession() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_newBASession")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_newBASession"}
+		return nil, err
+	}
+	return d._newBASession(), nil
+}
+
+// CanNewBASession reports whether the receiver responds to the private selector _newBASession.
+func (d DTAssetService) CanNewBASession() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_newBASession"))
+}
+func (d DTAssetService) _tearDownBASessionIfNeeded() {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_tearDownBASessionIfNeeded"))
+}
+
+// TearDownBASessionIfNeeded is an exported wrapper for the private method _tearDownBASessionIfNeeded.
+func (d DTAssetService) TearDownBASessionIfNeeded() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_tearDownBASessionIfNeeded")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_tearDownBASessionIfNeeded"}
+		return err
+	}
+	d._tearDownBASessionIfNeeded()
+	return nil
+}
+
+// CanTearDownBASessionIfNeeded reports whether the receiver responds to the private selector _tearDownBASessionIfNeeded.
+func (d DTAssetService) CanTearDownBASessionIfNeeded() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_tearDownBASessionIfNeeded"))
+}
 func (d DTAssetService) AppendAllowedResources(resources objectivec.IObject) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("appendAllowedResources:"), resources)
+}
+func (d DTAssetService) ClearBackgroundAssetsOverride() {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("clearBackgroundAssetsOverride"))
 }
 func (d DTAssetService) ConnectToOnDemandDaemon() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("connectToOnDemandDaemon"))
@@ -149,6 +199,10 @@ func (d DTAssetService) StartServer() objectivec.IObject {
 }
 func (d DTAssetService) StartServerForApplicationWithDevicePath(path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startServerForApplicationWithDevicePath:"), path)
+	return objectivec.Object{ID: rv}
+}
+func (d DTAssetService) StartServerForBackgroundAssets() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("startServerForBackgroundAssets"))
 	return objectivec.Object{ID: rv}
 }
 

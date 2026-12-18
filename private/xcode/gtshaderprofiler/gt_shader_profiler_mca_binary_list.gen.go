@@ -48,6 +48,7 @@ func (gc GTShaderProfilerMCABinaryListClass) Alloc() GTShaderProfilerMCABinaryLi
 //   - [GTShaderProfilerMCABinaryList.AllocatedGPRCount]
 //   - [GTShaderProfilerMCABinaryList.HighRegisterCount]
 //   - [GTShaderProfilerMCABinaryList.McaBinaries]
+//   - [GTShaderProfilerMCABinaryList.InitWithMioTraceDataPipelineStateIdProgramType]
 //   - [GTShaderProfilerMCABinaryList.InitWithShaderProfilerResultPipelineStateIdProgramType]
 type GTShaderProfilerMCABinaryList struct {
 	objectivec.Object
@@ -68,6 +69,7 @@ var _ IGTShaderProfilerMCABinaryList = GTShaderProfilerMCABinaryList{}
 //   - [IGTShaderProfilerMCABinaryList.AllocatedGPRCount]
 //   - [IGTShaderProfilerMCABinaryList.HighRegisterCount]
 //   - [IGTShaderProfilerMCABinaryList.McaBinaries]
+//   - [IGTShaderProfilerMCABinaryList.InitWithMioTraceDataPipelineStateIdProgramType]
 //   - [IGTShaderProfilerMCABinaryList.InitWithShaderProfilerResultPipelineStateIdProgramType]
 type IGTShaderProfilerMCABinaryList interface {
 	objectivec.IObject
@@ -77,6 +79,7 @@ type IGTShaderProfilerMCABinaryList interface {
 	AllocatedGPRCount() int32
 	HighRegisterCount() int32
 	McaBinaries() foundation.INSArray
+	InitWithMioTraceDataPipelineStateIdProgramType(data objectivec.IObject, id uint64, type_ uint32) GTShaderProfilerMCABinaryList
 	InitWithShaderProfilerResultPipelineStateIdProgramType(result objectivec.IObject, id uint64, type_ uint32) GTShaderProfilerMCABinaryList
 }
 
@@ -99,12 +102,30 @@ func NewGTShaderProfilerMCABinaryList() GTShaderProfilerMCABinaryList {
 	return rv
 }
 
+func NewGTShaderProfilerMCABinaryListWithMioTraceDataPipelineStateIdProgramType(data objectivec.IObject, id uint64, type_ uint32) GTShaderProfilerMCABinaryList {
+	instance := getGTShaderProfilerMCABinaryListClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMioTraceData:pipelineStateId:programType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerMCABinaryList{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMioTraceData:pipelineStateId:programType:"), data, id, type_)
+	return GTShaderProfilerMCABinaryListFromID(rv)
+}
+
 func NewGTShaderProfilerMCABinaryListWithShaderProfilerResultPipelineStateIdProgramType(result objectivec.IObject, id uint64, type_ uint32) GTShaderProfilerMCABinaryList {
 	instance := getGTShaderProfilerMCABinaryListClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithShaderProfilerResult:pipelineStateId:programType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerMCABinaryList{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShaderProfilerResult:pipelineStateId:programType:"), result, id, type_)
 	return GTShaderProfilerMCABinaryListFromID(rv)
 }
 
+func (g GTShaderProfilerMCABinaryList) InitWithMioTraceDataPipelineStateIdProgramType(data objectivec.IObject, id uint64, type_ uint32) GTShaderProfilerMCABinaryList {
+	rv := objc.SendIfResponds[GTShaderProfilerMCABinaryList](g.ID, objc.Sel("initWithMioTraceData:pipelineStateId:programType:"), data, id, type_)
+	return rv
+}
 func (g GTShaderProfilerMCABinaryList) InitWithShaderProfilerResultPipelineStateIdProgramType(result objectivec.IObject, id uint64, type_ uint32) GTShaderProfilerMCABinaryList {
 	rv := objc.SendIfResponds[GTShaderProfilerMCABinaryList](g.ID, objc.Sel("initWithShaderProfilerResult:pipelineStateId:programType:"), result, id, type_)
 	return rv

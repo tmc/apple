@@ -49,6 +49,9 @@ func (o DVTOutputStreamObject) HasSpace() bool {
 	return rv
 }
 func (o DVTOutputStreamObject) WriteError(write objectivec.IObject) (int64, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("write:error:")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "write:error:"}
+	}
 	rv, err := objc.SendWithError[int64](o.ID, objc.Sel("write:error:"), write)
 	if err != nil {
 		return 0, err

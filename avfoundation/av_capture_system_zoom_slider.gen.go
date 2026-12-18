@@ -3,7 +3,6 @@
 package avfoundation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -116,8 +115,12 @@ func NewAVCaptureSystemZoomSlider() AVCaptureSystemZoomSlider {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureSystemZoomSlider instead.
-var NewCaptureSystemZoomSlider = NewAVCaptureSystemZoomSlider
+// Deprecated: Use [NewAVCaptureSystemZoomSlider] instead.
+//
+//go:fix inline
+func NewCaptureSystemZoomSlider() AVCaptureSystemZoomSlider {
+	return NewAVCaptureSystemZoomSlider()
+}
 
 // Creates a slider to control the video zoom factor of a capture device.
 //
@@ -135,8 +138,12 @@ func NewAVCaptureSystemZoomSliderWithDevice(device IAVCaptureDevice) AVCaptureSy
 	return AVCaptureSystemZoomSliderFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureSystemZoomSliderWithDevice instead.
-var NewCaptureSystemZoomSliderWithDevice = NewAVCaptureSystemZoomSliderWithDevice
+// Deprecated: Use [NewAVCaptureSystemZoomSliderWithDevice] instead.
+//
+//go:fix inline
+func NewCaptureSystemZoomSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemZoomSlider {
+	return NewAVCaptureSystemZoomSliderWithDevice(device)
+}
 
 // Creates a slider to control the video zoom factor of a capture device.
 //
@@ -175,19 +182,4 @@ func (c AVCaptureSystemZoomSlider) InitWithDeviceAction(device IAVCaptureDevice,
 	defer _cleanup1()
 	rv := objc.Send[AVCaptureSystemZoomSlider](c.ID, objc.Sel("initWithDevice:action:"), device, _block1)
 	return rv
-}
-
-// InitWithDeviceActionSync is a synchronous wrapper around [AVCaptureSystemZoomSlider.InitWithDeviceAction].
-// It blocks until the completion handler fires or the context is cancelled.
-func (c AVCaptureSystemZoomSlider) InitWithDeviceActionSync(ctx context.Context, device IAVCaptureDevice) (float64, error) {
-	done := make(chan float64, 1)
-	c.InitWithDeviceAction(device, func(val float64) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0.0, ctx.Err()
-	}
 }

@@ -82,6 +82,7 @@ func (nc NSArrayControllerClass) Alloc() NSArrayController {
 //   - [NSArrayController.SelectionIndexes]: An index set containing the indexes of the receiver’s currently selected objects in the content array
 //   - [NSArrayController.AddSelectionIndexes]: Adds the objects at the specified indexes in the receiver’s content array to the current selection.
 //   - [NSArrayController.RemoveSelectionIndexes]: Removes the object as the specified indexes from the receiver’s current selection.
+//   - [NSArrayController.SetSelectedObjects]: Sets the specified objects as the receiver’s current selection.
 //   - [NSArrayController.AddSelectedObjects]: Adds the specified objects from the receiver’s content array to the current selection.
 //   - [NSArrayController.RemoveSelectedObjects]: Removes the specified objects from the receiver’s current selection.
 //   - [NSArrayController.SelectNext]: Selects the next object, relative to the current selection, in the receiver’s arranged content.
@@ -166,6 +167,7 @@ func NSArrayControllerFromID(id objc.ID) NSArrayController {
 //   - [INSArrayController.SelectionIndexes]: An index set containing the indexes of the receiver’s currently selected objects in the content array
 //   - [INSArrayController.AddSelectionIndexes]: Adds the objects at the specified indexes in the receiver’s content array to the current selection.
 //   - [INSArrayController.RemoveSelectionIndexes]: Removes the object as the specified indexes from the receiver’s current selection.
+//   - [INSArrayController.SetSelectedObjects]: Sets the specified objects as the receiver’s current selection.
 //   - [INSArrayController.AddSelectedObjects]: Adds the specified objects from the receiver’s content array to the current selection.
 //   - [INSArrayController.RemoveSelectedObjects]: Removes the specified objects from the receiver’s current selection.
 //   - [INSArrayController.SelectNext]: Selects the next object, relative to the current selection, in the receiver’s arranged content.
@@ -249,6 +251,8 @@ type INSArrayController interface {
 	AddSelectionIndexes(indexes foundation.NSIndexSet) bool
 	// Removes the object as the specified indexes from the receiver’s current selection.
 	RemoveSelectionIndexes(indexes foundation.NSIndexSet) bool
+	// Sets the specified objects as the receiver’s current selection.
+	SetSelectedObjects(objects foundation.INSArray) bool
 	// Adds the specified objects from the receiver’s content array to the current selection.
 	AddSelectedObjects(objects foundation.INSArray) bool
 	// Removes the specified objects from the receiver’s current selection.
@@ -323,8 +327,12 @@ func NewNSArrayController() NSArrayController {
 	return rv
 }
 
-// Deprecated: use NewNSArrayController instead.
-var NewArrayController = NewNSArrayController
+// Deprecated: Use [NewNSArrayController] instead.
+//
+//go:fix inline
+func NewArrayController() NSArrayController {
+	return NewNSArrayController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSObjectController/init(coder:)
 func NewNSArrayControllerWithCoder(coder foundation.INSCoder) NSArrayController {
@@ -333,8 +341,12 @@ func NewNSArrayControllerWithCoder(coder foundation.INSCoder) NSArrayController 
 	return NSArrayControllerFromID(rv)
 }
 
-// Deprecated: use NewNSArrayControllerWithCoder instead.
-var NewArrayControllerWithCoder = NewNSArrayControllerWithCoder
+// Deprecated: Use [NewNSArrayControllerWithCoder] instead.
+//
+//go:fix inline
+func NewArrayControllerWithCoder(coder foundation.INSCoder) NSArrayController {
+	return NewNSArrayControllerWithCoder(coder)
+}
 
 // Initializes and returns an [NSObjectController] object with the given
 // content.
@@ -353,8 +365,12 @@ func NewNSArrayControllerWithContent(content objectivec.IObject) NSArrayControll
 	return NSArrayControllerFromID(rv)
 }
 
-// Deprecated: use NewNSArrayControllerWithContent instead.
-var NewArrayControllerWithContent = NewNSArrayControllerWithContent
+// Deprecated: Use [NewNSArrayControllerWithContent] instead.
+//
+//go:fix inline
+func NewArrayControllerWithContent(content objectivec.IObject) NSArrayController {
+	return NewNSArrayControllerWithContent(content)
+}
 
 // Returns a given array, appropriately sorted and filtered.
 //
@@ -468,6 +484,23 @@ func (a NSArrayController) AddSelectionIndexes(indexes foundation.NSIndexSet) bo
 // See: https://developer.apple.com/documentation/AppKit/NSArrayController/removeSelectionIndexes(_:)
 func (a NSArrayController) RemoveSelectionIndexes(indexes foundation.NSIndexSet) bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("removeSelectionIndexes:"), indexes)
+	return rv
+}
+
+// Sets the specified objects as the receiver’s current selection.
+//
+// # Return Value
+//
+// true if the selection was changed.
+//
+// # Discussion
+//
+// Attempting to change the selection may cause a [NSController.CommitEditing]
+// message which fails, thus denying the selection change.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSArrayController/setSelectedObjects(_:)
+func (a NSArrayController) SetSelectedObjects(objects foundation.INSArray) bool {
+	rv := objc.Send[bool](a.ID, objc.Sel("setSelectedObjects:"), objects)
 	return rv
 }
 

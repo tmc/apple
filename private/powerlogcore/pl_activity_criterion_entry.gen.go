@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -122,16 +123,19 @@ func (p PLActivityCriterionEntry) ScheduleEntryListener() {
 var _plactivitycriterionentry_setcriterionblock_p0_key byte
 
 func (p PLActivityCriterionEntry) SetCriterionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setCriterionBlock:"), _block0)
 }
 func (p PLActivityCriterionEntry) InitWithEntryKeyWithCriterionBlock(key objectivec.IObject, block VoidHandler) PLActivityCriterionEntry {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[PLActivityCriterionEntry](p.ID, objc.Sel("initWithEntryKey:withCriterionBlock:"), key, _block1)
 	return rv
 }
 func (p PLActivityCriterionEntry) InitWithEntryKeyWithFilterWithCriterionBlock(key objectivec.IObject, filter objectivec.IObject, block VoidHandler) PLActivityCriterionEntry {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLActivityCriterionEntry](p.ID, objc.Sel("initWithEntryKey:withFilter:withCriterionBlock:"), key, filter, _block2)
 	return rv
 }
@@ -171,44 +175,10 @@ func (p PLActivityCriterionEntry) SetFilter(value foundation.INSDictionary) {
 // SetCriterionBlockSync is a synchronous wrapper around [PLActivityCriterionEntry.SetCriterionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLActivityCriterionEntry) SetCriterionBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetCriterionBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithEntryKeyWithCriterionBlockSync is a synchronous wrapper around [PLActivityCriterionEntry.InitWithEntryKeyWithCriterionBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLActivityCriterionEntry) InitWithEntryKeyWithCriterionBlockSync(ctx context.Context, key objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithEntryKeyWithCriterionBlock(key, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithEntryKeyWithFilterWithCriterionBlockSync is a synchronous wrapper around [PLActivityCriterionEntry.InitWithEntryKeyWithFilterWithCriterionBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLActivityCriterionEntry) InitWithEntryKeyWithFilterWithCriterionBlockSync(ctx context.Context, key objectivec.IObject, filter objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithEntryKeyWithFilterWithCriterionBlock(key, filter, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -147,8 +147,12 @@ func NewNSISO8601DateFormatterWithCoder(coder INSCoder) ISO8601DateFormatter {
 	return ISO8601DateFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSISO8601DateFormatterWithCoder instead.
-var NewISO8601DateFormatterWithCoder = NewNSISO8601DateFormatterWithCoder
+// Deprecated: Use [NewNSISO8601DateFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewISO8601DateFormatterWithCoder(coder INSCoder) ISO8601DateFormatter {
+	return NewNSISO8601DateFormatterWithCoder(coder)
+}
 
 // Creates and returns an ISO 8601 formatted string representation of the
 // specified date.

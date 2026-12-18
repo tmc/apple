@@ -159,7 +159,7 @@ func (d DTKPCPU) EventFromNameOrAlias(alias objectivec.IObject) objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (d DTKPCPU) KpepDB() KpepDbRef {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("kpepDB"))
+	rv := objc.SendIfResponds[KpepDbRef](d.ID, objc.Sel("kpepDB"))
 	return KpepDbRef(rv)
 }
 func (d DTKPCPU) MnemonicToAliasMapping() objectivec.IObject {
@@ -175,7 +175,6 @@ func (_DTKPCPUClass DTKPCPUClass) CpuNamedFromSerializedDataError(named objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTKPCPUClass.class), objc.Sel("cpuNamed:fromSerializedData:error:"), named, data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

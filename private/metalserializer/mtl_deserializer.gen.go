@@ -720,7 +720,8 @@ func (m MTLDeserializer) NewTiledTextureViewWithBufferAllocator(buffer unsafe.Po
 	return rv
 }
 func (m MTLDeserializer) NotifyListenerForEventWithSerializedDataSerializedDataSizeBlockAllocator(data string, size uint64, block VoidHandler, allocator objectivec.IObject) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("notifyListenerForEventWithSerializedData:serializedDataSize:block:allocator:"), unsafe.Pointer(unsafe.StringData(data+"\x00")), size, _block2, allocator)
 }
 func (m MTLDeserializer) OperationWithSerializedDataSerializedDataSize(data string, size uint64) bool {
@@ -812,8 +813,10 @@ func (m MTLDeserializer) SizeInfoForHeapSerializedDataSizeAllocator(heap unsafe.
 	return rv
 }
 func (m MTLDeserializer) SubmitCommandSegmentsLengthsCountSubmissionCompletedCommandBufferCompletedCommandQueueRef(segments unsafe.Pointer, lengths *uint64, count uint64, completed VoidHandler, completed2 VoidHandler, ref uint32) {
-	_block3, _ := NewVoidBlock(completed)
-	_block4, _ := NewVoidBlock(completed2)
+	_block3, _cleanup3 := NewVoidBlock(completed)
+	defer _cleanup3()
+	_block4, _cleanup4 := NewVoidBlock(completed2)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("submitCommandSegments:lengths:count:submissionCompleted:commandBufferCompleted:commandQueueRef:"), segments, lengths, count, _block3, _block4, ref)
 }
 func (m MTLDeserializer) UniqueIdentifierSerializedDataSizeAllocator(identifier unsafe.Pointer, size uint64, allocator objectivec.IObject) bool {

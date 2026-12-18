@@ -132,8 +132,12 @@ func NewAVAsynchronousCIImageFilteringRequest() AVAsynchronousCIImageFilteringRe
 	return rv
 }
 
-// Deprecated: use NewAVAsynchronousCIImageFilteringRequest instead.
-var NewAsynchronousCIImageFilteringRequest = NewAVAsynchronousCIImageFilteringRequest
+// Deprecated: Use [NewAVAsynchronousCIImageFilteringRequest] instead.
+//
+//go:fix inline
+func NewAsynchronousCIImageFilteringRequest() AVAsynchronousCIImageFilteringRequest {
+	return NewAVAsynchronousCIImageFilteringRequest()
+}
 
 // The current video frame image.
 //

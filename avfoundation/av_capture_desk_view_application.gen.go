@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -112,8 +113,12 @@ func NewAVCaptureDeskViewApplication() AVCaptureDeskViewApplication {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureDeskViewApplication instead.
-var NewCaptureDeskViewApplication = NewAVCaptureDeskViewApplication
+// Deprecated: Use [NewAVCaptureDeskViewApplication] instead.
+//
+//go:fix inline
+func NewCaptureDeskViewApplication() AVCaptureDeskViewApplication {
+	return NewAVCaptureDeskViewApplication()
+}
 
 // Launches Desk View with no additional configuration and then performs a
 // completion handler if you specify it.
@@ -170,29 +175,39 @@ func (c AVCaptureDeskViewApplication) PresentWithLaunchConfigurationCompletionHa
 // Present is a synchronous wrapper around [AVCaptureDeskViewApplication.PresentWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c AVCaptureDeskViewApplication) Present(ctx context.Context) error {
-	done := make(chan error, 1)
-	c.PresentWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.PresentWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // PresentWithLaunchConfiguration is a synchronous wrapper around [AVCaptureDeskViewApplication.PresentWithLaunchConfigurationCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c AVCaptureDeskViewApplication) PresentWithLaunchConfiguration(ctx context.Context, launchConfiguration IAVCaptureDeskViewApplicationLaunchConfiguration) error {
-	done := make(chan error, 1)
-	c.PresentWithLaunchConfigurationCompletionHandler(launchConfiguration, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.PresentWithLaunchConfigurationCompletionHandler(launchConfiguration, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

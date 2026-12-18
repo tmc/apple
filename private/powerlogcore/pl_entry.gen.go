@@ -104,6 +104,7 @@ func (pc PLEntryClass) Alloc() PLEntry {
 //   - [PLEntry.InitWithEntryKey]
 //   - [PLEntry.InitWithEntryKeyWithData]
 //   - [PLEntry.InitWithEntryKeyWithDate]
+//   - [PLEntry.InitWithEntryKeyWithDateCapacity]
 //   - [PLEntry.InitWithEntryKeyWithRawData]
 //   - [PLEntry.Values]
 type PLEntry struct {
@@ -181,6 +182,7 @@ var _ IPLEntry = PLEntry{}
 //   - [IPLEntry.InitWithEntryKey]
 //   - [IPLEntry.InitWithEntryKeyWithData]
 //   - [IPLEntry.InitWithEntryKeyWithDate]
+//   - [IPLEntry.InitWithEntryKeyWithDateCapacity]
 //   - [IPLEntry.InitWithEntryKeyWithRawData]
 //   - [IPLEntry.Values]
 type IPLEntry interface {
@@ -247,6 +249,7 @@ type IPLEntry interface {
 	InitWithEntryKey(key objectivec.IObject) PLEntry
 	InitWithEntryKeyWithData(key objectivec.IObject, data objectivec.IObject) PLEntry
 	InitWithEntryKeyWithDate(key objectivec.IObject, date objectivec.IObject) PLEntry
+	InitWithEntryKeyWithDateCapacity(key objectivec.IObject, date objectivec.IObject, capacity uint64) PLEntry
 	InitWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.IObject) PLEntry
 	Values() foundation.INSArray
 }
@@ -327,6 +330,16 @@ func NewPLEntryWithEntryKeyWithDate(key objectivec.IObject, date objectivec.IObj
 		return PLEntry{}
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withDate:"), key, date)
+	return PLEntryFromID(rv)
+}
+
+func NewPLEntryWithEntryKeyWithDateCapacity(key objectivec.IObject, date objectivec.IObject, capacity uint64) PLEntry {
+	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withDate:capacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withDate:capacity:"), key, date, capacity)
 	return PLEntryFromID(rv)
 }
 
@@ -457,6 +470,10 @@ func (p PLEntry) InitWithEntryKeyWithData(key objectivec.IObject, data objective
 }
 func (p PLEntry) InitWithEntryKeyWithDate(key objectivec.IObject, date objectivec.IObject) PLEntry {
 	rv := objc.SendIfResponds[PLEntry](p.ID, objc.Sel("initWithEntryKey:withDate:"), key, date)
+	return rv
+}
+func (p PLEntry) InitWithEntryKeyWithDateCapacity(key objectivec.IObject, date objectivec.IObject, capacity uint64) PLEntry {
+	rv := objc.SendIfResponds[PLEntry](p.ID, objc.Sel("initWithEntryKey:withDate:capacity:"), key, date, capacity)
 	return rv
 }
 func (p PLEntry) InitWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.IObject) PLEntry {

@@ -121,8 +121,12 @@ func NewNSFontAssetRequest() NSFontAssetRequest {
 	return rv
 }
 
-// Deprecated: use NewNSFontAssetRequest instead.
-var NewFontAssetRequest = NewNSFontAssetRequest
+// Deprecated: Use [NewNSFontAssetRequest] instead.
+//
+//go:fix inline
+func NewFontAssetRequest() NSFontAssetRequest {
+	return NewNSFontAssetRequest()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/init(fontDescriptors:options:)
 func NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
@@ -131,8 +135,12 @@ func NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDes
 	return NSFontAssetRequestFromID(rv)
 }
 
-// Deprecated: use NewNSFontAssetRequestWithFontDescriptorsOptions instead.
-var NewFontAssetRequestWithFontDescriptorsOptions = NewNSFontAssetRequestWithFontDescriptorsOptions
+// Deprecated: Use [NewNSFontAssetRequestWithFontDescriptorsOptions] instead.
+//
+//go:fix inline
+func NewFontAssetRequestWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {
+	return NewNSFontAssetRequestWithFontDescriptorsOptions(fontDescriptors, options)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontAssetRequest/init(fontDescriptors:options:)
 func (f NSFontAssetRequest) InitWithFontDescriptorsOptions(fontDescriptors []NSFontDescriptor, options NSFontAssetRequestOptions) NSFontAssetRequest {

@@ -133,8 +133,12 @@ func NewSKMutableTexture() SKMutableTexture {
 	return rv
 }
 
-// Deprecated: use NewSKMutableTexture instead.
-var NewMutableTexture = NewSKMutableTexture
+// Deprecated: Use [NewSKMutableTexture] instead.
+//
+//go:fix inline
+func NewMutableTexture() SKMutableTexture {
+	return NewSKMutableTexture()
+}
 
 // Initializes an empty texture with a specific size.
 //
@@ -156,8 +160,12 @@ func NewSKMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
 	return SKMutableTextureFromID(rv)
 }
 
-// Deprecated: use NewSKMutableTextureWithSize instead.
-var NewMutableTextureWithSize = NewSKMutableTextureWithSize
+// Deprecated: Use [NewSKMutableTextureWithSize] instead.
+//
+//go:fix inline
+func NewMutableTextureWithSize(size corefoundation.CGSize) SKMutableTexture {
+	return NewSKMutableTextureWithSize(size)
+}
 
 // Initializes an empty texture with a specific size and format.
 //
@@ -188,8 +196,12 @@ func NewSKMutableTextureWithSizePixelFormat(size corefoundation.CGSize, format i
 	return SKMutableTextureFromID(rv)
 }
 
-// Deprecated: use NewSKMutableTextureWithSizePixelFormat instead.
-var NewMutableTextureWithSizePixelFormat = NewSKMutableTextureWithSizePixelFormat
+// Deprecated: Use [NewSKMutableTextureWithSizePixelFormat] instead.
+//
+//go:fix inline
+func NewMutableTextureWithSizePixelFormat(size corefoundation.CGSize, format int32) SKMutableTexture {
+	return NewSKMutableTextureWithSizePixelFormat(size, format)
+}
 
 // Initializes an empty texture with a specific size and format.
 //

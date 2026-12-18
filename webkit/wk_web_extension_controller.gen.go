@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -476,7 +477,8 @@ func (w WKWebExtensionController) ExtensionContextForExtension(extension IWKWebE
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/fetchDataRecord(ofTypes:for:completionHandler:)
 func (w WKWebExtensionController) FetchDataRecordOfTypesForExtensionContextCompletionHandler(dataTypes foundation.INSSet, extensionContext IWKWebExtensionContext, completionHandler WKWebExtensionDataRecordHandler) {
-	_block2, _ := NewWKWebExtensionDataRecordBlock(completionHandler)
+	_block2, _cleanup2 := NewWKWebExtensionDataRecordBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("fetchDataRecordOfTypes:forExtensionContext:completionHandler:"), dataTypes, extensionContext, _block2)
 }
 
@@ -491,7 +493,8 @@ func (w WKWebExtensionController) FetchDataRecordOfTypesForExtensionContextCompl
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/fetchDataRecords(ofTypes:completionHandler:)
 func (w WKWebExtensionController) FetchDataRecordsOfTypesCompletionHandler(dataTypes foundation.INSSet, completionHandler WKWebExtensionDataRecordArrayHandler) {
-	_block1, _ := NewWKWebExtensionDataRecordArrayBlock(completionHandler)
+	_block1, _cleanup1 := NewWKWebExtensionDataRecordArrayBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("fetchDataRecordsOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
@@ -507,7 +510,6 @@ func (w WKWebExtensionController) LoadExtensionContextError(extensionContext IWK
 	var errorPtr objc.ID
 	rv := objc.Send[bool](w.ID, objc.Sel("loadExtensionContext:error:"), extensionContext, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -527,7 +529,8 @@ func (w WKWebExtensionController) LoadExtensionContextError(extensionContext IWK
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionController/removeData(ofTypes:from:completionHandler:)
 func (w WKWebExtensionController) RemoveDataOfTypesFromDataRecordsCompletionHandler(dataTypes foundation.INSSet, dataRecords []WKWebExtensionDataRecord, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("removeDataOfTypes:fromDataRecords:completionHandler:"), dataTypes, dataRecords, _block2)
 }
 
@@ -542,7 +545,6 @@ func (w WKWebExtensionController) UnloadExtensionContextError(extensionContext I
 	var errorPtr objc.ID
 	rv := objc.Send[bool](w.ID, objc.Sel("unloadExtensionContext:error:"), extensionContext, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -669,33 +671,31 @@ func (_WKWebExtensionControllerClass WKWebExtensionControllerClass) AllExtension
 // FetchDataRecordOfTypesForExtensionContext is a synchronous wrapper around [WKWebExtensionController.FetchDataRecordOfTypesForExtensionContextCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebExtensionController) FetchDataRecordOfTypesForExtensionContext(ctx context.Context, dataTypes foundation.INSSet, extensionContext IWKWebExtensionContext) (*WKWebExtensionDataRecord, error) {
-	done := make(chan *WKWebExtensionDataRecord, 1)
-	w.FetchDataRecordOfTypesForExtensionContextCompletionHandler(dataTypes, extensionContext, func(val *WKWebExtensionDataRecord) {
-		done <- val
+	done := objcresult.New(func(val *WKWebExtensionDataRecord) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	w.FetchDataRecordOfTypesForExtensionContextCompletionHandler(dataTypes, extensionContext, func(val *WKWebExtensionDataRecord) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
 
 // FetchDataRecordsOfTypes is a synchronous wrapper around [WKWebExtensionController.FetchDataRecordsOfTypesCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebExtensionController) FetchDataRecordsOfTypes(ctx context.Context, dataTypes foundation.INSSet) ([]WKWebExtensionDataRecord, error) {
-	done := make(chan []WKWebExtensionDataRecord, 1)
+	done := objcresult.New(func(*[]WKWebExtensionDataRecord) {})
 	w.FetchDataRecordsOfTypesCompletionHandler(dataTypes, func(val *[]WKWebExtensionDataRecord) {
 		var out []WKWebExtensionDataRecord
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }

@@ -219,8 +219,12 @@ func NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender(challenge 
 	return URLAuthenticationChallengeFromID(rv)
 }
 
-// Deprecated: use NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender instead.
-var NewURLAuthenticationChallengeWithAuthenticationChallengeSender = NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender
+// Deprecated: Use [NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender] instead.
+//
+//go:fix inline
+func NewURLAuthenticationChallengeWithAuthenticationChallengeSender(challenge INSURLAuthenticationChallenge, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
+	return NewNSURLAuthenticationChallengeWithAuthenticationChallengeSender(challenge, sender)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func NewNSURLAuthenticationChallengeWithCoder(coder INSCoder) URLAuthenticationChallenge {
@@ -229,8 +233,12 @@ func NewNSURLAuthenticationChallengeWithCoder(coder INSCoder) URLAuthenticationC
 	return URLAuthenticationChallengeFromID(rv)
 }
 
-// Deprecated: use NewNSURLAuthenticationChallengeWithCoder instead.
-var NewURLAuthenticationChallengeWithCoder = NewNSURLAuthenticationChallengeWithCoder
+// Deprecated: Use [NewNSURLAuthenticationChallengeWithCoder] instead.
+//
+//go:fix inline
+func NewURLAuthenticationChallengeWithCoder(coder INSCoder) URLAuthenticationChallenge {
+	return NewNSURLAuthenticationChallengeWithCoder(coder)
+}
 
 // Initializes an authentication challenge from parameters you provide.
 //
@@ -275,8 +283,12 @@ func NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviou
 	return URLAuthenticationChallengeFromID(rv)
 }
 
-// Deprecated: use NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender instead.
-var NewURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender = NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender
+// Deprecated: Use [NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender] instead.
+//
+//go:fix inline
+func NewURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(space INSURLProtectionSpace, credential INSURLCredential, previousFailureCount int, response INSURLResponse, error_ INSError, sender NSURLAuthenticationChallengeSender) URLAuthenticationChallenge {
+	return NewNSURLAuthenticationChallengeWithProtectionSpaceProposedCredentialPreviousFailureCountFailureResponseErrorSender(space, credential, previousFailureCount, response, error_, sender)
+}
 
 // Creates an authentication challenge from an existing challenge instance.
 //

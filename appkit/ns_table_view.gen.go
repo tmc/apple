@@ -949,8 +949,12 @@ func NewNSTableView() NSTableView {
 	return rv
 }
 
-// Deprecated: use NewNSTableView instead.
-var NewTableView = NewNSTableView
+// Deprecated: Use [NewNSTableView] instead.
+//
+//go:fix inline
+func NewTableView() NSTableView {
+	return NewNSTableView()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(coder:)
 func NewNSTableViewWithCoder(coder foundation.INSCoder) NSTableView {
@@ -959,8 +963,12 @@ func NewNSTableViewWithCoder(coder foundation.INSCoder) NSTableView {
 	return NSTableViewFromID(rv)
 }
 
-// Deprecated: use NewNSTableViewWithCoder instead.
-var NewTableViewWithCoder = NewNSTableViewWithCoder
+// Deprecated: Use [NewNSTableViewWithCoder] instead.
+//
+//go:fix inline
+func NewTableViewWithCoder(coder foundation.INSCoder) NSTableView {
+	return NewNSTableViewWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/init(frame:)
 func NewNSTableViewWithFrame(frameRect corefoundation.CGRect) NSTableView {
@@ -969,8 +977,12 @@ func NewNSTableViewWithFrame(frameRect corefoundation.CGRect) NSTableView {
 	return NSTableViewFromID(rv)
 }
 
-// Deprecated: use NewNSTableViewWithFrame instead.
-var NewTableViewWithFrame = NewNSTableViewWithFrame
+// Deprecated: Use [NewNSTableViewWithFrame] instead.
+//
+//go:fix inline
+func NewTableViewWithFrame(frameRect corefoundation.CGRect) NSTableView {
+	return NewNSTableViewWithFrame(frameRect)
+}
 
 // Marks the table view as needing redisplay, so it will reload the data for
 // visible cells and draw the new values.
@@ -1444,10 +1456,11 @@ func (t NSTableView) TableColumnWithIdentifier(identifier NSUserInterfaceItemIde
 //
 // # Discussion
 //
-// Replaces the deprecated [NSTableView.SelectColumnByExtendingSelection]
-// method.
+// Replaces the deprecated [selectColumn:byExtendingSelection:] method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/selectColumnIndexes(_:byExtendingSelection:)
+//
+// [selectColumn:byExtendingSelection:]: https://developer.apple.com/documentation/AppKit/NSTableView/selectColumn:byExtendingSelection:
 func (t NSTableView) SelectColumnIndexesByExtendingSelection(indexes foundation.NSIndexSet, extend bool) {
 	objc.Send[struct{}](t.ID, objc.Sel("selectColumnIndexes:byExtendingSelection:"), indexes, extend)
 }
@@ -1505,9 +1518,11 @@ func (t NSTableView) IsColumnSelected(column int) bool {
 //
 // # Discussion
 //
-// Replaces the deprecated [NSTableView.SelectRowByExtendingSelection] method.
+// Replaces the deprecated [selectRow:byExtendingSelection:] method.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTableView/selectRowIndexes(_:byExtendingSelection:)
+//
+// [selectRow:byExtendingSelection:]: https://developer.apple.com/documentation/AppKit/NSTableView/selectRow:byExtendingSelection:
 func (t NSTableView) SelectRowIndexesByExtendingSelection(indexes foundation.NSIndexSet, extend bool) {
 	objc.Send[struct{}](t.ID, objc.Sel("selectRowIndexes:byExtendingSelection:"), indexes, extend)
 }
@@ -2885,6 +2900,80 @@ func (t NSTableView) UndoManagerForTextView(view INSTextView) foundation.UndoMan
 func (t NSTableView) ValidateUserInterfaceItem(item NSValidatedUserInterfaceItem) bool {
 	rv := objc.Send[bool](t.ID, objc.Sel("validateUserInterfaceItem:"), item)
 	return rv
+}
+
+// Informs the delegate that the text object has changed its characters or
+// formatting attributes.
+//
+// # Discussion
+//
+// The name of `aNotification` is [didChangeNotification].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textDidChange(_:)
+//
+// [didChangeNotification]: https://developer.apple.com/documentation/AppKit/NSText/didChangeNotification
+func (t NSTableView) TextDidChange(notification foundation.NSNotification) {
+	objc.Send[struct{}](t.ID, objc.Sel("textDidChange:"), notification)
+}
+
+// Invoked when a text object begins to change its text, this method requests
+// permission for `aTextObject` to begin editing.
+//
+// # Discussion
+//
+// If the delegate returns true, the text object proceeds to make changes. If
+// the delegate returns false, the text object abandons the editing operation.
+// This method is also invoked when the user drags and drops a file onto the
+// text object.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textShouldBeginEditing(_:)
+func (t NSTableView) TextShouldBeginEditing(textObject INSText) bool {
+	rv := objc.Send[bool](t.ID, objc.Sel("textShouldBeginEditing:"), textObject)
+	return rv
+}
+
+// Informs the delegate that the text object has begun editing (that the user
+// has begun changing it).
+//
+// # Discussion
+//
+// The name of `aNotification` is [didBeginEditingNotification].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textDidBeginEditing(_:)
+//
+// [didBeginEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didBeginEditingNotification
+func (t NSTableView) TextDidBeginEditing(notification foundation.NSNotification) {
+	objc.Send[struct{}](t.ID, objc.Sel("textDidBeginEditing:"), notification)
+}
+
+// Invoked from a text object’s implementation of
+// [NSResponder.ResignFirstResponder], this method requests permission for
+// `aTextObject` to end editing.
+//
+// # Discussion
+//
+// If the delegate returns true, the text object proceeds to finish editing
+// and resign first responder status. If the delegate returns false, the text
+// object selects all of its text and remains the first responder.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textShouldEndEditing(_:)
+func (t NSTableView) TextShouldEndEditing(textObject INSText) bool {
+	rv := objc.Send[bool](t.ID, objc.Sel("textShouldEndEditing:"), textObject)
+	return rv
+}
+
+// Informs the delegate that the text object has finished editing (that it has
+// resigned first responder status).
+//
+// # Discussion
+//
+// The name of `aNotification` is [didEndEditingNotification].
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextDelegate/textDidEndEditing(_:)
+//
+// [didEndEditingNotification]: https://developer.apple.com/documentation/AppKit/NSText/didEndEditingNotification
+func (t NSTableView) TextDidEndEditing(notification foundation.NSNotification) {
+	objc.Send[struct{}](t.ID, objc.Sel("textDidEndEditing:"), notification)
 }
 
 // The object that provides the data displayed by the table view.

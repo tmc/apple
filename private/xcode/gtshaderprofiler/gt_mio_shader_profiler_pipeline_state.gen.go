@@ -138,6 +138,10 @@ func NewGTMioShaderProfilerPipelineState() GTMioShaderProfilerPipelineState {
 
 func NewGTMioShaderProfilerPipelineStateWithInfoTraceData(info unsafe.Pointer, data objectivec.IObject) GTMioShaderProfilerPipelineState {
 	instance := getGTMioShaderProfilerPipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInfo:traceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderProfilerPipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInfo:traceData:"), info, data)
 	return GTMioShaderProfilerPipelineStateFromID(rv)
 }

@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -234,8 +235,12 @@ func NewAVAssetTrack() AVAssetTrack {
 	return rv
 }
 
-// Deprecated: use NewAVAssetTrack instead.
-var NewAssetTrack = NewAVAssetTrack
+// Deprecated: Use [NewAVAssetTrack] instead.
+//
+//go:fix inline
+func NewAssetTrack() AVAssetTrack {
+	return NewAVAssetTrack()
+}
 
 // Loads metadata items that a track contains for the specified format.
 //
@@ -693,20 +698,25 @@ func (a AVAssetTrack) LoadMetadataForFormat(ctx context.Context, format AVMetada
 		val []AVMetadataItem
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	a.LoadMetadataForFormatCompletionHandler(format, func(val *[]AVMetadataItem, err error) {
 		var out []AVMetadataItem
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadSegmentForTrackTime is a synchronous wrapper around [AVAssetTrack.LoadSegmentForTrackTimeCompletionHandler].
@@ -716,16 +726,26 @@ func (a AVAssetTrack) LoadSegmentForTrackTime(ctx context.Context, trackTime cor
 		val *AVAssetTrackSegment
 		err error
 	}
-	done := make(chan result, 1)
-	a.LoadSegmentForTrackTimeCompletionHandler(trackTime, func(val *AVAssetTrackSegment, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	a.LoadSegmentForTrackTimeCompletionHandler(trackTime, func(val *AVAssetTrackSegment, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadAssociatedTracksOfType is a synchronous wrapper around [AVAssetTrack.LoadAssociatedTracksOfTypeCompletionHandler].
@@ -735,18 +755,23 @@ func (a AVAssetTrack) LoadAssociatedTracksOfType(ctx context.Context, trackAssoc
 		val []AVAssetTrack
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	a.LoadAssociatedTracksOfTypeCompletionHandler(trackAssociationType, func(val *[]AVAssetTrack, err error) {
 		var out []AVAssetTrack
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -177,7 +178,8 @@ func (g GTIntKeyedDictionaryCapture) EncodeWithCoder(coder foundation.INSCoder) 
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (g GTIntKeyedDictionaryCapture) EnumerateKeysAndObjectsUsingBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKeysAndObjectsUsingBlock:"), _block0)
 }
 func (g GTIntKeyedDictionaryCapture) ObjectForIntKey(key int64) objectivec.IObject {
@@ -224,14 +226,10 @@ func (_GTIntKeyedDictionaryCaptureClass GTIntKeyedDictionaryCaptureClass) Suppor
 // EnumerateKeysAndObjectsUsingBlockSync is a synchronous wrapper around [GTIntKeyedDictionaryCapture.EnumerateKeysAndObjectsUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTIntKeyedDictionaryCapture) EnumerateKeysAndObjectsUsingBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKeysAndObjectsUsingBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

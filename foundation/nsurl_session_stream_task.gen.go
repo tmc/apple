@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -53,9 +54,9 @@ func (uc URLSessionStreamTaskClass) Alloc() URLSessionStreamTask {
 // The [NSURLSessionStreamTask] class provides an interface a TCP/IP
 // connection created via [NSURLSession]. Tasks may be created from an
 // [NSURLSession] using the [NSURLSession.StreamTaskWithHostNamePort] and
-// [NSURLSession.StreamTaskWithNetService] methods. They may also be created
-// as a result of an [NSURLSessionDataTask] being upgraded via the HTTP
-// `Upgrade:` response header and appropriate use of the
+// [streamTask(with:)] methods. They may also be created as a result of an
+// [NSURLSessionDataTask] being upgraded via the HTTP `Upgrade:` response
+// header and appropriate use of the
 // [NSURLSessionConfiguration.HTTPShouldUsePipelining] option of
 // [NSURLSessionConfiguration].
 //
@@ -89,6 +90,8 @@ func (uc URLSessionStreamTaskClass) Alloc() URLSessionStreamTask {
 //   - [URLSessionStreamTask.StartSecureConnection]: Completes any enqueued reads and writes, and establishes a secure connection.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionStreamTask
+//
+// [streamTask(with:)]: https://developer.apple.com/documentation/Foundation/URLSession/streamTask(with:)
 type URLSessionStreamTask struct {
 	NSURLSessionTask
 }
@@ -294,14 +297,19 @@ func (u URLSessionStreamTask) StartSecureConnection() {
 // WriteDataTimeout is a synchronous wrapper around [URLSessionStreamTask.WriteDataTimeoutCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLSessionStreamTask) WriteDataTimeout(ctx context.Context, data INSData, timeout float64) error {
-	done := make(chan error, 1)
-	u.WriteDataTimeoutCompletionHandler(data, timeout, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.WriteDataTimeoutCompletionHandler(data, timeout, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

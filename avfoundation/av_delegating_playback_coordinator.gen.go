@@ -167,8 +167,12 @@ func NewAVDelegatingPlaybackCoordinator() AVDelegatingPlaybackCoordinator {
 	return rv
 }
 
-// Deprecated: use NewAVDelegatingPlaybackCoordinator instead.
-var NewDelegatingPlaybackCoordinator = NewAVDelegatingPlaybackCoordinator
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinator] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinator() AVDelegatingPlaybackCoordinator {
+	return NewAVDelegatingPlaybackCoordinator()
+}
 
 // Creates a playback coordinator for a custom playback object.
 //
@@ -186,8 +190,12 @@ func NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate(playbackContr
 	return AVDelegatingPlaybackCoordinatorFromID(rv)
 }
 
-// Deprecated: use NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate instead.
-var NewDelegatingPlaybackCoordinatorWithPlaybackControlDelegate = NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate
+// Deprecated: Use [NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate] instead.
+//
+//go:fix inline
+func NewDelegatingPlaybackCoordinatorWithPlaybackControlDelegate(playbackControlDelegate AVPlaybackCoordinatorPlaybackControlDelegate) AVDelegatingPlaybackCoordinator {
+	return NewAVDelegatingPlaybackCoordinatorWithPlaybackControlDelegate(playbackControlDelegate)
+}
 
 // Creates a playback coordinator for a custom playback object.
 //

@@ -110,8 +110,12 @@ func NewAVPlannedVideoSegmentWritingRequest() AVPlannedVideoSegmentWritingReques
 	return rv
 }
 
-// Deprecated: use NewAVPlannedVideoSegmentWritingRequest instead.
-var NewPlannedVideoSegmentWritingRequest = NewAVPlannedVideoSegmentWritingRequest
+// Deprecated: Use [NewAVPlannedVideoSegmentWritingRequest] instead.
+//
+//go:fix inline
+func NewPlannedVideoSegmentWritingRequest() AVPlannedVideoSegmentWritingRequest {
+	return NewAVPlannedVideoSegmentWritingRequest()
+}
 
 // The number of frames in this planned video segment. This is provided for
 // convenience, and is the same value that was configured for the segment in

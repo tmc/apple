@@ -84,8 +84,12 @@ func NewNSMovie() NSMovie {
 	return rv
 }
 
-// Deprecated: use NewNSMovie instead.
-var NewMovie = NewNSMovie
+// Deprecated: Use [NewNSMovie] instead.
+//
+//go:fix inline
+func NewMovie() NSMovie {
+	return NewNSMovie()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSMovie/initWithCoder:
 func NewNSMovieWithCoder(coder foundation.INSCoder) NSMovie {
@@ -94,8 +98,12 @@ func NewNSMovieWithCoder(coder foundation.INSCoder) NSMovie {
 	return NSMovieFromID(rv)
 }
 
-// Deprecated: use NewNSMovieWithCoder instead.
-var NewMovieWithCoder = NewNSMovieWithCoder
+// Deprecated: Use [NewNSMovieWithCoder] instead.
+//
+//go:fix inline
+func NewMovieWithCoder(coder foundation.INSCoder) NSMovie {
+	return NewNSMovieWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSMovie/initWithMovie:
 func NewNSMovieWithMovie(movie *uintptr) NSMovie {
@@ -104,8 +112,12 @@ func NewNSMovieWithMovie(movie *uintptr) NSMovie {
 	return NSMovieFromID(rv)
 }
 
-// Deprecated: use NewNSMovieWithMovie instead.
-var NewMovieWithMovie = NewNSMovieWithMovie
+// Deprecated: Use [NewNSMovieWithMovie] instead.
+//
+//go:fix inline
+func NewMovieWithMovie(movie *uintptr) NSMovie {
+	return NewNSMovieWithMovie(movie)
+}
 
 func (m NSMovie) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](m.ID, objc.Sel("encodeWithCoder:"), coder)

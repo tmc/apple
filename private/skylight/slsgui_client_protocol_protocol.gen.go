@@ -47,6 +47,9 @@ func (o SLSGUIClientProtocolObject) ConfigGUIClientErrorNotifyQueueNotificationT
 	return objectivec.Object{ID: rv}
 }
 func (o SLSGUIClientProtocolObject) RequestDisplaysIdleError(idle objectivec.IObject) (uint64, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("requestDisplaysIdle:error:")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "requestDisplaysIdle:error:"}
+	}
 	rv, err := objc.SendWithError[uint64](o.ID, objc.Sel("requestDisplaysIdle:error:"), idle)
 	if err != nil {
 		return 0, err

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -188,11 +189,13 @@ func (p PLTimer) Invalidate() {
 var _pltimer_setblock_p0_key byte
 
 func (p PLTimer) SetBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBlock:"), _block0)
 }
 func (p PLTimer) InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLTimer {
-	_block6, _ := NewVoidBlock(block)
+	_block6, _cleanup6 := NewVoidBlock(block)
+	defer _cleanup6()
 	rv := objc.SendIfResponds[PLTimer](p.ID, objc.Sel("initWithFireDate:withInterval:withTolerance:repeats:withUserInfo:withQueue:withBlock:"), date, interval, tolerance, repeats, info, queue, _block6)
 	return rv
 }
@@ -278,29 +281,10 @@ func (p PLTimer) SetWakeEntryNotification(value IPLEntryNotificationOperatorComp
 // SetBlockSync is a synchronous wrapper around [PLTimer.SetBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLTimer) SetBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlockSync is a synchronous wrapper around [PLTimer.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLTimer) InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlockSync(ctx context.Context, date objectivec.IObject, interval float64, tolerance float64, repeats bool, info objectivec.IObject, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithFireDateWithIntervalWithToleranceRepeatsWithUserInfoWithQueueWithBlock(date, interval, tolerance, repeats, info, queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -118,8 +118,12 @@ func NewAVPlannedSegmentConfiguration() AVPlannedSegmentConfiguration {
 	return rv
 }
 
-// Deprecated: use NewAVPlannedSegmentConfiguration instead.
-var NewPlannedSegmentConfiguration = NewAVPlannedSegmentConfiguration
+// Deprecated: Use [NewAVPlannedSegmentConfiguration] instead.
+//
+//go:fix inline
+func NewPlannedSegmentConfiguration() AVPlannedSegmentConfiguration {
+	return NewAVPlannedSegmentConfiguration()
+}
 
 // Creates an instance of AVPlannedSegmentConfiguration specifying the
 // duration of the planned segment.
@@ -145,8 +149,12 @@ func NewAVPlannedSegmentConfigurationWithDuration(duration coremedia.CMTime) AVP
 	return AVPlannedSegmentConfigurationFromID(rv)
 }
 
-// Deprecated: use NewAVPlannedSegmentConfigurationWithDuration instead.
-var NewPlannedSegmentConfigurationWithDuration = NewAVPlannedSegmentConfigurationWithDuration
+// Deprecated: Use [NewAVPlannedSegmentConfigurationWithDuration] instead.
+//
+//go:fix inline
+func NewPlannedSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedSegmentConfiguration {
+	return NewAVPlannedSegmentConfigurationWithDuration(duration)
+}
 
 // Creates an instance of AVPlannedSegmentConfiguration specifying the
 // duration of the planned segment.

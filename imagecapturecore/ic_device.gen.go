@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -319,7 +320,8 @@ func (d ICDevice) RequestOpenSession() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestOpenSession(options:completion:)
 func (d ICDevice) RequestOpenSessionWithOptionsCompletion(options foundation.INSDictionary, completion ErrorHandler) {
-	_block1, _ := NewErrorBlock(completion)
+	_block1, _cleanup1 := NewErrorBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](d.ID, objc.Sel("requestOpenSessionWithOptions:completion:"), options, _block1)
 }
 
@@ -369,7 +371,8 @@ func (d ICDevice) RequestCloseSession() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestCloseSession(options:completion:)
 func (d ICDevice) RequestCloseSessionWithOptionsCompletion(options foundation.INSDictionary, completion ErrorHandler) {
-	_block1, _ := NewErrorBlock(completion)
+	_block1, _cleanup1 := NewErrorBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](d.ID, objc.Sel("requestCloseSessionWithOptions:completion:"), options, _block1)
 }
 
@@ -390,7 +393,8 @@ func (d ICDevice) RequestEject() {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICDevice/requestEject(completion:)
 func (d ICDevice) RequestEjectWithCompletion(completion ErrorHandler) {
-	_block0, _ := NewErrorBlock(completion)
+	_block0, _cleanup0 := NewErrorBlock(completion)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("requestEjectWithCompletion:"), _block0)
 }
 
@@ -619,44 +623,59 @@ func (d ICDevice) SystemSymbolName() string {
 // RequestOpenSessionWithOptionsCompletionSync is a synchronous wrapper around [ICDevice.RequestOpenSessionWithOptionsCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d ICDevice) RequestOpenSessionWithOptionsCompletionSync(ctx context.Context, options foundation.INSDictionary) error {
-	done := make(chan error, 1)
-	d.RequestOpenSessionWithOptionsCompletion(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.RequestOpenSessionWithOptionsCompletion(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestCloseSessionWithOptionsCompletionSync is a synchronous wrapper around [ICDevice.RequestCloseSessionWithOptionsCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d ICDevice) RequestCloseSessionWithOptionsCompletionSync(ctx context.Context, options foundation.INSDictionary) error {
-	done := make(chan error, 1)
-	d.RequestCloseSessionWithOptionsCompletion(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.RequestCloseSessionWithOptionsCompletion(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestEjectSync is a synchronous wrapper around [ICDevice.RequestEjectWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d ICDevice) RequestEjectSync(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.RequestEjectWithCompletion(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.RequestEjectWithCompletion(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

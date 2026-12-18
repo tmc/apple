@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,16 +118,20 @@ func (g GTLoopbackServiceXPCProxy) Echo(echo objectivec.IObject) objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (g GTLoopbackServiceXPCProxy) EchoCompletionHandler(echo objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("echo:completionHandler:"), echo, _block1)
 }
 func (g GTLoopbackServiceXPCProxy) EchoRepeatCallback(echo objectivec.IObject, repeat uint64, callback VoidHandler) {
-	_block2, _ := NewVoidBlock(callback)
+	_block2, _cleanup2 := NewVoidBlock(callback)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("echo:repeat:callback:"), echo, repeat, _block2)
 }
 func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackComplete(echo objectivec.IObject, repeat uint64, callback VoidHandler, complete VoidHandler) {
-	_block2, _ := NewVoidBlock(callback)
-	_block3, _ := NewVoidBlock(complete)
+	_block2, _cleanup2 := NewVoidBlock(callback)
+	defer _cleanup2()
+	_block3, _cleanup3 := NewVoidBlock(complete)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("echo:repeat:callback:complete:"), echo, repeat, _block2, _block3)
 }
 func (g GTLoopbackServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLoopbackServiceXPCProxy {
@@ -137,44 +142,41 @@ func (g GTLoopbackServiceXPCProxy) InitWithConnectionRemoteProperties(connection
 // EchoSync is a synchronous wrapper around [GTLoopbackServiceXPCProxy.EchoCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTLoopbackServiceXPCProxy) EchoSync(ctx context.Context, echo objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.EchoCompletionHandler(echo, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.EchoCompletionHandler(echo, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // EchoRepeatCallbackSync is a synchronous wrapper around [GTLoopbackServiceXPCProxy.EchoRepeatCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackSync(ctx context.Context, echo objectivec.IObject, repeat uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EchoRepeatCallback(echo, repeat, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EchoRepeatCallbackCompleteSync is a synchronous wrapper around [GTLoopbackServiceXPCProxy.EchoRepeatCallbackComplete].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTLoopbackServiceXPCProxy) EchoRepeatCallbackCompleteSync(ctx context.Context, echo objectivec.IObject, repeat uint64, callback VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EchoRepeatCallbackComplete(echo, repeat, callback, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -116,8 +116,12 @@ func NewAVAssetCache() AVAssetCache {
 	return rv
 }
 
-// Deprecated: use NewAVAssetCache instead.
-var NewAssetCache = NewAVAssetCache
+// Deprecated: Use [NewAVAssetCache] instead.
+//
+//go:fix inline
+func NewAssetCache() AVAssetCache {
+	return NewAVAssetCache()
+}
 
 // Returns an array of locally cached media selection options that are
 // available for offline use.

@@ -83,6 +83,10 @@ func NewDvtVMUGroupByNode() DvtVMUGroupByNode {
 
 func NewDvtVMUGroupByNodeWithGraph(graph objectivec.IObject) DvtVMUGroupByNode {
 	instance := getDvtVMUGroupByNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUGroupByNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUGroupByNodeFromID(rv)
 }

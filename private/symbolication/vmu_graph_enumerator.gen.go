@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -141,19 +142,23 @@ func (v VMUGraphEnumerator) DestinationsOfNodes(nodes unsafe.Pointer) unsafe.Poi
 	return rv
 }
 func (v VMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlock(group objectivec.IObject, by objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDestinationsOfGroup:groupedBy:withBlock:"), group, by, _block2)
 }
 func (v VMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlock(node uint32, by objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDestinationsOfNode:groupedBy:withBlock:"), node, by, _block2)
 }
 func (v VMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlock(nodes unsafe.Pointer, by objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateDestinationsOfNodes:groupedBy:withBlock:"), nodes, by, _block2)
 }
 func (v VMUGraphEnumerator) EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, _block1)
 }
 func (v VMUGraphEnumerator) StatusDisplayDescription() objectivec.IObject {
@@ -173,59 +178,43 @@ func (v VMUGraphEnumerator) Graph() IVMUProcessObjectGraph {
 // EnumerateDestinationsOfGroupGroupedByWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateDestinationsOfGroupGroupedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlockSync(ctx context.Context, group objectivec.IObject, by objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateDestinationsOfGroupGroupedByWithBlock(group, by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDestinationsOfNodeGroupedByWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateDestinationsOfNodeGroupedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlockSync(ctx context.Context, node uint32, by objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateDestinationsOfNodeGroupedByWithBlock(node, by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDestinationsOfNodesGroupedByWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateDestinationsOfNodesGroupedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlockSync(ctx context.Context, nodes unsafe.Pointer, by objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateDestinationsOfNodesGroupedByWithBlock(nodes, by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEdgesOfNodeWithBlockSync is a synchronous wrapper around [VMUGraphEnumerator.EnumerateEdgesOfNodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUGraphEnumerator) EnumerateEdgesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateEdgesOfNodeWithBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

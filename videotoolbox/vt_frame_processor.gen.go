@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -144,7 +145,6 @@ func (v VTFrameProcessor) StartSessionWithConfigurationError(configuration VTFra
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("startSessionWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -167,7 +167,8 @@ func (v VTFrameProcessor) StartSessionWithConfigurationError(configuration VTFra
 //
 // See: https://developer.apple.com/documentation/VideoToolbox/VTFrameProcessor/process(parameters:completionHandler:)
 func (v VTFrameProcessor) ProcessWithParametersCompletionHandler(parameters VTFrameProcessorParameters, completionHandler VTFrameProcessorParametersErrorHandler) {
-	_block1, _ := NewVTFrameProcessorParametersErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewVTFrameProcessorParametersErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](v.ID, objc.Sel("processWithParameters:completionHandler:"), parameters, _block1)
 }
 
@@ -221,7 +222,6 @@ func (v VTFrameProcessor) ProcessWithParametersError(parameters VTFrameProcessor
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("processWithParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -238,14 +238,24 @@ func (v VTFrameProcessor) ProcessWithParameters(ctx context.Context, parameters 
 		val VTFrameProcessorParameters
 		err error
 	}
-	done := make(chan result, 1)
-	v.ProcessWithParametersCompletionHandler(parameters, func(val VTFrameProcessorParameters, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	v.ProcessWithParametersCompletionHandler(parameters, func(val VTFrameProcessorParameters, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -432,8 +432,12 @@ func NewNSColor() NSColor {
 	return rv
 }
 
-// Deprecated: use NewNSColor instead.
-var NewColor = NewNSColor
+// Deprecated: Use [NewNSColor] instead.
+//
+//go:fix inline
+func NewColor() NSColor {
+	return NewNSColor()
+}
 
 // Returns the color object specified by the given control tint.
 //
@@ -450,8 +454,12 @@ func NewNSColorForControlTint(controlTint NSControlTint) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorForControlTint instead.
-var NewColorForControlTint = NewNSColorForControlTint
+// Deprecated: Use [NewNSColorForControlTint] instead.
+//
+//go:fix inline
+func NewColorForControlTint(controlTint NSControlTint) NSColor {
+	return NewNSColorForControlTint(controlTint)
+}
 
 // Creates a color object from color data currently on the pasteboard.
 //
@@ -469,8 +477,12 @@ func NewNSColorFromPasteboard(pasteBoard INSPasteboard) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorFromPasteboard instead.
-var NewColorFromPasteboard = NewNSColorFromPasteboard
+// Deprecated: Use [NewNSColorFromPasteboard] instead.
+//
+//go:fix inline
+func NewColorFromPasteboard(pasteBoard INSPasteboard) NSColor {
+	return NewNSColorFromPasteboard(pasteBoard)
+}
 
 // Creates a color object from the provided name, which corresponds to a color
 // in the default asset catalog of the app’s main bundle.
@@ -483,8 +495,12 @@ func NewNSColorNamed(name NSColorName) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorNamed instead.
-var NewColorNamed = NewNSColorNamed
+// Deprecated: Use [NewNSColorNamed] instead.
+//
+//go:fix inline
+func NewColorNamed(name NSColorName) NSColor {
+	return NewNSColorNamed(name)
+}
 
 // Creates a color object from the provided name, which corresponds to a color
 // in the default asset catalog of the specified bundle.
@@ -499,8 +515,12 @@ func NewNSColorNamedBundle(name NSColorName, bundle foundation.NSBundle) NSColor
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorNamedBundle instead.
-var NewColorNamedBundle = NewNSColorNamedBundle
+// Deprecated: Use [NewNSColorNamedBundle] instead.
+//
+//go:fix inline
+func NewColorNamedBundle(name NSColorName, bundle foundation.NSBundle) NSColor {
+	return NewNSColorNamedBundle(name, bundle)
+}
 
 // Creates a color object using the specified Core Graphics color.
 //
@@ -520,8 +540,12 @@ func NewNSColorWithCGColor(cgColor coregraphics.CGColorRef) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithCGColor instead.
-var NewColorWithCGColor = NewNSColorWithCGColor
+// Deprecated: Use [NewNSColorWithCGColor] instead.
+//
+//go:fix inline
+func NewColorWithCGColor(cgColor coregraphics.CGColorRef) NSColor {
+	return NewNSColorWithCGColor(cgColor)
+}
 
 // Creates a color object from the specified Core Image color.
 //
@@ -542,8 +566,12 @@ func NewNSColorWithCIColor(color *coreimage.CIColor) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithCIColor instead.
-var NewColorWithCIColor = NewNSColorWithCIColor
+// Deprecated: Use [NewNSColorWithCIColor] instead.
+//
+//go:fix inline
+func NewColorWithCIColor(color *coreimage.CIColor) NSColor {
+	return NewNSColorWithCIColor(color)
+}
 
 // Creates a color object using the given opacity and HSB color space
 // components.
@@ -572,8 +600,12 @@ func NewNSColorWithCalibratedHueSaturationBrightnessAlpha(hue float64, saturatio
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithCalibratedHueSaturationBrightnessAlpha instead.
-var NewColorWithCalibratedHueSaturationBrightnessAlpha = NewNSColorWithCalibratedHueSaturationBrightnessAlpha
+// Deprecated: Use [NewNSColorWithCalibratedHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithCalibratedHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithCalibratedHueSaturationBrightnessAlpha(hue, saturation, brightness, alpha)
+}
 
 // Creates a color object using the given opacity and RGB components.
 //
@@ -600,8 +632,12 @@ func NewNSColorWithCalibratedRedGreenBlueAlpha(red float64, green float64, blue 
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithCalibratedRedGreenBlueAlpha instead.
-var NewColorWithCalibratedRedGreenBlueAlpha = NewNSColorWithCalibratedRedGreenBlueAlpha
+// Deprecated: Use [NewNSColorWithCalibratedRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithCalibratedRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithCalibratedRedGreenBlueAlpha(red, green, blue, alpha)
+}
 
 // Creates a color object using the given opacity and grayscale values.
 //
@@ -624,8 +660,12 @@ func NewNSColorWithCalibratedWhiteAlpha(white float64, alpha float64) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithCalibratedWhiteAlpha instead.
-var NewColorWithCalibratedWhiteAlpha = NewNSColorWithCalibratedWhiteAlpha
+// Deprecated: Use [NewNSColorWithCalibratedWhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithCalibratedWhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithCalibratedWhiteAlpha(white, alpha)
+}
 
 // Creates a color object using the specified asset catalog and color names.
 //
@@ -651,8 +691,12 @@ func NewNSColorWithCatalogNameColorName(listName NSColorListName, colorName NSCo
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithCatalogNameColorName instead.
-var NewColorWithCatalogNameColorName = NewNSColorWithCatalogNameColorName
+// Deprecated: Use [NewNSColorWithCatalogNameColorName] instead.
+//
+//go:fix inline
+func NewColorWithCatalogNameColorName(listName NSColorListName, colorName NSColorName) NSColor {
+	return NewNSColorWithCatalogNameColorName(listName, colorName)
+}
 
 // Creates a color object from data in an unarchiver.
 //
@@ -663,8 +707,12 @@ func NewNSColorWithCoder(coder foundation.INSCoder) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithCoder instead.
-var NewColorWithCoder = NewNSColorWithCoder
+// Deprecated: Use [NewNSColorWithCoder] instead.
+//
+//go:fix inline
+func NewColorWithCoder(coder foundation.INSCoder) NSColor {
+	return NewNSColorWithCoder(coder)
+}
 
 // Creates a color object from the specified components of the given color
 // space.
@@ -692,8 +740,12 @@ func NewNSColorWithColorSpaceComponentsCount(space INSColorSpace, components []f
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithColorSpaceComponentsCount instead.
-var NewColorWithColorSpaceComponentsCount = NewNSColorWithColorSpaceComponentsCount
+// Deprecated: Use [NewNSColorWithColorSpaceComponentsCount] instead.
+//
+//go:fix inline
+func NewColorWithColorSpaceComponentsCount(space INSColorSpace, components []float64, numberOfComponents int) NSColor {
+	return NewNSColorWithColorSpaceComponentsCount(space, components, numberOfComponents)
+}
 
 // Creates a color object with the specified color space, hue, saturation,
 // brightness, and alpha channel values.
@@ -723,8 +775,12 @@ func NewNSColorWithColorSpaceHueSaturationBrightnessAlpha(space INSColorSpace, h
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithColorSpaceHueSaturationBrightnessAlpha instead.
-var NewColorWithColorSpaceHueSaturationBrightnessAlpha = NewNSColorWithColorSpaceHueSaturationBrightnessAlpha
+// Deprecated: Use [NewNSColorWithColorSpaceHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithColorSpaceHueSaturationBrightnessAlpha(space INSColorSpace, hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithColorSpaceHueSaturationBrightnessAlpha(space, hue, saturation, brightness, alpha)
+}
 
 // Creates a color object using the given opacity value and CMYK components.
 //
@@ -753,8 +809,12 @@ func NewNSColorWithDeviceCyanMagentaYellowBlackAlpha(cyan float64, magenta float
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithDeviceCyanMagentaYellowBlackAlpha instead.
-var NewColorWithDeviceCyanMagentaYellowBlackAlpha = NewNSColorWithDeviceCyanMagentaYellowBlackAlpha
+// Deprecated: Use [NewNSColorWithDeviceCyanMagentaYellowBlackAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceCyanMagentaYellowBlackAlpha(cyan float64, magenta float64, yellow float64, black float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceCyanMagentaYellowBlackAlpha(cyan, magenta, yellow, black, alpha)
+}
 
 // Creates a color object using the given opacity value and HSB color space
 // components.
@@ -782,8 +842,12 @@ func NewNSColorWithDeviceHueSaturationBrightnessAlpha(hue float64, saturation fl
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithDeviceHueSaturationBrightnessAlpha instead.
-var NewColorWithDeviceHueSaturationBrightnessAlpha = NewNSColorWithDeviceHueSaturationBrightnessAlpha
+// Deprecated: Use [NewNSColorWithDeviceHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceHueSaturationBrightnessAlpha(hue, saturation, brightness, alpha)
+}
 
 // Creates a color object using the given opacity value and RGB components.
 //
@@ -810,8 +874,12 @@ func NewNSColorWithDeviceRedGreenBlueAlpha(red float64, green float64, blue floa
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithDeviceRedGreenBlueAlpha instead.
-var NewColorWithDeviceRedGreenBlueAlpha = NewNSColorWithDeviceRedGreenBlueAlpha
+// Deprecated: Use [NewNSColorWithDeviceRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceRedGreenBlueAlpha(red, green, blue, alpha)
+}
 
 // Creates a color object using the given opacity and grayscale values.
 //
@@ -834,8 +902,12 @@ func NewNSColorWithDeviceWhiteAlpha(white float64, alpha float64) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithDeviceWhiteAlpha instead.
-var NewColorWithDeviceWhiteAlpha = NewNSColorWithDeviceWhiteAlpha
+// Deprecated: Use [NewNSColorWithDeviceWhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDeviceWhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithDeviceWhiteAlpha(white, alpha)
+}
 
 // Creates a color object from the specified components in the Display P3
 // color space.
@@ -863,8 +935,12 @@ func NewNSColorWithDisplayP3RedGreenBlueAlpha(red float64, green float64, blue f
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithDisplayP3RedGreenBlueAlpha instead.
-var NewColorWithDisplayP3RedGreenBlueAlpha = NewNSColorWithDisplayP3RedGreenBlueAlpha
+// Deprecated: Use [NewNSColorWithDisplayP3RedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithDisplayP3RedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithDisplayP3RedGreenBlueAlpha(red, green, blue, alpha)
+}
 
 // Returns a color object with the specified white and alpha values in the
 // GenericGamma22 colorspace.
@@ -888,8 +964,12 @@ func NewNSColorWithGenericGamma22WhiteAlpha(white float64, alpha float64) NSColo
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithGenericGamma22WhiteAlpha instead.
-var NewColorWithGenericGamma22WhiteAlpha = NewNSColorWithGenericGamma22WhiteAlpha
+// Deprecated: Use [NewNSColorWithGenericGamma22WhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithGenericGamma22WhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithGenericGamma22WhiteAlpha(white, alpha)
+}
 
 // Creates a color object with the specified hue, saturation, brightness, and
 // alpha channel values.
@@ -930,8 +1010,12 @@ func NewNSColorWithHueSaturationBrightnessAlpha(hue float64, saturation float64,
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithHueSaturationBrightnessAlpha instead.
-var NewColorWithHueSaturationBrightnessAlpha = NewNSColorWithHueSaturationBrightnessAlpha
+// Deprecated: Use [NewNSColorWithHueSaturationBrightnessAlpha] instead.
+//
+//go:fix inline
+func NewColorWithHueSaturationBrightnessAlpha(hue float64, saturation float64, brightness float64, alpha float64) NSColor {
+	return NewNSColorWithHueSaturationBrightnessAlpha(hue, saturation, brightness, alpha)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSColor/init(pasteboardPropertyList:ofType:)
 func NewNSColorWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSColor {
@@ -940,8 +1024,12 @@ func NewNSColorWithPasteboardPropertyListOfType(propertyList objectivec.IObject,
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithPasteboardPropertyListOfType instead.
-var NewColorWithPasteboardPropertyListOfType = NewNSColorWithPasteboardPropertyListOfType
+// Deprecated: Use [NewNSColorWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewColorWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSColor {
+	return NewNSColorWithPasteboardPropertyListOfType(propertyList, type_)
+}
 
 // Creates a color object that uses the specified image pattern to paint the
 // target area.
@@ -959,8 +1047,12 @@ func NewNSColorWithPatternImage(image INSImage) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithPatternImage instead.
-var NewColorWithPatternImage = NewNSColorWithPatternImage
+// Deprecated: Use [NewNSColorWithPatternImage] instead.
+//
+//go:fix inline
+func NewColorWithPatternImage(image INSImage) NSColor {
+	return NewNSColorWithPatternImage(image)
+}
 
 // Creates a color object with the specified red, green, blue, and alpha
 // channel values.
@@ -997,8 +1089,12 @@ func NewNSColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, a
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithRedGreenBlueAlpha instead.
-var NewColorWithRedGreenBlueAlpha = NewNSColorWithRedGreenBlueAlpha
+// Deprecated: Use [NewNSColorWithRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithRedGreenBlueAlpha(red, green, blue, alpha)
+}
 
 // Generates an HDR color in the extended sRGB colorspace by applying an
 // exposure to the SDR color defined by the red, green, and blue components.
@@ -1015,8 +1111,12 @@ func NewNSColorWithRedGreenBlueAlphaExposure(red float64, green float64, blue fl
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithRedGreenBlueAlphaExposure instead.
-var NewColorWithRedGreenBlueAlphaExposure = NewNSColorWithRedGreenBlueAlphaExposure
+// Deprecated: Use [NewNSColorWithRedGreenBlueAlphaExposure] instead.
+//
+//go:fix inline
+func NewColorWithRedGreenBlueAlphaExposure(red float64, green float64, blue float64, alpha float64, exposure float64) NSColor {
+	return NewNSColorWithRedGreenBlueAlphaExposure(red, green, blue, alpha, exposure)
+}
 
 // Generates an HDR color in the extended sRGB colorspace by applying an
 // exposure to the SDR color defined by the red, green, and blue components.
@@ -1033,8 +1133,12 @@ func NewNSColorWithRedGreenBlueAlphaLinearExposure(red float64, green float64, b
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithRedGreenBlueAlphaLinearExposure instead.
-var NewColorWithRedGreenBlueAlphaLinearExposure = NewNSColorWithRedGreenBlueAlphaLinearExposure
+// Deprecated: Use [NewNSColorWithRedGreenBlueAlphaLinearExposure] instead.
+//
+//go:fix inline
+func NewColorWithRedGreenBlueAlphaLinearExposure(red float64, green float64, blue float64, alpha float64, linearExposure float64) NSColor {
+	return NewNSColorWithRedGreenBlueAlphaLinearExposure(red, green, blue, alpha, linearExposure)
+}
 
 // Creates a color object from the specified components in the sRGB
 // colorspace.
@@ -1062,8 +1166,12 @@ func NewNSColorWithSRGBRedGreenBlueAlpha(red float64, green float64, blue float6
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithSRGBRedGreenBlueAlpha instead.
-var NewColorWithSRGBRedGreenBlueAlpha = NewNSColorWithSRGBRedGreenBlueAlpha
+// Deprecated: Use [NewNSColorWithSRGBRedGreenBlueAlpha] instead.
+//
+//go:fix inline
+func NewColorWithSRGBRedGreenBlueAlpha(red float64, green float64, blue float64, alpha float64) NSColor {
+	return NewNSColorWithSRGBRedGreenBlueAlpha(red, green, blue, alpha)
+}
 
 // Creates a color object with the specified brightness and alpha channel
 // values.
@@ -1095,8 +1203,12 @@ func NewNSColorWithWhiteAlpha(white float64, alpha float64) NSColor {
 	return NSColorFromID(rv)
 }
 
-// Deprecated: use NewNSColorWithWhiteAlpha instead.
-var NewColorWithWhiteAlpha = NewNSColorWithWhiteAlpha
+// Deprecated: Use [NewNSColorWithWhiteAlpha] instead.
+//
+//go:fix inline
+func NewColorWithWhiteAlpha(white float64, alpha float64) NSColor {
+	return NewNSColorWithWhiteAlpha(white, alpha)
+}
 
 // Returns a new color object that represents the current color modified to
 // include the specified visual effect.

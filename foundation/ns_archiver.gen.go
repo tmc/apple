@@ -117,8 +117,12 @@ func NewNSArchiver() NSArchiver {
 	return rv
 }
 
-// Deprecated: use NewNSArchiver instead.
-var NewArchiver = NewNSArchiver
+// Deprecated: Use [NewNSArchiver] instead.
+//
+//go:fix inline
+func NewArchiver() NSArchiver {
+	return NewNSArchiver()
+}
 
 // Returns an archiver, initialized to encode stream and version information
 // into a given mutable data object.
@@ -142,8 +146,12 @@ func NewNSArchiverForWritingWithMutableData(mdata INSMutableData) NSArchiver {
 	return NSArchiverFromID(rv)
 }
 
-// Deprecated: use NewNSArchiverForWritingWithMutableData instead.
-var NewArchiverForWritingWithMutableData = NewNSArchiverForWritingWithMutableData
+// Deprecated: Use [NewNSArchiverForWritingWithMutableData] instead.
+//
+//go:fix inline
+func NewArchiverForWritingWithMutableData(mdata INSMutableData) NSArchiver {
+	return NewNSArchiverForWritingWithMutableData(mdata)
+}
 
 // The receiver’s archive data.
 //
@@ -152,12 +160,14 @@ var NewArchiverForWritingWithMutableData = NewNSArchiverForWritingWithMutableDat
 // The returned data object is the same one specified as the argument to
 // [NSArchiver.InitForWritingWithMutableData]. It contains whatever data has
 // been encoded thus far by invocations of the various encoding methods. It is
-// safest not to invoke this method until after [NSArchiver.EncodeRootObject]
-// has returned. In other words, although it is possible for a class to invoke
+// safest not to invoke this method until after [encodeRootObject(_:)] has
+// returned. In other words, although it is possible for a class to invoke
 // this method from within its [EncodeWithCoder] method, that method must not
 // alter the data.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSArchiver/archiverData
+//
+// [encodeRootObject(_:)]: https://developer.apple.com/documentation/Foundation/NSArchiver/encodeRootObject(_:)
 func (a NSArchiver) ArchiverData() INSMutableData {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("archiverData"))
 	return NSMutableDataFromID(objc.ID(rv))

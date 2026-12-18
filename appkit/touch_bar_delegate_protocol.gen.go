@@ -76,9 +76,12 @@ type NSTouchBarDelegateConfig struct {
 
 // NewNSTouchBarDelegate creates an Objective-C object implementing the [NSTouchBarDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSTouchBarDelegateObject] satisfies the [NSTouchBarDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -87,49 +90,43 @@ type NSTouchBarDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstouchbardelegate
 func NewNSTouchBarDelegate(config NSTouchBarDelegateConfig) NSTouchBarDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSTouchBarDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.TouchBarMakeItemForIdentifier != nil {
-		fn := config.TouchBarMakeItemForIdentifier
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("touchBar:makeItemForIdentifier:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, touchBarID objc.ID, identifierID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSTouchBarDelegate", "touchBar:makeItemForIdentifier:")
-					}
-				}()
-				touchBar := NSTouchBarFromID(touchBarID)
-				identifier := NSTouchBarItemIdentifier(objc.GoString(objc.Send[*byte](identifierID, objc.Sel("UTF8String"))))
-				_delegateResult := fn(touchBar, identifier).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSTouchBarDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSTouchBarDelegate.New(&config, []bool{
+		config.TouchBarMakeItemForIdentifier != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSTouchBarDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSTouchBarDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTouchBarDelegateObjectFromID(instance)
 }
+
+// delegateClassNSTouchBarDelegate holds the Objective-C classes behind
+// [NewNSTouchBarDelegate]. Its methods are shared by every object and find the
+// object's [NSTouchBarDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSTouchBarDelegate = objc.NewDelegateClass("NSTouchBarDelegate",
+	objc.DelegateMethod{
+		Selector: "touchBar:makeItemForIdentifier:",
+		Fn: func(self objc.ID, _cmd objc.SEL, touchBarID objc.ID, identifierID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTouchBarDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TouchBarMakeItemForIdentifier == nil {
+				return
+			}
+			fn := _delegateConfig.TouchBarMakeItemForIdentifier
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSTouchBarDelegate", "touchBar:makeItemForIdentifier:")
+				}
+			}()
+			touchBar := NSTouchBarFromID(touchBarID)
+			identifier := NSTouchBarItemIdentifier(objc.GoString(objc.Send[*byte](identifierID, objc.Sel("UTF8String"))))
+			_delegateResult = fn(touchBar, identifier).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

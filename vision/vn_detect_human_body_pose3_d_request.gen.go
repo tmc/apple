@@ -170,7 +170,6 @@ func (d VNDetectHumanBodyPose3DRequest) SupportedJointNamesAndReturnError() ([]s
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](d.ID, objc.Sel("supportedJointNamesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSliceToStrings(rv), nil
@@ -188,7 +187,6 @@ func (d VNDetectHumanBodyPose3DRequest) SupportedJointsGroupNamesAndReturnError(
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](d.ID, objc.Sel("supportedJointsGroupNamesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSliceToStrings(rv), nil

@@ -110,8 +110,12 @@ func NewNSUserNotificationAction() NSUserNotificationAction {
 	return rv
 }
 
-// Deprecated: use NewNSUserNotificationAction instead.
-var NewUserNotificationAction = NewNSUserNotificationAction
+// Deprecated: Use [NewNSUserNotificationAction] instead.
+//
+//go:fix inline
+func NewUserNotificationAction() NSUserNotificationAction {
+	return NewNSUserNotificationAction()
+}
 
 // Creates a user notification action with a specified identifier and title.
 //
@@ -125,8 +129,12 @@ func NewNSUserNotificationActionWithIdentifierTitle(identifier string, title str
 	return NSUserNotificationActionFromID(rv)
 }
 
-// Deprecated: use NewNSUserNotificationActionWithIdentifierTitle instead.
-var NewUserNotificationActionWithIdentifierTitle = NewNSUserNotificationActionWithIdentifierTitle
+// Deprecated: Use [NewNSUserNotificationActionWithIdentifierTitle] instead.
+//
+//go:fix inline
+func NewUserNotificationActionWithIdentifierTitle(identifier string, title string) NSUserNotificationAction {
+	return NewNSUserNotificationActionWithIdentifierTitle(identifier, title)
+}
 
 // The identifier for the user notification action.
 //

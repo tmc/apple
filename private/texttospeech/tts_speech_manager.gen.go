@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -54,7 +55,6 @@ func (tc TTSSpeechManagerClass) Alloc() TTSSpeechManager {
 //   - [TTSSpeechManager._didEndInterruption]
 //   - [TTSSpeechManager._dispatchSpeechAction]
 //   - [TTSSpeechManager._enqueueSelectorOnSpeechThreadObjectWaitUntilDone]
-//   - [TTSSpeechManager._handleAudioInterruption]
 //   - [TTSSpeechManager._handleMediaServicesWereLost]
 //   - [TTSSpeechManager._handleMediaServicesWereReset]
 //   - [TTSSpeechManager._initialize]
@@ -104,7 +104,8 @@ func (tc TTSSpeechManagerClass) Alloc() TTSSpeechManager {
 //   - [TTSSpeechManager.SetDidRequestStartSpeakingDuringAudioInterruption]
 //   - [TTSSpeechManager.DispatchSpeechAction]
 //   - [TTSSpeechManager.ExternalVoiceIdentifierUsedForLanguage]
-//   - [TTSSpeechManager.HandleAudioInterruption]
+//   - [TTSSpeechManager.HandleAudioInterruptionBegan]
+//   - [TTSSpeechManager.HandleAudioInterruptionEnded]
 //   - [TTSSpeechManager.HandleAudioSessionObservers]
 //   - [TTSSpeechManager.HandleMediaServicesWereLost]
 //   - [TTSSpeechManager.HandleMediaServicesWereReset]
@@ -170,7 +171,6 @@ var _ ITTSSpeechManager = TTSSpeechManager{}
 //   - [ITTSSpeechManager._didEndInterruption]
 //   - [ITTSSpeechManager._dispatchSpeechAction]
 //   - [ITTSSpeechManager._enqueueSelectorOnSpeechThreadObjectWaitUntilDone]
-//   - [ITTSSpeechManager._handleAudioInterruption]
 //   - [ITTSSpeechManager._handleMediaServicesWereLost]
 //   - [ITTSSpeechManager._handleMediaServicesWereReset]
 //   - [ITTSSpeechManager._initialize]
@@ -220,7 +220,8 @@ var _ ITTSSpeechManager = TTSSpeechManager{}
 //   - [ITTSSpeechManager.SetDidRequestStartSpeakingDuringAudioInterruption]
 //   - [ITTSSpeechManager.DispatchSpeechAction]
 //   - [ITTSSpeechManager.ExternalVoiceIdentifierUsedForLanguage]
-//   - [ITTSSpeechManager.HandleAudioInterruption]
+//   - [ITTSSpeechManager.HandleAudioInterruptionBegan]
+//   - [ITTSSpeechManager.HandleAudioInterruptionEnded]
 //   - [ITTSSpeechManager.HandleAudioSessionObservers]
 //   - [ITTSSpeechManager.HandleMediaServicesWereLost]
 //   - [ITTSSpeechManager.HandleMediaServicesWereReset]
@@ -275,7 +276,6 @@ type ITTSSpeechManager interface {
 	_didEndInterruption()
 	_dispatchSpeechAction(action objectivec.IObject)
 	_enqueueSelectorOnSpeechThreadObjectWaitUntilDone(thread objc.SEL, object objectivec.IObject, done bool) bool
-	_handleAudioInterruption(interruption objectivec.IObject)
 	_handleMediaServicesWereLost(lost objectivec.IObject)
 	_handleMediaServicesWereReset(reset objectivec.IObject)
 	_initialize()
@@ -325,7 +325,8 @@ type ITTSSpeechManager interface {
 	SetDidRequestStartSpeakingDuringAudioInterruption(value bool)
 	DispatchSpeechAction(action objectivec.IObject)
 	ExternalVoiceIdentifierUsedForLanguage(language objectivec.IObject) objectivec.IObject
-	HandleAudioInterruption(interruption objectivec.IObject)
+	HandleAudioInterruptionBegan(began objectivec.IObject)
+	HandleAudioInterruptionEnded(ended objectivec.IObject)
 	HandleAudioSessionObservers(observers bool)
 	HandleMediaServicesWereLost(lost objectivec.IObject)
 	HandleMediaServicesWereReset(reset objectivec.IObject)
@@ -469,9 +470,6 @@ func (t TTSSpeechManager) EnqueueSelectorOnSpeechThreadObjectWaitUntilDone(threa
 // CanEnqueueSelectorOnSpeechThreadObjectWaitUntilDone reports whether the receiver responds to the private selector _enqueueSelectorOnSpeechThread:object:waitUntilDone:.
 func (t TTSSpeechManager) CanEnqueueSelectorOnSpeechThreadObjectWaitUntilDone() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_enqueueSelectorOnSpeechThread:object:waitUntilDone:"))
-}
-func (t TTSSpeechManager) _handleAudioInterruption(interruption objectivec.IObject) {
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_handleAudioInterruption:"), interruption)
 }
 func (t TTSSpeechManager) _handleMediaServicesWereLost(lost objectivec.IObject) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_handleMediaServicesWereLost:"), lost)
@@ -774,8 +772,11 @@ func (t TTSSpeechManager) ExternalVoiceIdentifierUsedForLanguage(language object
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("externalVoiceIdentifierUsedForLanguage:"), language)
 	return objectivec.Object{ID: rv}
 }
-func (t TTSSpeechManager) HandleAudioInterruption(interruption objectivec.IObject) {
-	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleAudioInterruption:"), interruption)
+func (t TTSSpeechManager) HandleAudioInterruptionBegan(began objectivec.IObject) {
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleAudioInterruptionBegan:"), began)
+}
+func (t TTSSpeechManager) HandleAudioInterruptionEnded(ended objectivec.IObject) {
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleAudioInterruptionEnded:"), ended)
 }
 func (t TTSSpeechManager) HandleAudioSessionObservers(observers bool) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("handleAudioSessionObservers:"), observers)
@@ -790,7 +791,8 @@ func (t TTSSpeechManager) PauseSpeaking(speaking int64) {
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("pauseSpeaking:"), speaking)
 }
 func (t TTSSpeechManager) SetRequestWillStart(start VoidHandler) {
-	_block0, _ := NewVoidBlock(start)
+	_block0, _cleanup0 := NewVoidBlock(start)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setRequestWillStart:"), _block0)
 }
 func (t TTSSpeechManager) SpeechSynthesizerDidContinueSpeakingRequest(synthesizer objectivec.IObject, request objectivec.IObject) {
@@ -941,7 +943,8 @@ func (_TTSSpeechManagerClass TTSSpeechManagerClass) SpellOutMarkupStringString(s
 	return objectivec.Object{ID: rv}
 }
 func (_TTSSpeechManagerClass TTSSpeechManagerClass) Test_actionStartTap(tap VoidHandler) {
-	_block0, _ := NewVoidBlock(tap)
+	_block0, _cleanup0 := NewVoidBlock(tap)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](objc.ID(_TTSSpeechManagerClass.class), objc.Sel("test_actionStartTap:"), _block0)
 }
 func (_TTSSpeechManagerClass TTSSpeechManagerClass) Test_setAvailableVoices(voices objectivec.IObject) {
@@ -1140,29 +1143,21 @@ func (t TTSSpeechManager) SetWasSpeakingBeforeAudioInterruption(value bool) {
 // SetRequestWillStartSync is a synchronous wrapper around [TTSSpeechManager.SetRequestWillStart].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSSpeechManager) SetRequestWillStartSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetRequestWillStart(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // Test_actionStartTapSync is a synchronous wrapper around [TTSSpeechManager.Test_actionStartTap].
 // It blocks until the completion handler fires or the context is cancelled.
 func (tc TTSSpeechManagerClass) Test_actionStartTapSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	tc.Test_actionStartTap(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

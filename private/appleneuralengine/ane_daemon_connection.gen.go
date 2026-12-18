@@ -98,6 +98,10 @@ var _ IANEDaemonConnection = ANEDaemonConnection{}
 //   - [IANEDaemonConnection.ReportTelemetryToPPSPlayload]
 //   - [IANEDaemonConnection.Restricted]
 //   - [IANEDaemonConnection.UnloadModelOptionsQosWithReply]
+//   - [IANEDaemonConnection.CompiledModelExistsInCacheForLimitToCurrentProcessWithReply]
+//   - [IANEDaemonConnection.UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply]
+//   - [IANEDaemonConnection.UpdatePurgeabilityLevelForModelTrackedByHashToWithReply]
+//   - [IANEDaemonConnection.UpdateSourcePathForModelTrackedByHashToWithReply]
 //   - [IANEDaemonConnection.InitWithMachServiceNameRestricted]
 type IANEDaemonConnection interface {
 	objectivec.IObject
@@ -119,6 +123,10 @@ type IANEDaemonConnection interface {
 	ReportTelemetryToPPSPlayload(pps objectivec.IObject, playload objectivec.IObject)
 	Restricted() bool
 	UnloadModelOptionsQosWithReply(model objectivec.IObject, options objectivec.IObject, qos uint32, reply VoidHandler)
+	CompiledModelExistsInCacheForLimitToCurrentProcessWithReply(for_ objectivec.IObject, process bool, reply VoidHandler)
+	UpdateCachedModelLocationForModelTrackedByHashToAppGroupWithReply(hash objectivec.IObject, group objectivec.IObject, reply VoidHandler)
+	UpdatePurgeabilityLevelForModelTrackedByHashToWithReply(hash objectivec.IObject, to objectivec.IObject, reply VoidHandler)
+	UpdateSourcePathForModelTrackedByHashToWithReply(hash objectivec.IObject, to objectivec.IObject, reply VoidHandler)
 	InitWithMachServiceNameRestricted(name objectivec.IObject, restricted bool) ANEDaemonConnection
 }
 

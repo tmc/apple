@@ -118,8 +118,12 @@ func NewNSUnitInformationStorageWithCoder(coder INSCoder) UnitInformationStorage
 	return UnitInformationStorageFromID(rv)
 }
 
-// Deprecated: use NewNSUnitInformationStorageWithCoder instead.
-var NewUnitInformationStorageWithCoder = NewNSUnitInformationStorageWithCoder
+// Deprecated: Use [NewNSUnitInformationStorageWithCoder] instead.
+//
+//go:fix inline
+func NewUnitInformationStorageWithCoder(coder INSCoder) UnitInformationStorage {
+	return NewNSUnitInformationStorageWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -136,8 +140,12 @@ func NewNSUnitInformationStorageWithSymbol(symbol string) UnitInformationStorage
 	return UnitInformationStorageFromID(rv)
 }
 
-// Deprecated: use NewNSUnitInformationStorageWithSymbol instead.
-var NewUnitInformationStorageWithSymbol = NewNSUnitInformationStorageWithSymbol
+// Deprecated: Use [NewNSUnitInformationStorageWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitInformationStorageWithSymbol(symbol string) UnitInformationStorage {
+	return NewNSUnitInformationStorageWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -162,8 +170,12 @@ func NewNSUnitInformationStorageWithSymbolConverter(symbol string, converter INS
 	return UnitInformationStorageFromID(rv)
 }
 
-// Deprecated: use NewNSUnitInformationStorageWithSymbolConverter instead.
-var NewUnitInformationStorageWithSymbolConverter = NewNSUnitInformationStorageWithSymbolConverter
+// Deprecated: Use [NewNSUnitInformationStorageWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitInformationStorageWithSymbolConverter(symbol string, converter INSUnitConverter) UnitInformationStorage {
+	return NewNSUnitInformationStorageWithSymbolConverter(symbol, converter)
+}
 
 // The bits unit of information.
 //

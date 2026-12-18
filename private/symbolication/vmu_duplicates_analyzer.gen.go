@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -188,27 +189,32 @@ func (v VMUDuplicatesAnalyzer) CanAnalysisSummaryWithGraphOrScanner() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_analysisSummaryWithGraphOrScanner:"))
 }
 func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsByStack:stackLogReader:block:"), stack, reader, _block2)
 	return rv
 }
 func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderFieldBlock(stack objectivec.IObject, reader objectivec.IObject, block VoidHandler) bool {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsByStack:stackLogReader:fieldBlock:"), stack, reader, _block2)
 	return rv
 }
 func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:block:"), graph, symbolicator, reader, _block3)
 	return rv
 }
 func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject, block VoidHandler) bool {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("findStringDupsInGraph:symbolicator:stackLogReader:fieldBlock:"), graph, symbolicator, reader, _block3)
 	return rv
 }
 func (v VMUDuplicatesAnalyzer) SummaryWithGraphBlock(graph objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("summaryWithGraph:block:"), graph, _block1)
 }
 
@@ -279,74 +285,54 @@ func (v VMUDuplicatesAnalyzer) SetStringsOnly(value bool) {
 // FindStringDupsByStackStackLogReaderBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderBlockSync(ctx context.Context, stack objectivec.IObject, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.FindStringDupsByStackStackLogReaderBlock(stack, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FindStringDupsByStackStackLogReaderFieldBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsByStackStackLogReaderFieldBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUDuplicatesAnalyzer) FindStringDupsByStackStackLogReaderFieldBlockSync(ctx context.Context, stack objectivec.IObject, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.FindStringDupsByStackStackLogReaderFieldBlock(stack, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FindStringDupsInGraphSymbolicatorStackLogReaderBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderBlockSync(ctx context.Context, graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.FindStringDupsInGraphSymbolicatorStackLogReaderBlock(graph, symbolicator, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUDuplicatesAnalyzer) FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlockSync(ctx context.Context, graph objectivec.IObject, symbolicator CSTypeRef, reader objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.FindStringDupsInGraphSymbolicatorStackLogReaderFieldBlock(graph, symbolicator, reader, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SummaryWithGraphBlockSync is a synchronous wrapper around [VMUDuplicatesAnalyzer.SummaryWithGraphBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUDuplicatesAnalyzer) SummaryWithGraphBlockSync(ctx context.Context, graph objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.SummaryWithGraphBlock(graph, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

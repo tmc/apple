@@ -5,6 +5,7 @@ package skylight
 import (
 	"sync"
 
+	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 )
 
@@ -43,6 +44,8 @@ func (wc WSGestureEventAnnotationParamsClass) Alloc() WSGestureEventAnnotationPa
 
 // # Methods
 //
+//   - [WSGestureEventAnnotationParams.GestureContainerTargets]
+//   - [WSGestureEventAnnotationParams.SetGestureContainerTargets]
 //   - [WSGestureEventAnnotationParams.GestureStreamState]
 //   - [WSGestureEventAnnotationParams.SetGestureStreamState]
 type WSGestureEventAnnotationParams struct {
@@ -61,6 +64,8 @@ var _ IWSGestureEventAnnotationParams = WSGestureEventAnnotationParams{}
 //
 // # Methods
 //
+//   - [IWSGestureEventAnnotationParams.GestureContainerTargets]
+//   - [IWSGestureEventAnnotationParams.SetGestureContainerTargets]
 //   - [IWSGestureEventAnnotationParams.GestureStreamState]
 //   - [IWSGestureEventAnnotationParams.SetGestureStreamState]
 type IWSGestureEventAnnotationParams interface {
@@ -68,6 +73,8 @@ type IWSGestureEventAnnotationParams interface {
 
 	// Topic: Methods
 
+	GestureContainerTargets() foundation.INSArray
+	SetGestureContainerTargets(value foundation.INSArray)
 	GestureStreamState() int32
 	SetGestureStreamState(value int32)
 }
@@ -91,6 +98,13 @@ func NewWSGestureEventAnnotationParams() WSGestureEventAnnotationParams {
 	return rv
 }
 
+func (w WSGestureEventAnnotationParams) GestureContainerTargets() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](w.ID, objc.Sel("gestureContainerTargets"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (w WSGestureEventAnnotationParams) SetGestureContainerTargets(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](w.ID, objc.Sel("setGestureContainerTargets:"), value)
+}
 func (w WSGestureEventAnnotationParams) GestureStreamState() int32 {
 	rv := objc.SendIfResponds[int32](w.ID, objc.Sel("gestureStreamState"))
 	return rv

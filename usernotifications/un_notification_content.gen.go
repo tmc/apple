@@ -269,7 +269,6 @@ func (u UNNotificationContent) ContentByUpdatingWithProviderError(provider UNNot
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("contentByUpdatingWithProvider:error:"), provider, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return UNNotificationContent{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return UNNotificationContentFromID(rv), nil

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,7 +118,8 @@ func NewIOGPUMemoryInfo() IOGPUMemoryInfo {
 }
 
 func (i IOGPUMemoryInfo) AddDataSource(source VoidHandler) unsafe.Pointer {
-	_block0, _ := NewVoidBlock(source)
+	_block0, _cleanup0 := NewVoidBlock(source)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[unsafe.Pointer](i.ID, objc.Sel("addDataSource:"), _block0)
 	return unsafe.Pointer(rv)
 }
@@ -151,14 +153,10 @@ func (i IOGPUMemoryInfo) Unlock() {
 // AddDataSourceSync is a synchronous wrapper around [IOGPUMemoryInfo.AddDataSource].
 // It blocks until the completion handler fires or the context is cancelled.
 func (i IOGPUMemoryInfo) AddDataSourceSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	i.AddDataSource(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

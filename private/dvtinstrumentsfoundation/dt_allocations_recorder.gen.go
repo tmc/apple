@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -202,7 +203,6 @@ func (d DTAllocationsRecorder) _startWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_startWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -238,22 +238,24 @@ func (d DTAllocationsRecorder) ProcessBufferMessage(message objectivec.IObject) 
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("processBufferMessage:"), message)
 }
 func (d DTAllocationsRecorder) SetBufferHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBufferHandler:"), _block0)
 }
 func (d DTAllocationsRecorder) SetEventHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setEventHandler:"), _block0)
 }
 func (d DTAllocationsRecorder) StartAttachingToTaskRecordedEventsMaskErrorHandler(task uint32, mask uint32, handler VoidHandler) {
-	_block2, _ := NewVoidBlock(handler)
+	_block2, _cleanup2 := NewVoidBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("startAttachingToTask:recordedEventsMask:errorHandler:"), task, mask, _block2)
 }
 func (d DTAllocationsRecorder) StartForProcessingBuffersWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("startForProcessingBuffersWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -343,44 +345,32 @@ func (d DTAllocationsRecorder) SetSharedMemorySize(value uint32) {
 // SetBufferHandlerSync is a synchronous wrapper around [DTAllocationsRecorder.SetBufferHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTAllocationsRecorder) SetBufferHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetBufferHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetEventHandlerSync is a synchronous wrapper around [DTAllocationsRecorder.SetEventHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTAllocationsRecorder) SetEventHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetEventHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // StartAttachingToTaskRecordedEventsMaskErrorHandlerSync is a synchronous wrapper around [DTAllocationsRecorder.StartAttachingToTaskRecordedEventsMaskErrorHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTAllocationsRecorder) StartAttachingToTaskRecordedEventsMaskErrorHandlerSync(ctx context.Context, task uint32, mask uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.StartAttachingToTaskRecordedEventsMaskErrorHandler(task, mask, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

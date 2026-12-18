@@ -234,8 +234,8 @@ type ICaptureMTLBuffer interface {
 	StorageMode() uint64
 	StreamReference() uint64
 	Touch()
-	TraceContext() GTTraceContextRef
-	TraceStream() GTTraceStreamRef
+	TraceContext() *GTTraceContext
+	TraceStream() *GTTraceStream
 	UnfilteredResourceOptions() uint64
 	WaitUntilComplete()
 	InitWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLBuffer
@@ -385,7 +385,6 @@ func (c CaptureMTLBuffer) NewTensorWithDescriptorOffsetError(descriptor objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newTensorWithDescriptor:offset:error:"), descriptor, offset, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -545,13 +544,13 @@ func (c CaptureMTLBuffer) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](c.ID, objc.Sel("superclass"))
 	return rv
 }
-func (c CaptureMTLBuffer) TraceContext() GTTraceContextRef {
-	rv := objc.SendIfResponds[GTTraceContextRef](c.ID, objc.Sel("traceContext"))
-	return GTTraceContextRef(rv)
+func (c CaptureMTLBuffer) TraceContext() *GTTraceContext {
+	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("traceContext"))
+	return (*GTTraceContext)(rv)
 }
-func (c CaptureMTLBuffer) TraceStream() GTTraceStreamRef {
-	rv := objc.SendIfResponds[GTTraceStreamRef](c.ID, objc.Sel("traceStream"))
-	return GTTraceStreamRef(rv)
+func (c CaptureMTLBuffer) TraceStream() *GTTraceStream {
+	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("traceStream"))
+	return (*GTTraceStream)(rv)
 }
 func (c CaptureMTLBuffer) UnfilteredResourceOptions() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("unfilteredResourceOptions"))

@@ -263,7 +263,7 @@ func AddExceptionHandler(fn func(exception ID, context unsafe.Pointer)) uintptr 
 	}
 
 	callback := purego.NewCallback(func(exception uintptr, ctx uintptr) {
-		fn(ID(exception), unsafe.Pointer(ctx))
+		fn(ID(exception), *(*unsafe.Pointer)(unsafe.Pointer(&ctx)))
 	})
 
 	return objcAddExceptionHandler(callback, 0)

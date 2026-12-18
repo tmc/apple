@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -184,7 +185,6 @@ func (a SMAppService) RegisterAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("registerAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -213,7 +213,6 @@ func (a SMAppService) UnregisterAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("unregisterAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -237,7 +236,8 @@ func (a SMAppService) UnregisterAndReturnError() (bool, error) {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a SMAppService) UnregisterWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("unregisterWithCompletionHandler:"), _block0)
 }
 
@@ -346,14 +346,19 @@ func (_SMAppServiceClass SMAppServiceClass) MainAppService() SMAppService {
 // Unregister is a synchronous wrapper around [SMAppService.UnregisterWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a SMAppService) Unregister(ctx context.Context) error {
-	done := make(chan error, 1)
-	a.UnregisterWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	a.UnregisterWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

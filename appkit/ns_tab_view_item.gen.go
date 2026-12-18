@@ -263,8 +263,12 @@ func NewNSTabViewItem() NSTabViewItem {
 	return rv
 }
 
-// Deprecated: use NewNSTabViewItem instead.
-var NewTabViewItem = NewNSTabViewItem
+// Deprecated: Use [NewNSTabViewItem] instead.
+//
+//go:fix inline
+func NewTabViewItem() NSTabViewItem {
+	return NewNSTabViewItem()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewItem/init(coder:)
 func NewNSTabViewItemWithCoder(coder foundation.INSCoder) NSTabViewItem {
@@ -273,8 +277,12 @@ func NewNSTabViewItemWithCoder(coder foundation.INSCoder) NSTabViewItem {
 	return NSTabViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSTabViewItemWithCoder instead.
-var NewTabViewItemWithCoder = NewNSTabViewItemWithCoder
+// Deprecated: Use [NewNSTabViewItemWithCoder] instead.
+//
+//go:fix inline
+func NewTabViewItemWithCoder(coder foundation.INSCoder) NSTabViewItem {
+	return NewNSTabViewItemWithCoder(coder)
+}
 
 // Performs default initialization for the receiver.
 //
@@ -290,8 +298,12 @@ func NewNSTabViewItemWithIdentifier(identifier objectivec.IObject) NSTabViewItem
 	return NSTabViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSTabViewItemWithIdentifier instead.
-var NewTabViewItemWithIdentifier = NewNSTabViewItemWithIdentifier
+// Deprecated: Use [NewNSTabViewItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewTabViewItemWithIdentifier(identifier objectivec.IObject) NSTabViewItem {
+	return NewNSTabViewItemWithIdentifier(identifier)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTabViewItem/init(viewController:)
 func NewNSTabViewItemWithViewController(viewController INSViewController) NSTabViewItem {
@@ -299,8 +311,12 @@ func NewNSTabViewItemWithViewController(viewController INSViewController) NSTabV
 	return NSTabViewItemFromID(rv)
 }
 
-// Deprecated: use NewNSTabViewItemWithViewController instead.
-var NewTabViewItemWithViewController = NewNSTabViewItemWithViewController
+// Deprecated: Use [NewNSTabViewItemWithViewController] instead.
+//
+//go:fix inline
+func NewTabViewItemWithViewController(viewController INSViewController) NSTabViewItem {
+	return NewNSTabViewItemWithViewController(viewController)
+}
 
 // Performs default initialization for the receiver.
 //

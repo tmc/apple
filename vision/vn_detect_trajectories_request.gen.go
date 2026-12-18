@@ -3,7 +3,6 @@
 package vision
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/coremedia"
@@ -372,23 +371,4 @@ func (d VNDetectTrajectoriesRequest) MaximumObjectSize() float32 {
 }
 func (d VNDetectTrajectoriesRequest) SetMaximumObjectSize(value float32) {
 	objc.Send[struct{}](d.ID, objc.Sel("setMaximumObjectSize:"), value)
-}
-
-// InitWithFrameAnalysisSpacingTrajectoryLength is a synchronous wrapper around [VNDetectTrajectoriesRequest.InitWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (d VNDetectTrajectoriesRequest) InitWithFrameAnalysisSpacingTrajectoryLength(ctx context.Context, frameAnalysisSpacing coremedia.CMTime, trajectoryLength int) (*VNRequest, error) {
-	type result struct {
-		val *VNRequest
-		err error
-	}
-	done := make(chan result, 1)
-	d.InitWithFrameAnalysisSpacingTrajectoryLengthCompletionHandler(frameAnalysisSpacing, trajectoryLength, func(val *VNRequest, err error) {
-		done <- result{val, err}
-	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

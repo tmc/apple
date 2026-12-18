@@ -144,6 +144,10 @@ func NewGTMioShaderProfilerGPUCommand() GTMioShaderProfilerGPUCommand {
 
 func NewGTMioShaderProfilerGPUCommandWithMioGPUCommandStreamGPUCommandTraceData(gPUCommand *GTMioDrawMetadata, gPUCommand2 unsafe.Pointer, data objectivec.IObject) GTMioShaderProfilerGPUCommand {
 	instance := getGTMioShaderProfilerGPUCommandClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMioGPUCommand:streamGPUCommand:traceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderProfilerGPUCommand{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMioGPUCommand:streamGPUCommand:traceData:"), unsafe.Pointer(gPUCommand), gPUCommand2, data)
 	return GTMioShaderProfilerGPUCommandFromID(rv)
 }

@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/uniformtypeidentifiers"
@@ -343,8 +344,12 @@ func NewAVAssetWriter() AVAssetWriter {
 	return rv
 }
 
-// Deprecated: use NewAVAssetWriter instead.
-var NewAssetWriter = NewAVAssetWriter
+// Deprecated: Use [NewAVAssetWriter] instead.
+//
+//go:fix inline
+func NewAssetWriter() AVAssetWriter {
+	return NewAVAssetWriter()
+}
 
 // Creates an object that outputs segment data in a specified container
 // format.
@@ -364,8 +369,12 @@ func NewAVAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UT
 	return AVAssetWriterFromID(rv)
 }
 
-// Deprecated: use NewAVAssetWriterWithContentType instead.
-var NewAssetWriterWithContentType = NewAVAssetWriterWithContentType
+// Deprecated: Use [NewAVAssetWriterWithContentType] instead.
+//
+//go:fix inline
+func NewAssetWriterWithContentType(outputContentType uniformtypeidentifiers.UTType) AVAssetWriter {
+	return NewAVAssetWriterWithContentType(outputContentType)
+}
 
 // Creates an object that writes media data to a container file at the output
 // URL.
@@ -384,7 +393,6 @@ func NewAVAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFile
 	instance := getAVAssetWriterClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:fileType:error:"), outputURL, objc.String(string(outputFileType)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAssetWriter{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -393,8 +401,12 @@ func NewAVAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFile
 	return AVAssetWriterFromID(rv), nil
 }
 
-// Deprecated: use NewAVAssetWriterWithURLFileTypeError instead.
-var NewAssetWriterWithURLFileTypeError = NewAVAssetWriterWithURLFileTypeError
+// Deprecated: Use [NewAVAssetWriterWithURLFileTypeError] instead.
+//
+//go:fix inline
+func NewAssetWriterWithURLFileTypeError(outputURL foundation.NSURL, outputFileType AVFileType) (AVAssetWriter, error) {
+	return NewAVAssetWriterWithURLFileTypeError(outputURL, outputFileType)
+}
 
 // Creates an object that writes media data to a container file at the output
 // URL.
@@ -412,7 +424,6 @@ func (a AVAssetWriter) InitWithURLFileTypeError(outputURL foundation.NSURL, outp
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithURL:fileType:error:"), outputURL, objc.String(string(outputFileType)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAssetWriter{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAssetWriterFromID(rv), nil
@@ -523,8 +534,8 @@ func (a AVAssetWriter) AddInputGroup(inputGroup IAVAssetWriterInputGroup) {
 //
 // # Discussion
 //
-// You must call this method after you call [AVAssetWriter.StartWriting], but
-// before you append sample data to asset writer inputs.
+// You must call this method after you call [startWriting()], but before you
+// append sample data to asset writer inputs.
 //
 // Each writing session has a start time that, where allowed by the file
 // format you’re writing, defines the mapping from the timeline of source
@@ -541,6 +552,8 @@ func (a AVAssetWriter) AddInputGroup(inputGroup IAVAssetWriterInputGroup) {
 // [AVAssetWriter.FinishWritingWithCompletionHandler]
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startSession(atSourceTime:)
+//
+// [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (a AVAssetWriter) StartSessionAtSourceTime(startTime coremedia.CMTime) {
 	objc.Send[struct{}](a.ID, objc.Sel("startSessionAtSourceTime:"), startTime)
 }
@@ -588,11 +601,13 @@ func (a AVAssetWriter) EndSessionAtSourceTime(endTime coremedia.CMTime) {
 // # Discussion
 //
 // To ensure the asset writer finishes writing all samples, call this method
-// only after all calls to [AVAssetWriterInput.AppendSampleBuffer] or
-// [AVAssetWriterInputPixelBufferAdaptor.AppendPixelBufferWithPresentationTime]
+// only after all calls to [append(_:)] or [append(_:withPresentationTime:)]
 // return.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/finishWriting(completionHandler:)
+//
+// [append(_:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/append(_:)
+// [append(_:withPresentationTime:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPixelBufferAdaptor/append(_:withPresentationTime:)
 func (a AVAssetWriter) FinishWritingWithCompletionHandler(handler VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(handler)
 	defer _cleanup0()
@@ -651,7 +666,6 @@ func (_AVAssetWriterClass AVAssetWriterClass) AssetWriterWithURLFileTypeError(ou
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_AVAssetWriterClass.class), objc.Sel("assetWriterWithURL:fileType:error:"), outputURL, objc.String(string(outputFileType)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAssetWriter{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAssetWriterFromID(rv), nil
@@ -1003,14 +1017,10 @@ func (a AVAssetWriter) OutputFileType() AVFileType {
 // FinishWriting is a synchronous wrapper around [AVAssetWriter.FinishWritingWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAssetWriter) FinishWriting(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.FinishWritingWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

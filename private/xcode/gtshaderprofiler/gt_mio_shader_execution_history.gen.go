@@ -185,6 +185,10 @@ func NewGTMioShaderExecutionHistory() GTMioShaderExecutionHistory {
 
 func NewGTMioShaderExecutionHistoryWithTraceDataStyleOptionsDelegate(data objectivec.IObject, style uint32, options uint32, delegate objectivec.IObject) GTMioShaderExecutionHistory {
 	instance := getGTMioShaderExecutionHistoryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:style:options:delegate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistory{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:style:options:delegate:"), data, style, options, delegate)
 	return GTMioShaderExecutionHistoryFromID(rv)
 }

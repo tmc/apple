@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -95,6 +96,7 @@ type ICSIndexExtensionRequestHandler interface {
 	SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(searchableIndex ICSSearchableIndex, identifiers []string, acknowledgementHandler VoidHandler)
 	// Tells the delegate that the framework updated the list of searchable items.
 	SearchableItemsDidUpdate(items []CSSearchableItem)
+	SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler)
 	// Requests that the delegate provide searchable items for the provided identifiers.
 	SearchableItemsForIdentifiersSearchableItemsHandler(identifiers []string, searchableItemsHandler CSSearchableItemArrayHandler)
 }
@@ -123,7 +125,6 @@ func (c CSIndexExtensionRequestHandler) DataForSearchableIndexItemIdentifierType
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("dataForSearchableIndex:itemIdentifier:typeIdentifier:error:"), searchableIndex, objc.String(itemIdentifier), objc.String(typeIdentifier), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDataFromID(rv), nil
@@ -135,7 +136,6 @@ func (c CSIndexExtensionRequestHandler) FileURLForSearchableIndexItemIdentifierT
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("fileURLForSearchableIndex:itemIdentifier:typeIdentifier:inPlace:error:"), searchableIndex, objc.String(itemIdentifier), objc.String(typeIdentifier), inPlace, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSURL{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSURLFromID(rv), nil
@@ -199,7 +199,8 @@ func (c CSIndexExtensionRequestHandler) SearchableIndexDidThrottle(searchableInd
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexAllSearchableItemsWithAcknowledgementHandler:)
 func (c CSIndexExtensionRequestHandler) SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(searchableIndex ICSSearchableIndex, acknowledgementHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(acknowledgementHandler)
+	_block1, _cleanup1 := NewVoidBlock(acknowledgementHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexAllSearchableItemsWithAcknowledgementHandler:"), searchableIndex, _block1)
 }
 
@@ -229,7 +230,8 @@ func (c CSIndexExtensionRequestHandler) SearchableIndexReindexAllSearchableItems
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:)
 func (c CSIndexExtensionRequestHandler) SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(searchableIndex ICSSearchableIndex, identifiers []string, acknowledgementHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(acknowledgementHandler)
+	_block2, _cleanup2 := NewVoidBlock(acknowledgementHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"), searchableIndex, identifiers, _block2)
 }
 
@@ -250,6 +252,13 @@ func (c CSIndexExtensionRequestHandler) SearchableItemsDidUpdate(items []CSSearc
 	objc.Send[struct{}](c.ID, objc.Sel("searchableItemsDidUpdate:"), objectivec.IObjectSliceToNSArray(items))
 }
 
+// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:protectionClass:searchableItemsHandler:)
+func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler) {
+	_block2, _cleanup2 := NewCSSearchableItemArrayBlock(searchableItemsHandler)
+	defer _cleanup2()
+	objc.Send[struct{}](c.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"), identifiers, protectionClass, _block2)
+}
+
 // Requests that the delegate provide searchable items for the provided
 // identifiers.
 //
@@ -265,7 +274,8 @@ func (c CSIndexExtensionRequestHandler) SearchableItemsDidUpdate(items []CSSearc
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:searchableItemsHandler:)
 func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersSearchableItemsHandler(identifiers []string, searchableItemsHandler CSSearchableItemArrayHandler) {
-	_block1, _ := NewCSSearchableItemArrayBlock(searchableItemsHandler)
+	_block1, _cleanup1 := NewCSSearchableItemArrayBlock(searchableItemsHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("searchableItemsForIdentifiers:searchableItemsHandler:"), identifiers, _block1)
 }
 
@@ -274,14 +284,10 @@ func (c CSIndexExtensionRequestHandler) SearchableItemsForIdentifiersSearchableI
 // SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandlerSync is a synchronous wrapper around [CSIndexExtensionRequestHandler.SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CSIndexExtensionRequestHandler) SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandlerSync(ctx context.Context, searchableIndex ICSSearchableIndex) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(searchableIndex, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

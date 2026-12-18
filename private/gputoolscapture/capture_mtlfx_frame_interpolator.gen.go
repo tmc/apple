@@ -53,14 +53,32 @@ func (cc CaptureMTLFXFrameInterpolatorClass) Alloc() CaptureMTLFXFrameInterpolat
 //   - [CaptureMTLFXFrameInterpolator.SetColorTexture]
 //   - [CaptureMTLFXFrameInterpolator.ColorTextureFormat]
 //   - [CaptureMTLFXFrameInterpolator.ColorTextureUsage]
+//   - [CaptureMTLFXFrameInterpolator.ContentHeight]
+//   - [CaptureMTLFXFrameInterpolator.SetContentHeight]
+//   - [CaptureMTLFXFrameInterpolator.ContentWidth]
+//   - [CaptureMTLFXFrameInterpolator.SetContentWidth]
 //   - [CaptureMTLFXFrameInterpolator.DebugTexture]
 //   - [CaptureMTLFXFrameInterpolator.SetDebugTexture]
 //   - [CaptureMTLFXFrameInterpolator.DeltaTime]
 //   - [CaptureMTLFXFrameInterpolator.SetDeltaTime]
+//   - [CaptureMTLFXFrameInterpolator.DepthContentOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.SetDepthContentOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.DepthContentOffsetY]
+//   - [CaptureMTLFXFrameInterpolator.SetDepthContentOffsetY]
 //   - [CaptureMTLFXFrameInterpolator.DepthTexture]
 //   - [CaptureMTLFXFrameInterpolator.SetDepthTexture]
 //   - [CaptureMTLFXFrameInterpolator.DepthTextureFormat]
 //   - [CaptureMTLFXFrameInterpolator.DepthTextureUsage]
+//   - [CaptureMTLFXFrameInterpolator.DistortionHeight]
+//   - [CaptureMTLFXFrameInterpolator.SetDistortionHeight]
+//   - [CaptureMTLFXFrameInterpolator.DistortionOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.SetDistortionOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.DistortionOffsetY]
+//   - [CaptureMTLFXFrameInterpolator.SetDistortionOffsetY]
+//   - [CaptureMTLFXFrameInterpolator.DistortionTexture]
+//   - [CaptureMTLFXFrameInterpolator.SetDistortionTexture]
+//   - [CaptureMTLFXFrameInterpolator.DistortionWidth]
+//   - [CaptureMTLFXFrameInterpolator.SetDistortionWidth]
 //   - [CaptureMTLFXFrameInterpolator.EncodeToCommandBuffer]
 //   - [CaptureMTLFXFrameInterpolator.FarPlane]
 //   - [CaptureMTLFXFrameInterpolator.SetFarPlane]
@@ -74,6 +92,10 @@ func (cc CaptureMTLFXFrameInterpolatorClass) Alloc() CaptureMTLFXFrameInterpolat
 //   - [CaptureMTLFXFrameInterpolator.SetJitterOffsetX]
 //   - [CaptureMTLFXFrameInterpolator.JitterOffsetY]
 //   - [CaptureMTLFXFrameInterpolator.SetJitterOffsetY]
+//   - [CaptureMTLFXFrameInterpolator.MotionContentOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.SetMotionContentOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.MotionContentOffsetY]
+//   - [CaptureMTLFXFrameInterpolator.SetMotionContentOffsetY]
 //   - [CaptureMTLFXFrameInterpolator.MotionTexture]
 //   - [CaptureMTLFXFrameInterpolator.SetMotionTexture]
 //   - [CaptureMTLFXFrameInterpolator.MotionTextureFormat]
@@ -86,6 +108,10 @@ func (cc CaptureMTLFXFrameInterpolatorClass) Alloc() CaptureMTLFXFrameInterpolat
 //   - [CaptureMTLFXFrameInterpolator.SetNearPlane]
 //   - [CaptureMTLFXFrameInterpolator.OriginalObject]
 //   - [CaptureMTLFXFrameInterpolator.OutputHeight]
+//   - [CaptureMTLFXFrameInterpolator.OutputOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.SetOutputOffsetX]
+//   - [CaptureMTLFXFrameInterpolator.OutputOffsetY]
+//   - [CaptureMTLFXFrameInterpolator.SetOutputOffsetY]
 //   - [CaptureMTLFXFrameInterpolator.OutputTexture]
 //   - [CaptureMTLFXFrameInterpolator.SetOutputTexture]
 //   - [CaptureMTLFXFrameInterpolator.OutputTextureFormat]
@@ -102,6 +128,7 @@ func (cc CaptureMTLFXFrameInterpolatorClass) Alloc() CaptureMTLFXFrameInterpolat
 //   - [CaptureMTLFXFrameInterpolator.UiTexture]
 //   - [CaptureMTLFXFrameInterpolator.SetUITexture]
 //   - [CaptureMTLFXFrameInterpolator.UiTextureFormat]
+//   - [CaptureMTLFXFrameInterpolator.UiTextureUsage]
 //   - [CaptureMTLFXFrameInterpolator.InitWithBaseObjectCaptureDevice]
 //   - [CaptureMTLFXFrameInterpolator.DebugDescription]
 //   - [CaptureMTLFXFrameInterpolator.IsDepthReversed]
@@ -134,14 +161,32 @@ var _ ICaptureMTLFXFrameInterpolator = CaptureMTLFXFrameInterpolator{}
 //   - [ICaptureMTLFXFrameInterpolator.SetColorTexture]
 //   - [ICaptureMTLFXFrameInterpolator.ColorTextureFormat]
 //   - [ICaptureMTLFXFrameInterpolator.ColorTextureUsage]
+//   - [ICaptureMTLFXFrameInterpolator.ContentHeight]
+//   - [ICaptureMTLFXFrameInterpolator.SetContentHeight]
+//   - [ICaptureMTLFXFrameInterpolator.ContentWidth]
+//   - [ICaptureMTLFXFrameInterpolator.SetContentWidth]
 //   - [ICaptureMTLFXFrameInterpolator.DebugTexture]
 //   - [ICaptureMTLFXFrameInterpolator.SetDebugTexture]
 //   - [ICaptureMTLFXFrameInterpolator.DeltaTime]
 //   - [ICaptureMTLFXFrameInterpolator.SetDeltaTime]
+//   - [ICaptureMTLFXFrameInterpolator.DepthContentOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.SetDepthContentOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.DepthContentOffsetY]
+//   - [ICaptureMTLFXFrameInterpolator.SetDepthContentOffsetY]
 //   - [ICaptureMTLFXFrameInterpolator.DepthTexture]
 //   - [ICaptureMTLFXFrameInterpolator.SetDepthTexture]
 //   - [ICaptureMTLFXFrameInterpolator.DepthTextureFormat]
 //   - [ICaptureMTLFXFrameInterpolator.DepthTextureUsage]
+//   - [ICaptureMTLFXFrameInterpolator.DistortionHeight]
+//   - [ICaptureMTLFXFrameInterpolator.SetDistortionHeight]
+//   - [ICaptureMTLFXFrameInterpolator.DistortionOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.SetDistortionOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.DistortionOffsetY]
+//   - [ICaptureMTLFXFrameInterpolator.SetDistortionOffsetY]
+//   - [ICaptureMTLFXFrameInterpolator.DistortionTexture]
+//   - [ICaptureMTLFXFrameInterpolator.SetDistortionTexture]
+//   - [ICaptureMTLFXFrameInterpolator.DistortionWidth]
+//   - [ICaptureMTLFXFrameInterpolator.SetDistortionWidth]
 //   - [ICaptureMTLFXFrameInterpolator.EncodeToCommandBuffer]
 //   - [ICaptureMTLFXFrameInterpolator.FarPlane]
 //   - [ICaptureMTLFXFrameInterpolator.SetFarPlane]
@@ -155,6 +200,10 @@ var _ ICaptureMTLFXFrameInterpolator = CaptureMTLFXFrameInterpolator{}
 //   - [ICaptureMTLFXFrameInterpolator.SetJitterOffsetX]
 //   - [ICaptureMTLFXFrameInterpolator.JitterOffsetY]
 //   - [ICaptureMTLFXFrameInterpolator.SetJitterOffsetY]
+//   - [ICaptureMTLFXFrameInterpolator.MotionContentOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.SetMotionContentOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.MotionContentOffsetY]
+//   - [ICaptureMTLFXFrameInterpolator.SetMotionContentOffsetY]
 //   - [ICaptureMTLFXFrameInterpolator.MotionTexture]
 //   - [ICaptureMTLFXFrameInterpolator.SetMotionTexture]
 //   - [ICaptureMTLFXFrameInterpolator.MotionTextureFormat]
@@ -167,6 +216,10 @@ var _ ICaptureMTLFXFrameInterpolator = CaptureMTLFXFrameInterpolator{}
 //   - [ICaptureMTLFXFrameInterpolator.SetNearPlane]
 //   - [ICaptureMTLFXFrameInterpolator.OriginalObject]
 //   - [ICaptureMTLFXFrameInterpolator.OutputHeight]
+//   - [ICaptureMTLFXFrameInterpolator.OutputOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.SetOutputOffsetX]
+//   - [ICaptureMTLFXFrameInterpolator.OutputOffsetY]
+//   - [ICaptureMTLFXFrameInterpolator.SetOutputOffsetY]
 //   - [ICaptureMTLFXFrameInterpolator.OutputTexture]
 //   - [ICaptureMTLFXFrameInterpolator.SetOutputTexture]
 //   - [ICaptureMTLFXFrameInterpolator.OutputTextureFormat]
@@ -183,6 +236,7 @@ var _ ICaptureMTLFXFrameInterpolator = CaptureMTLFXFrameInterpolator{}
 //   - [ICaptureMTLFXFrameInterpolator.UiTexture]
 //   - [ICaptureMTLFXFrameInterpolator.SetUITexture]
 //   - [ICaptureMTLFXFrameInterpolator.UiTextureFormat]
+//   - [ICaptureMTLFXFrameInterpolator.UiTextureUsage]
 //   - [ICaptureMTLFXFrameInterpolator.InitWithBaseObjectCaptureDevice]
 //   - [ICaptureMTLFXFrameInterpolator.DebugDescription]
 //   - [ICaptureMTLFXFrameInterpolator.IsDepthReversed]
@@ -204,14 +258,32 @@ type ICaptureMTLFXFrameInterpolator interface {
 	SetColorTexture(value unsafe.Pointer)
 	ColorTextureFormat() uint64
 	ColorTextureUsage() uint64
+	ContentHeight() uint64
+	SetContentHeight(value uint64)
+	ContentWidth() uint64
+	SetContentWidth(value uint64)
 	DebugTexture() unsafe.Pointer
 	SetDebugTexture(value unsafe.Pointer)
 	DeltaTime() float32
 	SetDeltaTime(value float32)
+	DepthContentOffsetX() uint64
+	SetDepthContentOffsetX(value uint64)
+	DepthContentOffsetY() uint64
+	SetDepthContentOffsetY(value uint64)
 	DepthTexture() unsafe.Pointer
 	SetDepthTexture(value unsafe.Pointer)
 	DepthTextureFormat() uint64
 	DepthTextureUsage() uint64
+	DistortionHeight() uint64
+	SetDistortionHeight(value uint64)
+	DistortionOffsetX() uint64
+	SetDistortionOffsetX(value uint64)
+	DistortionOffsetY() uint64
+	SetDistortionOffsetY(value uint64)
+	DistortionTexture() unsafe.Pointer
+	SetDistortionTexture(value unsafe.Pointer)
+	DistortionWidth() uint64
+	SetDistortionWidth(value uint64)
 	EncodeToCommandBuffer(buffer objectivec.IObject)
 	FarPlane() float32
 	SetFarPlane(value float32)
@@ -225,6 +297,10 @@ type ICaptureMTLFXFrameInterpolator interface {
 	SetJitterOffsetX(value float32)
 	JitterOffsetY() float32
 	SetJitterOffsetY(value float32)
+	MotionContentOffsetX() uint64
+	SetMotionContentOffsetX(value uint64)
+	MotionContentOffsetY() uint64
+	SetMotionContentOffsetY(value uint64)
 	MotionTexture() unsafe.Pointer
 	SetMotionTexture(value unsafe.Pointer)
 	MotionTextureFormat() uint64
@@ -237,6 +313,10 @@ type ICaptureMTLFXFrameInterpolator interface {
 	SetNearPlane(value float32)
 	OriginalObject() objectivec.IObject
 	OutputHeight() uint64
+	OutputOffsetX() uint64
+	SetOutputOffsetX(value uint64)
+	OutputOffsetY() uint64
+	SetOutputOffsetY(value uint64)
 	OutputTexture() unsafe.Pointer
 	SetOutputTexture(value unsafe.Pointer)
 	OutputTextureFormat() uint64
@@ -253,6 +333,7 @@ type ICaptureMTLFXFrameInterpolator interface {
 	UiTexture() unsafe.Pointer
 	SetUITexture(value unsafe.Pointer)
 	UiTextureFormat() uint64
+	UiTextureUsage() uint64
 	InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFXFrameInterpolator
 	DebugDescription() string
 	IsDepthReversed() bool
@@ -334,6 +415,20 @@ func (c CaptureMTLFXFrameInterpolator) ColorTextureUsage() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("colorTextureUsage"))
 	return rv
 }
+func (c CaptureMTLFXFrameInterpolator) ContentHeight() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("contentHeight"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetContentHeight(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setContentHeight:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) ContentWidth() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("contentWidth"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetContentWidth(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setContentWidth:"), value)
+}
 func (c CaptureMTLFXFrameInterpolator) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("debugDescription"))
 	return foundation.NSStringFromID(rv).String()
@@ -351,6 +446,20 @@ func (c CaptureMTLFXFrameInterpolator) DeltaTime() float32 {
 }
 func (c CaptureMTLFXFrameInterpolator) SetDeltaTime(value float32) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDeltaTime:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) DepthContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("depthContentOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetDepthContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthContentOffsetX:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) DepthContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("depthContentOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetDepthContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDepthContentOffsetY:"), value)
 }
 func (c CaptureMTLFXFrameInterpolator) IsDepthReversed() bool {
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("isDepthReversed"))
@@ -377,6 +486,41 @@ func (c CaptureMTLFXFrameInterpolator) DepthTextureUsage() uint64 {
 func (c CaptureMTLFXFrameInterpolator) Description() string {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
+}
+func (c CaptureMTLFXFrameInterpolator) DistortionHeight() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("distortionHeight"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetDistortionHeight(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDistortionHeight:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) DistortionOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("distortionOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetDistortionOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDistortionOffsetX:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) DistortionOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("distortionOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetDistortionOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDistortionOffsetY:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) DistortionTexture() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("distortionTexture"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetDistortionTexture(value unsafe.Pointer) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDistortionTexture:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) DistortionWidth() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("distortionWidth"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetDistortionWidth(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setDistortionWidth:"), value)
 }
 func (c CaptureMTLFXFrameInterpolator) FarPlane() float32 {
 	rv := objc.SendIfResponds[float32](c.ID, objc.Sel("farPlane"))
@@ -425,6 +569,20 @@ func (c CaptureMTLFXFrameInterpolator) JitterOffsetY() float32 {
 func (c CaptureMTLFXFrameInterpolator) SetJitterOffsetY(value float32) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setJitterOffsetY:"), value)
 }
+func (c CaptureMTLFXFrameInterpolator) MotionContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("motionContentOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetMotionContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMotionContentOffsetX:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) MotionContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("motionContentOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetMotionContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMotionContentOffsetY:"), value)
+}
 func (c CaptureMTLFXFrameInterpolator) MotionTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("motionTexture"))
 	return rv
@@ -464,6 +622,20 @@ func (c CaptureMTLFXFrameInterpolator) SetNearPlane(value float32) {
 func (c CaptureMTLFXFrameInterpolator) OutputHeight() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("outputHeight"))
 	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) OutputOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("outputOffsetX"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetOutputOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOutputOffsetX:"), value)
+}
+func (c CaptureMTLFXFrameInterpolator) OutputOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("outputOffsetY"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) SetOutputOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setOutputOffsetY:"), value)
 }
 func (c CaptureMTLFXFrameInterpolator) OutputTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("outputTexture"))
@@ -530,5 +702,9 @@ func (c CaptureMTLFXFrameInterpolator) SetIsUITextureComposited(value bool) {
 }
 func (c CaptureMTLFXFrameInterpolator) UiTextureFormat() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("uiTextureFormat"))
+	return rv
+}
+func (c CaptureMTLFXFrameInterpolator) UiTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("uiTextureUsage"))
 	return rv
 }

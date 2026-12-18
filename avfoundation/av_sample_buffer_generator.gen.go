@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -132,8 +133,12 @@ func NewAVSampleBufferGenerator() AVSampleBufferGenerator {
 	return rv
 }
 
-// Deprecated: use NewAVSampleBufferGenerator instead.
-var NewSampleBufferGenerator = NewAVSampleBufferGenerator
+// Deprecated: Use [NewAVSampleBufferGenerator] instead.
+//
+//go:fix inline
+func NewSampleBufferGenerator() AVSampleBufferGenerator {
+	return NewAVSampleBufferGenerator()
+}
 
 // Creates a new sample buffer generator.
 //
@@ -152,8 +157,12 @@ func NewAVSampleBufferGeneratorWithAssetTimebase(asset IAVAsset, timebase coreme
 	return AVSampleBufferGeneratorFromID(rv)
 }
 
-// Deprecated: use NewAVSampleBufferGeneratorWithAssetTimebase instead.
-var NewSampleBufferGeneratorWithAssetTimebase = NewAVSampleBufferGeneratorWithAssetTimebase
+// Deprecated: Use [NewAVSampleBufferGeneratorWithAssetTimebase] instead.
+//
+//go:fix inline
+func NewSampleBufferGeneratorWithAssetTimebase(asset IAVAsset, timebase coremedia.CMTimebaseRef) AVSampleBufferGenerator {
+	return NewAVSampleBufferGeneratorWithAssetTimebase(asset, timebase)
+}
 
 // Creates a new sample buffer generator.
 //
@@ -198,7 +207,6 @@ func (s AVSampleBufferGenerator) CreateSampleBufferForRequestError(request IAVSa
 	var errorPtr objc.ID
 	rv := objc.Send[coremedia.CMSampleBufferRef](s.ID, objc.Sel("createSampleBufferForRequest:error:"), request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(coremedia.CMSampleBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -255,7 +263,6 @@ func (s AVSampleBufferGenerator) CreateSampleBufferForRequestAddingToBatchError(
 	var errorPtr objc.ID
 	rv := objc.Send[coremedia.CMSampleBufferRef](s.ID, objc.Sel("createSampleBufferForRequest:addingToBatch:error:"), request, batch, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(coremedia.CMSampleBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -286,14 +293,22 @@ func (sc AVSampleBufferGeneratorClass) NotifyOfDataReadyForSampleBuffer(ctx cont
 		val bool
 		err error
 	}
-	done := make(chan result, 1)
-	sc.NotifyOfDataReadyForSampleBufferCompletionHandler(sbuf, func(val bool, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return false, ctx.Err()
+	sc.NotifyOfDataReadyForSampleBufferCompletionHandler(sbuf, func(val bool, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return _res.val, _res.err
 }

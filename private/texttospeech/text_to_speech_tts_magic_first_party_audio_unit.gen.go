@@ -44,6 +44,10 @@ func (tc TextToSpeechTTSMagicFirstPartyAudioUnitClass) Alloc() TextToSpeechTTSMa
 	return rv
 }
 
+// # Methods
+//
+//   - [TextToSpeechTTSMagicFirstPartyAudioUnit.Reset]
+//   - [TextToSpeechTTSMagicFirstPartyAudioUnit.InitWithComponentDescriptionOptionsError]
 type TextToSpeechTTSMagicFirstPartyAudioUnit struct {
 	TTSFirstPartyAudioUnit
 }
@@ -57,8 +61,18 @@ func TextToSpeechTTSMagicFirstPartyAudioUnitFromID(id objc.ID) TextToSpeechTTSMa
 var _ ITextToSpeechTTSMagicFirstPartyAudioUnit = TextToSpeechTTSMagicFirstPartyAudioUnit{}
 
 // An interface definition for the [TextToSpeechTTSMagicFirstPartyAudioUnit] class.
+//
+// # Methods
+//
+//   - [ITextToSpeechTTSMagicFirstPartyAudioUnit.Reset]
+//   - [ITextToSpeechTTSMagicFirstPartyAudioUnit.InitWithComponentDescriptionOptionsError]
 type ITextToSpeechTTSMagicFirstPartyAudioUnit interface {
 	ITTSFirstPartyAudioUnit
+
+	// Topic: Methods
+
+	Reset()
+	InitWithComponentDescriptionOptionsError(description audiotoolbox.AudioComponentDescription, options uint32) (TextToSpeechTTSMagicFirstPartyAudioUnit, error)
 }
 
 // Init initializes the instance.
@@ -89,11 +103,23 @@ func NewTextToSpeechTTSMagicFirstPartyAudioUnitWithComponentDescriptionOptionsEr
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:options:error:"), description, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return TextToSpeechTTSMagicFirstPartyAudioUnit{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
 		return TextToSpeechTTSMagicFirstPartyAudioUnit{}, objc.ErrInitFailed
 	}
 	return TextToSpeechTTSMagicFirstPartyAudioUnitFromID(rv), nil
+}
+
+func (t TextToSpeechTTSMagicFirstPartyAudioUnit) Reset() {
+	objc.SendIfResponds[struct{}](t.ID, objc.Sel("reset"))
+}
+func (t TextToSpeechTTSMagicFirstPartyAudioUnit) InitWithComponentDescriptionOptionsError(description audiotoolbox.AudioComponentDescription, options uint32) (TextToSpeechTTSMagicFirstPartyAudioUnit, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("initWithComponentDescription:options:error:"), description, options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return *new(TextToSpeechTTSMagicFirstPartyAudioUnit), foundation.NSErrorFrom(errorPtr)
+	}
+	return TextToSpeechTTSMagicFirstPartyAudioUnitFromID(rv), nil
+
 }

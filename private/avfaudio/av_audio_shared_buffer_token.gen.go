@@ -154,7 +154,7 @@ func (a AVAudioSharedBufferToken) EncodeWithCoder(coder foundation.INSCoder) {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) SurfaceXPCType() XPCTypeSRef {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("surfaceXPCType"))
+	rv := objc.SendIfResponds[XPCTypeSRef](a.ID, objc.Sel("surfaceXPCType"))
 	return XPCTypeSRef(rv)
 }
 
@@ -166,7 +166,7 @@ func (a AVAudioSharedBufferToken) TaskToken() uint32 {
 
 // SPI: undocumented; may change or disappear between OS releases.
 func (a AVAudioSharedBufferToken) TaskTokenXPCType() XPCTypeSRef {
-	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("taskTokenXPCType"))
+	rv := objc.SendIfResponds[XPCTypeSRef](a.ID, objc.Sel("taskTokenXPCType"))
 	return XPCTypeSRef(rv)
 }
 

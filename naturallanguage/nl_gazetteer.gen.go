@@ -184,7 +184,6 @@ func NewNLGazetteerWithContentsOfURLError(url foundation.NSURL) (NLGazetteer, er
 	instance := getNLGazetteerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLGazetteer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -210,7 +209,6 @@ func NewNLGazetteerWithDataError(data foundation.NSData) (NLGazetteer, error) {
 	instance := getNLGazetteerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLGazetteer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -239,7 +237,6 @@ func NewNLGazetteerWithDictionaryLanguageError(dictionary foundation.INSDictiona
 	instance := getNLGazetteerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithDictionary:language:error:"), dictionary, objc.String(string(language)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLGazetteer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -273,7 +270,6 @@ func (g NLGazetteer) InitWithContentsOfURLError(url foundation.NSURL) (NLGazette
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("initWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLGazetteer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NLGazetteerFromID(rv), nil
@@ -289,7 +285,6 @@ func (g NLGazetteer) InitWithDataError(data foundation.NSData) (NLGazetteer, err
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("initWithData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLGazetteer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NLGazetteerFromID(rv), nil
@@ -308,7 +303,6 @@ func (g NLGazetteer) InitWithDictionaryLanguageError(dictionary foundation.INSDi
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](g.ID, objc.Sel("initWithDictionary:language:error:"), dictionary, objc.String(string(language)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLGazetteer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NLGazetteerFromID(rv), nil
@@ -343,7 +337,6 @@ func (_NLGazetteerClass NLGazetteerClass) WriteGazetteerForDictionaryLanguageToU
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NLGazetteerClass.class), objc.Sel("writeGazetteerForDictionary:language:toURL:error:"), dictionary, objc.String(string(language)), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -371,7 +364,6 @@ func (_NLGazetteerClass NLGazetteerClass) GazetteerWithContentsOfURLError(url fo
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NLGazetteerClass.class), objc.Sel("gazetteerWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLGazetteer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NLGazetteerFromID(rv), nil

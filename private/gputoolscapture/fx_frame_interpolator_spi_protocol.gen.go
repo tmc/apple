@@ -14,12 +14,6 @@ type MTLFXFrameInterpolatorSPI interface {
 	// CompositedUITexture protocol.
 	CompositedUITexture() bool
 
-	// ContentHeight protocol.
-	ContentHeight() uint64
-
-	// ContentWidth protocol.
-	ContentWidth() uint64
-
 	// DebugTexture protocol.
 	DebugTexture() objectivec.IObject
 
@@ -34,12 +28,6 @@ type MTLFXFrameInterpolatorSPI interface {
 
 	// SetCompositedUITexture protocol.
 	SetCompositedUITexture(uITexture bool)
-
-	// SetContentHeight protocol.
-	SetContentHeight(height uint64)
-
-	// SetContentWidth protocol.
-	SetContentWidth(width uint64)
 
 	// SetDebugTexture protocol.
 	SetDebugTexture(texture objectivec.IObject)
@@ -78,14 +66,6 @@ func (o MTLFXFrameInterpolatorSPIObject) CompositedUITexture() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("compositedUITexture"))
 	return rv
 }
-func (o MTLFXFrameInterpolatorSPIObject) ContentHeight() uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("contentHeight"))
-	return rv
-}
-func (o MTLFXFrameInterpolatorSPIObject) ContentWidth() uint64 {
-	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("contentWidth"))
-	return rv
-}
 func (o MTLFXFrameInterpolatorSPIObject) DebugTexture() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("debugTexture"))
 	return objectivec.Object{ID: rv}
@@ -103,12 +83,6 @@ func (o MTLFXFrameInterpolatorSPIObject) Reset() bool {
 }
 func (o MTLFXFrameInterpolatorSPIObject) SetCompositedUITexture(uITexture bool) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setCompositedUITexture:"), uITexture)
-}
-func (o MTLFXFrameInterpolatorSPIObject) SetContentHeight(height uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setContentHeight:"), height)
-}
-func (o MTLFXFrameInterpolatorSPIObject) SetContentWidth(width uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setContentWidth:"), width)
 }
 func (o MTLFXFrameInterpolatorSPIObject) SetDebugTexture(texture objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setDebugTexture:"), texture)

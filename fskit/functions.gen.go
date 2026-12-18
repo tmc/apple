@@ -4,9 +4,11 @@ package fskit
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -99,6 +101,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the FSKit C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the FSKit C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the FSKit symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -125,22 +141,25 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _fs_errorForCocoaError func(errorCode int32) *foundation.NSError
+var _fs_errorForCocoaErrorSymbol uintptr
 var _fs_errorForCocoaErrorErr error
 
 // TryFs_errorForCocoaError is like [Fs_errorForCocoaError] but returns an error
 // instead of panicking if fs_errorForCocoaError is unavailable at run time.
 func TryFs_errorForCocoaError(errorCode int32) (*foundation.NSError, error) {
-	if _fs_errorForCocoaError == nil {
+	if _fs_errorForCocoaErrorSymbol == 0 {
 		return nil, symbolCallError("fs_errorForCocoaError", "15.4", _fs_errorForCocoaErrorErr)
 	}
-	return _fs_errorForCocoaError(errorCode), nil
+	_r1 := appleffi.Call1(_fs_errorForCocoaErrorSymbol, uintptr(errorCode))
+	return *(*(*foundation.NSError))(unsafe.Pointer(&_r1)), nil
 }
 
 // Fs_errorForCocoaError creates an error object for the given Cocoa error code.
 //
 // It panics if fs_errorForCocoaError is unavailable at run time;
 // use [TryFs_errorForCocoaError] to get an error instead.
+//
+// Introduced in macOS 15.4.
 //
 // See: https://developer.apple.com/documentation/FSKit/fs_errorForCocoaError(_:)
 func Fs_errorForCocoaError(errorCode int32) *foundation.NSError {
@@ -151,22 +170,25 @@ func Fs_errorForCocoaError(errorCode int32) *foundation.NSError {
 	return result
 }
 
-var _fs_errorForMachError func(errorCode int32) *foundation.NSError
+var _fs_errorForMachErrorSymbol uintptr
 var _fs_errorForMachErrorErr error
 
 // TryFs_errorForMachError is like [Fs_errorForMachError] but returns an error
 // instead of panicking if fs_errorForMachError is unavailable at run time.
 func TryFs_errorForMachError(errorCode int32) (*foundation.NSError, error) {
-	if _fs_errorForMachError == nil {
+	if _fs_errorForMachErrorSymbol == 0 {
 		return nil, symbolCallError("fs_errorForMachError", "15.4", _fs_errorForMachErrorErr)
 	}
-	return _fs_errorForMachError(errorCode), nil
+	_r1 := appleffi.Call1(_fs_errorForMachErrorSymbol, uintptr(errorCode))
+	return *(*(*foundation.NSError))(unsafe.Pointer(&_r1)), nil
 }
 
 // Fs_errorForMachError creates an error object for the given Mach error code.
 //
 // It panics if fs_errorForMachError is unavailable at run time;
 // use [TryFs_errorForMachError] to get an error instead.
+//
+// Introduced in macOS 15.4.
 //
 // See: https://developer.apple.com/documentation/FSKit/fs_errorForMachError(_:)
 func Fs_errorForMachError(errorCode int32) *foundation.NSError {
@@ -177,22 +199,25 @@ func Fs_errorForMachError(errorCode int32) *foundation.NSError {
 	return result
 }
 
-var _fs_errorForPOSIXError func(arg0 int32) *foundation.NSError
+var _fs_errorForPOSIXErrorSymbol uintptr
 var _fs_errorForPOSIXErrorErr error
 
 // TryFs_errorForPOSIXError is like [Fs_errorForPOSIXError] but returns an error
 // instead of panicking if fs_errorForPOSIXError is unavailable at run time.
 func TryFs_errorForPOSIXError(arg0 int32) (*foundation.NSError, error) {
-	if _fs_errorForPOSIXError == nil {
+	if _fs_errorForPOSIXErrorSymbol == 0 {
 		return nil, symbolCallError("fs_errorForPOSIXError", "15.4", _fs_errorForPOSIXErrorErr)
 	}
-	return _fs_errorForPOSIXError(arg0), nil
+	_r1 := appleffi.Call1(_fs_errorForPOSIXErrorSymbol, uintptr(arg0))
+	return *(*(*foundation.NSError))(unsafe.Pointer(&_r1)), nil
 }
 
 // Fs_errorForPOSIXError creates an error object for the given POSIX error code.
 //
 // It panics if fs_errorForPOSIXError is unavailable at run time;
 // use [TryFs_errorForPOSIXError] to get an error instead.
+//
+// Introduced in macOS 15.4.
 //
 // See: https://developer.apple.com/documentation/FSKit/fs_errorForPOSIXError(_:)
 func Fs_errorForPOSIXError(arg0 int32) *foundation.NSError {
@@ -207,7 +232,7 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_fs_errorForCocoaError, &_fs_errorForCocoaErrorErr, frameworkHandle, "fs_errorForCocoaError", "15.4")
-	registerFunc(&_fs_errorForMachError, &_fs_errorForMachErrorErr, frameworkHandle, "fs_errorForMachError", "15.4")
-	registerFunc(&_fs_errorForPOSIXError, &_fs_errorForPOSIXErrorErr, frameworkHandle, "fs_errorForPOSIXError", "15.4")
+	registerSymbol(&_fs_errorForCocoaErrorSymbol, &_fs_errorForCocoaErrorErr, frameworkHandle, "fs_errorForCocoaError", "15.4")
+	registerSymbol(&_fs_errorForMachErrorSymbol, &_fs_errorForMachErrorErr, frameworkHandle, "fs_errorForMachError", "15.4")
+	registerSymbol(&_fs_errorForPOSIXErrorSymbol, &_fs_errorForPOSIXErrorErr, frameworkHandle, "fs_errorForPOSIXError", "15.4")
 }

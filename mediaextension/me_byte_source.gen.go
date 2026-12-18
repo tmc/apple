@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/uniformtypeidentifiers"
@@ -176,7 +177,6 @@ func (m MEByteSource) ByteSourceForRelatedFileNameError(fileName string) (IMEByt
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("byteSourceForRelatedFileName:error:"), objc.String(fileName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MEByteSource{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MEByteSourceFromID(rv), nil
@@ -194,7 +194,8 @@ func (m MEByteSource) ByteSourceForRelatedFileNameError(fileName string) (IMEByt
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MEByteSource/read(length:from:completionHandler:)
 func (m MEByteSource) ReadDataOfLengthFromOffsetCompletionHandler(length uintptr, offset int64, completionHandler DataErrorHandler) {
-	_block2, _ := NewDataErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewDataErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](m.ID, objc.Sel("readDataOfLength:fromOffset:completionHandler:"), length, offset, _block2)
 }
 
@@ -249,14 +250,24 @@ func (m MEByteSource) ReadDataOfLengthFromOffset(ctx context.Context, length uin
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	m.ReadDataOfLengthFromOffsetCompletionHandler(length, offset, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	m.ReadDataOfLengthFromOffsetCompletionHandler(length, offset, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

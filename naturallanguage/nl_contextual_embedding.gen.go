@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -283,7 +284,8 @@ func NewContextualEmbeddingWithScript(script NLScript) NLContextualEmbedding {
 //
 // [Calling Objective-C APIs Asynchronously]: https://developer.apple.com/documentation/Swift/calling-objective-c-apis-asynchronously
 func (c NLContextualEmbedding) RequestEmbeddingAssetsWithCompletionHandler(completionHandler NLContextualEmbeddingAssetsResultErrorHandler) {
-	_block0, _ := NewNLContextualEmbeddingAssetsResultErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewNLContextualEmbeddingAssetsResultErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("requestEmbeddingAssetsWithCompletionHandler:"), _block0)
 }
 
@@ -306,7 +308,6 @@ func (c NLContextualEmbedding) LoadWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("loadWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -339,7 +340,6 @@ func (c NLContextualEmbedding) EmbeddingResultForStringLanguageError(string_ str
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("embeddingResultForString:language:error:"), objc.String(string_), objc.String(string(language)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLContextualEmbeddingResult{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NLContextualEmbeddingResultFromID(rv), nil
@@ -420,14 +420,22 @@ func (c NLContextualEmbedding) RequestEmbeddingAssets(ctx context.Context) (NLCo
 		val NLContextualEmbeddingAssetsResult
 		err error
 	}
-	done := make(chan result, 1)
-	c.RequestEmbeddingAssetsWithCompletionHandler(func(val NLContextualEmbeddingAssetsResult, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(NLContextualEmbeddingAssetsResult), ctx.Err()
+	c.RequestEmbeddingAssetsWithCompletionHandler(func(val NLContextualEmbeddingAssetsResult, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NLContextualEmbeddingAssetsResult), _err
 	}
+	return _res.val, _res.err
 }

@@ -66,8 +66,8 @@ func (nc NSValueClass) Alloc() NSValue {
 // # Methods to Override
 //
 // Any subclass of [NSValue] must override the primitive instance methods
-// [NSValue.GetValue] and [NSValue.ObjCType]. These methods must operate on
-// the storage that you provide for the value.
+// [getValue(_:)] and [NSValue.ObjCType]. These methods must operate on the
+// storage that you provide for the value.
 //
 // You might want to implement an initializer for your subclass that is suited
 // to the storage you provide. The [NSValue] class does not have a designated
@@ -150,6 +150,7 @@ func (nc NSValueClass) Alloc() NSValue {
 // See: https://developer.apple.com/documentation/Foundation/NSValue
 //
 // [Key-value coding]: https://developer.apple.com/library/archive/documentation/General/Conceptual/DevPedia-CocoaCore/KeyValueCoding.html#//apple_ref/doc/uid/TP40008195-CH25
+// [getValue(_:)]: https://developer.apple.com/documentation/Foundation/NSValue/getValue(_:)
 // [hash]: https://developer.apple.com/documentation/ObjectiveC/NSObjectProtocol/hash
 // [init()]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/init()
 type NSValue struct {
@@ -331,8 +332,12 @@ func NewNSValue() NSValue {
 	return rv
 }
 
-// Deprecated: use NewNSValue instead.
-var NewValue = NewNSValue
+// Deprecated: Use [NewNSValue] instead.
+//
+//go:fix inline
+func NewValue() NSValue {
+	return NewNSValue()
+}
 
 // Initializes a value object to contain the specified value, interpreted with
 // the specified Objective-C type.
@@ -364,8 +369,12 @@ func NewNSValueWithBytesObjCType(value unsafe.Pointer, type_ string) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithBytesObjCType instead.
-var NewValueWithBytesObjCType = NewNSValueWithBytesObjCType
+// Deprecated: Use [NewNSValueWithBytesObjCType] instead.
+//
+//go:fix inline
+func NewValueWithBytesObjCType(value unsafe.Pointer, type_ string) NSValue {
+	return NewNSValueWithBytesObjCType(value, type_)
+}
 
 // Creates a new value object containing the specified CoreAnimation transform
 // structure.
@@ -382,8 +391,12 @@ func NewNSValueWithCATransform3D(t unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCATransform3D instead.
-var NewValueWithCATransform3D = NewNSValueWithCATransform3D
+// Deprecated: Use [NewNSValueWithCATransform3D] instead.
+//
+//go:fix inline
+func NewValueWithCATransform3D(t unsafe.Pointer) NSValue {
+	return NewNSValueWithCATransform3D(t)
+}
 
 // Creates a new value object containing the specified CoreGraphics affine
 // transform structure.
@@ -400,8 +413,12 @@ func NewNSValueWithCGAffineTransform(transform corefoundation.CGAffineTransform)
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCGAffineTransform instead.
-var NewValueWithCGAffineTransform = NewNSValueWithCGAffineTransform
+// Deprecated: Use [NewNSValueWithCGAffineTransform] instead.
+//
+//go:fix inline
+func NewValueWithCGAffineTransform(transform corefoundation.CGAffineTransform) NSValue {
+	return NewNSValueWithCGAffineTransform(transform)
+}
 
 // Creates a new value object containing the specified CoreGraphics point
 // structure.
@@ -418,8 +435,12 @@ func NewNSValueWithCGPoint(point corefoundation.CGPoint) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCGPoint instead.
-var NewValueWithCGPoint = NewNSValueWithCGPoint
+// Deprecated: Use [NewNSValueWithCGPoint] instead.
+//
+//go:fix inline
+func NewValueWithCGPoint(point corefoundation.CGPoint) NSValue {
+	return NewNSValueWithCGPoint(point)
+}
 
 // Creates a new value object containing the specified CoreGraphics rectangle
 // structure.
@@ -436,8 +457,12 @@ func NewNSValueWithCGRect(rect corefoundation.CGRect) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCGRect instead.
-var NewValueWithCGRect = NewNSValueWithCGRect
+// Deprecated: Use [NewNSValueWithCGRect] instead.
+//
+//go:fix inline
+func NewValueWithCGRect(rect corefoundation.CGRect) NSValue {
+	return NewNSValueWithCGRect(rect)
+}
 
 // Creates a new value object containing the specified CoreGraphics size
 // structure.
@@ -454,8 +479,12 @@ func NewNSValueWithCGSize(size corefoundation.CGSize) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCGSize instead.
-var NewValueWithCGSize = NewNSValueWithCGSize
+// Deprecated: Use [NewNSValueWithCGSize] instead.
+//
+//go:fix inline
+func NewValueWithCGSize(size corefoundation.CGSize) NSValue {
+	return NewNSValueWithCGSize(size)
+}
 
 // Creates a new value object containing the specified CoreGraphics vector
 // structure.
@@ -472,8 +501,12 @@ func NewNSValueWithCGVector(vector corefoundation.CGVector) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCGVector instead.
-var NewValueWithCGVector = NewNSValueWithCGVector
+// Deprecated: Use [NewNSValueWithCGVector] instead.
+//
+//go:fix inline
+func NewValueWithCGVector(vector corefoundation.CGVector) NSValue {
+	return NewNSValueWithCGVector(vector)
+}
 
 // Creates a new value object containing the specified CoreMedia time
 // structure.
@@ -490,8 +523,12 @@ func NewNSValueWithCMTime(time unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCMTime instead.
-var NewValueWithCMTime = NewNSValueWithCMTime
+// Deprecated: Use [NewNSValueWithCMTime] instead.
+//
+//go:fix inline
+func NewValueWithCMTime(time unsafe.Pointer) NSValue {
+	return NewNSValueWithCMTime(time)
+}
 
 // Creates a new value object containing the specified CoreMedia time mapping
 // structure.
@@ -508,8 +545,12 @@ func NewNSValueWithCMTimeMapping(timeMapping unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCMTimeMapping instead.
-var NewValueWithCMTimeMapping = NewNSValueWithCMTimeMapping
+// Deprecated: Use [NewNSValueWithCMTimeMapping] instead.
+//
+//go:fix inline
+func NewValueWithCMTimeMapping(timeMapping unsafe.Pointer) NSValue {
+	return NewNSValueWithCMTimeMapping(timeMapping)
+}
 
 // Creates a new value object containing the specified CoreMedia time range
 // structure.
@@ -526,8 +567,12 @@ func NewNSValueWithCMTimeRange(timeRange unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCMTimeRange instead.
-var NewValueWithCMTimeRange = NewNSValueWithCMTimeRange
+// Deprecated: Use [NewNSValueWithCMTimeRange] instead.
+//
+//go:fix inline
+func NewValueWithCMTimeRange(timeRange unsafe.Pointer) NSValue {
+	return NewNSValueWithCMTimeRange(timeRange)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(CMVideoDimensions:)
 func NewNSValueWithCMVideoDimensions(dimensions unsafe.Pointer) NSValue {
@@ -535,8 +580,12 @@ func NewNSValueWithCMVideoDimensions(dimensions unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCMVideoDimensions instead.
-var NewValueWithCMVideoDimensions = NewNSValueWithCMVideoDimensions
+// Deprecated: Use [NewNSValueWithCMVideoDimensions] instead.
+//
+//go:fix inline
+func NewValueWithCMVideoDimensions(dimensions unsafe.Pointer) NSValue {
+	return NewNSValueWithCMVideoDimensions(dimensions)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(coder:)
 func NewNSValueWithCoder(coder INSCoder) NSValue {
@@ -545,8 +594,12 @@ func NewNSValueWithCoder(coder INSCoder) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithCoder instead.
-var NewValueWithCoder = NewNSValueWithCoder
+// Deprecated: Use [NewNSValueWithCoder] instead.
+//
+//go:fix inline
+func NewValueWithCoder(coder INSCoder) NSValue {
+	return NewNSValueWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(directionalEdgeInsets:)
 func NewNSValueWithDirectionalEdgeInsets(insets unsafe.Pointer) NSValue {
@@ -554,8 +607,12 @@ func NewNSValueWithDirectionalEdgeInsets(insets unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithDirectionalEdgeInsets instead.
-var NewValueWithDirectionalEdgeInsets = NewNSValueWithDirectionalEdgeInsets
+// Deprecated: Use [NewNSValueWithDirectionalEdgeInsets] instead.
+//
+//go:fix inline
+func NewValueWithDirectionalEdgeInsets(insets unsafe.Pointer) NSValue {
+	return NewNSValueWithDirectionalEdgeInsets(insets)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(edgeInsets:)
 func NewNSValueWithEdgeInsets(insets NSEdgeInsets) NSValue {
@@ -563,8 +620,12 @@ func NewNSValueWithEdgeInsets(insets NSEdgeInsets) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithEdgeInsets instead.
-var NewValueWithEdgeInsets = NewNSValueWithEdgeInsets
+// Deprecated: Use [NewNSValueWithEdgeInsets] instead.
+//
+//go:fix inline
+func NewValueWithEdgeInsets(insets NSEdgeInsets) NSValue {
+	return NewNSValueWithEdgeInsets(insets)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSValue/init(GCPoint2:)
 func NewNSValueWithGCPoint2(point unsafe.Pointer) NSValue {
@@ -572,8 +633,12 @@ func NewNSValueWithGCPoint2(point unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithGCPoint2 instead.
-var NewValueWithGCPoint2 = NewNSValueWithGCPoint2
+// Deprecated: Use [NewNSValueWithGCPoint2] instead.
+//
+//go:fix inline
+func NewValueWithGCPoint2(point unsafe.Pointer) NSValue {
+	return NewNSValueWithGCPoint2(point)
+}
 
 // Creates a new value object containing the specified CoreLocation geographic
 // coordinate structure.
@@ -590,8 +655,12 @@ func NewNSValueWithMKCoordinate(coordinate unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithMKCoordinate instead.
-var NewValueWithMKCoordinate = NewNSValueWithMKCoordinate
+// Deprecated: Use [NewNSValueWithMKCoordinate] instead.
+//
+//go:fix inline
+func NewValueWithMKCoordinate(coordinate unsafe.Pointer) NSValue {
+	return NewNSValueWithMKCoordinate(coordinate)
+}
 
 // Creates a new value object containing the specified MapKit coordinate span
 // structure.
@@ -608,8 +677,12 @@ func NewNSValueWithMKCoordinateSpan(span unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithMKCoordinateSpan instead.
-var NewValueWithMKCoordinateSpan = NewNSValueWithMKCoordinateSpan
+// Deprecated: Use [NewNSValueWithMKCoordinateSpan] instead.
+//
+//go:fix inline
+func NewValueWithMKCoordinateSpan(span unsafe.Pointer) NSValue {
+	return NewNSValueWithMKCoordinateSpan(span)
+}
 
 // Creates a value object containing the specified object.
 //
@@ -635,8 +708,12 @@ func NewNSValueWithNonretainedObject(anObject objectivec.IObject) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithNonretainedObject instead.
-var NewValueWithNonretainedObject = NewNSValueWithNonretainedObject
+// Deprecated: Use [NewNSValueWithNonretainedObject] instead.
+//
+//go:fix inline
+func NewValueWithNonretainedObject(anObject objectivec.IObject) NSValue {
+	return NewNSValueWithNonretainedObject(anObject)
+}
 
 // Creates a value object containing the specified value, interpreted with the
 // specified Objective-C type.
@@ -663,8 +740,12 @@ func NewNSValueWithObjCType(value unsafe.Pointer, type_ string) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithObjCType instead.
-var NewValueWithObjCType = NewNSValueWithObjCType
+// Deprecated: Use [NewNSValueWithObjCType] instead.
+//
+//go:fix inline
+func NewValueWithObjCType(value unsafe.Pointer, type_ string) NSValue {
+	return NewNSValueWithObjCType(value, type_)
+}
 
 // Creates a new value object containing the specified Foundation point
 // structure.
@@ -681,8 +762,12 @@ func NewNSValueWithPoint(point NSPoint) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithPoint instead.
-var NewValueWithPoint = NewNSValueWithPoint
+// Deprecated: Use [NewNSValueWithPoint] instead.
+//
+//go:fix inline
+func NewValueWithPoint(point NSPoint) NSValue {
+	return NewNSValueWithPoint(point)
+}
 
 // Creates a value object containing the specified pointer.
 //
@@ -708,8 +793,12 @@ func NewNSValueWithPointer(pointer unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithPointer instead.
-var NewValueWithPointer = NewNSValueWithPointer
+// Deprecated: Use [NewNSValueWithPointer] instead.
+//
+//go:fix inline
+func NewValueWithPointer(pointer unsafe.Pointer) NSValue {
+	return NewNSValueWithPointer(pointer)
+}
 
 // Creates a new value object containing the specified Foundation range
 // structure.
@@ -726,8 +815,12 @@ func NewNSValueWithRange(range_ NSRange) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithRange instead.
-var NewValueWithRange = NewNSValueWithRange
+// Deprecated: Use [NewNSValueWithRange] instead.
+//
+//go:fix inline
+func NewValueWithRange(range_ NSRange) NSValue {
+	return NewNSValueWithRange(range_)
+}
 
 // Creates a new value object containing the specified Foundation rectangle
 // structure.
@@ -744,8 +837,12 @@ func NewNSValueWithRect(rect NSRect) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithRect instead.
-var NewValueWithRect = NewNSValueWithRect
+// Deprecated: Use [NewNSValueWithRect] instead.
+//
+//go:fix inline
+func NewValueWithRect(rect NSRect) NSValue {
+	return NewNSValueWithRect(rect)
+}
 
 // Creates a value object that contains the specified SceneKit 4 x 4 matrix.
 //
@@ -761,8 +858,12 @@ func NewNSValueWithSCNMatrix4(v unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithSCNMatrix4 instead.
-var NewValueWithSCNMatrix4 = NewNSValueWithSCNMatrix4
+// Deprecated: Use [NewNSValueWithSCNMatrix4] instead.
+//
+//go:fix inline
+func NewValueWithSCNMatrix4(v unsafe.Pointer) NSValue {
+	return NewNSValueWithSCNMatrix4(v)
+}
 
 // Creates a value object that contains the specified three-element SceneKit
 // vector.
@@ -779,8 +880,12 @@ func NewNSValueWithSCNVector3(v unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithSCNVector3 instead.
-var NewValueWithSCNVector3 = NewNSValueWithSCNVector3
+// Deprecated: Use [NewNSValueWithSCNVector3] instead.
+//
+//go:fix inline
+func NewValueWithSCNVector3(v unsafe.Pointer) NSValue {
+	return NewNSValueWithSCNVector3(v)
+}
 
 // Creates a value object that contains the specified four-element SceneKit
 // vector.
@@ -797,8 +902,12 @@ func NewNSValueWithSCNVector4(v unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithSCNVector4 instead.
-var NewValueWithSCNVector4 = NewNSValueWithSCNVector4
+// Deprecated: Use [NewNSValueWithSCNVector4] instead.
+//
+//go:fix inline
+func NewValueWithSCNVector4(v unsafe.Pointer) NSValue {
+	return NewNSValueWithSCNVector4(v)
+}
 
 // Creates a new value object containing the specified Foundation size
 // structure.
@@ -815,8 +924,12 @@ func NewNSValueWithSize(size NSSize) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithSize instead.
-var NewValueWithSize = NewNSValueWithSize
+// Deprecated: Use [NewNSValueWithSize] instead.
+//
+//go:fix inline
+func NewValueWithSize(size NSSize) NSValue {
+	return NewNSValueWithSize(size)
+}
 
 // Creates a new value object containing the specified UIKit edge insets
 // structure.
@@ -833,8 +946,12 @@ func NewNSValueWithUIEdgeInsets(insets unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithUIEdgeInsets instead.
-var NewValueWithUIEdgeInsets = NewNSValueWithUIEdgeInsets
+// Deprecated: Use [NewNSValueWithUIEdgeInsets] instead.
+//
+//go:fix inline
+func NewValueWithUIEdgeInsets(insets unsafe.Pointer) NSValue {
+	return NewNSValueWithUIEdgeInsets(insets)
+}
 
 // Creates a new value object containing the specified UIKit offset structure.
 //
@@ -850,8 +967,12 @@ func NewNSValueWithUIOffset(insets unsafe.Pointer) NSValue {
 	return NSValueFromID(rv)
 }
 
-// Deprecated: use NewNSValueWithUIOffset instead.
-var NewValueWithUIOffset = NewNSValueWithUIOffset
+// Deprecated: Use [NewNSValueWithUIOffset] instead.
+//
+//go:fix inline
+func NewValueWithUIOffset(insets unsafe.Pointer) NSValue {
+	return NewNSValueWithUIOffset(insets)
+}
 
 // Initializes a value object to contain the specified value, interpreted with
 // the specified Objective-C type.

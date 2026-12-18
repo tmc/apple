@@ -180,8 +180,12 @@ func NewAVCaptureScreenInput() AVCaptureScreenInput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureScreenInput instead.
-var NewCaptureScreenInput = NewAVCaptureScreenInput
+// Deprecated: Use [NewAVCaptureScreenInput] instead.
+//
+//go:fix inline
+func NewCaptureScreenInput() AVCaptureScreenInput {
+	return NewAVCaptureScreenInput()
+}
 
 // Initializes a capture screen input that provides media data from the
 // specified display.
@@ -203,8 +207,12 @@ func NewAVCaptureScreenInputWithDisplayID(displayID coregraphics.CGDirectDisplay
 	return AVCaptureScreenInputFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureScreenInputWithDisplayID instead.
-var NewCaptureScreenInputWithDisplayID = NewAVCaptureScreenInputWithDisplayID
+// Deprecated: Use [NewAVCaptureScreenInputWithDisplayID] instead.
+//
+//go:fix inline
+func NewCaptureScreenInputWithDisplayID(displayID coregraphics.CGDirectDisplayID) AVCaptureScreenInput {
+	return NewAVCaptureScreenInputWithDisplayID(displayID)
+}
 
 // Initializes a capture screen input that provides media data from the
 // specified display.

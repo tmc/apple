@@ -137,8 +137,12 @@ func NewAVPlayerItemTrack() AVPlayerItemTrack {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemTrack instead.
-var NewPlayerItemTrack = NewAVPlayerItemTrack
+// Deprecated: Use [NewAVPlayerItemTrack] instead.
+//
+//go:fix inline
+func NewPlayerItemTrack() AVPlayerItemTrack {
+	return NewAVPlayerItemTrack()
+}
 
 // A Boolean value that indicates whether the player item presents the
 // track’s media during playback.

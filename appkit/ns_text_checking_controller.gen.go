@@ -169,8 +169,12 @@ func NewNSTextCheckingController() NSTextCheckingController {
 	return rv
 }
 
-// Deprecated: use NewNSTextCheckingController instead.
-var NewTextCheckingController = NewNSTextCheckingController
+// Deprecated: Use [NewNSTextCheckingController] instead.
+//
+//go:fix inline
+func NewTextCheckingController() NSTextCheckingController {
+	return NewNSTextCheckingController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/init(client:)
 func NewNSTextCheckingControllerWithClient(client NSTextCheckingClient) NSTextCheckingController {
@@ -179,8 +183,12 @@ func NewNSTextCheckingControllerWithClient(client NSTextCheckingClient) NSTextCh
 	return NSTextCheckingControllerFromID(rv)
 }
 
-// Deprecated: use NewNSTextCheckingControllerWithClient instead.
-var NewTextCheckingControllerWithClient = NewNSTextCheckingControllerWithClient
+// Deprecated: Use [NewNSTextCheckingControllerWithClient] instead.
+//
+//go:fix inline
+func NewTextCheckingControllerWithClient(client NSTextCheckingClient) NSTextCheckingController {
+	return NewNSTextCheckingControllerWithClient(client)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextCheckingController/init(client:)
 func (t NSTextCheckingController) InitWithClient(client NSTextCheckingClient) NSTextCheckingController {

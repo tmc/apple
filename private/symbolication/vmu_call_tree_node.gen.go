@@ -56,6 +56,7 @@ func (vc VMUCallTreeNodeClass) Alloc() VMUCallTreeNode {
 //   - [VMUCallTreeNode.ChargeSystemLibrariesToCallersAndKeepBoundaries]
 //   - [VMUCallTreeNode.ChildAtIndex]
 //   - [VMUCallTreeNode.Compare]
+//   - [VMUCallTreeNode.CompareNodeNamesWithoutSizeAndCount]
 //   - [VMUCallTreeNode.ComparePuttingMainThreadFirst]
 //   - [VMUCallTreeNode.ComparePuttingRetainCycleNodesAtTop]
 //   - [VMUCallTreeNode.CompareSizeAndCount]
@@ -123,6 +124,7 @@ var _ IVMUCallTreeNode = VMUCallTreeNode{}
 //   - [IVMUCallTreeNode.ChargeSystemLibrariesToCallersAndKeepBoundaries]
 //   - [IVMUCallTreeNode.ChildAtIndex]
 //   - [IVMUCallTreeNode.Compare]
+//   - [IVMUCallTreeNode.CompareNodeNamesWithoutSizeAndCount]
 //   - [IVMUCallTreeNode.ComparePuttingMainThreadFirst]
 //   - [IVMUCallTreeNode.ComparePuttingRetainCycleNodesAtTop]
 //   - [IVMUCallTreeNode.CompareSizeAndCount]
@@ -179,6 +181,7 @@ type IVMUCallTreeNode interface {
 	ChargeSystemLibrariesToCallersAndKeepBoundaries(boundaries bool) objectivec.IObject
 	ChildAtIndex(index uint32) objectivec.IObject
 	Compare(compare objectivec.IObject) int64
+	CompareNodeNamesWithoutSizeAndCount(count objectivec.IObject) int64
 	ComparePuttingMainThreadFirst(first objectivec.IObject) int64
 	ComparePuttingRetainCycleNodesAtTop(top objectivec.IObject) int64
 	CompareSizeAndCount(count objectivec.IObject) int64
@@ -305,6 +308,10 @@ func (v VMUCallTreeNode) ChildAtIndex(index uint32) objectivec.IObject {
 }
 func (v VMUCallTreeNode) Compare(compare objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compare:"), compare)
+	return rv
+}
+func (v VMUCallTreeNode) CompareNodeNamesWithoutSizeAndCount(count objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](v.ID, objc.Sel("compareNodeNamesWithoutSizeAndCount:"), count)
 	return rv
 }
 func (v VMUCallTreeNode) ComparePuttingMainThreadFirst(first objectivec.IObject) int64 {

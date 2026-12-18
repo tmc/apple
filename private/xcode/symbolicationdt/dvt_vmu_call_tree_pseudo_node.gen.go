@@ -85,6 +85,10 @@ func NewDvtVMUCallTreePseudoNode() DvtVMUCallTreePseudoNode {
 
 func NewDvtVMUCallTreePseudoNodeWithNameAddressCountNumBytes(name objectivec.IObject, address []uint64, count uint32, bytes uint64) DvtVMUCallTreePseudoNode {
 	instance := getDvtVMUCallTreePseudoNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:address:count:numBytes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUCallTreePseudoNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:address:count:numBytes:"), name, objc.CArray(address), count, bytes)
 	return DvtVMUCallTreePseudoNodeFromID(rv)
 }

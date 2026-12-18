@@ -99,6 +99,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the CoreML C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the CoreML C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the CoreML symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -151,6 +165,8 @@ func TryMLAllComputeDevices() ([]MLComputeDeviceProtocolObject, error) {
 //
 // It panics if MLAllComputeDevices is unavailable at run time;
 // use [TryMLAllComputeDevices] to get an error instead.
+//
+// Introduced in macOS 14.0.
 //
 // See: https://developer.apple.com/documentation/CoreML/MLAllComputeDevices
 func MLAllComputeDevices() []MLComputeDeviceProtocolObject {

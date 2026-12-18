@@ -373,8 +373,12 @@ func NewNSOrderedSet() NSOrderedSet {
 	return rv
 }
 
-// Deprecated: use NewNSOrderedSet instead.
-var NewOrderedSet = NewNSOrderedSet
+// Deprecated: Use [NewNSOrderedSet] instead.
+//
+//go:fix inline
+func NewOrderedSet() NSOrderedSet {
+	return NewNSOrderedSet()
+}
 
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.
@@ -396,8 +400,12 @@ func NewNSOrderedSetWithArray(array []objectivec.IObject) NSOrderedSet {
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithArray instead.
-var NewOrderedSetWithArray = NewNSOrderedSetWithArray
+// Deprecated: Use [NewNSOrderedSetWithArray] instead.
+//
+//go:fix inline
+func NewOrderedSetWithArray(array []objectivec.IObject) NSOrderedSet {
+	return NewNSOrderedSetWithArray(array)
+}
 
 // Initializes a newly allocated set with the objects that are contained in a
 // given array, optionally copying the items.
@@ -421,8 +429,12 @@ func NewNSOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSOr
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithArrayCopyItems instead.
-var NewOrderedSetWithArrayCopyItems = NewNSOrderedSetWithArrayCopyItems
+// Deprecated: Use [NewNSOrderedSetWithArrayCopyItems] instead.
+//
+//go:fix inline
+func NewOrderedSetWithArrayCopyItems(set []objectivec.IObject, flag bool) NSOrderedSet {
+	return NewNSOrderedSetWithArrayCopyItems(set, flag)
+}
 
 // Initializes a newly allocated set with the objects that are contained in
 // the specified range of an array, optionally copying the items.
@@ -448,8 +460,12 @@ func NewNSOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSR
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithArrayRangeCopyItems instead.
-var NewOrderedSetWithArrayRangeCopyItems = NewNSOrderedSetWithArrayRangeCopyItems
+// Deprecated: Use [NewNSOrderedSetWithArrayRangeCopyItems] instead.
+//
+//go:fix inline
+func NewOrderedSetWithArrayRangeCopyItems(set []objectivec.IObject, range_ NSRange, flag bool) NSOrderedSet {
+	return NewNSOrderedSetWithArrayRangeCopyItems(set, range_, flag)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSOrderedSet/init(coder:)
 func NewNSOrderedSetWithCoder(coder INSCoder) NSOrderedSet {
@@ -458,8 +474,12 @@ func NewNSOrderedSetWithCoder(coder INSCoder) NSOrderedSet {
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithCoder instead.
-var NewOrderedSetWithCoder = NewNSOrderedSetWithCoder
+// Deprecated: Use [NewNSOrderedSetWithCoder] instead.
+//
+//go:fix inline
+func NewOrderedSetWithCoder(coder INSCoder) NSOrderedSet {
+	return NewNSOrderedSetWithCoder(coder)
+}
 
 // Initializes a new ordered set with the object.
 //
@@ -476,8 +496,12 @@ func NewNSOrderedSetWithObject(object objectivec.IObject) NSOrderedSet {
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithObject instead.
-var NewOrderedSetWithObject = NewNSOrderedSetWithObject
+// Deprecated: Use [NewNSOrderedSetWithObject] instead.
+//
+//go:fix inline
+func NewOrderedSetWithObject(object objectivec.IObject) NSOrderedSet {
+	return NewNSOrderedSetWithObject(object)
+}
 
 // Initializes a newly allocated set with members taken from the specified
 // list of objects.
@@ -502,8 +526,12 @@ func NewNSOrderedSetWithObjects(firstObj objectivec.IObject) NSOrderedSet {
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithObjects instead.
-var NewOrderedSetWithObjects = NewNSOrderedSetWithObjects
+// Deprecated: Use [NewNSOrderedSetWithObjects] instead.
+//
+//go:fix inline
+func NewOrderedSetWithObjects(firstObj objectivec.IObject) NSOrderedSet {
+	return NewNSOrderedSetWithObjects(firstObj)
+}
 
 // Initializes a new ordered set with the contents of a set.
 //
@@ -520,8 +548,12 @@ func NewNSOrderedSetWithOrderedSet(set INSOrderedSet) NSOrderedSet {
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithOrderedSet instead.
-var NewOrderedSetWithOrderedSet = NewNSOrderedSetWithOrderedSet
+// Deprecated: Use [NewNSOrderedSetWithOrderedSet] instead.
+//
+//go:fix inline
+func NewOrderedSetWithOrderedSet(set INSOrderedSet) NSOrderedSet {
+	return NewNSOrderedSetWithOrderedSet(set)
+}
 
 // Initializes a new ordered set with the contents of a set, optionally
 // copying the items.
@@ -541,8 +573,12 @@ func NewNSOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSOrde
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithOrderedSetCopyItems instead.
-var NewOrderedSetWithOrderedSetCopyItems = NewNSOrderedSetWithOrderedSetCopyItems
+// Deprecated: Use [NewNSOrderedSetWithOrderedSetCopyItems] instead.
+//
+//go:fix inline
+func NewOrderedSetWithOrderedSetCopyItems(set INSOrderedSet, flag bool) NSOrderedSet {
+	return NewNSOrderedSetWithOrderedSetCopyItems(set, flag)
+}
 
 // Initializes a new ordered set with the contents of an ordered set,
 // optionally copying the items.
@@ -564,8 +600,12 @@ func NewNSOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRan
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithOrderedSetRangeCopyItems instead.
-var NewOrderedSetWithOrderedSetRangeCopyItems = NewNSOrderedSetWithOrderedSetRangeCopyItems
+// Deprecated: Use [NewNSOrderedSetWithOrderedSetRangeCopyItems] instead.
+//
+//go:fix inline
+func NewOrderedSetWithOrderedSetRangeCopyItems(set INSOrderedSet, range_ NSRange, flag bool) NSOrderedSet {
+	return NewNSOrderedSetWithOrderedSetRangeCopyItems(set, range_, flag)
+}
 
 // Initializes a new ordered set with the contents of a set.
 //
@@ -582,8 +622,12 @@ func NewNSOrderedSetWithSet(set INSSet) NSOrderedSet {
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithSet instead.
-var NewOrderedSetWithSet = NewNSOrderedSetWithSet
+// Deprecated: Use [NewNSOrderedSetWithSet] instead.
+//
+//go:fix inline
+func NewOrderedSetWithSet(set INSSet) NSOrderedSet {
+	return NewNSOrderedSetWithSet(set)
+}
 
 // Initializes a new ordered set with the contents of a set, optionally
 // copying the objects in the set.
@@ -603,8 +647,12 @@ func NewNSOrderedSetWithSetCopyItems(set INSSet, flag bool) NSOrderedSet {
 	return NSOrderedSetFromID(rv)
 }
 
-// Deprecated: use NewNSOrderedSetWithSetCopyItems instead.
-var NewOrderedSetWithSetCopyItems = NewNSOrderedSetWithSetCopyItems
+// Deprecated: Use [NewNSOrderedSetWithSetCopyItems] instead.
+//
+//go:fix inline
+func NewOrderedSetWithSetCopyItems(set INSSet, flag bool) NSOrderedSet {
+	return NewNSOrderedSetWithSetCopyItems(set, flag)
+}
 
 // Initializes a newly allocated set with the objects that are contained in a
 // given array.

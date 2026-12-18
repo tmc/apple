@@ -52,7 +52,7 @@ func (hc HostClass) Alloc() Host {
 // host’s names and addresses and to look up other hosts by name or by
 // address.
 //
-// To create an [NSHost] object, use the [NSHostClass.CurrentHost],
+// To create an [NSHost] object, use the [current()],
 // [NSHostClass.HostWithAddress], or [NSHostClass.HostWithName] class methods
 // (don’t use `alloc` and `init`). These methods use available network
 // administration services to discover all names and addresses for the host
@@ -80,6 +80,8 @@ func (hc HostClass) Alloc() Host {
 //   - [Host.Names]: Returns all the hostnames of the receiver.
 //
 // See: https://developer.apple.com/documentation/Foundation/Host
+//
+// [current()]: https://developer.apple.com/documentation/Foundation/Host/current()
 type Host struct {
 	objectivec.Object
 }
@@ -158,8 +160,12 @@ func NewNSHostWithAddress(address string) Host {
 	return HostFromID(rv)
 }
 
-// Deprecated: use NewNSHostWithAddress instead.
-var NewHostWithAddress = NewNSHostWithAddress
+// Deprecated: Use [NewNSHostWithAddress] instead.
+//
+//go:fix inline
+func NewHostWithAddress(address string) Host {
+	return NewNSHostWithAddress(address)
+}
 
 // Returns a host with a specific name.
 //
@@ -177,8 +183,12 @@ func NewNSHostWithName(name string) Host {
 	return HostFromID(rv)
 }
 
-// Deprecated: use NewNSHostWithName instead.
-var NewHostWithName = NewNSHostWithName
+// Deprecated: Use [NewNSHostWithName] instead.
+//
+//go:fix inline
+func NewHostWithName(name string) Host {
+	return NewNSHostWithName(name)
+}
 
 // Returns one of the network addresses of the receiver.
 //
@@ -230,13 +240,14 @@ func (h Host) Name() string {
 // This is the name displayed in the Finder sidebar, as well as in the Sharing
 // preference panel.
 //
-// This method only returns an [NSString] when sent to the
-// [NSHostClass.CurrentHost] instance, all other instances currently return
-// `nil`.
+// This method only returns an [NSString] when sent to the [current()]
+// instance, all other instances currently return `nil`.
 //
 // This property is key-value observable.
 //
 // See: https://developer.apple.com/documentation/Foundation/Host/localizedName
+//
+// [current()]: https://developer.apple.com/documentation/Foundation/Host/current()
 func (h Host) LocalizedName() string {
 	rv := objc.Send[objc.ID](h.ID, objc.Sel("localizedName"))
 	return NSStringFromID(rv).String()

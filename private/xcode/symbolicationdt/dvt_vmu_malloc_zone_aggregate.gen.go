@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -136,6 +137,10 @@ func NewDvtVMUMallocZoneAggregate() DvtVMUMallocZoneAggregate {
 
 func NewDvtVMUMallocZoneAggregateWithZoneNameOptions(name objectivec.IObject, options objectivec.IObject) DvtVMUMallocZoneAggregate {
 	instance := getDvtVMUMallocZoneAggregateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithZoneName:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUMallocZoneAggregate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithZoneName:options:"), name, options)
 	return DvtVMUMallocZoneAggregateFromID(rv)
 }
@@ -171,15 +176,18 @@ func (d DvtVMUMallocZoneAggregate) ClassInfosSortedByTotalInternalFragmentation(
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUMallocZoneAggregate) EnumerateAllocationSizesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateAllocationSizesWithBlock:"), _block0)
 }
 func (d DvtVMUMallocZoneAggregate) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
 func (d DvtVMUMallocZoneAggregate) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (d DvtVMUMallocZoneAggregate) IncrementAllocationCountForClassInfoSize(info objectivec.IObject, size uint64) {
@@ -212,44 +220,32 @@ func (d DvtVMUMallocZoneAggregate) VirtualSize() uint64 {
 // EnumerateAllocationSizesWithBlockSync is a synchronous wrapper around [DvtVMUMallocZoneAggregate.EnumerateAllocationSizesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUMallocZoneAggregate) EnumerateAllocationSizesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateAllocationSizesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinaryCountDataSortedByWithBlockSync is a synchronous wrapper around [DvtVMUMallocZoneAggregate.EnumerateBinaryCountDataSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUMallocZoneAggregate) EnumerateBinaryCountDataSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateBinaryCountDataSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateHeapAndVMSortedByWithBlockSync is a synchronous wrapper around [DvtVMUMallocZoneAggregate.EnumerateHeapAndVMSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUMallocZoneAggregate) EnumerateHeapAndVMSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateHeapAndVMSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

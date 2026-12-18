@@ -6,6 +6,7 @@ import (
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 )
 
@@ -1326,36 +1327,84 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODErrorDomainFramework
 	KODErrorDomainFramework string
+	// KODErrorDomainFrameworkRef is the borrowed native CFStringRef for [KODErrorDomainFramework].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODErrorDomainFrameworkRef corefoundation.CFStringRef
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODModuleConfigOptionConnectionIdleDisconnect
 	KODModuleConfigOptionConnectionIdleDisconnect string
+	// KODModuleConfigOptionConnectionIdleDisconnectRef is the borrowed native CFStringRef for [KODModuleConfigOptionConnectionIdleDisconnect].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODModuleConfigOptionConnectionIdleDisconnectRef corefoundation.CFStringRef
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODModuleConfigOptionConnectionSetupTimeout
 	KODModuleConfigOptionConnectionSetupTimeout string
+	// KODModuleConfigOptionConnectionSetupTimeoutRef is the borrowed native CFStringRef for [KODModuleConfigOptionConnectionSetupTimeout].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODModuleConfigOptionConnectionSetupTimeoutRef corefoundation.CFStringRef
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODModuleConfigOptionManInTheMiddle
 	KODModuleConfigOptionManInTheMiddle string
+	// KODModuleConfigOptionManInTheMiddleRef is the borrowed native CFStringRef for [KODModuleConfigOptionManInTheMiddle].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODModuleConfigOptionManInTheMiddleRef corefoundation.CFStringRef
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODModuleConfigOptionPacketEncryption
 	KODModuleConfigOptionPacketEncryption string
+	// KODModuleConfigOptionPacketEncryptionRef is the borrowed native CFStringRef for [KODModuleConfigOptionPacketEncryption].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODModuleConfigOptionPacketEncryptionRef corefoundation.CFStringRef
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODModuleConfigOptionPacketSigning
 	KODModuleConfigOptionPacketSigning string
+	// KODModuleConfigOptionPacketSigningRef is the borrowed native CFStringRef for [KODModuleConfigOptionPacketSigning].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODModuleConfigOptionPacketSigningRef corefoundation.CFStringRef
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODModuleConfigOptionQueryTimeout
 	KODModuleConfigOptionQueryTimeout string
+	// KODModuleConfigOptionQueryTimeoutRef is the borrowed native CFStringRef for [KODModuleConfigOptionQueryTimeout].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODModuleConfigOptionQueryTimeoutRef corefoundation.CFStringRef
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODNodeOptionsQuerySkippedSubnode
 	KODNodeOptionsQuerySkippedSubnode string
+	// KODNodeOptionsQuerySkippedSubnodeRef is the borrowed native CFStringRef for [KODNodeOptionsQuerySkippedSubnode].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODNodeOptionsQuerySkippedSubnodeRef corefoundation.CFStringRef
 	// KODSessionProxyAddress is the address to connect to via proxy. The value is of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODSessionProxyAddress
 	KODSessionProxyAddress string
+	// KODSessionProxyAddressRef is the borrowed native CFStringRef for [KODSessionProxyAddress].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODSessionProxyAddressRef corefoundation.CFStringRef
 	// KODSessionProxyPassword is the password to connect with via proxy. The value is of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODSessionProxyPassword
 	KODSessionProxyPassword string
+	// KODSessionProxyPasswordRef is the borrowed native CFStringRef for [KODSessionProxyPassword].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODSessionProxyPasswordRef corefoundation.CFStringRef
 	// KODSessionProxyPort is the port to connect to via proxy. The value is of type [CFNumber].
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODSessionProxyPort
 	KODSessionProxyPort string
+	// KODSessionProxyPortRef is the borrowed native CFStringRef for [KODSessionProxyPort].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODSessionProxyPortRef corefoundation.CFStringRef
 	// KODSessionProxyUsername is the username to connect with via proxy. The value is of type [CFString].
 	//
 	// See: https://developer.apple.com/documentation/OpenDirectory/kODSessionProxyUsername
 	KODSessionProxyUsername string
+	// KODSessionProxyUsernameRef is the borrowed native CFStringRef for [KODSessionProxyUsername].
+	// It is owned by the framework and must not be released by callers.
+	// It is 0 if the symbol is unavailable at run time.
+	KODSessionProxyUsernameRef corefoundation.CFStringRef
 )
 
 var (
@@ -1567,7 +1616,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAccessControlEntry = unsafe.Pointer(ptr)
+		KODAttributeTypeAccessControlEntry = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAddressLine1"); err == nil && ptr != 0 {
@@ -1575,7 +1624,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAddressLine1 = unsafe.Pointer(ptr)
+		KODAttributeTypeAddressLine1 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAddressLine2"); err == nil && ptr != 0 {
@@ -1583,7 +1632,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAddressLine2 = unsafe.Pointer(ptr)
+		KODAttributeTypeAddressLine2 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAddressLine3"); err == nil && ptr != 0 {
@@ -1591,7 +1640,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAddressLine3 = unsafe.Pointer(ptr)
+		KODAttributeTypeAddressLine3 = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAdminLimits"); err == nil && ptr != 0 {
@@ -1599,7 +1648,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAdminLimits = unsafe.Pointer(ptr)
+		KODAttributeTypeAdminLimits = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAdvertisedServices"); err == nil && ptr != 0 {
@@ -1607,7 +1656,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAdvertisedServices = unsafe.Pointer(ptr)
+		KODAttributeTypeAdvertisedServices = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAlias"); err == nil && ptr != 0 {
@@ -1615,7 +1664,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAlias = unsafe.Pointer(ptr)
+		KODAttributeTypeAlias = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAllAttributes"); err == nil && ptr != 0 {
@@ -1623,7 +1672,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAllAttributes = unsafe.Pointer(ptr)
+		KODAttributeTypeAllAttributes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAllTypes"); err == nil && ptr != 0 {
@@ -1631,7 +1680,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAllTypes = unsafe.Pointer(ptr)
+		KODAttributeTypeAllTypes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAltSecurityIdentities"); err == nil && ptr != 0 {
@@ -1639,7 +1688,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAltSecurityIdentities = unsafe.Pointer(ptr)
+		KODAttributeTypeAltSecurityIdentities = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAreaCode"); err == nil && ptr != 0 {
@@ -1647,7 +1696,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAreaCode = unsafe.Pointer(ptr)
+		KODAttributeTypeAreaCode = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAttrListRefCount"); err == nil && ptr != 0 {
@@ -1655,7 +1704,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAttrListRefCount = unsafe.Pointer(ptr)
+		KODAttributeTypeAttrListRefCount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAttrListRefs"); err == nil && ptr != 0 {
@@ -1663,7 +1712,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAttrListRefs = unsafe.Pointer(ptr)
+		KODAttributeTypeAttrListRefs = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAttrListValueRefCount"); err == nil && ptr != 0 {
@@ -1671,7 +1720,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAttrListValueRefCount = unsafe.Pointer(ptr)
+		KODAttributeTypeAttrListValueRefCount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAttrListValueRefs"); err == nil && ptr != 0 {
@@ -1679,7 +1728,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAttrListValueRefs = unsafe.Pointer(ptr)
+		KODAttributeTypeAttrListValueRefs = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAuthCredential"); err == nil && ptr != 0 {
@@ -1687,7 +1736,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAuthCredential = unsafe.Pointer(ptr)
+		KODAttributeTypeAuthCredential = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAuthMethod"); err == nil && ptr != 0 {
@@ -1695,7 +1744,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAuthMethod = unsafe.Pointer(ptr)
+		KODAttributeTypeAuthMethod = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAuthenticationAuthority"); err == nil && ptr != 0 {
@@ -1703,7 +1752,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAuthenticationAuthority = unsafe.Pointer(ptr)
+		KODAttributeTypeAuthenticationAuthority = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAuthenticationHint"); err == nil && ptr != 0 {
@@ -1711,7 +1760,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAuthenticationHint = unsafe.Pointer(ptr)
+		KODAttributeTypeAuthenticationHint = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAuthorityRevocationList"); err == nil && ptr != 0 {
@@ -1719,7 +1768,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAuthorityRevocationList = unsafe.Pointer(ptr)
+		KODAttributeTypeAuthorityRevocationList = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAutomaticSearchPath"); err == nil && ptr != 0 {
@@ -1727,7 +1776,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAutomaticSearchPath = unsafe.Pointer(ptr)
+		KODAttributeTypeAutomaticSearchPath = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeAutomountInformation"); err == nil && ptr != 0 {
@@ -1735,7 +1784,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeAutomountInformation = unsafe.Pointer(ptr)
+		KODAttributeTypeAutomountInformation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeBirthday"); err == nil && ptr != 0 {
@@ -1743,7 +1792,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeBirthday = unsafe.Pointer(ptr)
+		KODAttributeTypeBirthday = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeBootParams"); err == nil && ptr != 0 {
@@ -1751,7 +1800,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeBootParams = unsafe.Pointer(ptr)
+		KODAttributeTypeBootParams = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeBuildVersion"); err == nil && ptr != 0 {
@@ -1759,7 +1808,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeBuildVersion = unsafe.Pointer(ptr)
+		KODAttributeTypeBuildVersion = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeBuilding"); err == nil && ptr != 0 {
@@ -1767,7 +1816,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeBuilding = unsafe.Pointer(ptr)
+		KODAttributeTypeBuilding = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCACertificate"); err == nil && ptr != 0 {
@@ -1775,7 +1824,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCACertificate = unsafe.Pointer(ptr)
+		KODAttributeTypeCACertificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCapacity"); err == nil && ptr != 0 {
@@ -1783,7 +1832,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCapacity = unsafe.Pointer(ptr)
+		KODAttributeTypeCapacity = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCertificateRevocationList"); err == nil && ptr != 0 {
@@ -1791,7 +1840,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCertificateRevocationList = unsafe.Pointer(ptr)
+		KODAttributeTypeCertificateRevocationList = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCity"); err == nil && ptr != 0 {
@@ -1799,7 +1848,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCity = unsafe.Pointer(ptr)
+		KODAttributeTypeCity = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeComment"); err == nil && ptr != 0 {
@@ -1807,7 +1856,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeComment = unsafe.Pointer(ptr)
+		KODAttributeTypeComment = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCompany"); err == nil && ptr != 0 {
@@ -1815,7 +1864,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCompany = unsafe.Pointer(ptr)
+		KODAttributeTypeCompany = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeComputers"); err == nil && ptr != 0 {
@@ -1823,7 +1872,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeComputers = unsafe.Pointer(ptr)
+		KODAttributeTypeComputers = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeConfigAvailable"); err == nil && ptr != 0 {
@@ -1831,7 +1880,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeConfigAvailable = unsafe.Pointer(ptr)
+		KODAttributeTypeConfigAvailable = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeConfigFile"); err == nil && ptr != 0 {
@@ -1839,7 +1888,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeConfigFile = unsafe.Pointer(ptr)
+		KODAttributeTypeConfigFile = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeContactGUID"); err == nil && ptr != 0 {
@@ -1847,7 +1896,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeContactGUID = unsafe.Pointer(ptr)
+		KODAttributeTypeContactGUID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeContactPerson"); err == nil && ptr != 0 {
@@ -1855,7 +1904,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeContactPerson = unsafe.Pointer(ptr)
+		KODAttributeTypeContactPerson = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCopyTimestamp"); err == nil && ptr != 0 {
@@ -1863,7 +1912,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCopyTimestamp = unsafe.Pointer(ptr)
+		KODAttributeTypeCopyTimestamp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCoreFWVersion"); err == nil && ptr != 0 {
@@ -1871,7 +1920,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCoreFWVersion = unsafe.Pointer(ptr)
+		KODAttributeTypeCoreFWVersion = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCountry"); err == nil && ptr != 0 {
@@ -1879,7 +1928,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCountry = unsafe.Pointer(ptr)
+		KODAttributeTypeCountry = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCreationTimestamp"); err == nil && ptr != 0 {
@@ -1887,7 +1936,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCreationTimestamp = unsafe.Pointer(ptr)
+		KODAttributeTypeCreationTimestamp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCrossCertificatePair"); err == nil && ptr != 0 {
@@ -1895,7 +1944,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCrossCertificatePair = unsafe.Pointer(ptr)
+		KODAttributeTypeCrossCertificatePair = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeCustomSearchPath"); err == nil && ptr != 0 {
@@ -1903,7 +1952,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeCustomSearchPath = unsafe.Pointer(ptr)
+		KODAttributeTypeCustomSearchPath = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDNSDomain"); err == nil && ptr != 0 {
@@ -1911,7 +1960,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDNSDomain = unsafe.Pointer(ptr)
+		KODAttributeTypeDNSDomain = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDNSName"); err == nil && ptr != 0 {
@@ -1919,7 +1968,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDNSName = unsafe.Pointer(ptr)
+		KODAttributeTypeDNSName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDNSNameServer"); err == nil && ptr != 0 {
@@ -1927,7 +1976,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDNSNameServer = unsafe.Pointer(ptr)
+		KODAttributeTypeDNSNameServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDataStamp"); err == nil && ptr != 0 {
@@ -1935,7 +1984,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDataStamp = unsafe.Pointer(ptr)
+		KODAttributeTypeDataStamp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDateRecordCreated"); err == nil && ptr != 0 {
@@ -1943,7 +1992,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDateRecordCreated = unsafe.Pointer(ptr)
+		KODAttributeTypeDateRecordCreated = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDepartment"); err == nil && ptr != 0 {
@@ -1951,7 +2000,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDepartment = unsafe.Pointer(ptr)
+		KODAttributeTypeDepartment = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDirRefCount"); err == nil && ptr != 0 {
@@ -1959,7 +2008,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDirRefCount = unsafe.Pointer(ptr)
+		KODAttributeTypeDirRefCount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeDirRefs"); err == nil && ptr != 0 {
@@ -1967,7 +2016,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeDirRefs = unsafe.Pointer(ptr)
+		KODAttributeTypeDirRefs = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeEMailAddress"); err == nil && ptr != 0 {
@@ -1975,7 +2024,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeEMailAddress = unsafe.Pointer(ptr)
+		KODAttributeTypeEMailAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeEMailContacts"); err == nil && ptr != 0 {
@@ -1983,7 +2032,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeEMailContacts = unsafe.Pointer(ptr)
+		KODAttributeTypeEMailContacts = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeENetAddress"); err == nil && ptr != 0 {
@@ -1991,7 +2040,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeENetAddress = unsafe.Pointer(ptr)
+		KODAttributeTypeENetAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeExpire"); err == nil && ptr != 0 {
@@ -1999,7 +2048,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeExpire = unsafe.Pointer(ptr)
+		KODAttributeTypeExpire = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeFWVersion"); err == nil && ptr != 0 {
@@ -2007,7 +2056,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeFWVersion = unsafe.Pointer(ptr)
+		KODAttributeTypeFWVersion = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeFaxNumber"); err == nil && ptr != 0 {
@@ -2015,7 +2064,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeFaxNumber = unsafe.Pointer(ptr)
+		KODAttributeTypeFaxNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeFirstName"); err == nil && ptr != 0 {
@@ -2023,7 +2072,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeFirstName = unsafe.Pointer(ptr)
+		KODAttributeTypeFirstName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeFullName"); err == nil && ptr != 0 {
@@ -2031,7 +2080,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeFullName = unsafe.Pointer(ptr)
+		KODAttributeTypeFullName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeFunctionalState"); err == nil && ptr != 0 {
@@ -2039,7 +2088,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeFunctionalState = unsafe.Pointer(ptr)
+		KODAttributeTypeFunctionalState = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeGUID"); err == nil && ptr != 0 {
@@ -2047,7 +2096,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeGUID = unsafe.Pointer(ptr)
+		KODAttributeTypeGUID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeGroup"); err == nil && ptr != 0 {
@@ -2055,7 +2104,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeGroup = unsafe.Pointer(ptr)
+		KODAttributeTypeGroup = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeGroupMembers"); err == nil && ptr != 0 {
@@ -2063,7 +2112,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeGroupMembers = unsafe.Pointer(ptr)
+		KODAttributeTypeGroupMembers = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeGroupMembership"); err == nil && ptr != 0 {
@@ -2071,7 +2120,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeGroupMembership = unsafe.Pointer(ptr)
+		KODAttributeTypeGroupMembership = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeGroupServices"); err == nil && ptr != 0 {
@@ -2079,7 +2128,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeGroupServices = unsafe.Pointer(ptr)
+		KODAttributeTypeGroupServices = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeHTML"); err == nil && ptr != 0 {
@@ -2087,7 +2136,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeHTML = unsafe.Pointer(ptr)
+		KODAttributeTypeHTML = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeHardwareUUID"); err == nil && ptr != 0 {
@@ -2095,7 +2144,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeHardwareUUID = unsafe.Pointer(ptr)
+		KODAttributeTypeHardwareUUID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeHomeDirectory"); err == nil && ptr != 0 {
@@ -2103,7 +2152,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeHomeDirectory = unsafe.Pointer(ptr)
+		KODAttributeTypeHomeDirectory = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeHomeDirectoryQuota"); err == nil && ptr != 0 {
@@ -2111,7 +2160,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeHomeDirectoryQuota = unsafe.Pointer(ptr)
+		KODAttributeTypeHomeDirectoryQuota = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeHomeDirectorySoftQuota"); err == nil && ptr != 0 {
@@ -2119,7 +2168,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeHomeDirectorySoftQuota = unsafe.Pointer(ptr)
+		KODAttributeTypeHomeDirectorySoftQuota = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeHomeLocOwner"); err == nil && ptr != 0 {
@@ -2127,7 +2176,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeHomeLocOwner = unsafe.Pointer(ptr)
+		KODAttributeTypeHomeLocOwner = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeHomePhoneNumber"); err == nil && ptr != 0 {
@@ -2135,7 +2184,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeHomePhoneNumber = unsafe.Pointer(ptr)
+		KODAttributeTypeHomePhoneNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeIMHandle"); err == nil && ptr != 0 {
@@ -2143,7 +2192,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeIMHandle = unsafe.Pointer(ptr)
+		KODAttributeTypeIMHandle = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeIPAddress"); err == nil && ptr != 0 {
@@ -2151,7 +2200,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeIPAddress = unsafe.Pointer(ptr)
+		KODAttributeTypeIPAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeIPAddressAndENetAddress"); err == nil && ptr != 0 {
@@ -2159,7 +2208,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeIPAddressAndENetAddress = unsafe.Pointer(ptr)
+		KODAttributeTypeIPAddressAndENetAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeIPv6Address"); err == nil && ptr != 0 {
@@ -2167,7 +2216,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeIPv6Address = unsafe.Pointer(ptr)
+		KODAttributeTypeIPv6Address = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeInternetAlias"); err == nil && ptr != 0 {
@@ -2175,7 +2224,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeInternetAlias = unsafe.Pointer(ptr)
+		KODAttributeTypeInternetAlias = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeJPEGPhoto"); err == nil && ptr != 0 {
@@ -2183,7 +2232,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeJPEGPhoto = unsafe.Pointer(ptr)
+		KODAttributeTypeJPEGPhoto = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeJobTitle"); err == nil && ptr != 0 {
@@ -2191,7 +2240,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeJobTitle = unsafe.Pointer(ptr)
+		KODAttributeTypeJobTitle = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeKDCAuthKey"); err == nil && ptr != 0 {
@@ -2199,7 +2248,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeKDCAuthKey = unsafe.Pointer(ptr)
+		KODAttributeTypeKDCAuthKey = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeKDCConfigData"); err == nil && ptr != 0 {
@@ -2207,7 +2256,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeKDCConfigData = unsafe.Pointer(ptr)
+		KODAttributeTypeKDCConfigData = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeKerberosRealm"); err == nil && ptr != 0 {
@@ -2215,7 +2264,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeKerberosRealm = unsafe.Pointer(ptr)
+		KODAttributeTypeKerberosRealm = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeKerberosServices"); err == nil && ptr != 0 {
@@ -2223,7 +2272,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeKerberosServices = unsafe.Pointer(ptr)
+		KODAttributeTypeKerberosServices = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeKeywords"); err == nil && ptr != 0 {
@@ -2231,7 +2280,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeKeywords = unsafe.Pointer(ptr)
+		KODAttributeTypeKeywords = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLDAPReadReplicas"); err == nil && ptr != 0 {
@@ -2239,7 +2288,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLDAPReadReplicas = unsafe.Pointer(ptr)
+		KODAttributeTypeLDAPReadReplicas = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLDAPSearchBaseSuffix"); err == nil && ptr != 0 {
@@ -2247,7 +2296,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLDAPSearchBaseSuffix = unsafe.Pointer(ptr)
+		KODAttributeTypeLDAPSearchBaseSuffix = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLDAPWriteReplicas"); err == nil && ptr != 0 {
@@ -2255,7 +2304,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLDAPWriteReplicas = unsafe.Pointer(ptr)
+		KODAttributeTypeLDAPWriteReplicas = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLastName"); err == nil && ptr != 0 {
@@ -2263,7 +2312,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLastName = unsafe.Pointer(ptr)
+		KODAttributeTypeLastName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLocalOnlySearchPath"); err == nil && ptr != 0 {
@@ -2271,7 +2320,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLocalOnlySearchPath = unsafe.Pointer(ptr)
+		KODAttributeTypeLocalOnlySearchPath = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLocaleRelay"); err == nil && ptr != 0 {
@@ -2279,7 +2328,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLocaleRelay = unsafe.Pointer(ptr)
+		KODAttributeTypeLocaleRelay = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLocaleSubnets"); err == nil && ptr != 0 {
@@ -2287,7 +2336,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLocaleSubnets = unsafe.Pointer(ptr)
+		KODAttributeTypeLocaleSubnets = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeLocation"); err == nil && ptr != 0 {
@@ -2295,7 +2344,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeLocation = unsafe.Pointer(ptr)
+		KODAttributeTypeLocation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMCXFlags"); err == nil && ptr != 0 {
@@ -2303,7 +2352,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMCXFlags = unsafe.Pointer(ptr)
+		KODAttributeTypeMCXFlags = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMCXSettings"); err == nil && ptr != 0 {
@@ -2311,7 +2360,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMCXSettings = unsafe.Pointer(ptr)
+		KODAttributeTypeMCXSettings = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMIME"); err == nil && ptr != 0 {
@@ -2319,7 +2368,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMIME = unsafe.Pointer(ptr)
+		KODAttributeTypeMIME = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMailAttribute"); err == nil && ptr != 0 {
@@ -2327,7 +2376,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMailAttribute = unsafe.Pointer(ptr)
+		KODAttributeTypeMailAttribute = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMapCoordinates"); err == nil && ptr != 0 {
@@ -2335,7 +2384,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMapCoordinates = unsafe.Pointer(ptr)
+		KODAttributeTypeMapCoordinates = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMapGUID"); err == nil && ptr != 0 {
@@ -2343,7 +2392,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMapGUID = unsafe.Pointer(ptr)
+		KODAttributeTypeMapGUID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMapURI"); err == nil && ptr != 0 {
@@ -2351,7 +2400,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMapURI = unsafe.Pointer(ptr)
+		KODAttributeTypeMapURI = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMetaAmbiguousName"); err == nil && ptr != 0 {
@@ -2359,7 +2408,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMetaAmbiguousName = unsafe.Pointer(ptr)
+		KODAttributeTypeMetaAmbiguousName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMetaAugmentedAttributes"); err == nil && ptr != 0 {
@@ -2367,7 +2416,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMetaAugmentedAttributes = unsafe.Pointer(ptr)
+		KODAttributeTypeMetaAugmentedAttributes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMetaAutomountMap"); err == nil && ptr != 0 {
@@ -2375,7 +2424,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMetaAutomountMap = unsafe.Pointer(ptr)
+		KODAttributeTypeMetaAutomountMap = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMetaNodeLocation"); err == nil && ptr != 0 {
@@ -2383,7 +2432,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMetaNodeLocation = unsafe.Pointer(ptr)
+		KODAttributeTypeMetaNodeLocation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMetaRecordName"); err == nil && ptr != 0 {
@@ -2391,7 +2440,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMetaRecordName = unsafe.Pointer(ptr)
+		KODAttributeTypeMetaRecordName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMiddleName"); err == nil && ptr != 0 {
@@ -2399,7 +2448,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMiddleName = unsafe.Pointer(ptr)
+		KODAttributeTypeMiddleName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeMobileNumber"); err == nil && ptr != 0 {
@@ -2407,7 +2456,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeMobileNumber = unsafe.Pointer(ptr)
+		KODAttributeTypeMobileNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeModificationTimestamp"); err == nil && ptr != 0 {
@@ -2415,7 +2464,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeModificationTimestamp = unsafe.Pointer(ptr)
+		KODAttributeTypeModificationTimestamp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNFSHomeDirectory"); err == nil && ptr != 0 {
@@ -2423,7 +2472,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNFSHomeDirectory = unsafe.Pointer(ptr)
+		KODAttributeTypeNFSHomeDirectory = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNTDomainComputerAccount"); err == nil && ptr != 0 {
@@ -2431,7 +2480,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNTDomainComputerAccount = unsafe.Pointer(ptr)
+		KODAttributeTypeNTDomainComputerAccount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNamePrefix"); err == nil && ptr != 0 {
@@ -2439,7 +2488,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNamePrefix = unsafe.Pointer(ptr)
+		KODAttributeTypeNamePrefix = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNameSuffix"); err == nil && ptr != 0 {
@@ -2447,7 +2496,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNameSuffix = unsafe.Pointer(ptr)
+		KODAttributeTypeNameSuffix = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNativeOnly"); err == nil && ptr != 0 {
@@ -2455,7 +2504,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNativeOnly = unsafe.Pointer(ptr)
+		KODAttributeTypeNativeOnly = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNestedGroups"); err == nil && ptr != 0 {
@@ -2463,7 +2512,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNestedGroups = unsafe.Pointer(ptr)
+		KODAttributeTypeNestedGroups = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNetGroupTriplet"); err == nil && ptr != 0 {
@@ -2471,7 +2520,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNetGroupTriplet = unsafe.Pointer(ptr)
+		KODAttributeTypeNetGroupTriplet = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNetGroups"); err == nil && ptr != 0 {
@@ -2479,7 +2528,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNetGroups = unsafe.Pointer(ptr)
+		KODAttributeTypeNetGroups = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNetworkInterfaces"); err == nil && ptr != 0 {
@@ -2487,7 +2536,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNetworkInterfaces = unsafe.Pointer(ptr)
+		KODAttributeTypeNetworkInterfaces = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNetworkNumber"); err == nil && ptr != 0 {
@@ -2495,7 +2544,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNetworkNumber = unsafe.Pointer(ptr)
+		KODAttributeTypeNetworkNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNickName"); err == nil && ptr != 0 {
@@ -2503,7 +2552,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNickName = unsafe.Pointer(ptr)
+		KODAttributeTypeNickName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNodeOptions"); err == nil && ptr != 0 {
@@ -2511,7 +2560,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNodeOptions = unsafe.Pointer(ptr)
+		KODAttributeTypeNodeOptions = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNodePath"); err == nil && ptr != 0 {
@@ -2519,7 +2568,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNodePath = unsafe.Pointer(ptr)
+		KODAttributeTypeNodePath = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNodeRefCount"); err == nil && ptr != 0 {
@@ -2527,7 +2576,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNodeRefCount = unsafe.Pointer(ptr)
+		KODAttributeTypeNodeRefCount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNodeRefs"); err == nil && ptr != 0 {
@@ -2535,7 +2584,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNodeRefs = unsafe.Pointer(ptr)
+		KODAttributeTypeNodeRefs = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNodeSASLRealm"); err == nil && ptr != 0 {
@@ -2543,7 +2592,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNodeSASLRealm = unsafe.Pointer(ptr)
+		KODAttributeTypeNodeSASLRealm = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNote"); err == nil && ptr != 0 {
@@ -2551,7 +2600,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNote = unsafe.Pointer(ptr)
+		KODAttributeTypeNote = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeNumTableList"); err == nil && ptr != 0 {
@@ -2559,7 +2608,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeNumTableList = unsafe.Pointer(ptr)
+		KODAttributeTypeNumTableList = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOperatingSystem"); err == nil && ptr != 0 {
@@ -2567,7 +2616,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOperatingSystem = unsafe.Pointer(ptr)
+		KODAttributeTypeOperatingSystem = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOperatingSystemVersion"); err == nil && ptr != 0 {
@@ -2575,7 +2624,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOperatingSystemVersion = unsafe.Pointer(ptr)
+		KODAttributeTypeOperatingSystemVersion = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOrganizationInfo"); err == nil && ptr != 0 {
@@ -2583,7 +2632,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOrganizationInfo = unsafe.Pointer(ptr)
+		KODAttributeTypeOrganizationInfo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOrganizationName"); err == nil && ptr != 0 {
@@ -2591,7 +2640,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOrganizationName = unsafe.Pointer(ptr)
+		KODAttributeTypeOrganizationName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOriginalHomeDirectory"); err == nil && ptr != 0 {
@@ -2599,7 +2648,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOriginalHomeDirectory = unsafe.Pointer(ptr)
+		KODAttributeTypeOriginalHomeDirectory = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOriginalNFSHomeDirectory"); err == nil && ptr != 0 {
@@ -2607,7 +2656,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOriginalNFSHomeDirectory = unsafe.Pointer(ptr)
+		KODAttributeTypeOriginalNFSHomeDirectory = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOriginalNodeName"); err == nil && ptr != 0 {
@@ -2615,7 +2664,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOriginalNodeName = unsafe.Pointer(ptr)
+		KODAttributeTypeOriginalNodeName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOwner"); err == nil && ptr != 0 {
@@ -2623,7 +2672,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOwner = unsafe.Pointer(ptr)
+		KODAttributeTypeOwner = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeOwnerGUID"); err == nil && ptr != 0 {
@@ -2631,7 +2680,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeOwnerGUID = unsafe.Pointer(ptr)
+		KODAttributeTypeOwnerGUID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePGPPublicKey"); err == nil && ptr != 0 {
@@ -2639,7 +2688,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePGPPublicKey = unsafe.Pointer(ptr)
+		KODAttributeTypePGPPublicKey = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePIDValue"); err == nil && ptr != 0 {
@@ -2647,7 +2696,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePIDValue = unsafe.Pointer(ptr)
+		KODAttributeTypePIDValue = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePagerNumber"); err == nil && ptr != 0 {
@@ -2655,7 +2704,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePagerNumber = unsafe.Pointer(ptr)
+		KODAttributeTypePagerNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeParentLocales"); err == nil && ptr != 0 {
@@ -2663,7 +2712,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeParentLocales = unsafe.Pointer(ptr)
+		KODAttributeTypeParentLocales = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePassword"); err == nil && ptr != 0 {
@@ -2671,7 +2720,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePassword = unsafe.Pointer(ptr)
+		KODAttributeTypePassword = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePasswordPlus"); err == nil && ptr != 0 {
@@ -2679,7 +2728,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePasswordPlus = unsafe.Pointer(ptr)
+		KODAttributeTypePasswordPlus = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePasswordPolicyOptions"); err == nil && ptr != 0 {
@@ -2687,7 +2736,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePasswordPolicyOptions = unsafe.Pointer(ptr)
+		KODAttributeTypePasswordPolicyOptions = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePasswordServerList"); err == nil && ptr != 0 {
@@ -2695,7 +2744,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePasswordServerList = unsafe.Pointer(ptr)
+		KODAttributeTypePasswordServerList = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePasswordServerLocation"); err == nil && ptr != 0 {
@@ -2703,7 +2752,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePasswordServerLocation = unsafe.Pointer(ptr)
+		KODAttributeTypePasswordServerLocation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePhoneContacts"); err == nil && ptr != 0 {
@@ -2711,7 +2760,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePhoneContacts = unsafe.Pointer(ptr)
+		KODAttributeTypePhoneContacts = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePhoneNumber"); err == nil && ptr != 0 {
@@ -2719,7 +2768,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePhoneNumber = unsafe.Pointer(ptr)
+		KODAttributeTypePhoneNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePicture"); err == nil && ptr != 0 {
@@ -2727,7 +2776,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePicture = unsafe.Pointer(ptr)
+		KODAttributeTypePicture = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePlugInInfo"); err == nil && ptr != 0 {
@@ -2735,7 +2784,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePlugInInfo = unsafe.Pointer(ptr)
+		KODAttributeTypePlugInInfo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePluginIndex"); err == nil && ptr != 0 {
@@ -2743,7 +2792,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePluginIndex = unsafe.Pointer(ptr)
+		KODAttributeTypePluginIndex = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePort"); err == nil && ptr != 0 {
@@ -2751,7 +2800,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePort = unsafe.Pointer(ptr)
+		KODAttributeTypePort = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePostalAddress"); err == nil && ptr != 0 {
@@ -2759,7 +2808,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePostalAddress = unsafe.Pointer(ptr)
+		KODAttributeTypePostalAddress = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePostalAddressContacts"); err == nil && ptr != 0 {
@@ -2767,7 +2816,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePostalAddressContacts = unsafe.Pointer(ptr)
+		KODAttributeTypePostalAddressContacts = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePostalCode"); err == nil && ptr != 0 {
@@ -2775,7 +2824,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePostalCode = unsafe.Pointer(ptr)
+		KODAttributeTypePostalCode = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePresetUserIsAdmin"); err == nil && ptr != 0 {
@@ -2783,7 +2832,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePresetUserIsAdmin = unsafe.Pointer(ptr)
+		KODAttributeTypePresetUserIsAdmin = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrimaryComputerGUID"); err == nil && ptr != 0 {
@@ -2791,7 +2840,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrimaryComputerGUID = unsafe.Pointer(ptr)
+		KODAttributeTypePrimaryComputerGUID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrimaryComputerList"); err == nil && ptr != 0 {
@@ -2799,7 +2848,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrimaryComputerList = unsafe.Pointer(ptr)
+		KODAttributeTypePrimaryComputerList = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrimaryGroupID"); err == nil && ptr != 0 {
@@ -2807,7 +2856,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrimaryGroupID = unsafe.Pointer(ptr)
+		KODAttributeTypePrimaryGroupID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrimaryLocale"); err == nil && ptr != 0 {
@@ -2815,7 +2864,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrimaryLocale = unsafe.Pointer(ptr)
+		KODAttributeTypePrimaryLocale = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrimaryNTDomain"); err == nil && ptr != 0 {
@@ -2823,7 +2872,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrimaryNTDomain = unsafe.Pointer(ptr)
+		KODAttributeTypePrimaryNTDomain = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrintServiceInfoText"); err == nil && ptr != 0 {
@@ -2831,7 +2880,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrintServiceInfoText = unsafe.Pointer(ptr)
+		KODAttributeTypePrintServiceInfoText = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrintServiceInfoXML"); err == nil && ptr != 0 {
@@ -2839,7 +2888,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrintServiceInfoXML = unsafe.Pointer(ptr)
+		KODAttributeTypePrintServiceInfoXML = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrintServiceUserData"); err == nil && ptr != 0 {
@@ -2847,7 +2896,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrintServiceUserData = unsafe.Pointer(ptr)
+		KODAttributeTypePrintServiceUserData = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrinter1284DeviceID"); err == nil && ptr != 0 {
@@ -2855,7 +2904,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrinter1284DeviceID = unsafe.Pointer(ptr)
+		KODAttributeTypePrinter1284DeviceID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrinterLPRHost"); err == nil && ptr != 0 {
@@ -2863,7 +2912,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrinterLPRHost = unsafe.Pointer(ptr)
+		KODAttributeTypePrinterLPRHost = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrinterLPRQueue"); err == nil && ptr != 0 {
@@ -2871,7 +2920,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrinterLPRQueue = unsafe.Pointer(ptr)
+		KODAttributeTypePrinterLPRQueue = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrinterMakeAndModel"); err == nil && ptr != 0 {
@@ -2879,7 +2928,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrinterMakeAndModel = unsafe.Pointer(ptr)
+		KODAttributeTypePrinterMakeAndModel = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrinterType"); err == nil && ptr != 0 {
@@ -2887,7 +2936,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrinterType = unsafe.Pointer(ptr)
+		KODAttributeTypePrinterType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrinterURI"); err == nil && ptr != 0 {
@@ -2895,7 +2944,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrinterURI = unsafe.Pointer(ptr)
+		KODAttributeTypePrinterURI = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePrinterXRISupported"); err == nil && ptr != 0 {
@@ -2903,7 +2952,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePrinterXRISupported = unsafe.Pointer(ptr)
+		KODAttributeTypePrinterXRISupported = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeProcessName"); err == nil && ptr != 0 {
@@ -2911,7 +2960,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeProcessName = unsafe.Pointer(ptr)
+		KODAttributeTypeProcessName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeProfiles"); err == nil && ptr != 0 {
@@ -2919,7 +2968,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeProfiles = unsafe.Pointer(ptr)
+		KODAttributeTypeProfiles = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeProfilesTimestamp"); err == nil && ptr != 0 {
@@ -2927,7 +2976,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeProfilesTimestamp = unsafe.Pointer(ptr)
+		KODAttributeTypeProfilesTimestamp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeProtocolNumber"); err == nil && ptr != 0 {
@@ -2935,7 +2984,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeProtocolNumber = unsafe.Pointer(ptr)
+		KODAttributeTypeProtocolNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeProtocols"); err == nil && ptr != 0 {
@@ -2943,7 +2992,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeProtocols = unsafe.Pointer(ptr)
+		KODAttributeTypeProtocols = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypePwdAgingPolicy"); err == nil && ptr != 0 {
@@ -2951,7 +3000,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypePwdAgingPolicy = unsafe.Pointer(ptr)
+		KODAttributeTypePwdAgingPolicy = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRPCNumber"); err == nil && ptr != 0 {
@@ -2959,7 +3008,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRPCNumber = unsafe.Pointer(ptr)
+		KODAttributeTypeRPCNumber = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeReadOnlyNode"); err == nil && ptr != 0 {
@@ -2967,7 +3016,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeReadOnlyNode = unsafe.Pointer(ptr)
+		KODAttributeTypeReadOnlyNode = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRealUserID"); err == nil && ptr != 0 {
@@ -2975,7 +3024,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRealUserID = unsafe.Pointer(ptr)
+		KODAttributeTypeRealUserID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRecRefCount"); err == nil && ptr != 0 {
@@ -2983,7 +3032,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRecRefCount = unsafe.Pointer(ptr)
+		KODAttributeTypeRecRefCount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRecRefs"); err == nil && ptr != 0 {
@@ -2991,7 +3040,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRecRefs = unsafe.Pointer(ptr)
+		KODAttributeTypeRecRefs = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRecordName"); err == nil && ptr != 0 {
@@ -2999,7 +3048,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRecordName = unsafe.Pointer(ptr)
+		KODAttributeTypeRecordName = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRecordType"); err == nil && ptr != 0 {
@@ -3007,7 +3056,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRecordType = unsafe.Pointer(ptr)
+		KODAttributeTypeRecordType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRelationships"); err == nil && ptr != 0 {
@@ -3015,7 +3064,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRelationships = unsafe.Pointer(ptr)
+		KODAttributeTypeRelationships = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeRelativeDNPrefix"); err == nil && ptr != 0 {
@@ -3023,7 +3072,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeRelativeDNPrefix = unsafe.Pointer(ptr)
+		KODAttributeTypeRelativeDNPrefix = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeResourceInfo"); err == nil && ptr != 0 {
@@ -3031,7 +3080,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeResourceInfo = unsafe.Pointer(ptr)
+		KODAttributeTypeResourceInfo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeResourceType"); err == nil && ptr != 0 {
@@ -3039,7 +3088,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeResourceType = unsafe.Pointer(ptr)
+		KODAttributeTypeResourceType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBAcctFlags"); err == nil && ptr != 0 {
@@ -3047,7 +3096,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBAcctFlags = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBAcctFlags = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBGroupRID"); err == nil && ptr != 0 {
@@ -3055,7 +3104,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBGroupRID = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBGroupRID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBHome"); err == nil && ptr != 0 {
@@ -3063,7 +3112,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBHome = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBHome = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBHomeDrive"); err == nil && ptr != 0 {
@@ -3071,7 +3120,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBHomeDrive = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBHomeDrive = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBKickoffTime"); err == nil && ptr != 0 {
@@ -3079,7 +3128,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBKickoffTime = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBKickoffTime = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBLogoffTime"); err == nil && ptr != 0 {
@@ -3087,7 +3136,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBLogoffTime = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBLogoffTime = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBLogonTime"); err == nil && ptr != 0 {
@@ -3095,7 +3144,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBLogonTime = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBLogonTime = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBPWDLastSet"); err == nil && ptr != 0 {
@@ -3103,7 +3152,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBPWDLastSet = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBPWDLastSet = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBPrimaryGroupSID"); err == nil && ptr != 0 {
@@ -3111,7 +3160,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBPrimaryGroupSID = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBPrimaryGroupSID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBProfilePath"); err == nil && ptr != 0 {
@@ -3119,7 +3168,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBProfilePath = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBProfilePath = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBRID"); err == nil && ptr != 0 {
@@ -3127,7 +3176,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBRID = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBRID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBSID"); err == nil && ptr != 0 {
@@ -3135,7 +3184,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBSID = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBSID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBScriptPath"); err == nil && ptr != 0 {
@@ -3143,7 +3192,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBScriptPath = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBScriptPath = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSMBUserWorkstations"); err == nil && ptr != 0 {
@@ -3151,7 +3200,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSMBUserWorkstations = unsafe.Pointer(ptr)
+		KODAttributeTypeSMBUserWorkstations = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSchema"); err == nil && ptr != 0 {
@@ -3159,7 +3208,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSchema = unsafe.Pointer(ptr)
+		KODAttributeTypeSchema = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSearchPath"); err == nil && ptr != 0 {
@@ -3167,7 +3216,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSearchPath = unsafe.Pointer(ptr)
+		KODAttributeTypeSearchPath = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSearchPolicy"); err == nil && ptr != 0 {
@@ -3175,7 +3224,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSearchPolicy = unsafe.Pointer(ptr)
+		KODAttributeTypeSearchPolicy = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeServiceType"); err == nil && ptr != 0 {
@@ -3183,7 +3232,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeServiceType = unsafe.Pointer(ptr)
+		KODAttributeTypeServiceType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeServicesLocator"); err == nil && ptr != 0 {
@@ -3191,7 +3240,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeServicesLocator = unsafe.Pointer(ptr)
+		KODAttributeTypeServicesLocator = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSetupAdvertising"); err == nil && ptr != 0 {
@@ -3199,7 +3248,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSetupAdvertising = unsafe.Pointer(ptr)
+		KODAttributeTypeSetupAdvertising = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSetupAutoRegister"); err == nil && ptr != 0 {
@@ -3207,7 +3256,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSetupAutoRegister = unsafe.Pointer(ptr)
+		KODAttributeTypeSetupAutoRegister = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSetupLocation"); err == nil && ptr != 0 {
@@ -3215,7 +3264,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSetupLocation = unsafe.Pointer(ptr)
+		KODAttributeTypeSetupLocation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSetupOccupation"); err == nil && ptr != 0 {
@@ -3223,7 +3272,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSetupOccupation = unsafe.Pointer(ptr)
+		KODAttributeTypeSetupOccupation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeStandardOnly"); err == nil && ptr != 0 {
@@ -3231,7 +3280,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeStandardOnly = unsafe.Pointer(ptr)
+		KODAttributeTypeStandardOnly = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeState"); err == nil && ptr != 0 {
@@ -3239,7 +3288,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeState = unsafe.Pointer(ptr)
+		KODAttributeTypeState = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeStreet"); err == nil && ptr != 0 {
@@ -3247,7 +3296,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeStreet = unsafe.Pointer(ptr)
+		KODAttributeTypeStreet = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeSubNodes"); err == nil && ptr != 0 {
@@ -3255,7 +3304,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeSubNodes = unsafe.Pointer(ptr)
+		KODAttributeTypeSubNodes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeTimePackage"); err == nil && ptr != 0 {
@@ -3263,7 +3312,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeTimePackage = unsafe.Pointer(ptr)
+		KODAttributeTypeTimePackage = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeTimeToLive"); err == nil && ptr != 0 {
@@ -3271,7 +3320,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeTimeToLive = unsafe.Pointer(ptr)
+		KODAttributeTypeTimeToLive = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeTotalRefCount"); err == nil && ptr != 0 {
@@ -3279,7 +3328,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeTotalRefCount = unsafe.Pointer(ptr)
+		KODAttributeTypeTotalRefCount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeTotalSize"); err == nil && ptr != 0 {
@@ -3287,7 +3336,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeTotalSize = unsafe.Pointer(ptr)
+		KODAttributeTypeTotalSize = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeTrustInformation"); err == nil && ptr != 0 {
@@ -3295,7 +3344,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeTrustInformation = unsafe.Pointer(ptr)
+		KODAttributeTypeTrustInformation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeURL"); err == nil && ptr != 0 {
@@ -3303,7 +3352,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeURL = unsafe.Pointer(ptr)
+		KODAttributeTypeURL = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeUniqueID"); err == nil && ptr != 0 {
@@ -3311,7 +3360,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeUniqueID = unsafe.Pointer(ptr)
+		KODAttributeTypeUniqueID = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeUserCertificate"); err == nil && ptr != 0 {
@@ -3319,7 +3368,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeUserCertificate = unsafe.Pointer(ptr)
+		KODAttributeTypeUserCertificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeUserPKCS12Data"); err == nil && ptr != 0 {
@@ -3327,7 +3376,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeUserPKCS12Data = unsafe.Pointer(ptr)
+		KODAttributeTypeUserPKCS12Data = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeUserSMIMECertificate"); err == nil && ptr != 0 {
@@ -3335,7 +3384,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeUserSMIMECertificate = unsafe.Pointer(ptr)
+		KODAttributeTypeUserSMIMECertificate = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeUserShell"); err == nil && ptr != 0 {
@@ -3343,7 +3392,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeUserShell = unsafe.Pointer(ptr)
+		KODAttributeTypeUserShell = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeVFSDumpFreq"); err == nil && ptr != 0 {
@@ -3351,7 +3400,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeVFSDumpFreq = unsafe.Pointer(ptr)
+		KODAttributeTypeVFSDumpFreq = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeVFSLinkDir"); err == nil && ptr != 0 {
@@ -3359,7 +3408,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeVFSLinkDir = unsafe.Pointer(ptr)
+		KODAttributeTypeVFSLinkDir = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeVFSOpts"); err == nil && ptr != 0 {
@@ -3367,7 +3416,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeVFSOpts = unsafe.Pointer(ptr)
+		KODAttributeTypeVFSOpts = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeVFSPassNo"); err == nil && ptr != 0 {
@@ -3375,7 +3424,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeVFSPassNo = unsafe.Pointer(ptr)
+		KODAttributeTypeVFSPassNo = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeVFSType"); err == nil && ptr != 0 {
@@ -3383,7 +3432,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeVFSType = unsafe.Pointer(ptr)
+		KODAttributeTypeVFSType = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeVersion"); err == nil && ptr != 0 {
@@ -3391,7 +3440,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeVersion = unsafe.Pointer(ptr)
+		KODAttributeTypeVersion = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeWeblogURI"); err == nil && ptr != 0 {
@@ -3399,7 +3448,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeWeblogURI = unsafe.Pointer(ptr)
+		KODAttributeTypeWeblogURI = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAttributeTypeXMLPlist"); err == nil && ptr != 0 {
@@ -3407,7 +3456,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODAttributeTypeXMLPlist = unsafe.Pointer(ptr)
+		KODAttributeTypeXMLPlist = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODAuthenticationType2WayRandom"); err == nil && ptr != 0 {
@@ -3893,6 +3942,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODErrorDomainFramework"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODErrorDomainFrameworkRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODErrorDomainFramework = objc.GoString(cstr)
@@ -3903,6 +3953,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODModuleConfigOptionConnectionIdleDisconnect"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODModuleConfigOptionConnectionIdleDisconnectRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODModuleConfigOptionConnectionIdleDisconnect = objc.GoString(cstr)
@@ -3913,6 +3964,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODModuleConfigOptionConnectionSetupTimeout"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODModuleConfigOptionConnectionSetupTimeoutRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODModuleConfigOptionConnectionSetupTimeout = objc.GoString(cstr)
@@ -3923,6 +3975,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODModuleConfigOptionManInTheMiddle"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODModuleConfigOptionManInTheMiddleRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODModuleConfigOptionManInTheMiddle = objc.GoString(cstr)
@@ -3933,6 +3986,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODModuleConfigOptionPacketEncryption"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODModuleConfigOptionPacketEncryptionRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODModuleConfigOptionPacketEncryption = objc.GoString(cstr)
@@ -3943,6 +3997,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODModuleConfigOptionPacketSigning"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODModuleConfigOptionPacketSigningRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODModuleConfigOptionPacketSigning = objc.GoString(cstr)
@@ -3953,6 +4008,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODModuleConfigOptionQueryTimeout"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODModuleConfigOptionQueryTimeoutRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODModuleConfigOptionQueryTimeout = objc.GoString(cstr)
@@ -3963,6 +4019,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODNodeOptionsQuerySkippedSubnode"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODNodeOptionsQuerySkippedSubnodeRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODNodeOptionsQuerySkippedSubnode = objc.GoString(cstr)
@@ -4475,7 +4532,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeAFPServer = unsafe.Pointer(ptr)
+		KODRecordTypeAFPServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeAliases"); err == nil && ptr != 0 {
@@ -4483,7 +4540,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeAliases = unsafe.Pointer(ptr)
+		KODRecordTypeAliases = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeAttributeTypes"); err == nil && ptr != 0 {
@@ -4491,7 +4548,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeAttributeTypes = unsafe.Pointer(ptr)
+		KODRecordTypeAttributeTypes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeAugments"); err == nil && ptr != 0 {
@@ -4499,7 +4556,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeAugments = unsafe.Pointer(ptr)
+		KODRecordTypeAugments = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeAutoServerSetup"); err == nil && ptr != 0 {
@@ -4507,7 +4564,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeAutoServerSetup = unsafe.Pointer(ptr)
+		KODRecordTypeAutoServerSetup = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeAutomount"); err == nil && ptr != 0 {
@@ -4515,7 +4572,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeAutomount = unsafe.Pointer(ptr)
+		KODRecordTypeAutomount = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeAutomountMap"); err == nil && ptr != 0 {
@@ -4523,7 +4580,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeAutomountMap = unsafe.Pointer(ptr)
+		KODRecordTypeAutomountMap = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeBootp"); err == nil && ptr != 0 {
@@ -4531,7 +4588,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeBootp = unsafe.Pointer(ptr)
+		KODRecordTypeBootp = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeCertificateAuthorities"); err == nil && ptr != 0 {
@@ -4539,7 +4596,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeCertificateAuthorities = unsafe.Pointer(ptr)
+		KODRecordTypeCertificateAuthorities = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeComputerGroups"); err == nil && ptr != 0 {
@@ -4547,7 +4604,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeComputerGroups = unsafe.Pointer(ptr)
+		KODRecordTypeComputerGroups = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeComputerLists"); err == nil && ptr != 0 {
@@ -4555,7 +4612,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeComputerLists = unsafe.Pointer(ptr)
+		KODRecordTypeComputerLists = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeComputers"); err == nil && ptr != 0 {
@@ -4563,7 +4620,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeComputers = unsafe.Pointer(ptr)
+		KODRecordTypeComputers = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeConfiguration"); err == nil && ptr != 0 {
@@ -4571,7 +4628,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeConfiguration = unsafe.Pointer(ptr)
+		KODRecordTypeConfiguration = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeEthernets"); err == nil && ptr != 0 {
@@ -4579,7 +4636,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeEthernets = unsafe.Pointer(ptr)
+		KODRecordTypeEthernets = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeFTPServer"); err == nil && ptr != 0 {
@@ -4587,7 +4644,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeFTPServer = unsafe.Pointer(ptr)
+		KODRecordTypeFTPServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeFileMakerServers"); err == nil && ptr != 0 {
@@ -4595,7 +4652,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeFileMakerServers = unsafe.Pointer(ptr)
+		KODRecordTypeFileMakerServers = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeGroups"); err == nil && ptr != 0 {
@@ -4603,7 +4660,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeGroups = unsafe.Pointer(ptr)
+		KODRecordTypeGroups = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeHostServices"); err == nil && ptr != 0 {
@@ -4611,7 +4668,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeHostServices = unsafe.Pointer(ptr)
+		KODRecordTypeHostServices = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeHosts"); err == nil && ptr != 0 {
@@ -4619,7 +4676,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeHosts = unsafe.Pointer(ptr)
+		KODRecordTypeHosts = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeLDAPServer"); err == nil && ptr != 0 {
@@ -4627,7 +4684,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeLDAPServer = unsafe.Pointer(ptr)
+		KODRecordTypeLDAPServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeLocations"); err == nil && ptr != 0 {
@@ -4635,7 +4692,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeLocations = unsafe.Pointer(ptr)
+		KODRecordTypeLocations = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeMounts"); err == nil && ptr != 0 {
@@ -4643,7 +4700,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeMounts = unsafe.Pointer(ptr)
+		KODRecordTypeMounts = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeNFS"); err == nil && ptr != 0 {
@@ -4651,7 +4708,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeNFS = unsafe.Pointer(ptr)
+		KODRecordTypeNFS = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeNetDomains"); err == nil && ptr != 0 {
@@ -4659,7 +4716,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeNetDomains = unsafe.Pointer(ptr)
+		KODRecordTypeNetDomains = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeNetGroups"); err == nil && ptr != 0 {
@@ -4667,7 +4724,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeNetGroups = unsafe.Pointer(ptr)
+		KODRecordTypeNetGroups = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeNetworks"); err == nil && ptr != 0 {
@@ -4675,7 +4732,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeNetworks = unsafe.Pointer(ptr)
+		KODRecordTypeNetworks = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePeople"); err == nil && ptr != 0 {
@@ -4683,7 +4740,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePeople = unsafe.Pointer(ptr)
+		KODRecordTypePeople = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePresetComputerGroups"); err == nil && ptr != 0 {
@@ -4691,7 +4748,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePresetComputerGroups = unsafe.Pointer(ptr)
+		KODRecordTypePresetComputerGroups = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePresetComputerLists"); err == nil && ptr != 0 {
@@ -4699,7 +4756,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePresetComputerLists = unsafe.Pointer(ptr)
+		KODRecordTypePresetComputerLists = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePresetComputers"); err == nil && ptr != 0 {
@@ -4707,7 +4764,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePresetComputers = unsafe.Pointer(ptr)
+		KODRecordTypePresetComputers = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePresetGroups"); err == nil && ptr != 0 {
@@ -4715,7 +4772,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePresetGroups = unsafe.Pointer(ptr)
+		KODRecordTypePresetGroups = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePresetUsers"); err == nil && ptr != 0 {
@@ -4723,7 +4780,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePresetUsers = unsafe.Pointer(ptr)
+		KODRecordTypePresetUsers = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePrintService"); err == nil && ptr != 0 {
@@ -4731,7 +4788,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePrintService = unsafe.Pointer(ptr)
+		KODRecordTypePrintService = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePrintServiceUser"); err == nil && ptr != 0 {
@@ -4739,7 +4796,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePrintServiceUser = unsafe.Pointer(ptr)
+		KODRecordTypePrintServiceUser = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypePrinters"); err == nil && ptr != 0 {
@@ -4747,7 +4804,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypePrinters = unsafe.Pointer(ptr)
+		KODRecordTypePrinters = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeProtocols"); err == nil && ptr != 0 {
@@ -4755,7 +4812,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeProtocols = unsafe.Pointer(ptr)
+		KODRecordTypeProtocols = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeQTSServer"); err == nil && ptr != 0 {
@@ -4763,7 +4820,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeQTSServer = unsafe.Pointer(ptr)
+		KODRecordTypeQTSServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeQueryInformation"); err == nil && ptr != 0 {
@@ -4771,7 +4828,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeQueryInformation = unsafe.Pointer(ptr)
+		KODRecordTypeQueryInformation = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeRPC"); err == nil && ptr != 0 {
@@ -4779,7 +4836,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeRPC = unsafe.Pointer(ptr)
+		KODRecordTypeRPC = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeRecordTypes"); err == nil && ptr != 0 {
@@ -4787,7 +4844,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeRecordTypes = unsafe.Pointer(ptr)
+		KODRecordTypeRecordTypes = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeResources"); err == nil && ptr != 0 {
@@ -4795,7 +4852,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeResources = unsafe.Pointer(ptr)
+		KODRecordTypeResources = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeSMBServer"); err == nil && ptr != 0 {
@@ -4803,7 +4860,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeSMBServer = unsafe.Pointer(ptr)
+		KODRecordTypeSMBServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeServer"); err == nil && ptr != 0 {
@@ -4811,7 +4868,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeServer = unsafe.Pointer(ptr)
+		KODRecordTypeServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeServices"); err == nil && ptr != 0 {
@@ -4819,7 +4876,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeServices = unsafe.Pointer(ptr)
+		KODRecordTypeServices = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeSharePoints"); err == nil && ptr != 0 {
@@ -4827,7 +4884,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeSharePoints = unsafe.Pointer(ptr)
+		KODRecordTypeSharePoints = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeUsers"); err == nil && ptr != 0 {
@@ -4835,7 +4892,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeUsers = unsafe.Pointer(ptr)
+		KODRecordTypeUsers = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODRecordTypeWebServer"); err == nil && ptr != 0 {
@@ -4843,7 +4900,7 @@ func init() {
 		// itself. The symbol is not a pointer, so dereferencing its first
 		// word as one is both wrong and trips -race checkptr alignment for
 		// sub-pointer-aligned structs.
-		KODRecordTypeWebServer = unsafe.Pointer(ptr)
+		KODRecordTypeWebServer = *(*unsafe.Pointer)(unsafe.Pointer(&ptr))
 	}
 
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODSessionDefault"); err == nil && ptr != 0 {
@@ -4853,6 +4910,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODSessionProxyAddress"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODSessionProxyAddressRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODSessionProxyAddress = objc.GoString(cstr)
@@ -4863,6 +4921,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODSessionProxyPassword"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODSessionProxyPasswordRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODSessionProxyPassword = objc.GoString(cstr)
@@ -4873,6 +4932,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODSessionProxyPort"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODSessionProxyPortRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODSessionProxyPort = objc.GoString(cstr)
@@ -4883,6 +4943,7 @@ func init() {
 	if ptr, err := purego.Dlsym(frameworkHandle, "kODSessionProxyUsername"); err == nil && ptr != 0 {
 		nsStringID := objc.IDValueAt(ptr)
 		if nsStringID != 0 {
+			KODSessionProxyUsernameRef = corefoundation.CFStringRef(nsStringID)
 			cstr := objc.Send[*byte](nsStringID, objc.Sel("UTF8String"))
 			if cstr != nil {
 				KODSessionProxyUsername = objc.GoString(cstr)

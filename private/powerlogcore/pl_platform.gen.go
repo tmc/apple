@@ -195,10 +195,6 @@ func (_PLPlatformClass PLPlatformClass) IsBasebandMav() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLPlatformClass.class), objc.Sel("isBasebandMav"))
 	return rv
 }
-func (_PLPlatformClass PLPlatformClass) IsBasebandMavLeg() bool {
-	rv := objc.SendIfResponds[bool](objc.ID(_PLPlatformClass.class), objc.Sel("isBasebandMavLeg"))
-	return rv
-}
 func (_PLPlatformClass PLPlatformClass) IsBasebandMavToAllowSysdiagnoseTrigger() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLPlatformClass.class), objc.Sel("isBasebandMavToAllowSysdiagnoseTrigger"))
 	return rv

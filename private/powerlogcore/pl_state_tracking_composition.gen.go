@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -200,7 +201,8 @@ func (p PLStateTrackingComposition) RegisterForListeners() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForListeners"))
 }
 func (p PLStateTrackingComposition) RegisterForStatesWithOperatorWithBlock(states uint64, operator objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForStates:withOperator:withBlock:"), states, operator, _block2)
 }
 func (p PLStateTrackingComposition) StateChanged(changed uint64) bool {
@@ -272,14 +274,10 @@ func (p PLStateTrackingComposition) SetWorkQueue(value objectivec.Object) {
 // RegisterForStatesWithOperatorWithBlockSync is a synchronous wrapper around [PLStateTrackingComposition.RegisterForStatesWithOperatorWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLStateTrackingComposition) RegisterForStatesWithOperatorWithBlockSync(ctx context.Context, states uint64, operator objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.RegisterForStatesWithOperatorWithBlock(states, operator, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

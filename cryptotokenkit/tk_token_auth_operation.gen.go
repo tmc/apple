@@ -116,7 +116,6 @@ func (t TKTokenAuthOperation) FinishWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](t.ID, objc.Sel("finishWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

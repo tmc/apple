@@ -120,8 +120,12 @@ func NewNSPICTImageRep() NSPICTImageRep {
 	return rv
 }
 
-// Deprecated: use NewNSPICTImageRep instead.
-var NewPICTImageRep = NewNSPICTImageRep
+// Deprecated: Use [NewNSPICTImageRep] instead.
+//
+//go:fix inline
+func NewPICTImageRep() NSPICTImageRep {
+	return NewNSPICTImageRep()
+}
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -133,8 +137,12 @@ func NewNSPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
 	return NSPICTImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSPICTImageRepWithCoder instead.
-var NewPICTImageRepWithCoder = NewNSPICTImageRepWithCoder
+// Deprecated: Use [NewNSPICTImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewPICTImageRepWithCoder(coder foundation.INSCoder) NSPICTImageRep {
+	return NewNSPICTImageRepWithCoder(coder)
+}
 
 // Returns a representation of an image from the specified data in the PICT
 // file format.
@@ -161,8 +169,12 @@ func NewNSPICTImageRepWithData(pictData foundation.NSData) NSPICTImageRep {
 	return NSPICTImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSPICTImageRepWithData instead.
-var NewPICTImageRepWithData = NewNSPICTImageRepWithData
+// Deprecated: Use [NewNSPICTImageRepWithData] instead.
+//
+//go:fix inline
+func NewPICTImageRepWithData(pictData foundation.NSData) NSPICTImageRep {
+	return NewNSPICTImageRepWithData(pictData)
+}
 
 // Returns a representation of an image from the specified data in the PICT
 // file format.

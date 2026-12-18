@@ -67,6 +67,7 @@ func (gc GTMutableShaderProfilerStreamDataClass) Alloc() GTMutableShaderProfiler
 //   - [GTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [GTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [GTMutableShaderProfilerStreamData.SetNumBlitCalls]
+//   - [GTMutableShaderProfilerStreamData.SetPerDrawRawCounterData]
 type GTMutableShaderProfilerStreamData struct {
 	GTShaderProfilerStreamData
 }
@@ -104,6 +105,7 @@ var _ IGTMutableShaderProfilerStreamData = GTMutableShaderProfilerStreamData{}
 //   - [IGTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [IGTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [IGTMutableShaderProfilerStreamData.SetNumBlitCalls]
+//   - [IGTMutableShaderProfilerStreamData.SetPerDrawRawCounterData]
 type IGTMutableShaderProfilerStreamData interface {
 	IGTShaderProfilerStreamData
 
@@ -130,6 +132,7 @@ type IGTMutableShaderProfilerStreamData interface {
 	SetBatchIdFilterableCounters(counters objectivec.IObject)
 	SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ foundation.NSRange)
 	SetNumBlitCalls(calls uint64)
+	SetPerDrawRawCounterData(data objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -153,18 +156,30 @@ func NewGTMutableShaderProfilerStreamData() GTMutableShaderProfilerStreamData {
 
 func NewGTMutableShaderProfilerStreamDataWithCoder(coder objectivec.IObject) GTMutableShaderProfilerStreamData {
 	instance := getGTMutableShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMutableShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }
 
 func NewGTMutableShaderProfilerStreamDataWithNewFileFormatV2Support(v2Support bool) GTMutableShaderProfilerStreamData {
 	instance := getGTMutableShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNewFileFormatV2Support:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMutableShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }
 
 func NewGTMutableShaderProfilerStreamDataWithPreSiBundle(bundle objectivec.IObject) GTMutableShaderProfilerStreamData {
 	instance := getGTMutableShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPreSiBundle:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMutableShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPreSiBundle:"), bundle)
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }
@@ -268,4 +283,7 @@ func (g GTMutableShaderProfilerStreamData) SetDataSourceHasUnusedResourcesCaptur
 }
 func (g GTMutableShaderProfilerStreamData) SetNumBlitCalls(calls uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNumBlitCalls:"), calls)
+}
+func (g GTMutableShaderProfilerStreamData) SetPerDrawRawCounterData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPerDrawRawCounterData:"), data)
 }

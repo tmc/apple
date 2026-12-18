@@ -139,8 +139,12 @@ func NewNSAccessibilityCustomRotorSearchParameters() NSAccessibilityCustomRotorS
 	return rv
 }
 
-// Deprecated: use NewNSAccessibilityCustomRotorSearchParameters instead.
-var NewAccessibilityCustomRotorSearchParameters = NewNSAccessibilityCustomRotorSearchParameters
+// Deprecated: Use [NewNSAccessibilityCustomRotorSearchParameters] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorSearchParameters() NSAccessibilityCustomRotorSearchParameters {
+	return NewNSAccessibilityCustomRotorSearchParameters()
+}
 
 // The current item that determines where the search starts.
 //

@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -76,6 +77,8 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.AllocationForKey]
 //   - [GTMTLReplayObjectMap.ArchiveMap]
 //   - [GTMTLReplayObjectMap.ArgumentEncoderForKey]
+//   - [GTMTLReplayObjectMap.AttachResidencySetsToMTL4QueueCount]
+//   - [GTMTLReplayObjectMap.AttachResidencySetsToQueueCount]
 //   - [GTMTLReplayObjectMap.BinaryArchiveForKey]
 //   - [GTMTLReplayObjectMap.BlitCommandEncoderForKey]
 //   - [GTMTLReplayObjectMap.BlitPassDescriptorMap]
@@ -100,6 +103,9 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.SetDefaultCompiler]
 //   - [GTMTLReplayObjectMap.DefaultDevice]
 //   - [GTMTLReplayObjectMap.DepthStencilStateForKey]
+//   - [GTMTLReplayObjectMap.DetachAllResidencySets]
+//   - [GTMTLReplayObjectMap.DetachResidencySetsFromMTL4QueueCount]
+//   - [GTMTLReplayObjectMap.DetachResidencySetsFromQueueCount]
 //   - [GTMTLReplayObjectMap.DeviceForKey]
 //   - [GTMTLReplayObjectMap.DrawableForKey]
 //   - [GTMTLReplayObjectMap.DynamicLibraries]
@@ -111,6 +117,8 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.ExecuteIndirectCommandBufferMap]
 //   - [GTMTLReplayObjectMap.FenceForKey]
 //   - [GTMTLReplayObjectMap.FrameInterpolatorForKey]
+//   - [GTMTLReplayObjectMap.FullyDetachResidencySetFromMTL4Queue]
+//   - [GTMTLReplayObjectMap.FullyDetachResidencySetFromQueue]
 //   - [GTMTLReplayObjectMap.FunctionForKey]
 //   - [GTMTLReplayObjectMap.FunctionHandleForKey]
 //   - [GTMTLReplayObjectMap.FunctionMap]
@@ -149,8 +157,6 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.Mtl4MachineLearningPipelineStateForKey]
 //   - [GTMTLReplayObjectMap.Mtl4OpenCommandBufferForKey]
 //   - [GTMTLReplayObjectMap.Mtl4RenderCommandEncoderForKey]
-//   - [GTMTLReplayObjectMap.Mtl4TemporalDenoisedScalerMap]
-//   - [GTMTLReplayObjectMap.Mtl4TemporalScalerMap]
 //   - [GTMTLReplayObjectMap.Mtl4fxFrameInterpolatorForKey]
 //   - [GTMTLReplayObjectMap.Mtl4fxSpatialScalerForKey]
 //   - [GTMTLReplayObjectMap.Mtl4fxTemporalDenoisedScalerForKey]
@@ -244,6 +250,7 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.RenderPipelineDescriptorMap]
 //   - [GTMTLReplayObjectMap.RenderPipelineStateForKey]
 //   - [GTMTLReplayObjectMap.ResidencySetForKey]
+//   - [GTMTLReplayObjectMap.ResidencySetIfExistsForKey]
 //   - [GTMTLReplayObjectMap.ResourceForKey]
 //   - [GTMTLReplayObjectMap.ResourceGroupSPIForKey]
 //   - [GTMTLReplayObjectMap.ResourceStateCommandEncoderForKey]
@@ -335,7 +342,6 @@ func (gc GTMTLReplayObjectMapClass) Alloc() GTMTLReplayObjectMap {
 //   - [GTMTLReplayObjectMap.SharedEventHandleForKey]
 //   - [GTMTLReplayObjectMap.SpatialScalerForKey]
 //   - [GTMTLReplayObjectMap.TemporalDenoisedScalerForKey]
-//   - [GTMTLReplayObjectMap.TemporalDenoisedScalerMap]
 //   - [GTMTLReplayObjectMap.TemporalScalerForKey]
 //   - [GTMTLReplayObjectMap.TemporalScalerMap]
 //   - [GTMTLReplayObjectMap.TensorForKey]
@@ -393,6 +399,8 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.AllocationForKey]
 //   - [IGTMTLReplayObjectMap.ArchiveMap]
 //   - [IGTMTLReplayObjectMap.ArgumentEncoderForKey]
+//   - [IGTMTLReplayObjectMap.AttachResidencySetsToMTL4QueueCount]
+//   - [IGTMTLReplayObjectMap.AttachResidencySetsToQueueCount]
 //   - [IGTMTLReplayObjectMap.BinaryArchiveForKey]
 //   - [IGTMTLReplayObjectMap.BlitCommandEncoderForKey]
 //   - [IGTMTLReplayObjectMap.BlitPassDescriptorMap]
@@ -417,6 +425,9 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.SetDefaultCompiler]
 //   - [IGTMTLReplayObjectMap.DefaultDevice]
 //   - [IGTMTLReplayObjectMap.DepthStencilStateForKey]
+//   - [IGTMTLReplayObjectMap.DetachAllResidencySets]
+//   - [IGTMTLReplayObjectMap.DetachResidencySetsFromMTL4QueueCount]
+//   - [IGTMTLReplayObjectMap.DetachResidencySetsFromQueueCount]
 //   - [IGTMTLReplayObjectMap.DeviceForKey]
 //   - [IGTMTLReplayObjectMap.DrawableForKey]
 //   - [IGTMTLReplayObjectMap.DynamicLibraries]
@@ -428,6 +439,8 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.ExecuteIndirectCommandBufferMap]
 //   - [IGTMTLReplayObjectMap.FenceForKey]
 //   - [IGTMTLReplayObjectMap.FrameInterpolatorForKey]
+//   - [IGTMTLReplayObjectMap.FullyDetachResidencySetFromMTL4Queue]
+//   - [IGTMTLReplayObjectMap.FullyDetachResidencySetFromQueue]
 //   - [IGTMTLReplayObjectMap.FunctionForKey]
 //   - [IGTMTLReplayObjectMap.FunctionHandleForKey]
 //   - [IGTMTLReplayObjectMap.FunctionMap]
@@ -466,8 +479,6 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.Mtl4MachineLearningPipelineStateForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4OpenCommandBufferForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4RenderCommandEncoderForKey]
-//   - [IGTMTLReplayObjectMap.Mtl4TemporalDenoisedScalerMap]
-//   - [IGTMTLReplayObjectMap.Mtl4TemporalScalerMap]
 //   - [IGTMTLReplayObjectMap.Mtl4fxFrameInterpolatorForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4fxSpatialScalerForKey]
 //   - [IGTMTLReplayObjectMap.Mtl4fxTemporalDenoisedScalerForKey]
@@ -561,6 +572,7 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.RenderPipelineDescriptorMap]
 //   - [IGTMTLReplayObjectMap.RenderPipelineStateForKey]
 //   - [IGTMTLReplayObjectMap.ResidencySetForKey]
+//   - [IGTMTLReplayObjectMap.ResidencySetIfExistsForKey]
 //   - [IGTMTLReplayObjectMap.ResourceForKey]
 //   - [IGTMTLReplayObjectMap.ResourceGroupSPIForKey]
 //   - [IGTMTLReplayObjectMap.ResourceStateCommandEncoderForKey]
@@ -652,7 +664,6 @@ var _ IGTMTLReplayObjectMap = GTMTLReplayObjectMap{}
 //   - [IGTMTLReplayObjectMap.SharedEventHandleForKey]
 //   - [IGTMTLReplayObjectMap.SpatialScalerForKey]
 //   - [IGTMTLReplayObjectMap.TemporalDenoisedScalerForKey]
-//   - [IGTMTLReplayObjectMap.TemporalDenoisedScalerMap]
 //   - [IGTMTLReplayObjectMap.TemporalScalerForKey]
 //   - [IGTMTLReplayObjectMap.TemporalScalerMap]
 //   - [IGTMTLReplayObjectMap.TensorForKey]
@@ -699,6 +710,8 @@ type IGTMTLReplayObjectMap interface {
 	AllocationForKey(key uint64) objectivec.IObject
 	ArchiveMap() objectivec.IObject
 	ArgumentEncoderForKey(key uint64) objectivec.IObject
+	AttachResidencySetsToMTL4QueueCount(mTL4Queue []objectivec.IObject, count uint64)
+	AttachResidencySetsToQueueCount(queue []objectivec.IObject, count uint64)
 	BinaryArchiveForKey(key uint64) objectivec.IObject
 	BlitCommandEncoderForKey(key uint64) objectivec.IObject
 	BlitPassDescriptorMap() objectivec.IObject
@@ -723,6 +736,9 @@ type IGTMTLReplayObjectMap interface {
 	SetDefaultCompiler(value unsafe.Pointer)
 	DefaultDevice() unsafe.Pointer
 	DepthStencilStateForKey(key uint64) objectivec.IObject
+	DetachAllResidencySets()
+	DetachResidencySetsFromMTL4QueueCount(mTL4Queue []objectivec.IObject, count uint64)
+	DetachResidencySetsFromQueueCount(queue []objectivec.IObject, count uint64)
 	DeviceForKey(key uint64) objectivec.IObject
 	DrawableForKey(key uint64) objectivec.IObject
 	DynamicLibraries() objectivec.IObject
@@ -734,6 +750,8 @@ type IGTMTLReplayObjectMap interface {
 	ExecuteIndirectCommandBufferMap() objectivec.IObject
 	FenceForKey(key uint64) objectivec.IObject
 	FrameInterpolatorForKey(key uint64) objectivec.IObject
+	FullyDetachResidencySetFromMTL4Queue(mTL4Queue objectivec.IObject)
+	FullyDetachResidencySetFromQueue(queue objectivec.IObject)
 	FunctionForKey(key uint64) objectivec.IObject
 	FunctionHandleForKey(key uint64) objectivec.IObject
 	FunctionMap() objectivec.IObject
@@ -772,8 +790,6 @@ type IGTMTLReplayObjectMap interface {
 	Mtl4MachineLearningPipelineStateForKey(key uint64) objectivec.IObject
 	Mtl4OpenCommandBufferForKey(key uint64) objectivec.IObject
 	Mtl4RenderCommandEncoderForKey(key uint64) objectivec.IObject
-	Mtl4TemporalDenoisedScalerMap() objectivec.IObject
-	Mtl4TemporalScalerMap() objectivec.IObject
 	Mtl4fxFrameInterpolatorForKey(key uint64) objectivec.IObject
 	Mtl4fxSpatialScalerForKey(key uint64) objectivec.IObject
 	Mtl4fxTemporalDenoisedScalerForKey(key uint64) objectivec.IObject
@@ -867,6 +883,7 @@ type IGTMTLReplayObjectMap interface {
 	RenderPipelineDescriptorMap() objectivec.IObject
 	RenderPipelineStateForKey(key uint64) objectivec.IObject
 	ResidencySetForKey(key uint64) objectivec.IObject
+	ResidencySetIfExistsForKey(key uint64) objectivec.IObject
 	ResourceForKey(key uint64) objectivec.IObject
 	ResourceGroupSPIForKey(key uint64) objectivec.IObject
 	ResourceStateCommandEncoderForKey(key uint64) objectivec.IObject
@@ -958,7 +975,6 @@ type IGTMTLReplayObjectMap interface {
 	SharedEventHandleForKey(key uint64) objectivec.IObject
 	SpatialScalerForKey(key uint64) objectivec.IObject
 	TemporalDenoisedScalerForKey(key uint64) objectivec.IObject
-	TemporalDenoisedScalerMap() objectivec.IObject
 	TemporalScalerForKey(key uint64) objectivec.IObject
 	TemporalScalerMap() objectivec.IObject
 	TensorForKey(key uint64) objectivec.IObject
@@ -1111,6 +1127,12 @@ func (g GTMTLReplayObjectMap) ArgumentEncoderForKey(key uint64) objectivec.IObje
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("argumentEncoderForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) AttachResidencySetsToMTL4QueueCount(mTL4Queue []objectivec.IObject, count uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("attachResidencySetsToMTL4Queue:count:"), objc.CArray(mTL4Queue), count)
+}
+func (g GTMTLReplayObjectMap) AttachResidencySetsToQueueCount(queue []objectivec.IObject, count uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("attachResidencySetsToQueue:count:"), objc.CArray(queue), count)
+}
 func (g GTMTLReplayObjectMap) BinaryArchiveForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("binaryArchiveForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -1146,7 +1168,8 @@ func (g GTMTLReplayObjectMap) CommitCommandBuffers(buffers *GTMTLReplayControlle
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("commitCommandBuffers:"), unsafe.Pointer(buffers))
 }
 func (g GTMTLReplayObjectMap) CommitCommandBuffersMtl4CompletionHandler(buffers *GTMTLReplayController, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("commitCommandBuffers:mtl4CompletionHandler:"), buffers, _block1)
 }
 func (g GTMTLReplayObjectMap) ComputeCommandEncoderForKey(key uint64) objectivec.IObject {
@@ -1176,6 +1199,15 @@ func (g GTMTLReplayObjectMap) CounterSampleBufferForKey(key uint64) objectivec.I
 func (g GTMTLReplayObjectMap) DepthStencilStateForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("depthStencilStateForKey:"), key)
 	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) DetachAllResidencySets() {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("detachAllResidencySets"))
+}
+func (g GTMTLReplayObjectMap) DetachResidencySetsFromMTL4QueueCount(mTL4Queue []objectivec.IObject, count uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("detachResidencySetsFromMTL4Queue:count:"), objc.CArray(mTL4Queue), count)
+}
+func (g GTMTLReplayObjectMap) DetachResidencySetsFromQueueCount(queue []objectivec.IObject, count uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("detachResidencySetsFromQueue:count:"), objc.CArray(queue), count)
 }
 func (g GTMTLReplayObjectMap) DeviceForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceForKey:"), key)
@@ -1212,6 +1244,12 @@ func (g GTMTLReplayObjectMap) FenceForKey(key uint64) objectivec.IObject {
 func (g GTMTLReplayObjectMap) FrameInterpolatorForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("frameInterpolatorForKey:"), key)
 	return objectivec.Object{ID: rv}
+}
+func (g GTMTLReplayObjectMap) FullyDetachResidencySetFromMTL4Queue(mTL4Queue objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("fullyDetachResidencySetFromMTL4Queue:"), mTL4Queue)
+}
+func (g GTMTLReplayObjectMap) FullyDetachResidencySetFromQueue(queue objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("fullyDetachResidencySetFromQueue:"), queue)
 }
 func (g GTMTLReplayObjectMap) FunctionForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("functionForKey:"), key)
@@ -1355,14 +1393,6 @@ func (g GTMTLReplayObjectMap) Mtl4OpenCommandBufferForKey(key uint64) objectivec
 }
 func (g GTMTLReplayObjectMap) Mtl4RenderCommandEncoderForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mtl4RenderCommandEncoderForKey:"), key)
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) Mtl4TemporalDenoisedScalerMap() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mtl4TemporalDenoisedScalerMap"))
-	return objectivec.Object{ID: rv}
-}
-func (g GTMTLReplayObjectMap) Mtl4TemporalScalerMap() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("mtl4TemporalScalerMap"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTMTLReplayObjectMap) Mtl4fxFrameInterpolatorForKey(key uint64) objectivec.IObject {
@@ -1659,6 +1689,10 @@ func (g GTMTLReplayObjectMap) ResidencySetForKey(key uint64) objectivec.IObject 
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("residencySetForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
+func (g GTMTLReplayObjectMap) ResidencySetIfExistsForKey(key uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("residencySetIfExistsForKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayObjectMap) ResourceForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("resourceForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -1944,10 +1978,6 @@ func (g GTMTLReplayObjectMap) TemporalDenoisedScalerForKey(key uint64) objective
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("temporalDenoisedScalerForKey:"), key)
 	return objectivec.Object{ID: rv}
 }
-func (g GTMTLReplayObjectMap) TemporalDenoisedScalerMap() objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("temporalDenoisedScalerMap"))
-	return objectivec.Object{ID: rv}
-}
 func (g GTMTLReplayObjectMap) TemporalScalerForKey(key uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("temporalScalerForKey:"), key)
 	return objectivec.Object{ID: rv}
@@ -2044,14 +2074,19 @@ func (g GTMTLReplayObjectMap) SetGlobalResourceResidencySet(value unsafe.Pointer
 // CommitCommandBuffersMtl4 is a synchronous wrapper around [GTMTLReplayObjectMap.CommitCommandBuffersMtl4CompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMTLReplayObjectMap) CommitCommandBuffersMtl4(ctx context.Context, buffers *GTMTLReplayController) error {
-	done := make(chan error, 1)
-	g.CommitCommandBuffersMtl4CompletionHandler(buffers, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.CommitCommandBuffersMtl4CompletionHandler(buffers, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

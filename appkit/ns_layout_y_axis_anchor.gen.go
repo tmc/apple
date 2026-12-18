@@ -129,8 +129,12 @@ func NewNSLayoutYAxisAnchor() NSLayoutYAxisAnchor {
 	return rv
 }
 
-// Deprecated: use NewNSLayoutYAxisAnchor instead.
-var NewLayoutYAxisAnchor = NewNSLayoutYAxisAnchor
+// Deprecated: Use [NewNSLayoutYAxisAnchor] instead.
+//
+//go:fix inline
+func NewLayoutYAxisAnchor() NSLayoutYAxisAnchor {
+	return NewNSLayoutYAxisAnchor()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSLayoutAnchor/init(coder:)
 func NewNSLayoutYAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutYAxisAnchor {
@@ -139,8 +143,12 @@ func NewNSLayoutYAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutYAxisAnc
 	return NSLayoutYAxisAnchorFromID(rv)
 }
 
-// Deprecated: use NewNSLayoutYAxisAnchorWithCoder instead.
-var NewLayoutYAxisAnchorWithCoder = NewNSLayoutYAxisAnchorWithCoder
+// Deprecated: Use [NewNSLayoutYAxisAnchorWithCoder] instead.
+//
+//go:fix inline
+func NewLayoutYAxisAnchorWithCoder(coder foundation.INSCoder) NSLayoutYAxisAnchor {
+	return NewNSLayoutYAxisAnchorWithCoder(coder)
+}
 
 // Returns a constraint that defines the specific distance at which the
 // current anchor is positioned below the specified anchor.

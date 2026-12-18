@@ -197,8 +197,12 @@ func NewNSByteCountFormatterWithCoder(coder INSCoder) ByteCountFormatter {
 	return ByteCountFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSByteCountFormatterWithCoder instead.
-var NewByteCountFormatterWithCoder = NewNSByteCountFormatterWithCoder
+// Deprecated: Use [NewNSByteCountFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewByteCountFormatterWithCoder(coder INSCoder) ByteCountFormatter {
+	return NewNSByteCountFormatterWithCoder(coder)
+}
 
 // Converts a byte count into a string without creating an [NSNumber] object.
 //

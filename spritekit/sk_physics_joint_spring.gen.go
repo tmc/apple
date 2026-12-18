@@ -114,8 +114,12 @@ func NewSKPhysicsJointSpring() SKPhysicsJointSpring {
 	return rv
 }
 
-// Deprecated: use NewSKPhysicsJointSpring instead.
-var NewPhysicsJointSpring = NewSKPhysicsJointSpring
+// Deprecated: Use [NewSKPhysicsJointSpring] instead.
+//
+//go:fix inline
+func NewPhysicsJointSpring() SKPhysicsJointSpring {
+	return NewSKPhysicsJointSpring()
+}
 
 // Creates a new spring joint.
 //

@@ -48,16 +48,29 @@ func (sc SSCAMetalLayerFrameStatsClass) Alloc() SSCAMetalLayerFrameStats {
 //   - [SSCAMetalLayerFrameStats.CommandBufferCount]
 //   - [SSCAMetalLayerFrameStats.CommandBuffersPerSecond]
 //   - [SSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
+//   - [SSCAMetalLayerFrameStats.DetachCount]
 //   - [SSCAMetalLayerFrameStats.DictionaryRepresentation]
 //   - [SSCAMetalLayerFrameStats.FrameCount]
 //   - [SSCAMetalLayerFrameStats.FramesPerSecond]
+//   - [SSCAMetalLayerFrameStats.GptkStats]
 //   - [SSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
 //   - [SSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
 //   - [SSCAMetalLayerFrameStats.JsonDescription]
+//   - [SSCAMetalLayerFrameStats.MetalFXAutoExposureEnabledCount]
+//   - [SSCAMetalLayerFrameStats.MetalFXDenoisingScalingCount]
+//   - [SSCAMetalLayerFrameStats.MetalFXEnabledCount]
+//   - [SSCAMetalLayerFrameStats.MetalFXExposureStats]
+//   - [SSCAMetalLayerFrameStats.MetalFXFrameInterpolatorDeltaTimeStats]
+//   - [SSCAMetalLayerFrameStats.MetalFXFrameInterpolatorEnabledCount]
+//   - [SSCAMetalLayerFrameStats.MetalFXScalingRatioStats]
+//   - [SSCAMetalLayerFrameStats.MetalFXSpatialScalingCount]
+//   - [SSCAMetalLayerFrameStats.MetalFXTemporalScalingCount]
+//   - [SSCAMetalLayerFrameStats.NextDrawableWaitTimeStats]
 //   - [SSCAMetalLayerFrameStats.OnGPUWalltimeStats]
 //   - [SSCAMetalLayerFrameStats.ParentIntervalStats]
+//   - [SSCAMetalLayerFrameStats.ShaderCompilerStats]
 //   - [SSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
-//   - [SSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
+//   - [SSCAMetalLayerFrameStats.InitWithSignpostAggregationPresentedGPTkStatsAggregationShaderCompilerStatsParentIntervalStats]
 //   - [SSCAMetalLayerFrameStats.DebugDescription]
 //   - [SSCAMetalLayerFrameStats.Description]
 //   - [SSCAMetalLayerFrameStats.Hash]
@@ -81,16 +94,29 @@ var _ ISSCAMetalLayerFrameStats = SSCAMetalLayerFrameStats{}
 //   - [ISSCAMetalLayerFrameStats.CommandBufferCount]
 //   - [ISSCAMetalLayerFrameStats.CommandBuffersPerSecond]
 //   - [ISSCAMetalLayerFrameStats.CpuEndToEndWalltimeStats]
+//   - [ISSCAMetalLayerFrameStats.DetachCount]
 //   - [ISSCAMetalLayerFrameStats.DictionaryRepresentation]
 //   - [ISSCAMetalLayerFrameStats.FrameCount]
 //   - [ISSCAMetalLayerFrameStats.FramesPerSecond]
+//   - [ISSCAMetalLayerFrameStats.GptkStats]
 //   - [ISSCAMetalLayerFrameStats.GpuDoneToCompletedWalltimeStats]
 //   - [ISSCAMetalLayerFrameStats.GpuEndToEndWalltimeStats]
 //   - [ISSCAMetalLayerFrameStats.JsonDescription]
+//   - [ISSCAMetalLayerFrameStats.MetalFXAutoExposureEnabledCount]
+//   - [ISSCAMetalLayerFrameStats.MetalFXDenoisingScalingCount]
+//   - [ISSCAMetalLayerFrameStats.MetalFXEnabledCount]
+//   - [ISSCAMetalLayerFrameStats.MetalFXExposureStats]
+//   - [ISSCAMetalLayerFrameStats.MetalFXFrameInterpolatorDeltaTimeStats]
+//   - [ISSCAMetalLayerFrameStats.MetalFXFrameInterpolatorEnabledCount]
+//   - [ISSCAMetalLayerFrameStats.MetalFXScalingRatioStats]
+//   - [ISSCAMetalLayerFrameStats.MetalFXSpatialScalingCount]
+//   - [ISSCAMetalLayerFrameStats.MetalFXTemporalScalingCount]
+//   - [ISSCAMetalLayerFrameStats.NextDrawableWaitTimeStats]
 //   - [ISSCAMetalLayerFrameStats.OnGPUWalltimeStats]
 //   - [ISSCAMetalLayerFrameStats.ParentIntervalStats]
+//   - [ISSCAMetalLayerFrameStats.ShaderCompilerStats]
 //   - [ISSCAMetalLayerFrameStats.TotalEndToEndWalltimeStats]
-//   - [ISSCAMetalLayerFrameStats.InitWithSignpostAggregationParentIntervalStats]
+//   - [ISSCAMetalLayerFrameStats.InitWithSignpostAggregationPresentedGPTkStatsAggregationShaderCompilerStatsParentIntervalStats]
 //   - [ISSCAMetalLayerFrameStats.DebugDescription]
 //   - [ISSCAMetalLayerFrameStats.Description]
 //   - [ISSCAMetalLayerFrameStats.Hash]
@@ -103,16 +129,29 @@ type ISSCAMetalLayerFrameStats interface {
 	CommandBufferCount() uint64
 	CommandBuffersPerSecond() float64
 	CpuEndToEndWalltimeStats() ISSCAMLDurationStats
+	DetachCount() foundation.NSNumber
 	DictionaryRepresentation() objectivec.IObject
 	FrameCount() uint64
 	FramesPerSecond() float64
+	GptkStats() ISSCAMetalLayerFrameStatsGPTk
 	GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats
 	GpuEndToEndWalltimeStats() ISSCAMLDurationStats
 	JsonDescription(description uint64) objectivec.IObject
+	MetalFXAutoExposureEnabledCount() uint64
+	MetalFXDenoisingScalingCount() uint64
+	MetalFXEnabledCount() uint64
+	MetalFXExposureStats() ISSCAMLRawStats
+	MetalFXFrameInterpolatorDeltaTimeStats() ISSCAMLDurationStats
+	MetalFXFrameInterpolatorEnabledCount() uint64
+	MetalFXScalingRatioStats() ISSCAMLRawStats
+	MetalFXSpatialScalingCount() uint64
+	MetalFXTemporalScalingCount() uint64
+	NextDrawableWaitTimeStats() ISSCAMLDurationStats
 	OnGPUWalltimeStats() ISSCAMLDurationStats
 	ParentIntervalStats() ISSCAMetalLayerStats
+	ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler
 	TotalEndToEndWalltimeStats() ISSCAMLDurationStats
-	InitWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats
+	InitWithSignpostAggregationPresentedGPTkStatsAggregationShaderCompilerStatsParentIntervalStats(aggregation objectivec.IObject, aggregation2 objectivec.IObject, stats objectivec.IObject, stats2 objectivec.IObject) SSCAMetalLayerFrameStats
 	DebugDescription() string
 	Description() string
 	Hash() uint64
@@ -138,13 +177,13 @@ func NewSSCAMetalLayerFrameStats() SSCAMetalLayerFrameStats {
 	return rv
 }
 
-func NewSSCAMetalLayerFrameStatsWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats {
+func NewSSCAMetalLayerFrameStatsWithSignpostAggregationPresentedGPTkStatsAggregationShaderCompilerStatsParentIntervalStats(aggregation objectivec.IObject, aggregation2 objectivec.IObject, stats objectivec.IObject, stats2 objectivec.IObject) SSCAMetalLayerFrameStats {
 	instance := getSSCAMetalLayerFrameStatsClass().Alloc()
-	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSignpostAggregation:parentIntervalStats:")) {
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSignpostAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:parentIntervalStats:")) {
 		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
 		return SSCAMetalLayerFrameStats{}
 	}
-	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSignpostAggregation:parentIntervalStats:"), aggregation, stats)
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSignpostAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:parentIntervalStats:"), aggregation, aggregation2, stats, stats2)
 	return SSCAMetalLayerFrameStatsFromID(rv)
 }
 
@@ -156,8 +195,8 @@ func (s SSCAMetalLayerFrameStats) JsonDescription(description uint64) objectivec
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("jsonDescription:"), description)
 	return objectivec.Object{ID: rv}
 }
-func (s SSCAMetalLayerFrameStats) InitWithSignpostAggregationParentIntervalStats(aggregation objectivec.IObject, stats objectivec.IObject) SSCAMetalLayerFrameStats {
-	rv := objc.SendIfResponds[SSCAMetalLayerFrameStats](s.ID, objc.Sel("initWithSignpostAggregation:parentIntervalStats:"), aggregation, stats)
+func (s SSCAMetalLayerFrameStats) InitWithSignpostAggregationPresentedGPTkStatsAggregationShaderCompilerStatsParentIntervalStats(aggregation objectivec.IObject, aggregation2 objectivec.IObject, stats objectivec.IObject, stats2 objectivec.IObject) SSCAMetalLayerFrameStats {
+	rv := objc.SendIfResponds[SSCAMetalLayerFrameStats](s.ID, objc.Sel("initWithSignpostAggregation:presentedGPTkStatsAggregation:shaderCompilerStats:parentIntervalStats:"), aggregation, aggregation2, stats, stats2)
 	return rv
 }
 
@@ -181,6 +220,10 @@ func (s SSCAMetalLayerFrameStats) Description() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+func (s SSCAMetalLayerFrameStats) DetachCount() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("detachCount"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerFrameStats) FrameCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("frameCount"))
 	return rv
@@ -188,6 +231,10 @@ func (s SSCAMetalLayerFrameStats) FrameCount() uint64 {
 func (s SSCAMetalLayerFrameStats) FramesPerSecond() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("framesPerSecond"))
 	return rv
+}
+func (s SSCAMetalLayerFrameStats) GptkStats() ISSCAMetalLayerFrameStatsGPTk {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gptkStats"))
+	return SSCAMetalLayerFrameStatsGPTkFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerFrameStats) GpuDoneToCompletedWalltimeStats() ISSCAMLDurationStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("gpuDoneToCompletedWalltimeStats"))
@@ -201,6 +248,46 @@ func (s SSCAMetalLayerFrameStats) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
+func (s SSCAMetalLayerFrameStats) MetalFXAutoExposureEnabledCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("metalFXAutoExposureEnabledCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) MetalFXDenoisingScalingCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("metalFXDenoisingScalingCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) MetalFXEnabledCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("metalFXEnabledCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) MetalFXExposureStats() ISSCAMLRawStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXExposureStats"))
+	return SSCAMLRawStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) MetalFXFrameInterpolatorDeltaTimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXFrameInterpolatorDeltaTimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) MetalFXFrameInterpolatorEnabledCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("metalFXFrameInterpolatorEnabledCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) MetalFXScalingRatioStats() ISSCAMLRawStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXScalingRatioStats"))
+	return SSCAMLRawStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) MetalFXSpatialScalingCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("metalFXSpatialScalingCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) MetalFXTemporalScalingCount() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("metalFXTemporalScalingCount"))
+	return rv
+}
+func (s SSCAMetalLayerFrameStats) NextDrawableWaitTimeStats() ISSCAMLDurationStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("nextDrawableWaitTimeStats"))
+	return SSCAMLDurationStatsFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerFrameStats) OnGPUWalltimeStats() ISSCAMLDurationStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onGPUWalltimeStats"))
 	return SSCAMLDurationStatsFromID(objc.ID(rv))
@@ -208,6 +295,10 @@ func (s SSCAMetalLayerFrameStats) OnGPUWalltimeStats() ISSCAMLDurationStats {
 func (s SSCAMetalLayerFrameStats) ParentIntervalStats() ISSCAMetalLayerStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("parentIntervalStats"))
 	return SSCAMetalLayerStatsFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerFrameStats) ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("shaderCompilerStats"))
+	return SSCAMetalLayerFrameStatsShaderCompilerFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerFrameStats) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))

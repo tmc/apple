@@ -49,12 +49,22 @@ func (sc SignpostSupportLogMessageClass) Alloc() SignpostSupportLogMessage {
 //
 //   - [SignpostSupportLogMessage._machContinuousTimestamp]
 //   - [SignpostSupportLogMessage.Set_machContinuousTimestamp]
+//   - [SignpostSupportLogMessage.BootUUID]
+//   - [SignpostSupportLogMessage.SetBootUUID]
 //   - [SignpostSupportLogMessage.HasNonScalarDynamicData]
 //   - [SignpostSupportLogMessage.SetHasNonScalarDynamicData]
 //   - [SignpostSupportLogMessage.Message]
 //   - [SignpostSupportLogMessage.SetMessage]
+//   - [SignpostSupportLogMessage.MessageSegments]
+//   - [SignpostSupportLogMessage.SetMessageSegments]
+//   - [SignpostSupportLogMessage.MessageSegmentsWithPlaceholderToken]
+//   - [SignpostSupportLogMessage.MessageSegmentsWithPlaceholderTokenKeyValue]
 //   - [SignpostSupportLogMessage.MessageType]
 //   - [SignpostSupportLogMessage.SetMessageType]
+//   - [SignpostSupportLogMessage.MetadataSegments]
+//   - [SignpostSupportLogMessage.OsActivityId]
+//   - [SignpostSupportLogMessage.SetOsActivityId]
+//   - [SignpostSupportLogMessage.PlaceholderTokenValueDictForTokenKey]
 //   - [SignpostSupportLogMessage.ProcessID]
 //   - [SignpostSupportLogMessage.SetProcessID]
 //   - [SignpostSupportLogMessage.ProcessImagePath]
@@ -69,6 +79,8 @@ func (sc SignpostSupportLogMessageClass) Alloc() SignpostSupportLogMessage {
 //   - [SignpostSupportLogMessage.SetSenderImagePath]
 //   - [SignpostSupportLogMessage.SenderImageUUID]
 //   - [SignpostSupportLogMessage.SetSenderImageUUID]
+//   - [SignpostSupportLogMessage.SizeBytes]
+//   - [SignpostSupportLogMessage.SetSizeBytes]
 //   - [SignpostSupportLogMessage.ThreadID]
 //   - [SignpostSupportLogMessage.SetThreadID]
 //   - [SignpostSupportLogMessage.SetTv_sec]
@@ -94,12 +106,22 @@ var _ ISignpostSupportLogMessage = SignpostSupportLogMessage{}
 //
 //   - [ISignpostSupportLogMessage._machContinuousTimestamp]
 //   - [ISignpostSupportLogMessage.Set_machContinuousTimestamp]
+//   - [ISignpostSupportLogMessage.BootUUID]
+//   - [ISignpostSupportLogMessage.SetBootUUID]
 //   - [ISignpostSupportLogMessage.HasNonScalarDynamicData]
 //   - [ISignpostSupportLogMessage.SetHasNonScalarDynamicData]
 //   - [ISignpostSupportLogMessage.Message]
 //   - [ISignpostSupportLogMessage.SetMessage]
+//   - [ISignpostSupportLogMessage.MessageSegments]
+//   - [ISignpostSupportLogMessage.SetMessageSegments]
+//   - [ISignpostSupportLogMessage.MessageSegmentsWithPlaceholderToken]
+//   - [ISignpostSupportLogMessage.MessageSegmentsWithPlaceholderTokenKeyValue]
 //   - [ISignpostSupportLogMessage.MessageType]
 //   - [ISignpostSupportLogMessage.SetMessageType]
+//   - [ISignpostSupportLogMessage.MetadataSegments]
+//   - [ISignpostSupportLogMessage.OsActivityId]
+//   - [ISignpostSupportLogMessage.SetOsActivityId]
+//   - [ISignpostSupportLogMessage.PlaceholderTokenValueDictForTokenKey]
 //   - [ISignpostSupportLogMessage.ProcessID]
 //   - [ISignpostSupportLogMessage.SetProcessID]
 //   - [ISignpostSupportLogMessage.ProcessImagePath]
@@ -114,6 +136,8 @@ var _ ISignpostSupportLogMessage = SignpostSupportLogMessage{}
 //   - [ISignpostSupportLogMessage.SetSenderImagePath]
 //   - [ISignpostSupportLogMessage.SenderImageUUID]
 //   - [ISignpostSupportLogMessage.SetSenderImageUUID]
+//   - [ISignpostSupportLogMessage.SizeBytes]
+//   - [ISignpostSupportLogMessage.SetSizeBytes]
 //   - [ISignpostSupportLogMessage.ThreadID]
 //   - [ISignpostSupportLogMessage.SetThreadID]
 //   - [ISignpostSupportLogMessage.SetTv_sec]
@@ -128,12 +152,22 @@ type ISignpostSupportLogMessage interface {
 
 	_machContinuousTimestamp() uint64
 	Set_machContinuousTimestamp(value uint64)
+	BootUUID() foundation.NSUUID
+	SetBootUUID(value foundation.NSUUID)
 	HasNonScalarDynamicData() bool
 	SetHasNonScalarDynamicData(value bool)
 	Message() string
 	SetMessage(value string)
+	MessageSegments() foundation.INSArray
+	SetMessageSegments(value foundation.INSArray)
+	MessageSegmentsWithPlaceholderToken(token objectivec.IObject) objectivec.IObject
+	MessageSegmentsWithPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) objectivec.IObject
 	MessageType() byte
 	SetMessageType(value byte)
+	MetadataSegments() foundation.INSArray
+	OsActivityId() foundation.NSNumber
+	SetOsActivityId(value foundation.NSNumber)
+	PlaceholderTokenValueDictForTokenKey(key objectivec.IObject) objectivec.IObject
 	ProcessID() int32
 	SetProcessID(value int32)
 	ProcessImagePath() string
@@ -148,6 +182,8 @@ type ISignpostSupportLogMessage interface {
 	SetSenderImagePath(value string)
 	SenderImageUUID() foundation.NSUUID
 	SetSenderImageUUID(value foundation.NSUUID)
+	SizeBytes() foundation.NSNumber
+	SetSizeBytes(value foundation.NSNumber)
 	ThreadID() uint64
 	SetThreadID(value uint64)
 	SetTv_sec(value int64)
@@ -206,6 +242,18 @@ func NewSignpostSupportLogMessageWithSubsystemCategoryTimebaseRatioUnixDateUnixT
 	return SignpostSupportLogMessageFromID(rv)
 }
 
+func (s SignpostSupportLogMessage) MessageSegmentsWithPlaceholderToken(token objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("messageSegmentsWithPlaceholderToken:"), token)
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostSupportLogMessage) MessageSegmentsWithPlaceholderTokenKeyValue(key objectivec.IObject, value objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("messageSegmentsWithPlaceholderTokenKey:value:"), key, value)
+	return objectivec.Object{ID: rv}
+}
+func (s SignpostSupportLogMessage) PlaceholderTokenValueDictForTokenKey(key objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("placeholderTokenValueDictForTokenKey:"), key)
+	return objectivec.Object{ID: rv}
+}
 func (s SignpostSupportLogMessage) InitWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone) SignpostSupportLogMessage {
 	rv := objc.SendIfResponds[SignpostSupportLogMessage](s.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone))
 	return rv
@@ -231,6 +279,13 @@ func (s SignpostSupportLogMessage) MachContinuousTimestamp() (uint64, error) {
 func (s SignpostSupportLogMessage) Set_machContinuousTimestamp(value uint64) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("set_machContinuousTimestamp:"), value)
 }
+func (s SignpostSupportLogMessage) BootUUID() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bootUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
+}
+func (s SignpostSupportLogMessage) SetBootUUID(value foundation.NSUUID) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setBootUUID:"), value)
+}
 func (s SignpostSupportLogMessage) HasNonScalarDynamicData() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("hasNonScalarDynamicData"))
 	return rv
@@ -245,12 +300,30 @@ func (s SignpostSupportLogMessage) Message() string {
 func (s SignpostSupportLogMessage) SetMessage(value string) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMessage:"), objc.String(value))
 }
+func (s SignpostSupportLogMessage) MessageSegments() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("messageSegments"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostSupportLogMessage) SetMessageSegments(value foundation.INSArray) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMessageSegments:"), value)
+}
 func (s SignpostSupportLogMessage) MessageType() byte {
 	rv := objc.SendIfResponds[byte](s.ID, objc.Sel("messageType"))
 	return rv
 }
 func (s SignpostSupportLogMessage) SetMessageType(value byte) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setMessageType:"), value)
+}
+func (s SignpostSupportLogMessage) MetadataSegments() foundation.INSArray {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metadataSegments"))
+	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SignpostSupportLogMessage) OsActivityId() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("osActivityId"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostSupportLogMessage) SetOsActivityId(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setOsActivityId:"), value)
 }
 func (s SignpostSupportLogMessage) ProcessID() int32 {
 	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("processID"))
@@ -300,6 +373,13 @@ func (s SignpostSupportLogMessage) SenderImageUUID() foundation.NSUUID {
 }
 func (s SignpostSupportLogMessage) SetSenderImageUUID(value foundation.NSUUID) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSenderImageUUID:"), value)
+}
+func (s SignpostSupportLogMessage) SizeBytes() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sizeBytes"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SignpostSupportLogMessage) SetSizeBytes(value foundation.NSNumber) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSizeBytes:"), value)
 }
 func (s SignpostSupportLogMessage) ThreadID() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("threadID"))

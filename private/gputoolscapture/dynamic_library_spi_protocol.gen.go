@@ -59,12 +59,6 @@ type MTLDynamicLibrarySPI interface {
 	// SetDebugInstrumentationData protocol.
 	SetDebugInstrumentationData(data objectivec.IObject)
 
-	// SetGlobalConstantsBase protocol.
-	SetGlobalConstantsBase(base uint64)
-
-	// SetGlobalConstantsSize protocol.
-	SetGlobalConstantsSize(size uint64)
-
 	// SetRelocations protocol.
 	SetRelocations(relocations objectivec.IObject)
 
@@ -142,6 +136,9 @@ func (o MTLDynamicLibrarySPIObject) Relocations() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDynamicLibrarySPIObject) SerializeToURLOptionsError(url foundation.NSURL, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("serializeToURL:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "serializeToURL:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("serializeToURL:options:error:"), url, options)
 	if err != nil {
 		return false, err
@@ -150,12 +147,6 @@ func (o MTLDynamicLibrarySPIObject) SerializeToURLOptionsError(url foundation.NS
 }
 func (o MTLDynamicLibrarySPIObject) SetDebugInstrumentationData(data objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setDebugInstrumentationData:"), data)
-}
-func (o MTLDynamicLibrarySPIObject) SetGlobalConstantsBase(base uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setGlobalConstantsBase:"), base)
-}
-func (o MTLDynamicLibrarySPIObject) SetGlobalConstantsSize(size uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setGlobalConstantsSize:"), size)
 }
 func (o MTLDynamicLibrarySPIObject) SetRelocations(relocations objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setRelocations:"), relocations)

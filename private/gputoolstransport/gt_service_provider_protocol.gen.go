@@ -55,10 +55,14 @@ func (o GTServiceProviderObject) RegisterServiceForProcess(service objectivec.IO
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("registerService:forProcess:"), service, process)
 }
 func (o GTServiceProviderObject) WaitForServiceCompletionHandler(service objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("waitForService:completionHandler:"), service, _block1)
 }
 func (o GTServiceProviderObject) WaitForServiceError(service objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("waitForService:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "waitForService:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("waitForService:error:"), service)
 	if err != nil {
 		return false, err

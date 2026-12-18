@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -55,6 +56,7 @@ func (pc PLCoreOperatorClass) Alloc() PLCoreOperator {
 //   - [PLCoreOperator.StartServicesForPreUnlockTelemetry]
 //   - [PLCoreOperator.TablesToTrimConditionsForTrimDate]
 //   - [PLCoreOperator.InitOperatorDependancies]
+//   - [PLCoreOperator.InitOperatorDependanciesSynchronously]
 //   - [PLCoreOperator.InitOperatorDependanciesWithBlock]
 //   - [PLCoreOperator.InitTaskOperatorDependancies]
 type PLCoreOperator struct {
@@ -82,6 +84,7 @@ var _ IPLCoreOperator = PLCoreOperator{}
 //   - [IPLCoreOperator.StartServicesForPreUnlockTelemetry]
 //   - [IPLCoreOperator.TablesToTrimConditionsForTrimDate]
 //   - [IPLCoreOperator.InitOperatorDependancies]
+//   - [IPLCoreOperator.InitOperatorDependanciesSynchronously]
 //   - [IPLCoreOperator.InitOperatorDependanciesWithBlock]
 //   - [IPLCoreOperator.InitTaskOperatorDependancies]
 type IPLCoreOperator interface {
@@ -98,6 +101,7 @@ type IPLCoreOperator interface {
 	StartServicesForPreUnlockTelemetry()
 	TablesToTrimConditionsForTrimDate(date objectivec.IObject) objectivec.IObject
 	InitOperatorDependancies()
+	InitOperatorDependanciesSynchronously()
 	InitOperatorDependanciesWithBlock(block VoidHandler)
 	InitTaskOperatorDependancies()
 }
@@ -144,8 +148,12 @@ func (p PLCoreOperator) TablesToTrimConditionsForTrimDate(date objectivec.IObjec
 func (p PLCoreOperator) InitOperatorDependancies() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initOperatorDependancies"))
 }
+func (p PLCoreOperator) InitOperatorDependanciesSynchronously() {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initOperatorDependanciesSynchronously"))
+}
 func (p PLCoreOperator) InitOperatorDependanciesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("initOperatorDependanciesWithBlock:"), _block0)
 }
 func (p PLCoreOperator) InitTaskOperatorDependancies() {
@@ -175,14 +183,10 @@ func (p PLCoreOperator) SetOperators(value foundation.INSDictionary) {
 // InitOperatorDependanciesWithBlockSync is a synchronous wrapper around [PLCoreOperator.InitOperatorDependanciesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreOperator) InitOperatorDependanciesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.InitOperatorDependanciesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

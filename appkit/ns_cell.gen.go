@@ -1410,8 +1410,12 @@ func NewNSCell() NSCell {
 	return rv
 }
 
-// Deprecated: use NewNSCell instead.
-var NewCell = NewNSCell
+// Deprecated: Use [NewNSCell] instead.
+//
+//go:fix inline
+func NewCell() NSCell {
+	return NewNSCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -1435,8 +1439,12 @@ func NewNSCellImageCell(image INSImage) NSCell {
 	return NSCellFromID(rv)
 }
 
-// Deprecated: use NewNSCellImageCell instead.
-var NewCellImageCell = NewNSCellImageCell
+// Deprecated: Use [NewNSCellImageCell] instead.
+//
+//go:fix inline
+func NewCellImageCell(image INSImage) NSCell {
+	return NewNSCellImageCell(image)
+}
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -1463,8 +1471,12 @@ func NewNSCellTextCell(string_ string) NSCell {
 	return NSCellFromID(rv)
 }
 
-// Deprecated: use NewNSCellTextCell instead.
-var NewCellTextCell = NewNSCellTextCell
+// Deprecated: Use [NewNSCellTextCell] instead.
+//
+//go:fix inline
+func NewCellTextCell(string_ string) NSCell {
+	return NewNSCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSCellWithCoder(coder foundation.INSCoder) NSCell {
@@ -1473,8 +1485,12 @@ func NewNSCellWithCoder(coder foundation.INSCoder) NSCell {
 	return NSCellFromID(rv)
 }
 
-// Deprecated: use NewNSCellWithCoder instead.
-var NewCellWithCoder = NewNSCellWithCoder
+// Deprecated: Use [NewNSCellWithCoder] instead.
+//
+//go:fix inline
+func NewCellWithCoder(coder foundation.INSCoder) NSCell {
+	return NewNSCellWithCoder(coder)
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -2096,13 +2112,15 @@ func (c NSCell) FocusRingMaskBoundsForFrameInView(cellFrame corefoundation.CGRec
 // Objects (such as controls) that manage [NSCell] objects generally maintain
 // a flag that informs them if any of their cells have been modified in such a
 // way that the location or size of the cell should be recomputed. If so,
-// [NSControl.CalcSize] method of [NSControl] is automatically invoked prior
-// to the display of the cell, and that method invokes the
-// [NSCell.CalcDrawInfo] method of the cell.
+// [calcSize()] method of [NSControl] is automatically invoked prior to the
+// display of the cell, and that method invokes the [NSCell.CalcDrawInfo]
+// method of the cell.
 //
 // The default implementation of this method does nothing.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSCell/calcDrawInfo(_:)
+//
+// [calcSize()]: https://developer.apple.com/documentation/AppKit/NSControl/calcSize()
 func (c NSCell) CalcDrawInfo(rect corefoundation.CGRect) {
 	objc.Send[struct{}](c.ID, objc.Sel("calcDrawInfo:"), rect)
 }

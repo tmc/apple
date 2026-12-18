@@ -388,7 +388,6 @@ func (g GTSharedMemoryTransportReplayer) _initializeSMRegionSizeNameError(sMRegi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_initializeSMRegion:size:name:error:"), sMRegion, size, unsafe.Pointer(unsafe.StringData(name+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -415,7 +414,6 @@ func (g GTSharedMemoryTransportReplayer) _mapSharedMemoryFileSizeError(file int3
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("_mapSharedMemoryFile:size:error:"), file, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -439,7 +437,6 @@ func (g GTSharedMemoryTransportReplayer) _openSMRegionSizeNameError(sMRegion SmR
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_openSMRegion:size:name:error:"), sMRegion, size, unsafe.Pointer(unsafe.StringData(name+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

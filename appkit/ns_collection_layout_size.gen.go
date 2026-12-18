@@ -108,8 +108,12 @@ func NewNSCollectionLayoutSize() NSCollectionLayoutSize {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutSize instead.
-var NewCollectionLayoutSize = NewNSCollectionLayoutSize
+// Deprecated: Use [NewNSCollectionLayoutSize] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSize() NSCollectionLayoutSize {
+	return NewNSCollectionLayoutSize()
+}
 
 // Creates a size with the specified width and height dimensions.
 //
@@ -119,8 +123,12 @@ func NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension(width INSCollect
 	return NSCollectionLayoutSizeFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension instead.
-var NewCollectionLayoutSizeWithWidthDimensionHeightDimension = NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension
+// Deprecated: Use [NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSizeWithWidthDimensionHeightDimension(width INSCollectionLayoutDimension, height INSCollectionLayoutDimension) NSCollectionLayoutSize {
+	return NewNSCollectionLayoutSizeWithWidthDimensionHeightDimension(width, height)
+}
 
 // The width dimension of an item in a collection view layout.
 //

@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -173,8 +174,12 @@ func NewAVSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
 	return rv
 }
 
-// Deprecated: use NewAVSampleBufferRenderSynchronizer instead.
-var NewSampleBufferRenderSynchronizer = NewAVSampleBufferRenderSynchronizer
+// Deprecated: Use [NewAVSampleBufferRenderSynchronizer] instead.
+//
+//go:fix inline
+func NewSampleBufferRenderSynchronizer() AVSampleBufferRenderSynchronizer {
+	return NewAVSampleBufferRenderSynchronizer()
+}
 
 // Adds a renderer to the list of renderers under the synchronizer’s
 // control.
@@ -411,14 +416,17 @@ func (s AVSampleBufferRenderSynchronizer) SetDelaysRateChangeUntilHasSufficientM
 // RemoveRendererAtTime is a synchronous wrapper around [AVSampleBufferRenderSynchronizer.RemoveRendererAtTimeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSampleBufferRenderSynchronizer) RemoveRendererAtTime(ctx context.Context, renderer AVQueuedSampleBufferRendering, time coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	s.RemoveRendererAtTimeCompletionHandler(renderer, time, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	s.RemoveRendererAtTimeCompletionHandler(renderer, time, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

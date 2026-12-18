@@ -123,6 +123,10 @@ func NewDvtVMUBacktraceRecursionInfo() DvtVMUBacktraceRecursionInfo {
 
 func NewDvtVMUBacktraceRecursionInfoWithDictionary(dictionary objectivec.IObject) DvtVMUBacktraceRecursionInfo {
 	instance := getDvtVMUBacktraceRecursionInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUBacktraceRecursionInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return DvtVMUBacktraceRecursionInfoFromID(rv)
 }

@@ -145,8 +145,12 @@ func NewNSUnitWithCoder(coder INSCoder) Unit {
 	return UnitFromID(rv)
 }
 
-// Deprecated: use NewNSUnitWithCoder instead.
-var NewUnitWithCoder = NewNSUnitWithCoder
+// Deprecated: Use [NewNSUnitWithCoder] instead.
+//
+//go:fix inline
+func NewUnitWithCoder(coder INSCoder) Unit {
+	return NewNSUnitWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -163,8 +167,12 @@ func NewNSUnitWithSymbol(symbol string) Unit {
 	return UnitFromID(rv)
 }
 
-// Deprecated: use NewNSUnitWithSymbol instead.
-var NewUnitWithSymbol = NewNSUnitWithSymbol
+// Deprecated: Use [NewNSUnitWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitWithSymbol(symbol string) Unit {
+	return NewNSUnitWithSymbol(symbol)
+}
 
 // Initializes a new unit with the specified symbol.
 //

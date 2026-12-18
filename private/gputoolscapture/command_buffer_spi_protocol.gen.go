@@ -118,30 +118,6 @@ type MTLCommandBufferSPI interface {
 	// ProtectionOptions protocol.
 	ProtectionOptions() uint64
 
-	// SampledAccelerationStructureCommandEncoderCapacity protocol.
-	SampledAccelerationStructureCommandEncoderCapacity(encoder unsafe.Pointer, capacity uint64) objectivec.IObject
-
-	// SampledAccelerationStructureCommandEncoderWithDescriptorProgramInfoBufferCapacity protocol.
-	SampledAccelerationStructureCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-
-	// SampledBlitCommandEncoderCapacity protocol.
-	SampledBlitCommandEncoderCapacity(encoder unsafe.Pointer, capacity uint64) objectivec.IObject
-
-	// SampledBlitCommandEncoderWithDescriptorProgramInfoBufferCapacity protocol.
-	SampledBlitCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-
-	// SampledComputeCommandEncoderWithDescriptorProgramInfoBufferCapacity protocol.
-	SampledComputeCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-
-	// SampledComputeCommandEncoderWithDispatchTypeProgramInfoBufferCapacity protocol.
-	SampledComputeCommandEncoderWithDispatchTypeProgramInfoBufferCapacity(type_ uint64, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-
-	// SampledComputeCommandEncoderWithProgramInfoBufferCapacity protocol.
-	SampledComputeCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-
-	// SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity protocol.
-	SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-
 	// SetLogs protocol.
 	SetLogs(logs objectivec.IObject)
 
@@ -171,6 +147,12 @@ type MTLCommandBufferSPI interface {
 
 	// SharedIndirectionTable protocol.
 	SharedIndirectionTable() bool
+
+	// UseInternalResidencySet protocol.
+	UseInternalResidencySet(set objectivec.IObject)
+
+	// UseInternalResidencySetsCount protocol.
+	UseInternalResidencySetsCount(sets []objectivec.IObject, count uint64)
 
 	// UserDictionary protocol.
 	UserDictionary() objectivec.IObject
@@ -319,38 +301,6 @@ func (o MTLCommandBufferSPIObject) ProtectionOptions() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("protectionOptions"))
 	return rv
 }
-func (o MTLCommandBufferSPIObject) SampledAccelerationStructureCommandEncoderCapacity(encoder unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledAccelerationStructureCommandEncoder:capacity:"), encoder, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLCommandBufferSPIObject) SampledAccelerationStructureCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledAccelerationStructureCommandEncoderWithDescriptor:programInfoBuffer:capacity:"), descriptor, buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLCommandBufferSPIObject) SampledBlitCommandEncoderCapacity(encoder unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledBlitCommandEncoder:capacity:"), encoder, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLCommandBufferSPIObject) SampledBlitCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledBlitCommandEncoderWithDescriptor:programInfoBuffer:capacity:"), descriptor, buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLCommandBufferSPIObject) SampledComputeCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledComputeCommandEncoderWithDescriptor:programInfoBuffer:capacity:"), descriptor, buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLCommandBufferSPIObject) SampledComputeCommandEncoderWithDispatchTypeProgramInfoBufferCapacity(type_ uint64, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledComputeCommandEncoderWithDispatchType:programInfoBuffer:capacity:"), type_, buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLCommandBufferSPIObject) SampledComputeCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledComputeCommandEncoderWithProgramInfoBuffer:capacity:"), buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (o MTLCommandBufferSPIObject) SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledRenderCommandEncoderWithDescriptor:programInfoBuffer:capacity:"), descriptor, buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
 func (o MTLCommandBufferSPIObject) SetLogs(logs objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setLogs:"), logs)
 }
@@ -381,6 +331,12 @@ func (o MTLCommandBufferSPIObject) SetSharedIndirectionTable(table bool) {
 func (o MTLCommandBufferSPIObject) SharedIndirectionTable() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("sharedIndirectionTable"))
 	return rv
+}
+func (o MTLCommandBufferSPIObject) UseInternalResidencySet(set objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("useInternalResidencySet:"), set)
+}
+func (o MTLCommandBufferSPIObject) UseInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("useInternalResidencySets:count:"), objc.CArray(sets), count)
 }
 func (o MTLCommandBufferSPIObject) UserDictionary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("userDictionary"))

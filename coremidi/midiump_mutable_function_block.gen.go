@@ -131,7 +131,6 @@ func (m MIDIUMPMutableFunctionBlock) ReconfigureWithFirstGroupDirectionMIDI1Info
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("reconfigureWithFirstGroup:direction:MIDI1Info:UIHint:error:"), firstGroup, direction, MIDI1Info, UIHint, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -146,7 +145,6 @@ func (m MIDIUMPMutableFunctionBlock) SetEnabledError(isEnabled bool) (bool, erro
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setEnabled:error:"), isEnabled, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -161,7 +159,6 @@ func (m MIDIUMPMutableFunctionBlock) SetNameError(name string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setName:error:"), objc.String(name), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

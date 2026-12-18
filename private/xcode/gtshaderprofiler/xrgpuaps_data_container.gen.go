@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -169,18 +170,30 @@ func NewXRGPUAPSDataContainer() XRGPUAPSDataContainer {
 
 func NewXRGPUAPSDataContainerWithCoder(coder objectivec.IObject) XRGPUAPSDataContainer {
 	instance := getXRGPUAPSDataContainerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRGPUAPSDataContainer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return XRGPUAPSDataContainerFromID(rv)
 }
 
 func NewXRGPUAPSDataContainerWithConfigBaseFolder(config objectivec.IObject, folder objectivec.IObject) XRGPUAPSDataContainer {
 	instance := getXRGPUAPSDataContainerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:baseFolder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRGPUAPSDataContainer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:baseFolder:"), config, folder)
 	return XRGPUAPSDataContainerFromID(rv)
 }
 
 func NewXRGPUAPSDataContainerWithConfigBaseFolderVariant(config objectivec.IObject, folder objectivec.IObject, variant uint64) XRGPUAPSDataContainer {
 	instance := getXRGPUAPSDataContainerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:baseFolder:variant:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRGPUAPSDataContainer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:baseFolder:variant:"), config, folder, variant)
 	return XRGPUAPSDataContainerFromID(rv)
 }
@@ -208,11 +221,13 @@ func (x XRGPUAPSDataContainer) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](x.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (x XRGPUAPSDataContainer) EnumerateRDEData(rDEData VoidHandler) {
-	_block0, _ := NewVoidBlock(rDEData)
+	_block0, _cleanup0 := NewVoidBlock(rDEData)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enumerateRDEData:"), _block0)
 }
 func (x XRGPUAPSDataContainer) EnumerateUSCData(uSCData VoidHandler) {
-	_block0, _ := NewVoidBlock(uSCData)
+	_block0, _cleanup0 := NewVoidBlock(uSCData)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enumerateUSCData:"), _block0)
 }
 func (x XRGPUAPSDataContainer) GetData(data objectivec.IObject) objectivec.IObject {
@@ -266,7 +281,6 @@ func (_XRGPUAPSDataContainerClass XRGPUAPSDataContainerClass) FromDataError(data
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_XRGPUAPSDataContainerClass.class), objc.Sel("fromData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -305,29 +319,21 @@ func (x XRGPUAPSDataContainer) ShaderMapDataVariant() uint64 {
 // EnumerateRDEDataSync is a synchronous wrapper around [XRGPUAPSDataContainer.EnumerateRDEData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (x XRGPUAPSDataContainer) EnumerateRDEDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	x.EnumerateRDEData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateUSCDataSync is a synchronous wrapper around [XRGPUAPSDataContainer.EnumerateUSCData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (x XRGPUAPSDataContainer) EnumerateUSCDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	x.EnumerateUSCData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

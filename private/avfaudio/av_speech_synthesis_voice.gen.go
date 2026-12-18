@@ -8,6 +8,7 @@ import (
 
 	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -453,31 +454,41 @@ func (a AVSpeechSynthesisVoice) SetSynthesisProviderVoice(value publicapi.IAVSpe
 // _speechVoicesIncludingSiriAndSuperCompactSync is a synchronous wrapper around [AVSpeechSynthesisVoice._speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVSpeechSynthesisVoiceClass) _speechVoicesIncludingSiriAndSuperCompactSync(ctx context.Context) error {
-	done := make(chan error, 1)
-	ac._speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	ac._speechVoicesIncludingSiriAndSuperCompactWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _speechVoicesIncludingSiriSync is a synchronous wrapper around [AVSpeechSynthesisVoice._speechVoicesIncludingSiriWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVSpeechSynthesisVoiceClass) _speechVoicesIncludingSiriSync(ctx context.Context) error {
-	done := make(chan error, 1)
-	ac._speechVoicesIncludingSiriWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	ac._speechVoicesIncludingSiriWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -485,16 +496,21 @@ func (ac AVSpeechSynthesisVoiceClass) _speechVoicesIncludingSiriSync(ctx context
 // SpeechVoicesIncludingSuperCompactSync is a synchronous wrapper around [AVSpeechSynthesisVoice.SpeechVoicesIncludingSuperCompactWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVSpeechSynthesisVoiceClass) SpeechVoicesIncludingSuperCompactSync(ctx context.Context) error {
-	done := make(chan error, 1)
-	ac.SpeechVoicesIncludingSuperCompactWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	ac.SpeechVoicesIncludingSuperCompactWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -502,14 +518,19 @@ func (ac AVSpeechSynthesisVoiceClass) SpeechVoicesIncludingSuperCompactSync(ctx 
 // SpeechVoices is a synchronous wrapper around [AVSpeechSynthesisVoice.SpeechVoicesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVSpeechSynthesisVoiceClass) SpeechVoices(ctx context.Context) error {
-	done := make(chan error, 1)
-	ac.SpeechVoicesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	ac.SpeechVoicesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

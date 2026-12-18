@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -248,7 +249,8 @@ func (v VMUGraphStackLogReader) CopyOriginalUniquingTable(table objectivec.IObje
 	return rv
 }
 func (v VMUGraphStackLogReader) EnumerateUniquingTable(table VoidHandler) {
-	_block0, _ := NewVoidBlock(table)
+	_block0, _cleanup0 := NewVoidBlock(table)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateUniquingTable:"), _block0)
 }
 func (v VMUGraphStackLogReader) PopulateBacktraceUniquingTableWithCoreZonesZonesCount(core objectivec.IObject, zones *VMUZoneNode, count uint32) bool {
@@ -267,7 +269,8 @@ func (v VMUGraphStackLogReader) StackIDForNode(node uint32) uint64 {
 	return rv
 }
 func (v VMUGraphStackLogReader) StreamFullStackLogsToBlock(block VoidHandler) int32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[int32](v.ID, objc.Sel("streamFullStackLogsToBlock:"), _block0)
 	return rv
 }
@@ -322,29 +325,21 @@ func (v VMUGraphStackLogReader) NodesInUniquingTable() uint64 {
 // EnumerateUniquingTableSync is a synchronous wrapper around [VMUGraphStackLogReader.EnumerateUniquingTable].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUGraphStackLogReader) EnumerateUniquingTableSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateUniquingTable(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // StreamFullStackLogsToBlockSync is a synchronous wrapper around [VMUGraphStackLogReader.StreamFullStackLogsToBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUGraphStackLogReader) StreamFullStackLogsToBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.StreamFullStackLogsToBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

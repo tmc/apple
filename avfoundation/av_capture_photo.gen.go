@@ -179,8 +179,12 @@ func NewAVCapturePhoto() AVCapturePhoto {
 	return rv
 }
 
-// Deprecated: use NewAVCapturePhoto instead.
-var NewCapturePhoto = NewAVCapturePhoto
+// Deprecated: Use [NewAVCapturePhoto] instead.
+//
+//go:fix inline
+func NewCapturePhoto() AVCapturePhoto {
+	return NewAVCapturePhoto()
+}
 
 // Generates and returns a flat data representation of the photo and its
 // attachments.

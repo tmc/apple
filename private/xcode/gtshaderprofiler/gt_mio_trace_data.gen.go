@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -100,6 +101,7 @@ func (gc GTMioTraceDataClass) Alloc() GTMioTraceData {
 //   - [GTMioTraceData.GpuInfo]
 //   - [GTMioTraceData.GpuTime]
 //   - [GTMioTraceData.HandleBatchIdFilteredData]
+//   - [GTMioTraceData.HandlePerDrawRawCounterData]
 //   - [GTMioTraceData.HasSeparateCostsTimeline]
 //   - [GTMioTraceData.InstructionCountForScopeScopeIdentifierDataMaster]
 //   - [GTMioTraceData.IsMio]
@@ -110,6 +112,7 @@ func (gc GTMioTraceDataClass) Alloc() GTMioTraceData {
 //   - [GTMioTraceData.LoadCostTimeline]
 //   - [GTMioTraceData.LoadTimeline]
 //   - [GTMioTraceData.LoadingCostTimeline]
+//   - [GTMioTraceData.LoadingProgress]
 //   - [GTMioTraceData.MGPUs]
 //   - [GTMioTraceData.MetalFXCallDuration]
 //   - [GTMioTraceData.NonOverlappingCounters]
@@ -206,6 +209,7 @@ var _ IGTMioTraceData = GTMioTraceData{}
 //   - [IGTMioTraceData.GpuInfo]
 //   - [IGTMioTraceData.GpuTime]
 //   - [IGTMioTraceData.HandleBatchIdFilteredData]
+//   - [IGTMioTraceData.HandlePerDrawRawCounterData]
 //   - [IGTMioTraceData.HasSeparateCostsTimeline]
 //   - [IGTMioTraceData.InstructionCountForScopeScopeIdentifierDataMaster]
 //   - [IGTMioTraceData.IsMio]
@@ -216,6 +220,7 @@ var _ IGTMioTraceData = GTMioTraceData{}
 //   - [IGTMioTraceData.LoadCostTimeline]
 //   - [IGTMioTraceData.LoadTimeline]
 //   - [IGTMioTraceData.LoadingCostTimeline]
+//   - [IGTMioTraceData.LoadingProgress]
 //   - [IGTMioTraceData.MGPUs]
 //   - [IGTMioTraceData.MetalFXCallDuration]
 //   - [IGTMioTraceData.NonOverlappingCounters]
@@ -301,6 +306,7 @@ type IGTMioTraceData interface {
 	GpuInfo() IGTMioGPUInfo
 	GpuTime() uint64
 	HandleBatchIdFilteredData(data objectivec.IObject)
+	HandlePerDrawRawCounterData(data objectivec.IObject)
 	HasSeparateCostsTimeline() bool
 	InstructionCountForScopeScopeIdentifierDataMaster(scope uint16, identifier uint64, master uint16) uint64
 	IsMio() bool
@@ -311,6 +317,7 @@ type IGTMioTraceData interface {
 	LoadCostTimeline()
 	LoadTimeline()
 	LoadingCostTimeline() bool
+	LoadingProgress() float64
 	MGPUs() objectivec.IObject
 	MetalFXCallDuration(duration uint64) uint64
 	NonOverlappingCounters() IGTMioNonOverlappingCounters
@@ -363,9 +370,12 @@ func NewGTMioTraceData() GTMioTraceData {
 func NewGTMioTraceDataWithArchivedDataError(data objectivec.IObject) (GTMioTraceData, error) {
 	var errorPtr objc.ID
 	instance := getGTMioTraceDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArchivedData:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceData{}, &objc.UnrecognizedSelectorError{Selector: "initWithArchivedData:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchivedData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return GTMioTraceData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -376,12 +386,20 @@ func NewGTMioTraceDataWithArchivedDataError(data objectivec.IObject) (GTMioTrace
 
 func NewGTMioTraceDataWithCoder(coder objectivec.IObject) GTMioTraceData {
 	instance := getGTMioTraceDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTMioTraceDataFromID(rv)
 }
 
 func NewGTMioTraceDataWithStreamDataLlvmHelperPathOptions(data objectivec.IObject, path objectivec.IObject, options GTMioTraceDataBuilderOptions) GTMioTraceData {
 	instance := getGTMioTraceDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamData:llvmHelperPath:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamData:llvmHelperPath:options:"), data, path, options)
 	return GTMioTraceDataFromID(rv)
 }
@@ -390,7 +408,6 @@ func (g GTMioTraceData) _storeError(_store bool) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("_store:error:"), _store, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -414,7 +431,6 @@ func (g GTMioTraceData) ArchiveToFileCompressDataError(file objectivec.IObject, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("archiveToFile:compressData:error:"), file, data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -427,7 +443,6 @@ func (g GTMioTraceData) ArchivedDataError(data bool) (objectivec.IObject, error)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("archivedData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -522,59 +537,73 @@ func (g GTMioTraceData) Encoders() *GTMioEncoderMetadata {
 	return (*GTMioEncoderMetadata)(rv)
 }
 func (g GTMioTraceData) EnumerateBinariesForDrawEnumerator(draw uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForDraw:enumerator:"), draw, _block1)
 }
 func (g GTMioTraceData) EnumerateBinariesForEncoderEnumerator(encoder uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForEncoder:enumerator:"), encoder, _block1)
 }
 func (g GTMioTraceData) EnumerateBinariesForForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceData) EnumerateBinariesForPipelineStateEnumerator(state uint64, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinariesForPipelineState:enumerator:"), state, _block1)
 }
 func (g GTMioTraceData) EnumerateBinaryRangesForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForClique:uscData:enumerator:"), clique, data, _block2)
 }
 func (g GTMioTraceData) EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateBinaryRangesForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceData) EnumerateDrawsForEncoderEnumerator(encoder uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsForEncoder:enumerator:"), encoder, _block1)
 }
 func (g GTMioTraceData) EnumerateDrawsForPipelineStateEnumerator(state uint64, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateDrawsForPipelineState:enumerator:"), state, _block1)
 }
 func (g GTMioTraceData) EnumerateEncoders(encoders VoidHandler) {
-	_block0, _ := NewVoidBlock(encoders)
+	_block0, _cleanup0 := NewVoidBlock(encoders)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateEncoders:"), _block0)
 }
 func (g GTMioTraceData) EnumerateInstructionsForCliqueUscDataEnumerator(clique *GTMioUSCCliqueMetadata, data objectivec.IObject, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForClique:uscData:enumerator:"), clique, data, _block2)
 }
 func (g GTMioTraceData) EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator(index uint32, index2 uint32, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionsForCliqueAtIndex:uscIndex:enumerator:"), index, index2, _block2)
 }
 func (g GTMioTraceData) EnumerateKickAtFunctionIndexEnumerator(index uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, _block1)
 }
 func (g GTMioTraceData) EnumeratePipelineStates(states VoidHandler) {
-	_block0, _ := NewVoidBlock(states)
+	_block0, _cleanup0 := NewVoidBlock(states)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumeratePipelineStates:"), _block0)
 }
 func (g GTMioTraceData) EnumerateUniqueTracesForBinaryEnumerator(binary uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateUniqueTracesForBinary:enumerator:"), binary, _block1)
 }
 func (g GTMioTraceData) ExecutionHistoryForCliqueUscIndexDelegate(clique uint32, index uint32, delegate objectivec.IObject) {
@@ -600,6 +629,9 @@ func (g GTMioTraceData) GpuCost() *GTMioCostInfo {
 }
 func (g GTMioTraceData) HandleBatchIdFilteredData(data objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handleBatchIdFilteredData:"), data)
+}
+func (g GTMioTraceData) HandlePerDrawRawCounterData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("handlePerDrawRawCounterData:"), data)
 }
 func (g GTMioTraceData) InstructionCountForScopeScopeIdentifierDataMaster(scope uint16, identifier uint64, master uint16) uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("instructionCountForScope:scopeIdentifier:dataMaster:"), scope, identifier, master)
@@ -648,7 +680,8 @@ func (g GTMioTraceData) PipelineStateCount() uint64 {
 	return rv
 }
 func (g GTMioTraceData) RequestCostTimeline(timeline VoidHandler) objectivec.IObject {
-	_block0, _ := NewVoidBlock(timeline)
+	_block0, _cleanup0 := NewVoidBlock(timeline)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("requestCostTimeline:"), _block0)
 	return objectivec.Object{ID: rv}
 }
@@ -696,7 +729,6 @@ func (g GTMioTraceData) InitWithArchivedDataError(data objectivec.IObject) (GTMi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("initWithArchivedData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return GTMioTraceData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return GTMioTraceDataFromID(rv), nil
@@ -714,7 +746,8 @@ func (g GTMioTraceData) InitWithStreamDataLlvmHelperPathOptions(data objectivec.
 var _gtmiotracedata_initwithtracedatabase_deallocator_p1_key byte
 
 func (g GTMioTraceData) InitWithTraceDatabaseDeallocator(database uint64, deallocator VoidHandler) GTMioTraceData {
-	_block1, _ := NewVoidBlock(deallocator)
+	_block1, _cleanup1 := NewVoidBlock(deallocator)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[GTMioTraceData](g.ID, objc.Sel("initWithTraceDatabase:deallocator:"), database, _block1)
 	return rv
 }
@@ -727,7 +760,6 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromCompressedDataOrigi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromCompressedData:originalSize:compressionAlgorithm:error:"), data, size, algorithm, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -737,7 +769,6 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromDataError(data obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -747,7 +778,6 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) TraceDataFromURLError(url founda
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("traceDataFromURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -757,7 +787,6 @@ func (_GTMioTraceDataClass GTMioTraceDataClass) UnarchiverFromDataError(data obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTMioTraceDataClass.class), objc.Sel("unarchiverFromData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -796,6 +825,10 @@ func (g GTMioTraceData) LoadingCostTimeline() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("loadingCostTimeline"))
 	return rv
 }
+func (g GTMioTraceData) LoadingProgress() float64 {
+	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("loadingProgress"))
+	return rv
+}
 func (g GTMioTraceData) NonOverlappingCounters() IGTMioNonOverlappingCounters {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("nonOverlappingCounters"))
 	return GTMioNonOverlappingCountersFromID(objc.ID(rv))
@@ -832,239 +865,164 @@ func (g GTMioTraceData) Version() uint32 {
 // EnumerateBinariesForDrawEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateBinariesForDrawEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateBinariesForDrawEnumeratorSync(ctx context.Context, draw uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForDrawEnumerator(draw, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinariesForEncoderEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateBinariesForEncoderEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateBinariesForEncoderEnumeratorSync(ctx context.Context, encoder uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForEncoderEnumerator(encoder, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinariesForForCliqueAtIndexUscIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateBinariesForForCliqueAtIndexUscIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateBinariesForForCliqueAtIndexUscIndexEnumeratorSync(ctx context.Context, index uint32, index2 uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForForCliqueAtIndexUscIndexEnumerator(index, index2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinariesForPipelineStateEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateBinariesForPipelineStateEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateBinariesForPipelineStateEnumeratorSync(ctx context.Context, state uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinariesForPipelineStateEnumerator(state, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinaryRangesForCliqueUscDataEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateBinaryRangesForCliqueUscDataEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateBinaryRangesForCliqueUscDataEnumeratorSync(ctx context.Context, clique *GTMioUSCCliqueMetadata, data objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinaryRangesForCliqueUscDataEnumerator(clique, data, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumeratorSync(ctx context.Context, index uint32, index2 uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateBinaryRangesForCliqueAtIndexUscIndexEnumerator(index, index2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDrawsForEncoderEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateDrawsForEncoderEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateDrawsForEncoderEnumeratorSync(ctx context.Context, encoder uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateDrawsForEncoderEnumerator(encoder, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDrawsForPipelineStateEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateDrawsForPipelineStateEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateDrawsForPipelineStateEnumeratorSync(ctx context.Context, state uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateDrawsForPipelineStateEnumerator(state, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEncodersSync is a synchronous wrapper around [GTMioTraceData.EnumerateEncoders].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateEncodersSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateEncoders(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateInstructionsForCliqueUscDataEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateInstructionsForCliqueUscDataEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateInstructionsForCliqueUscDataEnumeratorSync(ctx context.Context, clique *GTMioUSCCliqueMetadata, data objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateInstructionsForCliqueUscDataEnumerator(clique, data, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateInstructionsForCliqueAtIndexUscIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateInstructionsForCliqueAtIndexUscIndexEnumeratorSync(ctx context.Context, index uint32, index2 uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator(index, index2, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateKickAtFunctionIndexEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateKickAtFunctionIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateKickAtFunctionIndexEnumeratorSync(ctx context.Context, index uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKickAtFunctionIndexEnumerator(index, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumeratePipelineStatesSync is a synchronous wrapper around [GTMioTraceData.EnumeratePipelineStates].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumeratePipelineStatesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumeratePipelineStates(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateUniqueTracesForBinaryEnumeratorSync is a synchronous wrapper around [GTMioTraceData.EnumerateUniqueTracesForBinaryEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) EnumerateUniqueTracesForBinaryEnumeratorSync(ctx context.Context, binary uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateUniqueTracesForBinaryEnumerator(binary, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RequestCostTimelineSync is a synchronous wrapper around [GTMioTraceData.RequestCostTimeline].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioTraceData) RequestCostTimelineSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.RequestCostTimeline(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithTraceDatabaseDeallocatorSync is a synchronous wrapper around [GTMioTraceData.InitWithTraceDatabaseDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (g GTMioTraceData) InitWithTraceDatabaseDeallocatorSync(ctx context.Context, database uint64) error {
-	done := make(chan struct{}, 1)
-	g.InitWithTraceDatabaseDeallocator(database, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

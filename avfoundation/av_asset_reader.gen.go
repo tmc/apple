@@ -175,8 +175,12 @@ func NewAVAssetReader() AVAssetReader {
 	return rv
 }
 
-// Deprecated: use NewAVAssetReader instead.
-var NewAssetReader = NewAVAssetReader
+// Deprecated: Use [NewAVAssetReader] instead.
+//
+//go:fix inline
+func NewAssetReader() AVAssetReader {
+	return NewAVAssetReader()
+}
 
 // Creates an object to read media data from an asset.
 //
@@ -188,7 +192,6 @@ func NewAVAssetReaderWithAssetError(asset IAVAsset) (AVAssetReader, error) {
 	instance := getAVAssetReaderClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithAsset:error:"), asset, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAssetReader{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -197,8 +200,12 @@ func NewAVAssetReaderWithAssetError(asset IAVAsset) (AVAssetReader, error) {
 	return AVAssetReaderFromID(rv), nil
 }
 
-// Deprecated: use NewAVAssetReaderWithAssetError instead.
-var NewAssetReaderWithAssetError = NewAVAssetReaderWithAssetError
+// Deprecated: Use [NewAVAssetReaderWithAssetError] instead.
+//
+//go:fix inline
+func NewAssetReaderWithAssetError(asset IAVAsset) (AVAssetReader, error) {
+	return NewAVAssetReaderWithAssetError(asset)
+}
 
 // Creates an object to read media data from an asset.
 //
@@ -209,7 +216,6 @@ func (a AVAssetReader) InitWithAssetError(asset IAVAsset) (AVAssetReader, error)
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithAsset:error:"), asset, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAssetReader{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAssetReaderFromID(rv), nil
@@ -264,7 +270,6 @@ func (_AVAssetReaderClass AVAssetReaderClass) AssetReaderWithAssetError(asset IA
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_AVAssetReaderClass.class), objc.Sel("assetReaderWithAsset:error:"), asset, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAssetReader{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAssetReaderFromID(rv), nil
@@ -311,13 +316,15 @@ func (a AVAssetReader) SetTimeRange(value coremedia.CMTimeRange) {
 //
 // # Discussion
 //
-// Check the value of this property when the
-// [AVAssetReaderOutput.CopyNextSampleBuffer] method on [AVAssetReaderOutput]
-// returns `nil` to determine why the output can’t read more data.
+// Check the value of this property when the [copyNextSampleBuffer()] method
+// on [AVAssetReaderOutput] returns `nil` to determine why the output can’t
+// read more data.
 //
 // This property is thread safe.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetReader/status-swift.property
+//
+// [copyNextSampleBuffer()]: https://developer.apple.com/documentation/AVFoundation/AVAssetReaderOutput/copyNextSampleBuffer()
 func (a AVAssetReader) Status() AVAssetReaderStatus {
 	rv := objc.Send[AVAssetReaderStatus](a.ID, objc.Sel("status"))
 	return AVAssetReaderStatus(rv)

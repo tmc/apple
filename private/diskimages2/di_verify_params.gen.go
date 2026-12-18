@@ -120,7 +120,6 @@ func NewDIVerifyParamsWithURLError(url foundation.NSURL) (DIVerifyParams, error)
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIVerifyParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -138,7 +137,6 @@ func NewDIVerifyParamsWithURLShadowURLsError(url foundation.NSURL, uRLs objectiv
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:shadowURLs:error:"), url, uRLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIVerifyParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -151,7 +149,6 @@ func (d DIVerifyParams) VerifyWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("verifyWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -164,7 +161,6 @@ func (d DIVerifyParams) InitWithURLShadowURLsError(url foundation.NSURL, uRLs ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:shadowURLs:error:"), url, uRLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIVerifyParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIVerifyParamsFromID(rv), nil

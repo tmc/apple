@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -55,6 +56,7 @@ func (vc VMUClassInfoClass) Alloc() VMUClassInfo {
 //   - [VMUClassInfo._copyWithInstanceSizeSuperclassOffsetAsVariantMutable]
 //   - [VMUClassInfo._demangleClassName]
 //   - [VMUClassInfo._determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc]
+//   - [VMUClassInfo._determineIfCollectionClassStorage]
 //   - [VMUClassInfo._freeLocalIvarList]
 //   - [VMUClassInfo._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock]
 //   - [VMUClassInfo._initWithClassTypeRealizedOnlyInfoMapObjectIdentifier]
@@ -113,6 +115,7 @@ func (vc VMUClassInfoClass) Alloc() VMUClassInfo {
 //   - [VMUClassInfo.IsRealized]
 //   - [VMUClassInfo.IsRootClass]
 //   - [VMUClassInfo.IsStorageForSpecificOwnerClassInfo]
+//   - [VMUClassInfo.IsStorageForSwiftOrCPlusPlusCollectionClassInfo]
 //   - [VMUClassInfo.IvarCount]
 //   - [VMUClassInfo.IvarGapForClassHierarchy]
 //   - [VMUClassInfo.PointerSize]
@@ -156,6 +159,7 @@ var _ IVMUClassInfo = VMUClassInfo{}
 //   - [IVMUClassInfo._copyWithInstanceSizeSuperclassOffsetAsVariantMutable]
 //   - [IVMUClassInfo._demangleClassName]
 //   - [IVMUClassInfo._determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc]
+//   - [IVMUClassInfo._determineIfCollectionClassStorage]
 //   - [IVMUClassInfo._freeLocalIvarList]
 //   - [IVMUClassInfo._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock]
 //   - [IVMUClassInfo._initWithClassTypeRealizedOnlyInfoMapObjectIdentifier]
@@ -214,6 +218,7 @@ var _ IVMUClassInfo = VMUClassInfo{}
 //   - [IVMUClassInfo.IsRealized]
 //   - [IVMUClassInfo.IsRootClass]
 //   - [IVMUClassInfo.IsStorageForSpecificOwnerClassInfo]
+//   - [IVMUClassInfo.IsStorageForSwiftOrCPlusPlusCollectionClassInfo]
 //   - [IVMUClassInfo.IvarCount]
 //   - [IVMUClassInfo.IvarGapForClassHierarchy]
 //   - [IVMUClassInfo.PointerSize]
@@ -246,6 +251,7 @@ type IVMUClassInfo interface {
 	_copyWithInstanceSizeSuperclassOffsetAsVariantMutable(size uint32, offset uint32, variant bool, mutable bool) objectivec.IObject
 	_demangleClassName()
 	_determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc(identifier objectivec.IObject, loc uint64)
+	_determineIfCollectionClassStorage()
 	_freeLocalIvarList()
 	_identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock(isa uint64, metaclass bool, scanner objectivec.IObject, block VoidHandler)
 	_initWithClassTypeRealizedOnlyInfoMapObjectIdentifier(class uint64, type_ uint32, only bool, map_ objectivec.IObject, identifier objectivec.IObject) objectivec.IObject
@@ -304,6 +310,7 @@ type IVMUClassInfo interface {
 	IsRealized() bool
 	IsRootClass() bool
 	IsStorageForSpecificOwnerClassInfo() bool
+	IsStorageForSwiftOrCPlusPlusCollectionClassInfo() bool
 	IvarCount() uint32
 	IvarGapForClassHierarchy() uint32
 	PointerSize() uint32
@@ -413,7 +420,6 @@ func NewVMUClassInfoWithSerializerClassMapVersionError(serializer objectivec.IOb
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUClassInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -423,8 +429,10 @@ func NewVMUClassInfoWithSerializerClassMapVersionError(serializer objectivec.IOb
 }
 
 func (v VMUClassInfo) _addComplexActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
-	_block0, _ := NewVoidBlock(action)
-	_block1, _ := NewVoidBlock(evaluator)
+	_block0, _cleanup0 := NewVoidBlock(action)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(evaluator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_addComplexAction:withEvaluator:"), _block0, _block1)
 }
 
@@ -461,8 +469,10 @@ func (v VMUClassInfo) CanAddFields() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_addFields:"))
 }
 func (v VMUClassInfo) _addVariantActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
-	_block0, _ := NewVoidBlock(action)
-	_block1, _ := NewVoidBlock(evaluator)
+	_block0, _cleanup0 := NewVoidBlock(action)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(evaluator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_addVariantAction:withEvaluator:"), _block0, _block1)
 }
 
@@ -570,6 +580,24 @@ func (v VMUClassInfo) DetermineBinaryPathUsingObjectIdentifierRemoteClassNameLoc
 func (v VMUClassInfo) CanDetermineBinaryPathUsingObjectIdentifierRemoteClassNameLoc() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_determineBinaryPathUsingObjectIdentifier:remoteClassNameLoc:"))
 }
+func (v VMUClassInfo) _determineIfCollectionClassStorage() {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_determineIfCollectionClassStorage"))
+}
+
+// DetermineIfCollectionClassStorage is an exported wrapper for the private method _determineIfCollectionClassStorage.
+func (v VMUClassInfo) DetermineIfCollectionClassStorage() error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_determineIfCollectionClassStorage")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_determineIfCollectionClassStorage"}
+		return err
+	}
+	v._determineIfCollectionClassStorage()
+	return nil
+}
+
+// CanDetermineIfCollectionClassStorage reports whether the receiver responds to the private selector _determineIfCollectionClassStorage.
+func (v VMUClassInfo) CanDetermineIfCollectionClassStorage() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_determineIfCollectionClassStorage"))
+}
 func (v VMUClassInfo) _freeLocalIvarList() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_freeLocalIvarList"))
 }
@@ -589,7 +617,8 @@ func (v VMUClassInfo) CanFreeLocalIvarList() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_freeLocalIvarList"))
 }
 func (v VMUClassInfo) _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock(isa uint64, metaclass bool, scanner objectivec.IObject, block VoidHandler) {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_identifyObjCClassStructureBlocksForIsa:isMetaclass:withScanner:addressIdentifierBlock:"), isa, metaclass, scanner, _block3)
 }
 
@@ -644,7 +673,8 @@ func (v VMUClassInfo) CanIvarGapForClass() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_ivarGapForClass"))
 }
 func (v VMUClassInfo) _logDescriptionWithSuperclassesIndentationToLogger(superclasses bool, indentation int32, logger VoidHandler) {
-	_block2, _ := NewVoidBlock(logger)
+	_block2, _cleanup2 := NewVoidBlock(logger)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_logDescriptionWithSuperclasses:indentation:toLogger:"), superclasses, indentation, _block2)
 }
 
@@ -876,23 +906,28 @@ func (v VMUClassInfo) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (v VMUClassInfo) EnumerateAllFieldsWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateAllFieldsWithBlock:"), _block0)
 }
 func (v VMUClassInfo) EnumerateClassHierarchyWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateClassHierarchyWithBlock:"), _block0)
 }
 func (v VMUClassInfo) EnumerateScanningLocationsForSizeWithBlock(size uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateScanningLocationsForSize:withBlock:"), size, _block1)
 }
 func (v VMUClassInfo) EnumerateSublayoutsForSizeWithBlock(size uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateSublayoutsForSize:withBlock:"), size, _block1)
 }
 func (v VMUClassInfo) EnumerateTypeFieldsWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateTypeFieldsWithBlock:"), _block0)
 }
 func (v VMUClassInfo) FieldAtOrBeforeOffset(offset uint32) objectivec.IObject {
@@ -904,7 +939,8 @@ func (v VMUClassInfo) FirstFieldWithName(name objectivec.IObject) objectivec.IOb
 	return objectivec.Object{ID: rv}
 }
 func (v VMUClassInfo) IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlock(scanner objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("identifyObjCClassStructureBlocksWithScanner:addressIdentifierBlock:"), scanner, _block1)
 }
 func (v VMUClassInfo) InstanceSpecificInfoForObjectOfSizeWithScannerMemoryCache(object uint64, size uint32, scanner objectivec.IObject, cache objectivec.IObject) objectivec.IObject {
@@ -958,7 +994,6 @@ func (v VMUClassInfo) InitWithSerializerClassMapVersionError(serializer objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUClassInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VMUClassInfoFromID(rv), nil
@@ -1083,6 +1118,10 @@ func (v VMUClassInfo) IsStorageForSpecificOwnerClassInfo() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isStorageForSpecificOwnerClassInfo"))
 	return rv
 }
+func (v VMUClassInfo) IsStorageForSwiftOrCPlusPlusCollectionClassInfo() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isStorageForSwiftOrCPlusPlusCollectionClassInfo"))
+	return rv
+}
 func (v VMUClassInfo) IvarCount() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("ivarCount"))
 	return rv
@@ -1123,149 +1162,109 @@ func (v VMUClassInfo) UsesSwiftRefcounting() bool {
 // _addComplexActionWithEvaluatorSync is a synchronous wrapper around [VMUClassInfo._addComplexActionWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) _addComplexActionWithEvaluatorSync(ctx context.Context, action VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._addComplexActionWithEvaluator(action, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _addVariantActionWithEvaluatorSync is a synchronous wrapper around [VMUClassInfo._addVariantActionWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) _addVariantActionWithEvaluatorSync(ctx context.Context, action VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._addVariantActionWithEvaluator(action, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlockSync is a synchronous wrapper around [VMUClassInfo._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlockSync(ctx context.Context, isa uint64, metaclass bool, scanner objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock(isa, metaclass, scanner, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _logDescriptionWithSuperclassesIndentationToLoggerSync is a synchronous wrapper around [VMUClassInfo._logDescriptionWithSuperclassesIndentationToLogger].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) _logDescriptionWithSuperclassesIndentationToLoggerSync(ctx context.Context, superclasses bool, indentation int32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v._logDescriptionWithSuperclassesIndentationToLogger(superclasses, indentation, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateAllFieldsWithBlockSync is a synchronous wrapper around [VMUClassInfo.EnumerateAllFieldsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) EnumerateAllFieldsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateAllFieldsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateClassHierarchyWithBlockSync is a synchronous wrapper around [VMUClassInfo.EnumerateClassHierarchyWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) EnumerateClassHierarchyWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateClassHierarchyWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateScanningLocationsForSizeWithBlockSync is a synchronous wrapper around [VMUClassInfo.EnumerateScanningLocationsForSizeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) EnumerateScanningLocationsForSizeWithBlockSync(ctx context.Context, size uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateScanningLocationsForSizeWithBlock(size, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateSublayoutsForSizeWithBlockSync is a synchronous wrapper around [VMUClassInfo.EnumerateSublayoutsForSizeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) EnumerateSublayoutsForSizeWithBlockSync(ctx context.Context, size uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateSublayoutsForSizeWithBlock(size, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateTypeFieldsWithBlockSync is a synchronous wrapper around [VMUClassInfo.EnumerateTypeFieldsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) EnumerateTypeFieldsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateTypeFieldsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlockSync is a synchronous wrapper around [VMUClassInfo.IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUClassInfo) IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlockSync(ctx context.Context, scanner objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlock(scanner, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

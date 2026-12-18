@@ -181,8 +181,12 @@ func NewNSCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource 
 	return rv
 }
 
-// Deprecated: use NewNSCollectionViewDiffableDataSource instead.
-var NewCollectionViewDiffableDataSource = NewNSCollectionViewDiffableDataSource
+// Deprecated: Use [NewNSCollectionViewDiffableDataSource] instead.
+//
+//go:fix inline
+func NewCollectionViewDiffableDataSource() NSCollectionViewDiffableDataSource {
+	return NewNSCollectionViewDiffableDataSource()
+}
 
 // Creates a diffable data source with the specified item provider, and
 // connects it to the specified collection view.
@@ -202,8 +206,12 @@ func NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collect
 	return NSCollectionViewDiffableDataSourceFromID(rv)
 }
 
-// Deprecated: use NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider instead.
-var NewCollectionViewDiffableDataSourceWithCollectionViewItemProvider = NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider
+// Deprecated: Use [NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider] instead.
+//
+//go:fix inline
+func NewCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView INSCollectionView, itemProvider NSCollectionViewItemCollectionViewIndexPathIObjectHandler) NSCollectionViewDiffableDataSource {
+	return NewNSCollectionViewDiffableDataSourceWithCollectionViewItemProvider(collectionView, itemProvider)
+}
 
 var _nscollectionviewdiffabledatasource_initwithcollectionview_itemprovider_p1_key byte
 

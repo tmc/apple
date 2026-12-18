@@ -129,8 +129,12 @@ func NewAVCaptionRuby() AVCaptionRuby {
 	return rv
 }
 
-// Deprecated: use NewAVCaptionRuby instead.
-var NewCaptionRuby = NewAVCaptionRuby
+// Deprecated: Use [NewAVCaptionRuby] instead.
+//
+//go:fix inline
+func NewCaptionRuby() AVCaptionRuby {
+	return NewAVCaptionRuby()
+}
 
 // Creates ruby text.
 //
@@ -143,8 +147,12 @@ func NewAVCaptionRubyWithText(text string) AVCaptionRuby {
 	return AVCaptionRubyFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionRubyWithText instead.
-var NewCaptionRubyWithText = NewAVCaptionRubyWithText
+// Deprecated: Use [NewAVCaptionRubyWithText] instead.
+//
+//go:fix inline
+func NewCaptionRubyWithText(text string) AVCaptionRuby {
+	return NewAVCaptionRubyWithText(text)
+}
 
 // Creates ruby text with position and alignment.
 //
@@ -161,8 +169,12 @@ func NewAVCaptionRubyWithTextPositionAlignment(text string, position AVCaptionRu
 	return AVCaptionRubyFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionRubyWithTextPositionAlignment instead.
-var NewCaptionRubyWithTextPositionAlignment = NewAVCaptionRubyWithTextPositionAlignment
+// Deprecated: Use [NewAVCaptionRubyWithTextPositionAlignment] instead.
+//
+//go:fix inline
+func NewCaptionRubyWithTextPositionAlignment(text string, position AVCaptionRubyPosition, alignment AVCaptionRubyAlignment) AVCaptionRuby {
+	return NewAVCaptionRubyWithTextPositionAlignment(text, position, alignment)
+}
 
 // Creates ruby text.
 //

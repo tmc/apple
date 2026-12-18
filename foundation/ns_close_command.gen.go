@@ -109,8 +109,12 @@ func NewNSCloseCommand() NSCloseCommand {
 	return rv
 }
 
-// Deprecated: use NewNSCloseCommand instead.
-var NewCloseCommand = NewNSCloseCommand
+// Deprecated: Use [NewNSCloseCommand] instead.
+//
+//go:fix inline
+func NewCloseCommand() NSCloseCommand {
+	return NewNSCloseCommand()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptCommand/init(coder:)
 func NewNSCloseCommandWithCoder(inCoder INSCoder) NSCloseCommand {
@@ -119,8 +123,12 @@ func NewNSCloseCommandWithCoder(inCoder INSCoder) NSCloseCommand {
 	return NSCloseCommandFromID(rv)
 }
 
-// Deprecated: use NewNSCloseCommandWithCoder instead.
-var NewCloseCommandWithCoder = NewNSCloseCommandWithCoder
+// Deprecated: Use [NewNSCloseCommandWithCoder] instead.
+//
+//go:fix inline
+func NewCloseCommandWithCoder(inCoder INSCoder) NSCloseCommand {
+	return NewNSCloseCommandWithCoder(inCoder)
+}
 
 // Returns an a script command object initialized from the passed command
 // description.
@@ -143,8 +151,12 @@ func NewNSCloseCommandWithCommandDescription(commandDef INSScriptCommandDescript
 	return NSCloseCommandFromID(rv)
 }
 
-// Deprecated: use NewNSCloseCommandWithCommandDescription instead.
-var NewCloseCommandWithCommandDescription = NewNSCloseCommandWithCommandDescription
+// Deprecated: Use [NewNSCloseCommandWithCommandDescription] instead.
+//
+//go:fix inline
+func NewCloseCommandWithCommandDescription(commandDef INSScriptCommandDescription) NSCloseCommand {
+	return NewNSCloseCommandWithCommandDescription(commandDef)
+}
 
 // Returns a constant indicating how to deal with closing any modified
 // documents.

@@ -519,7 +519,6 @@ func (i IOGPUMetalDevice) NewIOHandleWithURLCompressionTypeError(url foundation.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newIOHandleWithURL:compressionType:error:"), url, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -545,7 +544,8 @@ func (i IOGPUMetalDevice) NewLateEvalEvent() objectivec.IObject {
 var _iogpumetaldevice_newtiledtexturewithbytesnocopy_length_deallocator_descriptor_offset_bytesperrow_p2_key byte
 
 func (i IOGPUMetalDevice) NewTiledTextureWithBytesNoCopyLengthDeallocatorDescriptorOffsetBytesPerRow(copy_ unsafe.Pointer, length uint64, deallocator VoidHandler, descriptor objectivec.IObject, offset uint64, row uint64) objectivec.IObject {
-	_block2, _ := NewVoidBlock(deallocator)
+	_block2, _cleanup2 := NewVoidBlock(deallocator)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newTiledTextureWithBytesNoCopy:length:deallocator:descriptor:offset:bytesPerRow:"), copy_, length, _block2, descriptor, offset, row)
 	return objectivec.Object{ID: rv}
 }
@@ -557,7 +557,6 @@ func (i IOGPUMetalDevice) NewUncachedIOFileHandleWithURLCompressionMethodError(u
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOFileHandleWithURL:compressionMethod:error:"), url, method, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -567,7 +566,6 @@ func (i IOGPUMetalDevice) NewUncachedIOFileHandleWithURLError(url foundation.NSU
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOFileHandleWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -577,7 +575,6 @@ func (i IOGPUMetalDevice) NewUncachedIOHandleWithURLCompressionTypeError(url fou
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOHandleWithURL:compressionType:error:"), url, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -587,7 +584,6 @@ func (i IOGPUMetalDevice) NewUncachedIOHandleWithURLError(url foundation.NSURL) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](i.ID, objc.Sel("newUncachedIOHandleWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

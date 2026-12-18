@@ -55,6 +55,9 @@ func (o MTL4ArchiveObject) Label() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (o MTL4ArchiveObject) NewBinaryFunctionWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newBinaryFunctionWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newBinaryFunctionWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newBinaryFunctionWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -62,6 +65,9 @@ func (o MTL4ArchiveObject) NewBinaryFunctionWithDescriptorError(descriptor objec
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4ArchiveObject) NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorError(descriptor objectivec.IObject, descriptor2 objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:error:"), descriptor, descriptor2)
 	if err != nil {
 		return nil, err
@@ -69,6 +75,9 @@ func (o MTL4ArchiveObject) NewComputePipelineStateWithDescriptorDynamicLinkingDe
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4ArchiveObject) NewComputePipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -76,6 +85,9 @@ func (o MTL4ArchiveObject) NewComputePipelineStateWithDescriptorError(descriptor
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4ArchiveObject) NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorError(descriptor objectivec.IObject, descriptor2 objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:error:"), descriptor, descriptor2)
 	if err != nil {
 		return nil, err
@@ -83,6 +95,9 @@ func (o MTL4ArchiveObject) NewRenderPipelineStateWithDescriptorDynamicLinkingDes
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4ArchiveObject) NewRenderPipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err

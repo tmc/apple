@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -134,7 +135,8 @@ func NewPacketTunnelFlow() NEPacketTunnelFlow {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelFlow/readPacketObjects(completionHandler:)
 func (p NEPacketTunnelFlow) ReadPacketObjectsWithCompletionHandler(completionHandler NEPacketArrayHandler) {
-	_block0, _ := NewNEPacketArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewNEPacketArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](p.ID, objc.Sel("readPacketObjectsWithCompletionHandler:"), _block0)
 }
 
@@ -164,7 +166,8 @@ func (p NEPacketTunnelFlow) WritePacketObjects(packets []NEPacket) bool {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelFlow/readPackets(completionHandler:)
 func (p NEPacketTunnelFlow) ReadPacketsWithCompletionHandler(completionHandler NSDataArrayNSNumberArrayHandler) {
-	_block0, _ := NewNSDataArrayNSNumberArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewNSDataArrayNSNumberArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](p.ID, objc.Sel("readPacketsWithCompletionHandler:"), _block0)
 }
 
@@ -189,18 +192,17 @@ func (p NEPacketTunnelFlow) WritePacketsWithProtocols(packets []foundation.NSDat
 // ReadPacketObjects is a synchronous wrapper around [NEPacketTunnelFlow.ReadPacketObjectsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NEPacketTunnelFlow) ReadPacketObjects(ctx context.Context) ([]NEPacket, error) {
-	done := make(chan []NEPacket, 1)
+	done := objcresult.New(func(*[]NEPacket) {})
 	p.ReadPacketObjectsWithCompletionHandler(func(val *[]NEPacket) {
 		var out []NEPacket
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }

@@ -86,8 +86,12 @@ func NewNSRandomSpecifier() NSRandomSpecifier {
 	return rv
 }
 
-// Deprecated: use NewNSRandomSpecifier instead.
-var NewRandomSpecifier = NewNSRandomSpecifier
+// Deprecated: Use [NewNSRandomSpecifier] instead.
+//
+//go:fix inline
+func NewRandomSpecifier() NSRandomSpecifier {
+	return NewNSRandomSpecifier()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
 func NewNSRandomSpecifierWithCoder(inCoder INSCoder) NSRandomSpecifier {
@@ -96,8 +100,12 @@ func NewNSRandomSpecifierWithCoder(inCoder INSCoder) NSRandomSpecifier {
 	return NSRandomSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSRandomSpecifierWithCoder instead.
-var NewRandomSpecifierWithCoder = NewNSRandomSpecifierWithCoder
+// Deprecated: Use [NewNSRandomSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewRandomSpecifierWithCoder(inCoder INSCoder) NSRandomSpecifier {
+	return NewNSRandomSpecifierWithCoder(inCoder)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -122,8 +130,12 @@ func NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(clas
 	return NSRandomSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
-var NewRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey
+// Deprecated: Use [NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
+	return NewNSRandomSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -144,5 +156,9 @@ func NewNSRandomSpecifierWithContainerSpecifierKey(container INSScriptObjectSpec
 	return NSRandomSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSRandomSpecifierWithContainerSpecifierKey instead.
-var NewRandomSpecifierWithContainerSpecifierKey = NewNSRandomSpecifierWithContainerSpecifierKey
+// Deprecated: Use [NewNSRandomSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewRandomSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSRandomSpecifier {
+	return NewNSRandomSpecifierWithContainerSpecifierKey(container, property)
+}

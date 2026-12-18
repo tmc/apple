@@ -116,7 +116,6 @@ func NewSLVirtualDisplayWithConfigurationError(configuration objectivec.IObject)
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SLVirtualDisplay{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -129,7 +128,6 @@ func (s SLVirtualDisplay) ApplySettingsError(settings objectivec.IObject) (bool,
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("applySettings:error:"), settings, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -145,7 +143,6 @@ func (s SLVirtualDisplay) InitWithConfigurationError(configuration objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SLVirtualDisplay{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SLVirtualDisplayFromID(rv), nil

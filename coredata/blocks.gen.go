@@ -121,7 +121,12 @@ func NewNSPersistentStoreAsynchronousFetchResultCompletionBlock(handler NSPersis
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal NSAsynchronousFetchResult) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal NSAsynchronousFetchResult
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = NSAsynchronousFetchResultFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }

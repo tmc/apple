@@ -162,8 +162,12 @@ func NewSKUniform() SKUniform {
 	return rv
 }
 
-// Deprecated: use NewSKUniform instead.
-var NewUniform = NewSKUniform
+// Deprecated: Use [NewSKUniform] instead.
+//
+//go:fix inline
+func NewUniform() SKUniform {
+	return NewSKUniform()
+}
 
 // Initializes a new uniform object.
 //
@@ -189,8 +193,12 @@ func NewSKUniformWithName(name string) SKUniform {
 	return SKUniformFromID(rv)
 }
 
-// Deprecated: use NewSKUniformWithName instead.
-var NewUniformWithName = NewSKUniformWithName
+// Deprecated: Use [NewSKUniformWithName] instead.
+//
+//go:fix inline
+func NewUniformWithName(name string) SKUniform {
+	return NewSKUniformWithName(name)
+}
 
 // Initializes a new uniform object that holds a floating-point number.
 //
@@ -212,8 +220,54 @@ func NewSKUniformWithNameFloat(name string, value float32) SKUniform {
 	return SKUniformFromID(rv)
 }
 
-// Deprecated: use NewSKUniformWithNameFloat instead.
-var NewUniformWithNameFloat = NewSKUniformWithNameFloat
+// Deprecated: Use [NewSKUniformWithNameFloat] instead.
+//
+//go:fix inline
+func NewUniformWithNameFloat(name string, value float32) SKUniform {
+	return NewSKUniformWithNameFloat(name, value)
+}
+
+// See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:matrixFloat2x2:)
+func NewSKUniformWithNameMatrixFloat2x2(name string, value [2][2]float32) SKUniform {
+	instance := getSKUniformClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:matrixFloat2x2:"), objc.String(name), value)
+	return SKUniformFromID(rv)
+}
+
+// Deprecated: Use [NewSKUniformWithNameMatrixFloat2x2] instead.
+//
+//go:fix inline
+func NewUniformWithNameMatrixFloat2x2(name string, value [2][2]float32) SKUniform {
+	return NewSKUniformWithNameMatrixFloat2x2(name, value)
+}
+
+// See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:matrixFloat3x3:)
+func NewSKUniformWithNameMatrixFloat3x3(name string, value [3][4]float32) SKUniform {
+	instance := getSKUniformClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:matrixFloat3x3:"), objc.String(name), value)
+	return SKUniformFromID(rv)
+}
+
+// Deprecated: Use [NewSKUniformWithNameMatrixFloat3x3] instead.
+//
+//go:fix inline
+func NewUniformWithNameMatrixFloat3x3(name string, value [3][4]float32) SKUniform {
+	return NewSKUniformWithNameMatrixFloat3x3(name, value)
+}
+
+// See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:matrixFloat4x4:)
+func NewSKUniformWithNameMatrixFloat4x4(name string, value [4][4]float32) SKUniform {
+	instance := getSKUniformClass().Alloc()
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:matrixFloat4x4:"), objc.String(name), value)
+	return SKUniformFromID(rv)
+}
+
+// Deprecated: Use [NewSKUniformWithNameMatrixFloat4x4] instead.
+//
+//go:fix inline
+func NewUniformWithNameMatrixFloat4x4(name string, value [4][4]float32) SKUniform {
+	return NewSKUniformWithNameMatrixFloat4x4(name, value)
+}
 
 // Initializes a new uniform object that holds a reference to a texture.
 //
@@ -235,8 +289,12 @@ func NewSKUniformWithNameTexture(name string, texture ISKTexture) SKUniform {
 	return SKUniformFromID(rv)
 }
 
-// Deprecated: use NewSKUniformWithNameTexture instead.
-var NewUniformWithNameTexture = NewSKUniformWithNameTexture
+// Deprecated: Use [NewSKUniformWithNameTexture] instead.
+//
+//go:fix inline
+func NewUniformWithNameTexture(name string, texture ISKTexture) SKUniform {
+	return NewSKUniformWithNameTexture(name, texture)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:vectorFloat2:)
 func NewSKUniformWithNameVectorFloat2(name string, value [2]float32) SKUniform {
@@ -245,8 +303,12 @@ func NewSKUniformWithNameVectorFloat2(name string, value [2]float32) SKUniform {
 	return SKUniformFromID(rv)
 }
 
-// Deprecated: use NewSKUniformWithNameVectorFloat2 instead.
-var NewUniformWithNameVectorFloat2 = NewSKUniformWithNameVectorFloat2
+// Deprecated: Use [NewSKUniformWithNameVectorFloat2] instead.
+//
+//go:fix inline
+func NewUniformWithNameVectorFloat2(name string, value [2]float32) SKUniform {
+	return NewSKUniformWithNameVectorFloat2(name, value)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:vectorFloat3:)
 func NewSKUniformWithNameVectorFloat3(name string, value Vector_float3) SKUniform {
@@ -255,8 +317,12 @@ func NewSKUniformWithNameVectorFloat3(name string, value Vector_float3) SKUnifor
 	return SKUniformFromID(rv)
 }
 
-// Deprecated: use NewSKUniformWithNameVectorFloat3 instead.
-var NewUniformWithNameVectorFloat3 = NewSKUniformWithNameVectorFloat3
+// Deprecated: Use [NewSKUniformWithNameVectorFloat3] instead.
+//
+//go:fix inline
+func NewUniformWithNameVectorFloat3(name string, value Vector_float3) SKUniform {
+	return NewSKUniformWithNameVectorFloat3(name, value)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKUniform/init(name:vectorFloat4:)
 func NewSKUniformWithNameVectorFloat4(name string, value [4]float32) SKUniform {
@@ -265,8 +331,12 @@ func NewSKUniformWithNameVectorFloat4(name string, value [4]float32) SKUniform {
 	return SKUniformFromID(rv)
 }
 
-// Deprecated: use NewSKUniformWithNameVectorFloat4 instead.
-var NewUniformWithNameVectorFloat4 = NewSKUniformWithNameVectorFloat4
+// Deprecated: Use [NewSKUniformWithNameVectorFloat4] instead.
+//
+//go:fix inline
+func NewUniformWithNameVectorFloat4(name string, value [4]float32) SKUniform {
+	return NewSKUniformWithNameVectorFloat4(name, value)
+}
 
 // Initializes a new uniform object.
 //

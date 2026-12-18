@@ -109,7 +109,6 @@ func NewDIIOIteratorWithClassNameError(name objectivec.IObject) (DIIOIterator, e
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOIterator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -177,7 +176,6 @@ func NewDIIOIteratorWithRegistryEntryIDError(id uint64) (DIIOIterator, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOIterator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

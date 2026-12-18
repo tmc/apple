@@ -6,6 +6,8 @@ import (
 	"context"
 	"sync"
 
+	publicapi "github.com/tmc/apple/avfaudio"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -42,6 +44,40 @@ func (ac AVAudioSinkNodeClass) Class() objc.Class {
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
+//
+// AVAudioSinkNode extends [publicapi.AVAudioSinkNode] with undocumented selectors.
+// Documented methods are promoted from the embedded value.
+// Widen a documented value with a keyed literal:
+//
+//	v := privavfaudio.AVAudioSinkNode{AVAudioSinkNode: x}
+//
+// # Methods
+//
+//   - [AVAudioSinkNode.InitWithRealtimeSafeReceiverBlock]
+type AVAudioSinkNode struct {
+	publicapi.AVAudioSinkNode
+}
+
+var _ publicapi.IAVAudioSinkNode = AVAudioSinkNode{}
+
+var _avaudiosinknode_initwithrealtimesafereceiverblock_p0_key byte
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (a AVAudioSinkNode) InitWithRealtimeSafeReceiverBlock(block VoidHandler) publicapi.AVAudioSinkNode {
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	rv := objc.SendIfResponds[publicapi.AVAudioSinkNode](a.ID, objc.Sel("initWithRealtimeSafeReceiverBlock:"), _block0)
+	return rv
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (_AVAudioSinkNodeClass AVAudioSinkNodeClass) PullInputBlockFromRealtimeSafeReceiverBlock(block VoidHandler) {
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](objc.ID(_AVAudioSinkNodeClass.class), objc.Sel("pullInputBlockFromRealtimeSafeReceiverBlock:"), _block0)
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
 func (_AVAudioSinkNodeClass AVAudioSinkNodeClass) PullInputBlockFromReceiverBlock(block VoidHandler) {
 	_block0, _cleanup0 := NewVoidBlock(block)
 	defer _cleanup0()
@@ -50,17 +86,26 @@ func (_AVAudioSinkNodeClass AVAudioSinkNodeClass) PullInputBlockFromReceiverBloc
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
+// PullInputBlockFromRealtimeSafeReceiverBlockSync is a synchronous wrapper around [AVAudioSinkNode.PullInputBlockFromRealtimeSafeReceiverBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (ac AVAudioSinkNodeClass) PullInputBlockFromRealtimeSafeReceiverBlockSync(ctx context.Context) error {
+	done := objcresult.New(func(*struct{}) {})
+	ac.PullInputBlockFromRealtimeSafeReceiverBlock(func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // PullInputBlockFromReceiverBlockSync is a synchronous wrapper around [AVAudioSinkNode.PullInputBlockFromReceiverBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVAudioSinkNodeClass) PullInputBlockFromReceiverBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	ac.PullInputBlockFromReceiverBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

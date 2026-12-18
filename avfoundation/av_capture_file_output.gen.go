@@ -170,8 +170,12 @@ func NewAVCaptureFileOutput() AVCaptureFileOutput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureFileOutput instead.
-var NewCaptureFileOutput = NewAVCaptureFileOutput
+// Deprecated: Use [NewAVCaptureFileOutput] instead.
+//
+//go:fix inline
+func NewCaptureFileOutput() AVCaptureFileOutput {
+	return NewAVCaptureFileOutput()
+}
 
 // Starts recording media to the specified output URL.
 //

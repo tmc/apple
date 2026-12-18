@@ -50,6 +50,7 @@ func (sc SSCAMetalLayerSessionClass) Alloc() SSCAMetalLayerSession {
 //   - [SSCAMetalLayerSession._ingestAggregationTimebaseRatioParentClientSessionParentAccumulator]
 //   - [SSCAMetalLayerSession._ingestConfigurationInterval]
 //   - [SSCAMetalLayerSession._ingestOnGlassDrawableInterval]
+//   - [SSCAMetalLayerSession._ingestShaderCompilerStatsInterval]
 //   - [SSCAMetalLayerSession._sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut]
 //   - [SSCAMetalLayerSession.CachedStats]
 //   - [SSCAMetalLayerSession.SetCachedStats]
@@ -77,6 +78,8 @@ func (sc SSCAMetalLayerSessionClass) Alloc() SSCAMetalLayerSession {
 //   - [SSCAMetalLayerSession.MutableStatsTimeline]
 //   - [SSCAMetalLayerSession.OnGlassDrawableIntervalStats]
 //   - [SSCAMetalLayerSession.OnGlassDrawableIntervalTimeline]
+//   - [SSCAMetalLayerSession.ShaderCompilerStats]
+//   - [SSCAMetalLayerSession.SetShaderCompilerStats]
 //   - [SSCAMetalLayerSession.StartDate]
 //   - [SSCAMetalLayerSession.StartMachContinuousTime]
 //   - [SSCAMetalLayerSession.StartMs]
@@ -110,6 +113,7 @@ var _ ISSCAMetalLayerSession = SSCAMetalLayerSession{}
 //   - [ISSCAMetalLayerSession._ingestAggregationTimebaseRatioParentClientSessionParentAccumulator]
 //   - [ISSCAMetalLayerSession._ingestConfigurationInterval]
 //   - [ISSCAMetalLayerSession._ingestOnGlassDrawableInterval]
+//   - [ISSCAMetalLayerSession._ingestShaderCompilerStatsInterval]
 //   - [ISSCAMetalLayerSession._sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut]
 //   - [ISSCAMetalLayerSession.CachedStats]
 //   - [ISSCAMetalLayerSession.SetCachedStats]
@@ -137,6 +141,8 @@ var _ ISSCAMetalLayerSession = SSCAMetalLayerSession{}
 //   - [ISSCAMetalLayerSession.MutableStatsTimeline]
 //   - [ISSCAMetalLayerSession.OnGlassDrawableIntervalStats]
 //   - [ISSCAMetalLayerSession.OnGlassDrawableIntervalTimeline]
+//   - [ISSCAMetalLayerSession.ShaderCompilerStats]
+//   - [ISSCAMetalLayerSession.SetShaderCompilerStats]
 //   - [ISSCAMetalLayerSession.StartDate]
 //   - [ISSCAMetalLayerSession.StartMachContinuousTime]
 //   - [ISSCAMetalLayerSession.StartMs]
@@ -159,6 +165,7 @@ type ISSCAMetalLayerSession interface {
 	_ingestAggregationTimebaseRatioParentClientSessionParentAccumulator(aggregation objectivec.IObject, ratio float64, session objectivec.IObject, accumulator objectivec.IObject) objectivec.IObject
 	_ingestConfigurationInterval(interval objectivec.IObject) objectivec.IObject
 	_ingestOnGlassDrawableInterval(interval objectivec.IObject) objectivec.IObject
+	_ingestShaderCompilerStatsInterval(interval objectivec.IObject) objectivec.IObject
 	_sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out *objc.ID) objectivec.IObject
 	CachedStats() ISSOnGlassCAMetalDrawableStats
 	SetCachedStats(value ISSOnGlassCAMetalDrawableStats)
@@ -186,6 +193,8 @@ type ISSCAMetalLayerSession interface {
 	MutableStatsTimeline() foundation.INSArray
 	OnGlassDrawableIntervalStats() ISSOnGlassCAMetalDrawableStats
 	OnGlassDrawableIntervalTimeline() foundation.INSArray
+	ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler
+	SetShaderCompilerStats(value ISSCAMetalLayerFrameStatsShaderCompiler)
 	StartDate() foundation.NSDate
 	StartMachContinuousTime() uint64
 	StartMs() float64
@@ -287,6 +296,24 @@ func (s SSCAMetalLayerSession) IngestOnGlassDrawableInterval(interval objectivec
 // CanIngestOnGlassDrawableInterval reports whether the receiver responds to the private selector _ingestOnGlassDrawableInterval:.
 func (s SSCAMetalLayerSession) CanIngestOnGlassDrawableInterval() bool {
 	return objc.RespondsToSelector(s.ID, objc.Sel("_ingestOnGlassDrawableInterval:"))
+}
+func (s SSCAMetalLayerSession) _ingestShaderCompilerStatsInterval(interval objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_ingestShaderCompilerStatsInterval:"), interval)
+	return objectivec.Object{ID: rv}
+}
+
+// IngestShaderCompilerStatsInterval is an exported wrapper for the private method _ingestShaderCompilerStatsInterval.
+func (s SSCAMetalLayerSession) IngestShaderCompilerStatsInterval(interval objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_ingestShaderCompilerStatsInterval:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_ingestShaderCompilerStatsInterval:"}
+		return nil, err
+	}
+	return s._ingestShaderCompilerStatsInterval(interval), nil
+}
+
+// CanIngestShaderCompilerStatsInterval reports whether the receiver responds to the private selector _ingestShaderCompilerStatsInterval:.
+func (s SSCAMetalLayerSession) CanIngestShaderCompilerStatsInterval() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_ingestShaderCompilerStatsInterval:"))
 }
 func (s SSCAMetalLayerSession) _sessionFromFilteredResultsConfigurationTimelineOnGlassTimelineErrorOut(results objectivec.IObject, timeline objectivec.IObject, timeline2 objectivec.IObject, out *objc.ID) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_sessionFromFilteredResults:configurationTimeline:onGlassTimeline:errorOut:"), results, timeline, timeline2, unsafe.Pointer(out))
@@ -439,6 +466,13 @@ func (s SSCAMetalLayerSession) OnGlassDrawableIntervalStats() ISSOnGlassCAMetalD
 func (s SSCAMetalLayerSession) OnGlassDrawableIntervalTimeline() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("onGlassDrawableIntervalTimeline"))
 	return foundation.NSArrayFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerSession) ShaderCompilerStats() ISSCAMetalLayerFrameStatsShaderCompiler {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("shaderCompilerStats"))
+	return SSCAMetalLayerFrameStatsShaderCompilerFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerSession) SetShaderCompilerStats(value ISSCAMetalLayerFrameStatsShaderCompiler) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setShaderCompilerStats:"), value)
 }
 func (s SSCAMetalLayerSession) StartDate() foundation.NSDate {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("startDate"))

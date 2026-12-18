@@ -72,8 +72,10 @@ func GTXPCConnectionObjectFromID(id objc.ID) GTXPCConnectionObject {
 }
 
 func (o GTXPCConnectionObject) ActivateWithMessageHandlerAndErrorHandler(handler OSXPCObjectObjectHandler, handler2 OSXPCObjectObjectHandler) {
-	_block0, _ := NewOSXPCObjectObjectBlock(handler)
-	_block1, _ := NewOSXPCObjectObjectBlock(handler2)
+	_block0, _cleanup0 := NewOSXPCObjectObjectBlock(handler)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewOSXPCObjectObjectBlock(handler2)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
 }
 func (o GTXPCConnectionObject) Cancel() {
@@ -108,13 +110,17 @@ func (o GTXPCConnectionObject) SendMessage(message objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessage:"), message)
 }
 func (o GTXPCConnectionObject) SendMessageReplyHandler(message objectivec.IObject, handler OSXPCObjectObjectErrorHandler) {
-	_block1, _ := NewOSXPCObjectObjectErrorBlock(handler)
+	_block1, _cleanup1 := NewOSXPCObjectObjectErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
 }
 func (o GTXPCConnectionObject) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("sendMessageAndWaitForDelivery:"), delivery)
 }
 func (o GTXPCConnectionObject) SendMessageWithReplySyncError(sync objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("sendMessageWithReplySync:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "sendMessageWithReplySync:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("sendMessageWithReplySync:error:"), sync)
 	if err != nil {
 		return nil, err

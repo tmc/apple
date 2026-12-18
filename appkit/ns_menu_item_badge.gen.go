@@ -153,8 +153,12 @@ func NewNSMenuItemBadge() NSMenuItemBadge {
 	return rv
 }
 
-// Deprecated: use NewNSMenuItemBadge instead.
-var NewMenuItemBadge = NewNSMenuItemBadge
+// Deprecated: Use [NewNSMenuItemBadge] instead.
+//
+//go:fix inline
+func NewMenuItemBadge() NSMenuItemBadge {
+	return NewNSMenuItemBadge()
+}
 
 // Creates a badge with a count and an empty string.
 //
@@ -167,8 +171,12 @@ func NewNSMenuItemBadgeWithCount(itemCount int) NSMenuItemBadge {
 	return NSMenuItemBadgeFromID(rv)
 }
 
-// Deprecated: use NewNSMenuItemBadgeWithCount instead.
-var NewMenuItemBadgeWithCount = NewNSMenuItemBadgeWithCount
+// Deprecated: Use [NewNSMenuItemBadgeWithCount] instead.
+//
+//go:fix inline
+func NewMenuItemBadgeWithCount(itemCount int) NSMenuItemBadge {
+	return NewNSMenuItemBadgeWithCount(itemCount)
+}
 
 // Initializes the badge with a count and a pre-defined badge type.
 //
@@ -179,8 +187,12 @@ func NewNSMenuItemBadgeWithCountType(itemCount int, type_ NSMenuItemBadgeType) N
 	return NSMenuItemBadgeFromID(rv)
 }
 
-// Deprecated: use NewNSMenuItemBadgeWithCountType instead.
-var NewMenuItemBadgeWithCountType = NewNSMenuItemBadgeWithCountType
+// Deprecated: Use [NewNSMenuItemBadgeWithCountType] instead.
+//
+//go:fix inline
+func NewMenuItemBadgeWithCountType(itemCount int, type_ NSMenuItemBadgeType) NSMenuItemBadge {
+	return NewNSMenuItemBadgeWithCountType(itemCount, type_)
+}
 
 // Creates a badge with the provided custom string.
 //
@@ -193,8 +205,12 @@ func NewNSMenuItemBadgeWithString(string_ string) NSMenuItemBadge {
 	return NSMenuItemBadgeFromID(rv)
 }
 
-// Deprecated: use NewNSMenuItemBadgeWithString instead.
-var NewMenuItemBadgeWithString = NewNSMenuItemBadgeWithString
+// Deprecated: Use [NewNSMenuItemBadgeWithString] instead.
+//
+//go:fix inline
+func NewMenuItemBadgeWithString(string_ string) NSMenuItemBadge {
+	return NewNSMenuItemBadgeWithString(string_)
+}
 
 // Creates a badge with a count and an empty string.
 //

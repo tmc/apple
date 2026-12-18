@@ -121,8 +121,12 @@ func NewMTLFunctionStitchingInputNode() MTLFunctionStitchingInputNode {
 	return rv
 }
 
-// Deprecated: use NewMTLFunctionStitchingInputNode instead.
-var NewFunctionStitchingInputNode = NewMTLFunctionStitchingInputNode
+// Deprecated: Use [NewMTLFunctionStitchingInputNode] instead.
+//
+//go:fix inline
+func NewFunctionStitchingInputNode() MTLFunctionStitchingInputNode {
+	return NewMTLFunctionStitchingInputNode()
+}
 
 // Creates a new input node.
 //
@@ -136,8 +140,12 @@ func NewMTLFunctionStitchingInputNodeWithArgumentIndex(argument uint) MTLFunctio
 	return MTLFunctionStitchingInputNodeFromID(rv)
 }
 
-// Deprecated: use NewMTLFunctionStitchingInputNodeWithArgumentIndex instead.
-var NewFunctionStitchingInputNodeWithArgumentIndex = NewMTLFunctionStitchingInputNodeWithArgumentIndex
+// Deprecated: Use [NewMTLFunctionStitchingInputNodeWithArgumentIndex] instead.
+//
+//go:fix inline
+func NewFunctionStitchingInputNodeWithArgumentIndex(argument uint) MTLFunctionStitchingInputNode {
+	return NewMTLFunctionStitchingInputNodeWithArgumentIndex(argument)
+}
 
 // Creates a new input node.
 //

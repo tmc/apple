@@ -44,7 +44,12 @@ func (vc VMUReferenceTreeAnalyzerClass) Alloc() VMUReferenceTreeAnalyzer {
 
 // # Methods
 //
+//   - [VMUReferenceTreeAnalyzer._pruneTreeNodeMatchingNodes]
 //   - [VMUReferenceTreeAnalyzer.BuildReferenceTree]
+//   - [VMUReferenceTreeAnalyzer.FilterAddress]
+//   - [VMUReferenceTreeAnalyzer.SetFilterAddress]
+//   - [VMUReferenceTreeAnalyzer.FilterClassesPattern]
+//   - [VMUReferenceTreeAnalyzer.SetFilterClassesPattern]
 //   - [VMUReferenceTreeAnalyzer.GroupByType]
 //   - [VMUReferenceTreeAnalyzer.SetGroupByType]
 //   - [VMUReferenceTreeAnalyzer.ShowRawClassNames]
@@ -67,7 +72,12 @@ var _ IVMUReferenceTreeAnalyzer = VMUReferenceTreeAnalyzer{}
 //
 // # Methods
 //
+//   - [IVMUReferenceTreeAnalyzer._pruneTreeNodeMatchingNodes]
 //   - [IVMUReferenceTreeAnalyzer.BuildReferenceTree]
+//   - [IVMUReferenceTreeAnalyzer.FilterAddress]
+//   - [IVMUReferenceTreeAnalyzer.SetFilterAddress]
+//   - [IVMUReferenceTreeAnalyzer.FilterClassesPattern]
+//   - [IVMUReferenceTreeAnalyzer.SetFilterClassesPattern]
 //   - [IVMUReferenceTreeAnalyzer.GroupByType]
 //   - [IVMUReferenceTreeAnalyzer.SetGroupByType]
 //   - [IVMUReferenceTreeAnalyzer.ShowRawClassNames]
@@ -79,7 +89,12 @@ type IVMUReferenceTreeAnalyzer interface {
 
 	// Topic: Methods
 
+	_pruneTreeNodeMatchingNodes(node objectivec.IObject, nodes objectivec.IObject)
 	BuildReferenceTree() objectivec.IObject
+	FilterAddress() uint64
+	SetFilterAddress(value uint64)
+	FilterClassesPattern() IVMUClassPatternMatcher
+	SetFilterClassesPattern(value IVMUClassPatternMatcher)
 	GroupByType() bool
 	SetGroupByType(value bool)
 	ShowRawClassNames() bool
@@ -117,11 +132,43 @@ func NewVMUReferenceTreeAnalyzerWithGraphRegionIdentifierDebugTimer(graph object
 	return VMUReferenceTreeAnalyzerFromID(rv)
 }
 
+func (v VMUReferenceTreeAnalyzer) _pruneTreeNodeMatchingNodes(node objectivec.IObject, nodes objectivec.IObject) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("_pruneTreeNode:matchingNodes:"), node, nodes)
+}
+
+// PruneTreeNodeMatchingNodes is an exported wrapper for the private method _pruneTreeNodeMatchingNodes.
+func (v VMUReferenceTreeAnalyzer) PruneTreeNodeMatchingNodes(node objectivec.IObject, nodes objectivec.IObject) error {
+	if !objc.RespondsToSelector(v.ID, objc.Sel("_pruneTreeNode:matchingNodes:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_pruneTreeNode:matchingNodes:"}
+		return err
+	}
+	v._pruneTreeNodeMatchingNodes(node, nodes)
+	return nil
+}
+
+// CanPruneTreeNodeMatchingNodes reports whether the receiver responds to the private selector _pruneTreeNode:matchingNodes:.
+func (v VMUReferenceTreeAnalyzer) CanPruneTreeNodeMatchingNodes() bool {
+	return objc.RespondsToSelector(v.ID, objc.Sel("_pruneTreeNode:matchingNodes:"))
+}
 func (v VMUReferenceTreeAnalyzer) BuildReferenceTree() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("buildReferenceTree"))
 	return objectivec.Object{ID: rv}
 }
 
+func (v VMUReferenceTreeAnalyzer) FilterAddress() uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("filterAddress"))
+	return rv
+}
+func (v VMUReferenceTreeAnalyzer) SetFilterAddress(value uint64) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFilterAddress:"), value)
+}
+func (v VMUReferenceTreeAnalyzer) FilterClassesPattern() IVMUClassPatternMatcher {
+	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("filterClassesPattern"))
+	return VMUClassPatternMatcherFromID(objc.ID(rv))
+}
+func (v VMUReferenceTreeAnalyzer) SetFilterClassesPattern(value IVMUClassPatternMatcher) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setFilterClassesPattern:"), value)
+}
 func (v VMUReferenceTreeAnalyzer) GroupByType() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("groupByType"))
 	return rv

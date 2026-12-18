@@ -129,8 +129,12 @@ func NewNSScrubberFlowLayout() NSScrubberFlowLayout {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberFlowLayout instead.
-var NewScrubberFlowLayout = NewNSScrubberFlowLayout
+// Deprecated: Use [NewNSScrubberFlowLayout] instead.
+//
+//go:fix inline
+func NewScrubberFlowLayout() NSScrubberFlowLayout {
+	return NewNSScrubberFlowLayout()
+}
 
 // Initializes and returns a newly allocated scrubber layout object from a
 // storyboard or nib file.
@@ -146,8 +150,12 @@ func NewNSScrubberFlowLayoutWithCoder(coder foundation.INSCoder) NSScrubberFlowL
 	return NSScrubberFlowLayoutFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberFlowLayoutWithCoder instead.
-var NewScrubberFlowLayoutWithCoder = NewNSScrubberFlowLayoutWithCoder
+// Deprecated: Use [NewNSScrubberFlowLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberFlowLayoutWithCoder(coder foundation.INSCoder) NSScrubberFlowLayout {
+	return NewNSScrubberFlowLayoutWithCoder(coder)
+}
 
 // Informs the scrubber that it should perform a new layout pass for the items
 // at the specified indexes.

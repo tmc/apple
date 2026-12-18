@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -184,7 +185,8 @@ func (p PLTimeReferenceDynamic) RegisterForClockSetNotification() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForClockSetNotification"))
 }
 func (p PLTimeReferenceDynamic) RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:usingBlock:"), identifier, _block1)
 }
 func (p PLTimeReferenceDynamic) RegisterForTimeChangedNotification() {
@@ -256,14 +258,10 @@ func (p PLTimeReferenceDynamic) SetTooFarInPastDistance(value float64) {
 // RegisterForTimeChangedCallbackWithIdentifierUsingBlockSync is a synchronous wrapper around [PLTimeReferenceDynamic.RegisterForTimeChangedCallbackWithIdentifierUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLTimeReferenceDynamic) RegisterForTimeChangedCallbackWithIdentifierUsingBlockSync(ctx context.Context, identifier objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.RegisterForTimeChangedCallbackWithIdentifierUsingBlock(identifier, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

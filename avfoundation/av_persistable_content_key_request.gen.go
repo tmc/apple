@@ -105,8 +105,12 @@ func NewAVPersistableContentKeyRequest() AVPersistableContentKeyRequest {
 	return rv
 }
 
-// Deprecated: use NewAVPersistableContentKeyRequest instead.
-var NewPersistableContentKeyRequest = NewAVPersistableContentKeyRequest
+// Deprecated: Use [NewAVPersistableContentKeyRequest] instead.
+//
+//go:fix inline
+func NewPersistableContentKeyRequest() AVPersistableContentKeyRequest {
+	return NewAVPersistableContentKeyRequest()
+}
 
 // Creates a persistable content key from the content key context data.
 //
@@ -125,7 +129,6 @@ func (p AVPersistableContentKeyRequest) PersistableContentKeyFromKeyVendorRespon
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("persistableContentKeyFromKeyVendorResponse:options:error:"), keyVendorResponse, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDataFromID(rv), nil

@@ -49,11 +49,13 @@ func GTURLAccessProviderObjectFromID(id objc.ID) GTURLAccessProviderObject {
 }
 
 func (o GTURLAccessProviderObject) CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler URLErrorHandler) {
-	_block2, _ := NewURLErrorBlock(handler)
+	_block2, _cleanup2 := NewURLErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (o GTURLAccessProviderObject) CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler URLErrorHandler) {
-	_block3, _ := NewURLErrorBlock(handler)
+	_block3, _cleanup3 := NewURLErrorBlock(handler)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, _block3)
 }
 func (o GTURLAccessProviderObject) MakeURL(url foundation.NSURL) objectivec.IObject {
@@ -61,11 +63,13 @@ func (o GTURLAccessProviderObject) MakeURL(url foundation.NSURL) objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (o GTURLAccessProviderObject) SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler URLHandler) {
-	_block1, _ := NewURLBlock(handler)
+	_block1, _cleanup1 := NewURLBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, _block1)
 }
 func (o GTURLAccessProviderObject) TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler URLHandler) {
-	_block2, _ := NewURLBlock(handler)
+	_block2, _cleanup2 := NewURLBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (o GTURLAccessProviderObject) UrlForPath(path objectivec.IObject) objectivec.IObject {

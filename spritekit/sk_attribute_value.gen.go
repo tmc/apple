@@ -50,7 +50,7 @@ func (sc SKAttributeValueClass) Alloc() SKAttributeValue {
 // SpriteKit nodes that are rendered with a custom shader can use
 // [SKAttributeValue] objects to pass dynamic values which can change without
 // requiring that shader to be recompiled. An attribute value is passed to a
-// shader using a node’s [SKNode.SetValueForAttributeNamed] method using the
+// shader using a node’s [setValue(_:forAttribute:)] method using the
 // relevant attribute’s name. For example, given a shader with a
 // [SKAttributeType.float] attribute named `a_radius`:
 //
@@ -77,6 +77,7 @@ func (sc SKAttributeValueClass) Alloc() SKAttributeValue {
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttributeValue
 //
 // [SKAttributeType.float]: https://developer.apple.com/documentation/SpriteKit/SKAttributeType/float
+// [setValue(_:forAttribute:)]: https://developer.apple.com/documentation/SpriteKit/SKNode/setValue(_:forAttribute:)
 type SKAttributeValue struct {
 	objectivec.Object
 }
@@ -130,8 +131,12 @@ func NewSKAttributeValue() SKAttributeValue {
 	return rv
 }
 
-// Deprecated: use NewSKAttributeValue instead.
-var NewAttributeValue = NewSKAttributeValue
+// Deprecated: Use [NewSKAttributeValue] instead.
+//
+//go:fix inline
+func NewAttributeValue() SKAttributeValue {
+	return NewSKAttributeValue()
+}
 
 // Creates and initializes a new attribute value object that holds a floating
 // point number.
@@ -148,8 +153,12 @@ func NewSKAttributeValueWithFloat(value float32) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: use NewSKAttributeValueWithFloat instead.
-var NewAttributeValueWithFloat = NewSKAttributeValueWithFloat
+// Deprecated: Use [NewSKAttributeValueWithFloat] instead.
+//
+//go:fix inline
+func NewAttributeValueWithFloat(value float32) SKAttributeValue {
+	return NewSKAttributeValueWithFloat(value)
+}
 
 // Creates and initializes a new attribute value object that holds a vector of
 // two floating point numbers.
@@ -166,8 +175,12 @@ func NewSKAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: use NewSKAttributeValueWithVectorFloat2 instead.
-var NewAttributeValueWithVectorFloat2 = NewSKAttributeValueWithVectorFloat2
+// Deprecated: Use [NewSKAttributeValueWithVectorFloat2] instead.
+//
+//go:fix inline
+func NewAttributeValueWithVectorFloat2(value [2]float32) SKAttributeValue {
+	return NewSKAttributeValueWithVectorFloat2(value)
+}
 
 // Creates and initializes a new attribute value object that holds a vector of
 // three floating point numbers.
@@ -184,8 +197,12 @@ func NewSKAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: use NewSKAttributeValueWithVectorFloat3 instead.
-var NewAttributeValueWithVectorFloat3 = NewSKAttributeValueWithVectorFloat3
+// Deprecated: Use [NewSKAttributeValueWithVectorFloat3] instead.
+//
+//go:fix inline
+func NewAttributeValueWithVectorFloat3(value Vector_float3) SKAttributeValue {
+	return NewSKAttributeValueWithVectorFloat3(value)
+}
 
 // Creates and initializes a new attribute value object that holds a vector of
 // four floating point numbers.
@@ -202,8 +219,12 @@ func NewSKAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
 	return SKAttributeValueFromID(rv)
 }
 
-// Deprecated: use NewSKAttributeValueWithVectorFloat4 instead.
-var NewAttributeValueWithVectorFloat4 = NewSKAttributeValueWithVectorFloat4
+// Deprecated: Use [NewSKAttributeValueWithVectorFloat4] instead.
+//
+//go:fix inline
+func NewAttributeValueWithVectorFloat4(value [4]float32) SKAttributeValue {
+	return NewSKAttributeValueWithVectorFloat4(value)
+}
 
 func (a SKAttributeValue) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.Send[struct{}](a.ID, objc.Sel("encodeWithCoder:"), coder)

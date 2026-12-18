@@ -6,9 +6,9 @@
 //
 //   - [GPURawCounterSource]
 //   - [GPURawCounterSourceGroup]
+//   - [GPURawCounter]
 //   - [GPURawCounterSelect]
 //   - [GPURawCounterSourceTriggerSelect]
-//   - [GPURawCounter]
 //   - [GPURawCounterSourceTrigger]
 package gpurawcounter
 

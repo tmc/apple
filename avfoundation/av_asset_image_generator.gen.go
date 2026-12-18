@@ -203,8 +203,12 @@ func NewAVAssetImageGenerator() AVAssetImageGenerator {
 	return rv
 }
 
-// Deprecated: use NewAVAssetImageGenerator instead.
-var NewAssetImageGenerator = NewAVAssetImageGenerator
+// Deprecated: Use [NewAVAssetImageGenerator] instead.
+//
+//go:fix inline
+func NewAssetImageGenerator() AVAssetImageGenerator {
+	return NewAVAssetImageGenerator()
+}
 
 // Creates an object that generates images for times within a video asset.
 //
@@ -217,8 +221,12 @@ func NewAVAssetImageGeneratorWithAsset(asset IAVAsset) AVAssetImageGenerator {
 	return AVAssetImageGeneratorFromID(rv)
 }
 
-// Deprecated: use NewAVAssetImageGeneratorWithAsset instead.
-var NewAssetImageGeneratorWithAsset = NewAVAssetImageGeneratorWithAsset
+// Deprecated: Use [NewAVAssetImageGeneratorWithAsset] instead.
+//
+//go:fix inline
+func NewAssetImageGeneratorWithAsset(asset IAVAsset) AVAssetImageGenerator {
+	return NewAVAssetImageGeneratorWithAsset(asset)
+}
 
 // Creates an object that generates images for times within a video asset.
 //

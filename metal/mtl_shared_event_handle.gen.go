@@ -110,8 +110,12 @@ func NewMTLSharedEventHandle() MTLSharedEventHandle {
 	return rv
 }
 
-// Deprecated: use NewMTLSharedEventHandle instead.
-var NewSharedEventHandle = NewMTLSharedEventHandle
+// Deprecated: Use [NewMTLSharedEventHandle] instead.
+//
+//go:fix inline
+func NewSharedEventHandle() MTLSharedEventHandle {
+	return NewMTLSharedEventHandle()
+}
 
 // See: https://developer.apple.com/documentation/Metal/MTLSharedEventHandle/init(coder:)
 func NewMTLSharedEventHandleWithCoder(coder foundation.INSCoder) MTLSharedEventHandle {
@@ -120,8 +124,12 @@ func NewMTLSharedEventHandleWithCoder(coder foundation.INSCoder) MTLSharedEventH
 	return MTLSharedEventHandleFromID(rv)
 }
 
-// Deprecated: use NewMTLSharedEventHandleWithCoder instead.
-var NewSharedEventHandleWithCoder = NewMTLSharedEventHandleWithCoder
+// Deprecated: Use [NewMTLSharedEventHandleWithCoder] instead.
+//
+//go:fix inline
+func NewSharedEventHandleWithCoder(coder foundation.INSCoder) MTLSharedEventHandle {
+	return NewMTLSharedEventHandleWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/Metal/MTLSharedEventHandle/init(coder:)
 func (s MTLSharedEventHandle) InitWithCoder(coder foundation.INSCoder) MTLSharedEventHandle {

@@ -8,6 +8,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -576,8 +577,12 @@ func NewNSURL() NSURL {
 	return rv
 }
 
-// Deprecated: use NewNSURL instead.
-var NewURL = NewNSURL
+// Deprecated: Use [NewNSURL] instead.
+//
+//go:fix inline
+func NewURL() NSURL {
+	return NewNSURL()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(absoluteURLWithDataRepresentation:relativeTo:)
 func NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
@@ -586,8 +591,12 @@ func NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseUR
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL instead.
-var NewURLAbsoluteURLWithDataRepresentationRelativeToURL = NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL
+// Deprecated: Use [NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLAbsoluteURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+	return NewNSURLAbsoluteURLWithDataRepresentationRelativeToURL(data, baseURL)
+}
 
 // Returns a new URL made by resolving the alias file at `url`.
 //
@@ -620,7 +629,6 @@ func NewNSURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBook
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNSURLClass().class), objc.Sel("URLByResolvingAliasFileAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -629,8 +637,12 @@ func NewNSURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBook
 	return NSURLFromID(rv), nil
 }
 
-// Deprecated: use NewNSURLByResolvingAliasFileAtURLOptionsError instead.
-var NewURLByResolvingAliasFileAtURLOptionsError = NewNSURLByResolvingAliasFileAtURLOptionsError
+// Deprecated: Use [NewNSURLByResolvingAliasFileAtURLOptionsError] instead.
+//
+//go:fix inline
+func NewURLByResolvingAliasFileAtURLOptionsError(url INSURL, options NSURLBookmarkResolutionOptions) (NSURL, error) {
+	return NewNSURLByResolvingAliasFileAtURLOptionsError(url, options)
+}
 
 // Initializes a newly created NSURL that points to a location specified by
 // resolving bookmark data.
@@ -655,7 +667,6 @@ func NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError
 	instance := getNSURLClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:"), bookmarkData, options, relativeURL, isStale, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -664,8 +675,12 @@ func NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError
 	return NSURLFromID(rv), nil
 }
 
-// Deprecated: use NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError instead.
-var NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError = NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError
+// Deprecated: Use [NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError] instead.
+//
+//go:fix inline
+func NewURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData INSData, options NSURLBookmarkResolutionOptions, relativeURL INSURL, isStale *bool) (NSURL, error) {
+	return NewNSURLByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStaleError(bookmarkData, options, relativeURL, isStale)
+}
 
 // Initializes a URL object with a C string representing a local file system
 // path.
@@ -695,8 +710,12 @@ func NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path st
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL instead.
-var NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL = NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL
+// Deprecated: Use [NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+	return NewNSURLFileURLWithFileSystemRepresentationIsDirectoryRelativeToURL(path, isDir, baseURL)
+}
 
 // Initializes a newly created NSURL referencing the local file or directory
 // at `path`.
@@ -737,8 +756,12 @@ func NewNSURLFileURLWithPath(path string) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLFileURLWithPath instead.
-var NewURLFileURLWithPath = NewNSURLFileURLWithPath
+// Deprecated: Use [NewNSURLFileURLWithPath] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPath(path string) NSURL {
+	return NewNSURLFileURLWithPath(path)
+}
 
 // Initializes a newly created NSURL referencing the local file or directory
 // at `path`.
@@ -772,8 +795,12 @@ func NewNSURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLFileURLWithPathIsDirectory instead.
-var NewURLFileURLWithPathIsDirectory = NewNSURLFileURLWithPathIsDirectory
+// Deprecated: Use [NewNSURLFileURLWithPathIsDirectory] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPathIsDirectory(path string, isDir bool) NSURL {
+	return NewNSURLFileURLWithPathIsDirectory(path, isDir)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:isDirectory:relativeTo:)
 func NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
@@ -782,8 +809,12 @@ func NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, ba
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLFileURLWithPathIsDirectoryRelativeToURL instead.
-var NewURLFileURLWithPathIsDirectoryRelativeToURL = NewNSURLFileURLWithPathIsDirectoryRelativeToURL
+// Deprecated: Use [NewNSURLFileURLWithPathIsDirectoryRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPathIsDirectoryRelativeToURL(path string, isDir bool, baseURL INSURL) NSURL {
+	return NewNSURLFileURLWithPathIsDirectoryRelativeToURL(path, isDir, baseURL)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(fileURLWithPath:relativeTo:)
 func NewNSURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
@@ -792,8 +823,12 @@ func NewNSURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLFileURLWithPathRelativeToURL instead.
-var NewURLFileURLWithPathRelativeToURL = NewNSURLFileURLWithPathRelativeToURL
+// Deprecated: Use [NewNSURLFileURLWithPathRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLFileURLWithPathRelativeToURL(path string, baseURL INSURL) NSURL {
+	return NewNSURLFileURLWithPathRelativeToURL(path, baseURL)
+}
 
 // Reads an NSURL object off of the specified pasteboard.
 //
@@ -810,8 +845,12 @@ func NewNSURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLFromPasteboard instead.
-var NewURLFromPasteboard = NewNSURLFromPasteboard
+// Deprecated: Use [NewNSURLFromPasteboard] instead.
+//
+//go:fix inline
+func NewURLFromPasteboard(pasteBoard objectivec.IObject) NSURL {
+	return NewNSURLFromPasteboard(pasteBoard)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(coder:)
 func NewNSURLWithCoder(coder INSCoder) NSURL {
@@ -820,8 +859,12 @@ func NewNSURLWithCoder(coder INSCoder) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLWithCoder instead.
-var NewURLWithCoder = NewNSURLWithCoder
+// Deprecated: Use [NewNSURLWithCoder] instead.
+//
+//go:fix inline
+func NewURLWithCoder(coder INSCoder) NSURL {
+	return NewNSURLWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(dataRepresentation:relativeTo:)
 func NewNSURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
@@ -830,8 +873,12 @@ func NewNSURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) N
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLWithDataRepresentationRelativeToURL instead.
-var NewURLWithDataRepresentationRelativeToURL = NewNSURLWithDataRepresentationRelativeToURL
+// Deprecated: Use [NewNSURLWithDataRepresentationRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLWithDataRepresentationRelativeToURL(data INSData, baseURL INSURL) NSURL {
+	return NewNSURLWithDataRepresentationRelativeToURL(data, baseURL)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURL/init(pasteboardPropertyList:ofType:)
 func NewNSURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
@@ -840,8 +887,12 @@ func NewNSURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, t
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLWithPasteboardPropertyListOfType instead.
-var NewURLWithPasteboardPropertyListOfType = NewNSURLWithPasteboardPropertyListOfType
+// Deprecated: Use [NewNSURLWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewURLWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ INSString) NSURL {
+	return NewNSURLWithPasteboardPropertyListOfType(propertyList, type_)
+}
 
 // Initializes a newly created NSURL with a specified scheme, host, and path.
 //
@@ -871,8 +922,12 @@ func NewNSURLWithSchemeHostPath(scheme string, host string, path string) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLWithSchemeHostPath instead.
-var NewURLWithSchemeHostPath = NewNSURLWithSchemeHostPath
+// Deprecated: Use [NewNSURLWithSchemeHostPath] instead.
+//
+//go:fix inline
+func NewURLWithSchemeHostPath(scheme string, host string, path string) NSURL {
+	return NewNSURLWithSchemeHostPath(scheme, host, path)
+}
 
 // Initializes an NSURL object with a provided URL string.
 //
@@ -905,8 +960,12 @@ func NewNSURLWithString(URLString string) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLWithString instead.
-var NewURLWithString = NewNSURLWithString
+// Deprecated: Use [NewNSURLWithString] instead.
+//
+//go:fix inline
+func NewURLWithString(URLString string) NSURL {
+	return NewNSURLWithString(URLString)
+}
 
 // Creates an instance from the provided string, optionally IDNA- and
 // percent-encoding any invalid characters.
@@ -929,8 +988,12 @@ func NewNSURLWithStringEncodingInvalidCharacters(URLString string, encodingInval
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLWithStringEncodingInvalidCharacters instead.
-var NewURLWithStringEncodingInvalidCharacters = NewNSURLWithStringEncodingInvalidCharacters
+// Deprecated: Use [NewNSURLWithStringEncodingInvalidCharacters] instead.
+//
+//go:fix inline
+func NewURLWithStringEncodingInvalidCharacters(URLString string, encodingInvalidCharacters bool) NSURL {
+	return NewNSURLWithStringEncodingInvalidCharacters(URLString, encodingInvalidCharacters)
+}
 
 // Initializes an NSURL object with a base URL and a relative string.
 //
@@ -974,8 +1037,12 @@ func NewNSURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
 	return NSURLFromID(rv)
 }
 
-// Deprecated: use NewNSURLWithStringRelativeToURL instead.
-var NewURLWithStringRelativeToURL = NewNSURLWithStringRelativeToURL
+// Deprecated: Use [NewNSURLWithStringRelativeToURL] instead.
+//
+//go:fix inline
+func NewURLWithStringRelativeToURL(URLString string, baseURL INSURL) NSURL {
+	return NewNSURLWithStringRelativeToURL(URLString, baseURL)
+}
 
 // Initializes an NSURL object with a provided URL string.
 //
@@ -1171,7 +1238,6 @@ func (u NSURL) InitByResolvingBookmarkDataOptionsRelativeToURLBookmarkDataIsStal
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("initByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:"), bookmarkData, options, relativeURL, isStale, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	return NSURLFromID(rv), nil
@@ -1270,7 +1336,6 @@ func (u NSURL) CheckResourceIsReachableAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](u.ID, objc.Sel("checkResourceIsReachableAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1325,7 +1390,6 @@ func (u NSURL) ResourceValuesForKeysError(keys []string) (INSDictionary, error) 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("resourceValuesForKeys:error:"), objectivec.StringSliceToNSArray(keys), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return NSDictionaryFromID(rv), nil
@@ -1353,7 +1417,6 @@ func (u NSURL) SetResourceValueForKeyError(value objectivec.IObject, key NSURLRe
 	var errorPtr objc.ID
 	rv := objc.Send[bool](u.ID, objc.Sel("setResourceValue:forKey:error:"), value, objc.String(string(key)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1389,7 +1452,6 @@ func (u NSURL) SetResourceValuesError(keyedValues INSDictionary) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](u.ID, objc.Sel("setResourceValues:error:"), keyedValues, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1713,7 +1775,6 @@ func (u NSURL) BookmarkDataWithOptionsIncludingResourceValuesForKeysRelativeToUR
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("bookmarkDataWithOptions:includingResourceValuesForKeys:relativeToURL:error:"), options, objectivec.StringSliceToNSArray(keys), relativeURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -1818,7 +1879,6 @@ func (u NSURL) CheckPromisedItemIsReachableAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](u.ID, objc.Sel("checkPromisedItemIsReachableAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1873,7 +1933,6 @@ func (u NSURL) PromisedItemResourceValuesForKeysError(keys []string) (INSDiction
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("promisedItemResourceValuesForKeys:error:"), objectivec.StringSliceToNSArray(keys), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return NSDictionaryFromID(rv), nil
@@ -2109,7 +2168,6 @@ func (_NSURLClass NSURLClass) BookmarkDataWithContentsOfURLError(bookmarkFileURL
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSURLClass.class), objc.Sel("bookmarkDataWithContentsOfURL:error:"), bookmarkFileURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -2163,7 +2221,6 @@ func (_NSURLClass NSURLClass) WriteBookmarkDataToURLOptionsError(bookmarkData IN
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSURLClass.class), objc.Sel("writeBookmarkData:toURL:options:error:"), bookmarkData, bookmarkFileURL, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2188,7 +2245,6 @@ func (_NSURLClass NSURLClass) ObjectWithItemProviderDataTypeIdentifierError(data
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSURLClass.class), objc.Sel("objectWithItemProviderData:typeIdentifier:error:"), data, objc.String(typeIdentifier), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	return NSURLFromID(rv), nil
@@ -2264,7 +2320,6 @@ func (_NSURLClass NSURLClass) URLByResolvingBookmarkDataOptionsRelativeToURLBook
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSURLClass.class), objc.Sel("URLByResolvingBookmarkData:options:relativeToURL:bookmarkDataIsStale:error:"), bookmarkData, options, relativeURL, isStale, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	return NSURLFromID(rv), nil
@@ -2472,12 +2527,14 @@ func (u NSURL) Fragment() string {
 // # Discussion
 //
 // This property contains the host, unescaped using the
-// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. If the
-// receiver does not conform to RFC 1808, this property contains `nil`. For
-// example, in the URL `http://www.example.com/index.html`, the host is
+// [replacingPercentEscapes(using:)] method. If the receiver does not conform
+// to RFC 1808, this property contains `nil`. For example, in the URL
+// `http://www.example.com/index.html`, the host is
 // `www.ExampleXCUIElementTypeCom()`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/host
+//
+// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) Host() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("host"))
 	return NSStringFromID(rv).String()
@@ -2488,11 +2545,12 @@ func (u NSURL) Host() string {
 // # Discussion
 //
 // This property contains the last path component, unescaped using the
-// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. For
-// example, in the URL `file:///path/to/file`, the last path component is
-// `file`.
+// [replacingPercentEscapes(using:)] method. For example, in the URL
+// `file:///path/to/file`, the last path component is `file`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/lastPathComponent
+//
+// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) LastPathComponent() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("lastPathComponent"))
 	return NSStringFromID(rv).String()
@@ -2537,8 +2595,8 @@ func (u NSURL) Password() string {
 // # Discussion
 //
 // This property contains the path, unescaped using the
-// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. If the
-// receiver does not conform to RFC 1808, this property contains `nil`.
+// [replacingPercentEscapes(using:)] method. If the receiver does not conform
+// to RFC 1808, this property contains `nil`.
 //
 // If the receiver contains a file or file reference URL (as determined with
 // [NSURL.FileURL]), this property’s value is suitable for input into
@@ -2562,6 +2620,8 @@ func (u NSURL) Password() string {
 // `http://www.example.com/index.html`, the path is `/index.html`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/path
+//
+// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) Path() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("path"))
 	return NSStringFromID(rv).String()
@@ -2572,12 +2632,14 @@ func (u NSURL) Path() string {
 // # Discussion
 //
 // This property contains an array containing the individual path components
-// of the URL, each unescaped using the
-// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. For
-// example, in the URL `file:///directory/directory%202/file`, the path
-// components array would be `@[@"/", @"directory", @"directory 2", @"file"]`.
+// of the URL, each unescaped using the [replacingPercentEscapes(using:)]
+// method. For example, in the URL `file:///directory/directory%202/file`, the
+// path components array would be `@[@"/", @"directory", @"directory 2",
+// @"file"]`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/pathComponents
+//
+// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) PathComponents() []string {
 	rv := objc.Send[[]objc.ID](u.ID, objc.Sel("pathComponents"))
 	return objc.ConvertSliceToStrings(rv)
@@ -2592,11 +2654,12 @@ func (u NSURL) PathComponents() []string {
 // # Discussion
 //
 // This property contains the path extension, unescaped using the
-// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. For
-// example, in the URL `file:///path/to/file.txt`, the path extension is
-// `txt`.
+// [replacingPercentEscapes(using:)] method. For example, in the URL
+// `file:///path/to/file.txt`, the path extension is `txt`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/pathExtension
+//
+// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) PathExtension() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("pathExtension"))
 	return NSStringFromID(rv).String()
@@ -2716,12 +2779,13 @@ func (u NSURL) StandardizedURL() INSURL {
 // # Discussion
 //
 // This property contains the user name, unescaped using the
-// [NSString.StringByReplacingPercentEscapesUsingEncoding] method. If the
-// receiver’s URL does not conform to RFC 1808, this property returns `nil`.
-// For example, in the URL `ftp://username@www.example.com/`, the user name is
-// `username`.
+// [replacingPercentEscapes(using:)] method. If the receiver’s URL does not
+// conform to RFC 1808, this property returns `nil`. For example, in the URL
+// `ftp://username@www.example.com/`, the user name is `username`.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSURL/user
+//
+// [replacingPercentEscapes(using:)]: https://developer.apple.com/documentation/Foundation/NSString/replacingPercentEscapes(using:)
 func (u NSURL) User() string {
 	rv := objc.Send[objc.ID](u.ID, objc.Sel("user"))
 	return NSStringFromID(rv).String()
@@ -2863,14 +2927,24 @@ func (u NSURL) LoadDataWithTypeIdentifierForItemProvider(ctx context.Context, ty
 		val *NSData
 		err error
 	}
-	done := make(chan result, 1)
-	u.LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier, func(val *NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	u.LoadDataWithTypeIdentifierForItemProviderCompletionHandler(typeIdentifier, func(val *NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

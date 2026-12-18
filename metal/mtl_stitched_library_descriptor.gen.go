@@ -146,8 +146,12 @@ func NewMTLStitchedLibraryDescriptor() MTLStitchedLibraryDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLStitchedLibraryDescriptor instead.
-var NewStitchedLibraryDescriptor = NewMTLStitchedLibraryDescriptor
+// Deprecated: Use [NewMTLStitchedLibraryDescriptor] instead.
+//
+//go:fix inline
+func NewStitchedLibraryDescriptor() MTLStitchedLibraryDescriptor {
+	return NewMTLStitchedLibraryDescriptor()
+}
 
 // The list of functions for creating the stitched library.
 //

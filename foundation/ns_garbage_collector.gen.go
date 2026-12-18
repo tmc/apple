@@ -69,12 +69,13 @@ func (nc NSGarbageCollectorClass) Alloc() NSGarbageCollector {
 // For more details, see Implementing a finalize Method in Garbage Collection
 // Programming Guide.
 //
-// You can request collection from any thread (see
-// [NSGarbageCollector.CollectIfNeeded] and
-// [NSGarbageCollector.CollectExhaustively]).
+// You can request collection from any thread (see [collectIfNeeded] and
+// [collectExhaustively]).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSGarbageCollector
 //
+// [collectExhaustively]: https://developer.apple.com/documentation/Foundation/NSGarbageCollector/collectExhaustively
+// [collectIfNeeded]: https://developer.apple.com/documentation/Foundation/NSGarbageCollector/collectIfNeeded
 // [finalize()]: https://developer.apple.com/documentation/ObjectiveC/NSObject-swift.class/finalize()
 type NSGarbageCollector struct {
 	objectivec.Object
@@ -116,5 +117,9 @@ func NewNSGarbageCollector() NSGarbageCollector {
 	return rv
 }
 
-// Deprecated: use NewNSGarbageCollector instead.
-var NewGarbageCollector = NewNSGarbageCollector
+// Deprecated: Use [NewNSGarbageCollector] instead.
+//
+//go:fix inline
+func NewGarbageCollector() NSGarbageCollector {
+	return NewNSGarbageCollector()
+}

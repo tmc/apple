@@ -112,8 +112,12 @@ func NewNSMagnificationGestureRecognizer() NSMagnificationGestureRecognizer {
 	return rv
 }
 
-// Deprecated: use NewNSMagnificationGestureRecognizer instead.
-var NewMagnificationGestureRecognizer = NewNSMagnificationGestureRecognizer
+// Deprecated: Use [NewNSMagnificationGestureRecognizer] instead.
+//
+//go:fix inline
+func NewMagnificationGestureRecognizer() NSMagnificationGestureRecognizer {
+	return NewNSMagnificationGestureRecognizer()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
 func NewNSMagnificationGestureRecognizerWithCoder(coder foundation.INSCoder) NSMagnificationGestureRecognizer {
@@ -122,8 +126,12 @@ func NewNSMagnificationGestureRecognizerWithCoder(coder foundation.INSCoder) NSM
 	return NSMagnificationGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSMagnificationGestureRecognizerWithCoder instead.
-var NewMagnificationGestureRecognizerWithCoder = NewNSMagnificationGestureRecognizerWithCoder
+// Deprecated: Use [NewNSMagnificationGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewMagnificationGestureRecognizerWithCoder(coder foundation.INSCoder) NSMagnificationGestureRecognizer {
+	return NewNSMagnificationGestureRecognizerWithCoder(coder)
+}
 
 // Initializes the gesture recognizer with the specified target and action
 // information.
@@ -157,8 +165,12 @@ func NewNSMagnificationGestureRecognizerWithTargetAction(target objectivec.IObje
 	return NSMagnificationGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSMagnificationGestureRecognizerWithTargetAction instead.
-var NewMagnificationGestureRecognizerWithTargetAction = NewNSMagnificationGestureRecognizerWithTargetAction
+// Deprecated: Use [NewNSMagnificationGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewMagnificationGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSMagnificationGestureRecognizer {
+	return NewNSMagnificationGestureRecognizerWithTargetAction(target, action)
+}
 
 // The amount of magnification to apply.
 //

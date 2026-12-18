@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -193,8 +194,12 @@ func NewNSPrintPanel() NSPrintPanel {
 	return rv
 }
 
-// Deprecated: use NewNSPrintPanel instead.
-var NewPrintPanel = NewNSPrintPanel
+// Deprecated: Use [NewNSPrintPanel] instead.
+//
+//go:fix inline
+func NewPrintPanel() NSPrintPanel {
+	return NewNSPrintPanel()
+}
 
 // Returns the title of the Print panel’s default button.
 //
@@ -397,14 +402,17 @@ func (p NSPrintPanel) PrintInfo() INSPrintInfo {
 // BeginSheetUsingPrintInfoOnWindow is a synchronous wrapper around [NSPrintPanel.BeginSheetUsingPrintInfoOnWindowCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NSPrintPanel) BeginSheetUsingPrintInfoOnWindow(ctx context.Context, printInfo INSPrintInfo, parentWindow INSWindow) (NSPrintPanelResult, error) {
-	done := make(chan NSPrintPanelResult, 1)
-	p.BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo, parentWindow, func(val NSPrintPanelResult) {
-		done <- val
+	done := objcresult.New(func(r *NSPrintPanelResult) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(NSPrintPanelResult), ctx.Err()
+	p.BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo, parentWindow, func(val NSPrintPanelResult) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NSPrintPanelResult), _err
 	}
+	return *_res, nil
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,14 +118,16 @@ func (t TTSAUMessagingAU) Echo(echo objectivec.IObject) objectivec.IObject {
 var _ttsaumessagingau_setcallhostblock_p0_key byte
 
 func (t TTSAUMessagingAU) SetCallHostBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setCallHostBlock:"), _block0)
 }
 
 var _ttsaumessagingau_sethostblock_p0_key byte
 
 func (t TTSAUMessagingAU) SetHostBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("setHostBlock:"), _block0)
 }
 
@@ -139,29 +142,21 @@ func (t TTSAUMessagingAU) SetOwningAudioUnit(value ITTSFirstPartyAudioUnit) {
 // SetCallHostBlockSync is a synchronous wrapper around [TTSAUMessagingAU.SetCallHostBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSAUMessagingAU) SetCallHostBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetCallHostBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetHostBlockSync is a synchronous wrapper around [TTSAUMessagingAU.SetHostBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSAUMessagingAU) SetHostBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.SetHostBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

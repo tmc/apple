@@ -97,6 +97,10 @@ func NewGTShaderProfilerDebugDump() GTShaderProfilerDebugDump {
 
 func NewGTShaderProfilerDebugDumpWithDirectory(directory objectivec.IObject) GTShaderProfilerDebugDump {
 	instance := getGTShaderProfilerDebugDumpClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDirectory:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerDebugDump{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDirectory:"), directory)
 	return GTShaderProfilerDebugDumpFromID(rv)
 }

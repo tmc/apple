@@ -59,6 +59,7 @@ func (cc CaptureMTL4ComputeCommandEncoderClass) Alloc() CaptureMTL4ComputeComman
 //   - [CaptureMTL4ComputeCommandEncoder.CopyAccelerationStructureToAccelerationStructure]
 //   - [CaptureMTL4ComputeCommandEncoder.CopyAndCompactAccelerationStructureToAccelerationStructure]
 //   - [CaptureMTL4ComputeCommandEncoder.CopyFromBufferSourceOffsetToBufferDestinationOffsetSize]
+//   - [CaptureMTL4ComputeCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane]
 //   - [CaptureMTL4ComputeCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions]
 //   - [CaptureMTL4ComputeCommandEncoder.CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount]
 //   - [CaptureMTL4ComputeCommandEncoder.CopyFromTextureToTexture]
@@ -151,6 +152,7 @@ var _ ICaptureMTL4ComputeCommandEncoder = CaptureMTL4ComputeCommandEncoder{}
 //   - [ICaptureMTL4ComputeCommandEncoder.CopyAccelerationStructureToAccelerationStructure]
 //   - [ICaptureMTL4ComputeCommandEncoder.CopyAndCompactAccelerationStructureToAccelerationStructure]
 //   - [ICaptureMTL4ComputeCommandEncoder.CopyFromBufferSourceOffsetToBufferDestinationOffsetSize]
+//   - [ICaptureMTL4ComputeCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane]
 //   - [ICaptureMTL4ComputeCommandEncoder.CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions]
 //   - [ICaptureMTL4ComputeCommandEncoder.CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount]
 //   - [ICaptureMTL4ComputeCommandEncoder.CopyFromTextureToTexture]
@@ -232,11 +234,12 @@ type ICaptureMTL4ComputeCommandEncoder interface {
 	CopyAccelerationStructureToAccelerationStructure(structure objectivec.IObject, structure2 objectivec.IObject)
 	CopyAndCompactAccelerationStructureToAccelerationStructure(structure objectivec.IObject, structure2 objectivec.IObject)
 	CopyFromBufferSourceOffsetToBufferDestinationOffsetSize(buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, size uint64)
+	CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject, plane2 int64)
 	CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject)
 	CopyFromTextureSourceSliceSourceLevelToTextureDestinationSliceDestinationLevelSliceCountLevelCount(texture objectivec.IObject, slice uint64, level uint64, texture2 objectivec.IObject, slice2 uint64, level2 uint64, count uint64, count2 uint64)
 	CopyFromTextureToTexture(texture objectivec.IObject, texture2 objectivec.IObject)
 	CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex(buffer objectivec.IObject, range_ foundation.NSRange, destination objectivec.IObject, index uint64)
-	CurrentState(state AprPoolTRef) GTMTLSMCommandEncoder
+	CurrentState(state AprPoolTRef) GTSMMTLCommandEncoder
 	DescriptorDownloader() GTAccelerationStructureDescriptorDownloaderMTL4Ref
 	DeserializeInstanceAccelerationStructureReferencedAccelerationStructuresFromBuffer(structure objectivec.IObject, structures objectivec.IObject, buffer metal.MTL4BufferRange)
 	DeserializePrimitiveAccelerationStructureFromBuffer(structure objectivec.IObject, buffer metal.MTL4BufferRange)
@@ -356,6 +359,9 @@ func (c CaptureMTL4ComputeCommandEncoder) CopyAndCompactAccelerationStructureToA
 func (c CaptureMTL4ComputeCommandEncoder) CopyFromBufferSourceOffsetToBufferDestinationOffsetSize(buffer objectivec.IObject, offset uint64, buffer2 objectivec.IObject, offset2 uint64, size uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromBuffer:sourceOffset:toBuffer:destinationOffset:size:"), buffer, offset, buffer2, offset2, size)
 }
+func (c CaptureMTL4ComputeCommandEncoder) CopyFromTensorSourceOriginSourceDimensionsSourcePlaneToTensorDestinationOriginDestinationDimensionsDestinationPlane(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, plane int64, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject, plane2 int64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:sourcePlane:toTensor:destinationOrigin:destinationDimensions:destinationPlane:"), tensor, origin, dimensions, plane, tensor2, origin2, dimensions2, plane2)
+}
 func (c CaptureMTL4ComputeCommandEncoder) CopyFromTensorSourceOriginSourceDimensionsToTensorDestinationOriginDestinationDimensions(tensor objectivec.IObject, origin objectivec.IObject, dimensions objectivec.IObject, tensor2 objectivec.IObject, origin2 objectivec.IObject, dimensions2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyFromTensor:sourceOrigin:sourceDimensions:toTensor:destinationOrigin:destinationDimensions:"), tensor, origin, dimensions, tensor2, origin2, dimensions2)
 }
@@ -368,12 +374,12 @@ func (c CaptureMTL4ComputeCommandEncoder) CopyFromTextureToTexture(texture objec
 func (c CaptureMTL4ComputeCommandEncoder) CopyIndirectCommandBufferSourceRangeDestinationDestinationIndex(buffer objectivec.IObject, range_ foundation.NSRange, destination objectivec.IObject, index uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyIndirectCommandBuffer:sourceRange:destination:destinationIndex:"), buffer, range_, destination, index)
 }
-func (c CaptureMTL4ComputeCommandEncoder) CurrentState(state AprPoolTRef) GTMTLSMCommandEncoder {
-	rv := objc.SendIfResponds[GTMTLSMCommandEncoder](c.ID, objc.Sel("currentState:"), state)
-	return GTMTLSMCommandEncoder(rv)
+func (c CaptureMTL4ComputeCommandEncoder) CurrentState(state AprPoolTRef) GTSMMTLCommandEncoder {
+	rv := objc.SendIfResponds[GTSMMTLCommandEncoder](c.ID, objc.Sel("currentState:"), state)
+	return GTSMMTLCommandEncoder(rv)
 }
 func (c CaptureMTL4ComputeCommandEncoder) DescriptorDownloader() GTAccelerationStructureDescriptorDownloaderMTL4Ref {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("descriptorDownloader"))
+	rv := objc.SendIfResponds[GTAccelerationStructureDescriptorDownloaderMTL4Ref](c.ID, objc.Sel("descriptorDownloader"))
 	return GTAccelerationStructureDescriptorDownloaderMTL4Ref(rv)
 }
 func (c CaptureMTL4ComputeCommandEncoder) DeserializeInstanceAccelerationStructureReferencedAccelerationStructuresFromBuffer(structure objectivec.IObject, structures objectivec.IObject, buffer metal.MTL4BufferRange) {

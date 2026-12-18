@@ -127,8 +127,12 @@ func NewAVCompositionTrackSegment() AVCompositionTrackSegment {
 	return rv
 }
 
-// Deprecated: use NewAVCompositionTrackSegment instead.
-var NewCompositionTrackSegment = NewAVCompositionTrackSegment
+// Deprecated: Use [NewAVCompositionTrackSegment] instead.
+//
+//go:fix inline
+func NewCompositionTrackSegment() AVCompositionTrackSegment {
+	return NewAVCompositionTrackSegment()
+}
 
 // Creates an object that presents an empty composition track segment.
 //
@@ -141,8 +145,12 @@ func NewAVCompositionTrackSegmentWithTimeRange(timeRange coremedia.CMTimeRange) 
 	return AVCompositionTrackSegmentFromID(rv)
 }
 
-// Deprecated: use NewAVCompositionTrackSegmentWithTimeRange instead.
-var NewCompositionTrackSegmentWithTimeRange = NewAVCompositionTrackSegmentWithTimeRange
+// Deprecated: Use [NewAVCompositionTrackSegmentWithTimeRange] instead.
+//
+//go:fix inline
+func NewCompositionTrackSegmentWithTimeRange(timeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	return NewAVCompositionTrackSegmentWithTimeRange(timeRange)
+}
 
 // Creates an object that presents a segment of a media file that the
 // specified URL references.
@@ -162,8 +170,12 @@ func NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange(UR
 	return AVCompositionTrackSegmentFromID(rv)
 }
 
-// Deprecated: use NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange instead.
-var NewCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange = NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange
+// Deprecated: Use [NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange] instead.
+//
+//go:fix inline
+func NewCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange(URL foundation.NSURL, trackID coremedia.CMPersistentTrackID, sourceTimeRange coremedia.CMTimeRange, targetTimeRange coremedia.CMTimeRange) AVCompositionTrackSegment {
+	return NewAVCompositionTrackSegmentWithURLTrackIDSourceTimeRangeTargetTimeRange(URL, trackID, sourceTimeRange, targetTimeRange)
+}
 
 // Creates an object that presents an empty composition track segment.
 //

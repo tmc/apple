@@ -61,6 +61,8 @@ func (dc DIDeviceHandleClass) Alloc() DIDeviceHandle {
 //   - [DIDeviceHandle.Client2IOhandler]
 //   - [DIDeviceHandle.SetClient2IOhandler]
 //   - [DIDeviceHandle.EncodeWithCoder]
+//   - [DIDeviceHandle.SlaText]
+//   - [DIDeviceHandle.SetSlaText]
 //   - [DIDeviceHandle.InitWithRegEntryID]
 //   - [DIDeviceHandle.InitWithRegEntryIDXpcEndpoint]
 //   - [DIDeviceHandle.InitWithCoder]
@@ -94,6 +96,8 @@ var _ IDIDeviceHandle = DIDeviceHandle{}
 //   - [IDIDeviceHandle.Client2IOhandler]
 //   - [IDIDeviceHandle.SetClient2IOhandler]
 //   - [IDIDeviceHandle.EncodeWithCoder]
+//   - [IDIDeviceHandle.SlaText]
+//   - [IDIDeviceHandle.SetSlaText]
 //   - [IDIDeviceHandle.InitWithRegEntryID]
 //   - [IDIDeviceHandle.InitWithRegEntryIDXpcEndpoint]
 //   - [IDIDeviceHandle.InitWithCoder]
@@ -116,6 +120,8 @@ type IDIDeviceHandle interface {
 	Client2IOhandler() IDIClient2IODaemonXPCHandler
 	SetClient2IOhandler(value IDIClient2IODaemonXPCHandler)
 	EncodeWithCoder(coder foundation.INSCoder)
+	SlaText() string
+	SetSlaText(value string)
 	InitWithRegEntryID(regEntryID uint64) DIDeviceHandle
 	InitWithRegEntryIDXpcEndpoint(regEntryID uint64, xpcEndpoint foundation.NSXPCListenerEndpoint) DIDeviceHandle
 	InitWithCoder(coder foundation.INSCoder) DIDeviceHandle
@@ -174,7 +180,6 @@ func (d DIDeviceHandle) WaitForDeviceWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("waitForDeviceWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -187,7 +192,6 @@ func (d DIDeviceHandle) WaitForQuietWithServiceError(service uint32) (bool, erro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("waitForQuietWithService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -200,7 +204,6 @@ func (d DIDeviceHandle) AddToRefCountWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addToRefCountWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -213,7 +216,6 @@ func (d DIDeviceHandle) UpdateBSDNameWithBlockDeviceError(blockDevice string) (b
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("updateBSDNameWithBlockDevice:error:"), objc.String(blockDevice), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -274,4 +276,11 @@ func (d DIDeviceHandle) Client2IOhandler() IDIClient2IODaemonXPCHandler {
 }
 func (d DIDeviceHandle) SetClient2IOhandler(value IDIClient2IODaemonXPCHandler) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setClient2IOhandler:"), value)
+}
+func (d DIDeviceHandle) SlaText() string {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("slaText"))
+	return foundation.NSStringFromID(rv).String()
+}
+func (d DIDeviceHandle) SetSlaText(value string) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSlaText:"), objc.String(value))
 }

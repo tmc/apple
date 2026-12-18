@@ -4,9 +4,11 @@ package gtshaderprofiler
 
 import (
 	"fmt"
+	"math"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
+	"github.com/tmc/apple/internal/appleffi"
 )
 
 type unavailableSymbolError struct {
@@ -99,6 +101,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the gtshaderprofiler C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the gtshaderprofiler C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the gtshaderprofiler symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -125,119 +141,134 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _agxpsApsCliqueInstructionTraceGetExecutionEvents func(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) bool
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+var _agxpsApsCliqueInstructionTraceGetExecutionEventsSymbol uintptr
 var _agxpsApsCliqueInstructionTraceGetExecutionEventsErr error
 
 func tryAgxpsApsCliqueInstructionTraceGetExecutionEvents(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
-	if _agxpsApsCliqueInstructionTraceGetExecutionEvents == nil {
+	if _agxpsApsCliqueInstructionTraceGetExecutionEventsSymbol == 0 {
 		return false, symbolCallError("agxps_aps_clique_instruction_trace_get_execution_events", "", _agxpsApsCliqueInstructionTraceGetExecutionEventsErr)
 	}
-	return _agxpsApsCliqueInstructionTraceGetExecutionEvents(trace, position, out, first, count), nil
+	_r1 := appleffi.Call5(_agxpsApsCliqueInstructionTraceGetExecutionEventsSymbol, uintptr(trace), uintptr(position), uintptr(out), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsCliqueInstructionTraceGetExecutionEvents signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506164 null-checks x0 and x2 and reads x1 as a position; the copy reads x3 as the first index and x4 as the count (mov x20,x4; add x1,x3,x8).
+// AgxpsApsCliqueInstructionTraceGetExecutionEvents signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506164 null-checks x0 and x2 and reads x1 as a position; the copy reads x3 as the first index and x4 as the count (mov x20,x4; add x1,x3,x8).
 func AgxpsApsCliqueInstructionTraceGetExecutionEvents(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
 	return tryAgxpsApsCliqueInstructionTraceGetExecutionEvents(trace, position, out, first, count)
 }
 
-var _agxpsApsCliqueInstructionTraceGetExecutionEventsNum func(trace AGXPSCliqueInstructionTraceRef, position uint64) uint64
+var _agxpsApsCliqueInstructionTraceGetExecutionEventsNumSymbol uintptr
 var _agxpsApsCliqueInstructionTraceGetExecutionEventsNumErr error
 
 func tryAgxpsApsCliqueInstructionTraceGetExecutionEventsNum(trace AGXPSCliqueInstructionTraceRef, position uint64) (uint64, error) {
-	if _agxpsApsCliqueInstructionTraceGetExecutionEventsNum == nil {
+	if _agxpsApsCliqueInstructionTraceGetExecutionEventsNumSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_clique_instruction_trace_get_execution_events_num", "", _agxpsApsCliqueInstructionTraceGetExecutionEventsNumErr)
 	}
-	return _agxpsApsCliqueInstructionTraceGetExecutionEventsNum(trace, position), nil
+	_r1 := appleffi.Call2(_agxpsApsCliqueInstructionTraceGetExecutionEventsNumSymbol, uintptr(trace), uintptr(position))
+	return uint64(_r1), nil
 }
 
-// AgxpsApsCliqueInstructionTraceGetExecutionEventsNum signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506198 splits x1 into a low-byte index and x1>>8 (and x8,x1,#0xff; lsr x1,x1,#8) before a tail branch.
+// AgxpsApsCliqueInstructionTraceGetExecutionEventsNum signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506198 splits x1 into a low-byte index and x1>>8 (and x8,x1,#0xff; lsr x1,x1,#8) before a tail branch.
 func AgxpsApsCliqueInstructionTraceGetExecutionEventsNum(trace AGXPSCliqueInstructionTraceRef, position uint64) (uint64, error) {
 	return tryAgxpsApsCliqueInstructionTraceGetExecutionEventsNum(trace, position)
 }
 
-var _agxpsApsCliqueInstructionTraceGetPCAdvances func(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) bool
+var _agxpsApsCliqueInstructionTraceGetPCAdvancesSymbol uintptr
 var _agxpsApsCliqueInstructionTraceGetPCAdvancesErr error
 
 func tryAgxpsApsCliqueInstructionTraceGetPCAdvances(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
-	if _agxpsApsCliqueInstructionTraceGetPCAdvances == nil {
+	if _agxpsApsCliqueInstructionTraceGetPCAdvancesSymbol == 0 {
 		return false, symbolCallError("agxps_aps_clique_instruction_trace_get_pc_advances", "", _agxpsApsCliqueInstructionTraceGetPCAdvancesErr)
 	}
-	return _agxpsApsCliqueInstructionTraceGetPCAdvances(trace, position, out, first, count), nil
+	_r1 := appleffi.Call5(_agxpsApsCliqueInstructionTraceGetPCAdvancesSymbol, uintptr(trace), uintptr(position), uintptr(out), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsCliqueInstructionTraceGetPCAdvances signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x505d50 null-checks x0 and x2 and reads x1 as a position; the copy reads x3 as the first index and x4 as the count (mov x20,x4; add x1,x3,x8).
+// AgxpsApsCliqueInstructionTraceGetPCAdvances signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x505d50 null-checks x0 and x2 and reads x1 as a position; the copy reads x3 as the first index and x4 as the count (mov x20,x4; add x1,x3,x8).
 func AgxpsApsCliqueInstructionTraceGetPCAdvances(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
 	return tryAgxpsApsCliqueInstructionTraceGetPCAdvances(trace, position, out, first, count)
 }
 
-var _agxpsApsCliqueInstructionTraceGetPCAdvancesNum func(trace AGXPSCliqueInstructionTraceRef, position uint64) uint64
+var _agxpsApsCliqueInstructionTraceGetPCAdvancesNumSymbol uintptr
 var _agxpsApsCliqueInstructionTraceGetPCAdvancesNumErr error
 
 func tryAgxpsApsCliqueInstructionTraceGetPCAdvancesNum(trace AGXPSCliqueInstructionTraceRef, position uint64) (uint64, error) {
-	if _agxpsApsCliqueInstructionTraceGetPCAdvancesNum == nil {
+	if _agxpsApsCliqueInstructionTraceGetPCAdvancesNumSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_clique_instruction_trace_get_pc_advances_num", "", _agxpsApsCliqueInstructionTraceGetPCAdvancesNumErr)
 	}
-	return _agxpsApsCliqueInstructionTraceGetPCAdvancesNum(trace, position), nil
+	_r1 := appleffi.Call2(_agxpsApsCliqueInstructionTraceGetPCAdvancesNumSymbol, uintptr(trace), uintptr(position))
+	return uint64(_r1), nil
 }
 
-// AgxpsApsCliqueInstructionTraceGetPCAdvancesNum signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x505e94 splits x1 into a low-byte index and x1>>8 (and x8,x1,#0xff; lsr x1,x1,#8) before a tail branch.
+// AgxpsApsCliqueInstructionTraceGetPCAdvancesNum signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x505e94 splits x1 into a low-byte index and x1>>8 (and x8,x1,#0xff; lsr x1,x1,#8) before a tail branch.
 func AgxpsApsCliqueInstructionTraceGetPCAdvancesNum(trace AGXPSCliqueInstructionTraceRef, position uint64) (uint64, error) {
 	return tryAgxpsApsCliqueInstructionTraceGetPCAdvancesNum(trace, position)
 }
 
-var _agxpsApsCliqueInstructionTraceGetTimestampReferences func(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) bool
+var _agxpsApsCliqueInstructionTraceGetTimestampReferencesSymbol uintptr
 var _agxpsApsCliqueInstructionTraceGetTimestampReferencesErr error
 
 func tryAgxpsApsCliqueInstructionTraceGetTimestampReferences(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
-	if _agxpsApsCliqueInstructionTraceGetTimestampReferences == nil {
+	if _agxpsApsCliqueInstructionTraceGetTimestampReferencesSymbol == 0 {
 		return false, symbolCallError("agxps_aps_clique_instruction_trace_get_timestamp_references", "", _agxpsApsCliqueInstructionTraceGetTimestampReferencesErr)
 	}
-	return _agxpsApsCliqueInstructionTraceGetTimestampReferences(trace, position, out, first, count), nil
+	_r1 := appleffi.Call5(_agxpsApsCliqueInstructionTraceGetTimestampReferencesSymbol, uintptr(trace), uintptr(position), uintptr(out), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsCliqueInstructionTraceGetTimestampReferences signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506100 null-checks x0 and x2 and reads x1 as a position; the copy reads x3 as the first index and x4 as the count (mov x20,x4; add x1,x3,x8).
+// AgxpsApsCliqueInstructionTraceGetTimestampReferences signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506100 null-checks x0 and x2 and reads x1 as a position; the copy reads x3 as the first index and x4 as the count (mov x20,x4; add x1,x3,x8).
 func AgxpsApsCliqueInstructionTraceGetTimestampReferences(trace AGXPSCliqueInstructionTraceRef, position uint64, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
 	return tryAgxpsApsCliqueInstructionTraceGetTimestampReferences(trace, position, out, first, count)
 }
 
-var _agxpsApsCliqueInstructionTraceGetTimestampReferencesNum func(trace AGXPSCliqueInstructionTraceRef, position uint64) uint64
+var _agxpsApsCliqueInstructionTraceGetTimestampReferencesNumSymbol uintptr
 var _agxpsApsCliqueInstructionTraceGetTimestampReferencesNumErr error
 
 func tryAgxpsApsCliqueInstructionTraceGetTimestampReferencesNum(trace AGXPSCliqueInstructionTraceRef, position uint64) (uint64, error) {
-	if _agxpsApsCliqueInstructionTraceGetTimestampReferencesNum == nil {
+	if _agxpsApsCliqueInstructionTraceGetTimestampReferencesNumSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_clique_instruction_trace_get_timestamp_references_num", "", _agxpsApsCliqueInstructionTraceGetTimestampReferencesNumErr)
 	}
-	return _agxpsApsCliqueInstructionTraceGetTimestampReferencesNum(trace, position), nil
+	_r1 := appleffi.Call2(_agxpsApsCliqueInstructionTraceGetTimestampReferencesNumSymbol, uintptr(trace), uintptr(position))
+	return uint64(_r1), nil
 }
 
-// AgxpsApsCliqueInstructionTraceGetTimestampReferencesNum signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506134 splits x1 into a low-byte index and x1>>8 (and x8,x1,#0xff; lsr x1,x1,#8) before a tail branch.
+// AgxpsApsCliqueInstructionTraceGetTimestampReferencesNum signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x506134 splits x1 into a low-byte index and x1>>8 (and x8,x1,#0xff; lsr x1,x1,#8) before a tail branch.
 func AgxpsApsCliqueInstructionTraceGetTimestampReferencesNum(trace AGXPSCliqueInstructionTraceRef, position uint64) (uint64, error) {
 	return tryAgxpsApsCliqueInstructionTraceGetTimestampReferencesNum(trace, position)
 }
 
-var _agxpsApsGPUIsSupported func(gen uint32, variant uint32, rev uint32) bool
+var _agxpsApsGPUIsSupportedSymbol uintptr
 var _agxpsApsGPUIsSupportedErr error
 
 func tryAgxpsApsGPUIsSupported(gen uint32, variant uint32, rev uint32) (bool, error) {
-	if _agxpsApsGPUIsSupported == nil {
+	if _agxpsApsGPUIsSupportedSymbol == 0 {
 		return false, symbolCallError("agxps_aps_gpu_is_supported", "", _agxpsApsGPUIsSupportedErr)
 	}
-	return _agxpsApsGPUIsSupported(gen, variant, rev), nil
+	_r1 := appleffi.Call3(_agxpsApsGPUIsSupportedSymbol, uintptr(gen), uintptr(variant), uintptr(rev))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsGPUIsSupported signature verified against otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x502e8c reads w0, w1 and w2 (mov w8,w0; orr x8,x8,x1,lsl #32; str w2) and returns cset w0,ne.
+// AgxpsApsGPUIsSupported signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x502e8c reads w0, w1 and w2 (mov w8,w0; orr x8,x8,x1,lsl #32; str w2) and returns cset w0,ne.
 func AgxpsApsGPUIsSupported(gen uint32, variant uint32, rev uint32) (bool, error) {
 	return tryAgxpsApsGPUIsSupported(gen, variant, rev)
 }
 
-var _agxpsApsParserCreate func(descriptor AGXPSDescriptorRef) AGXPSParserHandle
+var _agxpsApsParserCreateSymbol uintptr
 var _agxpsApsParserCreateErr error
 
 func tryAgxpsApsParserCreate(descriptor AGXPSDescriptorRef) (AGXPSParserHandle, error) {
-	if _agxpsApsParserCreate == nil {
+	if _agxpsApsParserCreateSymbol == 0 {
 		return *new(AGXPSParserHandle), symbolCallError("agxps_aps_parser_create", "", _agxpsApsParserCreateErr)
 	}
-	return _agxpsApsParserCreate(descriptor), nil
+	_r1 := appleffi.Call1(_agxpsApsParserCreateSymbol, uintptr(descriptor))
+	return AGXPSParserHandle(_r1), nil
 }
 
 // AgxpsApsParserCreate signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -245,14 +276,14 @@ func AgxpsApsParserCreate(descriptor AGXPSDescriptorRef) (AGXPSParserHandle, err
 	return tryAgxpsApsParserCreate(descriptor)
 }
 
-var _agxpsApsParserDestroy func(parser AGXPSParserHandle)
+var _agxpsApsParserDestroySymbol uintptr
 var _agxpsApsParserDestroyErr error
 
 func tryAgxpsApsParserDestroy(parser AGXPSParserHandle) error {
-	if _agxpsApsParserDestroy == nil {
+	if _agxpsApsParserDestroySymbol == 0 {
 		return symbolCallError("agxps_aps_parser_destroy", "", _agxpsApsParserDestroyErr)
 	}
-	_agxpsApsParserDestroy(parser)
+	appleffi.Call1(_agxpsApsParserDestroySymbol, uintptr(parser))
 	return nil
 }
 
@@ -261,14 +292,15 @@ func AgxpsApsParserDestroy(parser AGXPSParserHandle) error {
 	return tryAgxpsApsParserDestroy(parser)
 }
 
-var _agxpsApsParserIsValid func(parser AGXPSParserHandle) bool
+var _agxpsApsParserIsValidSymbol uintptr
 var _agxpsApsParserIsValidErr error
 
 func tryAgxpsApsParserIsValid(parser AGXPSParserHandle) (bool, error) {
-	if _agxpsApsParserIsValid == nil {
+	if _agxpsApsParserIsValidSymbol == 0 {
 		return false, symbolCallError("agxps_aps_parser_is_valid", "", _agxpsApsParserIsValidErr)
 	}
-	return _agxpsApsParserIsValid(parser), nil
+	_r1 := appleffi.Call1(_agxpsApsParserIsValidSymbol, uintptr(parser))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsParserIsValid signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -276,14 +308,15 @@ func AgxpsApsParserIsValid(parser AGXPSParserHandle) (bool, error) {
 	return tryAgxpsApsParserIsValid(parser)
 }
 
-var _agxpsApsParserParse func(parser AGXPSParserHandle, data unsafe.Pointer, size uint64, flags uint32, parseErrorOut *uint32) AGXPSProfileData
+var _agxpsApsParserParseSymbol uintptr
 var _agxpsApsParserParseErr error
 
 func tryAgxpsApsParserParse(parser AGXPSParserHandle, data unsafe.Pointer, size uint64, flags uint32, parseErrorOut *uint32) (AGXPSProfileData, error) {
-	if _agxpsApsParserParse == nil {
+	if _agxpsApsParserParseSymbol == 0 {
 		return *new(AGXPSProfileData), symbolCallError("agxps_aps_parser_parse", "", _agxpsApsParserParseErr)
 	}
-	return _agxpsApsParserParse(parser, data, size, flags, parseErrorOut), nil
+	_r1 := appleffi.Call5(_agxpsApsParserParseSymbol, uintptr(parser), uintptr(data), uintptr(size), uintptr(flags), uintptr(unsafe.Pointer(parseErrorOut)))
+	return AGXPSProfileData(_r1), nil
 }
 
 // AgxpsApsParserParse signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV GTShaderProfiler at 0x4ea634 (Xcode 26.4): tail call preserves x0..x4, null branch stores error through x4; gputrace decoded all 40 Counters_f_*.raw shards of parity-asymmetric-perfdata.gputrace with this shape.
@@ -291,14 +324,14 @@ func AgxpsApsParserParse(parser AGXPSParserHandle, data unsafe.Pointer, size uin
 	return tryAgxpsApsParserParse(parser, data, size, flags, parseErrorOut)
 }
 
-var _agxpsApsProfileDataDestroy func(profileData AGXPSProfileData)
+var _agxpsApsProfileDataDestroySymbol uintptr
 var _agxpsApsProfileDataDestroyErr error
 
 func tryAgxpsApsProfileDataDestroy(profileData AGXPSProfileData) error {
-	if _agxpsApsProfileDataDestroy == nil {
+	if _agxpsApsProfileDataDestroySymbol == 0 {
 		return symbolCallError("agxps_aps_profile_data_destroy", "", _agxpsApsProfileDataDestroyErr)
 	}
-	_agxpsApsProfileDataDestroy(profileData)
+	appleffi.Call1(_agxpsApsProfileDataDestroySymbol, uintptr(profileData))
 	return nil
 }
 
@@ -322,14 +355,15 @@ func AgxpsApsProfileDataGetCounterGroupID(profileData AGXPSProfileData, out []by
 	return tryAgxpsApsProfileDataGetCounterGroupID(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetCounterGroupMetadata func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetCounterGroupMetadataSymbol uintptr
 var _agxpsApsProfileDataGetCounterGroupMetadataErr error
 
 func tryAgxpsApsProfileDataGetCounterGroupMetadata(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetCounterGroupMetadata == nil {
+	if _agxpsApsProfileDataGetCounterGroupMetadataSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_counter_group_metadata", "", _agxpsApsProfileDataGetCounterGroupMetadataErr)
 	}
-	return _agxpsApsProfileDataGetCounterGroupMetadata(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetCounterGroupMetadataSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetCounterGroupMetadata signature evidence: gputrace internal/agxps/counterprobe_manual_test.go, live capture.
@@ -337,14 +371,15 @@ func AgxpsApsProfileDataGetCounterGroupMetadata(profileData AGXPSProfileData, ou
 	return tryAgxpsApsProfileDataGetCounterGroupMetadata(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetCounterNames func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetCounterNamesSymbol uintptr
 var _agxpsApsProfileDataGetCounterNamesErr error
 
 func tryAgxpsApsProfileDataGetCounterNames(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetCounterNames == nil {
+	if _agxpsApsProfileDataGetCounterNamesSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_counter_names", "", _agxpsApsProfileDataGetCounterNamesErr)
 	}
-	return _agxpsApsProfileDataGetCounterNames(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetCounterNamesSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetCounterNames signature evidence: gputrace internal/agxps/counterprobe_manual_test.go, live capture.
@@ -352,14 +387,15 @@ func AgxpsApsProfileDataGetCounterNames(profileData AGXPSProfileData, out *uint6
 	return tryAgxpsApsProfileDataGetCounterNames(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetCounterNum func(profileData AGXPSProfileData) uint64
+var _agxpsApsProfileDataGetCounterNumSymbol uintptr
 var _agxpsApsProfileDataGetCounterNumErr error
 
 func tryAgxpsApsProfileDataGetCounterNum(profileData AGXPSProfileData) (uint64, error) {
-	if _agxpsApsProfileDataGetCounterNum == nil {
+	if _agxpsApsProfileDataGetCounterNumSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_profile_data_get_counter_num", "", _agxpsApsProfileDataGetCounterNumErr)
 	}
-	return _agxpsApsProfileDataGetCounterNum(profileData), nil
+	_r1 := appleffi.Call1(_agxpsApsProfileDataGetCounterNumSymbol, uintptr(profileData))
+	return uint64(_r1), nil
 }
 
 // AgxpsApsProfileDataGetCounterNum signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV GTShaderProfiler at 0x4ed7b4 (Xcode 26.4): (end-begin)>>3 over the counter-ID vector at +0x371b8/+0x371c0.
@@ -367,14 +403,15 @@ func AgxpsApsProfileDataGetCounterNum(profileData AGXPSProfileData) (uint64, err
 	return tryAgxpsApsProfileDataGetCounterNum(profileData)
 }
 
-var _agxpsApsProfileDataGetCounterValues func(profileData AGXPSProfileData, beginPointersOut *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetCounterValuesSymbol uintptr
 var _agxpsApsProfileDataGetCounterValuesErr error
 
 func tryAgxpsApsProfileDataGetCounterValues(profileData AGXPSProfileData, beginPointersOut *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetCounterValues == nil {
+	if _agxpsApsProfileDataGetCounterValuesSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_counter_values", "", _agxpsApsProfileDataGetCounterValuesErr)
 	}
-	return _agxpsApsProfileDataGetCounterValues(profileData, beginPointersOut, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetCounterValuesSymbol, uintptr(profileData), uintptr(unsafe.Pointer(beginPointersOut)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetCounterValues signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV GTShaderProfiler at 0x4edce4 (Xcode 26.4): stores one begin() pointer per counter from the 24-byte record table at +0x30f48; get_counter_values_num stores (end-begin)>>3 from the same record.
@@ -382,14 +419,15 @@ func AgxpsApsProfileDataGetCounterValues(profileData AGXPSProfileData, beginPoin
 	return tryAgxpsApsProfileDataGetCounterValues(profileData, beginPointersOut, first, count)
 }
 
-var _agxpsApsProfileDataGetCounterValuesNum func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetCounterValuesNumSymbol uintptr
 var _agxpsApsProfileDataGetCounterValuesNumErr error
 
 func tryAgxpsApsProfileDataGetCounterValuesNum(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetCounterValuesNum == nil {
+	if _agxpsApsProfileDataGetCounterValuesNumSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_counter_values_num", "", _agxpsApsProfileDataGetCounterValuesNumErr)
 	}
-	return _agxpsApsProfileDataGetCounterValuesNum(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetCounterValuesNumSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetCounterValuesNum signature evidence: gputrace internal/agxps/counterprobe_manual_test.go, live capture.
@@ -412,14 +450,15 @@ func AgxpsApsProfileDataGetEslCliqueCliqueID(profileData AGXPSProfileData, out [
 	return tryAgxpsApsProfileDataGetEslCliqueCliqueID(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetEslCliqueEnd func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetEslCliqueEndSymbol uintptr
 var _agxpsApsProfileDataGetEslCliqueEndErr error
 
 func tryAgxpsApsProfileDataGetEslCliqueEnd(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetEslCliqueEnd == nil {
+	if _agxpsApsProfileDataGetEslCliqueEndSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_esl_clique_end", "", _agxpsApsProfileDataGetEslCliqueEndErr)
 	}
-	return _agxpsApsProfileDataGetEslCliqueEnd(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetEslCliqueEndSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetEslCliqueEnd signature evidence: gputrace internal/agxps/rawprobe_manual_test.go, live capture; bulk range shape confirmed.
@@ -427,14 +466,15 @@ func AgxpsApsProfileDataGetEslCliqueEnd(profileData AGXPSProfileData, out *uint6
 	return tryAgxpsApsProfileDataGetEslCliqueEnd(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetEslCliqueEslID func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetEslCliqueEslIDSymbol uintptr
 var _agxpsApsProfileDataGetEslCliqueEslIDErr error
 
 func tryAgxpsApsProfileDataGetEslCliqueEslID(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetEslCliqueEslID == nil {
+	if _agxpsApsProfileDataGetEslCliqueEslIDSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_esl_clique_esl_id", "", _agxpsApsProfileDataGetEslCliqueEslIDErr)
 	}
-	return _agxpsApsProfileDataGetEslCliqueEslID(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetEslCliqueEslIDSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetEslCliqueEslID signature unverified against the installed image; recorded from another build: IPSW disassembly, GTShaderProfiler arm64 UUID 4115D609-CBAF-3394-8F8E-564F03F8588E: 0x4ec9bc ldr x12, 0x4ec9c8 str x12,[x1],#8.
@@ -442,14 +482,15 @@ func AgxpsApsProfileDataGetEslCliqueEslID(profileData AGXPSProfileData, out *uin
 	return tryAgxpsApsProfileDataGetEslCliqueEslID(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetEslCliqueInstructionTrace func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetEslCliqueInstructionTraceSymbol uintptr
 var _agxpsApsProfileDataGetEslCliqueInstructionTraceErr error
 
 func tryAgxpsApsProfileDataGetEslCliqueInstructionTrace(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetEslCliqueInstructionTrace == nil {
+	if _agxpsApsProfileDataGetEslCliqueInstructionTraceSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_esl_clique_instruction_trace", "", _agxpsApsProfileDataGetEslCliqueInstructionTraceErr)
 	}
-	return _agxpsApsProfileDataGetEslCliqueInstructionTrace(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetEslCliqueInstructionTraceSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetEslCliqueInstructionTrace signature evidence: gputrace internal/agxps/rawprobe_manual_test.go, live capture; bulk range shape confirmed.
@@ -457,14 +498,15 @@ func AgxpsApsProfileDataGetEslCliqueInstructionTrace(profileData AGXPSProfileDat
 	return tryAgxpsApsProfileDataGetEslCliqueInstructionTrace(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetEslCliqueKickID func(profileData AGXPSProfileData, out *uint32, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetEslCliqueKickIDSymbol uintptr
 var _agxpsApsProfileDataGetEslCliqueKickIDErr error
 
 func tryAgxpsApsProfileDataGetEslCliqueKickID(profileData AGXPSProfileData, out *uint32, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetEslCliqueKickID == nil {
+	if _agxpsApsProfileDataGetEslCliqueKickIDSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_esl_clique_kick_id", "", _agxpsApsProfileDataGetEslCliqueKickIDErr)
 	}
-	return _agxpsApsProfileDataGetEslCliqueKickID(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetEslCliqueKickIDSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetEslCliqueKickID signature unverified against the installed image; recorded from another build: IPSW disassembly, GTShaderProfiler arm64 UUID 4115D609-CBAF-3394-8F8E-564F03F8588E: 0x4eca74 ldr w12, 0x4eca80 str w12,[x1],#4 -- 4-byte store.
@@ -487,14 +529,15 @@ func AgxpsApsProfileDataGetEslCliqueMissingEnd(profileData AGXPSProfileData, out
 	return tryAgxpsApsProfileDataGetEslCliqueMissingEnd(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetEslCliqueStart func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetEslCliqueStartSymbol uintptr
 var _agxpsApsProfileDataGetEslCliqueStartErr error
 
 func tryAgxpsApsProfileDataGetEslCliqueStart(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetEslCliqueStart == nil {
+	if _agxpsApsProfileDataGetEslCliqueStartSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_esl_clique_start", "", _agxpsApsProfileDataGetEslCliqueStartErr)
 	}
-	return _agxpsApsProfileDataGetEslCliqueStart(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetEslCliqueStartSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetEslCliqueStart signature evidence: gputrace internal/agxps/rawprobe_manual_test.go, live capture; bulk range shape confirmed.
@@ -502,14 +545,15 @@ func AgxpsApsProfileDataGetEslCliqueStart(profileData AGXPSProfileData, out *uin
 	return tryAgxpsApsProfileDataGetEslCliqueStart(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetEslCliquesNum func(profileData AGXPSProfileData) uint64
+var _agxpsApsProfileDataGetEslCliquesNumSymbol uintptr
 var _agxpsApsProfileDataGetEslCliquesNumErr error
 
 func tryAgxpsApsProfileDataGetEslCliquesNum(profileData AGXPSProfileData) (uint64, error) {
-	if _agxpsApsProfileDataGetEslCliquesNum == nil {
+	if _agxpsApsProfileDataGetEslCliquesNumSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_profile_data_get_esl_cliques_num", "", _agxpsApsProfileDataGetEslCliquesNumErr)
 	}
-	return _agxpsApsProfileDataGetEslCliquesNum(profileData), nil
+	_r1 := appleffi.Call1(_agxpsApsProfileDataGetEslCliquesNumSymbol, uintptr(profileData))
+	return uint64(_r1), nil
 }
 
 // AgxpsApsProfileDataGetEslCliquesNum signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -517,14 +561,15 @@ func AgxpsApsProfileDataGetEslCliquesNum(profileData AGXPSProfileData) (uint64, 
 	return tryAgxpsApsProfileDataGetEslCliquesNum(profileData)
 }
 
-var _agxpsApsProfileDataGetKickEnd func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetKickEndSymbol uintptr
 var _agxpsApsProfileDataGetKickEndErr error
 
 func tryAgxpsApsProfileDataGetKickEnd(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetKickEnd == nil {
+	if _agxpsApsProfileDataGetKickEndSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_kick_end", "", _agxpsApsProfileDataGetKickEndErr)
 	}
-	return _agxpsApsProfileDataGetKickEnd(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetKickEndSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetKickEnd signature evidence: gputrace internal/agxps/rawprobe_manual_test.go, live capture; bulk range shape confirmed.
@@ -532,14 +577,15 @@ func AgxpsApsProfileDataGetKickEnd(profileData AGXPSProfileData, out *uint64, fi
 	return tryAgxpsApsProfileDataGetKickEnd(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetKickID func(profileData AGXPSProfileData, out *uint32, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetKickIDSymbol uintptr
 var _agxpsApsProfileDataGetKickIDErr error
 
 func tryAgxpsApsProfileDataGetKickID(profileData AGXPSProfileData, out *uint32, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetKickID == nil {
+	if _agxpsApsProfileDataGetKickIDSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_kick_id", "", _agxpsApsProfileDataGetKickIDErr)
 	}
-	return _agxpsApsProfileDataGetKickID(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetKickIDSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetKickID signature evidence: gputrace poisoned-buffer probe on Counters_f_0.raw: nk=3792, first unwritten index 1896 = nk/2, so 4 bytes/element; gputrace docs/research/agxps-signatures.yaml bytes:4 verified:runtime.
@@ -547,14 +593,15 @@ func AgxpsApsProfileDataGetKickID(profileData AGXPSProfileData, out *uint32, fir
 	return tryAgxpsApsProfileDataGetKickID(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetKickKickSlot func(profileData AGXPSProfileData, out *uint16, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetKickKickSlotSymbol uintptr
 var _agxpsApsProfileDataGetKickKickSlotErr error
 
 func tryAgxpsApsProfileDataGetKickKickSlot(profileData AGXPSProfileData, out *uint16, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetKickKickSlot == nil {
+	if _agxpsApsProfileDataGetKickKickSlotSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_kick_kick_slot", "", _agxpsApsProfileDataGetKickKickSlotErr)
 	}
-	return _agxpsApsProfileDataGetKickKickSlot(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetKickKickSlotSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetKickKickSlot signature evidence: gputrace internal/agxps/counterprobe_manual_test.go, live capture.
@@ -562,14 +609,15 @@ func AgxpsApsProfileDataGetKickKickSlot(profileData AGXPSProfileData, out *uint1
 	return tryAgxpsApsProfileDataGetKickKickSlot(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetKickSoftwareID func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetKickSoftwareIDSymbol uintptr
 var _agxpsApsProfileDataGetKickSoftwareIDErr error
 
 func tryAgxpsApsProfileDataGetKickSoftwareID(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetKickSoftwareID == nil {
+	if _agxpsApsProfileDataGetKickSoftwareIDSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_kick_software_id", "", _agxpsApsProfileDataGetKickSoftwareIDErr)
 	}
-	return _agxpsApsProfileDataGetKickSoftwareID(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetKickSoftwareIDSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetKickSoftwareID signature evidence: gputrace internal/agxps/counterprobe_manual_test.go, live capture.
@@ -577,14 +625,15 @@ func AgxpsApsProfileDataGetKickSoftwareID(profileData AGXPSProfileData, out *uin
 	return tryAgxpsApsProfileDataGetKickSoftwareID(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetKickStart func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetKickStartSymbol uintptr
 var _agxpsApsProfileDataGetKickStartErr error
 
 func tryAgxpsApsProfileDataGetKickStart(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetKickStart == nil {
+	if _agxpsApsProfileDataGetKickStartSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_kick_start", "", _agxpsApsProfileDataGetKickStartErr)
 	}
-	return _agxpsApsProfileDataGetKickStart(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetKickStartSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetKickStart signature evidence: gputrace internal/agxps/rawprobe_manual_test.go, live capture; bulk range shape confirmed.
@@ -592,14 +641,15 @@ func AgxpsApsProfileDataGetKickStart(profileData AGXPSProfileData, out *uint64, 
 	return tryAgxpsApsProfileDataGetKickStart(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetKicksNum func(profileData AGXPSProfileData) uint64
+var _agxpsApsProfileDataGetKicksNumSymbol uintptr
 var _agxpsApsProfileDataGetKicksNumErr error
 
 func tryAgxpsApsProfileDataGetKicksNum(profileData AGXPSProfileData) (uint64, error) {
-	if _agxpsApsProfileDataGetKicksNum == nil {
+	if _agxpsApsProfileDataGetKicksNumSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_profile_data_get_kicks_num", "", _agxpsApsProfileDataGetKicksNumErr)
 	}
-	return _agxpsApsProfileDataGetKicksNum(profileData), nil
+	_r1 := appleffi.Call1(_agxpsApsProfileDataGetKicksNumSymbol, uintptr(profileData))
+	return uint64(_r1), nil
 }
 
 // AgxpsApsProfileDataGetKicksNum signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -607,14 +657,15 @@ func AgxpsApsProfileDataGetKicksNum(profileData AGXPSProfileData) (uint64, error
 	return tryAgxpsApsProfileDataGetKicksNum(profileData)
 }
 
-var _agxpsApsProfileDataGetSystemTimestamps func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetSystemTimestampsSymbol uintptr
 var _agxpsApsProfileDataGetSystemTimestampsErr error
 
 func tryAgxpsApsProfileDataGetSystemTimestamps(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetSystemTimestamps == nil {
+	if _agxpsApsProfileDataGetSystemTimestampsSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_system_timestamps", "", _agxpsApsProfileDataGetSystemTimestampsErr)
 	}
-	return _agxpsApsProfileDataGetSystemTimestamps(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetSystemTimestampsSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetSystemTimestamps signature evidence: gputrace internal/agxps/counterprobe_manual_test.go, live capture.
@@ -622,14 +673,15 @@ func AgxpsApsProfileDataGetSystemTimestamps(profileData AGXPSProfileData, out *u
 	return tryAgxpsApsProfileDataGetSystemTimestamps(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetWorkCliqueEnd func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetWorkCliqueEndSymbol uintptr
 var _agxpsApsProfileDataGetWorkCliqueEndErr error
 
 func tryAgxpsApsProfileDataGetWorkCliqueEnd(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetWorkCliqueEnd == nil {
+	if _agxpsApsProfileDataGetWorkCliqueEndSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_work_clique_end", "", _agxpsApsProfileDataGetWorkCliqueEndErr)
 	}
-	return _agxpsApsProfileDataGetWorkCliqueEnd(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetWorkCliqueEndSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetWorkCliqueEnd signature unverified against the installed image; recorded from another build: IPSW disassembly, GTShaderProfiler arm64 UUID 4115D609-CBAF-3394-8F8E-564F03F8588E: 0x4ec204 ldr x12, 0x4ec210 str x12,[x1],#8.
@@ -637,14 +689,15 @@ func AgxpsApsProfileDataGetWorkCliqueEnd(profileData AGXPSProfileData, out *uint
 	return tryAgxpsApsProfileDataGetWorkCliqueEnd(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetWorkCliqueInstructionTrace func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetWorkCliqueInstructionTraceSymbol uintptr
 var _agxpsApsProfileDataGetWorkCliqueInstructionTraceErr error
 
 func tryAgxpsApsProfileDataGetWorkCliqueInstructionTrace(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetWorkCliqueInstructionTrace == nil {
+	if _agxpsApsProfileDataGetWorkCliqueInstructionTraceSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_work_clique_instruction_trace", "", _agxpsApsProfileDataGetWorkCliqueInstructionTraceErr)
 	}
-	return _agxpsApsProfileDataGetWorkCliqueInstructionTrace(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetWorkCliqueInstructionTraceSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetWorkCliqueInstructionTrace signature unverified against the installed image; recorded from another build: IPSW disassembly, GTShaderProfiler arm64 UUID 4115D609-CBAF-3394-8F8E-564F03F8588E: 0x4ec6d0 ldr x10, 0x4ec6d4 str x10,[x1],#8.
@@ -652,14 +705,15 @@ func AgxpsApsProfileDataGetWorkCliqueInstructionTrace(profileData AGXPSProfileDa
 	return tryAgxpsApsProfileDataGetWorkCliqueInstructionTrace(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetWorkCliqueStart func(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) bool
+var _agxpsApsProfileDataGetWorkCliqueStartSymbol uintptr
 var _agxpsApsProfileDataGetWorkCliqueStartErr error
 
 func tryAgxpsApsProfileDataGetWorkCliqueStart(profileData AGXPSProfileData, out *uint64, first uint64, count uint64) (bool, error) {
-	if _agxpsApsProfileDataGetWorkCliqueStart == nil {
+	if _agxpsApsProfileDataGetWorkCliqueStartSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_get_work_clique_start", "", _agxpsApsProfileDataGetWorkCliqueStartErr)
 	}
-	return _agxpsApsProfileDataGetWorkCliqueStart(profileData, out, first, count), nil
+	_r1 := appleffi.Call4(_agxpsApsProfileDataGetWorkCliqueStartSymbol, uintptr(profileData), uintptr(unsafe.Pointer(out)), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataGetWorkCliqueStart signature unverified against the installed image; recorded from another build: IPSW disassembly, GTShaderProfiler arm64 UUID 4115D609-CBAF-3394-8F8E-564F03F8588E: 0x4ec14c ldr x12, 0x4ec158 str x12,[x1],#8.
@@ -667,14 +721,15 @@ func AgxpsApsProfileDataGetWorkCliqueStart(profileData AGXPSProfileData, out *ui
 	return tryAgxpsApsProfileDataGetWorkCliqueStart(profileData, out, first, count)
 }
 
-var _agxpsApsProfileDataGetWorkCliquesNum func(profileData AGXPSProfileData) uint64
+var _agxpsApsProfileDataGetWorkCliquesNumSymbol uintptr
 var _agxpsApsProfileDataGetWorkCliquesNumErr error
 
 func tryAgxpsApsProfileDataGetWorkCliquesNum(profileData AGXPSProfileData) (uint64, error) {
-	if _agxpsApsProfileDataGetWorkCliquesNum == nil {
+	if _agxpsApsProfileDataGetWorkCliquesNumSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_profile_data_get_work_cliques_num", "", _agxpsApsProfileDataGetWorkCliquesNumErr)
 	}
-	return _agxpsApsProfileDataGetWorkCliquesNum(profileData), nil
+	_r1 := appleffi.Call1(_agxpsApsProfileDataGetWorkCliquesNumSymbol, uintptr(profileData))
+	return uint64(_r1), nil
 }
 
 // AgxpsApsProfileDataGetWorkCliquesNum signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -682,14 +737,15 @@ func AgxpsApsProfileDataGetWorkCliquesNum(profileData AGXPSProfileData) (uint64,
 	return tryAgxpsApsProfileDataGetWorkCliquesNum(profileData)
 }
 
-var _agxpsApsProfileDataIsValid func(profileData AGXPSProfileData) bool
+var _agxpsApsProfileDataIsValidSymbol uintptr
 var _agxpsApsProfileDataIsValidErr error
 
 func tryAgxpsApsProfileDataIsValid(profileData AGXPSProfileData) (bool, error) {
-	if _agxpsApsProfileDataIsValid == nil {
+	if _agxpsApsProfileDataIsValidSymbol == 0 {
 		return false, symbolCallError("agxps_aps_profile_data_is_valid", "", _agxpsApsProfileDataIsValidErr)
 	}
-	return _agxpsApsProfileDataIsValid(profileData), nil
+	_r1 := appleffi.Call1(_agxpsApsProfileDataIsValidSymbol, uintptr(profileData))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsApsProfileDataIsValid signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -697,14 +753,17 @@ func AgxpsApsProfileDataIsValid(profileData AGXPSProfileData) (bool, error) {
 	return tryAgxpsApsProfileDataIsValid(profileData)
 }
 
-var _agxpsApsSystemTimestampToNanoseconds func(timestamp uint64) float64
+var _agxpsApsSystemTimestampToNanosecondsSymbol uintptr
 var _agxpsApsSystemTimestampToNanosecondsErr error
 
 func tryAgxpsApsSystemTimestampToNanoseconds(timestamp uint64) (float64, error) {
-	if _agxpsApsSystemTimestampToNanoseconds == nil {
+	if _agxpsApsSystemTimestampToNanosecondsSymbol == 0 {
 		return 0.0, symbolCallError("agxps_aps_system_timestamp_to_nanoseconds", "", _agxpsApsSystemTimestampToNanosecondsErr)
 	}
-	return _agxpsApsSystemTimestampToNanoseconds(timestamp), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(timestamp)
+	_, _rf1 := appleffi.CallFloat(_agxpsApsSystemTimestampToNanosecondsSymbol, 1, &_args, 0)
+	return math.Float64frombits(uint64(_rf1)), nil
 }
 
 // AgxpsApsSystemTimestampToNanoseconds signature evidence: IPSW disassembly 0x4ee29c, floating-point return; gputrace internal/agxps/counterprobe_manual_test.go, live capture.
@@ -712,77 +771,82 @@ func AgxpsApsSystemTimestampToNanoseconds(timestamp uint64) (float64, error) {
 	return tryAgxpsApsSystemTimestampToNanoseconds(timestamp)
 }
 
-var _agxpsApsTimingAnalyzerGetNumCommands func(analyzer uintptr, kind uint32) uint64
+var _agxpsApsTimingAnalyzerGetNumCommandsSymbol uintptr
 var _agxpsApsTimingAnalyzerGetNumCommandsErr error
 
 func tryAgxpsApsTimingAnalyzerGetNumCommands(analyzer uintptr, kind uint32) (uint64, error) {
-	if _agxpsApsTimingAnalyzerGetNumCommands == nil {
+	if _agxpsApsTimingAnalyzerGetNumCommandsSymbol == 0 {
 		return 0, symbolCallError("agxps_aps_timing_analyzer_get_num_commands", "", _agxpsApsTimingAnalyzerGetNumCommandsErr)
 	}
-	return _agxpsApsTimingAnalyzerGetNumCommands(analyzer, kind), nil
+	_r1 := appleffi.Call2(_agxpsApsTimingAnalyzerGetNumCommandsSymbol, analyzer, uintptr(kind))
+	return uint64(_r1), nil
 }
 
-// AgxpsApsTimingAnalyzerGetNumCommands signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6268 reads w1 (sub w9,w1,#1; cmp w1,#1) and returns a 64-bit product in x0.
+// AgxpsApsTimingAnalyzerGetNumCommands signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6268 reads w1 (sub w9,w1,#1; cmp w1,#1) and returns a 64-bit product in x0.
 func AgxpsApsTimingAnalyzerGetNumCommands(analyzer uintptr, kind uint32) (uint64, error) {
 	return tryAgxpsApsTimingAnalyzerGetNumCommands(analyzer, kind)
 }
 
-var _agxpsApsTimingAnalyzerGetNumWorkCliques func(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) bool
+var _agxpsApsTimingAnalyzerGetNumWorkCliquesSymbol uintptr
 var _agxpsApsTimingAnalyzerGetNumWorkCliquesErr error
 
 func tryAgxpsApsTimingAnalyzerGetNumWorkCliques(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
-	if _agxpsApsTimingAnalyzerGetNumWorkCliques == nil {
+	if _agxpsApsTimingAnalyzerGetNumWorkCliquesSymbol == 0 {
 		return false, symbolCallError("agxps_aps_timing_analyzer_get_num_work_cliques", "", _agxpsApsTimingAnalyzerGetNumWorkCliquesErr)
 	}
-	return _agxpsApsTimingAnalyzerGetNumWorkCliques(analyzer, kind, out, first, count), nil
+	_r1 := appleffi.Call5(_agxpsApsTimingAnalyzerGetNumWorkCliquesSymbol, analyzer, uintptr(kind), uintptr(out), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsTimingAnalyzerGetNumWorkCliques signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6724 reads w1, null-checks x2, copies field +0x48 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
+// AgxpsApsTimingAnalyzerGetNumWorkCliques signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6724 reads w1, null-checks x2, copies field +0x48 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
 func AgxpsApsTimingAnalyzerGetNumWorkCliques(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
 	return tryAgxpsApsTimingAnalyzerGetNumWorkCliques(analyzer, kind, out, first, count)
 }
 
-var _agxpsApsTimingAnalyzerGetWorkCliquesAverageDuration func(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) bool
+var _agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationSymbol uintptr
 var _agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationErr error
 
 func tryAgxpsApsTimingAnalyzerGetWorkCliquesAverageDuration(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
-	if _agxpsApsTimingAnalyzerGetWorkCliquesAverageDuration == nil {
+	if _agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationSymbol == 0 {
 		return false, symbolCallError("agxps_aps_timing_analyzer_get_work_cliques_average_duration", "", _agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationErr)
 	}
-	return _agxpsApsTimingAnalyzerGetWorkCliquesAverageDuration(analyzer, kind, out, first, count), nil
+	_r1 := appleffi.Call5(_agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationSymbol, analyzer, uintptr(kind), uintptr(out), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsTimingAnalyzerGetWorkCliquesAverageDuration signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6524 reads w1, null-checks x2, copies field +0x28 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
+// AgxpsApsTimingAnalyzerGetWorkCliquesAverageDuration signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6524 reads w1, null-checks x2, copies field +0x28 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
 func AgxpsApsTimingAnalyzerGetWorkCliquesAverageDuration(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
 	return tryAgxpsApsTimingAnalyzerGetWorkCliquesAverageDuration(analyzer, kind, out, first, count)
 }
 
-var _agxpsApsTimingAnalyzerGetWorkCliquesMaxDuration func(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) bool
+var _agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationSymbol uintptr
 var _agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationErr error
 
 func tryAgxpsApsTimingAnalyzerGetWorkCliquesMaxDuration(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
-	if _agxpsApsTimingAnalyzerGetWorkCliquesMaxDuration == nil {
+	if _agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationSymbol == 0 {
 		return false, symbolCallError("agxps_aps_timing_analyzer_get_work_cliques_max_duration", "", _agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationErr)
 	}
-	return _agxpsApsTimingAnalyzerGetWorkCliquesMaxDuration(analyzer, kind, out, first, count), nil
+	_r1 := appleffi.Call5(_agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationSymbol, analyzer, uintptr(kind), uintptr(out), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsTimingAnalyzerGetWorkCliquesMaxDuration signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6624 reads w1, null-checks x2, copies field +0x40 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
+// AgxpsApsTimingAnalyzerGetWorkCliquesMaxDuration signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f6624 reads w1, null-checks x2, copies field +0x40 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
 func AgxpsApsTimingAnalyzerGetWorkCliquesMaxDuration(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
 	return tryAgxpsApsTimingAnalyzerGetWorkCliquesMaxDuration(analyzer, kind, out, first, count)
 }
 
-var _agxpsApsTimingAnalyzerGetWorkCliquesMinDuration func(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) bool
+var _agxpsApsTimingAnalyzerGetWorkCliquesMinDurationSymbol uintptr
 var _agxpsApsTimingAnalyzerGetWorkCliquesMinDurationErr error
 
 func tryAgxpsApsTimingAnalyzerGetWorkCliquesMinDuration(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
-	if _agxpsApsTimingAnalyzerGetWorkCliquesMinDuration == nil {
+	if _agxpsApsTimingAnalyzerGetWorkCliquesMinDurationSymbol == 0 {
 		return false, symbolCallError("agxps_aps_timing_analyzer_get_work_cliques_min_duration", "", _agxpsApsTimingAnalyzerGetWorkCliquesMinDurationErr)
 	}
-	return _agxpsApsTimingAnalyzerGetWorkCliquesMinDuration(analyzer, kind, out, first, count), nil
+	_r1 := appleffi.Call5(_agxpsApsTimingAnalyzerGetWorkCliquesMinDurationSymbol, analyzer, uintptr(kind), uintptr(out), uintptr(first), uintptr(count))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsApsTimingAnalyzerGetWorkCliquesMinDuration signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f65a4 reads w1, null-checks x2, copies field +0x38 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
+// AgxpsApsTimingAnalyzerGetWorkCliquesMinDuration signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4f65a4 reads w1, null-checks x2, copies field +0x38 of each record from index x3 for x4 records with a 64-bit store (str x10,[x2],#8), and returns and w0,w8,#1.
 func AgxpsApsTimingAnalyzerGetWorkCliquesMinDuration(analyzer uintptr, kind uint32, out unsafe.Pointer, first uint64, count uint64) (bool, error) {
 	return tryAgxpsApsTimingAnalyzerGetWorkCliquesMinDuration(analyzer, kind, out, first, count)
 }
@@ -817,14 +881,15 @@ func AgxpsCounterObfuscatedName(name string) (*byte, error) {
 	return tryAgxpsCounterObfuscatedName(name)
 }
 
-var _agxpsGPUCreate func(gen uint32, variant uint32, rev uint32, exact bool) AGXPSGPU
+var _agxpsGPUCreateSymbol uintptr
 var _agxpsGPUCreateErr error
 
 func tryAgxpsGPUCreate(gen uint32, variant uint32, rev uint32, exact bool) (AGXPSGPU, error) {
-	if _agxpsGPUCreate == nil {
+	if _agxpsGPUCreateSymbol == 0 {
 		return *new(AGXPSGPU), symbolCallError("agxps_gpu_create", "", _agxpsGPUCreateErr)
 	}
-	return _agxpsGPUCreate(gen, variant, rev, exact), nil
+	_r1 := appleffi.Call4(_agxpsGPUCreateSymbol, uintptr(gen), uintptr(variant), uintptr(rev), ffiBoolToUintptr(exact))
+	return AGXPSGPU(_r1), nil
 }
 
 // AgxpsGPUCreate signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV GTShaderProfiler (Xcode 26.4): 0x49b528 "mov x23, x3" reads a fourth argument and 0x49b5a8 "tbnz w23, #0x0" tests only its bit 0, so it is a bool gating the revision fallback.
@@ -832,14 +897,14 @@ func AgxpsGPUCreate(gen uint32, variant uint32, rev uint32, exact bool) (AGXPSGP
 	return tryAgxpsGPUCreate(gen, variant, rev, exact)
 }
 
-var _agxpsGPUDestroy func(gpu AGXPSGPU)
+var _agxpsGPUDestroySymbol uintptr
 var _agxpsGPUDestroyErr error
 
 func tryAgxpsGPUDestroy(gpu AGXPSGPU) error {
-	if _agxpsGPUDestroy == nil {
+	if _agxpsGPUDestroySymbol == 0 {
 		return symbolCallError("agxps_gpu_destroy", "", _agxpsGPUDestroyErr)
 	}
-	_agxpsGPUDestroy(gpu)
+	appleffi.Call1(_agxpsGPUDestroySymbol, uintptr(gpu))
 	return nil
 }
 
@@ -848,14 +913,15 @@ func AgxpsGPUDestroy(gpu AGXPSGPU) error {
 	return tryAgxpsGPUDestroy(gpu)
 }
 
-var _agxpsGPUFormatName func(gpu AGXPSGPU, buf *byte, size uint64) int32
+var _agxpsGPUFormatNameSymbol uintptr
 var _agxpsGPUFormatNameErr error
 
 func tryAgxpsGPUFormatName(gpu AGXPSGPU, buf *byte, size uint64) (int32, error) {
-	if _agxpsGPUFormatName == nil {
+	if _agxpsGPUFormatNameSymbol == 0 {
 		return 0, symbolCallError("agxps_gpu_format_name", "", _agxpsGPUFormatNameErr)
 	}
-	return _agxpsGPUFormatName(gpu, buf, size), nil
+	_r1 := appleffi.Call3(_agxpsGPUFormatNameSymbol, uintptr(gpu), uintptr(unsafe.Pointer(buf)), uintptr(size))
+	return int32(_r1), nil
 }
 
 // AgxpsGPUFormatName signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -863,14 +929,15 @@ func AgxpsGPUFormatName(gpu AGXPSGPU, buf *byte, size uint64) (int32, error) {
 	return tryAgxpsGPUFormatName(gpu, buf, size)
 }
 
-var _agxpsGPUGetGen func(gpu AGXPSGPU) uint32
+var _agxpsGPUGetGenSymbol uintptr
 var _agxpsGPUGetGenErr error
 
 func tryAgxpsGPUGetGen(gpu AGXPSGPU) (uint32, error) {
-	if _agxpsGPUGetGen == nil {
+	if _agxpsGPUGetGenSymbol == 0 {
 		return 0, symbolCallError("agxps_gpu_get_gen", "", _agxpsGPUGetGenErr)
 	}
-	return _agxpsGPUGetGen(gpu), nil
+	_r1 := appleffi.Call1(_agxpsGPUGetGenSymbol, uintptr(gpu))
+	return uint32(_r1), nil
 }
 
 // AgxpsGPUGetGen signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -878,14 +945,15 @@ func AgxpsGPUGetGen(gpu AGXPSGPU) (uint32, error) {
 	return tryAgxpsGPUGetGen(gpu)
 }
 
-var _agxpsGPUGetRev func(gpu AGXPSGPU) uint32
+var _agxpsGPUGetRevSymbol uintptr
 var _agxpsGPUGetRevErr error
 
 func tryAgxpsGPUGetRev(gpu AGXPSGPU) (uint32, error) {
-	if _agxpsGPUGetRev == nil {
+	if _agxpsGPUGetRevSymbol == 0 {
 		return 0, symbolCallError("agxps_gpu_get_rev", "", _agxpsGPUGetRevErr)
 	}
-	return _agxpsGPUGetRev(gpu), nil
+	_r1 := appleffi.Call1(_agxpsGPUGetRevSymbol, uintptr(gpu))
+	return uint32(_r1), nil
 }
 
 // AgxpsGPUGetRev signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -893,14 +961,15 @@ func AgxpsGPUGetRev(gpu AGXPSGPU) (uint32, error) {
 	return tryAgxpsGPUGetRev(gpu)
 }
 
-var _agxpsGPUGetVariant func(gpu AGXPSGPU) uint32
+var _agxpsGPUGetVariantSymbol uintptr
 var _agxpsGPUGetVariantErr error
 
 func tryAgxpsGPUGetVariant(gpu AGXPSGPU) (uint32, error) {
-	if _agxpsGPUGetVariant == nil {
+	if _agxpsGPUGetVariantSymbol == 0 {
 		return 0, symbolCallError("agxps_gpu_get_variant", "", _agxpsGPUGetVariantErr)
 	}
-	return _agxpsGPUGetVariant(gpu), nil
+	_r1 := appleffi.Call1(_agxpsGPUGetVariantSymbol, uintptr(gpu))
+	return uint32(_r1), nil
 }
 
 // AgxpsGPUGetVariant signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -908,14 +977,15 @@ func AgxpsGPUGetVariant(gpu AGXPSGPU) (uint32, error) {
 	return tryAgxpsGPUGetVariant(gpu)
 }
 
-var _agxpsGPUIsValid func(gpu AGXPSGPU) bool
+var _agxpsGPUIsValidSymbol uintptr
 var _agxpsGPUIsValidErr error
 
 func tryAgxpsGPUIsValid(gpu AGXPSGPU) (bool, error) {
-	if _agxpsGPUIsValid == nil {
+	if _agxpsGPUIsValidSymbol == 0 {
 		return false, symbolCallError("agxps_gpu_is_valid", "", _agxpsGPUIsValidErr)
 	}
-	return _agxpsGPUIsValid(gpu), nil
+	_r1 := appleffi.Call1(_agxpsGPUIsValidSymbol, uintptr(gpu))
+	return byte(_r1) != 0, nil
 }
 
 // AgxpsGPUIsValid signature evidence: none recorded; the argument count, order, and types are unverified and may all be wrong.
@@ -923,17 +993,18 @@ func AgxpsGPUIsValid(gpu AGXPSGPU) (bool, error) {
 	return tryAgxpsGPUIsValid(gpu)
 }
 
-var _agxpsInitialize func(a unsafe.Pointer, na uint64, b unsafe.Pointer, nb uint64) bool
+var _agxpsInitializeSymbol uintptr
 var _agxpsInitializeErr error
 
 func tryAgxpsInitialize(a unsafe.Pointer, na uint64, b unsafe.Pointer, nb uint64) (bool, error) {
-	if _agxpsInitialize == nil {
+	if _agxpsInitializeSymbol == 0 {
 		return false, symbolCallError("agxps_initialize", "", _agxpsInitializeErr)
 	}
-	return _agxpsInitialize(a, na, b, nb), nil
+	_r1 := appleffi.Call4(_agxpsInitializeSymbol, uintptr(a), uintptr(na), uintptr(b), uintptr(nb))
+	return byte(_r1) != 0, nil
 }
 
-// AgxpsInitialize signature derived from otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4c45a0 saves x0..x3 (stp x3,x0; mov x22,x2; str x1) before any call, and 0x4c48f4 returns the byte ldurb w0,[x29,#-0x61].
+// AgxpsInitialize signature unverified against the installed image; recorded from another build: otool -arch arm64 -tvV of GTShaderProfiler UUID 9806CB17-3254-3EBA-9AC0-1695C4816808 (Xcode 26.6), read by hand: 0x4c45a0 saves x0..x3 (stp x3,x0; mov x22,x2; str x1) before any call, and 0x4c48f4 returns the byte ldurb w0,[x29,#-0x61].
 func AgxpsInitialize(a unsafe.Pointer, na uint64, b unsafe.Pointer, nb uint64) (bool, error) {
 	return tryAgxpsInitialize(a, na, b, nb)
 }
@@ -942,58 +1013,58 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_agxpsApsCliqueInstructionTraceGetExecutionEvents, &_agxpsApsCliqueInstructionTraceGetExecutionEventsErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_execution_events", "")
-	registerFunc(&_agxpsApsCliqueInstructionTraceGetExecutionEventsNum, &_agxpsApsCliqueInstructionTraceGetExecutionEventsNumErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_execution_events_num", "")
-	registerFunc(&_agxpsApsCliqueInstructionTraceGetPCAdvances, &_agxpsApsCliqueInstructionTraceGetPCAdvancesErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_pc_advances", "")
-	registerFunc(&_agxpsApsCliqueInstructionTraceGetPCAdvancesNum, &_agxpsApsCliqueInstructionTraceGetPCAdvancesNumErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_pc_advances_num", "")
-	registerFunc(&_agxpsApsCliqueInstructionTraceGetTimestampReferences, &_agxpsApsCliqueInstructionTraceGetTimestampReferencesErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_timestamp_references", "")
-	registerFunc(&_agxpsApsCliqueInstructionTraceGetTimestampReferencesNum, &_agxpsApsCliqueInstructionTraceGetTimestampReferencesNumErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_timestamp_references_num", "")
-	registerFunc(&_agxpsApsGPUIsSupported, &_agxpsApsGPUIsSupportedErr, frameworkHandle, "agxps_aps_gpu_is_supported", "")
-	registerFunc(&_agxpsApsParserCreate, &_agxpsApsParserCreateErr, frameworkHandle, "agxps_aps_parser_create", "")
-	registerFunc(&_agxpsApsParserDestroy, &_agxpsApsParserDestroyErr, frameworkHandle, "agxps_aps_parser_destroy", "")
-	registerFunc(&_agxpsApsParserIsValid, &_agxpsApsParserIsValidErr, frameworkHandle, "agxps_aps_parser_is_valid", "")
-	registerFunc(&_agxpsApsParserParse, &_agxpsApsParserParseErr, frameworkHandle, "agxps_aps_parser_parse", "")
-	registerFunc(&_agxpsApsProfileDataDestroy, &_agxpsApsProfileDataDestroyErr, frameworkHandle, "agxps_aps_profile_data_destroy", "")
+	registerSymbol(&_agxpsApsCliqueInstructionTraceGetExecutionEventsSymbol, &_agxpsApsCliqueInstructionTraceGetExecutionEventsErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_execution_events", "")
+	registerSymbol(&_agxpsApsCliqueInstructionTraceGetExecutionEventsNumSymbol, &_agxpsApsCliqueInstructionTraceGetExecutionEventsNumErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_execution_events_num", "")
+	registerSymbol(&_agxpsApsCliqueInstructionTraceGetPCAdvancesSymbol, &_agxpsApsCliqueInstructionTraceGetPCAdvancesErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_pc_advances", "")
+	registerSymbol(&_agxpsApsCliqueInstructionTraceGetPCAdvancesNumSymbol, &_agxpsApsCliqueInstructionTraceGetPCAdvancesNumErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_pc_advances_num", "")
+	registerSymbol(&_agxpsApsCliqueInstructionTraceGetTimestampReferencesSymbol, &_agxpsApsCliqueInstructionTraceGetTimestampReferencesErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_timestamp_references", "")
+	registerSymbol(&_agxpsApsCliqueInstructionTraceGetTimestampReferencesNumSymbol, &_agxpsApsCliqueInstructionTraceGetTimestampReferencesNumErr, frameworkHandle, "agxps_aps_clique_instruction_trace_get_timestamp_references_num", "")
+	registerSymbol(&_agxpsApsGPUIsSupportedSymbol, &_agxpsApsGPUIsSupportedErr, frameworkHandle, "agxps_aps_gpu_is_supported", "")
+	registerSymbol(&_agxpsApsParserCreateSymbol, &_agxpsApsParserCreateErr, frameworkHandle, "agxps_aps_parser_create", "")
+	registerSymbol(&_agxpsApsParserDestroySymbol, &_agxpsApsParserDestroyErr, frameworkHandle, "agxps_aps_parser_destroy", "")
+	registerSymbol(&_agxpsApsParserIsValidSymbol, &_agxpsApsParserIsValidErr, frameworkHandle, "agxps_aps_parser_is_valid", "")
+	registerSymbol(&_agxpsApsParserParseSymbol, &_agxpsApsParserParseErr, frameworkHandle, "agxps_aps_parser_parse", "")
+	registerSymbol(&_agxpsApsProfileDataDestroySymbol, &_agxpsApsProfileDataDestroyErr, frameworkHandle, "agxps_aps_profile_data_destroy", "")
 	registerFunc(&_agxpsApsProfileDataGetCounterGroupID, &_agxpsApsProfileDataGetCounterGroupIDErr, frameworkHandle, "agxps_aps_profile_data_get_counter_group_id", "")
-	registerFunc(&_agxpsApsProfileDataGetCounterGroupMetadata, &_agxpsApsProfileDataGetCounterGroupMetadataErr, frameworkHandle, "agxps_aps_profile_data_get_counter_group_metadata", "")
-	registerFunc(&_agxpsApsProfileDataGetCounterNames, &_agxpsApsProfileDataGetCounterNamesErr, frameworkHandle, "agxps_aps_profile_data_get_counter_names", "")
-	registerFunc(&_agxpsApsProfileDataGetCounterNum, &_agxpsApsProfileDataGetCounterNumErr, frameworkHandle, "agxps_aps_profile_data_get_counter_num", "")
-	registerFunc(&_agxpsApsProfileDataGetCounterValues, &_agxpsApsProfileDataGetCounterValuesErr, frameworkHandle, "agxps_aps_profile_data_get_counter_values", "")
-	registerFunc(&_agxpsApsProfileDataGetCounterValuesNum, &_agxpsApsProfileDataGetCounterValuesNumErr, frameworkHandle, "agxps_aps_profile_data_get_counter_values_num", "")
+	registerSymbol(&_agxpsApsProfileDataGetCounterGroupMetadataSymbol, &_agxpsApsProfileDataGetCounterGroupMetadataErr, frameworkHandle, "agxps_aps_profile_data_get_counter_group_metadata", "")
+	registerSymbol(&_agxpsApsProfileDataGetCounterNamesSymbol, &_agxpsApsProfileDataGetCounterNamesErr, frameworkHandle, "agxps_aps_profile_data_get_counter_names", "")
+	registerSymbol(&_agxpsApsProfileDataGetCounterNumSymbol, &_agxpsApsProfileDataGetCounterNumErr, frameworkHandle, "agxps_aps_profile_data_get_counter_num", "")
+	registerSymbol(&_agxpsApsProfileDataGetCounterValuesSymbol, &_agxpsApsProfileDataGetCounterValuesErr, frameworkHandle, "agxps_aps_profile_data_get_counter_values", "")
+	registerSymbol(&_agxpsApsProfileDataGetCounterValuesNumSymbol, &_agxpsApsProfileDataGetCounterValuesNumErr, frameworkHandle, "agxps_aps_profile_data_get_counter_values_num", "")
 	registerFunc(&_agxpsApsProfileDataGetEslCliqueCliqueID, &_agxpsApsProfileDataGetEslCliqueCliqueIDErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_clique_id", "")
-	registerFunc(&_agxpsApsProfileDataGetEslCliqueEnd, &_agxpsApsProfileDataGetEslCliqueEndErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_end", "")
-	registerFunc(&_agxpsApsProfileDataGetEslCliqueEslID, &_agxpsApsProfileDataGetEslCliqueEslIDErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_esl_id", "")
-	registerFunc(&_agxpsApsProfileDataGetEslCliqueInstructionTrace, &_agxpsApsProfileDataGetEslCliqueInstructionTraceErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_instruction_trace", "")
-	registerFunc(&_agxpsApsProfileDataGetEslCliqueKickID, &_agxpsApsProfileDataGetEslCliqueKickIDErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_kick_id", "")
+	registerSymbol(&_agxpsApsProfileDataGetEslCliqueEndSymbol, &_agxpsApsProfileDataGetEslCliqueEndErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_end", "")
+	registerSymbol(&_agxpsApsProfileDataGetEslCliqueEslIDSymbol, &_agxpsApsProfileDataGetEslCliqueEslIDErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_esl_id", "")
+	registerSymbol(&_agxpsApsProfileDataGetEslCliqueInstructionTraceSymbol, &_agxpsApsProfileDataGetEslCliqueInstructionTraceErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_instruction_trace", "")
+	registerSymbol(&_agxpsApsProfileDataGetEslCliqueKickIDSymbol, &_agxpsApsProfileDataGetEslCliqueKickIDErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_kick_id", "")
 	registerFunc(&_agxpsApsProfileDataGetEslCliqueMissingEnd, &_agxpsApsProfileDataGetEslCliqueMissingEndErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_missing_end", "")
-	registerFunc(&_agxpsApsProfileDataGetEslCliqueStart, &_agxpsApsProfileDataGetEslCliqueStartErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_start", "")
-	registerFunc(&_agxpsApsProfileDataGetEslCliquesNum, &_agxpsApsProfileDataGetEslCliquesNumErr, frameworkHandle, "agxps_aps_profile_data_get_esl_cliques_num", "")
-	registerFunc(&_agxpsApsProfileDataGetKickEnd, &_agxpsApsProfileDataGetKickEndErr, frameworkHandle, "agxps_aps_profile_data_get_kick_end", "")
-	registerFunc(&_agxpsApsProfileDataGetKickID, &_agxpsApsProfileDataGetKickIDErr, frameworkHandle, "agxps_aps_profile_data_get_kick_id", "")
-	registerFunc(&_agxpsApsProfileDataGetKickKickSlot, &_agxpsApsProfileDataGetKickKickSlotErr, frameworkHandle, "agxps_aps_profile_data_get_kick_kick_slot", "")
-	registerFunc(&_agxpsApsProfileDataGetKickSoftwareID, &_agxpsApsProfileDataGetKickSoftwareIDErr, frameworkHandle, "agxps_aps_profile_data_get_kick_software_id", "")
-	registerFunc(&_agxpsApsProfileDataGetKickStart, &_agxpsApsProfileDataGetKickStartErr, frameworkHandle, "agxps_aps_profile_data_get_kick_start", "")
-	registerFunc(&_agxpsApsProfileDataGetKicksNum, &_agxpsApsProfileDataGetKicksNumErr, frameworkHandle, "agxps_aps_profile_data_get_kicks_num", "")
-	registerFunc(&_agxpsApsProfileDataGetSystemTimestamps, &_agxpsApsProfileDataGetSystemTimestampsErr, frameworkHandle, "agxps_aps_profile_data_get_system_timestamps", "")
-	registerFunc(&_agxpsApsProfileDataGetWorkCliqueEnd, &_agxpsApsProfileDataGetWorkCliqueEndErr, frameworkHandle, "agxps_aps_profile_data_get_work_clique_end", "")
-	registerFunc(&_agxpsApsProfileDataGetWorkCliqueInstructionTrace, &_agxpsApsProfileDataGetWorkCliqueInstructionTraceErr, frameworkHandle, "agxps_aps_profile_data_get_work_clique_instruction_trace", "")
-	registerFunc(&_agxpsApsProfileDataGetWorkCliqueStart, &_agxpsApsProfileDataGetWorkCliqueStartErr, frameworkHandle, "agxps_aps_profile_data_get_work_clique_start", "")
-	registerFunc(&_agxpsApsProfileDataGetWorkCliquesNum, &_agxpsApsProfileDataGetWorkCliquesNumErr, frameworkHandle, "agxps_aps_profile_data_get_work_cliques_num", "")
-	registerFunc(&_agxpsApsProfileDataIsValid, &_agxpsApsProfileDataIsValidErr, frameworkHandle, "agxps_aps_profile_data_is_valid", "")
-	registerFunc(&_agxpsApsSystemTimestampToNanoseconds, &_agxpsApsSystemTimestampToNanosecondsErr, frameworkHandle, "agxps_aps_system_timestamp_to_nanoseconds", "")
-	registerFunc(&_agxpsApsTimingAnalyzerGetNumCommands, &_agxpsApsTimingAnalyzerGetNumCommandsErr, frameworkHandle, "agxps_aps_timing_analyzer_get_num_commands", "")
-	registerFunc(&_agxpsApsTimingAnalyzerGetNumWorkCliques, &_agxpsApsTimingAnalyzerGetNumWorkCliquesErr, frameworkHandle, "agxps_aps_timing_analyzer_get_num_work_cliques", "")
-	registerFunc(&_agxpsApsTimingAnalyzerGetWorkCliquesAverageDuration, &_agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationErr, frameworkHandle, "agxps_aps_timing_analyzer_get_work_cliques_average_duration", "")
-	registerFunc(&_agxpsApsTimingAnalyzerGetWorkCliquesMaxDuration, &_agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationErr, frameworkHandle, "agxps_aps_timing_analyzer_get_work_cliques_max_duration", "")
-	registerFunc(&_agxpsApsTimingAnalyzerGetWorkCliquesMinDuration, &_agxpsApsTimingAnalyzerGetWorkCliquesMinDurationErr, frameworkHandle, "agxps_aps_timing_analyzer_get_work_cliques_min_duration", "")
+	registerSymbol(&_agxpsApsProfileDataGetEslCliqueStartSymbol, &_agxpsApsProfileDataGetEslCliqueStartErr, frameworkHandle, "agxps_aps_profile_data_get_esl_clique_start", "")
+	registerSymbol(&_agxpsApsProfileDataGetEslCliquesNumSymbol, &_agxpsApsProfileDataGetEslCliquesNumErr, frameworkHandle, "agxps_aps_profile_data_get_esl_cliques_num", "")
+	registerSymbol(&_agxpsApsProfileDataGetKickEndSymbol, &_agxpsApsProfileDataGetKickEndErr, frameworkHandle, "agxps_aps_profile_data_get_kick_end", "")
+	registerSymbol(&_agxpsApsProfileDataGetKickIDSymbol, &_agxpsApsProfileDataGetKickIDErr, frameworkHandle, "agxps_aps_profile_data_get_kick_id", "")
+	registerSymbol(&_agxpsApsProfileDataGetKickKickSlotSymbol, &_agxpsApsProfileDataGetKickKickSlotErr, frameworkHandle, "agxps_aps_profile_data_get_kick_kick_slot", "")
+	registerSymbol(&_agxpsApsProfileDataGetKickSoftwareIDSymbol, &_agxpsApsProfileDataGetKickSoftwareIDErr, frameworkHandle, "agxps_aps_profile_data_get_kick_software_id", "")
+	registerSymbol(&_agxpsApsProfileDataGetKickStartSymbol, &_agxpsApsProfileDataGetKickStartErr, frameworkHandle, "agxps_aps_profile_data_get_kick_start", "")
+	registerSymbol(&_agxpsApsProfileDataGetKicksNumSymbol, &_agxpsApsProfileDataGetKicksNumErr, frameworkHandle, "agxps_aps_profile_data_get_kicks_num", "")
+	registerSymbol(&_agxpsApsProfileDataGetSystemTimestampsSymbol, &_agxpsApsProfileDataGetSystemTimestampsErr, frameworkHandle, "agxps_aps_profile_data_get_system_timestamps", "")
+	registerSymbol(&_agxpsApsProfileDataGetWorkCliqueEndSymbol, &_agxpsApsProfileDataGetWorkCliqueEndErr, frameworkHandle, "agxps_aps_profile_data_get_work_clique_end", "")
+	registerSymbol(&_agxpsApsProfileDataGetWorkCliqueInstructionTraceSymbol, &_agxpsApsProfileDataGetWorkCliqueInstructionTraceErr, frameworkHandle, "agxps_aps_profile_data_get_work_clique_instruction_trace", "")
+	registerSymbol(&_agxpsApsProfileDataGetWorkCliqueStartSymbol, &_agxpsApsProfileDataGetWorkCliqueStartErr, frameworkHandle, "agxps_aps_profile_data_get_work_clique_start", "")
+	registerSymbol(&_agxpsApsProfileDataGetWorkCliquesNumSymbol, &_agxpsApsProfileDataGetWorkCliquesNumErr, frameworkHandle, "agxps_aps_profile_data_get_work_cliques_num", "")
+	registerSymbol(&_agxpsApsProfileDataIsValidSymbol, &_agxpsApsProfileDataIsValidErr, frameworkHandle, "agxps_aps_profile_data_is_valid", "")
+	registerSymbol(&_agxpsApsSystemTimestampToNanosecondsSymbol, &_agxpsApsSystemTimestampToNanosecondsErr, frameworkHandle, "agxps_aps_system_timestamp_to_nanoseconds", "")
+	registerSymbol(&_agxpsApsTimingAnalyzerGetNumCommandsSymbol, &_agxpsApsTimingAnalyzerGetNumCommandsErr, frameworkHandle, "agxps_aps_timing_analyzer_get_num_commands", "")
+	registerSymbol(&_agxpsApsTimingAnalyzerGetNumWorkCliquesSymbol, &_agxpsApsTimingAnalyzerGetNumWorkCliquesErr, frameworkHandle, "agxps_aps_timing_analyzer_get_num_work_cliques", "")
+	registerSymbol(&_agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationSymbol, &_agxpsApsTimingAnalyzerGetWorkCliquesAverageDurationErr, frameworkHandle, "agxps_aps_timing_analyzer_get_work_cliques_average_duration", "")
+	registerSymbol(&_agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationSymbol, &_agxpsApsTimingAnalyzerGetWorkCliquesMaxDurationErr, frameworkHandle, "agxps_aps_timing_analyzer_get_work_cliques_max_duration", "")
+	registerSymbol(&_agxpsApsTimingAnalyzerGetWorkCliquesMinDurationSymbol, &_agxpsApsTimingAnalyzerGetWorkCliquesMinDurationErr, frameworkHandle, "agxps_aps_timing_analyzer_get_work_cliques_min_duration", "")
 	registerFunc(&_agxpsCounterComputeDerivedCounters, &_agxpsCounterComputeDerivedCountersErr, frameworkHandle, "agxps_counter_compute_derived_counters", "")
 	registerFunc(&_agxpsCounterObfuscatedName, &_agxpsCounterObfuscatedNameErr, frameworkHandle, "agxps_counter_obfuscated_name", "")
-	registerFunc(&_agxpsGPUCreate, &_agxpsGPUCreateErr, frameworkHandle, "agxps_gpu_create", "")
-	registerFunc(&_agxpsGPUDestroy, &_agxpsGPUDestroyErr, frameworkHandle, "agxps_gpu_destroy", "")
-	registerFunc(&_agxpsGPUFormatName, &_agxpsGPUFormatNameErr, frameworkHandle, "agxps_gpu_format_name", "")
-	registerFunc(&_agxpsGPUGetGen, &_agxpsGPUGetGenErr, frameworkHandle, "agxps_gpu_get_gen", "")
-	registerFunc(&_agxpsGPUGetRev, &_agxpsGPUGetRevErr, frameworkHandle, "agxps_gpu_get_rev", "")
-	registerFunc(&_agxpsGPUGetVariant, &_agxpsGPUGetVariantErr, frameworkHandle, "agxps_gpu_get_variant", "")
-	registerFunc(&_agxpsGPUIsValid, &_agxpsGPUIsValidErr, frameworkHandle, "agxps_gpu_is_valid", "")
-	registerFunc(&_agxpsInitialize, &_agxpsInitializeErr, frameworkHandle, "agxps_initialize", "")
+	registerSymbol(&_agxpsGPUCreateSymbol, &_agxpsGPUCreateErr, frameworkHandle, "agxps_gpu_create", "")
+	registerSymbol(&_agxpsGPUDestroySymbol, &_agxpsGPUDestroyErr, frameworkHandle, "agxps_gpu_destroy", "")
+	registerSymbol(&_agxpsGPUFormatNameSymbol, &_agxpsGPUFormatNameErr, frameworkHandle, "agxps_gpu_format_name", "")
+	registerSymbol(&_agxpsGPUGetGenSymbol, &_agxpsGPUGetGenErr, frameworkHandle, "agxps_gpu_get_gen", "")
+	registerSymbol(&_agxpsGPUGetRevSymbol, &_agxpsGPUGetRevErr, frameworkHandle, "agxps_gpu_get_rev", "")
+	registerSymbol(&_agxpsGPUGetVariantSymbol, &_agxpsGPUGetVariantErr, frameworkHandle, "agxps_gpu_get_variant", "")
+	registerSymbol(&_agxpsGPUIsValidSymbol, &_agxpsGPUIsValidErr, frameworkHandle, "agxps_gpu_is_valid", "")
+	registerSymbol(&_agxpsInitializeSymbol, &_agxpsInitializeErr, frameworkHandle, "agxps_initialize", "")
 }

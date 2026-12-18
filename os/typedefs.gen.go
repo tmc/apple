@@ -51,14 +51,10 @@ type OSSignpostID = uint64
 
 // OSTracePayloadObject is a pointer to a trace payload object.
 //
-// Deprecated: Use logging instead.
-//
 // See: https://developer.apple.com/documentation/os/os_trace_payload_object_t
 type OSTracePayloadObject = unsafe.Pointer
 
 // OSTracePayload is a pointer to a trace payload.
-//
-// Deprecated: Use logging instead.
 //
 // See: https://developer.apple.com/documentation/os/os_trace_payload_t
 type OSTracePayload = func(objectivec.Object)

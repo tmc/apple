@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -63,6 +64,7 @@ func (vc VMUTaskClass) Alloc() VMUTask {
 //   - [VMUTask.IsGeneratedCorpse]
 //   - [VMUTask.IsKernel]
 //   - [VMUTask.IsRestricted]
+//   - [VMUTask.IsSimulator]
 //   - [VMUTask.IsTranslated]
 //   - [VMUTask.MemoryCache]
 //   - [VMUTask.Pid]
@@ -107,6 +109,7 @@ var _ IVMUTask = VMUTask{}
 //   - [IVMUTask.IsGeneratedCorpse]
 //   - [IVMUTask.IsKernel]
 //   - [IVMUTask.IsRestricted]
+//   - [IVMUTask.IsSimulator]
 //   - [IVMUTask.IsTranslated]
 //   - [IVMUTask.MemoryCache]
 //   - [IVMUTask.Pid]
@@ -140,6 +143,7 @@ type IVMUTask interface {
 	IsGeneratedCorpse() bool
 	IsKernel() bool
 	IsRestricted() bool
+	IsSimulator() bool
 	IsTranslated() bool
 	MemoryCache() objectivec.IObject
 	Pid() int32
@@ -182,7 +186,6 @@ func NewVMUTaskWithCorePathOriginalBinaryPathsError(path objectivec.IObject, pat
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUTask{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -219,14 +222,14 @@ func (v VMUTask) CreateAnalysisTaskWithOptionsTimeLimitInSecondsOutTargetIsAnces
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("createAnalysisTaskWithOptions:timeLimitInSeconds:outTargetIsAncestor:forkCorpseRetryTime:error:"), options, seconds, ancestor, time, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (v VMUTask) CreateSymbolicatorWithFlagsAndNotification(flags uint32, notification VoidHandler) CSTypeRef {
-	_block1, _ := NewVoidBlock(notification)
+	_block1, _cleanup1 := NewVoidBlock(notification)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[CSTypeRef](v.ID, objc.Sel("createSymbolicatorWithFlags:andNotification:"), flags, _block1)
 	return CSTypeRef(rv)
 }
@@ -298,7 +301,6 @@ func (v VMUTask) InitWithCorePathOriginalBinaryPathsError(path objectivec.IObjec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUTask{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VMUTaskFromID(rv), nil
@@ -333,6 +335,10 @@ func (v VMUTask) IsRestricted() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isRestricted"))
 	return rv
 }
+func (v VMUTask) IsSimulator() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("isSimulator"))
+	return rv
+}
 func (v VMUTask) TaskType() uint64 {
 	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("taskType"))
 	return rv
@@ -341,14 +347,10 @@ func (v VMUTask) TaskType() uint64 {
 // CreateSymbolicatorWithFlagsAndNotificationSync is a synchronous wrapper around [VMUTask.CreateSymbolicatorWithFlagsAndNotification].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTask) CreateSymbolicatorWithFlagsAndNotificationSync(ctx context.Context, flags uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.CreateSymbolicatorWithFlagsAndNotification(flags, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

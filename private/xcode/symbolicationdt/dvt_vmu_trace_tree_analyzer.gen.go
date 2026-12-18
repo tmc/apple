@@ -96,6 +96,10 @@ func NewDvtVMUTraceTreeAnalyzer() DvtVMUTraceTreeAnalyzer {
 
 func NewDvtVMUTraceTreeAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) DvtVMUTraceTreeAnalyzer {
 	instance := getDvtVMUTraceTreeAnalyzerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUTraceTreeAnalyzer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return DvtVMUTraceTreeAnalyzerFromID(rv)
 }

@@ -275,8 +275,12 @@ func NewMTLSamplerDescriptor() MTLSamplerDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLSamplerDescriptor instead.
-var NewSamplerDescriptor = NewMTLSamplerDescriptor
+// Deprecated: Use [NewMTLSamplerDescriptor] instead.
+//
+//go:fix inline
+func NewSamplerDescriptor() MTLSamplerDescriptor {
+	return NewMTLSamplerDescriptor()
+}
 
 // A Boolean value that indicates whether texture coordinates are normalized
 // to the range `[0.0, 1.0]`.

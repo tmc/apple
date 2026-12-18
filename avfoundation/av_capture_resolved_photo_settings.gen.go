@@ -168,8 +168,12 @@ func NewAVCaptureResolvedPhotoSettings() AVCaptureResolvedPhotoSettings {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureResolvedPhotoSettings instead.
-var NewCaptureResolvedPhotoSettings = NewAVCaptureResolvedPhotoSettings
+// Deprecated: Use [NewAVCaptureResolvedPhotoSettings] instead.
+//
+//go:fix inline
+func NewCaptureResolvedPhotoSettings() AVCaptureResolvedPhotoSettings {
+	return NewAVCaptureResolvedPhotoSettings()
+}
 
 // The unique identifier for the photo capture this settings object
 // corresponds to.

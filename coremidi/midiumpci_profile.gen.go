@@ -134,7 +134,6 @@ func (m MIDIUMPCIProfile) SetProfileStateEnabledChannelCountError(isEnabled bool
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setProfileState:enabledChannelCount:error:"), isEnabled, enabledChannelCount, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -95,8 +95,7 @@ func (cc CSUserQueryClass) Alloc() CSUserQuery {
 //
 // # Executing the query with handler blocks
 //
-//   - [CSUserQuery.FoundSuggestionsHandler]: The block to execute when the query delivers a new batch of suggested items.
-//   - [CSUserQuery.SetFoundSuggestionsHandler]
+//   - [CSUserQuery.SetFoundSuggestionsHandler]: The block to execute when the query delivers a new batch of suggested items.
 //   - [CSUserQuery.FoundSuggestionCount]: The number of suggested items the query found so far.
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSUserQuery
@@ -132,8 +131,7 @@ func CSUserQueryFromID(id objc.ID) CSUserQuery {
 //
 // # Executing the query with handler blocks
 //
-//   - [ICSUserQuery.FoundSuggestionsHandler]: The block to execute when the query delivers a new batch of suggested items.
-//   - [ICSUserQuery.SetFoundSuggestionsHandler]
+//   - [ICSUserQuery.SetFoundSuggestionsHandler]: The block to execute when the query delivers a new batch of suggested items.
 //   - [ICSUserQuery.FoundSuggestionCount]: The number of suggested items the query found so far.
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSUserQuery
@@ -157,7 +155,6 @@ type ICSUserQuery interface {
 	// Topic: Executing the query with handler blocks
 
 	// The block to execute when the query delivers a new batch of suggested items.
-	FoundSuggestionsHandler() CSSuggestionArrayHandler
 	SetFoundSuggestionsHandler(value CSSuggestionArrayHandler)
 	// The number of suggested items the query found so far.
 	FoundSuggestionCount() int
@@ -362,11 +359,6 @@ func (c CSUserQuery) SetSuggestions(value unsafe.Pointer) {
 // the query object doesn’t execute the block in this property.
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSUserQuery/foundSuggestionsHandler
-func (c CSUserQuery) FoundSuggestionsHandler() CSSuggestionArrayHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("foundSuggestionsHandler"))
-	_ = rv
-	return nil
-}
 func (c CSUserQuery) SetFoundSuggestionsHandler(value CSSuggestionArrayHandler) {
 	block, cleanup := NewCSSuggestionArrayBlock(value)
 	defer cleanup()

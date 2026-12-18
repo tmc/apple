@@ -791,8 +791,12 @@ func NewNSPopover() NSPopover {
 	return rv
 }
 
-// Deprecated: use NewNSPopover instead.
-var NewPopover = NewNSPopover
+// Deprecated: Use [NewNSPopover] instead.
+//
+//go:fix inline
+func NewPopover() NSPopover {
+	return NewNSPopover()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPopover/init(coder:)
 func NewNSPopoverWithCoder(coder foundation.INSCoder) NSPopover {
@@ -801,8 +805,12 @@ func NewNSPopoverWithCoder(coder foundation.INSCoder) NSPopover {
 	return NSPopoverFromID(rv)
 }
 
-// Deprecated: use NewNSPopoverWithCoder instead.
-var NewPopoverWithCoder = NewNSPopoverWithCoder
+// Deprecated: Use [NewNSPopoverWithCoder] instead.
+//
+//go:fix inline
+func NewPopoverWithCoder(coder foundation.INSCoder) NSPopover {
+	return NewNSPopoverWithCoder(coder)
+}
 
 // Shows the popover anchored to the specified view.
 //

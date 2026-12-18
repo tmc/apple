@@ -185,7 +185,6 @@ func NewDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec.IObje
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:workDir:error:"), dictionary, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraphNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -211,7 +210,6 @@ func (d DiskImageGraphNode) ChildrenInfoWithExtraError(extra bool) (objectivec.I
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("childrenInfoWithExtra:error:"), extra, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -233,7 +231,6 @@ func (d DiskImageGraphNode) InfoWithExtraError(extra bool) (objectivec.IObject, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("infoWithExtra:error:"), extra, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -243,7 +240,6 @@ func (d DiskImageGraphNode) RecursiveInfoWithExtraError(extra bool) (objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("recursiveInfoWithExtra:error:"), extra, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -264,7 +260,6 @@ func (d DiskImageGraphNode) ValidateAppendedImageWithInfoError(info objectivec.I
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("validateAppendedImageWithInfo:error:"), info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -277,7 +272,6 @@ func (d DiskImageGraphNode) InitWithDictionaryWorkDirError(dictionary objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithDictionary:workDir:error:"), dictionary, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DiskImageGraphNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DiskImageGraphNodeFromID(rv), nil
@@ -292,7 +286,6 @@ func (_DiskImageGraphNodeClass DiskImageGraphNodeClass) GraphNodeWithDictionaryW
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DiskImageGraphNodeClass.class), objc.Sel("GraphNodeWithDictionary:workDir:error:"), dictionary, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -302,7 +295,6 @@ func (_DiskImageGraphNodeClass DiskImageGraphNodeClass) ValidateWithDictionaryEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DiskImageGraphNodeClass.class), objc.Sel("validateWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -115,6 +116,10 @@ func NewDvtVMUNodeGroup() DvtVMUNodeGroup {
 
 func NewDvtVMUNodeGroupWithNameGraph(name objectivec.IObject, graph objectivec.IObject) DvtVMUNodeGroup {
 	instance := getDvtVMUNodeGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:graph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUNodeGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:graph:"), name, graph)
 	return DvtVMUNodeGroupFromID(rv)
 }
@@ -145,7 +150,8 @@ func (d DvtVMUNodeGroup) Count() int64 {
 	return rv
 }
 func (d DvtVMUNodeGroup) EnumerateNodesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
 }
 func (d DvtVMUNodeGroup) Nodes() unsafe.Pointer {
@@ -165,14 +171,10 @@ func (d DvtVMUNodeGroup) Name() string {
 // EnumerateNodesWithBlockSync is a synchronous wrapper around [DvtVMUNodeGroup.EnumerateNodesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUNodeGroup) EnumerateNodesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateNodesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

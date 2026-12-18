@@ -17,8 +17,14 @@ type SignpostSupportLoggingSupportArchiveEvent interface {
 	// BeginWallTimeStringWithTimeZoneName protocol.
 	BeginWallTimeStringWithTimeZoneName(name objectivec.IObject) objectivec.IObject
 
+	// BootUUID protocol.
+	BootUUID() objectivec.IObject
+
 	// EndWallTimeStringWithTimeZoneName protocol.
 	EndWallTimeStringWithTimeZoneName(name objectivec.IObject) objectivec.IObject
+
+	// OsActivityId protocol.
+	OsActivityId() objectivec.IObject
 
 	// ProcessID protocol.
 	ProcessID() int32
@@ -41,6 +47,12 @@ type SignpostSupportLoggingSupportArchiveEvent interface {
 	// SenderImageUUID protocol.
 	SenderImageUUID() objectivec.IObject
 
+	// SetBootUUID protocol.
+	SetBootUUID(uuid objectivec.IObject)
+
+	// SetOsActivityId protocol.
+	SetOsActivityId(id objectivec.IObject)
+
 	// SetProcessID protocol.
 	SetProcessID(id int32)
 
@@ -62,6 +74,9 @@ type SignpostSupportLoggingSupportArchiveEvent interface {
 	// SetSenderImageUUID protocol.
 	SetSenderImageUUID(uuid objectivec.IObject)
 
+	// SetSizeBytes protocol.
+	SetSizeBytes(bytes objectivec.IObject)
+
 	// SetThreadID protocol.
 	SetThreadID(id uint64)
 
@@ -79,6 +94,9 @@ type SignpostSupportLoggingSupportArchiveEvent interface {
 
 	// Set_machContinuousTimestamp protocol.
 	Set_machContinuousTimestamp(timestamp uint64)
+
+	// SizeBytes protocol.
+	SizeBytes() objectivec.IObject
 
 	// ThreadID protocol.
 	ThreadID() uint64
@@ -121,8 +139,16 @@ func (o SignpostSupportLoggingSupportArchiveEventObject) BeginWallTimeStringWith
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("beginWallTimeStringWithTimeZoneName:"), name)
 	return objectivec.Object{ID: rv}
 }
+func (o SignpostSupportLoggingSupportArchiveEventObject) BootUUID() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("bootUUID"))
+	return objectivec.Object{ID: rv}
+}
 func (o SignpostSupportLoggingSupportArchiveEventObject) EndWallTimeStringWithTimeZoneName(name objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("endWallTimeStringWithTimeZoneName:"), name)
+	return objectivec.Object{ID: rv}
+}
+func (o SignpostSupportLoggingSupportArchiveEventObject) OsActivityId() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("osActivityId"))
 	return objectivec.Object{ID: rv}
 }
 func (o SignpostSupportLoggingSupportArchiveEventObject) ProcessID() int32 {
@@ -153,6 +179,12 @@ func (o SignpostSupportLoggingSupportArchiveEventObject) SenderImageUUID() objec
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("senderImageUUID"))
 	return objectivec.Object{ID: rv}
 }
+func (o SignpostSupportLoggingSupportArchiveEventObject) SetBootUUID(uuid objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setBootUUID:"), uuid)
+}
+func (o SignpostSupportLoggingSupportArchiveEventObject) SetOsActivityId(id objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setOsActivityId:"), id)
+}
 func (o SignpostSupportLoggingSupportArchiveEventObject) SetProcessID(id int32) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setProcessID:"), id)
 }
@@ -174,6 +206,9 @@ func (o SignpostSupportLoggingSupportArchiveEventObject) SetSenderImagePath(path
 func (o SignpostSupportLoggingSupportArchiveEventObject) SetSenderImageUUID(uuid objectivec.IObject) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSenderImageUUID:"), uuid)
 }
+func (o SignpostSupportLoggingSupportArchiveEventObject) SetSizeBytes(bytes objectivec.IObject) {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setSizeBytes:"), bytes)
+}
 func (o SignpostSupportLoggingSupportArchiveEventObject) SetThreadID(id uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setThreadID:"), id)
 }
@@ -191,6 +226,10 @@ func (o SignpostSupportLoggingSupportArchiveEventObject) SetTz_minuteswest(tz_mi
 }
 func (o SignpostSupportLoggingSupportArchiveEventObject) Set_machContinuousTimestamp(timestamp uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("set_machContinuousTimestamp:"), timestamp)
+}
+func (o SignpostSupportLoggingSupportArchiveEventObject) SizeBytes() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sizeBytes"))
+	return objectivec.Object{ID: rv}
 }
 func (o SignpostSupportLoggingSupportArchiveEventObject) ThreadID() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("threadID"))

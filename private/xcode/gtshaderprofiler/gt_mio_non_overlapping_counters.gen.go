@@ -159,6 +159,10 @@ func NewGTMioNonOverlappingCounters() GTMioNonOverlappingCounters {
 
 func NewGTMioNonOverlappingCountersWithNonOverlappingCountersScopeScopeIndexDatabase(counters unsafe.Pointer, scope uint16, index uint32, database objectivec.IObject) GTMioNonOverlappingCounters {
 	instance := getGTMioNonOverlappingCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNonOverlappingCounters:scope:scopeIndex:database:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioNonOverlappingCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNonOverlappingCounters:scope:scopeIndex:database:"), counters, scope, index, database)
 	return GTMioNonOverlappingCountersFromID(rv)
 }

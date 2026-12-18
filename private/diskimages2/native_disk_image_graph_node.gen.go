@@ -106,7 +106,6 @@ func NewNativeDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:workDir:error:"), dictionary, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NativeDiskImageGraphNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

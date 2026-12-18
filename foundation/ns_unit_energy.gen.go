@@ -120,8 +120,12 @@ func NewNSUnitEnergyWithCoder(coder INSCoder) UnitEnergy {
 	return UnitEnergyFromID(rv)
 }
 
-// Deprecated: use NewNSUnitEnergyWithCoder instead.
-var NewUnitEnergyWithCoder = NewNSUnitEnergyWithCoder
+// Deprecated: Use [NewNSUnitEnergyWithCoder] instead.
+//
+//go:fix inline
+func NewUnitEnergyWithCoder(coder INSCoder) UnitEnergy {
+	return NewNSUnitEnergyWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -138,8 +142,12 @@ func NewNSUnitEnergyWithSymbol(symbol string) UnitEnergy {
 	return UnitEnergyFromID(rv)
 }
 
-// Deprecated: use NewNSUnitEnergyWithSymbol instead.
-var NewUnitEnergyWithSymbol = NewNSUnitEnergyWithSymbol
+// Deprecated: Use [NewNSUnitEnergyWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitEnergyWithSymbol(symbol string) UnitEnergy {
+	return NewNSUnitEnergyWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -164,8 +172,12 @@ func NewNSUnitEnergyWithSymbolConverter(symbol string, converter INSUnitConverte
 	return UnitEnergyFromID(rv)
 }
 
-// Deprecated: use NewNSUnitEnergyWithSymbolConverter instead.
-var NewUnitEnergyWithSymbolConverter = NewNSUnitEnergyWithSymbolConverter
+// Deprecated: Use [NewNSUnitEnergyWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitEnergyWithSymbolConverter(symbol string, converter INSUnitConverter) UnitEnergy {
+	return NewNSUnitEnergyWithSymbolConverter(symbol, converter)
+}
 
 // The kilojoules unit of energy.
 //

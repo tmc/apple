@@ -1490,9 +1490,7 @@ const (
 	// AVErrorExportFailed: The requested export operation failed.
 	AVErrorExportFailed AVError = -11820
 	// AVErrorExternalPlaybackNotSupportedForAsset: The current asset doesn’t support playback.
-	AVErrorExternalPlaybackNotSupportedForAsset           AVError = -11870
-	AVErrorExternalSyncDeviceFrequencyHigherThanSpecified AVError = -11895
-	AVErrorExternalSyncDeviceFrequencyLowerThanSpecified  AVError = -11896
+	AVErrorExternalPlaybackNotSupportedForAsset AVError = -11870
 	// AVErrorFailedToLoadMediaData: The system can’t load the requested media data.
 	AVErrorFailedToLoadMediaData AVError = -11849
 	// AVErrorFailedToLoadSampleData: The system can’t load the requested sample data.
@@ -1508,7 +1506,6 @@ const (
 	// AVErrorFileTypeDoesNotSupportSampleReferences: The file type doesn’t support sample references.
 	AVErrorFileTypeDoesNotSupportSampleReferences AVError = -11854
 	AVErrorFollowExternalSyncDeviceTimedOut       AVError = -11892
-	AVErrorFollowExternalSyncFailed               AVError = -11894
 	// AVErrorFormatUnsupported: The current asset format isn’t supported.
 	AVErrorFormatUnsupported AVError = -11864
 	// AVErrorIncompatibleAsset: You can’t display the media because the device isn’t capable of playing the content.
@@ -1665,10 +1662,6 @@ func (e AVError) String() string {
 		return "AVErrorExportFailed"
 	case AVErrorExternalPlaybackNotSupportedForAsset:
 		return "AVErrorExternalPlaybackNotSupportedForAsset"
-	case AVErrorExternalSyncDeviceFrequencyHigherThanSpecified:
-		return "AVErrorExternalSyncDeviceFrequencyHigherThanSpecified"
-	case AVErrorExternalSyncDeviceFrequencyLowerThanSpecified:
-		return "AVErrorExternalSyncDeviceFrequencyLowerThanSpecified"
 	case AVErrorFailedToLoadMediaData:
 		return "AVErrorFailedToLoadMediaData"
 	case AVErrorFailedToLoadSampleData:
@@ -1685,8 +1678,6 @@ func (e AVError) String() string {
 		return "AVErrorFileTypeDoesNotSupportSampleReferences"
 	case AVErrorFollowExternalSyncDeviceTimedOut:
 		return "AVErrorFollowExternalSyncDeviceTimedOut"
-	case AVErrorFollowExternalSyncFailed:
-		return "AVErrorFollowExternalSyncFailed"
 	case AVErrorFormatUnsupported:
 		return "AVErrorFormatUnsupported"
 	case AVErrorIncompatibleAsset:

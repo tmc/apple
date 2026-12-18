@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -202,7 +203,8 @@ func NewUNNotificationServiceExtension() UNNotificationServiceExtension {
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNNotificationServiceExtension/didReceive(_:withContentHandler:)
 func (u UNNotificationServiceExtension) DidReceiveNotificationRequestWithContentHandler(request IUNNotificationRequest, contentHandler UNNotificationContentHandler) {
-	_block1, _ := NewUNNotificationContentBlock(contentHandler)
+	_block1, _cleanup1 := NewUNNotificationContentBlock(contentHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("didReceiveNotificationRequest:withContentHandler:"), request, _block1)
 }
 
@@ -231,14 +233,13 @@ func (u UNNotificationServiceExtension) ServiceExtensionTimeWillExpire() {
 // DidReceiveNotificationRequestWithContentHandlerSync is a synchronous wrapper around [UNNotificationServiceExtension.DidReceiveNotificationRequestWithContentHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u UNNotificationServiceExtension) DidReceiveNotificationRequestWithContentHandlerSync(ctx context.Context, request IUNNotificationRequest) (*UNNotificationContent, error) {
-	done := make(chan *UNNotificationContent, 1)
-	u.DidReceiveNotificationRequestWithContentHandler(request, func(val *UNNotificationContent) {
-		done <- val
+	done := objcresult.New(func(val *UNNotificationContent) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	u.DidReceiveNotificationRequestWithContentHandler(request, func(val *UNNotificationContent) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

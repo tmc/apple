@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -129,7 +130,8 @@ func NewDYGPUDerivedEncoderCounterInfoWithCoder(coder objectivec.IObject) DYGPUD
 }
 
 func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedData(data VoidHandler) {
-	_block0, _ := NewVoidBlock(data)
+	_block0, _cleanup0 := NewVoidBlock(data)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_enumerateEncoderDerivedData:"), _block0)
 }
 
@@ -148,7 +150,8 @@ func (d DYGPUDerivedEncoderCounterInfo) CanEnumerateEncoderDerivedData() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_enumerateEncoderDerivedData:"))
 }
 func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedDataAtIndexWithBlock(index uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_enumerateEncoderDerivedDataAtIndex:withBlock:"), index, _block1)
 }
 
@@ -204,29 +207,21 @@ func (d DYGPUDerivedEncoderCounterInfo) SetEncoderInfos(value foundation.NSData)
 // _enumerateEncoderDerivedDataSync is a synchronous wrapper around [DYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedDataSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._enumerateEncoderDerivedData(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _enumerateEncoderDerivedDataAtIndexWithBlockSync is a synchronous wrapper around [DYGPUDerivedEncoderCounterInfo._enumerateEncoderDerivedDataAtIndexWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DYGPUDerivedEncoderCounterInfo) _enumerateEncoderDerivedDataAtIndexWithBlockSync(ctx context.Context, index uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._enumerateEncoderDerivedDataAtIndexWithBlock(index, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

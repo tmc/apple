@@ -143,8 +143,12 @@ func NewNSEnergyFormatterWithCoder(coder INSCoder) EnergyFormatter {
 	return EnergyFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSEnergyFormatterWithCoder instead.
-var NewEnergyFormatterWithCoder = NewNSEnergyFormatterWithCoder
+// Deprecated: Use [NewNSEnergyFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewEnergyFormatterWithCoder(coder INSCoder) EnergyFormatter {
+	return NewNSEnergyFormatterWithCoder(coder)
+}
 
 // Returns an energy string for the provided value.
 //

@@ -55,17 +55,16 @@ func (dc DTNetworkingServiceClass) Alloc() DTNetworkingService {
 //   - [DTNetworkingService.Hash]
 //   - [DTNetworkingService.Superclass]
 type DTNetworkingService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTNetworkingServiceFromID constructs a [DTNetworkingService] from an objc.ID.
 func DTNetworkingServiceFromID(id objc.ID) DTNetworkingService {
-	return DTNetworkingService{objectivec.Object{ID: id}}
+	return DTNetworkingService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTNetworkingService embeds objectivec.Object because the parent type is
-// unavailable, but IDTNetworkingService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTNetworkingService implements IDTNetworkingService.
+var _ IDTNetworkingService = DTNetworkingService{}
 
 // An interface definition for the [DTNetworkingService] class.
 //

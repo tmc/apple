@@ -307,7 +307,6 @@ func NewVMUFieldInfoWithSerializerClassMapVersionError(serializer objectivec.IOb
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUFieldInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -325,7 +324,6 @@ func NewVMUFieldInfoWithSerializerClassMapVersionReturnedDestinationLayoutClassI
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUFieldInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -425,7 +423,6 @@ func (v VMUFieldInfo) InitWithSerializerClassMapVersionError(serializer objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUFieldInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VMUFieldInfoFromID(rv), nil
@@ -435,7 +432,6 @@ func (v VMUFieldInfo) InitWithSerializerClassMapVersionReturnedDestinationLayout
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithSerializer:classMap:version:returnedDestinationLayoutClassInfoIndex:error:"), serializer, map_, version, unsafe.Pointer(index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUFieldInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VMUFieldInfoFromID(rv), nil

@@ -192,7 +192,6 @@ func (h VNHumanBodyPose3DObservation) RecognizedPointForJointNameError(jointName
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](h.ID, objc.Sel("recognizedPointForJointName:error:"), jointName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNHumanBodyRecognizedPoint3D{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNHumanBodyRecognizedPoint3DFromID(rv), nil
@@ -212,7 +211,6 @@ func (h VNHumanBodyPose3DObservation) RecognizedPointsForJointsGroupNameError(jo
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](h.ID, objc.Sel("recognizedPointsForJointsGroupName:error:"), jointsGroupName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -234,7 +232,6 @@ func (h VNHumanBodyPose3DObservation) PointInImageForJointNameError(jointName VN
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](h.ID, objc.Sel("pointInImageForJointName:error:"), jointName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNPoint{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNPointFromID(rv), nil
@@ -273,7 +270,6 @@ func (h VNHumanBodyPose3DObservation) GetCameraRelativePositionForJointNameError
 	var errorPtr objc.ID
 	rv := objc.Send[bool](h.ID, objc.Sel("getCameraRelativePosition:forJointName:error:"), modelPositionOut, jointName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/avfaudio"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -82,21 +83,27 @@ func NewTextToSpeechTTSAURenderer() TextToSpeechTTSAURenderer {
 }
 
 func (_TextToSpeechTTSAURendererClass TextToSpeechTTSAURendererClass) FormatForVoiceCompletionHandler(voice avfaudio.AVSpeechSynthesisProviderVoice, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](objc.ID(_TextToSpeechTTSAURendererClass.class), objc.Sel("formatForVoice:completionHandler:"), voice, _block1)
 }
 
 // FormatForVoice is a synchronous wrapper around [TextToSpeechTTSAURenderer.FormatForVoiceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (tc TextToSpeechTTSAURendererClass) FormatForVoice(ctx context.Context, voice avfaudio.AVSpeechSynthesisProviderVoice) error {
-	done := make(chan error, 1)
-	tc.FormatForVoiceCompletionHandler(voice, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	tc.FormatForVoiceCompletionHandler(voice, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

@@ -100,6 +100,10 @@ func NewGTMioTraceCliqueInstructionTraceTrack() GTMioTraceCliqueInstructionTrace
 
 func NewGTMioTraceCliqueInstructionTraceTrackWithIdScopeScopeIdentifierLevelLevelIdentifier(id int32, scope uint16, identifier uint64, level uint16, identifier2 uint32) GTMioTraceCliqueInstructionTraceTrack {
 	instance := getGTMioTraceCliqueInstructionTraceTrackClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithId:scope:scopeIdentifier:level:levelIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceCliqueInstructionTraceTrack{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithId:scope:scopeIdentifier:level:levelIdentifier:"), id, scope, identifier, level, identifier2)
 	return GTMioTraceCliqueInstructionTraceTrackFromID(rv)
 }

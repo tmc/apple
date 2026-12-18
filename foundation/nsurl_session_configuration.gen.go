@@ -4,7 +4,6 @@ package foundation
 
 import (
 	"sync"
-	"unsafe"
 
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -347,11 +346,11 @@ type IURLSessionConfiguration interface {
 	URLCredentialStorage() INSURLCredentialStorage
 	SetURLCredentialStorage(value INSURLCredentialStorage)
 	// The minimum TLS protocol to accept during protocol negotiation.
-	TLSMinimumSupportedProtocol() unsafe.Pointer
-	SetTLSMinimumSupportedProtocol(value unsafe.Pointer)
+	TLSMinimumSupportedProtocol() int32
+	SetTLSMinimumSupportedProtocol(value int32)
 	// The maximum TLS protocol version that the client should request when making connections in this session.
-	TLSMaximumSupportedProtocol() unsafe.Pointer
-	SetTLSMaximumSupportedProtocol(value unsafe.Pointer)
+	TLSMaximumSupportedProtocol() int32
+	SetTLSMaximumSupportedProtocol(value int32)
 	RequiresDNSSECValidation() bool
 	SetRequiresDNSSECValidation(value bool)
 
@@ -799,11 +798,11 @@ func (u URLSessionConfiguration) SetURLCredentialStorage(value INSURLCredentialS
 // tasks within sessions based on this configuration.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/tlsMinimumSupportedProtocol
-func (u URLSessionConfiguration) TLSMinimumSupportedProtocol() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("TLSMinimumSupportedProtocol"))
+func (u URLSessionConfiguration) TLSMinimumSupportedProtocol() int32 {
+	rv := objc.Send[int32](u.ID, objc.Sel("TLSMinimumSupportedProtocol"))
 	return rv
 }
-func (u URLSessionConfiguration) SetTLSMinimumSupportedProtocol(value unsafe.Pointer) {
+func (u URLSessionConfiguration) SetTLSMinimumSupportedProtocol(value int32) {
 	objc.Send[struct{}](u.ID, objc.Sel("setTLSMinimumSupportedProtocol:"), value)
 }
 
@@ -816,11 +815,11 @@ func (u URLSessionConfiguration) SetTLSMinimumSupportedProtocol(value unsafe.Poi
 // tasks within sessions based on this configuration.
 //
 // See: https://developer.apple.com/documentation/Foundation/URLSessionConfiguration/tlsMaximumSupportedProtocol
-func (u URLSessionConfiguration) TLSMaximumSupportedProtocol() unsafe.Pointer {
-	rv := objc.Send[unsafe.Pointer](u.ID, objc.Sel("TLSMaximumSupportedProtocol"))
+func (u URLSessionConfiguration) TLSMaximumSupportedProtocol() int32 {
+	rv := objc.Send[int32](u.ID, objc.Sel("TLSMaximumSupportedProtocol"))
 	return rv
 }
-func (u URLSessionConfiguration) SetTLSMaximumSupportedProtocol(value unsafe.Pointer) {
+func (u URLSessionConfiguration) SetTLSMaximumSupportedProtocol(value int32) {
 	objc.Send[struct{}](u.ID, objc.Sel("setTLSMaximumSupportedProtocol:"), value)
 }
 

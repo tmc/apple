@@ -146,8 +146,12 @@ func NewNSTokenField() NSTokenField {
 	return rv
 }
 
-// Deprecated: use NewNSTokenField instead.
-var NewTokenField = NewNSTokenField
+// Deprecated: Use [NewNSTokenField] instead.
+//
+//go:fix inline
+func NewTokenField() NSTokenField {
+	return NewNSTokenField()
+}
 
 // Creates a text field for use as a static label that displays styled text,
 // doesn’t wrap, and doesn’t have selectable text.
@@ -170,8 +174,12 @@ func NewNSTokenFieldLabelWithAttributedString(attributedStringValue foundation.N
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldLabelWithAttributedString instead.
-var NewTokenFieldLabelWithAttributedString = NewNSTokenFieldLabelWithAttributedString
+// Deprecated: Use [NewNSTokenFieldLabelWithAttributedString] instead.
+//
+//go:fix inline
+func NewTokenFieldLabelWithAttributedString(attributedStringValue foundation.NSAttributedString) NSTokenField {
+	return NewNSTokenFieldLabelWithAttributedString(attributedStringValue)
+}
 
 // Initializes a text field for use as a static label that uses the system
 // default font, doesn’t wrap, and doesn’t have selectable text.
@@ -188,8 +196,12 @@ func NewNSTokenFieldLabelWithString(stringValue string) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldLabelWithString instead.
-var NewTokenFieldLabelWithString = NewNSTokenFieldLabelWithString
+// Deprecated: Use [NewNSTokenFieldLabelWithString] instead.
+//
+//go:fix inline
+func NewTokenFieldLabelWithString(stringValue string) NSTokenField {
+	return NewNSTokenFieldLabelWithString(stringValue)
+}
 
 // Initializes a single-line editable text field for user input using the
 // system default font and standard visual appearance.
@@ -206,8 +218,12 @@ func NewNSTokenFieldTextFieldWithString(stringValue string) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldTextFieldWithString instead.
-var NewTokenFieldTextFieldWithString = NewNSTokenFieldTextFieldWithString
+// Deprecated: Use [NewNSTokenFieldTextFieldWithString] instead.
+//
+//go:fix inline
+func NewTokenFieldTextFieldWithString(stringValue string) NSTokenField {
+	return NewNSTokenFieldTextFieldWithString(stringValue)
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -218,8 +234,12 @@ func NewNSTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldWithCoder instead.
-var NewTokenFieldWithCoder = NewNSTokenFieldWithCoder
+// Deprecated: Use [NewNSTokenFieldWithCoder] instead.
+//
+//go:fix inline
+func NewTokenFieldWithCoder(coder foundation.INSCoder) NSTokenField {
+	return NewNSTokenFieldWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -247,8 +267,12 @@ func NewNSTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldWithFrame instead.
-var NewTokenFieldWithFrame = NewNSTokenFieldWithFrame
+// Deprecated: Use [NewNSTokenFieldWithFrame] instead.
+//
+//go:fix inline
+func NewTokenFieldWithFrame(frameRect corefoundation.CGRect) NSTokenField {
+	return NewNSTokenFieldWithFrame(frameRect)
+}
 
 // Initializes a text field for use as a multiline static label with
 // selectable text that uses the system default font.
@@ -265,8 +289,12 @@ func NewNSTokenFieldWrappingLabelWithString(stringValue string) NSTokenField {
 	return NSTokenFieldFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldWrappingLabelWithString instead.
-var NewTokenFieldWrappingLabelWithString = NewNSTokenFieldWrappingLabelWithString
+// Deprecated: Use [NewNSTokenFieldWrappingLabelWithString] instead.
+//
+//go:fix inline
+func NewTokenFieldWrappingLabelWithString(stringValue string) NSTokenField {
+	return NewNSTokenFieldWrappingLabelWithString(stringValue)
+}
 
 // The token style of the receiver.
 //

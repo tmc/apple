@@ -121,8 +121,12 @@ func NewMTLAttribute() MTLAttribute {
 	return rv
 }
 
-// Deprecated: use NewMTLAttribute instead.
-var NewAttribute = NewMTLAttribute
+// Deprecated: Use [NewMTLAttribute] instead.
+//
+//go:fix inline
+func NewAttribute() MTLAttribute {
+	return NewMTLAttribute()
+}
 
 // The name of the attribute.
 //

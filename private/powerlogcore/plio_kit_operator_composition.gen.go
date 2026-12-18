@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/iokit"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -71,6 +72,7 @@ func (pc PLIOKitOperatorCompositionClass) Alloc() PLIOKitOperatorComposition {
 //   - [PLIOKitOperatorComposition.SetServiceName]
 //   - [PLIOKitOperatorComposition.SetMatchBlock]
 //   - [PLIOKitOperatorComposition.SetOperatorBlock]
+//   - [PLIOKitOperatorComposition.InitWithOperatorForDynamicServiceClassForNotificationTypeForAFKRoleWithMatchBlock]
 //   - [PLIOKitOperatorComposition.InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlock]
 //   - [PLIOKitOperatorComposition.InitWithOperatorForService]
 //   - [PLIOKitOperatorComposition.InitWithOperatorForServiceWithBlock]
@@ -115,6 +117,7 @@ var _ IPLIOKitOperatorComposition = PLIOKitOperatorComposition{}
 //   - [IPLIOKitOperatorComposition.SetServiceName]
 //   - [IPLIOKitOperatorComposition.SetMatchBlock]
 //   - [IPLIOKitOperatorComposition.SetOperatorBlock]
+//   - [IPLIOKitOperatorComposition.InitWithOperatorForDynamicServiceClassForNotificationTypeForAFKRoleWithMatchBlock]
 //   - [IPLIOKitOperatorComposition.InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlock]
 //   - [IPLIOKitOperatorComposition.InitWithOperatorForService]
 //   - [IPLIOKitOperatorComposition.InitWithOperatorForServiceWithBlock]
@@ -148,6 +151,7 @@ type IPLIOKitOperatorComposition interface {
 	SetServiceName(value string)
 	SetMatchBlock(block VoidHandler)
 	SetOperatorBlock(block VoidHandler)
+	InitWithOperatorForDynamicServiceClassForNotificationTypeForAFKRoleWithMatchBlock(operator objectivec.IObject, class objectivec.IObject, type_ unsafe.Pointer, aFKRole objectivec.IObject, block VoidHandler) PLIOKitOperatorComposition
 	InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlock(operator objectivec.IObject, class objectivec.IObject, type_ unsafe.Pointer, block VoidHandler) PLIOKitOperatorComposition
 	InitWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOKitOperatorComposition
 	InitWithOperatorForServiceWithBlock(operator objectivec.IObject, service objectivec.IObject, block VoidHandler) PLIOKitOperatorComposition
@@ -218,18 +222,27 @@ func (p PLIOKitOperatorComposition) PropertiesFromIOEntryForKey(iOEntry uint32, 
 var _pliokitoperatorcomposition_setmatchblock_p0_key byte
 
 func (p PLIOKitOperatorComposition) SetMatchBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setMatchBlock:"), _block0)
 }
 
 var _pliokitoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLIOKitOperatorComposition) SetOperatorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
+func (p PLIOKitOperatorComposition) InitWithOperatorForDynamicServiceClassForNotificationTypeForAFKRoleWithMatchBlock(operator objectivec.IObject, class objectivec.IObject, type_ unsafe.Pointer, aFKRole objectivec.IObject, block VoidHandler) PLIOKitOperatorComposition {
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
+	rv := objc.SendIfResponds[PLIOKitOperatorComposition](p.ID, objc.Sel("initWithOperator:forDynamicServiceClass:forNotificationType:forAFKRole:withMatchBlock:"), operator, class, type_, aFKRole, _block4)
+	return rv
+}
 func (p PLIOKitOperatorComposition) InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlock(operator objectivec.IObject, class objectivec.IObject, type_ unsafe.Pointer, block VoidHandler) PLIOKitOperatorComposition {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[PLIOKitOperatorComposition](p.ID, objc.Sel("initWithOperator:forDynamicServiceClass:forNotificationType:withMatchBlock:"), operator, class, type_, _block3)
 	return rv
 }
@@ -238,7 +251,8 @@ func (p PLIOKitOperatorComposition) InitWithOperatorForService(operator objectiv
 	return rv
 }
 func (p PLIOKitOperatorComposition) InitWithOperatorForServiceWithBlock(operator objectivec.IObject, service objectivec.IObject, block VoidHandler) PLIOKitOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLIOKitOperatorComposition](p.ID, objc.Sel("initWithOperator:forService:withBlock:"), operator, service, _block2)
 	return rv
 }
@@ -247,11 +261,41 @@ func (p PLIOKitOperatorComposition) InitWithOperatorForServiceClass(operator obj
 	return rv
 }
 func (p PLIOKitOperatorComposition) InitWithOperatorForServiceClassWithBlock(operator objectivec.IObject, class objectivec.IObject, block VoidHandler) PLIOKitOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLIOKitOperatorComposition](p.ID, objc.Sel("initWithOperator:forServiceClass:withBlock:"), operator, class, _block2)
 	return rv
 }
 
+func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) EnrichSnapshotWithPackSnapshotWithBankSnapshotWithChargerSnapshot(snapshot objectivec.IObject, snapshot2 objectivec.IObject, snapshot3 objectivec.IObject, snapshot4 objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("enrichSnapshot:withPackSnapshot:withBankSnapshot:withChargerSnapshot:"), snapshot, snapshot2, snapshot3, snapshot4)
+	return objectivec.Object{ID: rv}
+}
+func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) EnrichedSmartBatterySnapshotFromIOEntry(iOEntry uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("enrichedSmartBatterySnapshotFromIOEntry:"), iOEntry)
+	return objectivec.Object{ID: rv}
+}
+func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) EnrichedSnapshotFromChargerService(service uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("enrichedSnapshotFromChargerService:"), service)
+	return objectivec.Object{ID: rv}
+}
+func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) EnrichedSnapshotFromPackService(service uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("enrichedSnapshotFromPackService:"), service)
+	return objectivec.Object{ID: rv}
+}
+func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) FirstMatchingServiceSnapshotForClassMatcher(class string, matcher VoidHandler) objectivec.IObject {
+	_block1, _cleanup1 := NewVoidBlock(matcher)
+	defer _cleanup1()
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("firstMatchingServiceSnapshotForClass:matcher:"), unsafe.Pointer(unsafe.StringData(class+"\x00")), _block1)
+	return objectivec.Object{ID: rv}
+}
+func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) LegacyRescuedSnapshot(snapshot objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("legacyRescuedSnapshot:"), snapshot)
+	return objectivec.Object{ID: rv}
+}
+func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) RebuildPerBankArraysInBatteryDataForPackID(data objectivec.IObject, id uint32) {
+	objc.SendIfResponds[struct{}](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("rebuildPerBankArraysInBatteryData:forPackID:"), data, id)
+}
 func (_PLIOKitOperatorCompositionClass PLIOKitOperatorCompositionClass) SnapshotFromIOEntry(iOEntry uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLIOKitOperatorCompositionClass.class), objc.Sel("snapshotFromIOEntry:"), iOEntry)
 	return objectivec.Object{ID: rv}
@@ -325,74 +369,32 @@ func (p PLIOKitOperatorComposition) SetServiceName(value string) {
 // SetMatchBlockSync is a synchronous wrapper around [PLIOKitOperatorComposition.SetMatchBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLIOKitOperatorComposition) SetMatchBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetMatchBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetOperatorBlockSync is a synchronous wrapper around [PLIOKitOperatorComposition.SetOperatorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLIOKitOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetOperatorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
-// InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlockSync is a synchronous wrapper around [PLIOKitOperatorComposition.InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlock].
+// FirstMatchingServiceSnapshotForClassMatcherSync is a synchronous wrapper around [PLIOKitOperatorComposition.FirstMatchingServiceSnapshotForClassMatcher].
 // It blocks until the completion handler fires or the context is cancelled.
-func (p PLIOKitOperatorComposition) InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlockSync(ctx context.Context, operator objectivec.IObject, class objectivec.IObject, type_ unsafe.Pointer) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorForDynamicServiceClassForNotificationTypeWithMatchBlock(operator, class, type_, func() {
-		done <- struct{}{}
+func (pc PLIOKitOperatorCompositionClass) FirstMatchingServiceSnapshotForClassMatcherSync(ctx context.Context, class string) error {
+	done := objcresult.New(func(*struct{}) {})
+	pc.FirstMatchingServiceSnapshotForClassMatcher(class, func() {
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithOperatorForServiceWithBlockSync is a synchronous wrapper around [PLIOKitOperatorComposition.InitWithOperatorForServiceWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLIOKitOperatorComposition) InitWithOperatorForServiceWithBlockSync(ctx context.Context, operator objectivec.IObject, service objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorForServiceWithBlock(operator, service, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithOperatorForServiceClassWithBlockSync is a synchronous wrapper around [PLIOKitOperatorComposition.InitWithOperatorForServiceClassWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLIOKitOperatorComposition) InitWithOperatorForServiceClassWithBlockSync(ctx context.Context, operator objectivec.IObject, class objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorForServiceClassWithBlock(operator, class, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -3,7 +3,6 @@
 package gputoolsreplay
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -102,22 +101,8 @@ func (g GTContinuationReplayer) Dispatch() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatch"))
 }
 func (g GTContinuationReplayer) InitWithQueueBlock(queue objectivec.IObject, block VoidHandler) GTContinuationReplayer {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[GTContinuationReplayer](g.ID, objc.Sel("initWithQueue:block:"), queue, _block1)
 	return rv
-}
-
-// InitWithQueueBlockSync is a synchronous wrapper around [GTContinuationReplayer.InitWithQueueBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (g GTContinuationReplayer) InitWithQueueBlockSync(ctx context.Context, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	g.InitWithQueueBlock(queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

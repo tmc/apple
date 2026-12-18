@@ -132,8 +132,12 @@ func NewAVPlayerItemMetadataOutput() AVPlayerItemMetadataOutput {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemMetadataOutput instead.
-var NewPlayerItemMetadataOutput = NewAVPlayerItemMetadataOutput
+// Deprecated: Use [NewAVPlayerItemMetadataOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemMetadataOutput() AVPlayerItemMetadataOutput {
+	return NewAVPlayerItemMetadataOutput()
+}
 
 // Creates an instance of AVPlayerItemMetadataOutput.
 //
@@ -156,8 +160,12 @@ func NewAVPlayerItemMetadataOutputWithIdentifiers(identifiers []string) AVPlayer
 	return AVPlayerItemMetadataOutputFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemMetadataOutputWithIdentifiers instead.
-var NewPlayerItemMetadataOutputWithIdentifiers = NewAVPlayerItemMetadataOutputWithIdentifiers
+// Deprecated: Use [NewAVPlayerItemMetadataOutputWithIdentifiers] instead.
+//
+//go:fix inline
+func NewPlayerItemMetadataOutputWithIdentifiers(identifiers []string) AVPlayerItemMetadataOutput {
+	return NewAVPlayerItemMetadataOutputWithIdentifiers(identifiers)
+}
 
 // Creates an instance of AVPlayerItemMetadataOutput.
 //

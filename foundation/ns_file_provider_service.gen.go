@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -148,8 +149,12 @@ func NewNSFileProviderService() NSFileProviderService {
 	return rv
 }
 
-// Deprecated: use NewNSFileProviderService instead.
-var NewFileProviderService = NewNSFileProviderService
+// Deprecated: Use [NewNSFileProviderService] instead.
+//
+//go:fix inline
+func NewFileProviderService() NSFileProviderService {
+	return NewNSFileProviderService()
+}
 
 // Asynchronously returns the service’s connection object.
 //
@@ -182,14 +187,24 @@ func (f NSFileProviderService) GetFileProviderConnection(ctx context.Context) (*
 		val *NSXPCConnection
 		err error
 	}
-	done := make(chan result, 1)
-	f.GetFileProviderConnectionWithCompletionHandler(func(val *NSXPCConnection, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	f.GetFileProviderConnectionWithCompletionHandler(func(val *NSXPCConnection, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -344,8 +344,12 @@ func NewNSFileWrapperDirectoryWithFileWrappers(childrenByPreferredName INSDictio
 	return FileWrapperFromID(rv)
 }
 
-// Deprecated: use NewNSFileWrapperDirectoryWithFileWrappers instead.
-var NewFileWrapperDirectoryWithFileWrappers = NewNSFileWrapperDirectoryWithFileWrappers
+// Deprecated: Use [NewNSFileWrapperDirectoryWithFileWrappers] instead.
+//
+//go:fix inline
+func NewFileWrapperDirectoryWithFileWrappers(childrenByPreferredName INSDictionary) FileWrapper {
+	return NewNSFileWrapperDirectoryWithFileWrappers(childrenByPreferredName)
+}
 
 // Initializes the receiver as a regular-file file wrapper.
 //
@@ -371,8 +375,12 @@ func NewNSFileWrapperRegularFileWithContents(contents INSData) FileWrapper {
 	return FileWrapperFromID(rv)
 }
 
-// Deprecated: use NewNSFileWrapperRegularFileWithContents instead.
-var NewFileWrapperRegularFileWithContents = NewNSFileWrapperRegularFileWithContents
+// Deprecated: Use [NewNSFileWrapperRegularFileWithContents] instead.
+//
+//go:fix inline
+func NewFileWrapperRegularFileWithContents(contents INSData) FileWrapper {
+	return NewNSFileWrapperRegularFileWithContents(contents)
+}
 
 // Initializes the receiver as a symbolic-link file wrapper.
 //
@@ -385,9 +393,9 @@ var NewFileWrapperRegularFileWithContents = NewNSFileWrapperRegularFileWithConte
 // # Discussion
 //
 // The receiver is not associated to a file-system node until you save it
-// using [NSFileWrapper.WriteToFileAtomicallyUpdateFilenames]. It’s also
-// initialized with open permissions; anyone can read or write the disk
-// representations it saves.
+// using [write(toFile:atomically:updateFilenames:)]. It’s also initialized
+// with open permissions; anyone can read or write the disk representations it
+// saves.
 //
 // # Special Considerations
 //
@@ -396,14 +404,20 @@ var NewFileWrapperRegularFileWithContents = NewNSFileWrapperRegularFileWithConte
 // of [NSFileWrapper.InitSymbolicLinkWithDestinationURL].
 //
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/init(symbolicLinkWithDestination:)
+//
+// [write(toFile:atomically:updateFilenames:)]: https://developer.apple.com/documentation/Foundation/FileWrapper/write(toFile:atomically:updateFilenames:)
 func NewNSFileWrapperSymbolicLinkWithDestination(path string) FileWrapper {
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initSymbolicLinkWithDestination:"), objc.String(path))
 	return FileWrapperFromID(rv)
 }
 
-// Deprecated: use NewNSFileWrapperSymbolicLinkWithDestination instead.
-var NewFileWrapperSymbolicLinkWithDestination = NewNSFileWrapperSymbolicLinkWithDestination
+// Deprecated: Use [NewNSFileWrapperSymbolicLinkWithDestination] instead.
+//
+//go:fix inline
+func NewFileWrapperSymbolicLinkWithDestination(path string) FileWrapper {
+	return NewNSFileWrapperSymbolicLinkWithDestination(path)
+}
 
 // Initializes the receiver as a symbolic-link file wrapper that links to a
 // specified file.
@@ -429,8 +443,12 @@ func NewNSFileWrapperSymbolicLinkWithDestinationURL(url INSURL) FileWrapper {
 	return FileWrapperFromID(rv)
 }
 
-// Deprecated: use NewNSFileWrapperSymbolicLinkWithDestinationURL instead.
-var NewFileWrapperSymbolicLinkWithDestinationURL = NewNSFileWrapperSymbolicLinkWithDestinationURL
+// Deprecated: Use [NewNSFileWrapperSymbolicLinkWithDestinationURL] instead.
+//
+//go:fix inline
+func NewFileWrapperSymbolicLinkWithDestinationURL(url INSURL) FileWrapper {
+	return NewNSFileWrapperSymbolicLinkWithDestinationURL(url)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/FileWrapper/init(coder:)
 func NewNSFileWrapperWithCoder(inCoder INSCoder) FileWrapper {
@@ -439,8 +457,12 @@ func NewNSFileWrapperWithCoder(inCoder INSCoder) FileWrapper {
 	return FileWrapperFromID(rv)
 }
 
-// Deprecated: use NewNSFileWrapperWithCoder instead.
-var NewFileWrapperWithCoder = NewNSFileWrapperWithCoder
+// Deprecated: Use [NewNSFileWrapperWithCoder] instead.
+//
+//go:fix inline
+func NewFileWrapperWithCoder(inCoder INSCoder) FileWrapper {
+	return NewNSFileWrapperWithCoder(inCoder)
+}
 
 // Initializes a file wrapper instance whose kind is determined by the type of
 // file-system node located by the path.
@@ -469,8 +491,12 @@ func NewNSFileWrapperWithPath(path string) FileWrapper {
 	return FileWrapperFromID(rv)
 }
 
-// Deprecated: use NewNSFileWrapperWithPath instead.
-var NewFileWrapperWithPath = NewNSFileWrapperWithPath
+// Deprecated: Use [NewNSFileWrapperWithPath] instead.
+//
+//go:fix inline
+func NewFileWrapperWithPath(path string) FileWrapper {
+	return NewNSFileWrapperWithPath(path)
+}
 
 // Initializes the receiver as a regular-file file wrapper from given
 // serialized data.
@@ -497,8 +523,12 @@ func NewNSFileWrapperWithSerializedRepresentation(serializeRepresentation INSDat
 	return FileWrapperFromID(rv)
 }
 
-// Deprecated: use NewNSFileWrapperWithSerializedRepresentation instead.
-var NewFileWrapperWithSerializedRepresentation = NewNSFileWrapperWithSerializedRepresentation
+// Deprecated: Use [NewNSFileWrapperWithSerializedRepresentation] instead.
+//
+//go:fix inline
+func NewFileWrapperWithSerializedRepresentation(serializeRepresentation INSData) FileWrapper {
+	return NewNSFileWrapperWithSerializedRepresentation(serializeRepresentation)
+}
 
 // Initializes a file wrapper instance whose kind is determined by the type of
 // file-system node located by the URL.
@@ -528,7 +558,6 @@ func NewNSFileWrapperWithURLOptionsError(url INSURL, options NSFileWrapperReadin
 	instance := getFileWrapperClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return FileWrapper{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -537,8 +566,12 @@ func NewNSFileWrapperWithURLOptionsError(url INSURL, options NSFileWrapperReadin
 	return FileWrapperFromID(rv), nil
 }
 
-// Deprecated: use NewNSFileWrapperWithURLOptionsError instead.
-var NewFileWrapperWithURLOptionsError = NewNSFileWrapperWithURLOptionsError
+// Deprecated: Use [NewNSFileWrapperWithURLOptionsError] instead.
+//
+//go:fix inline
+func NewFileWrapperWithURLOptionsError(url INSURL, options NSFileWrapperReadingOptions) (FileWrapper, error) {
+	return NewNSFileWrapperWithURLOptionsError(url, options)
+}
 
 // Initializes a file wrapper instance whose kind is determined by the type of
 // file-system node located by the URL.
@@ -567,7 +600,6 @@ func (f FileWrapper) InitWithURLOptionsError(url INSURL, options NSFileWrapperRe
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("initWithURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(FileWrapper), NSErrorFrom(errorPtr)
 	}
 	return NSFileWrapperFromID(rv), nil
@@ -865,7 +897,6 @@ func (f FileWrapper) ReadFromURLOptionsError(url INSURL, options NSFileWrapperRe
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("readFromURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -905,7 +936,6 @@ func (f FileWrapper) WriteToURLOptionsOriginalContentsURLError(url INSURL, optio
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("writeToURL:options:originalContentsURL:error:"), url, options, originalContentsURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {

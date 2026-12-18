@@ -140,6 +140,8 @@ var _ IANEInMemoryModel = ANEInMemoryModel{}
 //   - [IANEInMemoryModel.String_id]
 //   - [IANEInMemoryModel.UnloadWithQoSError]
 //   - [IANEInMemoryModel.UnmapIOSurfacesWithRequest]
+//   - [IANEInMemoryModel.PerFileHashes]
+//   - [IANEInMemoryModel.SetPerFileHashes]
 //   - [IANEInMemoryModel.InitWithDesctiptor]
 type IANEInMemoryModel interface {
 	objectivec.IObject
@@ -183,6 +185,8 @@ type IANEInMemoryModel interface {
 	String_id() uint64
 	UnloadWithQoSError(s uint32) (bool, error)
 	UnmapIOSurfacesWithRequest(request objectivec.IObject)
+	PerFileHashes() foundation.INSDictionary
+	SetPerFileHashes(value foundation.INSDictionary)
 	InitWithDesctiptor(desctiptor objectivec.IObject) ANEInMemoryModel
 }
 

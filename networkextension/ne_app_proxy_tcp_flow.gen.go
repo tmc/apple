@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/network"
 	"github.com/tmc/apple/objc"
 )
@@ -160,7 +161,8 @@ func NewAppProxyTCPFlow() NEAppProxyTCPFlow {
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a NEAppProxyTCPFlow) WriteDataWithCompletionHandler(data foundation.NSData, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("writeData:withCompletionHandler:"), data, _block1)
 }
 
@@ -175,7 +177,8 @@ func (a NEAppProxyTCPFlow) WriteDataWithCompletionHandler(data foundation.NSData
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyTCPFlow/readData(completionHandler:)
 func (a NEAppProxyTCPFlow) ReadDataWithCompletionHandler(completionHandler DataErrorHandler) {
-	_block0, _ := NewDataErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewDataErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](a.ID, objc.Sel("readDataWithCompletionHandler:"), _block0)
 }
 
@@ -209,16 +212,21 @@ func (a NEAppProxyTCPFlow) RemoteFlowEndpoint() network.NWEndpoint {
 // WriteData is a synchronous wrapper around [NEAppProxyTCPFlow.WriteDataWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a NEAppProxyTCPFlow) WriteData(ctx context.Context, data foundation.NSData) error {
-	done := make(chan error, 1)
-	a.WriteDataWithCompletionHandler(data, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	a.WriteDataWithCompletionHandler(data, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // ReadData is a synchronous wrapper around [NEAppProxyTCPFlow.ReadDataWithCompletionHandler].
@@ -228,14 +236,24 @@ func (a NEAppProxyTCPFlow) ReadData(ctx context.Context) (*foundation.NSData, er
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	a.ReadDataWithCompletionHandler(func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	a.ReadDataWithCompletionHandler(func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

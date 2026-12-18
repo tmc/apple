@@ -131,8 +131,12 @@ func NewAVAssetDownloadConfiguration() AVAssetDownloadConfiguration {
 	return rv
 }
 
-// Deprecated: use NewAVAssetDownloadConfiguration instead.
-var NewAssetDownloadConfiguration = NewAVAssetDownloadConfiguration
+// Deprecated: Use [NewAVAssetDownloadConfiguration] instead.
+//
+//go:fix inline
+func NewAssetDownloadConfiguration() AVAssetDownloadConfiguration {
+	return NewAVAssetDownloadConfiguration()
+}
 
 // Creates a download configuration for a media asset.
 //
@@ -148,8 +152,12 @@ func NewAVAssetDownloadConfigurationWithAssetTitle(asset IAVURLAsset, title stri
 	return AVAssetDownloadConfigurationFromID(rv)
 }
 
-// Deprecated: use NewAVAssetDownloadConfigurationWithAssetTitle instead.
-var NewAssetDownloadConfigurationWithAssetTitle = NewAVAssetDownloadConfigurationWithAssetTitle
+// Deprecated: Use [NewAVAssetDownloadConfigurationWithAssetTitle] instead.
+//
+//go:fix inline
+func NewAssetDownloadConfigurationWithAssetTitle(asset IAVURLAsset, title string) AVAssetDownloadConfiguration {
+	return NewAVAssetDownloadConfigurationWithAssetTitle(asset, title)
+}
 
 // Sets media selection on interstitials for this asset
 //

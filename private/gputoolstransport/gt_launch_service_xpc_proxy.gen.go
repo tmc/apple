@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -49,6 +50,8 @@ func (gc GTLaunchServiceXPCProxyClass) Alloc() GTLaunchServiceXPCProxy {
 // # Methods
 //
 //   - [GTLaunchServiceXPCProxy.ForegroundServiceError]
+//   - [GTLaunchServiceXPCProxy.LaunchDebugServiceError]
+//   - [GTLaunchServiceXPCProxy.LaunchMLReplayServiceError]
 //   - [GTLaunchServiceXPCProxy.LaunchReplayServiceError]
 //   - [GTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler]
 //   - [GTLaunchServiceXPCProxy.ResumeServiceError]
@@ -71,6 +74,8 @@ var _ IGTLaunchServiceXPCProxy = GTLaunchServiceXPCProxy{}
 // # Methods
 //
 //   - [IGTLaunchServiceXPCProxy.ForegroundServiceError]
+//   - [IGTLaunchServiceXPCProxy.LaunchDebugServiceError]
+//   - [IGTLaunchServiceXPCProxy.LaunchMLReplayServiceError]
 //   - [IGTLaunchServiceXPCProxy.LaunchReplayServiceError]
 //   - [IGTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler]
 //   - [IGTLaunchServiceXPCProxy.ResumeServiceError]
@@ -82,6 +87,8 @@ type IGTLaunchServiceXPCProxy interface {
 	// Topic: Methods
 
 	ForegroundServiceError(service uint64) (bool, error)
+	LaunchDebugServiceError(service objectivec.IObject) (bool, error)
+	LaunchMLReplayServiceError(service objectivec.IObject) (bool, error)
 	LaunchReplayServiceError(service objectivec.IObject) (bool, error)
 	ProcessStateForServiceCompletionHandler(service uint64, handler ErrorHandler)
 	ResumeServiceError(service uint64) (bool, error)
@@ -122,7 +129,6 @@ func (g GTLaunchServiceXPCProxy) ForegroundServiceError(service uint64) (bool, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("foregroundService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -131,11 +137,34 @@ func (g GTLaunchServiceXPCProxy) ForegroundServiceError(service uint64) (bool, e
 	return rv, nil
 
 }
+func (g GTLaunchServiceXPCProxy) LaunchDebugServiceError(service objectivec.IObject) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("launchDebugService:error:"), service, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("launchDebugService:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
+func (g GTLaunchServiceXPCProxy) LaunchMLReplayServiceError(service objectivec.IObject) (bool, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("launchMLReplayService:error:"), service, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return false, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return false, errors.New("launchMLReplayService:error: returned NO with nil NSError")
+	}
+	return rv, nil
+
+}
 func (g GTLaunchServiceXPCProxy) LaunchReplayServiceError(service objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("launchReplayService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -145,14 +174,14 @@ func (g GTLaunchServiceXPCProxy) LaunchReplayServiceError(service objectivec.IOb
 
 }
 func (g GTLaunchServiceXPCProxy) ProcessStateForServiceCompletionHandler(service uint64, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processStateForService:completionHandler:"), service, _block1)
 }
 func (g GTLaunchServiceXPCProxy) ResumeServiceError(service uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("resumeService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -162,7 +191,8 @@ func (g GTLaunchServiceXPCProxy) ResumeServiceError(service uint64) (bool, error
 
 }
 func (g GTLaunchServiceXPCProxy) SymbolicatorForServiceCompletionHandler(service uint64, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, _block1)
 }
 func (g GTLaunchServiceXPCProxy) InitWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTLaunchServiceXPCProxy {
@@ -173,29 +203,39 @@ func (g GTLaunchServiceXPCProxy) InitWithConnectionRemoteProperties(connection o
 // ProcessStateForService is a synchronous wrapper around [GTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTLaunchServiceXPCProxy) ProcessStateForService(ctx context.Context, service uint64) error {
-	done := make(chan error, 1)
-	g.ProcessStateForServiceCompletionHandler(service, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.ProcessStateForServiceCompletionHandler(service, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SymbolicatorForService is a synchronous wrapper around [GTLaunchServiceXPCProxy.SymbolicatorForServiceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTLaunchServiceXPCProxy) SymbolicatorForService(ctx context.Context, service uint64) error {
-	done := make(chan error, 1)
-	g.SymbolicatorForServiceCompletionHandler(service, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.SymbolicatorForServiceCompletionHandler(service, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

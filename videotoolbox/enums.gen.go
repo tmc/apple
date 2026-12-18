@@ -28,7 +28,7 @@ const (
 	KVTImageRotationNotSupportedErr               KVT = -12914
 	KVTInsufficientSourceColorDataErr             KVT = -12917
 	KVTInvalidSessionErr                          KVT = -12903
-	KVTLogTransferFunctionMismatchErr             KVT = 0
+	KVTLogTransferFunctionMismatchErr             KVT = -19513
 	KVTMultiPassStorageIdentifierMismatchErr      KVT = -12213
 	KVTMultiPassStorageInvalidErr                 KVT = -12214
 	KVTParameterErr                               KVT = -12902
@@ -169,7 +169,21 @@ func (e KVTQPModulationLevel) String() string {
 	}
 }
 
-const KVTUnlimitedFrameDelayCount int32 = -1
+type KVTUnlimitedFrameDelayCountConstants int32
+
+const (
+	// KVTUnlimitedFrameDelayCount: Indicates that no limit should be set on the compression window.
+	KVTUnlimitedFrameDelayCount KVTUnlimitedFrameDelayCountConstants = -1
+)
+
+func (e KVTUnlimitedFrameDelayCountConstants) String() string {
+	switch e {
+	case KVTUnlimitedFrameDelayCount:
+		return "KVTUnlimitedFrameDelayCount"
+	default:
+		return fmt.Sprintf("KVTUnlimitedFrameDelayCountConstants(%d)", e)
+	}
+}
 
 // See: https://developer.apple.com/documentation/VideoToolbox/VTCompressionSessionOptionFlags
 type VTCompressionSessionOptionFlags uint32

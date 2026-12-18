@@ -77,6 +77,10 @@ func (nc NSSliderTouchBarItemClass) Alloc() NSSliderTouchBarItem {
 //   - [NSSliderTouchBarItem.Action]: The selector on the target object that is invoked when a user interacts with the slider or either of the accessories.
 //   - [NSSliderTouchBarItem.SetAction]
 //
+// # Configuring bar customization
+//
+//   - [NSSliderTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSSliderTouchBarItem
 type NSSliderTouchBarItem struct {
 	NSTouchBarItem
@@ -126,6 +130,10 @@ func NSSliderTouchBarItemFromID(id objc.ID) NSSliderTouchBarItem {
 //   - [INSSliderTouchBarItem.Action]: The selector on the target object that is invoked when a user interacts with the slider or either of the accessories.
 //   - [INSSliderTouchBarItem.SetAction]
 //
+// # Configuring bar customization
+//
+//   - [INSSliderTouchBarItem.SetCustomizationLabel]: The user-visible string identifying this item during bar customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSSliderTouchBarItem
 type INSSliderTouchBarItem interface {
 	INSTouchBarItem
@@ -171,6 +179,11 @@ type INSSliderTouchBarItem interface {
 	// The selector on the target object that is invoked when a user interacts with the slider or either of the accessories.
 	Action() objc.SEL
 	SetAction(value objc.SEL)
+
+	// Topic: Configuring bar customization
+
+	// The user-visible string identifying this item during bar customization.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -192,8 +205,12 @@ func NewNSSliderTouchBarItem() NSSliderTouchBarItem {
 	return rv
 }
 
-// Deprecated: use NewNSSliderTouchBarItem instead.
-var NewSliderTouchBarItem = NewNSSliderTouchBarItem
+// Deprecated: Use [NewNSSliderTouchBarItem] instead.
+//
+//go:fix inline
+func NewSliderTouchBarItem() NSSliderTouchBarItem {
+	return NewNSSliderTouchBarItem()
+}
 
 // Initializes and returns a new item from a storyboard or nib file.
 //
@@ -204,8 +221,12 @@ func NewNSSliderTouchBarItemWithCoder(coder foundation.INSCoder) NSSliderTouchBa
 	return NSSliderTouchBarItemFromID(rv)
 }
 
-// Deprecated: use NewNSSliderTouchBarItemWithCoder instead.
-var NewSliderTouchBarItemWithCoder = NewNSSliderTouchBarItemWithCoder
+// Deprecated: Use [NewNSSliderTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewSliderTouchBarItemWithCoder(coder foundation.INSCoder) NSSliderTouchBarItem {
+	return NewNSSliderTouchBarItemWithCoder(coder)
+}
 
 // Creates a new item with the specified identifier.
 //
@@ -221,8 +242,12 @@ func NewNSSliderTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) 
 	return NSSliderTouchBarItemFromID(rv)
 }
 
-// Deprecated: use NewNSSliderTouchBarItemWithIdentifier instead.
-var NewSliderTouchBarItemWithIdentifier = NewNSSliderTouchBarItemWithIdentifier
+// Deprecated: Use [NewNSSliderTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewSliderTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSSliderTouchBarItem {
+	return NewNSSliderTouchBarItemWithIdentifier(identifier)
+}
 
 // The slider displayed by the bar item.
 //
@@ -353,4 +378,11 @@ func (s NSSliderTouchBarItem) Action() objc.SEL {
 }
 func (s NSSliderTouchBarItem) SetAction(value objc.SEL) {
 	objc.Send[struct{}](s.ID, objc.Sel("setAction:"), value)
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSSliderTouchBarItem/customizationLabel
+func (s NSSliderTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](s.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

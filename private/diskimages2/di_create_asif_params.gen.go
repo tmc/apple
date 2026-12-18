@@ -44,6 +44,12 @@ func (dc DICreateASIFParamsClass) Alloc() DICreateASIFParams {
 	return rv
 }
 
+// # Methods
+//
+//   - [DICreateASIFParams.CacheImage]
+//   - [DICreateASIFParams.SetCacheImage]
+//   - [DICreateASIFParams.ParentUUID]
+//   - [DICreateASIFParams.SetParentUUID]
 type DICreateASIFParams struct {
 	DICreateParams
 }
@@ -57,8 +63,22 @@ func DICreateASIFParamsFromID(id objc.ID) DICreateASIFParams {
 var _ IDICreateASIFParams = DICreateASIFParams{}
 
 // An interface definition for the [DICreateASIFParams] class.
+//
+// # Methods
+//
+//   - [IDICreateASIFParams.CacheImage]
+//   - [IDICreateASIFParams.SetCacheImage]
+//   - [IDICreateASIFParams.ParentUUID]
+//   - [IDICreateASIFParams.SetParentUUID]
 type IDICreateASIFParams interface {
 	IDICreateParams
+
+	// Topic: Methods
+
+	CacheImage() bool
+	SetCacheImage(value bool)
+	ParentUUID() foundation.NSUUID
+	SetParentUUID(value foundation.NSUUID)
 }
 
 // Init initializes the instance.
@@ -99,7 +119,6 @@ func NewDICreateASIFParamsWithURLError(url foundation.NSURL) (DICreateASIFParams
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateASIFParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -117,11 +136,25 @@ func NewDICreateASIFParamsWithURLNumBlocksError(url foundation.NSURL, numBlocks 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:numBlocks:error:"), url, numBlocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateASIFParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
 		return DICreateASIFParams{}, objc.ErrInitFailed
 	}
 	return DICreateASIFParamsFromID(rv), nil
+}
+
+func (d DICreateASIFParams) CacheImage() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("cacheImage"))
+	return rv
+}
+func (d DICreateASIFParams) SetCacheImage(value bool) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCacheImage:"), value)
+}
+func (d DICreateASIFParams) ParentUUID() foundation.NSUUID {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("parentUUID"))
+	return foundation.NSUUIDFromID(objc.ID(rv))
+}
+func (d DICreateASIFParams) SetParentUUID(value foundation.NSUUID) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setParentUUID:"), value)
 }

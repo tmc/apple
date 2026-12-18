@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -241,15 +242,18 @@ func (g GTTransportSourceReplayer) Resume() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resume"))
 }
 func (g GTTransportSourceReplayer) SetCancellationHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCancellationHandler:"), _block0)
 }
 func (g GTTransportSourceReplayer) SetMessageHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMessageHandler:"), _block0)
 }
 func (g GTTransportSourceReplayer) SetRegistrationHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRegistrationHandler:"), _block0)
 }
 func (g GTTransportSourceReplayer) Suspend() {
@@ -259,44 +263,32 @@ func (g GTTransportSourceReplayer) Suspend() {
 // SetCancellationHandlerSync is a synchronous wrapper around [GTTransportSourceReplayer.SetCancellationHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportSourceReplayer) SetCancellationHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetCancellationHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetMessageHandlerSync is a synchronous wrapper around [GTTransportSourceReplayer.SetMessageHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportSourceReplayer) SetMessageHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetMessageHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetRegistrationHandlerSync is a synchronous wrapper around [GTTransportSourceReplayer.SetRegistrationHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportSourceReplayer) SetRegistrationHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetRegistrationHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

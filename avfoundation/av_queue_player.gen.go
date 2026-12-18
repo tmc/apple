@@ -136,8 +136,12 @@ func NewAVQueuePlayer() AVQueuePlayer {
 	return rv
 }
 
-// Deprecated: use NewAVQueuePlayer instead.
-var NewQueuePlayer = NewAVQueuePlayer
+// Deprecated: Use [NewAVQueuePlayer] instead.
+//
+//go:fix inline
+func NewQueuePlayer() AVQueuePlayer {
+	return NewAVQueuePlayer()
+}
 
 // Creates an object that plays a queue of items.
 //
@@ -150,8 +154,12 @@ func NewAVQueuePlayerWithItems(items []AVPlayerItem) AVQueuePlayer {
 	return AVQueuePlayerFromID(rv)
 }
 
-// Deprecated: use NewAVQueuePlayerWithItems instead.
-var NewQueuePlayerWithItems = NewAVQueuePlayerWithItems
+// Deprecated: Use [NewAVQueuePlayerWithItems] instead.
+//
+//go:fix inline
+func NewQueuePlayerWithItems(items []AVPlayerItem) AVQueuePlayer {
+	return NewAVQueuePlayerWithItems(items)
+}
 
 // Creates a new player to play the specified player item.
 //
@@ -168,8 +176,12 @@ func NewAVQueuePlayerWithPlayerItem(item IAVPlayerItem) AVQueuePlayer {
 	return AVQueuePlayerFromID(rv)
 }
 
-// Deprecated: use NewAVQueuePlayerWithPlayerItem instead.
-var NewQueuePlayerWithPlayerItem = NewAVQueuePlayerWithPlayerItem
+// Deprecated: Use [NewAVQueuePlayerWithPlayerItem] instead.
+//
+//go:fix inline
+func NewQueuePlayerWithPlayerItem(item IAVPlayerItem) AVQueuePlayer {
+	return NewAVQueuePlayerWithPlayerItem(item)
+}
 
 // Creates a new player to play a single audiovisual resource referenced by a
 // given URL.
@@ -193,8 +205,12 @@ func NewAVQueuePlayerWithURL(URL foundation.NSURL) AVQueuePlayer {
 	return AVQueuePlayerFromID(rv)
 }
 
-// Deprecated: use NewAVQueuePlayerWithURL instead.
-var NewQueuePlayerWithURL = NewAVQueuePlayerWithURL
+// Deprecated: Use [NewAVQueuePlayerWithURL] instead.
+//
+//go:fix inline
+func NewQueuePlayerWithURL(URL foundation.NSURL) AVQueuePlayer {
+	return NewAVQueuePlayerWithURL(URL)
+}
 
 // Creates an object that plays a queue of items.
 //

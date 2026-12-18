@@ -146,8 +146,12 @@ func NewAVSemanticSegmentationMatte() AVSemanticSegmentationMatte {
 	return rv
 }
 
-// Deprecated: use NewAVSemanticSegmentationMatte instead.
-var NewSemanticSegmentationMatte = NewAVSemanticSegmentationMatte
+// Deprecated: Use [NewAVSemanticSegmentationMatte] instead.
+//
+//go:fix inline
+func NewSemanticSegmentationMatte() AVSemanticSegmentationMatte {
+	return NewAVSemanticSegmentationMatte()
+}
 
 // Returns a new semantic segmentation matte instance from auxiliary image
 // information in an image file.
@@ -170,7 +174,6 @@ func NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRep
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getAVSemanticSegmentationMatteClass().class), objc.Sel("semanticSegmentationMatteFromImageSourceAuxiliaryDataType:dictionaryRepresentation:error:"), imageSourceAuxiliaryDataType, imageSourceAuxiliaryDataInfoDictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVSemanticSegmentationMatte{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -179,8 +182,12 @@ func NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRep
 	return AVSemanticSegmentationMatteFromID(rv), nil
 }
 
-// Deprecated: use NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError instead.
-var NewSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError = NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError
+// Deprecated: Use [NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError] instead.
+//
+//go:fix inline
+func NewSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType corefoundation.CFStringRef, imageSourceAuxiliaryDataInfoDictionary foundation.INSDictionary) (AVSemanticSegmentationMatte, error) {
+	return NewAVSemanticSegmentationMatteFromImageSourceAuxiliaryDataTypeDictionaryRepresentationError(imageSourceAuxiliaryDataType, imageSourceAuxiliaryDataInfoDictionary)
+}
 
 // Returns a semantic segmentation matte instance that wraps the replacement
 // pixel buffer.
@@ -209,7 +216,6 @@ func (s AVSemanticSegmentationMatte) SemanticSegmentationMatteByReplacingSemanti
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("semanticSegmentationMatteByReplacingSemanticSegmentationMatteWithPixelBuffer:error:"), pixelBuffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVSemanticSegmentationMatte{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVSemanticSegmentationMatteFromID(rv), nil

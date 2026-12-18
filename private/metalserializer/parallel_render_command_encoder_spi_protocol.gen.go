@@ -3,8 +3,6 @@
 package metalserializer
 
 import (
-	"unsafe"
-
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -12,9 +10,6 @@ import (
 // MTLParallelRenderCommandEncoderSPI protocol.
 type MTLParallelRenderCommandEncoderSPI interface {
 	objectivec.IObject
-
-	// SampledRenderCommandEncoderWithProgramInfoBufferCapacity protocol.
-	SampledRenderCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject
 
 	// SeparateCommits protocol.
 	SeparateCommits() bool
@@ -40,10 +35,6 @@ func MTLParallelRenderCommandEncoderSPIObjectFromID(id objc.ID) MTLParallelRende
 	}
 }
 
-func (o MTLParallelRenderCommandEncoderSPIObject) SampledRenderCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("sampledRenderCommandEncoderWithProgramInfoBuffer:capacity:"), buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
 func (o MTLParallelRenderCommandEncoderSPIObject) SeparateCommits() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("separateCommits"))
 	return rv

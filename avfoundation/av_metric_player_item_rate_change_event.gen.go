@@ -103,8 +103,12 @@ func NewAVMetricPlayerItemRateChangeEvent() AVMetricPlayerItemRateChangeEvent {
 	return rv
 }
 
-// Deprecated: use NewAVMetricPlayerItemRateChangeEvent instead.
-var NewMetricPlayerItemRateChangeEvent = NewAVMetricPlayerItemRateChangeEvent
+// Deprecated: Use [NewAVMetricPlayerItemRateChangeEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemRateChangeEvent() AVMetricPlayerItemRateChangeEvent {
+	return NewAVMetricPlayerItemRateChangeEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemRateChangeEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemRateChangeEvent {
@@ -113,8 +117,12 @@ func NewAVMetricPlayerItemRateChangeEventWithCoder(coder foundation.INSCoder) AV
 	return AVMetricPlayerItemRateChangeEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricPlayerItemRateChangeEventWithCoder instead.
-var NewMetricPlayerItemRateChangeEventWithCoder = NewAVMetricPlayerItemRateChangeEventWithCoder
+// Deprecated: Use [NewAVMetricPlayerItemRateChangeEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemRateChangeEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemRateChangeEvent {
+	return NewAVMetricPlayerItemRateChangeEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemRateChangeEvent/previousRate
 func (m AVMetricPlayerItemRateChangeEvent) PreviousRate() float64 {

@@ -108,8 +108,12 @@ func NewMTLCommandQueueDescriptor() MTLCommandQueueDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLCommandQueueDescriptor instead.
-var NewCommandQueueDescriptor = NewMTLCommandQueueDescriptor
+// Deprecated: Use [NewMTLCommandQueueDescriptor] instead.
+//
+//go:fix inline
+func NewCommandQueueDescriptor() MTLCommandQueueDescriptor {
+	return NewMTLCommandQueueDescriptor()
+}
 
 // The shader logging configuration that the command queue uses.
 //

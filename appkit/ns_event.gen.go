@@ -519,8 +519,12 @@ func NewNSEvent() NSEvent {
 	return rv
 }
 
-// Deprecated: use NewNSEvent instead.
-var NewEvent = NewNSEvent
+// Deprecated: Use [NewNSEvent] instead.
+//
+//go:fix inline
+func NewEvent() NSEvent {
+	return NewNSEvent()
+}
 
 // Creates and returns an event object for a Core Graphics event.
 //
@@ -545,8 +549,12 @@ func NewNSEventWithCGEvent(cgEvent coregraphics.CGEvent) NSEvent {
 	return NSEventFromID(rv)
 }
 
-// Deprecated: use NewNSEventWithCGEvent instead.
-var NewEventWithCGEvent = NewNSEventWithCGEvent
+// Deprecated: Use [NewNSEventWithCGEvent] instead.
+//
+//go:fix inline
+func NewEventWithCGEvent(cgEvent coregraphics.CGEvent) NSEvent {
+	return NewNSEventWithCGEvent(cgEvent)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSEvent/init(coder:)
 func NewNSEventWithCoder(coder foundation.INSCoder) NSEvent {
@@ -555,8 +563,12 @@ func NewNSEventWithCoder(coder foundation.INSCoder) NSEvent {
 	return NSEventFromID(rv)
 }
 
-// Deprecated: use NewNSEventWithCoder instead.
-var NewEventWithCoder = NewNSEventWithCoder
+// Deprecated: Use [NewNSEventWithCoder] instead.
+//
+//go:fix inline
+func NewEventWithCoder(coder foundation.INSCoder) NSEvent {
+	return NewNSEventWithCoder(coder)
+}
 
 // Creates and returns a new event object for a Carbon event.
 //
@@ -579,8 +591,12 @@ func NewNSEventWithEventRef(eventRef unsafe.Pointer) NSEvent {
 	return NSEventFromID(rv)
 }
 
-// Deprecated: use NewNSEventWithEventRef instead.
-var NewEventWithEventRef = NewNSEventWithEventRef
+// Deprecated: Use [NewNSEventWithEventRef] instead.
+//
+//go:fix inline
+func NewEventWithEventRef(eventRef unsafe.Pointer) NSEvent {
+	return NewNSEventWithEventRef(eventRef)
+}
 
 // Returns the new characters that result if you apply the specified modifier
 // keys to the event.

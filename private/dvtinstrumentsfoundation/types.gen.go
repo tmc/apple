@@ -4,7 +4,6 @@ package dvtinstrumentsfoundation
 
 import (
 	"github.com/tmc/apple/corefoundation"
-	"github.com/tmc/apple/kernel"
 )
 
 // C struct types
@@ -57,38 +56,11 @@ type DTStateActionEncoder struct {
 type DTTableRowDecoder struct {
 }
 
-// DTXSharedMemory
-type DTXSharedMemory struct {
-	// Field18 is a flexible tail. Preserve its alignment without adding storage.
-	_       [0]int8
-	Field1  uint64
-	Field2  uint64
-	Field3  uint64
-	Field4  uint32
-	Field5  uint32
-	Field6  uint32
-	Field7  uint32
-	Field8  int32
-	Field9  int32
-	Field10 uint32
-	Field11 int32
-	Field12 int32
-	Field13 int32
-	Field14 int32
-	Field15 uint32
-	Field16 uint32
-	Field17 uint32
-}
-
 // OutputTape
 type OutputTape struct {
 	Start *uint16
 	Head  *uint16
 	End   *uint16
-}
-
-// SSLContext
-type SSLContext struct {
 }
 
 // StackReference
@@ -99,10 +71,6 @@ type StackReference struct {
 
 // CFDictionary
 type CFDictionary struct {
-}
-
-// CFHTTPMessage
-type CFHTTPMessage struct {
 }
 
 // CFString
@@ -117,17 +85,13 @@ type NStatManager struct {
 type SCNetworkInterface struct {
 }
 
-// SecTrust
-type SecTrust struct {
+// SecCertificate
+type SecCertificate struct {
 }
 
-// In6Addr
-type In6Addr struct {
-	Field1 [4]uint32
+// SecIdentity
+type SecIdentity struct {
 }
-
-// In6_addr is a type alias for In6Addr for use in objc.Send[T] calls.
-type In6_addr = In6Addr
 
 // KpepConfig
 type KpepConfig struct {
@@ -205,6 +169,14 @@ type OpaquePthreadMutex struct {
 // Opaque_pthread_mutex_t is a type alias for OpaquePthreadMutex for use in objc.Send[T] calls.
 type Opaque_pthread_mutex_t = OpaquePthreadMutex
 
+// OSUnfairLockS
+type OSUnfairLockS struct {
+	Field1 uint32
+}
+
+// Os_unfair_lock_s is a type alias for OSUnfairLockS for use in objc.Send[T] calls.
+type Os_unfair_lock_s = OSUnfairLockS
+
 // ProcessorCPULoadInfo
 type ProcessorCPULoadInfo struct {
 	Field1 [4]uint32
@@ -228,31 +200,6 @@ type SamplingContext struct {
 // Sampling_context_t is a type alias for SamplingContext for use in objc.Send[T] calls.
 type Sampling_context_t = SamplingContext
 
-// SockaddrIn
-type SockaddrIn struct {
-	Field1 uint8
-	Field2 uint8
-	Field3 uint16
-	Field4 kernel.In_addr
-	Field5 [8]int8
-}
-
-// Sockaddr_in is a type alias for SockaddrIn for use in objc.Send[T] calls.
-type Sockaddr_in = SockaddrIn
-
-// SockaddrIn6
-type SockaddrIn6 struct {
-	Field1 uint8
-	Field2 uint8
-	Field3 uint16
-	Field4 uint32
-	Field5 In6Addr
-	Field6 uint32
-}
-
-// Sockaddr_in6 is a type alias for SockaddrIn6 for use in objc.Send[T] calls.
-type Sockaddr_in6 = SockaddrIn6
-
 // VmRegionSubmapInfo64
 type VmRegionSubmapInfo64 struct {
 	Field1  int32
@@ -275,6 +222,9 @@ type VmRegionSubmapInfo64 struct {
 	Field18 uint16
 	Field19 uint32
 	Field20 uint64
+	Field21 uint32
+	Field22 uint16
+	Field23 uint16
 }
 
 // Vm_region_submap_info_64 is a type alias for VmRegionSubmapInfo64 for use in objc.Send[T] calls.

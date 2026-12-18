@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/uniformtypeidentifiers"
@@ -104,6 +105,10 @@ func (cc CSSearchableIndexClass) Alloc() CSSearchableIndex {
 //
 //   - [CSSearchableIndex.FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler]: Fetches data from an external provider.
 //
+// # Getting the protection class
+//
+//   - [CSSearchableIndex.ProtectionClass]
+//
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex
 //
 // [AppEntity]: https://developer.apple.com/documentation/AppIntents/AppEntity
@@ -151,6 +156,10 @@ func CSSearchableIndexFromID(id objc.ID) CSSearchableIndex {
 //
 //   - [ICSSearchableIndex.FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler]: Fetches data from an external provider.
 //
+// # Getting the protection class
+//
+//   - [ICSSearchableIndex.ProtectionClass]
+//
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex
 type ICSSearchableIndex interface {
 	objectivec.IObject
@@ -194,6 +203,10 @@ type ICSSearchableIndex interface {
 
 	// Fetches data from an external provider.
 	FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler(bundleIdentifier string, itemIdentifier string, contentType uniformtypeidentifiers.UTType, completionHandler DataErrorHandler)
+
+	// Topic: Getting the protection class
+
+	ProtectionClass() foundation.FileProtectionType
 }
 
 // Init initializes the instance.
@@ -338,7 +351,8 @@ func (c CSSearchableIndex) InitWithNameProtectionClass(name string, protectionCl
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/indexSearchableItems(_:completionHandler:)
 func (c CSSearchableIndex) IndexSearchableItemsCompletionHandler(items []CSSearchableItem, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("indexSearchableItems:completionHandler:"), items, _block1)
 }
 
@@ -357,7 +371,8 @@ func (c CSSearchableIndex) IndexSearchableItemsCompletionHandler(items []CSSearc
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/deleteAllSearchableItems(completionHandler:)
 func (c CSSearchableIndex) DeleteAllSearchableItemsWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("deleteAllSearchableItemsWithCompletionHandler:"), _block0)
 }
 
@@ -385,7 +400,8 @@ func (c CSSearchableIndex) DeleteAllSearchableItemsWithCompletionHandler(complet
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/deleteSearchableItems(withDomainIdentifiers:completionHandler:)
 func (c CSSearchableIndex) DeleteSearchableItemsWithDomainIdentifiersCompletionHandler(domainIdentifiers []string, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("deleteSearchableItemsWithDomainIdentifiers:completionHandler:"), domainIdentifiers, _block1)
 }
 
@@ -412,7 +428,8 @@ func (c CSSearchableIndex) DeleteSearchableItemsWithDomainIdentifiersCompletionH
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/deleteSearchableItems(withIdentifiers:completionHandler:)
 func (c CSSearchableIndex) DeleteSearchableItemsWithIdentifiersCompletionHandler(identifiers []string, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("deleteSearchableItemsWithIdentifiers:completionHandler:"), identifiers, _block1)
 }
 
@@ -447,7 +464,8 @@ func (c CSSearchableIndex) BeginIndexBatch() {
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/endBatch(withClientState:completionHandler:)
 func (c CSSearchableIndex) EndIndexBatchWithClientStateCompletionHandler(clientState foundation.NSData, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("endIndexBatchWithClientState:completionHandler:"), clientState, _block1)
 }
 
@@ -468,7 +486,8 @@ func (c CSSearchableIndex) EndIndexBatchWithClientStateCompletionHandler(clientS
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/endIndexBatch(expectedClientState:newClientState:completionHandler:)
 func (c CSSearchableIndex) EndIndexBatchWithExpectedClientStateNewClientStateCompletionHandler(expectedClientState foundation.NSData, newClientState foundation.NSData, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("endIndexBatchWithExpectedClientState:newClientState:completionHandler:"), expectedClientState, newClientState, _block2)
 }
 
@@ -487,7 +506,8 @@ func (c CSSearchableIndex) EndIndexBatchWithExpectedClientStateNewClientStateCom
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/fetchLastClientState(completionHandler:)
 func (c CSSearchableIndex) FetchLastClientStateWithCompletionHandler(completionHandler DataErrorHandler) {
-	_block0, _ := NewDataErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewDataErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("fetchLastClientStateWithCompletionHandler:"), _block0)
 }
 
@@ -512,7 +532,8 @@ func (c CSSearchableIndex) FetchLastClientStateWithCompletionHandler(completionH
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/fetchData(forBundleIdentifier:itemIdentifier:contentType:completionHandler:)
 func (c CSSearchableIndex) FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler(bundleIdentifier string, itemIdentifier string, contentType uniformtypeidentifiers.UTType, completionHandler DataErrorHandler) {
-	_block3, _ := NewDataErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewDataErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](c.ID, objc.Sel("fetchDataForBundleIdentifier:itemIdentifier:contentType:completionHandler:"), objc.String(bundleIdentifier), objc.String(itemIdentifier), contentType, _block3)
 }
 
@@ -569,49 +590,70 @@ func (c CSSearchableIndex) SetIndexDelegate(value CSSearchableIndexDelegate) {
 	objc.Send[struct{}](c.ID, objc.Sel("setIndexDelegate:"), value)
 }
 
+// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndex/protectionClass
+func (c CSSearchableIndex) ProtectionClass() foundation.FileProtectionType {
+	rv := objc.Send[foundation.NSFileProtectionType](c.ID, objc.Sel("protectionClass"))
+	return foundation.FileProtectionType(rv)
+}
+
 // DeleteAllSearchableItems is a synchronous wrapper around [CSSearchableIndex.DeleteAllSearchableItemsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CSSearchableIndex) DeleteAllSearchableItems(ctx context.Context) error {
-	done := make(chan error, 1)
-	c.DeleteAllSearchableItemsWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.DeleteAllSearchableItemsWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // EndIndexBatchWithClientState is a synchronous wrapper around [CSSearchableIndex.EndIndexBatchWithClientStateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CSSearchableIndex) EndIndexBatchWithClientState(ctx context.Context, clientState foundation.NSData) error {
-	done := make(chan error, 1)
-	c.EndIndexBatchWithClientStateCompletionHandler(clientState, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.EndIndexBatchWithClientStateCompletionHandler(clientState, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // EndIndexBatchWithExpectedClientStateNewClientState is a synchronous wrapper around [CSSearchableIndex.EndIndexBatchWithExpectedClientStateNewClientStateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CSSearchableIndex) EndIndexBatchWithExpectedClientStateNewClientState(ctx context.Context, expectedClientState foundation.NSData, newClientState foundation.NSData) error {
-	done := make(chan error, 1)
-	c.EndIndexBatchWithExpectedClientStateNewClientStateCompletionHandler(expectedClientState, newClientState, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.EndIndexBatchWithExpectedClientStateNewClientStateCompletionHandler(expectedClientState, newClientState, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // FetchLastClientState is a synchronous wrapper around [CSSearchableIndex.FetchLastClientStateWithCompletionHandler].
@@ -621,16 +663,26 @@ func (c CSSearchableIndex) FetchLastClientState(ctx context.Context) (*foundatio
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchLastClientStateWithCompletionHandler(func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchLastClientStateWithCompletionHandler(func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchDataForBundleIdentifierItemIdentifierContentType is a synchronous wrapper around [CSSearchableIndex.FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler].
@@ -640,14 +692,24 @@ func (c CSSearchableIndex) FetchDataForBundleIdentifierItemIdentifierContentType
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler(bundleIdentifier, itemIdentifier, contentType, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchDataForBundleIdentifierItemIdentifierContentTypeCompletionHandler(bundleIdentifier, itemIdentifier, contentType, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

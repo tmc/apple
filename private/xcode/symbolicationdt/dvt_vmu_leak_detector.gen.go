@@ -64,6 +64,7 @@ func (dc DvtVMULeakDetectorClass) Alloc() DvtVMULeakDetector {
 //   - [DvtVMULeakDetector.SetDebugTimer]
 //   - [DvtVMULeakDetector.DetectLeaksWithError]
 //   - [DvtVMULeakDetector.DoNormalLeakDetectionWithError]
+//   - [DvtVMULeakDetector.DoNormalLeakDetectionWithExtraOptionsError]
 //   - [DvtVMULeakDetector.FcloseOutput]
 //   - [DvtVMULeakDetector.SetFcloseOutput]
 //   - [DvtVMULeakDetector.FullStacks]
@@ -92,6 +93,7 @@ func (dc DvtVMULeakDetectorClass) Alloc() DvtVMULeakDetector {
 //   - [DvtVMULeakDetector.SetOutputString]
 //   - [DvtVMULeakDetector.PrintContentsSize]
 //   - [DvtVMULeakDetector.PrintLeakTree]
+//   - [DvtVMULeakDetector.PrintLeakTreeWithExtraOptions]
 //   - [DvtVMULeakDetector.Printout]
 //   - [DvtVMULeakDetector.ReferenceTreeShowRegionVirtualSize]
 //   - [DvtVMULeakDetector.SetReferenceTreeShowRegionVirtualSize]
@@ -152,6 +154,7 @@ var _ IDvtVMULeakDetector = DvtVMULeakDetector{}
 //   - [IDvtVMULeakDetector.SetDebugTimer]
 //   - [IDvtVMULeakDetector.DetectLeaksWithError]
 //   - [IDvtVMULeakDetector.DoNormalLeakDetectionWithError]
+//   - [IDvtVMULeakDetector.DoNormalLeakDetectionWithExtraOptionsError]
 //   - [IDvtVMULeakDetector.FcloseOutput]
 //   - [IDvtVMULeakDetector.SetFcloseOutput]
 //   - [IDvtVMULeakDetector.FullStacks]
@@ -180,6 +183,7 @@ var _ IDvtVMULeakDetector = DvtVMULeakDetector{}
 //   - [IDvtVMULeakDetector.SetOutputString]
 //   - [IDvtVMULeakDetector.PrintContentsSize]
 //   - [IDvtVMULeakDetector.PrintLeakTree]
+//   - [IDvtVMULeakDetector.PrintLeakTreeWithExtraOptions]
 //   - [IDvtVMULeakDetector.Printout]
 //   - [IDvtVMULeakDetector.ReferenceTreeShowRegionVirtualSize]
 //   - [IDvtVMULeakDetector.SetReferenceTreeShowRegionVirtualSize]
@@ -226,6 +230,7 @@ type IDvtVMULeakDetector interface {
 	SetDebugTimer(value IDvtVMUDebugTimer)
 	DetectLeaksWithError() (uint32, error)
 	DoNormalLeakDetectionWithError() (uint32, error)
+	DoNormalLeakDetectionWithExtraOptionsError(options uint64) (uint32, error)
 	FcloseOutput() bool
 	SetFcloseOutput(value bool)
 	FullStacks() bool
@@ -254,6 +259,7 @@ type IDvtVMULeakDetector interface {
 	SetOutputString(value foundation.NSMutableString)
 	PrintContentsSize(contents unsafe.Pointer, size uint64)
 	PrintLeakTree()
+	PrintLeakTreeWithExtraOptions(options uint64)
 	Printout(printout string)
 	ReferenceTreeShowRegionVirtualSize() bool
 	SetReferenceTreeShowRegionVirtualSize(value bool)
@@ -300,12 +306,20 @@ func NewDvtVMULeakDetector() DvtVMULeakDetector {
 
 func NewDvtVMULeakDetectorWithTaskGraphScannerStackLogReader(task uint32, graph objectivec.IObject, scanner objectivec.IObject, reader objectivec.IObject) DvtVMULeakDetector {
 	instance := getDvtVMULeakDetectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:graph:scanner:stackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMULeakDetector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:graph:scanner:stackLogReader:"), task, graph, scanner, reader)
 	return DvtVMULeakDetectorFromID(rv)
 }
 
 func NewDvtVMULeakDetectorWithVMUTaskGraphScannerStackLogReader(vMUTask objectivec.IObject, graph objectivec.IObject, scanner objectivec.IObject, reader objectivec.IObject) DvtVMULeakDetector {
 	instance := getDvtVMULeakDetectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:graph:scanner:stackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMULeakDetector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:graph:scanner:stackLogReader:"), vMUTask, graph, scanner, reader)
 	return DvtVMULeakDetectorFromID(rv)
 }
@@ -321,7 +335,6 @@ func (d DvtVMULeakDetector) DetectLeaksWithError() (uint32, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("detectLeaksWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -331,7 +344,15 @@ func (d DvtVMULeakDetector) DoNormalLeakDetectionWithError() (uint32, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("doNormalLeakDetectionWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	return rv, nil
+
+}
+func (d DvtVMULeakDetector) DoNormalLeakDetectionWithExtraOptionsError(options uint64) (uint32, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("doNormalLeakDetectionWithExtraOptions:error:"), options, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -354,6 +375,9 @@ func (d DvtVMULeakDetector) PrintContentsSize(contents unsafe.Pointer, size uint
 }
 func (d DvtVMULeakDetector) PrintLeakTree() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printLeakTree"))
+}
+func (d DvtVMULeakDetector) PrintLeakTreeWithExtraOptions(options uint64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printLeakTreeWithExtraOptions:"), options)
 }
 func (d DvtVMULeakDetector) Printout(printout string) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printout:"), unsafe.Pointer(unsafe.StringData(printout+"\x00")))

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -60,7 +61,6 @@ func (sc SLDataTimelineConfigClass) Alloc() SLDataTimelineConfig {
 //   - [SLDataTimelineConfig.RequestSampleIntervalValueForKey]
 //   - [SLDataTimelineConfig.SampleIntervals]
 //   - [SLDataTimelineConfig.SetTargetQueue]
-//   - [SLDataTimelineConfig.UpdateBlock]
 //   - [SLDataTimelineConfig.UpdateBlockQueue]
 //   - [SLDataTimelineConfig.SetUpdateBlockQueue]
 //   - [SLDataTimelineConfig.InitWithNameAndUpdateBlock]
@@ -93,7 +93,6 @@ var _ ISLDataTimelineConfig = SLDataTimelineConfig{}
 //   - [ISLDataTimelineConfig.RequestSampleIntervalValueForKey]
 //   - [ISLDataTimelineConfig.SampleIntervals]
 //   - [ISLDataTimelineConfig.SetTargetQueue]
-//   - [ISLDataTimelineConfig.UpdateBlock]
 //   - [ISLDataTimelineConfig.UpdateBlockQueue]
 //   - [ISLDataTimelineConfig.SetUpdateBlockQueue]
 //   - [ISLDataTimelineConfig.InitWithNameAndUpdateBlock]
@@ -115,7 +114,6 @@ type ISLDataTimelineConfig interface {
 	RequestSampleIntervalValueForKey(value uint16, key objectivec.IObject)
 	SampleIntervals() foundation.INSDictionary
 	SetTargetQueue(queue objectivec.IObject)
-	UpdateBlock() VoidHandler
 	UpdateBlockQueue() objectivec.Object
 	SetUpdateBlockQueue(value objectivec.Object)
 	InitWithNameAndUpdateBlock(name objectivec.IObject, block VoidHandler) SLDataTimelineConfig
@@ -149,15 +147,16 @@ func (s SLDataTimelineConfig) CreateCancellableMachRecvSourceWithQueueCancelActi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createCancellableMachRecvSourceWithQueue:cancelAction:error:"), queue, objc.ID(_block1), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (s SLDataTimelineConfig) CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler(queue objectivec.IObject, handler VoidHandler, handler2 VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(handler)
-	_block2, _ := NewVoidBlock(handler2)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
+	_block2, _cleanup2 := NewVoidBlock(handler2)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("createNoSenderRecvPairWithQueue:errorHandler:eventHandler:"), queue, _block1, _block2)
 	return objectivec.Object{ID: rv}
 }
@@ -166,7 +165,8 @@ func (s SLDataTimelineConfig) CreateXPCObject() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (s SLDataTimelineConfig) EstablishConnectionWithResultBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("establishConnectionWithResultBlock:"), _block0)
 }
 func (s SLDataTimelineConfig) RequestReportIntervalValueForKey(value uint16, key objectivec.IObject) {
@@ -179,13 +179,15 @@ func (s SLDataTimelineConfig) SetTargetQueue(queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTargetQueue:"), queue)
 }
 func (s SLDataTimelineConfig) InitWithNameAndUpdateBlock(name objectivec.IObject, block VoidHandler) SLDataTimelineConfig {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[SLDataTimelineConfig](s.ID, objc.Sel("initWithName:andUpdateBlock:"), name, _block1)
 	return rv
 }
 
 func (_SLDataTimelineConfigClass SLDataTimelineConfigClass) ConfigWithNameAndUpdateBlock(name objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_SLDataTimelineConfigClass.class), objc.Sel("configWithName:andUpdateBlock:"), name, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -210,11 +212,6 @@ func (s SLDataTimelineConfig) SampleIntervals() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sampleIntervals"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (s SLDataTimelineConfig) UpdateBlock() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateBlock"))
-	_ = rv
-	return nil
-}
 func (s SLDataTimelineConfig) UpdateBlockQueue() objectivec.Object {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("updateBlockQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
@@ -226,59 +223,32 @@ func (s SLDataTimelineConfig) SetUpdateBlockQueue(value objectivec.Object) {
 // CreateNoSenderRecvPairWithQueueErrorHandlerEventHandlerSync is a synchronous wrapper around [SLDataTimelineConfig.CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLDataTimelineConfig) CreateNoSenderRecvPairWithQueueErrorHandlerEventHandlerSync(ctx context.Context, queue objectivec.IObject, handler VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.CreateNoSenderRecvPairWithQueueErrorHandlerEventHandler(queue, handler, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EstablishConnectionWithResultBlockSync is a synchronous wrapper around [SLDataTimelineConfig.EstablishConnectionWithResultBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLDataTimelineConfig) EstablishConnectionWithResultBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.EstablishConnectionWithResultBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithNameAndUpdateBlockSync is a synchronous wrapper around [SLDataTimelineConfig.InitWithNameAndUpdateBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s SLDataTimelineConfig) InitWithNameAndUpdateBlockSync(ctx context.Context, name objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	s.InitWithNameAndUpdateBlock(name, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ConfigWithNameAndUpdateBlockSync is a synchronous wrapper around [SLDataTimelineConfig.ConfigWithNameAndUpdateBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc SLDataTimelineConfigClass) ConfigWithNameAndUpdateBlockSync(ctx context.Context, name objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	sc.ConfigWithNameAndUpdateBlock(name, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

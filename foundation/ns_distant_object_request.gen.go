@@ -116,8 +116,12 @@ func NewNSDistantObjectRequest() NSDistantObjectRequest {
 	return rv
 }
 
-// Deprecated: use NewNSDistantObjectRequest instead.
-var NewDistantObjectRequest = NewNSDistantObjectRequest
+// Deprecated: Use [NewNSDistantObjectRequest] instead.
+//
+//go:fix inline
+func NewDistantObjectRequest() NSDistantObjectRequest {
+	return NewNSDistantObjectRequest()
+}
 
 // Returns the [NSConnection] object involved in the request.
 //

@@ -197,8 +197,12 @@ func NewNSDateIntervalFormatterWithCoder(coder INSCoder) DateIntervalFormatter {
 	return DateIntervalFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSDateIntervalFormatterWithCoder instead.
-var NewDateIntervalFormatterWithCoder = NewNSDateIntervalFormatterWithCoder
+// Deprecated: Use [NewNSDateIntervalFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewDateIntervalFormatterWithCoder(coder INSCoder) DateIntervalFormatter {
+	return NewNSDateIntervalFormatterWithCoder(coder)
+}
 
 // Returns a formatted string based on the specified start and end dates.
 //

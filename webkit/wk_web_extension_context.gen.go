@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -779,7 +780,8 @@ func (w WKWebExtensionContext) HasPermissionInTab(permission WKWebExtensionPermi
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionContext/loadBackgroundContent(completionHandler:)
 func (w WKWebExtensionContext) LoadBackgroundContentWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](w.ID, objc.Sel("loadBackgroundContentWithCompletionHandler:"), _block0)
 }
 
@@ -1682,14 +1684,19 @@ func (w WKWebExtensionContext) WebViewConfiguration() IWKWebViewConfiguration {
 // LoadBackgroundContent is a synchronous wrapper around [WKWebExtensionContext.LoadBackgroundContentWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebExtensionContext) LoadBackgroundContent(ctx context.Context) error {
-	done := make(chan error, 1)
-	w.LoadBackgroundContentWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.LoadBackgroundContentWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

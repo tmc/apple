@@ -197,8 +197,12 @@ func NewNSOutputStreamToBufferCapacity(buffer *uint8, capacity uint) OutputStrea
 	return OutputStreamFromID(rv)
 }
 
-// Deprecated: use NewNSOutputStreamToBufferCapacity instead.
-var NewOutputStreamToBufferCapacity = NewNSOutputStreamToBufferCapacity
+// Deprecated: Use [NewNSOutputStreamToBufferCapacity] instead.
+//
+//go:fix inline
+func NewOutputStreamToBufferCapacity(buffer *uint8, capacity uint) OutputStream {
+	return NewNSOutputStreamToBufferCapacity(buffer, capacity)
+}
 
 // Returns an initialized output stream for writing to a specified file.
 //
@@ -222,8 +226,12 @@ func NewNSOutputStreamToFileAtPathAppend(path string, shouldAppend bool) OutputS
 	return OutputStreamFromID(rv)
 }
 
-// Deprecated: use NewNSOutputStreamToFileAtPathAppend instead.
-var NewOutputStreamToFileAtPathAppend = NewNSOutputStreamToFileAtPathAppend
+// Deprecated: Use [NewNSOutputStreamToFileAtPathAppend] instead.
+//
+//go:fix inline
+func NewOutputStreamToFileAtPathAppend(path string, shouldAppend bool) OutputStream {
+	return NewNSOutputStreamToFileAtPathAppend(path, shouldAppend)
+}
 
 // Returns an initialized output stream that will write to memory.
 //
@@ -245,8 +253,12 @@ func NewNSOutputStreamToMemory() OutputStream {
 	return OutputStreamFromID(rv)
 }
 
-// Deprecated: use NewNSOutputStreamToMemory instead.
-var NewOutputStreamToMemory = NewNSOutputStreamToMemory
+// Deprecated: Use [NewNSOutputStreamToMemory] instead.
+//
+//go:fix inline
+func NewOutputStreamToMemory() OutputStream {
+	return NewNSOutputStreamToMemory()
+}
 
 // Returns an initialized output stream for writing to a specified URL.
 //
@@ -270,8 +282,12 @@ func NewNSOutputStreamWithURLAppend(url INSURL, shouldAppend bool) OutputStream 
 	return OutputStreamFromID(rv)
 }
 
-// Deprecated: use NewNSOutputStreamWithURLAppend instead.
-var NewOutputStreamWithURLAppend = NewNSOutputStreamWithURLAppend
+// Deprecated: Use [NewNSOutputStreamWithURLAppend] instead.
+//
+//go:fix inline
+func NewOutputStreamWithURLAppend(url INSURL, shouldAppend bool) OutputStream {
+	return NewNSOutputStreamWithURLAppend(url, shouldAppend)
+}
 
 // Returns an initialized output stream that will write to memory.
 //

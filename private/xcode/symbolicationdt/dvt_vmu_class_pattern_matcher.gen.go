@@ -118,9 +118,12 @@ func NewDvtVMUClassPatternMatcher() DvtVMUClassPatternMatcher {
 func NewDvtVMUClassPatternMatcherWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (DvtVMUClassPatternMatcher, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUClassPatternMatcherClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPattern:forArgument:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassPatternMatcher{}, &objc.UnrecognizedSelectorError{Selector: "initWithPattern:forArgument:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUClassPatternMatcher{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -151,7 +154,6 @@ func (d DvtVMUClassPatternMatcher) _parseMallocSizePatternError(pattern objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_parseMallocSizePattern:error:"), pattern, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -199,7 +201,6 @@ func (d DvtVMUClassPatternMatcher) InitWithPatternForArgumentError(pattern objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUClassPatternMatcher), foundation.NSErrorFrom(errorPtr)
 	}
 	return DvtVMUClassPatternMatcherFromID(rv), nil

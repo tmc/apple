@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -51,9 +52,8 @@ func (nc NSPageLayoutClass) Alloc() NSPageLayout {
 // A page layout panel is typically displayed in response to the user
 // selecting the Page Setup menu item. You obtain an instance with the
 // [NSPageLayoutClass.PageLayout] class method. The pane can then be run as a
-// sheet using
-// [NSPageLayout.BeginSheetWithPrintInfoModalForWindowDelegateDidEndSelectorContextInfo]
-// or modally using [NSPageLayout.RunModal] or
+// sheet using [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)] or
+// modally using [NSPageLayout.RunModal] or
 // [NSPageLayout.RunModalWithPrintInfo].
 //
 // For design guidance, see [Human Interface Guidelines].
@@ -77,6 +77,7 @@ func (nc NSPageLayoutClass) Alloc() NSPageLayout {
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout
 //
 // [Human Interface Guidelines]: https://developer.apple.com/design/human-interface-guidelines/macos/system-capabilities/printing#page-setup-dialogs
+// [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)]: https://developer.apple.com/documentation/AppKit/NSPageLayout/beginSheet(with:modalFor:delegate:didEnd:contextInfo:)
 type NSPageLayout struct {
 	objectivec.Object
 }
@@ -156,8 +157,12 @@ func NewNSPageLayout() NSPageLayout {
 	return rv
 }
 
-// Deprecated: use NewNSPageLayout instead.
-var NewPageLayout = NewNSPageLayout
+// Deprecated: Use [NewNSPageLayout] instead.
+//
+//go:fix inline
+func NewPageLayout() NSPageLayout {
+	return NewNSPageLayout()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout/beginSheet(using:on:completionHandler:)
 func (p NSPageLayout) BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo INSPrintInfo, parentWindow INSWindow, handler PageLayoutResultHandler) {
@@ -251,11 +256,13 @@ func (p NSPageLayout) AccessoryControllers() []NSViewController {
 // # Discussion
 //
 // The NSPrintInfo object is set using the
-// [NSPageLayout.BeginSheetWithPrintInfoModalForWindowDelegateDidEndSelectorContextInfo]
-// or [NSPageLayout.RunModalWithPrintInfo] method. The shared NSPrintInfo
-// object is used if the receiver is run using [NSPageLayout.RunModal].
+// [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)] or
+// [NSPageLayout.RunModalWithPrintInfo] method. The shared NSPrintInfo object
+// is used if the receiver is run using [NSPageLayout.RunModal].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPageLayout/printInfo
+//
+// [beginSheet(with:modalFor:delegate:didEnd:contextInfo:)]: https://developer.apple.com/documentation/AppKit/NSPageLayout/beginSheet(with:modalFor:delegate:didEnd:contextInfo:)
 func (p NSPageLayout) PrintInfo() INSPrintInfo {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("printInfo"))
 	return NSPrintInfoFromID(objc.ID(rv))
@@ -264,14 +271,17 @@ func (p NSPageLayout) PrintInfo() INSPrintInfo {
 // BeginSheetUsingPrintInfoOnWindow is a synchronous wrapper around [NSPageLayout.BeginSheetUsingPrintInfoOnWindowCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NSPageLayout) BeginSheetUsingPrintInfoOnWindow(ctx context.Context, printInfo INSPrintInfo, parentWindow INSWindow) (NSPageLayoutResult, error) {
-	done := make(chan NSPageLayoutResult, 1)
-	p.BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo, parentWindow, func(val NSPageLayoutResult) {
-		done <- val
+	done := objcresult.New(func(r *NSPageLayoutResult) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(NSPageLayoutResult), ctx.Err()
+	p.BeginSheetUsingPrintInfoOnWindowCompletionHandler(printInfo, parentWindow, func(val NSPageLayoutResult) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NSPageLayoutResult), _err
 	}
+	return *_res, nil
 }

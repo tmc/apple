@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -156,7 +157,6 @@ func (a AVAudioApplication) SetInputMutedError(muted bool) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("setInputMuted:error:"), muted, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -193,7 +193,6 @@ func (a AVAudioApplication) SetInputMuteStateChangeHandlerError(inputMuteHandler
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("setInputMuteStateChangeHandler:error:"), _block0, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -270,14 +269,17 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) SharedInstance() AVAudio
 // RequestRecordPermission is a synchronous wrapper around [AVAudioApplication.RequestRecordPermissionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVAudioApplicationClass) RequestRecordPermission(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	ac.RequestRecordPermissionWithCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	ac.RequestRecordPermissionWithCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

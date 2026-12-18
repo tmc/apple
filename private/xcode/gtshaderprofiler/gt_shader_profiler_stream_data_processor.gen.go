@@ -64,11 +64,13 @@ func (gc GTShaderProfilerStreamDataProcessorClass) Alloc() GTShaderProfilerStrea
 //   - [GTShaderProfilerStreamDataProcessor.ProcessBatchIDFilteringData]
 //   - [GTShaderProfilerStreamDataProcessor.ProcessBatchIdFilteredCounterStreamData]
 //   - [GTShaderProfilerStreamDataProcessor.ProcessGPUTimelineData]
+//   - [GTShaderProfilerStreamDataProcessor.ProcessPerDrawRawCounterData]
 //   - [GTShaderProfilerStreamDataProcessor.ProcessShaderProfilerData]
 //   - [GTShaderProfilerStreamDataProcessor.SetupForBatchIDFilteringCounters]
 //   - [GTShaderProfilerStreamDataProcessor.StreamDataProcessorBatchIdFilteredCountersUpdatedObserverInfo]
 //   - [GTShaderProfilerStreamDataProcessor.WaitUntilBatchIDCounterFinished]
 //   - [GTShaderProfilerStreamDataProcessor.InitWithStreamDataLlvmHelperPath]
+//   - [GTShaderProfilerStreamDataProcessor.InitWithStreamDataLlvmHelperPathWithDisableFWTimestamps]
 type GTShaderProfilerStreamDataProcessor struct {
 	objectivec.Object
 }
@@ -104,11 +106,13 @@ var _ IGTShaderProfilerStreamDataProcessor = GTShaderProfilerStreamDataProcessor
 //   - [IGTShaderProfilerStreamDataProcessor.ProcessBatchIDFilteringData]
 //   - [IGTShaderProfilerStreamDataProcessor.ProcessBatchIdFilteredCounterStreamData]
 //   - [IGTShaderProfilerStreamDataProcessor.ProcessGPUTimelineData]
+//   - [IGTShaderProfilerStreamDataProcessor.ProcessPerDrawRawCounterData]
 //   - [IGTShaderProfilerStreamDataProcessor.ProcessShaderProfilerData]
 //   - [IGTShaderProfilerStreamDataProcessor.SetupForBatchIDFilteringCounters]
 //   - [IGTShaderProfilerStreamDataProcessor.StreamDataProcessorBatchIdFilteredCountersUpdatedObserverInfo]
 //   - [IGTShaderProfilerStreamDataProcessor.WaitUntilBatchIDCounterFinished]
 //   - [IGTShaderProfilerStreamDataProcessor.InitWithStreamDataLlvmHelperPath]
+//   - [IGTShaderProfilerStreamDataProcessor.InitWithStreamDataLlvmHelperPathWithDisableFWTimestamps]
 type IGTShaderProfilerStreamDataProcessor interface {
 	objectivec.IObject
 
@@ -133,11 +137,13 @@ type IGTShaderProfilerStreamDataProcessor interface {
 	ProcessBatchIDFilteringData(data objectivec.IObject)
 	ProcessBatchIdFilteredCounterStreamData()
 	ProcessGPUTimelineData(data objectivec.IObject)
+	ProcessPerDrawRawCounterData(data objectivec.IObject)
 	ProcessShaderProfilerData(data objectivec.IObject)
 	SetupForBatchIDFilteringCounters(counters objectivec.IObject) bool
 	StreamDataProcessorBatchIdFilteredCountersUpdatedObserverInfo(updated objectivec.IObject, info objectivec.IObject)
 	WaitUntilBatchIDCounterFinished()
 	InitWithStreamDataLlvmHelperPath(data IGTShaderProfilerStreamData, path string) GTShaderProfilerStreamDataProcessor
+	InitWithStreamDataLlvmHelperPathWithDisableFWTimestamps(data objectivec.IObject, path objectivec.IObject, fWTimestamps bool) GTShaderProfilerStreamDataProcessor
 }
 
 // Init initializes the instance.
@@ -161,7 +167,21 @@ func NewGTShaderProfilerStreamDataProcessor() GTShaderProfilerStreamDataProcesso
 
 func NewGTShaderProfilerStreamDataProcessorWithStreamDataLlvmHelperPath(data IGTShaderProfilerStreamData, path string) GTShaderProfilerStreamDataProcessor {
 	instance := getGTShaderProfilerStreamDataProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamData:llvmHelperPath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamDataProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamData:llvmHelperPath:"), data, objc.String(path))
+	return GTShaderProfilerStreamDataProcessorFromID(rv)
+}
+
+func NewGTShaderProfilerStreamDataProcessorWithStreamDataLlvmHelperPathWithDisableFWTimestamps(data objectivec.IObject, path objectivec.IObject, fWTimestamps bool) GTShaderProfilerStreamDataProcessor {
+	instance := getGTShaderProfilerStreamDataProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamData:llvmHelperPath:withDisableFWTimestamps:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerStreamDataProcessor{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamData:llvmHelperPath:withDisableFWTimestamps:"), data, path, fWTimestamps)
 	return GTShaderProfilerStreamDataProcessorFromID(rv)
 }
 
@@ -200,6 +220,9 @@ func (g GTShaderProfilerStreamDataProcessor) ProcessBatchIdFilteredCounterStream
 func (g GTShaderProfilerStreamDataProcessor) ProcessGPUTimelineData(data objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processGPUTimelineData:"), data)
 }
+func (g GTShaderProfilerStreamDataProcessor) ProcessPerDrawRawCounterData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processPerDrawRawCounterData:"), data)
+}
 func (g GTShaderProfilerStreamDataProcessor) ProcessShaderProfilerData(data objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("processShaderProfilerData:"), data)
 }
@@ -215,6 +238,10 @@ func (g GTShaderProfilerStreamDataProcessor) WaitUntilBatchIDCounterFinished() {
 }
 func (g GTShaderProfilerStreamDataProcessor) InitWithStreamDataLlvmHelperPath(data IGTShaderProfilerStreamData, path string) GTShaderProfilerStreamDataProcessor {
 	rv := objc.SendIfResponds[GTShaderProfilerStreamDataProcessor](g.ID, objc.Sel("initWithStreamData:llvmHelperPath:"), data, objc.String(path))
+	return rv
+}
+func (g GTShaderProfilerStreamDataProcessor) InitWithStreamDataLlvmHelperPathWithDisableFWTimestamps(data objectivec.IObject, path objectivec.IObject, fWTimestamps bool) GTShaderProfilerStreamDataProcessor {
+	rv := objc.SendIfResponds[GTShaderProfilerStreamDataProcessor](g.ID, objc.Sel("initWithStreamData:llvmHelperPath:withDisableFWTimestamps:"), data, path, fWTimestamps)
 	return rv
 }
 

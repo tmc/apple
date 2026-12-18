@@ -157,7 +157,6 @@ func (e EspressoDCNEspressoOverfeatDetector) CompareObjectWithObjectError(object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[float64](e.ID, objc.Sel("compareObject:withObject:error:"), object, object2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

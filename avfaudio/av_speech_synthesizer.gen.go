@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -383,48 +384,49 @@ func (_AVSpeechSynthesizerClass AVSpeechSynthesizerClass) PersonalVoiceAuthoriza
 // WriteUtteranceToBufferCallbackSync is a synchronous wrapper around [AVSpeechSynthesizer.WriteUtteranceToBufferCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallbackSync(ctx context.Context, utterance IAVSpeechUtterance) (*AVAudioBuffer, error) {
-	done := make(chan *AVAudioBuffer, 1)
-	s.WriteUtteranceToBufferCallback(utterance, func(val *AVAudioBuffer) {
-		done <- val
+	done := objcresult.New(func(val *AVAudioBuffer) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	s.WriteUtteranceToBufferCallback(utterance, func(val *AVAudioBuffer) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
 
 // WriteUtteranceToBufferCallbackToMarkerCallbackSync is a synchronous wrapper around [AVSpeechSynthesizer.WriteUtteranceToBufferCallbackToMarkerCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSpeechSynthesizer) WriteUtteranceToBufferCallbackToMarkerCallbackSync(ctx context.Context, utterance IAVSpeechUtterance, bufferCallback AVAudioBufferHandler) ([]AVSpeechSynthesisMarker, error) {
-	done := make(chan []AVSpeechSynthesisMarker, 1)
+	done := objcresult.New(func(*[]AVSpeechSynthesisMarker) {})
 	s.WriteUtteranceToBufferCallbackToMarkerCallback(utterance, bufferCallback, func(val *[]AVSpeechSynthesisMarker) {
 		var out []AVSpeechSynthesisMarker
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // RequestPersonalVoiceAuthorization is a synchronous wrapper around [AVSpeechSynthesizer.RequestPersonalVoiceAuthorizationWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc AVSpeechSynthesizerClass) RequestPersonalVoiceAuthorization(ctx context.Context) (AVSpeechSynthesisPersonalVoiceAuthorizationStatus, error) {
-	done := make(chan AVSpeechSynthesisPersonalVoiceAuthorizationStatus, 1)
-	sc.RequestPersonalVoiceAuthorizationWithCompletionHandler(func(val AVSpeechSynthesisPersonalVoiceAuthorizationStatus) {
-		done <- val
+	done := objcresult.New(func(r *AVSpeechSynthesisPersonalVoiceAuthorizationStatus) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(AVSpeechSynthesisPersonalVoiceAuthorizationStatus), ctx.Err()
+	sc.RequestPersonalVoiceAuthorizationWithCompletionHandler(func(val AVSpeechSynthesisPersonalVoiceAuthorizationStatus) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(AVSpeechSynthesisPersonalVoiceAuthorizationStatus), _err
 	}
+	return *_res, nil
 }

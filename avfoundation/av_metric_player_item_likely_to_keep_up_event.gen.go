@@ -105,8 +105,12 @@ func NewAVMetricPlayerItemLikelyToKeepUpEvent() AVMetricPlayerItemLikelyToKeepUp
 	return rv
 }
 
-// Deprecated: use NewAVMetricPlayerItemLikelyToKeepUpEvent instead.
-var NewMetricPlayerItemLikelyToKeepUpEvent = NewAVMetricPlayerItemLikelyToKeepUpEvent
+// Deprecated: Use [NewAVMetricPlayerItemLikelyToKeepUpEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemLikelyToKeepUpEvent() AVMetricPlayerItemLikelyToKeepUpEvent {
+	return NewAVMetricPlayerItemLikelyToKeepUpEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemLikelyToKeepUpEvent {
@@ -115,8 +119,12 @@ func NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder(coder foundation.INSCoder
 	return AVMetricPlayerItemLikelyToKeepUpEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder instead.
-var NewMetricPlayerItemLikelyToKeepUpEventWithCoder = NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder
+// Deprecated: Use [NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemLikelyToKeepUpEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemLikelyToKeepUpEvent {
+	return NewAVMetricPlayerItemLikelyToKeepUpEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemLikelyToKeepUpEvent/loadedTimeRanges-960vi
 func (m AVMetricPlayerItemLikelyToKeepUpEvent) LoadedTimeRanges() []foundation.NSValue {

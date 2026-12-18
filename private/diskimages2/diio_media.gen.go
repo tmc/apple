@@ -48,6 +48,7 @@ func (dc DIIOMediaClass) Alloc() DIIOMedia {
 //
 //   - [DIIOMedia.BSDName]
 //   - [DIIOMedia.CopyBlockDeviceWithError]
+//   - [DIIOMedia.InitWithDevName]
 //   - [DIIOMedia.InitWithDevNameError]
 type DIIOMedia struct {
 	DIIOObject
@@ -67,6 +68,7 @@ var _ IDIIOMedia = DIIOMedia{}
 //
 //   - [IDIIOMedia.BSDName]
 //   - [IDIIOMedia.CopyBlockDeviceWithError]
+//   - [IDIIOMedia.InitWithDevName]
 //   - [IDIIOMedia.InitWithDevNameError]
 type IDIIOMedia interface {
 	IDIIOObject
@@ -75,6 +77,7 @@ type IDIIOMedia interface {
 
 	BSDName() string
 	CopyBlockDeviceWithError() (objectivec.IObject, error)
+	InitWithDevName(name objectivec.IObject) DIIOMedia
 	InitWithDevNameError(name objectivec.IObject) (DIIOMedia, error)
 }
 
@@ -106,7 +109,6 @@ func NewDIIOMediaWithClassNameError(name objectivec.IObject) (DIIOMedia, error) 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOMedia{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -125,6 +127,16 @@ func NewDIIOMediaWithDIIOObject(dIIOObject objectivec.IObject) DIIOMedia {
 	return DIIOMediaFromID(rv)
 }
 
+func NewDIIOMediaWithDevName(name objectivec.IObject) DIIOMedia {
+	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevName:"), name)
+	return DIIOMediaFromID(rv)
+}
+
 func NewDIIOMediaWithDevNameError(name objectivec.IObject) (DIIOMedia, error) {
 	var errorPtr objc.ID
 	instance := getDIIOMediaClass().Alloc()
@@ -134,7 +146,6 @@ func NewDIIOMediaWithDevNameError(name objectivec.IObject) (DIIOMedia, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOMedia{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -182,7 +193,6 @@ func NewDIIOMediaWithRegistryEntryIDError(id uint64) (DIIOMedia, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOMedia{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -195,17 +205,19 @@ func (d DIIOMedia) CopyBlockDeviceWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyBlockDeviceWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
+func (d DIIOMedia) InitWithDevName(name objectivec.IObject) DIIOMedia {
+	rv := objc.SendIfResponds[DIIOMedia](d.ID, objc.Sel("initWithDevName:"), name)
+	return rv
+}
 func (d DIIOMedia) InitWithDevNameError(name objectivec.IObject) (DIIOMedia, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithDevName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIIOMedia{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIIOMediaFromID(rv), nil

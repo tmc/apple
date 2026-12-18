@@ -52,6 +52,7 @@ func (dc DvtVMUVMRegionClass) Alloc() DvtVMUVMRegion {
 //   - [DvtVMUVMRegion.DescriptionWithOptionsMaximumLength]
 //   - [DvtVMUVMRegion.DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes]
 //   - [DvtVMUVMRegion.DirtyLength]
+//   - [DvtVMUVMRegion.DirtyLengthIgnoringPurgeable]
 //   - [DvtVMUVMRegion.FixNonEmptyMallocRegionType]
 //   - [DvtVMUVMRegion.GetVMRegionAttributeStatusData]
 //   - [DvtVMUVMRegion.GetVMRegionDataWithSimpleSerializer]
@@ -61,24 +62,23 @@ func (dc DvtVMUVMRegionClass) Alloc() DvtVMUVMRegion {
 //   - [DvtVMUVMRegion.IgnoreRegionDuringScanning]
 //   - [DvtVMUVMRegion.IsActivityTracing]
 //   - [DvtVMUVMRegion.IsAnalysisToolRegion]
+//   - [DvtVMUVMRegion.IsBlockTrampolineData]
 //   - [DvtVMUVMRegion.IsDyldPrivateMemory]
-//   - [DvtVMUVMRegion.IsExtraBits]
-//   - [DvtVMUVMRegion.IsFoundation]
 //   - [DvtVMUVMRegion.IsIOSurface]
-//   - [DvtVMUVMRegion.IsJIT]
 //   - [DvtVMUVMRegion.IsJavascriptJitExecutableAllocator]
 //   - [DvtVMUVMRegion.IsKernelPageTableMemory]
 //   - [DvtVMUVMRegion.IsMallocHeapRelated]
 //   - [DvtVMUVMRegion.IsMappedFile]
 //   - [DvtVMUVMRegion.IsNullRegion]
+//   - [DvtVMUVMRegion.IsOSAllocOnce]
 //   - [DvtVMUVMRegion.IsOwnedUnmappedMemory]
-//   - [DvtVMUVMRegion.IsReadonlyAndClean]
 //   - [DvtVMUVMRegion.IsRootRegion]
+//   - [DvtVMUVMRegion.IsSQLite]
 //   - [DvtVMUVMRegion.IsSanitizer]
 //   - [DvtVMUVMRegion.IsSpecialPhysFootprintRegion]
 //   - [DvtVMUVMRegion.IsStack]
 //   - [DvtVMUVMRegion.IsSubmap]
-//   - [DvtVMUVMRegion.IsTPRO]
+//   - [DvtVMUVMRegion.IsTCMalloc]
 //   - [DvtVMUVMRegion.IsUnsharedPmap]
 //   - [DvtVMUVMRegion.IsUntaggedRegion]
 //   - [DvtVMUVMRegion.IsWired]
@@ -120,6 +120,7 @@ var _ IDvtVMUVMRegion = DvtVMUVMRegion{}
 //   - [IDvtVMUVMRegion.DescriptionWithOptionsMaximumLength]
 //   - [IDvtVMUVMRegion.DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes]
 //   - [IDvtVMUVMRegion.DirtyLength]
+//   - [IDvtVMUVMRegion.DirtyLengthIgnoringPurgeable]
 //   - [IDvtVMUVMRegion.FixNonEmptyMallocRegionType]
 //   - [IDvtVMUVMRegion.GetVMRegionAttributeStatusData]
 //   - [IDvtVMUVMRegion.GetVMRegionDataWithSimpleSerializer]
@@ -129,24 +130,23 @@ var _ IDvtVMUVMRegion = DvtVMUVMRegion{}
 //   - [IDvtVMUVMRegion.IgnoreRegionDuringScanning]
 //   - [IDvtVMUVMRegion.IsActivityTracing]
 //   - [IDvtVMUVMRegion.IsAnalysisToolRegion]
+//   - [IDvtVMUVMRegion.IsBlockTrampolineData]
 //   - [IDvtVMUVMRegion.IsDyldPrivateMemory]
-//   - [IDvtVMUVMRegion.IsExtraBits]
-//   - [IDvtVMUVMRegion.IsFoundation]
 //   - [IDvtVMUVMRegion.IsIOSurface]
-//   - [IDvtVMUVMRegion.IsJIT]
 //   - [IDvtVMUVMRegion.IsJavascriptJitExecutableAllocator]
 //   - [IDvtVMUVMRegion.IsKernelPageTableMemory]
 //   - [IDvtVMUVMRegion.IsMallocHeapRelated]
 //   - [IDvtVMUVMRegion.IsMappedFile]
 //   - [IDvtVMUVMRegion.IsNullRegion]
+//   - [IDvtVMUVMRegion.IsOSAllocOnce]
 //   - [IDvtVMUVMRegion.IsOwnedUnmappedMemory]
-//   - [IDvtVMUVMRegion.IsReadonlyAndClean]
 //   - [IDvtVMUVMRegion.IsRootRegion]
+//   - [IDvtVMUVMRegion.IsSQLite]
 //   - [IDvtVMUVMRegion.IsSanitizer]
 //   - [IDvtVMUVMRegion.IsSpecialPhysFootprintRegion]
 //   - [IDvtVMUVMRegion.IsStack]
 //   - [IDvtVMUVMRegion.IsSubmap]
-//   - [IDvtVMUVMRegion.IsTPRO]
+//   - [IDvtVMUVMRegion.IsTCMalloc]
 //   - [IDvtVMUVMRegion.IsUnsharedPmap]
 //   - [IDvtVMUVMRegion.IsUntaggedRegion]
 //   - [IDvtVMUVMRegion.IsWired]
@@ -174,6 +174,7 @@ type IDvtVMUVMRegion interface {
 	DescriptionWithOptionsMaximumLength(options uint64, length uint64) objectivec.IObject
 	DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasFractionalPageSizes(options uint64, length uint64, divisor uint32, sizes bool) objectivec.IObject
 	DirtyLength() uint64
+	DirtyLengthIgnoringPurgeable() uint64
 	FixNonEmptyMallocRegionType()
 	GetVMRegionAttributeStatusData(data *VMUVMRegionAttributeStatusData)
 	GetVMRegionDataWithSimpleSerializer(data *VMUVMRegionData, serializer objectivec.IObject)
@@ -183,24 +184,23 @@ type IDvtVMUVMRegion interface {
 	IgnoreRegionDuringScanning() bool
 	IsActivityTracing() bool
 	IsAnalysisToolRegion() bool
+	IsBlockTrampolineData() bool
 	IsDyldPrivateMemory() bool
-	IsExtraBits() bool
-	IsFoundation() bool
 	IsIOSurface() bool
-	IsJIT() bool
 	IsJavascriptJitExecutableAllocator() bool
 	IsKernelPageTableMemory() bool
 	IsMallocHeapRelated() bool
 	IsMappedFile() bool
 	IsNullRegion() bool
+	IsOSAllocOnce() bool
 	IsOwnedUnmappedMemory() bool
-	IsReadonlyAndClean() bool
 	IsRootRegion() bool
+	IsSQLite() bool
 	IsSanitizer() bool
 	IsSpecialPhysFootprintRegion() bool
 	IsStack() bool
 	IsSubmap() bool
-	IsTPRO() bool
+	IsTCMalloc() bool
 	IsUnsharedPmap() bool
 	IsUntaggedRegion() bool
 	IsWired() bool
@@ -241,9 +241,12 @@ func NewDvtVMUVMRegion() DvtVMUVMRegion {
 func NewDvtVMUVMRegionWithVMRegionDataEncodedVersionSimpleSerializerError(data *VMUVMRegionData, version int64, serializer objectivec.IObject) (DvtVMUVMRegion, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUVMRegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUVMRegion{}, &objc.UnrecognizedSelectorError{Selector: "initWithVMRegionData:encodedVersion:simpleSerializer:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:"), unsafe.Pointer(data), version, serializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUVMRegion{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -273,6 +276,10 @@ func (d DvtVMUVMRegion) DescriptionWithOptionsMaximumLengthMemorySizeDivisorHasF
 }
 func (d DvtVMUVMRegion) DirtyLength() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("dirtyLength"))
+	return rv
+}
+func (d DvtVMUVMRegion) DirtyLengthIgnoringPurgeable() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("dirtyLengthIgnoringPurgeable"))
 	return rv
 }
 func (d DvtVMUVMRegion) FixNonEmptyMallocRegionType() {
@@ -306,24 +313,16 @@ func (d DvtVMUVMRegion) IsAnalysisToolRegion() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isAnalysisToolRegion"))
 	return rv
 }
+func (d DvtVMUVMRegion) IsBlockTrampolineData() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isBlockTrampolineData"))
+	return rv
+}
 func (d DvtVMUVMRegion) IsDyldPrivateMemory() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isDyldPrivateMemory"))
 	return rv
 }
-func (d DvtVMUVMRegion) IsExtraBits() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isExtraBits"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsFoundation() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isFoundation"))
-	return rv
-}
 func (d DvtVMUVMRegion) IsIOSurface() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isIOSurface"))
-	return rv
-}
-func (d DvtVMUVMRegion) IsJIT() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isJIT"))
 	return rv
 }
 func (d DvtVMUVMRegion) IsJavascriptJitExecutableAllocator() bool {
@@ -346,16 +345,20 @@ func (d DvtVMUVMRegion) IsNullRegion() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isNullRegion"))
 	return rv
 }
+func (d DvtVMUVMRegion) IsOSAllocOnce() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isOSAllocOnce"))
+	return rv
+}
 func (d DvtVMUVMRegion) IsOwnedUnmappedMemory() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isOwnedUnmappedMemory"))
 	return rv
 }
-func (d DvtVMUVMRegion) IsReadonlyAndClean() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isReadonlyAndClean"))
-	return rv
-}
 func (d DvtVMUVMRegion) IsRootRegion() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isRootRegion"))
+	return rv
+}
+func (d DvtVMUVMRegion) IsSQLite() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSQLite"))
 	return rv
 }
 func (d DvtVMUVMRegion) IsSanitizer() bool {
@@ -374,8 +377,8 @@ func (d DvtVMUVMRegion) IsSubmap() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isSubmap"))
 	return rv
 }
-func (d DvtVMUVMRegion) IsTPRO() bool {
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isTPRO"))
+func (d DvtVMUVMRegion) IsTCMalloc() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isTCMalloc"))
 	return rv
 }
 func (d DvtVMUVMRegion) IsUnsharedPmap() bool {
@@ -438,7 +441,6 @@ func (d DvtVMUVMRegion) InitWithVMRegionDataEncodedVersionSimpleSerializerError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:"), unsafe.Pointer(data), version, serializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUVMRegion), foundation.NSErrorFrom(errorPtr)
 	}
 	return DvtVMUVMRegionFromID(rv), nil

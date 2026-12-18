@@ -154,8 +154,12 @@ func NewAVSampleBufferRequest() AVSampleBufferRequest {
 	return rv
 }
 
-// Deprecated: use NewAVSampleBufferRequest instead.
-var NewSampleBufferRequest = NewAVSampleBufferRequest
+// Deprecated: Use [NewAVSampleBufferRequest] instead.
+//
+//go:fix inline
+func NewSampleBufferRequest() AVSampleBufferRequest {
+	return NewAVSampleBufferRequest()
+}
 
 // Creates a newly allocated sample buffer request with the specified sample
 // cursor.
@@ -173,8 +177,12 @@ func NewAVSampleBufferRequestWithStartCursor(startCursor IAVSampleCursor) AVSamp
 	return AVSampleBufferRequestFromID(rv)
 }
 
-// Deprecated: use NewAVSampleBufferRequestWithStartCursor instead.
-var NewSampleBufferRequestWithStartCursor = NewAVSampleBufferRequestWithStartCursor
+// Deprecated: Use [NewAVSampleBufferRequestWithStartCursor] instead.
+//
+//go:fix inline
+func NewSampleBufferRequestWithStartCursor(startCursor IAVSampleCursor) AVSampleBufferRequest {
+	return NewAVSampleBufferRequestWithStartCursor(startCursor)
+}
 
 // Creates a newly allocated sample buffer request with the specified sample
 // cursor.

@@ -1091,6 +1091,7 @@ const (
 	NEVPNIKEv2TLSVersion1_1 NEVPNIKEv2TLSVersion = 2
 	// NEVPNIKEv2TLSVersion1_2: A value to use TLS version 1.2.
 	NEVPNIKEv2TLSVersion1_2 NEVPNIKEv2TLSVersion = 3
+	NEVPNIKEv2TLSVersion1_3 NEVPNIKEv2TLSVersion = 4
 	// NEVPNIKEv2TLSVersionDefault: A value to use the default TLS configuration.
 	NEVPNIKEv2TLSVersionDefault NEVPNIKEv2TLSVersion = 0
 )
@@ -1103,6 +1104,8 @@ func (e NEVPNIKEv2TLSVersion) String() string {
 		return "NEVPNIKEv2TLSVersion1_1"
 	case NEVPNIKEv2TLSVersion1_2:
 		return "NEVPNIKEv2TLSVersion1_2"
+	case NEVPNIKEv2TLSVersion1_3:
+		return "NEVPNIKEv2TLSVersion1_3"
 	case NEVPNIKEv2TLSVersionDefault:
 		return "NEVPNIKEv2TLSVersionDefault"
 	default:

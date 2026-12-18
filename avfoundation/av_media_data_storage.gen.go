@@ -112,8 +112,12 @@ func NewAVMediaDataStorage() AVMediaDataStorage {
 	return rv
 }
 
-// Deprecated: use NewAVMediaDataStorage instead.
-var NewMediaDataStorage = NewAVMediaDataStorage
+// Deprecated: Use [NewAVMediaDataStorage] instead.
+//
+//go:fix inline
+func NewMediaDataStorage() AVMediaDataStorage {
+	return NewAVMediaDataStorage()
+}
 
 // Creates a media data storage object associated with a file URL.
 //
@@ -133,8 +137,12 @@ func NewAVMediaDataStorageWithURLOptions(URL foundation.NSURL, options foundatio
 	return AVMediaDataStorageFromID(rv)
 }
 
-// Deprecated: use NewAVMediaDataStorageWithURLOptions instead.
-var NewMediaDataStorageWithURLOptions = NewAVMediaDataStorageWithURLOptions
+// Deprecated: Use [NewAVMediaDataStorageWithURLOptions] instead.
+//
+//go:fix inline
+func NewMediaDataStorageWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVMediaDataStorage {
+	return NewAVMediaDataStorageWithURLOptions(URL, options)
+}
 
 // Creates a media data storage object associated with a file URL.
 //

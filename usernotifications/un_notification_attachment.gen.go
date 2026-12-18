@@ -194,7 +194,6 @@ func NewUNNotificationAttachmentWithIdentifierURLOptionsError(identifier string,
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getUNNotificationAttachmentClass().class), objc.Sel("attachmentWithIdentifier:URL:options:error:"), objc.String(identifier), URL, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return UNNotificationAttachment{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

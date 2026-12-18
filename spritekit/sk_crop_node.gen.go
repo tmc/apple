@@ -118,8 +118,12 @@ func NewSKCropNode() SKCropNode {
 	return rv
 }
 
-// Deprecated: use NewSKCropNode instead.
-var NewCropNode = NewSKCropNode
+// Deprecated: Use [NewSKCropNode] instead.
+//
+//go:fix inline
+func NewCropNode() SKCropNode {
+	return NewSKCropNode()
+}
 
 // Called when a node is initialized from an .sks file.
 //
@@ -130,8 +134,12 @@ func NewSKCropNodeWithCoder(aDecoder foundation.INSCoder) SKCropNode {
 	return SKCropNodeFromID(rv)
 }
 
-// Deprecated: use NewSKCropNodeWithCoder instead.
-var NewCropNodeWithCoder = NewSKCropNodeWithCoder
+// Deprecated: Use [NewSKCropNodeWithCoder] instead.
+//
+//go:fix inline
+func NewCropNodeWithCoder(aDecoder foundation.INSCoder) SKCropNode {
+	return NewSKCropNodeWithCoder(aDecoder)
+}
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -156,15 +164,18 @@ func NewSKCropNodeWithFileNamed(filename string) SKCropNode {
 	return SKCropNodeFromID(rv)
 }
 
-// Deprecated: use NewSKCropNodeWithFileNamed instead.
-var NewCropNodeWithFileNamed = NewSKCropNodeWithFileNamed
+// Deprecated: Use [NewSKCropNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewCropNodeWithFileNamed(filename string) SKCropNode {
+	return NewSKCropNodeWithFileNamed(filename)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKCropNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCropNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKCropNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SKCropNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -173,8 +184,12 @@ func NewSKCropNodeWithFileNamedSecurelyWithClassesAndError(filename string, clas
 	return SKCropNodeFromID(rv), nil
 }
 
-// Deprecated: use NewSKCropNodeWithFileNamedSecurelyWithClassesAndError instead.
-var NewCropNodeWithFileNamedSecurelyWithClassesAndError = NewSKCropNodeWithFileNamedSecurelyWithClassesAndError
+// Deprecated: Use [NewSKCropNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewCropNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKCropNode, error) {
+	return NewSKCropNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
 
 // The node used to determine the crop node’s mask.
 //

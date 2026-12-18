@@ -134,11 +134,11 @@ func NewErrorBlock(handler ErrorHandler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
-// GTCaptureCompletionStateHandler is the signature for a completion handler block.
+// GTCaptureCompletionStateHandler handles completion with a primitive value.
 //
 // Used by:
 //   - [GTMTLCaptureService.StartWithDescriptorCompletionHandler]
-type GTCaptureCompletionStateHandler = func(*gputoolstransport.GTCaptureCompletionState)
+type GTCaptureCompletionStateHandler = func(gputoolstransport.GTCaptureCompletionState)
 
 // NewGTCaptureCompletionStateBlock wraps a Go [GTCaptureCompletionStateHandler] as an Objective-C block.
 // The caller must defer the returned cleanup function.
@@ -149,14 +149,13 @@ func NewGTCaptureCompletionStateBlock(handler GTCaptureCompletionStateHandler) (
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, resultID objc.ID) {
-		var result *gputoolstransport.GTCaptureCompletionState
-		if resultID != 0 {
-			objc.Send[objc.ID](resultID, objc.Sel("retain"))
-			v := gputoolstransport.GTCaptureCompletionStateFromID(resultID)
-			result = &v
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal gputoolstransport.GTCaptureCompletionState
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = gputoolstransport.GTCaptureCompletionStateFromID(primitiveID)
 		}
-		handler(result)
+		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
 }
@@ -335,6 +334,7 @@ func NewUnsafePointerUint64Block(handler UnsafePointerUint64Handler) (objc.ID, f
 //   - [CaptureICBSnapshot.AddRangeShapshot4EncodeRangeCopy]
 //   - [CaptureICBSnapshot.AddRangeShapshotOffsetEncodeRangeCopy]
 //   - [CaptureICBSnapshot.InitWithICBMapTraceEncoderEncodeCopy]
+//   - [CaptureMTL4CommandQueue.CommitBlock]
 //   - [CaptureMTLBinaryArchive.EnumerateArchivesFromBackingFile]
 //   - [CaptureMTLBinaryArchive.EnumerateArchivesFromPipelineCollection]
 //   - [CaptureMTLCommandBuffer.AddCompletedHandler]
@@ -357,12 +357,20 @@ func NewUnsafePointerUint64Block(handler UnsafePointerUint64Handler) (objc.ID, f
 //   - [GTBufferedSendOperationCapture.SetReplyBlock]
 //   - [GTContinuationCapture.InitWithQueueBlock]
 //   - [GTDownloadContext.FlushWithCallback]
+//   - [GTDownloadContext.InitWithQueueForRequestDownloadCallback]
+//   - [GTDownloadContext.SetDownloadCallback]
+//   - [GTDownloadPoint.CreateContextDownloadCallback]
 //   - [GTFutureCapture.AddResultHandler]
 //   - [GTFutureCapture.NotifyOnQueueHandler]
 //   - [GTFutureCapture.RequestResult]
 //   - [GTFutureCapture.SetCompletionBlock]
 //   - [GTIntKeyedDictionaryCapture.EnumerateKeysAndObjectsUsingBlock]
-//   - [GTMTLCaptureSparsePageTables.DumpTextureMappingsWithCallbackTextureUserdata]
+//   - [GTMTLCaptureSparsePageTables.DumpBufferMappingsWithCallbackBuffer]
+//   - [GTMTLCaptureSparsePageTables.DumpTextureMappingsWithCallbackTexture]
+//   - [GTMTLCaptureSparsePageTables.EnumerateHeapsWithBlock]
+//   - [GTResourceDownloader.DownloadRequestAtPointDownloadCallback]
+//   - [GTResourceDownloader.DownloadRequestDownloadCallback]
+//   - [GTResourceDownloader._downloadRequestAtPointDispatchGroupDownloadCallback]
 //   - [GTSharedMemoryTransportCapture.SendInReplyToErrorReplyQueueTimeoutHandler]
 //   - [GTTransportCapture.SendErrorReplyQueueTimeoutHandler]
 //   - [GTTransportCapture.SendInReplyToErrorReplyQueueTimeoutHandler]
@@ -380,6 +388,7 @@ type VoidHandler = func()
 //   - [CaptureICBSnapshot.AddRangeShapshot4EncodeRangeCopy]
 //   - [CaptureICBSnapshot.AddRangeShapshotOffsetEncodeRangeCopy]
 //   - [CaptureICBSnapshot.InitWithICBMapTraceEncoderEncodeCopy]
+//   - [CaptureMTL4CommandQueue.CommitBlock]
 //   - [CaptureMTLBinaryArchive.EnumerateArchivesFromBackingFile]
 //   - [CaptureMTLBinaryArchive.EnumerateArchivesFromPipelineCollection]
 //   - [CaptureMTLCommandBuffer.AddCompletedHandler]
@@ -402,12 +411,20 @@ type VoidHandler = func()
 //   - [GTBufferedSendOperationCapture.SetReplyBlock]
 //   - [GTContinuationCapture.InitWithQueueBlock]
 //   - [GTDownloadContext.FlushWithCallback]
+//   - [GTDownloadContext.InitWithQueueForRequestDownloadCallback]
+//   - [GTDownloadContext.SetDownloadCallback]
+//   - [GTDownloadPoint.CreateContextDownloadCallback]
 //   - [GTFutureCapture.AddResultHandler]
 //   - [GTFutureCapture.NotifyOnQueueHandler]
 //   - [GTFutureCapture.RequestResult]
 //   - [GTFutureCapture.SetCompletionBlock]
 //   - [GTIntKeyedDictionaryCapture.EnumerateKeysAndObjectsUsingBlock]
-//   - [GTMTLCaptureSparsePageTables.DumpTextureMappingsWithCallbackTextureUserdata]
+//   - [GTMTLCaptureSparsePageTables.DumpBufferMappingsWithCallbackBuffer]
+//   - [GTMTLCaptureSparsePageTables.DumpTextureMappingsWithCallbackTexture]
+//   - [GTMTLCaptureSparsePageTables.EnumerateHeapsWithBlock]
+//   - [GTResourceDownloader.DownloadRequestAtPointDownloadCallback]
+//   - [GTResourceDownloader.DownloadRequestDownloadCallback]
+//   - [GTResourceDownloader._downloadRequestAtPointDispatchGroupDownloadCallback]
 //   - [GTSharedMemoryTransportCapture.SendInReplyToErrorReplyQueueTimeoutHandler]
 //   - [GTTransportCapture.SendErrorReplyQueueTimeoutHandler]
 //   - [GTTransportCapture.SendInReplyToErrorReplyQueueTimeoutHandler]

@@ -104,6 +104,10 @@ func NewGTShaderProfilerRegisterPressureView() GTShaderProfilerRegisterPressureV
 
 func NewGTShaderProfilerRegisterPressureViewWithDictBinaryGpu(dict objectivec.IObject, binary objectivec.IObject, gpu uint32) GTShaderProfilerRegisterPressureView {
 	instance := getGTShaderProfilerRegisterPressureViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDict:binary:gpu:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerRegisterPressureView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDict:binary:gpu:"), dict, binary, gpu)
 	return GTShaderProfilerRegisterPressureViewFromID(rv)
 }

@@ -56,17 +56,16 @@ func (dc DTVMTrackingServiceClass) Alloc() DTVMTrackingService {
 //   - [DTVMTrackingService.Hash]
 //   - [DTVMTrackingService.Superclass]
 type DTVMTrackingService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTVMTrackingServiceFromID constructs a [DTVMTrackingService] from an objc.ID.
 func DTVMTrackingServiceFromID(id objc.ID) DTVMTrackingService {
-	return DTVMTrackingService{objectivec.Object{ID: id}}
+	return DTVMTrackingService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTVMTrackingService embeds objectivec.Object because the parent type is
-// unavailable, but IDTVMTrackingService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTVMTrackingService implements IDTVMTrackingService.
+var _ IDTVMTrackingService = DTVMTrackingService{}
 
 // An interface definition for the [DTVMTrackingService] class.
 //

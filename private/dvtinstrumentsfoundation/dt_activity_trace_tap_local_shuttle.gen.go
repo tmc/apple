@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -85,17 +86,16 @@ func (dc DTActivityTraceTapLocalShuttleClass) Alloc() DTActivityTraceTapLocalShu
 //   - [DTActivityTraceTapLocalShuttle.IsFetchComplete]
 //   - [DTActivityTraceTapLocalShuttle.SetFetchComplete]
 type DTActivityTraceTapLocalShuttle struct {
-	objectivec.Object
+	XRMobileAgent
 }
 
 // DTActivityTraceTapLocalShuttleFromID constructs a [DTActivityTraceTapLocalShuttle] from an objc.ID.
 func DTActivityTraceTapLocalShuttleFromID(id objc.ID) DTActivityTraceTapLocalShuttle {
-	return DTActivityTraceTapLocalShuttle{objectivec.Object{ID: id}}
+	return DTActivityTraceTapLocalShuttle{XRMobileAgent: XRMobileAgentFromID(id)}
 }
 
-// NOTE: DTActivityTraceTapLocalShuttle embeds objectivec.Object because the parent type is
-// unavailable, but IDTActivityTraceTapLocalShuttle embeds IXRMobileAgent, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTActivityTraceTapLocalShuttle implements IDTActivityTraceTapLocalShuttle.
+var _ IDTActivityTraceTapLocalShuttle = DTActivityTraceTapLocalShuttle{}
 
 // An interface definition for the [DTActivityTraceTapLocalShuttle] class.
 //
@@ -211,7 +211,8 @@ func (d DTActivityTraceTapLocalShuttle) ExecuteStopOnItinerary(itinerary objecti
 var _dtactivitytracetaplocalshuttle_setprocessdetectioncallback_p0_key byte
 
 func (d DTActivityTraceTapLocalShuttle) SetProcessDetectionCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setProcessDetectionCallback:"), _block0)
 }
 
@@ -338,14 +339,10 @@ func (d DTActivityTraceTapLocalShuttle) SetShouldStop(value bool) {
 // SetProcessDetectionCallbackSync is a synchronous wrapper around [DTActivityTraceTapLocalShuttle.SetProcessDetectionCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTActivityTraceTapLocalShuttle) SetProcessDetectionCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetProcessDetectionCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

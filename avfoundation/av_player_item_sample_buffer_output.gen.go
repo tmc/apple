@@ -127,8 +127,12 @@ func NewAVPlayerItemSampleBufferOutput() AVPlayerItemSampleBufferOutput {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemSampleBufferOutput instead.
-var NewPlayerItemSampleBufferOutput = NewAVPlayerItemSampleBufferOutput
+// Deprecated: Use [NewAVPlayerItemSampleBufferOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemSampleBufferOutput() AVPlayerItemSampleBufferOutput {
+	return NewAVPlayerItemSampleBufferOutput()
+}
 
 // Initializes an instance of [AVPlayerItemSampleBufferOutput].
 //
@@ -141,8 +145,12 @@ func NewAVPlayerItemSampleBufferOutputWithConfiguration(configuration IAVPlayerI
 	return AVPlayerItemSampleBufferOutputFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemSampleBufferOutputWithConfiguration instead.
-var NewPlayerItemSampleBufferOutputWithConfiguration = NewAVPlayerItemSampleBufferOutputWithConfiguration
+// Deprecated: Use [NewAVPlayerItemSampleBufferOutputWithConfiguration] instead.
+//
+//go:fix inline
+func NewPlayerItemSampleBufferOutputWithConfiguration(configuration IAVPlayerItemSampleBufferOutputConfiguration) AVPlayerItemSampleBufferOutput {
+	return NewAVPlayerItemSampleBufferOutputWithConfiguration(configuration)
+}
 
 // Initializes an instance of [AVPlayerItemSampleBufferOutput].
 //

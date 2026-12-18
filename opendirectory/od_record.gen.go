@@ -252,7 +252,6 @@ func (o ODRecord) ChangePasswordToPasswordError(oldPassword string, newPassword 
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("changePassword:toPassword:error:"), objc.String(oldPassword), objc.String(newPassword), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -277,7 +276,6 @@ func (o ODRecord) SetNodeCredentialsPasswordError(inUsername string, inPassword 
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("setNodeCredentials:password:error:"), objc.String(inUsername), objc.String(inPassword), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -298,7 +296,6 @@ func (o ODRecord) VerifyPasswordError(inPassword string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("verifyPassword:error:"), objc.String(inPassword), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -322,7 +319,6 @@ func (o ODRecord) AddMemberRecordError(inRecord IODRecord) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("addMemberRecord:error:"), inRecord, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -345,7 +341,6 @@ func (o ODRecord) IsMemberRecordError(inRecord IODRecord) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("isMemberRecord:error:"), inRecord, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -369,7 +364,6 @@ func (o ODRecord) RemoveMemberRecordError(inRecord IODRecord) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("removeMemberRecord:error:"), inRecord, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -392,7 +386,6 @@ func (o ODRecord) AddValueToAttributeError(inValue objectivec.IObject, inAttribu
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("addValue:toAttribute:error:"), inValue, inAttribute, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -421,7 +414,6 @@ func (o ODRecord) RecordDetailsForAttributesError(inAttributes foundation.INSArr
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("recordDetailsForAttributes:error:"), inAttributes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -439,7 +431,6 @@ func (o ODRecord) RemoveValuesForAttributeError(inAttribute unsafe.Pointer) (boo
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("removeValuesForAttribute:error:"), inAttribute, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -462,7 +453,6 @@ func (o ODRecord) RemoveValueFromAttributeError(inValue objectivec.IObject, inAt
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("removeValue:fromAttribute:error:"), inValue, inAttribute, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -486,7 +476,6 @@ func (o ODRecord) SetValueForAttributeError(inValueOrValues objectivec.IObject, 
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("setValue:forAttribute:error:"), inValueOrValues, inAttribute, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -508,7 +497,6 @@ func (o ODRecord) SynchronizeAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("synchronizeAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -533,7 +521,6 @@ func (o ODRecord) ValuesForAttributeError(inAttribute unsafe.Pointer) (foundatio
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("valuesForAttribute:error:"), inAttribute, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSArrayFromID(rv), nil
@@ -551,7 +538,6 @@ func (o ODRecord) DeleteRecordAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("deleteRecordAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -566,7 +552,6 @@ func (o ODRecord) AccountPoliciesAndReturnError() (foundation.INSDictionary, err
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("accountPoliciesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -578,7 +563,6 @@ func (o ODRecord) AddAccountPolicyToCategoryError(policy foundation.INSDictionar
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("addAccountPolicy:toCategory:error:"), policy, objc.String(string(category)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -593,7 +577,6 @@ func (o ODRecord) AuthenticationAllowedAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("authenticationAllowedAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -608,7 +591,6 @@ func (o ODRecord) PasswordChangeAllowedError(newPassword string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("passwordChangeAllowed:error:"), objc.String(newPassword), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -623,7 +605,6 @@ func (o ODRecord) RemoveAccountPolicyFromCategoryError(policy foundation.INSDict
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("removeAccountPolicy:fromCategory:error:"), policy, objc.String(string(category)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -638,7 +619,6 @@ func (o ODRecord) SetAccountPoliciesError(policies foundation.INSDictionary) (bo
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("setAccountPolicies:error:"), policies, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

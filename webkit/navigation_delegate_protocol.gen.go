@@ -74,7 +74,8 @@ func WKNavigationDelegateObjectFromID(id objc.ID) WKNavigationDelegateObject {
 //
 // [WKNavigationActionPolicy]: https://developer.apple.com/documentation/WebKit/WKNavigationActionPolicy
 func (o WKNavigationDelegateObject) WebViewDecidePolicyForNavigationActionPreferencesDecisionHandler(webView IWKWebView, navigationAction IWKNavigationAction, preferences IWKWebpagePreferences, decisionHandler IntWKWebpagePreferencesHandler) {
-	_block3, _ := NewIntWKWebpagePreferencesBlock(decisionHandler)
+	_block3, _cleanup3 := NewIntWKWebpagePreferencesBlock(decisionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:decidePolicyForNavigationAction:preferences:decisionHandler:"), webView, navigationAction, preferences, _block3)
 }
 
@@ -109,7 +110,8 @@ func (o WKNavigationDelegateObject) WebViewDecidePolicyForNavigationActionPrefer
 //
 // [WKNavigationActionPolicy]: https://developer.apple.com/documentation/WebKit/WKNavigationActionPolicy
 func (o WKNavigationDelegateObject) WebViewDecidePolicyForNavigationActionDecisionHandler(webView IWKWebView, navigationAction IWKNavigationAction, decisionHandler WKNavigationActionPolicyHandler) {
-	_block2, _ := NewWKNavigationActionPolicyBlock(decisionHandler)
+	_block2, _cleanup2 := NewWKNavigationActionPolicyBlock(decisionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:decidePolicyForNavigationAction:decisionHandler:"), webView, navigationAction, _block2)
 }
 
@@ -142,7 +144,8 @@ func (o WKNavigationDelegateObject) WebViewDecidePolicyForNavigationActionDecisi
 //
 // [WKNavigationResponsePolicy]: https://developer.apple.com/documentation/WebKit/WKNavigationResponsePolicy
 func (o WKNavigationDelegateObject) WebViewDecidePolicyForNavigationResponseDecisionHandler(webView IWKWebView, navigationResponse IWKNavigationResponse, decisionHandler WKNavigationResponsePolicyHandler) {
-	_block2, _ := NewWKNavigationResponsePolicyBlock(decisionHandler)
+	_block2, _cleanup2 := NewWKNavigationResponsePolicyBlock(decisionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:decidePolicyForNavigationResponse:decisionHandler:"), webView, navigationResponse, _block2)
 }
 
@@ -233,7 +236,8 @@ func (o WKNavigationDelegateObject) WebViewDidFinishNavigation(webView IWKWebVie
 // [URLSession.AuthChallengeDisposition]: https://developer.apple.com/documentation/Foundation/URLSession/AuthChallengeDisposition
 // [URLSession.AuthChallengeDisposition.rejectProtectionSpace]: https://developer.apple.com/documentation/Foundation/URLSession/AuthChallengeDisposition/rejectProtectionSpace
 func (o WKNavigationDelegateObject) WebViewDidReceiveAuthenticationChallengeCompletionHandler(webView IWKWebView, challenge foundation.NSURLAuthenticationChallenge, completionHandler IntURLCredentialHandler) {
-	_block2, _ := NewIntURLCredentialBlock(completionHandler)
+	_block2, _cleanup2 := NewIntURLCredentialBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:didReceiveAuthenticationChallenge:completionHandler:"), webView, challenge, _block2)
 }
 
@@ -258,7 +262,8 @@ func (o WKNavigationDelegateObject) WebViewDidReceiveAuthenticationChallengeComp
 //
 // See: https://developer.apple.com/documentation/WebKit/WKNavigationDelegate/webView(_:authenticationChallenge:shouldAllowDeprecatedTLS:)
 func (o WKNavigationDelegateObject) WebViewAuthenticationChallengeShouldAllowDeprecatedTLS(webView IWKWebView, challenge foundation.NSURLAuthenticationChallenge, decisionHandler BoolHandler) {
-	_block2, _ := NewBoolBlock(decisionHandler)
+	_block2, _cleanup2 := NewBoolBlock(decisionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:authenticationChallenge:shouldAllowDeprecatedTLS:"), webView, challenge, _block2)
 }
 
@@ -346,7 +351,8 @@ func (o WKNavigationDelegateObject) WebViewNavigationActionDidBecomeDownload(web
 
 // See: https://developer.apple.com/documentation/WebKit/WKNavigationDelegate/webView(_:shouldGoTo:willUseInstantBack:completionHandler:)
 func (o WKNavigationDelegateObject) WebViewShouldGoToBackForwardListItemWillUseInstantBackCompletionHandler(webView IWKWebView, backForwardListItem IWKBackForwardListItem, willUseInstantBack bool, completionHandler BoolHandler) {
-	_block3, _ := NewBoolBlock(completionHandler)
+	_block3, _cleanup3 := NewBoolBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("webView:shouldGoToBackForwardListItem:willUseInstantBack:completionHandler:"), webView, backForwardListItem, willUseInstantBack, _block3)
 }
 

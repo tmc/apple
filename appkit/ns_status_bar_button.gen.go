@@ -103,8 +103,12 @@ func NewNSStatusBarButton() NSStatusBarButton {
 	return rv
 }
 
-// Deprecated: use NewNSStatusBarButton instead.
-var NewStatusBarButton = NewNSStatusBarButton
+// Deprecated: Use [NewNSStatusBarButton] instead.
+//
+//go:fix inline
+func NewStatusBarButton() NSStatusBarButton {
+	return NewNSStatusBarButton()
+}
 
 // Creates a standard checkbox with the title you specify.
 //
@@ -120,8 +124,12 @@ func NewNSStatusBarButtonCheckboxWithTitleTargetAction(title string, target obje
 	return NSStatusBarButtonFromID(rv)
 }
 
-// Deprecated: use NewNSStatusBarButtonCheckboxWithTitleTargetAction instead.
-var NewStatusBarButtonCheckboxWithTitleTargetAction = NewNSStatusBarButtonCheckboxWithTitleTargetAction
+// Deprecated: Use [NewNSStatusBarButtonCheckboxWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewStatusBarButtonCheckboxWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSStatusBarButton {
+	return NewNSStatusBarButtonCheckboxWithTitleTargetAction(title, target, action)
+}
 
 // Creates a standard radio button with the title you specify.
 //
@@ -137,8 +145,12 @@ func NewNSStatusBarButtonRadioButtonWithTitleTargetAction(title string, target o
 	return NSStatusBarButtonFromID(rv)
 }
 
-// Deprecated: use NewNSStatusBarButtonRadioButtonWithTitleTargetAction instead.
-var NewStatusBarButtonRadioButtonWithTitleTargetAction = NewNSStatusBarButtonRadioButtonWithTitleTargetAction
+// Deprecated: Use [NewNSStatusBarButtonRadioButtonWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewStatusBarButtonRadioButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSStatusBarButton {
+	return NewNSStatusBarButtonRadioButtonWithTitleTargetAction(title, target, action)
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -149,8 +161,12 @@ func NewNSStatusBarButtonWithCoder(coder foundation.INSCoder) NSStatusBarButton 
 	return NSStatusBarButtonFromID(rv)
 }
 
-// Deprecated: use NewNSStatusBarButtonWithCoder instead.
-var NewStatusBarButtonWithCoder = NewNSStatusBarButtonWithCoder
+// Deprecated: Use [NewNSStatusBarButtonWithCoder] instead.
+//
+//go:fix inline
+func NewStatusBarButtonWithCoder(coder foundation.INSCoder) NSStatusBarButton {
+	return NewNSStatusBarButtonWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -178,8 +194,12 @@ func NewNSStatusBarButtonWithFrame(frameRect corefoundation.CGRect) NSStatusBarB
 	return NSStatusBarButtonFromID(rv)
 }
 
-// Deprecated: use NewNSStatusBarButtonWithFrame instead.
-var NewStatusBarButtonWithFrame = NewNSStatusBarButtonWithFrame
+// Deprecated: Use [NewNSStatusBarButtonWithFrame] instead.
+//
+//go:fix inline
+func NewStatusBarButtonWithFrame(frameRect corefoundation.CGRect) NSStatusBarButton {
+	return NewNSStatusBarButtonWithFrame(frameRect)
+}
 
 // Creates a standard push button with the image you specify.
 //
@@ -200,8 +220,12 @@ func NewNSStatusBarButtonWithImageTargetAction(image INSImage, target objectivec
 	return NSStatusBarButtonFromID(rv)
 }
 
-// Deprecated: use NewNSStatusBarButtonWithImageTargetAction instead.
-var NewStatusBarButtonWithImageTargetAction = NewNSStatusBarButtonWithImageTargetAction
+// Deprecated: Use [NewNSStatusBarButtonWithImageTargetAction] instead.
+//
+//go:fix inline
+func NewStatusBarButtonWithImageTargetAction(image INSImage, target objectivec.IObject, action objc.SEL) NSStatusBarButton {
+	return NewNSStatusBarButtonWithImageTargetAction(image, target, action)
+}
 
 // Creates a standard push button with a title and image.
 //
@@ -219,8 +243,12 @@ func NewNSStatusBarButtonWithTitleImageTargetAction(title string, image INSImage
 	return NSStatusBarButtonFromID(rv)
 }
 
-// Deprecated: use NewNSStatusBarButtonWithTitleImageTargetAction instead.
-var NewStatusBarButtonWithTitleImageTargetAction = NewNSStatusBarButtonWithTitleImageTargetAction
+// Deprecated: Use [NewNSStatusBarButtonWithTitleImageTargetAction] instead.
+//
+//go:fix inline
+func NewStatusBarButtonWithTitleImageTargetAction(title string, image INSImage, target objectivec.IObject, action objc.SEL) NSStatusBarButton {
+	return NewNSStatusBarButtonWithTitleImageTargetAction(title, image, target, action)
+}
 
 // Creates a standard push button with the title you specify.
 //
@@ -236,8 +264,12 @@ func NewNSStatusBarButtonWithTitleTargetAction(title string, target objectivec.I
 	return NSStatusBarButtonFromID(rv)
 }
 
-// Deprecated: use NewNSStatusBarButtonWithTitleTargetAction instead.
-var NewStatusBarButtonWithTitleTargetAction = NewNSStatusBarButtonWithTitleTargetAction
+// Deprecated: Use [NewNSStatusBarButtonWithTitleTargetAction] instead.
+//
+//go:fix inline
+func NewStatusBarButtonWithTitleTargetAction(title string, target objectivec.IObject, action objc.SEL) NSStatusBarButton {
+	return NewNSStatusBarButtonWithTitleTargetAction(title, target, action)
+}
 
 // Determines whether the status bar icon has a disabled/off appearance while
 // still being functional, such as allowing selection and actions.

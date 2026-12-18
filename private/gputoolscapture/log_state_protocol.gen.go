@@ -33,6 +33,7 @@ func MTLLogStateObjectFromID(id objc.ID) MTLLogStateObject {
 }
 
 func (o MTLLogStateObject) AddLogHandler(handler StringStringInt64StringHandler) {
-	_block0, _ := NewStringStringInt64StringBlock(handler)
+	_block0, _cleanup0 := NewStringStringInt64StringBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("addLogHandler:"), _block0)
 }

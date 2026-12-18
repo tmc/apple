@@ -7,9 +7,11 @@
 //   - [GanacheTensorViewerGanacheTensorViewerTableDataSource]
 //   - [GanacheTensorViewerGanacheTensorViewerField]
 //   - [GanacheTensorViewerGanacheTensorViewerValue]
-//   - [GanacheTensorViewerGanacheTensorViewerTableStyle]
+//   - [GanacheTensorViewerGanacheTensorViewerBufferStyle]
 //   - [GanacheTensorViewerGanacheTensorView]
+//   - [GanacheTensorViewerGanacheTensorViewerValueCompare]
 //   - [GanacheTensorViewerGanacheTensorViewerController]
+//   - [GanacheTensorViewerGanacheTensorViewerImage]
 //   - [GanacheTensorViewerGanacheTensorViewerVisualization]
 package ganachetensorviewer
 

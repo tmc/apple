@@ -48,9 +48,11 @@ func (nc NSMessagePortNameServerClass) Alloc() NSMessagePortNameServer {
 // This port name server takes and returns instances of [NSMessagePort]. Port
 // removal functionality is not supported in [NSMessagePortNameServer]; if you
 // want to cancel a service, you have to destroy the port (invalidate the
-// [NSMessagePort] object given to [NSPortNameServer.RegisterPortName]).
+// [NSMessagePort] object given to [registerPort:name:]).
 //
 // See: https://developer.apple.com/documentation/Foundation/NSMessagePortNameServer
+//
+// [registerPort:name:]: https://developer.apple.com/documentation/Foundation/NSPortNameServer/registerPort:name:
 type NSMessagePortNameServer struct {
 	NSPortNameServer
 }
@@ -91,5 +93,9 @@ func NewNSMessagePortNameServer() NSMessagePortNameServer {
 	return rv
 }
 
-// Deprecated: use NewNSMessagePortNameServer instead.
-var NewMessagePortNameServer = NewNSMessagePortNameServer
+// Deprecated: Use [NewNSMessagePortNameServer] instead.
+//
+//go:fix inline
+func NewMessagePortNameServer() NSMessagePortNameServer {
+	return NewNSMessagePortNameServer()
+}

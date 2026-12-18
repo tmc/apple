@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -126,12 +127,14 @@ func NewVMUStackLogConsolidatorWithScannerOrGraphStackLogReader(graph objectivec
 }
 
 func (v VMUStackLogConsolidator) CallTreeWithOptionsNodeFilter(options uint64, filter VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(filter)
+	_block1, _cleanup1 := NewVoidBlock(filter)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("callTreeWithOptions:nodeFilter:"), options, _block1)
 	return objectivec.Object{ID: rv}
 }
 func (v VMUStackLogConsolidator) StackIDsToNodesFilteredBy(by VoidHandler) objectivec.IObject {
-	_block0, _ := NewVoidBlock(by)
+	_block0, _cleanup0 := NewVoidBlock(by)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("stackIDsToNodesFilteredBy:"), _block0)
 	return objectivec.Object{ID: rv}
 }
@@ -155,29 +158,21 @@ func (v VMUStackLogConsolidator) SetDebugTimer(value IVMUDebugTimer) {
 // CallTreeWithOptionsNodeFilterSync is a synchronous wrapper around [VMUStackLogConsolidator.CallTreeWithOptionsNodeFilter].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUStackLogConsolidator) CallTreeWithOptionsNodeFilterSync(ctx context.Context, options uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.CallTreeWithOptionsNodeFilter(options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // StackIDsToNodesFilteredBySync is a synchronous wrapper around [VMUStackLogConsolidator.StackIDsToNodesFilteredBy].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUStackLogConsolidator) StackIDsToNodesFilteredBySync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.StackIDsToNodesFilteredBy(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

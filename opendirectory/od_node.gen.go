@@ -229,7 +229,6 @@ func NewODNodeWithSessionNameError(inSession IODSession, inName string) (ODNode,
 	instance := getODNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSession:name:error:"), inSession, objc.String(inName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -256,7 +255,6 @@ func NewODNodeWithSessionTypeError(inSession IODSession, inType ODNodeType) (ODN
 	instance := getODNodeClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithSession:type:error:"), inSession, inType, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -282,7 +280,6 @@ func (o ODNode) InitWithSessionNameError(inSession IODSession, inName string) (O
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("initWithSession:name:error:"), inSession, objc.String(inName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ODNodeFromID(rv), nil
@@ -306,7 +303,6 @@ func (o ODNode) InitWithSessionTypeError(inSession IODSession, inType ODNodeType
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("initWithSession:type:error:"), inSession, inType, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ODNodeFromID(rv), nil
@@ -330,7 +326,6 @@ func (o ODNode) CustomCallSendDataError(inCustomCode int, inSendData foundation.
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("customCall:sendData:error:"), inCustomCode, inSendData, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSData{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDataFromID(rv), nil
@@ -353,7 +348,6 @@ func (o ODNode) NodeDetailsForKeysError(inKeys foundation.INSArray) (foundation.
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("nodeDetailsForKeys:error:"), inKeys, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -373,7 +367,6 @@ func (o ODNode) SubnodeNamesAndReturnError() (foundation.INSArray, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("subnodeNamesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSArrayFromID(rv), nil
@@ -394,7 +387,6 @@ func (o ODNode) UnreachableSubnodeNamesAndReturnError() (foundation.INSArray, er
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("unreachableSubnodeNamesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSArrayFromID(rv), nil
@@ -419,7 +411,6 @@ func (o ODNode) SetCredentialsWithRecordTypeRecordNamePasswordError(inRecordType
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("setCredentialsWithRecordType:recordName:password:error:"), inRecordType, objc.String(inRecordName), objc.String(inPassword), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -452,7 +443,6 @@ func (o ODNode) CreateRecordWithRecordTypeNameAttributesError(inRecordType unsaf
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("createRecordWithRecordType:name:attributes:error:"), inRecordType, objc.String(inRecordName), inAttributes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODRecord{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ODRecordFromID(rv), nil
@@ -479,7 +469,6 @@ func (o ODNode) RecordWithRecordTypeNameAttributesError(inRecordType unsafe.Poin
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("recordWithRecordType:name:attributes:error:"), inRecordType, objc.String(inRecordName), inAttributes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODRecord{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ODRecordFromID(rv), nil
@@ -505,7 +494,6 @@ func (o ODNode) SupportedAttributesForRecordTypeError(inRecordType unsafe.Pointe
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("supportedAttributesForRecordType:error:"), inRecordType, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSArrayFromID(rv), nil
@@ -528,7 +516,6 @@ func (o ODNode) SupportedRecordTypesAndReturnError() (foundation.INSArray, error
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("supportedRecordTypesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSArrayFromID(rv), nil
@@ -540,7 +527,6 @@ func (o ODNode) AccountPoliciesAndReturnError() (foundation.INSDictionary, error
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("accountPoliciesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -552,7 +538,6 @@ func (o ODNode) AddAccountPolicyToCategoryError(policy foundation.INSDictionary,
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("addAccountPolicy:toCategory:error:"), policy, objc.String(string(category)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -567,7 +552,6 @@ func (o ODNode) CustomFunctionPayloadError(function string, payload objectivec.I
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("customFunction:payload:error:"), objc.String(function), payload, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -579,7 +563,6 @@ func (o ODNode) PasswordContentCheckForRecordNameError(password string, recordNa
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("passwordContentCheck:forRecordName:error:"), objc.String(password), objc.String(recordName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -594,7 +577,6 @@ func (o ODNode) RemoveAccountPolicyFromCategoryError(policy foundation.INSDictio
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("removeAccountPolicy:fromCategory:error:"), policy, objc.String(string(category)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -609,7 +591,6 @@ func (o ODNode) SetAccountPoliciesError(policies foundation.INSDictionary) (bool
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("setAccountPolicies:error:"), policies, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

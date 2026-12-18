@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -109,8 +110,12 @@ func NewNSColorSampler() NSColorSampler {
 	return rv
 }
 
-// Deprecated: use NewNSColorSampler instead.
-var NewColorSampler = NewNSColorSampler
+// Deprecated: Use [NewNSColorSampler] instead.
+//
+//go:fix inline
+func NewColorSampler() NSColorSampler {
+	return NewNSColorSampler()
+}
 
 // Displays the system color-sampling interface asynchronously and reports the
 // selected color back to your app.
@@ -139,14 +144,13 @@ func (c NSColorSampler) ShowSamplerWithSelectionHandler(selectionHandler ColorHa
 // ShowSamplerWithSelectionHandlerSync is a synchronous wrapper around [NSColorSampler.ShowSamplerWithSelectionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c NSColorSampler) ShowSamplerWithSelectionHandlerSync(ctx context.Context) (*NSColor, error) {
-	done := make(chan *NSColor, 1)
-	c.ShowSamplerWithSelectionHandler(func(val *NSColor) {
-		done <- val
+	done := objcresult.New(func(val *NSColor) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	c.ShowSamplerWithSelectionHandler(func(val *NSColor) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

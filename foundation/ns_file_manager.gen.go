@@ -8,6 +8,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -563,8 +564,12 @@ func NewNSFileManagerWithAuthorization(authorization objectivec.IObject) FileMan
 	return FileManagerFromID(rv)
 }
 
-// Deprecated: use NewNSFileManagerWithAuthorization instead.
-var NewFileManagerWithAuthorization = NewNSFileManagerWithAuthorization
+// Deprecated: Use [NewNSFileManagerWithAuthorization] instead.
+//
+//go:fix inline
+func NewFileManagerWithAuthorization(authorization objectivec.IObject) FileManager {
+	return NewNSFileManagerWithAuthorization(authorization)
+}
 
 // Returns the home directory for the specified user.
 //
@@ -636,7 +641,6 @@ func (f FileManager) URLForDirectoryInDomainAppropriateForURLCreateError(directo
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("URLForDirectory:inDomain:appropriateForURL:create:error:"), directory, domain, url, shouldCreate, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	return NSURLFromID(rv), nil
@@ -811,7 +815,6 @@ func (f FileManager) ContentsOfDirectoryAtURLIncludingPropertiesForKeysOptionsEr
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](f.ID, objc.Sel("contentsOfDirectoryAtURL:includingPropertiesForKeys:options:error:"), url, objectivec.StringSliceToNSArray(keys), mask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) NSURL {
@@ -852,7 +855,6 @@ func (f FileManager) ContentsOfDirectoryAtPathError(path string) ([]string, erro
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](f.ID, objc.Sel("contentsOfDirectoryAtPath:error:"), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSliceToStrings(rv), nil
@@ -956,7 +958,6 @@ func (f FileManager) SubpathsOfDirectoryAtPathError(path string) ([]string, erro
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](f.ID, objc.Sel("subpathsOfDirectoryAtPath:error:"), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSliceToStrings(rv), nil
@@ -1038,7 +1039,6 @@ func (f FileManager) CreateDirectoryAtURLWithIntermediateDirectoriesAttributesEr
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("createDirectoryAtURL:withIntermediateDirectories:attributes:error:"), url, createIntermediates, attributes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1088,7 +1088,6 @@ func (f FileManager) CreateDirectoryAtPathWithIntermediateDirectoriesAttributesE
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("createDirectoryAtPath:withIntermediateDirectories:attributes:error:"), objc.String(path), createIntermediates, attributes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1167,7 +1166,6 @@ func (f FileManager) RemoveItemAtURLError(URL INSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("removeItemAtURL:error:"), URL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1207,7 +1205,6 @@ func (f FileManager) RemoveItemAtPathError(path string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("removeItemAtPath:error:"), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1231,7 +1228,6 @@ func (f FileManager) TrashItemAtURLResultingItemURLError(url INSURL, outResultin
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("trashItemAtURL:resultingItemURL:error:"), url, unsafe.Pointer(outResultingURL), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1305,7 +1301,6 @@ func (f FileManager) ReplaceItemAtURLWithItemAtURLBackupItemNameOptionsResulting
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("replaceItemAtURL:withItemAtURL:backupItemName:options:resultingItemURL:error:"), originalItemURL, newItemURL, objc.String(backupItemName), options, unsafe.Pointer(resultingURL), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1352,7 +1347,6 @@ func (f FileManager) CopyItemAtURLToURLError(srcURL INSURL, dstURL INSURL) (bool
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("copyItemAtURL:toURL:error:"), srcURL, dstURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1398,7 +1392,6 @@ func (f FileManager) CopyItemAtPathToPathError(srcPath string, dstPath string) (
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("copyItemAtPath:toPath:error:"), objc.String(srcPath), objc.String(dstPath), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1453,7 +1446,6 @@ func (f FileManager) MoveItemAtURLToURLError(srcURL INSURL, dstURL INSURL) (bool
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("moveItemAtURL:toURL:error:"), srcURL, dstURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1507,7 +1499,6 @@ func (f FileManager) MoveItemAtPathToPathError(srcPath string, dstPath string) (
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("moveItemAtPath:toPath:error:"), objc.String(srcPath), objc.String(dstPath), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1642,7 +1633,6 @@ func (f FileManager) SetUbiquitousItemAtURLDestinationURLError(flag bool, url IN
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("setUbiquitous:itemAtURL:destinationURL:error:"), flag, url, destinationURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1675,7 +1665,6 @@ func (f FileManager) StartDownloadingUbiquitousItemAtURLError(url INSURL) (bool,
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("startDownloadingUbiquitousItemAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1712,7 +1701,6 @@ func (f FileManager) EvictUbiquitousItemAtURLError(url INSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("evictUbiquitousItemAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1764,7 +1752,6 @@ func (f FileManager) URLForPublishingUbiquitousItemAtURLExpirationDateError(url 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("URLForPublishingUbiquitousItemAtURL:expirationDate:error:"), url, unsafe.Pointer(outDate), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	return NSURLFromID(rv), nil
@@ -1959,7 +1946,6 @@ func (f FileManager) CreateSymbolicLinkAtURLWithDestinationURLError(url INSURL, 
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("createSymbolicLinkAtURL:withDestinationURL:error:"), url, destURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1989,7 +1975,6 @@ func (f FileManager) CreateSymbolicLinkAtPathWithDestinationPathError(path strin
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("createSymbolicLinkAtPath:withDestinationPath:error:"), objc.String(path), objc.String(destPath), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2034,7 +2019,6 @@ func (f FileManager) LinkItemAtURLToURLError(srcURL INSURL, dstURL INSURL) (bool
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("linkItemAtURL:toURL:error:"), srcURL, dstURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2077,7 +2061,6 @@ func (f FileManager) LinkItemAtPathToPathError(srcPath string, dstPath string) (
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("linkItemAtPath:toPath:error:"), objc.String(srcPath), objc.String(dstPath), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2105,7 +2088,6 @@ func (f FileManager) DestinationOfSymbolicLinkAtPathError(path string) (string, 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("destinationOfSymbolicLinkAtPath:error:"), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return "", NSErrorFrom(errorPtr)
 	}
 	return objc.IDToString(rv), nil
@@ -2375,7 +2357,6 @@ func (f FileManager) AttributesOfItemAtPathError(path string) (INSDictionary, er
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("attributesOfItemAtPath:error:"), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return NSDictionaryFromID(rv), nil
@@ -2402,7 +2383,6 @@ func (f FileManager) AttributesOfFileSystemForPathError(path string) (INSDiction
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("attributesOfFileSystemForPath:error:"), objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return NSDictionaryFromID(rv), nil
@@ -2456,7 +2436,6 @@ func (f FileManager) SetAttributesOfItemAtPathError(attributes INSDictionary, pa
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("setAttributes:ofItemAtPath:error:"), attributes, objc.String(path), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2537,7 +2516,6 @@ func (f FileManager) GetRelationshipOfDirectoryAtURLToItemAtURLError(outRelation
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("getRelationship:ofDirectoryAtURL:toItemAtURL:error:"), unsafe.Pointer(outRelationship), directoryURL, otherURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2582,7 +2560,6 @@ func (f FileManager) GetRelationshipOfDirectoryInDomainToItemAtURLError(outRelat
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("getRelationship:ofDirectory:inDomain:toItemAtURL:error:"), unsafe.Pointer(outRelationship), directory, domainMask, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2876,31 +2853,41 @@ func (_FileManagerClass FileManagerClass) DefaultManager() NSFileManager {
 // PauseSyncForUbiquitousItemAtURL is a synchronous wrapper around [FileManager.PauseSyncForUbiquitousItemAtURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f FileManager) PauseSyncForUbiquitousItemAtURL(ctx context.Context, url INSURL) error {
-	done := make(chan error, 1)
-	f.PauseSyncForUbiquitousItemAtURLCompletionHandler(url, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.PauseSyncForUbiquitousItemAtURLCompletionHandler(url, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // ResumeSyncForUbiquitousItemAtURLWithBehavior is a synchronous wrapper around [FileManager.ResumeSyncForUbiquitousItemAtURLWithBehaviorCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f FileManager) ResumeSyncForUbiquitousItemAtURLWithBehavior(ctx context.Context, url INSURL, behavior NSFileManagerResumeSyncBehavior) error {
-	done := make(chan error, 1)
-	f.ResumeSyncForUbiquitousItemAtURLWithBehaviorCompletionHandler(url, behavior, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.ResumeSyncForUbiquitousItemAtURLWithBehaviorCompletionHandler(url, behavior, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // FetchLatestRemoteVersionOfItemAtURL is a synchronous wrapper around [FileManager.FetchLatestRemoteVersionOfItemAtURLCompletionHandler].
@@ -2910,16 +2897,26 @@ func (f FileManager) FetchLatestRemoteVersionOfItemAtURL(ctx context.Context, ur
 		val *NSFileVersion
 		err error
 	}
-	done := make(chan result, 1)
-	f.FetchLatestRemoteVersionOfItemAtURLCompletionHandler(url, func(val *NSFileVersion, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	f.FetchLatestRemoteVersionOfItemAtURLCompletionHandler(url, func(val *NSFileVersion, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // UploadLocalVersionOfUbiquitousItemAtURLWithConflictResolutionPolicy is a synchronous wrapper around [FileManager.UploadLocalVersionOfUbiquitousItemAtURLWithConflictResolutionPolicyCompletionHandler].
@@ -2929,29 +2926,44 @@ func (f FileManager) UploadLocalVersionOfUbiquitousItemAtURLWithConflictResoluti
 		val *NSFileVersion
 		err error
 	}
-	done := make(chan result, 1)
-	f.UploadLocalVersionOfUbiquitousItemAtURLWithConflictResolutionPolicyCompletionHandler(url, conflictResolutionPolicy, func(val *NSFileVersion, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	f.UploadLocalVersionOfUbiquitousItemAtURLWithConflictResolutionPolicyCompletionHandler(url, conflictResolutionPolicy, func(val *NSFileVersion, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // UnmountVolumeAtURLOptions is a synchronous wrapper around [FileManager.UnmountVolumeAtURLOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f FileManager) UnmountVolumeAtURLOptions(ctx context.Context, url INSURL, mask NSFileManagerUnmountOptions) error {
-	done := make(chan error, 1)
-	f.UnmountVolumeAtURLOptionsCompletionHandler(url, mask, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.UnmountVolumeAtURLOptionsCompletionHandler(url, mask, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

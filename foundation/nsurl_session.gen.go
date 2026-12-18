@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -454,8 +455,12 @@ func NewNSURLSessionWithConfiguration(configuration INSURLSessionConfiguration) 
 	return URLSessionFromID(rv)
 }
 
-// Deprecated: use NewNSURLSessionWithConfiguration instead.
-var NewURLSessionWithConfiguration = NewNSURLSessionWithConfiguration
+// Deprecated: Use [NewNSURLSessionWithConfiguration] instead.
+//
+//go:fix inline
+func NewURLSessionWithConfiguration(configuration INSURLSessionConfiguration) URLSession {
+	return NewNSURLSessionWithConfiguration(configuration)
+}
 
 // Creates a session with the specified session configuration, delegate, and
 // operation queue.
@@ -486,8 +491,12 @@ func NewNSURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLS
 	return URLSessionFromID(rv)
 }
 
-// Deprecated: use NewNSURLSessionWithConfigurationDelegateDelegateQueue instead.
-var NewURLSessionWithConfigurationDelegateDelegateQueue = NewNSURLSessionWithConfigurationDelegateDelegateQueue
+// Deprecated: Use [NewNSURLSessionWithConfigurationDelegateDelegateQueue] instead.
+//
+//go:fix inline
+func NewURLSessionWithConfigurationDelegateDelegateQueue(configuration INSURLSessionConfiguration, delegate NSURLSessionDelegate, queue INSOperationQueue) URLSession {
+	return NewNSURLSessionWithConfigurationDelegateDelegateQueue(configuration, delegate, queue)
+}
 
 // Creates a task that retrieves the contents of the specified URL.
 //
@@ -1454,48 +1463,39 @@ func (_URLSessionClass URLSessionClass) SharedSession() NSURLSession {
 // Flush is a synchronous wrapper around [URLSession.FlushWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLSession) Flush(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	u.FlushWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // GetAllTasks is a synchronous wrapper around [URLSession.GetAllTasksWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLSession) GetAllTasks(ctx context.Context) ([]NSURLSessionTask, error) {
-	done := make(chan []NSURLSessionTask, 1)
+	done := objcresult.New(func(*[]NSURLSessionTask) {})
 	u.GetAllTasksWithCompletionHandler(func(val *[]NSURLSessionTask) {
 		var out []NSURLSessionTask
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // Reset is a synchronous wrapper around [URLSession.ResetWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLSession) Reset(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	u.ResetWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

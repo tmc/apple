@@ -96,12 +96,20 @@ func NewDvtVMUFlattenGraphEnumerator() DvtVMUFlattenGraphEnumerator {
 
 func NewDvtVMUFlattenGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUFlattenGraphEnumerator {
 	instance := getDvtVMUFlattenGraphEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFlattenGraphEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUFlattenGraphEnumeratorFromID(rv)
 }
 
 func NewDvtVMUFlattenGraphEnumeratorWithGraphGraphEnumerator(graph objectivec.IObject, enumerator objectivec.IObject) DvtVMUFlattenGraphEnumerator {
 	instance := getDvtVMUFlattenGraphEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:graphEnumerator:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFlattenGraphEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:graphEnumerator:"), graph, enumerator)
 	return DvtVMUFlattenGraphEnumeratorFromID(rv)
 }

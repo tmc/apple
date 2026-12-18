@@ -143,7 +143,6 @@ func (m MEVideoDecoderPixelBufferManager) CreatePixelBufferAndReturnError() (cor
 	var errorPtr objc.ID
 	rv := objc.Send[corevideo.CVImageBufferRef](m.ID, objc.Sel("createPixelBufferAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(corevideo.CVImageBufferRef), foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

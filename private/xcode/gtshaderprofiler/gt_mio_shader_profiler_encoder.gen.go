@@ -129,6 +129,10 @@ func NewGTMioShaderProfilerEncoder() GTMioShaderProfilerEncoder {
 
 func NewGTMioShaderProfilerEncoderWithInfoMetadataTraceData(info unsafe.Pointer, metadata *GTMioEncoderMetadata, data objectivec.IObject) GTMioShaderProfilerEncoder {
 	instance := getGTMioShaderProfilerEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInfo:metadata:traceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderProfilerEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInfo:metadata:traceData:"), info, unsafe.Pointer(metadata), data)
 	return GTMioShaderProfilerEncoderFromID(rv)
 }

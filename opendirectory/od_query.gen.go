@@ -183,7 +183,6 @@ func NewODQueryWithNodeForRecordTypesAttributeMatchTypeQueryValuesReturnAttribut
 	instance := getODQueryClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:"), inNode, inRecordTypeOrList, inAttribute, inMatchType, inQueryValueOrList, inReturnAttributeOrList, inMaximumResults, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODQuery{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -226,7 +225,6 @@ func (o ODQuery) InitWithNodeForRecordTypesAttributeMatchTypeQueryValuesReturnAt
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("initWithNode:forRecordTypes:attribute:matchType:queryValues:returnAttributes:maximumResults:error:"), inNode, inRecordTypeOrList, inAttribute, inMatchType, inQueryValueOrList, inReturnAttributeOrList, inMaximumResults, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODQuery{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ODQueryFromID(rv), nil
@@ -291,7 +289,6 @@ func (o ODQuery) ResultsAllowingPartialError(inAllowPartialResults bool) (founda
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("resultsAllowingPartial:error:"), inAllowPartialResults, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSArrayFromID(rv), nil

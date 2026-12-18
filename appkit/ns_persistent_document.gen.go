@@ -161,8 +161,12 @@ func NewNSPersistentDocument() NSPersistentDocument {
 	return rv
 }
 
-// Deprecated: use NewNSPersistentDocument instead.
-var NewPersistentDocument = NewNSPersistentDocument
+// Deprecated: Use [NewNSPersistentDocument] instead.
+//
+//go:fix inline
+func NewPersistentDocument() NSPersistentDocument {
+	return NewNSPersistentDocument()
+}
 
 // Initializes a document with the specified contents, and places the
 // resulting document’s file at the designated location.
@@ -198,7 +202,6 @@ func NewNSPersistentDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundati
 	instance := getNSPersistentDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForURL:withContentsOfURL:ofType:error:"), urlOrNil, contentsURL, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPersistentDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -207,8 +210,12 @@ func NewNSPersistentDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundati
 	return NSPersistentDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSPersistentDocumentForURLWithContentsOfURLOfTypeError instead.
-var NewPersistentDocumentForURLWithContentsOfURLOfTypeError = NewNSPersistentDocumentForURLWithContentsOfURLOfTypeError
+// Deprecated: Use [NewNSPersistentDocumentForURLWithContentsOfURLOfTypeError] instead.
+//
+//go:fix inline
+func NewPersistentDocumentForURLWithContentsOfURLOfTypeError(urlOrNil foundation.NSURL, contentsURL foundation.NSURL, typeName string) (NSPersistentDocument, error) {
+	return NewNSPersistentDocumentForURLWithContentsOfURLOfTypeError(urlOrNil, contentsURL, typeName)
+}
 
 // Initializes and returns a document object.
 //
@@ -216,22 +223,29 @@ var NewPersistentDocumentForURLWithContentsOfURLOfTypeError = NewNSPersistentDoc
 //
 // Initializes and returns an NSDocument object of document type `docType`
 // containing data stored in the file `fileName`. In opening the file, invokes
-// the [NSDocument.ReadFromFileOfType] method. If the document successfully
-// opens the file, it updates [NSDocument.FileURL] and [NSDocument.FileType].
-// If the file cannot be opened, or the document is unable to load the
-// contents of the file, this method returns `nil`. This initializer is
-// typically invoked by the [NSDocumentController] method
-// [NSDocumentController.DocumentWithContentsOfFileOfType].
+// the [readFromFile:ofType:] method. If the document successfully opens the
+// file, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If the
+// file cannot be opened, or the document is unable to load the contents of
+// the file, this method returns `nil`. This initializer is typically invoked
+// by the [NSDocumentController] method
+// [makeDocumentWithContentsOfFile:ofType:].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfFile:ofType:
+//
+// [makeDocumentWithContentsOfFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/makeDocumentWithContentsOfFile:ofType:
+// [readFromFile:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/readFromFile:ofType:
 func NewNSPersistentDocumentWithContentsOfFileOfType(absolutePath string, typeName string) NSPersistentDocument {
 	instance := getNSPersistentDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:ofType:"), objc.String(absolutePath), objc.String(typeName))
 	return NSPersistentDocumentFromID(rv)
 }
 
-// Deprecated: use NewNSPersistentDocumentWithContentsOfFileOfType instead.
-var NewPersistentDocumentWithContentsOfFileOfType = NewNSPersistentDocumentWithContentsOfFileOfType
+// Deprecated: Use [NewNSPersistentDocumentWithContentsOfFileOfType] instead.
+//
+//go:fix inline
+func NewPersistentDocumentWithContentsOfFileOfType(absolutePath string, typeName string) NSPersistentDocument {
+	return NewNSPersistentDocumentWithContentsOfFileOfType(absolutePath, typeName)
+}
 
 // Initializes and returns a document object of a given type.
 //
@@ -239,22 +253,29 @@ var NewPersistentDocumentWithContentsOfFileOfType = NewNSPersistentDocumentWithC
 //
 // Initializes and returns an [NSDocument] object of document type `docType`
 // containing data stored at `aURL`. In opening the location, invokes the
-// [NSDocument.ReadFromURLOfType] method. If the document successfully opens
-// the location, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If
-// the location cannot be opened, or the document is unable to load the
-// contents of the location, this method returns `nil`. This initializer is
-// typically invoked by the [NSDocumentController] method
-// [NSDocumentController.DocumentWithContentsOfURLOfType].
+// [readFromURL:ofType:] method. If the document successfully opens the
+// location, it updates [NSDocument.FileURL] and [NSDocument.FileType]. If the
+// location cannot be opened, or the document is unable to load the contents
+// of the location, this method returns `nil`. This initializer is typically
+// invoked by the [NSDocumentController] method
+// [makeDocumentWithContentsOfURL:ofType:].
 //
 // See: https://developer.apple.com/documentation/AppKit/NSDocument/initWithContentsOfURL:ofType:
+//
+// [makeDocumentWithContentsOfURL:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocumentController/makeDocumentWithContentsOfURL:ofType:
+// [readFromURL:ofType:]: https://developer.apple.com/documentation/AppKit/NSDocument/readFromURL:ofType:
 func NewNSPersistentDocumentWithContentsOfURLOfType(url foundation.NSURL, typeName string) NSPersistentDocument {
 	instance := getNSPersistentDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:ofType:"), url, objc.String(typeName))
 	return NSPersistentDocumentFromID(rv)
 }
 
-// Deprecated: use NewNSPersistentDocumentWithContentsOfURLOfType instead.
-var NewPersistentDocumentWithContentsOfURLOfType = NewNSPersistentDocumentWithContentsOfURLOfType
+// Deprecated: Use [NewNSPersistentDocumentWithContentsOfURLOfType] instead.
+//
+//go:fix inline
+func NewPersistentDocumentWithContentsOfURLOfType(url foundation.NSURL, typeName string) NSPersistentDocument {
+	return NewNSPersistentDocumentWithContentsOfURLOfType(url, typeName)
+}
 
 // Initializes a document located by a URL of a specified type.
 //
@@ -291,7 +312,6 @@ func NewNSPersistentDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, t
 	instance := getNSPersistentDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:ofType:error:"), url, objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPersistentDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -300,8 +320,12 @@ func NewNSPersistentDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, t
 	return NSPersistentDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSPersistentDocumentWithContentsOfURLOfTypeError instead.
-var NewPersistentDocumentWithContentsOfURLOfTypeError = NewNSPersistentDocumentWithContentsOfURLOfTypeError
+// Deprecated: Use [NewNSPersistentDocumentWithContentsOfURLOfTypeError] instead.
+//
+//go:fix inline
+func NewPersistentDocumentWithContentsOfURLOfTypeError(url foundation.NSURL, typeName string) (NSPersistentDocument, error) {
+	return NewNSPersistentDocumentWithContentsOfURLOfTypeError(url, typeName)
+}
 
 // Initializes a document of a specified type.
 //
@@ -329,7 +353,6 @@ func NewNSPersistentDocumentWithTypeError(typeName string) (NSPersistentDocument
 	instance := getNSPersistentDocumentClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithType:error:"), objc.String(typeName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPersistentDocument{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -338,8 +361,12 @@ func NewNSPersistentDocumentWithTypeError(typeName string) (NSPersistentDocument
 	return NSPersistentDocumentFromID(rv), nil
 }
 
-// Deprecated: use NewNSPersistentDocumentWithTypeError instead.
-var NewPersistentDocumentWithTypeError = NewNSPersistentDocumentWithTypeError
+// Deprecated: Use [NewNSPersistentDocumentWithTypeError] instead.
+//
+//go:fix inline
+func NewPersistentDocumentWithTypeError(typeName string) (NSPersistentDocument, error) {
+	return NewNSPersistentDocumentWithTypeError(typeName)
+}
 
 // Configures the receiver’s persistent store coordinator with the
 // appropriate stores for a given URL.
@@ -374,7 +401,6 @@ func (p NSPersistentDocument) ConfigurePersistentStoreCoordinatorForURLOfTypeMod
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("configurePersistentStoreCoordinatorForURL:ofType:modelConfiguration:storeOptions:error:"), url, objc.String(fileType), objc.String(configuration), storeOptions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -417,8 +443,8 @@ func (p NSPersistentDocument) PersistentStoreTypeForFileType(fileType string) st
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPersistentDocument/managedObjectContext
 func (p NSPersistentDocument) ManagedObjectContext() coredata.NSManagedObjectContext {
-	rv := objc.Send[coredata.NSManagedObjectContext](p.ID, objc.Sel("managedObjectContext"))
-	return coredata.NSManagedObjectContext(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("managedObjectContext"))
+	return coredata.NSManagedObjectContextFromID(objc.ID(rv))
 }
 func (p NSPersistentDocument) SetManagedObjectContext(value coredata.NSManagedObjectContext) {
 	objc.Send[struct{}](p.ID, objc.Sel("setManagedObjectContext:"), value)
@@ -442,6 +468,6 @@ func (p NSPersistentDocument) SetManagedObjectContext(value coredata.NSManagedOb
 //
 // See: https://developer.apple.com/documentation/AppKit/NSPersistentDocument/managedObjectModel
 func (p NSPersistentDocument) ManagedObjectModel() coredata.NSManagedObjectModel {
-	rv := objc.Send[coredata.NSManagedObjectModel](p.ID, objc.Sel("managedObjectModel"))
-	return coredata.NSManagedObjectModel(rv)
+	rv := objc.Send[objc.ID](p.ID, objc.Sel("managedObjectModel"))
+	return coredata.NSManagedObjectModelFromID(objc.ID(rv))
 }

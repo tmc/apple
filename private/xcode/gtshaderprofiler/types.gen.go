@@ -11,6 +11,21 @@ import (
 
 // C struct types
 
+// BottleneckAnalysisHelper
+type BottleneckAnalysisHelper struct {
+}
+
+// BottleneckContext
+type BottleneckContext struct {
+	Field1 [3]uint64
+	Field2 [3]uint64
+	Field3 [3]uint64
+	Field4 float64
+	Field5 [3]uint64
+	Field6 float64
+	Field7 [3]uint64
+}
+
 // CGColor
 type CGColor struct {
 }
@@ -25,6 +40,10 @@ type CallbackHandler struct {
 
 // CliqueInstructionInfo
 type CliqueInstructionInfo struct {
+}
+
+// Counter
+type Counter struct {
 }
 
 // CounterValuePerDM
@@ -81,8 +100,9 @@ type GTAPSBinaryInfo struct {
 	Field6  [3]uint64
 	Field7  [3]uint64
 	Field8  [3]uint64
-	Field9  uint32
+	Field9  [5]uint64
 	Field10 uint32
+	Field11 uint32
 }
 
 // GTAPSShaderInstructionInfo
@@ -194,6 +214,7 @@ type GTMioGPUInfoInternal struct {
 	Field4 uint32
 	Field5 uint32
 	Field6 uint32
+	Field7 uint32
 }
 
 // GTMioHeatmapBuilderGenerationOptions
@@ -251,6 +272,16 @@ type GTMioKickTrace struct {
 type GTMioMetalFXInfo struct {
 	Field1 uint64
 	Field2 uint64
+}
+
+// GTMioNeuralAcceleratorMetadata
+type GTMioNeuralAcceleratorMetadata struct {
+	Field1 uint16
+	Field2 uint16
+	Field3 uint16
+	Field4 uint16
+	Field5 uint16
+	Field6 uint16
 }
 
 // GTMioNonOverlappingCounterContainerInternal
@@ -390,8 +421,8 @@ type GTMioUSCCliqueMetadata struct {
 	Field9  uint32
 	Field10 uint32
 	Field11 uint32
-	Field12 uint32
-	Field13 uint32
+	Field12 float32
+	Field13 float32
 	Field14 uint32
 	Field15 uint32
 	Field16 uint32
@@ -496,6 +527,32 @@ type GTShaderProfilerBinaryInfo struct {
 	Field9 [3]uint64
 }
 
+// GTShaderProfilerLexer
+type GTShaderProfilerLexer struct {
+	StrInvalidChar int8
+	LSourceSize    uint64
+	ContSource     [3]uint64
+	CurrState      GTShaderProfilerLexerState
+	ContLexerState [3]uint64
+	Operators      GTShaderProfilerLexerOperators
+	UsErrorCode    uint16
+}
+
+// GTShaderProfilerLexerOperators
+type GTShaderProfilerLexerOperators struct {
+	Operators [3]uint64
+}
+
+// GTShaderProfilerLexerState
+type GTShaderProfilerLexerState struct {
+	ICurrOp          int32
+	ICurrLexemeStart uint64
+	ICurrLexemeIndex uint64
+	ICurrLine        uint64
+	TkTokenSubType   int32
+	StrCurrLexeme    [3]uint64
+}
+
 // GTWaitInstructionInfo
 type GTWaitInstructionInfo struct {
 }
@@ -550,6 +607,31 @@ type SampleNormFactor struct {
 
 // ShaderBinaryStatsInfo
 type ShaderBinaryStatsInfo struct {
+}
+
+// SimpleHTMLParser
+type SimpleHTMLParser struct {
+	RootState        State
+	CurrentState     [6]uint64
+	RemainingContent [3]uint64
+	Delegate         unsafe.Pointer
+}
+
+// SimpleStreamJSONParser
+type SimpleStreamJSONParser struct {
+	Delegate     unsafe.Pointer
+	Lexer        GTShaderProfilerLexer
+	RootState    State
+	CurrentState [6]uint64
+	IsRoot       bool
+}
+
+// State
+type State struct {
+	Type  int32
+	Key   [3]uint64
+	Value [3]uint64
+	Child [3]uint64
 }
 
 // Statistics

@@ -45,6 +45,8 @@ func (gc GTServicePropertiesClass) Alloc() GTServiceProperties {
 
 // # Methods
 //
+//   - [GTServiceProperties.AccessLevel]
+//   - [GTServiceProperties.SetAccessLevel]
 //   - [GTServiceProperties.DeviceUDID]
 //   - [GTServiceProperties.SetDeviceUDID]
 //   - [GTServiceProperties.EncodeWithCoder]
@@ -74,6 +76,8 @@ var _ IGTServiceProperties = GTServiceProperties{}
 //
 // # Methods
 //
+//   - [IGTServiceProperties.AccessLevel]
+//   - [IGTServiceProperties.SetAccessLevel]
 //   - [IGTServiceProperties.DeviceUDID]
 //   - [IGTServiceProperties.SetDeviceUDID]
 //   - [IGTServiceProperties.EncodeWithCoder]
@@ -92,6 +96,8 @@ type IGTServiceProperties interface {
 
 	// Topic: Methods
 
+	AccessLevel() uint64
+	SetAccessLevel(value uint64)
 	DeviceUDID() string
 	SetDeviceUDID(value string)
 	EncodeWithCoder(coder foundation.INSCoder)
@@ -167,6 +173,13 @@ func (_GTServicePropertiesClass GTServicePropertiesClass) SupportsSecureCoding()
 	return rv
 }
 
+func (g GTServiceProperties) AccessLevel() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("accessLevel"))
+	return rv
+}
+func (g GTServiceProperties) SetAccessLevel(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setAccessLevel:"), value)
+}
 func (g GTServiceProperties) DeviceUDID() string {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("deviceUDID"))
 	return foundation.NSStringFromID(rv).String()

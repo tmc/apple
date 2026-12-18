@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/kernel"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -248,7 +249,8 @@ func (_PLUtilitiesClass PLUtilitiesClass) DirectorySize(size objectivec.IObject)
 	return rv
 }
 func (_PLUtilitiesClass PLUtilitiesClass) DispatchSyncIfNotCallerQueueWithBlock(queue objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](objc.ID(_PLUtilitiesClass.class), objc.Sel("dispatchSyncIfNotCallerQueue:withBlock:"), queue, _block1)
 }
 func (_PLUtilitiesClass PLUtilitiesClass) DispatchTimeInSeconds(seconds float64) uint64 {
@@ -316,6 +318,10 @@ func (_PLUtilitiesClass PLUtilitiesClass) GetDefaultL0bThresholdForDeviceType() 
 func (_PLUtilitiesClass PLUtilitiesClass) GetFirstBatteryTimestamp() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLUtilitiesClass.class), objc.Sel("getFirstBatteryTimestamp"))
 	return objectivec.Object{ID: rv}
+}
+func (_PLUtilitiesClass PLUtilitiesClass) GetHardwarePerfKind(kind uint32) uint64 {
+	rv := objc.SendIfResponds[uint64](objc.ID(_PLUtilitiesClass.class), objc.Sel("getHardwarePerfKind:"), kind)
+	return rv
 }
 func (_PLUtilitiesClass PLUtilitiesClass) GetHardwarePerfLevels() uint32 {
 	rv := objc.SendIfResponds[uint32](objc.ID(_PLUtilitiesClass.class), objc.Sel("getHardwarePerfLevels"))
@@ -497,7 +503,6 @@ func (_PLUtilitiesClass PLUtilitiesClass) MoveItemAtPathToPathWithNameError(path
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_PLUtilitiesClass.class), objc.Sel("moveItemAtPath:toPath:withName:error:"), path, path2, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -628,14 +633,10 @@ func (_PLUtilitiesClass PLUtilitiesClass) WorkQueueForKey(key objectivec.IObject
 // DispatchSyncIfNotCallerQueueWithBlockSync is a synchronous wrapper around [PLUtilities.DispatchSyncIfNotCallerQueueWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (pc PLUtilitiesClass) DispatchSyncIfNotCallerQueueWithBlockSync(ctx context.Context, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	pc.DispatchSyncIfNotCallerQueueWithBlock(queue, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

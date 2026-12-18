@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -247,8 +248,12 @@ func NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint
 	return URLCacheFromID(rv)
 }
 
-// Deprecated: use NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL instead.
-var NewURLCacheWithMemoryCapacityDiskCapacityDirectoryURL = NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL
+// Deprecated: Use [NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL] instead.
+//
+//go:fix inline
+func NewURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity uint, diskCapacity uint, directoryURL INSURL) URLCache {
+	return NewNSURLCacheWithMemoryCapacityDiskCapacityDirectoryURL(memoryCapacity, diskCapacity, directoryURL)
+}
 
 // Creates a URL cache object with the specified values.
 //
@@ -279,8 +284,12 @@ func NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity uint, di
 	return URLCacheFromID(rv)
 }
 
-// Deprecated: use NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath instead.
-var NewURLCacheWithMemoryCapacityDiskCapacityDiskPath = NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath
+// Deprecated: Use [NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath] instead.
+//
+//go:fix inline
+func NewURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity uint, diskCapacity uint, path string) URLCache {
+	return NewNSURLCacheWithMemoryCapacityDiskCapacityDiskPath(memoryCapacity, diskCapacity, path)
+}
 
 // Returns the cached URL response in the cache for the specified URL request.
 //
@@ -478,14 +487,13 @@ func (_URLCacheClass URLCacheClass) SetSharedURLCache(value NSURLCache) {
 // GetCachedResponseForDataTask is a synchronous wrapper around [URLCache.GetCachedResponseForDataTaskCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLCache) GetCachedResponseForDataTask(ctx context.Context, dataTask INSURLSessionDataTask) (*NSCachedURLResponse, error) {
-	done := make(chan *NSCachedURLResponse, 1)
-	u.GetCachedResponseForDataTaskCompletionHandler(dataTask, func(val *NSCachedURLResponse) {
-		done <- val
+	done := objcresult.New(func(val *NSCachedURLResponse) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	u.GetCachedResponseForDataTaskCompletionHandler(dataTask, func(val *NSCachedURLResponse) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

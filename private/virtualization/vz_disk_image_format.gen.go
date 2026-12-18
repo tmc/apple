@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -173,16 +174,21 @@ func (v VZDiskImageFormat) Identifier() string {
 // CreateDynamicDiskImageWithURLSuggestedSize is a synchronous wrapper around [VZDiskImageFormat.CreateDynamicDiskImageWithURLSuggestedSizeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZDiskImageFormat) CreateDynamicDiskImageWithURLSuggestedSize(ctx context.Context, url foundation.NSURL, size uint64) (objectivec.IObject, error) {
-	done := make(chan error, 1)
-	rv := v.CreateDynamicDiskImageWithURLSuggestedSizeCompletionHandler(url, size, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return rv, err
-	case <-ctx.Done():
-		return rv, ctx.Err()
+	rv := v.CreateDynamicDiskImageWithURLSuggestedSizeCompletionHandler(url, size, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -190,14 +196,19 @@ func (v VZDiskImageFormat) CreateDynamicDiskImageWithURLSuggestedSize(ctx contex
 // CreateFixedDiskImageWithURLSuggestedSize is a synchronous wrapper around [VZDiskImageFormat.CreateFixedDiskImageWithURLSuggestedSizeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZDiskImageFormat) CreateFixedDiskImageWithURLSuggestedSize(ctx context.Context, url foundation.NSURL, size uint64) (objectivec.IObject, error) {
-	done := make(chan error, 1)
-	rv := v.CreateFixedDiskImageWithURLSuggestedSizeCompletionHandler(url, size, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return rv, err
-	case <-ctx.Done():
-		return rv, ctx.Err()
+	rv := v.CreateFixedDiskImageWithURLSuggestedSizeCompletionHandler(url, size, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }

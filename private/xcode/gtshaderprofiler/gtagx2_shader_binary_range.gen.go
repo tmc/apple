@@ -150,12 +150,20 @@ func NewGTAGX2ShaderBinaryRange() GTAGX2ShaderBinaryRange {
 
 func NewGTAGX2ShaderBinaryRangeWithCoder(coder objectivec.IObject) GTAGX2ShaderBinaryRange {
 	instance := getGTAGX2ShaderBinaryRangeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderBinaryRange{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTAGX2ShaderBinaryRangeFromID(rv)
 }
 
 func NewGTAGX2ShaderBinaryRangeWithLocationAddrStartAddrEndParent(location objectivec.IObject, start uint32, end uint32, parent objectivec.IObject) GTAGX2ShaderBinaryRange {
 	instance := getGTAGX2ShaderBinaryRangeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLocation:addrStart:addrEnd:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderBinaryRange{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLocation:addrStart:addrEnd:parent:"), location, start, end, parent)
 	return GTAGX2ShaderBinaryRangeFromID(rv)
 }

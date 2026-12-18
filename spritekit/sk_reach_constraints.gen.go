@@ -123,8 +123,12 @@ func NewSKReachConstraints() SKReachConstraints {
 	return rv
 }
 
-// Deprecated: use NewSKReachConstraints instead.
-var NewReachConstraints = NewSKReachConstraints
+// Deprecated: Use [NewSKReachConstraints] instead.
+//
+//go:fix inline
+func NewReachConstraints() SKReachConstraints {
+	return NewSKReachConstraints()
+}
 
 // Initializes a new reach constraint object.
 //
@@ -153,8 +157,12 @@ func NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit(lowerAngleLimit flo
 	return SKReachConstraintsFromID(rv)
 }
 
-// Deprecated: use NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit instead.
-var NewReachConstraintsWithLowerAngleLimitUpperAngleLimit = NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit
+// Deprecated: Use [NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit] instead.
+//
+//go:fix inline
+func NewReachConstraintsWithLowerAngleLimitUpperAngleLimit(lowerAngleLimit float64, upperAngleLimit float64) SKReachConstraints {
+	return NewSKReachConstraintsWithLowerAngleLimitUpperAngleLimit(lowerAngleLimit, upperAngleLimit)
+}
 
 // Initializes a new reach constraint object.
 //

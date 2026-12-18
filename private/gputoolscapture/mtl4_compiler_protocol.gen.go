@@ -78,6 +78,9 @@ func (o MTL4CompilerObject) Label() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (o MTL4CompilerObject) NewBinaryFunctionWithDescriptorCompilerTaskOptionsError(descriptor objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newBinaryFunctionWithDescriptor:compilerTaskOptions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newBinaryFunctionWithDescriptor:compilerTaskOptions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newBinaryFunctionWithDescriptor:compilerTaskOptions:error:"), descriptor, options)
 	if err != nil {
 		return nil, err
@@ -85,6 +88,9 @@ func (o MTL4CompilerObject) NewBinaryFunctionWithDescriptorCompilerTaskOptionsEr
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorCompilerTaskOptionsError(descriptor objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithDescriptor:compilerTaskOptions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithDescriptor:compilerTaskOptions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:compilerTaskOptions:error:"), descriptor, options)
 	if err != nil {
 		return nil, err
@@ -92,6 +98,9 @@ func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorCompilerTaskOpt
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsError(descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:"), descriptor, descriptor2, options)
 	if err != nil {
 		return nil, err
@@ -99,6 +108,9 @@ func (o MTL4CompilerObject) NewComputePipelineStateWithDescriptorDynamicLinkingD
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewDynamicLibraryError(library objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibrary:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibrary:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibrary:error:"), library)
 	if err != nil {
 		return nil, err
@@ -106,6 +118,9 @@ func (o MTL4CompilerObject) NewDynamicLibraryError(library objectivec.IObject) (
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewDynamicLibraryWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibraryWithURL:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibraryWithURL:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibraryWithURL:error:"), url)
 	if err != nil {
 		return nil, err
@@ -113,6 +128,9 @@ func (o MTL4CompilerObject) NewDynamicLibraryWithURLError(url foundation.NSURL) 
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewLibraryWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -120,6 +138,9 @@ func (o MTL4CompilerObject) NewLibraryWithDescriptorError(descriptor objectivec.
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewMachineLearningPipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newMachineLearningPipelineStateWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newMachineLearningPipelineStateWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newMachineLearningPipelineStateWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -127,6 +148,9 @@ func (o MTL4CompilerObject) NewMachineLearningPipelineStateWithDescriptorError(d
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewRenderPipelineStateBySpecializationWithDescriptorPipelineError(descriptor objectivec.IObject, pipeline objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateBySpecializationWithDescriptor:pipeline:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateBySpecializationWithDescriptor:pipeline:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateBySpecializationWithDescriptor:pipeline:error:"), descriptor, pipeline)
 	if err != nil {
 		return nil, err
@@ -134,6 +158,9 @@ func (o MTL4CompilerObject) NewRenderPipelineStateBySpecializationWithDescriptor
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewRenderPipelineStateWithDescriptorCompilerTaskOptionsError(descriptor objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:compilerTaskOptions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithDescriptor:compilerTaskOptions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:compilerTaskOptions:error:"), descriptor, options)
 	if err != nil {
 		return nil, err
@@ -141,6 +168,9 @@ func (o MTL4CompilerObject) NewRenderPipelineStateWithDescriptorCompilerTaskOpti
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTL4CompilerObject) NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsError(descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:"), descriptor, descriptor2, options)
 	if err != nil {
 		return nil, err

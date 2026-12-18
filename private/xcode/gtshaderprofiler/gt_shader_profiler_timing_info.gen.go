@@ -110,12 +110,20 @@ func NewGTShaderProfilerTimingInfo() GTShaderProfilerTimingInfo {
 
 func NewGTShaderProfilerTimingInfoWithCoder(coder objectivec.IObject) GTShaderProfilerTimingInfo {
 	instance := getGTShaderProfilerTimingInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerTimingInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTShaderProfilerTimingInfoFromID(rv)
 }
 
 func NewGTShaderProfilerTimingInfoWithTimeVertexTimeFragmentTimeComputeTime(time uint64, time2 uint64, time3 uint64, time4 uint64) GTShaderProfilerTimingInfo {
 	instance := getGTShaderProfilerTimingInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTime:vertexTime:fragmentTime:computeTime:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerTimingInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTime:vertexTime:fragmentTime:computeTime:"), time, time2, time3, time4)
 	return GTShaderProfilerTimingInfoFromID(rv)
 }

@@ -58,8 +58,7 @@ func (gc GCPhysicalInputProfileClass) Alloc() GCPhysicalInputProfile {
 // # Getting change information
 //
 //   - [GCPhysicalInputProfile.LastEventTimestamp]: The time of the most recent change to an element’s value.
-//   - [GCPhysicalInputProfile.ValueDidChangeHandler]: The block that the profile calls when an element’s value changes.
-//   - [GCPhysicalInputProfile.SetValueDidChangeHandler]
+//   - [GCPhysicalInputProfile.SetValueDidChangeHandler]: The block that the profile calls when an element’s value changes.
 //
 // # Accessing elements by name or key
 //
@@ -114,8 +113,7 @@ func GCPhysicalInputProfileFromID(id objc.ID) GCPhysicalInputProfile {
 // # Getting change information
 //
 //   - [IGCPhysicalInputProfile.LastEventTimestamp]: The time of the most recent change to an element’s value.
-//   - [IGCPhysicalInputProfile.ValueDidChangeHandler]: The block that the profile calls when an element’s value changes.
-//   - [IGCPhysicalInputProfile.SetValueDidChangeHandler]
+//   - [IGCPhysicalInputProfile.SetValueDidChangeHandler]: The block that the profile calls when an element’s value changes.
 //
 // # Accessing elements by name or key
 //
@@ -159,7 +157,6 @@ type IGCPhysicalInputProfile interface {
 	// The time of the most recent change to an element’s value.
 	LastEventTimestamp() foundation.TimeInterval
 	// The block that the profile calls when an element’s value changes.
-	ValueDidChangeHandler() GCPhysicalInputProfileGCControllerElementHandler
 	SetValueDidChangeHandler(value GCPhysicalInputProfileGCControllerElementHandler)
 
 	// Topic: Accessing elements by name or key
@@ -363,11 +360,6 @@ func (g GCPhysicalInputProfile) LastEventTimestamp() foundation.TimeInterval {
 // changes, the profile only calls the block for the containing element.
 //
 // See: https://developer.apple.com/documentation/GameController/GCPhysicalInputProfile/valueDidChangeHandler
-func (g GCPhysicalInputProfile) ValueDidChangeHandler() GCPhysicalInputProfileGCControllerElementHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueDidChangeHandler"))
-	_ = rv
-	return nil
-}
 func (g GCPhysicalInputProfile) SetValueDidChangeHandler(value GCPhysicalInputProfileGCControllerElementHandler) {
 	block, cleanup := NewGCPhysicalInputProfileGCControllerElementBlock(value)
 	defer cleanup()

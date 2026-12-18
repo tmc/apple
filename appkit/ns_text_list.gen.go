@@ -187,8 +187,12 @@ func NewNSTextList() NSTextList {
 	return rv
 }
 
-// Deprecated: use NewNSTextList instead.
-var NewTextList = NewNSTextList
+// Deprecated: Use [NewNSTextList] instead.
+//
+//go:fix inline
+func NewTextList() NSTextList {
+	return NewNSTextList()
+}
 
 // Initializes and returns a newly allocated text list item.
 //
@@ -203,8 +207,12 @@ func NewNSTextListWithCoder(coder foundation.INSCoder) NSTextList {
 	return NSTextListFromID(rv)
 }
 
-// Deprecated: use NewNSTextListWithCoder instead.
-var NewTextListWithCoder = NewNSTextListWithCoder
+// Deprecated: Use [NewNSTextListWithCoder] instead.
+//
+//go:fix inline
+func NewTextListWithCoder(coder foundation.INSCoder) NSTextList {
+	return NewNSTextListWithCoder(coder)
+}
 
 // Returns an initialized text list.
 //
@@ -240,8 +248,12 @@ func NewNSTextListWithMarkerFormatOptions(markerFormat NSTextListMarkerFormat, o
 	return NSTextListFromID(rv)
 }
 
-// Deprecated: use NewNSTextListWithMarkerFormatOptions instead.
-var NewTextListWithMarkerFormatOptions = NewNSTextListWithMarkerFormatOptions
+// Deprecated: Use [NewNSTextListWithMarkerFormatOptions] instead.
+//
+//go:fix inline
+func NewTextListWithMarkerFormatOptions(markerFormat NSTextListMarkerFormat, options uint) NSTextList {
+	return NewNSTextListWithMarkerFormatOptions(markerFormat, options)
+}
 
 // Returns a new text list with the format, options, and starting item number
 // you provide.
@@ -261,8 +273,12 @@ func NewNSTextListWithMarkerFormatOptionsStartingItemNumber(markerFormat NSTextL
 	return NSTextListFromID(rv)
 }
 
-// Deprecated: use NewNSTextListWithMarkerFormatOptionsStartingItemNumber instead.
-var NewTextListWithMarkerFormatOptionsStartingItemNumber = NewNSTextListWithMarkerFormatOptionsStartingItemNumber
+// Deprecated: Use [NewNSTextListWithMarkerFormatOptionsStartingItemNumber] instead.
+//
+//go:fix inline
+func NewTextListWithMarkerFormatOptionsStartingItemNumber(markerFormat NSTextListMarkerFormat, options NSTextListOptions, startingItemNumber int) NSTextList {
+	return NewNSTextListWithMarkerFormatOptionsStartingItemNumber(markerFormat, options, startingItemNumber)
+}
 
 // Initializes and returns a newly allocated text list item.
 //

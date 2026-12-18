@@ -550,8 +550,12 @@ func NewNSBundleForClass(aClass objc.Class) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: use NewNSBundleForClass instead.
-var NewBundleForClass = NewNSBundleForClass
+// Deprecated: Use [NewNSBundleForClass] instead.
+//
+//go:fix inline
+func NewBundleForClass(aClass objc.Class) Bundle {
+	return NewNSBundleForClass(aClass)
+}
 
 // Returns the [NSBundle] instance that has the specified bundle identifier.
 //
@@ -582,8 +586,12 @@ func NewNSBundleWithIdentifier(identifier string) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: use NewNSBundleWithIdentifier instead.
-var NewBundleWithIdentifier = NewNSBundleWithIdentifier
+// Deprecated: Use [NewNSBundleWithIdentifier] instead.
+//
+//go:fix inline
+func NewBundleWithIdentifier(identifier string) Bundle {
+	return NewNSBundleWithIdentifier(identifier)
+}
 
 // Returns an [NSBundle] object initialized to correspond to the specified
 // directory.
@@ -613,8 +621,12 @@ func NewNSBundleWithPath(path string) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: use NewNSBundleWithPath instead.
-var NewBundleWithPath = NewNSBundleWithPath
+// Deprecated: Use [NewNSBundleWithPath] instead.
+//
+//go:fix inline
+func NewBundleWithPath(path string) Bundle {
+	return NewNSBundleWithPath(path)
+}
 
 // Returns an [NSBundle] object initialized to correspond to the specified
 // file URL.
@@ -644,8 +656,12 @@ func NewNSBundleWithURL(url INSURL) Bundle {
 	return BundleFromID(rv)
 }
 
-// Deprecated: use NewNSBundleWithURL instead.
-var NewBundleWithURL = NewNSBundleWithURL
+// Deprecated: Use [NewNSBundleWithURL] instead.
+//
+//go:fix inline
+func NewBundleWithURL(url INSURL) Bundle {
+	return NewNSBundleWithURL(url)
+}
 
 // Returns an [NSBundle] object initialized to correspond to the specified
 // file URL.
@@ -1439,7 +1455,6 @@ func (b Bundle) PreflightAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("preflightAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1488,7 +1503,6 @@ func (b Bundle) LoadAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("loadAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {

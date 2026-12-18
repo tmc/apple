@@ -108,9 +108,12 @@ type NSTabViewDelegateConfig struct {
 
 // NewNSTabViewDelegate creates an Objective-C object implementing the [NSTabViewDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSTabViewDelegateObject] satisfies the [NSTabViewDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -119,120 +122,120 @@ type NSTabViewDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstabviewdelegate
 func NewNSTabViewDelegate(config NSTabViewDelegateConfig) NSTabViewDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSTabViewDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DidChangeNumberOfTabViewItems != nil {
-		fn := config.DidChangeNumberOfTabViewItems
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tabViewDidChangeNumberOfTabViewItems:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSTabViewDelegate", "tabViewDidChangeNumberOfTabViewItems:")
-					}
-				}()
-				tabView := NSTabViewFromID(tabViewID)
-				fn(tabView)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldSelectTabViewItem != nil {
-		fn := config.ShouldSelectTabViewItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tabView:shouldSelectTabViewItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID, tabViewItemID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSTabViewDelegate", "tabView:shouldSelectTabViewItem:")
-					}
-				}()
-				tabView := NSTabViewFromID(tabViewID)
-				tabViewItem := NSTabViewItemFromID(tabViewItemID)
-				_delegateResult := fn(tabView, tabViewItem)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillSelectTabViewItem != nil {
-		fn := config.WillSelectTabViewItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tabView:willSelectTabViewItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID, tabViewItemID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSTabViewDelegate", "tabView:willSelectTabViewItem:")
-					}
-				}()
-				tabView := NSTabViewFromID(tabViewID)
-				tabViewItem := NSTabViewItemFromID(tabViewItemID)
-				fn(tabView, tabViewItem)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidSelectTabViewItem != nil {
-		fn := config.DidSelectTabViewItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("tabView:didSelectTabViewItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID, tabViewItemID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSTabViewDelegate", "tabView:didSelectTabViewItem:")
-					}
-				}()
-				tabView := NSTabViewFromID(tabViewID)
-				tabViewItem := NSTabViewItemFromID(tabViewItemID)
-				fn(tabView, tabViewItem)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSTabViewDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSTabViewDelegate.New(&config, []bool{
+		config.DidChangeNumberOfTabViewItems != nil,
+		config.ShouldSelectTabViewItem != nil,
+		config.WillSelectTabViewItem != nil,
+		config.DidSelectTabViewItem != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSTabViewDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSTabViewDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSTabViewDelegateObjectFromID(instance)
 }
+
+// delegateClassNSTabViewDelegate holds the Objective-C classes behind
+// [NewNSTabViewDelegate]. Its methods are shared by every object and find the
+// object's [NSTabViewDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSTabViewDelegate = objc.NewDelegateClass("NSTabViewDelegate",
+	objc.DelegateMethod{
+		Selector: "tabViewDidChangeNumberOfTabViewItems:",
+		Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTabViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidChangeNumberOfTabViewItems == nil {
+				return
+			}
+			fn := _delegateConfig.DidChangeNumberOfTabViewItems
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSTabViewDelegate", "tabViewDidChangeNumberOfTabViewItems:")
+				}
+			}()
+			tabView := NSTabViewFromID(tabViewID)
+			fn(tabView)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "tabView:shouldSelectTabViewItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID, tabViewItemID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTabViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldSelectTabViewItem == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldSelectTabViewItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSTabViewDelegate", "tabView:shouldSelectTabViewItem:")
+				}
+			}()
+			tabView := NSTabViewFromID(tabViewID)
+			tabViewItem := NSTabViewItemFromID(tabViewItemID)
+			_delegateResult = fn(tabView, tabViewItem)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "tabView:willSelectTabViewItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID, tabViewItemID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTabViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillSelectTabViewItem == nil {
+				return
+			}
+			fn := _delegateConfig.WillSelectTabViewItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSTabViewDelegate", "tabView:willSelectTabViewItem:")
+				}
+			}()
+			tabView := NSTabViewFromID(tabViewID)
+			tabViewItem := NSTabViewItemFromID(tabViewItemID)
+			fn(tabView, tabViewItem)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "tabView:didSelectTabViewItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, tabViewID objc.ID, tabViewItemID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSTabViewDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidSelectTabViewItem == nil {
+				return
+			}
+			fn := _delegateConfig.DidSelectTabViewItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSTabViewDelegate", "tabView:didSelectTabViewItem:")
+				}
+			}()
+			tabView := NSTabViewFromID(tabViewID)
+			tabViewItem := NSTabViewItemFromID(tabViewItemID)
+			fn(tabView, tabViewItem)
+			_delegateDone = true
+		},
+	},
+)

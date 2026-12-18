@@ -143,8 +143,12 @@ func NewNSMassFormatterWithCoder(coder INSCoder) MassFormatter {
 	return MassFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSMassFormatterWithCoder instead.
-var NewMassFormatterWithCoder = NewNSMassFormatterWithCoder
+// Deprecated: Use [NewNSMassFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewMassFormatterWithCoder(coder INSCoder) MassFormatter {
+	return NewNSMassFormatterWithCoder(coder)
+}
 
 // Returns a mass string for the provided value.
 //

@@ -98,8 +98,12 @@ func NewMTLType() MTLType {
 	return rv
 }
 
-// Deprecated: use NewMTLType instead.
-var NewType = NewMTLType
+// Deprecated: Use [NewMTLType] instead.
+//
+//go:fix inline
+func NewType() MTLType {
+	return NewMTLType()
+}
 
 // The data type of the function argument.
 //

@@ -121,8 +121,12 @@ func NewNSTextParagraph() NSTextParagraph {
 	return rv
 }
 
-// Deprecated: use NewNSTextParagraph instead.
-var NewTextParagraph = NewNSTextParagraph
+// Deprecated: Use [NewNSTextParagraph] instead.
+//
+//go:fix inline
+func NewTextParagraph() NSTextParagraph {
+	return NewNSTextParagraph()
+}
 
 // Creates a new paragraph with the attributed string you provide.
 //
@@ -137,8 +141,12 @@ func NewNSTextParagraphWithAttributedString(attributedString foundation.NSAttrib
 	return NSTextParagraphFromID(rv)
 }
 
-// Deprecated: use NewNSTextParagraphWithAttributedString instead.
-var NewTextParagraphWithAttributedString = NewNSTextParagraphWithAttributedString
+// Deprecated: Use [NewNSTextParagraphWithAttributedString] instead.
+//
+//go:fix inline
+func NewTextParagraphWithAttributedString(attributedString foundation.NSAttributedString) NSTextParagraph {
+	return NewNSTextParagraphWithAttributedString(attributedString)
+}
 
 // Creates a new text element with the content manager you provide.
 //
@@ -151,8 +159,12 @@ func NewNSTextParagraphWithTextContentManager(textContentManager INSTextContentM
 	return NSTextParagraphFromID(rv)
 }
 
-// Deprecated: use NewNSTextParagraphWithTextContentManager instead.
-var NewTextParagraphWithTextContentManager = NewNSTextParagraphWithTextContentManager
+// Deprecated: Use [NewNSTextParagraphWithTextContentManager] instead.
+//
+//go:fix inline
+func NewTextParagraphWithTextContentManager(textContentManager INSTextContentManager) NSTextParagraph {
+	return NewNSTextParagraphWithTextContentManager(textContentManager)
+}
 
 // Creates a new paragraph with the attributed string you provide.
 //

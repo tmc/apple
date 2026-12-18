@@ -388,8 +388,12 @@ func NewNSRegularExpression() NSRegularExpression {
 	return rv
 }
 
-// Deprecated: use NewNSRegularExpression instead.
-var NewRegularExpression = NewNSRegularExpression
+// Deprecated: Use [NewNSRegularExpression] instead.
+//
+//go:fix inline
+func NewRegularExpression() NSRegularExpression {
+	return NewNSRegularExpression()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSRegularExpression/init(coder:)
 func NewNSRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
@@ -398,8 +402,12 @@ func NewNSRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
 	return NSRegularExpressionFromID(rv)
 }
 
-// Deprecated: use NewNSRegularExpressionWithCoder instead.
-var NewRegularExpressionWithCoder = NewNSRegularExpressionWithCoder
+// Deprecated: Use [NewNSRegularExpressionWithCoder] instead.
+//
+//go:fix inline
+func NewRegularExpressionWithCoder(coder INSCoder) NSRegularExpression {
+	return NewNSRegularExpressionWithCoder(coder)
+}
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.
@@ -424,7 +432,6 @@ func NewNSRegularExpressionWithPatternOptionsError(pattern string, options NSReg
 	instance := getNSRegularExpressionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithPattern:options:error:"), objc.String(pattern), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSRegularExpression{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -433,8 +440,12 @@ func NewNSRegularExpressionWithPatternOptionsError(pattern string, options NSReg
 	return NSRegularExpressionFromID(rv), nil
 }
 
-// Deprecated: use NewNSRegularExpressionWithPatternOptionsError instead.
-var NewRegularExpressionWithPatternOptionsError = NewNSRegularExpressionWithPatternOptionsError
+// Deprecated: Use [NewNSRegularExpressionWithPatternOptionsError] instead.
+//
+//go:fix inline
+func NewRegularExpressionWithPatternOptionsError(pattern string, options NSRegularExpressionOptions) (NSRegularExpression, error) {
+	return NewNSRegularExpressionWithPatternOptionsError(pattern, options)
+}
 
 // Returns an initialized NSRegularExpression instance with the specified
 // regular expression pattern and options.
@@ -458,7 +469,6 @@ func (r NSRegularExpression) InitWithPatternOptionsError(pattern string, options
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](r.ID, objc.Sel("initWithPattern:options:error:"), objc.String(pattern), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSRegularExpression{}, NSErrorFrom(errorPtr)
 	}
 	return NSRegularExpressionFromID(rv), nil
@@ -868,7 +878,6 @@ func (_NSRegularExpressionClass NSRegularExpressionClass) RegularExpressionWithP
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSRegularExpressionClass.class), objc.Sel("regularExpressionWithPattern:options:error:"), objc.String(pattern), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSRegularExpression{}, NSErrorFrom(errorPtr)
 	}
 	return NSRegularExpressionFromID(rv), nil

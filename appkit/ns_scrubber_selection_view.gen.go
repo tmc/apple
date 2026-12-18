@@ -95,8 +95,12 @@ func NewNSScrubberSelectionView() NSScrubberSelectionView {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberSelectionView instead.
-var NewScrubberSelectionView = NewNSScrubberSelectionView
+// Deprecated: Use [NewNSScrubberSelectionView] instead.
+//
+//go:fix inline
+func NewScrubberSelectionView() NSScrubberSelectionView {
+	return NewNSScrubberSelectionView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -113,8 +117,12 @@ func NewNSScrubberSelectionViewWithCoder(coder foundation.INSCoder) NSScrubberSe
 	return NSScrubberSelectionViewFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberSelectionViewWithCoder instead.
-var NewScrubberSelectionViewWithCoder = NewNSScrubberSelectionViewWithCoder
+// Deprecated: Use [NewNSScrubberSelectionViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberSelectionViewWithCoder(coder foundation.INSCoder) NSScrubberSelectionView {
+	return NewNSScrubberSelectionViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -138,5 +146,9 @@ func NewNSScrubberSelectionViewWithFrame(frameRect corefoundation.CGRect) NSScru
 	return NSScrubberSelectionViewFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberSelectionViewWithFrame instead.
-var NewScrubberSelectionViewWithFrame = NewNSScrubberSelectionViewWithFrame
+// Deprecated: Use [NewNSScrubberSelectionViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberSelectionViewWithFrame(frameRect corefoundation.CGRect) NSScrubberSelectionView {
+	return NewNSScrubberSelectionViewWithFrame(frameRect)
+}

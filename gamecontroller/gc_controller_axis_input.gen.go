@@ -56,8 +56,7 @@ func (gc GCControllerAxisInputClass) Alloc() GCControllerAxisInput {
 //
 // # Getting change information
 //
-//   - [GCControllerAxisInput.ValueChangedHandler]: The block that the element calls when the user changes the axis value.
-//   - [GCControllerAxisInput.SetValueChangedHandler]
+//   - [GCControllerAxisInput.SetValueChangedHandler]: The block that the element calls when the user changes the axis value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerAxisInput
 type GCControllerAxisInput struct {
@@ -83,8 +82,7 @@ func GCControllerAxisInputFromID(id objc.ID) GCControllerAxisInput {
 //
 // # Getting change information
 //
-//   - [IGCControllerAxisInput.ValueChangedHandler]: The block that the element calls when the user changes the axis value.
-//   - [IGCControllerAxisInput.SetValueChangedHandler]
+//   - [IGCControllerAxisInput.SetValueChangedHandler]: The block that the element calls when the user changes the axis value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerAxisInput
 type IGCControllerAxisInput interface {
@@ -100,7 +98,6 @@ type IGCControllerAxisInput interface {
 	// Topic: Getting change information
 
 	// The block that the element calls when the user changes the axis value.
-	ValueChangedHandler() GCControllerAxisInputFloat32Handler
 	SetValueChangedHandler(value GCControllerAxisInputFloat32Handler)
 }
 
@@ -154,11 +151,6 @@ func (g GCControllerAxisInput) Value() float32 {
 // The block that the element calls when the user changes the axis value.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerAxisInput/valueChangedHandler
-func (g GCControllerAxisInput) ValueChangedHandler() GCControllerAxisInputFloat32Handler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCControllerAxisInput) SetValueChangedHandler(value GCControllerAxisInputFloat32Handler) {
 	block, cleanup := NewGCControllerAxisInputFloat32Block(value)
 	defer cleanup()

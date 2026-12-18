@@ -78,19 +78,6 @@ type Sbuf struct {
 	Field2 int32
 }
 
-// ApfsLabelPurgeableRequest
-type ApfsLabelPurgeableRequest struct {
-	Field1 uint64
-	Field2 uint64
-	Field3 uint64
-	Field4 uint64
-	Field5 uint64
-	Field6 uint64
-}
-
-// Apfs_label_purgeable_request is a type alias for ApfsLabelPurgeableRequest for use in objc.Send[T] calls.
-type Apfs_label_purgeable_request = ApfsLabelPurgeableRequest
-
 // In6Addr
 type In6Addr struct {
 	Field1 [4]uint32

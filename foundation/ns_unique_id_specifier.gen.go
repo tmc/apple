@@ -147,8 +147,12 @@ func NewNSUniqueIDSpecifier() NSUniqueIDSpecifier {
 	return rv
 }
 
-// Deprecated: use NewNSUniqueIDSpecifier instead.
-var NewUniqueIDSpecifier = NewNSUniqueIDSpecifier
+// Deprecated: Use [NewNSUniqueIDSpecifier] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifier() NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifier()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSUniqueIDSpecifier/init(coder:)
 func NewNSUniqueIDSpecifierWithCoder(inCoder INSCoder) NSUniqueIDSpecifier {
@@ -157,8 +161,12 @@ func NewNSUniqueIDSpecifierWithCoder(inCoder INSCoder) NSUniqueIDSpecifier {
 	return NSUniqueIDSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSUniqueIDSpecifierWithCoder instead.
-var NewUniqueIDSpecifierWithCoder = NewNSUniqueIDSpecifierWithCoder
+// Deprecated: Use [NewNSUniqueIDSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithCoder(inCoder INSCoder) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithCoder(inCoder)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -183,8 +191,12 @@ func NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(cl
 	return NSUniqueIDSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
-var NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey
+// Deprecated: Use [NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
+}
 
 // Returns an [NSUniqueIDSpecifier] object, initialized with the given
 // arguments.
@@ -218,8 +230,12 @@ func NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUni
 	return NSUniqueIDSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID instead.
-var NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID = NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID
+// Deprecated: Use [NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, uniqueID objectivec.IObject) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithContainerClassDescriptionContainerSpecifierKeyUniqueID(classDesc, container, property, uniqueID)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -240,8 +256,12 @@ func NewNSUniqueIDSpecifierWithContainerSpecifierKey(container INSScriptObjectSp
 	return NSUniqueIDSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSUniqueIDSpecifierWithContainerSpecifierKey instead.
-var NewUniqueIDSpecifierWithContainerSpecifierKey = NewNSUniqueIDSpecifierWithContainerSpecifierKey
+// Deprecated: Use [NewNSUniqueIDSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewUniqueIDSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSUniqueIDSpecifier {
+	return NewNSUniqueIDSpecifierWithContainerSpecifierKey(container, property)
+}
 
 // Returns an [NSUniqueIDSpecifier] object, initialized with the given
 // arguments.

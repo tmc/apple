@@ -36,7 +36,8 @@ const (
 	// CLActivityTypeAutomotiveNavigation: The value that indicates positioning in an automobile following a road network.
 	CLActivityTypeAutomotiveNavigation CLActivityType = 2
 	// CLActivityTypeFitness: The value that indicates positioning during dedicated fitness sessions, such as walking workouts, running workouts, cycling workouts, and so on.
-	CLActivityTypeFitness CLActivityType = 3
+	CLActivityTypeFitness  CLActivityType = 3
+	CLActivityTypeMaritime CLActivityType = 6
 	// CLActivityTypeOther: The value that indicates the app is using location manager for an unspecified activity.
 	CLActivityTypeOther CLActivityType = 1
 	// CLActivityTypeOtherNavigation: The value that indicates positioning for activities that don’t or may not adhere to roads such as cycling, scooters, trains, boats and off-road vehicles.
@@ -51,6 +52,8 @@ func (e CLActivityType) String() string {
 		return "CLActivityTypeAutomotiveNavigation"
 	case CLActivityTypeFitness:
 		return "CLActivityTypeFitness"
+	case CLActivityTypeMaritime:
+		return "CLActivityTypeMaritime"
 	case CLActivityTypeOther:
 		return "CLActivityTypeOther"
 	case CLActivityTypeOtherNavigation:
@@ -239,7 +242,8 @@ const (
 	// CLLiveUpdateConfigurationDefault: The default configuration.
 	CLLiveUpdateConfigurationDefault CLLiveUpdateConfiguration = 0
 	// CLLiveUpdateConfigurationFitness: A configuration for fitness use cases.
-	CLLiveUpdateConfigurationFitness CLLiveUpdateConfiguration = 3
+	CLLiveUpdateConfigurationFitness  CLLiveUpdateConfiguration = 3
+	CLLiveUpdateConfigurationMaritime CLLiveUpdateConfiguration = 5
 	// CLLiveUpdateConfigurationOtherNavigation: A configuration for other navigation use cases.
 	CLLiveUpdateConfigurationOtherNavigation CLLiveUpdateConfiguration = 2
 )
@@ -254,6 +258,8 @@ func (e CLLiveUpdateConfiguration) String() string {
 		return "CLLiveUpdateConfigurationDefault"
 	case CLLiveUpdateConfigurationFitness:
 		return "CLLiveUpdateConfigurationFitness"
+	case CLLiveUpdateConfigurationMaritime:
+		return "CLLiveUpdateConfigurationMaritime"
 	case CLLiveUpdateConfigurationOtherNavigation:
 		return "CLLiveUpdateConfigurationOtherNavigation"
 	default:

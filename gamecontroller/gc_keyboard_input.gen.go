@@ -50,8 +50,7 @@ func (gc GCKeyboardInputClass) Alloc() GCKeyboardInput {
 //
 // # Getting Change Information
 //
-//   - [GCKeyboardInput.KeyChangedHandler]: The block that the profile calls when the user presses a key.
-//   - [GCKeyboardInput.SetKeyChangedHandler]
+//   - [GCKeyboardInput.SetKeyChangedHandler]: The block that the profile calls when the user presses a key.
 //
 // # Accessing Buttons
 //
@@ -77,8 +76,7 @@ func GCKeyboardInputFromID(id objc.ID) GCKeyboardInput {
 //
 // # Getting Change Information
 //
-//   - [IGCKeyboardInput.KeyChangedHandler]: The block that the profile calls when the user presses a key.
-//   - [IGCKeyboardInput.SetKeyChangedHandler]
+//   - [IGCKeyboardInput.SetKeyChangedHandler]: The block that the profile calls when the user presses a key.
 //
 // # Accessing Buttons
 //
@@ -92,7 +90,6 @@ type IGCKeyboardInput interface {
 	// Topic: Getting Change Information
 
 	// The block that the profile calls when the user presses a key.
-	KeyChangedHandler() GCKeyboardInputGCControllerButtonInputInt64BoolHandler
 	SetKeyChangedHandler(value GCKeyboardInputGCControllerButtonInputInt64BoolHandler)
 
 	// Topic: Accessing Buttons
@@ -151,11 +148,6 @@ func (g GCKeyboardInput) ButtonForKeyCode(code GCKeyCode) IGCControllerButtonInp
 // block once for each key that changes.
 //
 // See: https://developer.apple.com/documentation/GameController/GCKeyboardInput/keyChangedHandler
-func (g GCKeyboardInput) KeyChangedHandler() GCKeyboardInputGCControllerButtonInputInt64BoolHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("keyChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCKeyboardInput) SetKeyChangedHandler(value GCKeyboardInputGCControllerButtonInputInt64BoolHandler) {
 	block, cleanup := NewGCKeyboardInputGCControllerButtonInputInt64BoolBlock(value)
 	defer cleanup()

@@ -205,8 +205,12 @@ func NewNSTabViewController() NSTabViewController {
 	return rv
 }
 
-// Deprecated: use NewNSTabViewController instead.
-var NewTabViewController = NewNSTabViewController
+// Deprecated: Use [NewNSTabViewController] instead.
+//
+//go:fix inline
+func NewTabViewController() NSTabViewController {
+	return NewNSTabViewController()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSViewController/init(coder:)
 func NewNSTabViewControllerWithCoder(coder foundation.INSCoder) NSTabViewController {
@@ -215,8 +219,12 @@ func NewNSTabViewControllerWithCoder(coder foundation.INSCoder) NSTabViewControl
 	return NSTabViewControllerFromID(rv)
 }
 
-// Deprecated: use NewNSTabViewControllerWithCoder instead.
-var NewTabViewControllerWithCoder = NewNSTabViewControllerWithCoder
+// Deprecated: Use [NewNSTabViewControllerWithCoder] instead.
+//
+//go:fix inline
+func NewTabViewControllerWithCoder(coder foundation.INSCoder) NSTabViewController {
+	return NewNSTabViewControllerWithCoder(coder)
+}
 
 // Returns a view controller object initialized to the nib file in the
 // specified bundle.
@@ -252,8 +260,12 @@ func NewNSTabViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOr
 	return NSTabViewControllerFromID(rv)
 }
 
-// Deprecated: use NewNSTabViewControllerWithNibNameBundle instead.
-var NewTabViewControllerWithNibNameBundle = NewNSTabViewControllerWithNibNameBundle
+// Deprecated: Use [NewNSTabViewControllerWithNibNameBundle] instead.
+//
+//go:fix inline
+func NewTabViewControllerWithNibNameBundle(nibNameOrNil NSNibName, nibBundleOrNil foundation.NSBundle) NSTabViewController {
+	return NewNSTabViewControllerWithNibNameBundle(nibNameOrNil, nibBundleOrNil)
+}
 
 // Returns the tab view item for the specified child view controller.
 //

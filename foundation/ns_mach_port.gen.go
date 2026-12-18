@@ -128,8 +128,12 @@ func NewNSMachPort() NSMachPort {
 	return rv
 }
 
-// Deprecated: use NewNSMachPort instead.
-var NewMachPort = NewNSMachPort
+// Deprecated: Use [NewNSMachPort] instead.
+//
+//go:fix inline
+func NewMachPort() NSMachPort {
+	return NewNSMachPort()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func NewNSMachPortWithCoder(coder INSCoder) NSMachPort {
@@ -138,8 +142,12 @@ func NewNSMachPortWithCoder(coder INSCoder) NSMachPort {
 	return NSMachPortFromID(rv)
 }
 
-// Deprecated: use NewNSMachPortWithCoder instead.
-var NewMachPortWithCoder = NewNSMachPortWithCoder
+// Deprecated: Use [NewNSMachPortWithCoder] instead.
+//
+//go:fix inline
+func NewMachPortWithCoder(coder INSCoder) NSMachPort {
+	return NewNSMachPortWithCoder(coder)
+}
 
 // Initializes a newly allocated [NSMachPort] object with a given Mach port.
 //
@@ -167,8 +175,12 @@ func NewNSMachPortWithMachPort(machPort uint32) NSMachPort {
 	return NSMachPortFromID(rv)
 }
 
-// Deprecated: use NewNSMachPortWithMachPort instead.
-var NewMachPortWithMachPort = NewNSMachPortWithMachPort
+// Deprecated: Use [NewNSMachPortWithMachPort] instead.
+//
+//go:fix inline
+func NewMachPortWithMachPort(machPort uint32) NSMachPort {
+	return NewNSMachPortWithMachPort(machPort)
+}
 
 // Initializes a newly allocated [NSMachPort] object with a given Mach port
 // and the specified options.
@@ -199,8 +211,12 @@ func NewNSMachPortWithMachPortOptions(machPort uint32, f NSMachPortOptions) NSMa
 	return NSMachPortFromID(rv)
 }
 
-// Deprecated: use NewNSMachPortWithMachPortOptions instead.
-var NewMachPortWithMachPortOptions = NewNSMachPortWithMachPortOptions
+// Deprecated: Use [NewNSMachPortWithMachPortOptions] instead.
+//
+//go:fix inline
+func NewMachPortWithMachPortOptions(machPort uint32, f NSMachPortOptions) NSMachPort {
+	return NewNSMachPortWithMachPortOptions(machPort, f)
+}
 
 // Initializes a newly allocated [NSMachPort] object with a given Mach port.
 //

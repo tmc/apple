@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -134,7 +135,8 @@ func (d DTCPRemoteCache) CanFilePathForKindFileTypeDirectoryURL() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_filePathForKind:fileType:directoryURL:"))
 }
 func (d DTCPRemoteCache) AccessFileKindDeviceFileTypeBlock(kind int64, device objectivec.IObject, type_ objectivec.IObject, block VoidHandler) bool {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("accessFileKind:device:fileType:block:"), kind, device, type_, _block3)
 	return rv
 }
@@ -151,14 +153,10 @@ func (_DTCPRemoteCacheClass DTCPRemoteCacheClass) SharedDTCPRemoteCache() DTCPRe
 // AccessFileKindDeviceFileTypeBlockSync is a synchronous wrapper around [DTCPRemoteCache.AccessFileKindDeviceFileTypeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTCPRemoteCache) AccessFileKindDeviceFileTypeBlockSync(ctx context.Context, kind int64, device objectivec.IObject, type_ objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.AccessFileKindDeviceFileTypeBlock(kind, device, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

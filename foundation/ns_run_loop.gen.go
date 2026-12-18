@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -572,14 +573,10 @@ func (_RunLoopClass RunLoopClass) MainRunLoop() NSRunLoop {
 // PerformBlockSync is a synchronous wrapper around [RunLoop.PerformBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r RunLoop) PerformBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	r.PerformBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

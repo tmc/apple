@@ -171,7 +171,6 @@ func NewODSessionWithOptionsError(inOptions foundation.INSDictionary) (ODSession
 	instance := getODSessionClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithOptions:error:"), inOptions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODSession{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -195,7 +194,6 @@ func (o ODSession) InitWithOptionsError(inOptions foundation.INSDictionary) (ODS
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("initWithOptions:error:"), inOptions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ODSession{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ODSessionFromID(rv), nil
@@ -215,7 +213,6 @@ func (o ODSession) NodeNamesAndReturnError() (foundation.INSArray, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("nodeNamesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSArrayFromID(rv), nil
@@ -229,7 +226,6 @@ func (o ODSession) AddConfigurationAuthorizationError(configuration IODConfigura
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("addConfiguration:authorization:error:"), configuration, authorization, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -250,7 +246,6 @@ func (o ODSession) ConfigurationAuthorizationAllowingUserInteractionError(allowI
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](o.ID, objc.Sel("configurationAuthorizationAllowingUserInteraction:error:"), allowInteraction, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -264,7 +259,6 @@ func (o ODSession) DeleteConfigurationAuthorizationError(configuration IODConfig
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("deleteConfiguration:authorization:error:"), configuration, authorization, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -281,7 +275,6 @@ func (o ODSession) DeleteConfigurationWithNodenameAuthorizationError(nodename st
 	var errorPtr objc.ID
 	rv := objc.Send[bool](o.ID, objc.Sel("deleteConfigurationWithNodename:authorization:error:"), objc.String(nodename), authorization, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

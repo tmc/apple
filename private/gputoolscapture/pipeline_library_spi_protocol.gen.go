@@ -91,6 +91,9 @@ func (o MTLPipelineLibrarySPIObject) MetallibPaths() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (o MTLPipelineLibrarySPIObject) NewComputePipelineDescriptorWithNameError(name objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineDescriptorWithName:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineDescriptorWithName:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineDescriptorWithName:error:"), name)
 	if err != nil {
 		return nil, err
@@ -98,6 +101,9 @@ func (o MTLPipelineLibrarySPIObject) NewComputePipelineDescriptorWithNameError(n
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLPipelineLibrarySPIObject) NewComputePipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithName:options:reflection:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithName:options:reflection:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection))
 	if err != nil {
 		return nil, err
@@ -105,6 +111,9 @@ func (o MTLPipelineLibrarySPIObject) NewComputePipelineStateWithNameOptionsRefle
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLPipelineLibrarySPIObject) NewRenderPipelineDescriptorWithNameError(name objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineDescriptorWithName:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineDescriptorWithName:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineDescriptorWithName:error:"), name)
 	if err != nil {
 		return nil, err
@@ -112,6 +121,9 @@ func (o MTLPipelineLibrarySPIObject) NewRenderPipelineDescriptorWithNameError(na
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLPipelineLibrarySPIObject) NewRenderPipelineStateWithNameOptionsReflectionError(name objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithName:options:reflection:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithName:options:reflection:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithName:options:reflection:error:"), name, options, unsafe.Pointer(reflection))
 	if err != nil {
 		return nil, err

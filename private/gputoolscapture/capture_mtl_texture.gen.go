@@ -91,6 +91,7 @@ func (cc CaptureMTLTextureClass) Alloc() CaptureMTLTexture {
 //   - [CaptureMTLTexture.Label]
 //   - [CaptureMTLTexture.SetLabel]
 //   - [CaptureMTLTexture.MakeAliasable]
+//   - [CaptureMTLTexture.MinLOD]
 //   - [CaptureMTLTexture.MipmapLevelCount]
 //   - [CaptureMTLTexture.NewCompressedTextureViewWithPixelFormatTextureTypeLevelSlice]
 //   - [CaptureMTLTexture.NewRemoteTextureViewForDevice]
@@ -200,6 +201,7 @@ var _ ICaptureMTLTexture = CaptureMTLTexture{}
 //   - [ICaptureMTLTexture.Label]
 //   - [ICaptureMTLTexture.SetLabel]
 //   - [ICaptureMTLTexture.MakeAliasable]
+//   - [ICaptureMTLTexture.MinLOD]
 //   - [ICaptureMTLTexture.MipmapLevelCount]
 //   - [ICaptureMTLTexture.NewCompressedTextureViewWithPixelFormatTextureTypeLevelSlice]
 //   - [ICaptureMTLTexture.NewRemoteTextureViewForDevice]
@@ -298,6 +300,7 @@ type ICaptureMTLTexture interface {
 	Label() string
 	SetLabel(value string)
 	MakeAliasable()
+	MinLOD() float32
 	MipmapLevelCount() uint64
 	NewCompressedTextureViewWithPixelFormatTextureTypeLevelSlice(format uint64, type_ uint64, level uint64, slice uint64) objectivec.IObject
 	NewRemoteTextureViewForDevice(device objectivec.IObject) objectivec.IObject
@@ -673,6 +676,10 @@ func (c CaptureMTLTexture) Label() string {
 }
 func (c CaptureMTLTexture) SetLabel(value string) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setLabel:"), objc.String(value))
+}
+func (c CaptureMTLTexture) MinLOD() float32 {
+	rv := objc.SendIfResponds[float32](c.ID, objc.Sel("minLOD"))
+	return rv
 }
 func (c CaptureMTLTexture) MipmapLevelCount() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("mipmapLevelCount"))

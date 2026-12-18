@@ -133,8 +133,12 @@ func NewNSFontCollection() NSFontCollection {
 	return rv
 }
 
-// Deprecated: use NewNSFontCollection instead.
-var NewFontCollection = NewNSFontCollection
+// Deprecated: Use [NewNSFontCollection] instead.
+//
+//go:fix inline
+func NewFontCollection() NSFontCollection {
+	return NewNSFontCollection()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSFontCollection/init(coder:)
 func NewNSFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
@@ -143,8 +147,12 @@ func NewNSFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: use NewNSFontCollectionWithCoder instead.
-var NewFontCollectionWithCoder = NewNSFontCollectionWithCoder
+// Deprecated: Use [NewNSFontCollectionWithCoder] instead.
+//
+//go:fix inline
+func NewFontCollectionWithCoder(coder foundation.INSCoder) NSFontCollection {
+	return NewNSFontCollectionWithCoder(coder)
+}
 
 // Returns a font collection matching the given descriptors.
 //
@@ -160,8 +168,12 @@ func NewNSFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSF
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: use NewNSFontCollectionWithDescriptors instead.
-var NewFontCollectionWithDescriptors = NewNSFontCollectionWithDescriptors
+// Deprecated: Use [NewNSFontCollectionWithDescriptors] instead.
+//
+//go:fix inline
+func NewFontCollectionWithDescriptors(queryDescriptors []NSFontDescriptor) NSFontCollection {
+	return NewNSFontCollectionWithDescriptors(queryDescriptors)
+}
 
 // Returns a collection of fonts matching the given locale.
 //
@@ -177,8 +189,12 @@ func NewNSFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection 
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: use NewNSFontCollectionWithLocale instead.
-var NewFontCollectionWithLocale = NewNSFontCollectionWithLocale
+// Deprecated: Use [NewNSFontCollectionWithLocale] instead.
+//
+//go:fix inline
+func NewFontCollectionWithLocale(locale foundation.NSLocale) NSFontCollection {
+	return NewNSFontCollectionWithLocale(locale)
+}
 
 // Creates a named font collection object.
 //
@@ -194,8 +210,12 @@ func NewNSFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: use NewNSFontCollectionWithName instead.
-var NewFontCollectionWithName = NewNSFontCollectionWithName
+// Deprecated: Use [NewNSFontCollectionWithName] instead.
+//
+//go:fix inline
+func NewFontCollectionWithName(name NSFontCollectionName) NSFontCollection {
+	return NewNSFontCollectionWithName(name)
+}
 
 // Creates a font collection with the specified name and font visibility.
 //
@@ -213,8 +233,12 @@ func NewNSFontCollectionWithNameVisibility(name NSFontCollectionName, visibility
 	return NSFontCollectionFromID(rv)
 }
 
-// Deprecated: use NewNSFontCollectionWithNameVisibility instead.
-var NewFontCollectionWithNameVisibility = NewNSFontCollectionWithNameVisibility
+// Deprecated: Use [NewNSFontCollectionWithNameVisibility] instead.
+//
+//go:fix inline
+func NewFontCollectionWithNameVisibility(name NSFontCollectionName, visibility NSFontCollectionVisibility) NSFontCollection {
+	return NewNSFontCollectionWithNameVisibility(name, visibility)
+}
 
 // Returns an array of font descriptors matching the logical descriptors for
 // the given font family.
@@ -301,7 +325,6 @@ func (_NSFontCollectionClass NSFontCollectionClass) RenameFontCollectionWithName
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSFontCollectionClass.class), objc.Sel("renameFontCollectionWithName:visibility:toName:error:"), objc.String(string(oldName)), visibility, objc.String(string(newName)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -330,7 +353,6 @@ func (_NSFontCollectionClass NSFontCollectionClass) ShowFontCollectionWithNameVi
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSFontCollectionClass.class), objc.Sel("showFontCollection:withName:visibility:error:"), collection, objc.String(string(name)), visibility, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -356,7 +378,6 @@ func (_NSFontCollectionClass NSFontCollectionClass) HideFontCollectionWithNameVi
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSFontCollectionClass.class), objc.Sel("hideFontCollectionWithName:visibility:error:"), objc.String(string(name)), visibility, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

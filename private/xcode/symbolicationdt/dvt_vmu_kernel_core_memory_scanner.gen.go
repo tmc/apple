@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -144,6 +145,7 @@ func (dc DvtVMUKernelCoreMemoryScannerClass) Alloc() DvtVMUKernelCoreMemoryScann
 //   - [DvtVMUKernelCoreMemoryScanner.ShowRawClassNames]
 //   - [DvtVMUKernelCoreMemoryScanner.SetShowRawClassNames]
 //   - [DvtVMUKernelCoreMemoryScanner.SuspendTimeContinuous]
+//   - [DvtVMUKernelCoreMemoryScanner.ThreadCount]
 //   - [DvtVMUKernelCoreMemoryScanner.UnmapAllRegions]
 //   - [DvtVMUKernelCoreMemoryScanner.VmPageSize]
 //   - [DvtVMUKernelCoreMemoryScanner.VmuTask]
@@ -275,6 +277,7 @@ var _ IDvtVMUKernelCoreMemoryScanner = DvtVMUKernelCoreMemoryScanner{}
 //   - [IDvtVMUKernelCoreMemoryScanner.ShowRawClassNames]
 //   - [IDvtVMUKernelCoreMemoryScanner.SetShowRawClassNames]
 //   - [IDvtVMUKernelCoreMemoryScanner.SuspendTimeContinuous]
+//   - [IDvtVMUKernelCoreMemoryScanner.ThreadCount]
 //   - [IDvtVMUKernelCoreMemoryScanner.UnmapAllRegions]
 //   - [IDvtVMUKernelCoreMemoryScanner.VmPageSize]
 //   - [IDvtVMUKernelCoreMemoryScanner.VmuTask]
@@ -390,6 +393,7 @@ type IDvtVMUKernelCoreMemoryScanner interface {
 	ShowRawClassNames() bool
 	SetShowRawClassNames(value bool)
 	SuspendTimeContinuous() uint64
+	ThreadCount() uint32
 	UnmapAllRegions()
 	VmPageSize() uint32
 	VmuTask() objectivec.IObject
@@ -427,6 +431,10 @@ func NewDvtVMUKernelCoreMemoryScanner() DvtVMUKernelCoreMemoryScanner {
 
 func NewDvtVMUKernelCoreMemoryScannerWithVMUTaskOptions(vMUTask objectivec.IObject, options uint64) DvtVMUKernelCoreMemoryScanner {
 	instance := getDvtVMUKernelCoreMemoryScannerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUKernelCoreMemoryScanner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:options:"), vMUTask, options)
 	return DvtVMUKernelCoreMemoryScannerFromID(rv)
 }
@@ -504,7 +512,8 @@ func (d DvtVMUKernelCoreMemoryScanner) CanCachedVariantForGenericInfoVariantKey(
 	return objc.RespondsToSelector(d.ID, objc.Sel("_cachedVariantForGenericInfo:variantKey:"))
 }
 func (d DvtVMUKernelCoreMemoryScanner) _callRemoteMallocEnumeratorsBlock(enumerators uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_callRemoteMallocEnumerators:block:"), enumerators, _block1)
 }
 
@@ -757,7 +766,8 @@ func (d DvtVMUKernelCoreMemoryScanner) CanRegisterVariantForGenericInfoVariantKe
 	return objc.RespondsToSelector(d.ID, objc.Sel("_registerVariant:forGenericInfo:variantKey:"))
 }
 func (d DvtVMUKernelCoreMemoryScanner) _removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorder(nodes *uint32, count uint32, recorder VoidHandler) uint32 {
-	_block2, _ := NewVoidBlock(recorder)
+	_block2, _cleanup2 := NewVoidBlock(recorder)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("_removeFalsePositiveLeakedVMregionsFromNodes:nodeCount:recorder:"), nodes, count, _block2)
 	return rv
 }
@@ -866,7 +876,8 @@ func (d DvtVMUKernelCoreMemoryScanner) CanUpdateLinearClassInfos() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_updateLinearClassInfos"))
 }
 func (d DvtVMUKernelCoreMemoryScanner) _withMemoryReaderBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_withMemoryReaderBlock:"), _block0)
 }
 
@@ -885,7 +896,8 @@ func (d DvtVMUKernelCoreMemoryScanner) CanWithMemoryReaderBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_withMemoryReaderBlock:"))
 }
 func (d DvtVMUKernelCoreMemoryScanner) _withOrderedNodeMapper(mapper VoidHandler) {
-	_block0, _ := NewVoidBlock(mapper)
+	_block0, _cleanup0 := NewVoidBlock(mapper)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_withOrderedNodeMapper:"), _block0)
 }
 
@@ -907,7 +919,6 @@ func (d DvtVMUKernelCoreMemoryScanner) AddAllNodesFromTaskWithError() (bool, err
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addAllNodesFromTaskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -926,7 +937,6 @@ func (d DvtVMUKernelCoreMemoryScanner) AddMallocNodesFromTaskWithError() (bool, 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addMallocNodesFromTaskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -942,7 +952,6 @@ func (d DvtVMUKernelCoreMemoryScanner) AddRootNodesFromTaskWithError() (bool, er
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addRootNodesFromTaskWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -970,27 +979,32 @@ func (d DvtVMUKernelCoreMemoryScanner) CopyUserMarked() unsafe.Pointer {
 	return rv
 }
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateMarkedObjectsWithBlock(objects unsafe.Pointer, block VoidHandler) uint32 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateMarkedObjects:withBlock:"), objects, _block1)
 	return rv
 }
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateNodesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
 	return rv
 }
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateObjectsWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateObjectsWithBlock:"), _block0)
 	return rv
 }
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateReferencesWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateReferencesWithBlock:"), _block0)
 	return rv
 }
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateRegionsWithBlock(block VoidHandler) uint32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("enumerateRegionsWithBlock:"), _block0)
 	return rv
 }
@@ -1029,18 +1043,21 @@ func (d DvtVMUKernelCoreMemoryScanner) RefineTypesWithOverlay(overlay objectivec
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("refineTypesWithOverlay:"), overlay)
 }
 func (d DvtVMUKernelCoreMemoryScanner) ScanNodesWithReferenceRecorder(recorder VoidHandler) {
-	_block0, _ := NewVoidBlock(recorder)
+	_block0, _cleanup0 := NewVoidBlock(recorder)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("scanNodesWithReferenceRecorder:"), _block0)
 }
 func (d DvtVMUKernelCoreMemoryScanner) SetClassStructureFieldScanValueAtSourceAddressToCorrectedAddress(address unsafe.Pointer, address2 unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setClassStructureFieldScanValueAtSourceAddress:toCorrectedAddress:"), address, address2)
 }
 func (d DvtVMUKernelCoreMemoryScanner) SetNodeScanningLogger(logger VoidHandler) {
-	_block0, _ := NewVoidBlock(logger)
+	_block0, _cleanup0 := NewVoidBlock(logger)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setNodeScanningLogger:"), _block0)
 }
 func (d DvtVMUKernelCoreMemoryScanner) SetReferenceScanningLogger(logger VoidHandler) {
-	_block0, _ := NewVoidBlock(logger)
+	_block0, _cleanup0 := NewVoidBlock(logger)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setReferenceScanningLogger:"), _block0)
 }
 func (d DvtVMUKernelCoreMemoryScanner) ShortLabelForNode(node uint32) objectivec.IObject {
@@ -1063,7 +1080,8 @@ func (d DvtVMUKernelCoreMemoryScanner) VmuVMRegionForNode(node uint32) objective
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUKernelCoreMemoryScanner) WithContentForNodeBlock(node uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("withContentForNode:block:"), node, _block1)
 }
 func (d DvtVMUKernelCoreMemoryScanner) ZoneNameForIndex(index uint32) objectivec.IObject {
@@ -1247,6 +1265,10 @@ func (d DvtVMUKernelCoreMemoryScanner) SuspendTimeContinuous() uint64 {
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("suspendTimeContinuous"))
 	return rv
 }
+func (d DvtVMUKernelCoreMemoryScanner) ThreadCount() uint32 {
+	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("threadCount"))
+	return rv
+}
 func (d DvtVMUKernelCoreMemoryScanner) VmPageSize() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("vmPageSize"))
 	return rv
@@ -1259,194 +1281,142 @@ func (d DvtVMUKernelCoreMemoryScanner) ZoneCount() uint32 {
 // _callRemoteMallocEnumeratorsBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner._callRemoteMallocEnumeratorsBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) _callRemoteMallocEnumeratorsBlockSync(ctx context.Context, enumerators uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._callRemoteMallocEnumeratorsBlock(enumerators, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorderSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner._removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorder].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) _removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorderSync(ctx context.Context, nodes *uint32, count uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._removeFalsePositiveLeakedVMregionsFromNodesNodeCountRecorder(nodes, count, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _withMemoryReaderBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner._withMemoryReaderBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) _withMemoryReaderBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._withMemoryReaderBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _withOrderedNodeMapperSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner._withOrderedNodeMapper].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) _withOrderedNodeMapperSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._withOrderedNodeMapper(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateMarkedObjectsWithBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.EnumerateMarkedObjectsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateMarkedObjectsWithBlockSync(ctx context.Context, objects unsafe.Pointer) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateMarkedObjectsWithBlock(objects, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateNodesWithBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.EnumerateNodesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateNodesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateNodesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateObjectsWithBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.EnumerateObjectsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateObjectsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateObjectsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateReferencesWithBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.EnumerateReferencesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateReferencesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateReferencesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateRegionsWithBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.EnumerateRegionsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) EnumerateRegionsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateRegionsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ScanNodesWithReferenceRecorderSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.ScanNodesWithReferenceRecorder].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) ScanNodesWithReferenceRecorderSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.ScanNodesWithReferenceRecorder(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetNodeScanningLoggerSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.SetNodeScanningLogger].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) SetNodeScanningLoggerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetNodeScanningLogger(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetReferenceScanningLoggerSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.SetReferenceScanningLogger].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) SetReferenceScanningLoggerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetReferenceScanningLogger(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WithContentForNodeBlockSync is a synchronous wrapper around [DvtVMUKernelCoreMemoryScanner.WithContentForNodeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUKernelCoreMemoryScanner) WithContentForNodeBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.WithContentForNodeBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

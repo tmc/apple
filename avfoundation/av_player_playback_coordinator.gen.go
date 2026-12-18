@@ -161,8 +161,12 @@ func NewAVPlayerPlaybackCoordinator() AVPlayerPlaybackCoordinator {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerPlaybackCoordinator instead.
-var NewPlayerPlaybackCoordinator = NewAVPlayerPlaybackCoordinator
+// Deprecated: Use [NewAVPlayerPlaybackCoordinator] instead.
+//
+//go:fix inline
+func NewPlayerPlaybackCoordinator() AVPlayerPlaybackCoordinator {
+	return NewAVPlayerPlaybackCoordinator()
+}
 
 // Connects the playback coordinator to the coordination medium
 //
@@ -193,7 +197,6 @@ func (p AVPlayerPlaybackCoordinator) CoordinateUsingCoordinationMediumError(coor
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("coordinateUsingCoordinationMedium:error:"), coordinationMedium, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -102,6 +102,8 @@ func (sc SKShapeNodeClass) Alloc() SKShapeNode {
 //   - [SKShapeNode.SetStrokeShader]
 //   - [SKShapeNode.FillShader]: A custom shader used to determine the color of the filled portion of the shape node.
 //   - [SKShapeNode.SetFillShader]
+//   - [SKShapeNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
+//   - [SKShapeNode.ValueForAttributeNamed]: The value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShapeNode
 type SKShapeNode struct {
@@ -166,6 +168,8 @@ func SKShapeNodeFromID(id objc.ID) SKShapeNode {
 //   - [ISKShapeNode.SetStrokeShader]
 //   - [ISKShapeNode.FillShader]: A custom shader used to determine the color of the filled portion of the shape node.
 //   - [ISKShapeNode.SetFillShader]
+//   - [ISKShapeNode.SetValueForAttributeNamed]: Sets an attribute value for an attached shader.
+//   - [ISKShapeNode.ValueForAttributeNamed]: The value of a shader attribute.
 //
 // See: https://developer.apple.com/documentation/SpriteKit/SKShapeNode
 type ISKShapeNode interface {
@@ -232,6 +236,10 @@ type ISKShapeNode interface {
 	// A custom shader used to determine the color of the filled portion of the shape node.
 	FillShader() ISKShader
 	SetFillShader(value ISKShader)
+	// Sets an attribute value for an attached shader.
+	SetValueForAttributeNamed(value ISKAttributeValue, key string)
+	// The value of a shader attribute.
+	ValueForAttributeNamed(key string) ISKAttributeValue
 }
 
 // Init initializes the instance.
@@ -253,8 +261,12 @@ func NewSKShapeNode() SKShapeNode {
 	return rv
 }
 
-// Deprecated: use NewSKShapeNode instead.
-var NewShapeNode = NewSKShapeNode
+// Deprecated: Use [NewSKShapeNode] instead.
+//
+//go:fix inline
+func NewShapeNode() SKShapeNode {
+	return NewSKShapeNode()
+}
 
 // Creates a shape node with a circular path centered on the node’s origin.
 //
@@ -270,8 +282,12 @@ func NewSKShapeNodeWithCircleOfRadius(radius float64) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithCircleOfRadius instead.
-var NewShapeNodeWithCircleOfRadius = NewSKShapeNodeWithCircleOfRadius
+// Deprecated: Use [NewSKShapeNodeWithCircleOfRadius] instead.
+//
+//go:fix inline
+func NewShapeNodeWithCircleOfRadius(radius float64) SKShapeNode {
+	return NewSKShapeNodeWithCircleOfRadius(radius)
+}
 
 // Called when a node is initialized from an .sks file.
 //
@@ -282,8 +298,12 @@ func NewSKShapeNodeWithCoder(aDecoder foundation.INSCoder) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithCoder instead.
-var NewShapeNodeWithCoder = NewSKShapeNodeWithCoder
+// Deprecated: Use [NewSKShapeNodeWithCoder] instead.
+//
+//go:fix inline
+func NewShapeNodeWithCoder(aDecoder foundation.INSCoder) SKShapeNode {
+	return NewSKShapeNodeWithCoder(aDecoder)
+}
 
 // Creates a shape node with an elliptical path that fills the specified
 // rectangle.
@@ -300,8 +320,12 @@ func NewSKShapeNodeWithEllipseInRect(rect corefoundation.CGRect) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithEllipseInRect instead.
-var NewShapeNodeWithEllipseInRect = NewSKShapeNodeWithEllipseInRect
+// Deprecated: Use [NewSKShapeNodeWithEllipseInRect] instead.
+//
+//go:fix inline
+func NewShapeNodeWithEllipseInRect(rect corefoundation.CGRect) SKShapeNode {
+	return NewSKShapeNodeWithEllipseInRect(rect)
+}
 
 // Creates a shape node with an elliptical path centered on the node’s
 // origin.
@@ -318,8 +342,12 @@ func NewSKShapeNodeWithEllipseOfSize(size corefoundation.CGSize) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithEllipseOfSize instead.
-var NewShapeNodeWithEllipseOfSize = NewSKShapeNodeWithEllipseOfSize
+// Deprecated: Use [NewSKShapeNodeWithEllipseOfSize] instead.
+//
+//go:fix inline
+func NewShapeNodeWithEllipseOfSize(size corefoundation.CGSize) SKShapeNode {
+	return NewSKShapeNodeWithEllipseOfSize(size)
+}
 
 // Creates a new node by loading an archive file from the game’s main
 // bundle.
@@ -344,15 +372,18 @@ func NewSKShapeNodeWithFileNamed(filename string) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithFileNamed instead.
-var NewShapeNodeWithFileNamed = NewSKShapeNodeWithFileNamed
+// Deprecated: Use [NewSKShapeNodeWithFileNamed] instead.
+//
+//go:fix inline
+func NewShapeNodeWithFileNamed(filename string) SKShapeNode {
+	return NewSKShapeNodeWithFileNamed(filename)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKNode/init(fileNamed:securelyWithClasses:)
 func NewSKShapeNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKShapeNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getSKShapeNodeClass().class), objc.Sel("nodeWithFileNamed:securelyWithClasses:andError:"), objc.String(filename), classes, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SKShapeNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -361,8 +392,12 @@ func NewSKShapeNodeWithFileNamedSecurelyWithClassesAndError(filename string, cla
 	return SKShapeNodeFromID(rv), nil
 }
 
-// Deprecated: use NewSKShapeNodeWithFileNamedSecurelyWithClassesAndError instead.
-var NewShapeNodeWithFileNamedSecurelyWithClassesAndError = NewSKShapeNodeWithFileNamedSecurelyWithClassesAndError
+// Deprecated: Use [NewSKShapeNodeWithFileNamedSecurelyWithClassesAndError] instead.
+//
+//go:fix inline
+func NewShapeNodeWithFileNamedSecurelyWithClassesAndError(filename string, classes foundation.INSSet) (SKShapeNode, error) {
+	return NewSKShapeNodeWithFileNamedSecurelyWithClassesAndError(filename, classes)
+}
 
 // Creates a shape node from a Core Graphics path.
 //
@@ -378,8 +413,12 @@ func NewSKShapeNodeWithPath(path coregraphics.CGPathRef) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithPath instead.
-var NewShapeNodeWithPath = NewSKShapeNodeWithPath
+// Deprecated: Use [NewSKShapeNodeWithPath] instead.
+//
+//go:fix inline
+func NewShapeNodeWithPath(path coregraphics.CGPathRef) SKShapeNode {
+	return NewSKShapeNodeWithPath(path)
+}
 
 // Creates a shape node from a Core Graphics path, centered around its
 // position.
@@ -400,8 +439,12 @@ func NewSKShapeNodeWithPathCentered(path coregraphics.CGPathRef, centered bool) 
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithPathCentered instead.
-var NewShapeNodeWithPathCentered = NewSKShapeNodeWithPathCentered
+// Deprecated: Use [NewSKShapeNodeWithPathCentered] instead.
+//
+//go:fix inline
+func NewShapeNodeWithPathCentered(path coregraphics.CGPathRef, centered bool) SKShapeNode {
+	return NewSKShapeNodeWithPathCentered(path, centered)
+}
 
 // Creates a shape node from a series of points.
 //
@@ -422,8 +465,12 @@ func NewSKShapeNodeWithPointsCount(points []corefoundation.CGPoint, numPoints ui
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithPointsCount instead.
-var NewShapeNodeWithPointsCount = NewSKShapeNodeWithPointsCount
+// Deprecated: Use [NewSKShapeNodeWithPointsCount] instead.
+//
+//go:fix inline
+func NewShapeNodeWithPointsCount(points []corefoundation.CGPoint, numPoints uintptr) SKShapeNode {
+	return NewSKShapeNodeWithPointsCount(points, numPoints)
+}
 
 // Creates a shape node with a rectangular path.
 //
@@ -439,8 +486,12 @@ func NewSKShapeNodeWithRect(rect corefoundation.CGRect) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithRect instead.
-var NewShapeNodeWithRect = NewSKShapeNodeWithRect
+// Deprecated: Use [NewSKShapeNodeWithRect] instead.
+//
+//go:fix inline
+func NewShapeNodeWithRect(rect corefoundation.CGRect) SKShapeNode {
+	return NewSKShapeNodeWithRect(rect)
+}
 
 // Creates a shape with a rectangular path that has rounded corners.
 //
@@ -460,8 +511,12 @@ func NewSKShapeNodeWithRectCornerRadius(rect corefoundation.CGRect, cornerRadius
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithRectCornerRadius instead.
-var NewShapeNodeWithRectCornerRadius = NewSKShapeNodeWithRectCornerRadius
+// Deprecated: Use [NewSKShapeNodeWithRectCornerRadius] instead.
+//
+//go:fix inline
+func NewShapeNodeWithRectCornerRadius(rect corefoundation.CGRect, cornerRadius float64) SKShapeNode {
+	return NewSKShapeNodeWithRectCornerRadius(rect, cornerRadius)
+}
 
 // Creates a shape node with a rectangular path centered on the node’s
 // origin.
@@ -478,8 +533,12 @@ func NewSKShapeNodeWithRectOfSize(size corefoundation.CGSize) SKShapeNode {
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithRectOfSize instead.
-var NewShapeNodeWithRectOfSize = NewSKShapeNodeWithRectOfSize
+// Deprecated: Use [NewSKShapeNodeWithRectOfSize] instead.
+//
+//go:fix inline
+func NewShapeNodeWithRectOfSize(size corefoundation.CGSize) SKShapeNode {
+	return NewSKShapeNodeWithRectOfSize(size)
+}
 
 // Creates a shape with a rectangular path that has rounded corners centered
 // on the node’s position.
@@ -500,8 +559,12 @@ func NewSKShapeNodeWithRectOfSizeCornerRadius(size corefoundation.CGSize, corner
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithRectOfSizeCornerRadius instead.
-var NewShapeNodeWithRectOfSizeCornerRadius = NewSKShapeNodeWithRectOfSizeCornerRadius
+// Deprecated: Use [NewSKShapeNodeWithRectOfSizeCornerRadius] instead.
+//
+//go:fix inline
+func NewShapeNodeWithRectOfSizeCornerRadius(size corefoundation.CGSize, cornerRadius float64) SKShapeNode {
+	return NewSKShapeNodeWithRectOfSizeCornerRadius(size, cornerRadius)
+}
 
 // Creates a shape node from a series of spline points.
 //
@@ -522,8 +585,39 @@ func NewSKShapeNodeWithSplinePointsCount(points []corefoundation.CGPoint, numPoi
 	return SKShapeNodeFromID(rv)
 }
 
-// Deprecated: use NewSKShapeNodeWithSplinePointsCount instead.
-var NewShapeNodeWithSplinePointsCount = NewSKShapeNodeWithSplinePointsCount
+// Deprecated: Use [NewSKShapeNodeWithSplinePointsCount] instead.
+//
+//go:fix inline
+func NewShapeNodeWithSplinePointsCount(points []corefoundation.CGPoint, numPoints uintptr) SKShapeNode {
+	return NewSKShapeNodeWithSplinePointsCount(points, numPoints)
+}
+
+// Sets an attribute value for an attached shader.
+//
+// value: An attribute value object containing the scalar or vector value to set in
+// the attached shader.
+//
+// key: The attribute name.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKShapeNode/setValue(_:forAttribute:)
+func (s SKShapeNode) SetValueForAttributeNamed(value ISKAttributeValue, key string) {
+	objc.Send[struct{}](s.ID, objc.Sel("setValue:forAttributeNamed:"), value, objc.String(key))
+}
+
+// The value of a shader attribute.
+//
+// key: The attribute name.
+//
+// # Return Value
+//
+// An attribute value object containing the scalar or vector value or `nil` if
+// no such attribute exists.
+//
+// See: https://developer.apple.com/documentation/SpriteKit/SKShapeNode/value(forAttributeNamed:)
+func (s SKShapeNode) ValueForAttributeNamed(key string) ISKAttributeValue {
+	rv := objc.Send[objc.ID](s.ID, objc.Sel("valueForAttributeNamed:"), objc.String(key))
+	return SKAttributeValueFromID(rv)
+}
 
 // The path that defines the shape.
 //

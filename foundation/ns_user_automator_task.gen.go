@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -126,8 +127,12 @@ func NewNSUserAutomatorTask() NSUserAutomatorTask {
 	return rv
 }
 
-// Deprecated: use NewNSUserAutomatorTask instead.
-var NewUserAutomatorTask = NewNSUserAutomatorTask
+// Deprecated: Use [NewNSUserAutomatorTask] instead.
+//
+//go:fix inline
+func NewUserAutomatorTask() NSUserAutomatorTask {
+	return NewNSUserAutomatorTask()
+}
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -152,7 +157,6 @@ func NewNSUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error)
 	instance := getNSUserAutomatorTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSUserAutomatorTask{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -161,8 +165,12 @@ func NewNSUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error)
 	return NSUserAutomatorTaskFromID(rv), nil
 }
 
-// Deprecated: use NewNSUserAutomatorTaskWithURLError instead.
-var NewUserAutomatorTaskWithURLError = NewNSUserAutomatorTaskWithURLError
+// Deprecated: Use [NewNSUserAutomatorTaskWithURLError] instead.
+//
+//go:fix inline
+func NewUserAutomatorTaskWithURLError(url INSURL) (NSUserAutomatorTask, error) {
+	return NewNSUserAutomatorTaskWithURLError(url)
+}
 
 // Execute the Automator workflow by providing it as securely coded input.
 //
@@ -207,14 +215,22 @@ func (u NSUserAutomatorTask) ExecuteWithInput(ctx context.Context, input NSSecur
 		val objectivec.IObject
 		err error
 	}
-	done := make(chan result, 1)
-	u.ExecuteWithInputCompletionHandler(input, func(val objectivec.IObject, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	u.ExecuteWithInputCompletionHandler(input, func(val objectivec.IObject, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
@@ -49,6 +50,8 @@ func (mc MTLCaptureDescriptorInternalClass) Alloc() MTLCaptureDescriptorInternal
 //   - [MTLCaptureDescriptorInternal.SetApiTriggeredCapture]
 //   - [MTLCaptureDescriptorInternal.CaptureMode]
 //   - [MTLCaptureDescriptorInternal.SetCaptureMode]
+//   - [MTLCaptureDescriptorInternal.CountMetalFXHistory]
+//   - [MTLCaptureDescriptorInternal.SetCountMetalFXHistory]
 //   - [MTLCaptureDescriptorInternal.IgnoreUnusedResources]
 //   - [MTLCaptureDescriptorInternal.SetIgnoreUnusedResources]
 //   - [MTLCaptureDescriptorInternal.IncludeBacktrace]
@@ -84,6 +87,8 @@ var _ IMTLCaptureDescriptorInternal = MTLCaptureDescriptorInternal{}
 //   - [IMTLCaptureDescriptorInternal.SetApiTriggeredCapture]
 //   - [IMTLCaptureDescriptorInternal.CaptureMode]
 //   - [IMTLCaptureDescriptorInternal.SetCaptureMode]
+//   - [IMTLCaptureDescriptorInternal.CountMetalFXHistory]
+//   - [IMTLCaptureDescriptorInternal.SetCountMetalFXHistory]
 //   - [IMTLCaptureDescriptorInternal.IgnoreUnusedResources]
 //   - [IMTLCaptureDescriptorInternal.SetIgnoreUnusedResources]
 //   - [IMTLCaptureDescriptorInternal.IncludeBacktrace]
@@ -108,6 +113,8 @@ type IMTLCaptureDescriptorInternal interface {
 	SetApiTriggeredCapture(value bool)
 	CaptureMode() uint64
 	SetCaptureMode(value uint64)
+	CountMetalFXHistory() uint64
+	SetCountMetalFXHistory(value uint64)
 	IgnoreUnusedResources() bool
 	SetIgnoreUnusedResources(value bool)
 	IncludeBacktrace() bool
@@ -145,7 +152,8 @@ func NewMTLCaptureDescriptorInternal() MTLCaptureDescriptorInternal {
 }
 
 func (m MTLCaptureDescriptorInternal) SetCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCompletionHandler:"), _block0)
 }
 
@@ -162,6 +170,13 @@ func (m MTLCaptureDescriptorInternal) CaptureMode() uint64 {
 }
 func (m MTLCaptureDescriptorInternal) SetCaptureMode(value uint64) {
 	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCaptureMode:"), value)
+}
+func (m MTLCaptureDescriptorInternal) CountMetalFXHistory() uint64 {
+	rv := objc.SendIfResponds[uint64](m.ID, objc.Sel("countMetalFXHistory"))
+	return rv
+}
+func (m MTLCaptureDescriptorInternal) SetCountMetalFXHistory(value uint64) {
+	objc.SendIfResponds[struct{}](m.ID, objc.Sel("setCountMetalFXHistory:"), value)
 }
 func (m MTLCaptureDescriptorInternal) IgnoreUnusedResources() bool {
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("ignoreUnusedResources"))
@@ -216,14 +231,19 @@ func (m MTLCaptureDescriptorInternal) SetTriggerHitsToStart(value uint64) {
 // Set is a synchronous wrapper around [MTLCaptureDescriptorInternal.SetCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m MTLCaptureDescriptorInternal) Set(ctx context.Context) error {
-	done := make(chan error, 1)
-	m.SetCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	m.SetCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

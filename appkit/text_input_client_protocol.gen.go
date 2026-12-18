@@ -43,7 +43,7 @@ type NSTextInputClient interface {
 	// Returns an array of attribute names recognized by the receiver.
 	//
 	// See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
-	ValidAttributesForMarkedText() foundation.INSArray
+	ValidAttributesForMarkedText() []string
 
 	// Returns an attributed string derived from the given range in the receiver’s text storage.
 	//
@@ -209,9 +209,9 @@ func (o NSTextInputClientObject) UnmarkText() {
 // string constants representing standard attributes.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSTextInputClient/validAttributesForMarkedText()
-func (o NSTextInputClientObject) ValidAttributesForMarkedText() foundation.INSArray {
-	rv := objc.Send[objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
-	return foundation.NSArrayFromID(rv)
+func (o NSTextInputClientObject) ValidAttributesForMarkedText() []string {
+	rv := objc.Send[[]objc.ID](o.ID, objc.Sel("validAttributesForMarkedText"))
+	return objc.ConvertSliceToStrings(rv)
 }
 
 // Returns an attributed string derived from the given range in the

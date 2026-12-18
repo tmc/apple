@@ -103,8 +103,12 @@ func NewAVAssetTrackSegment() AVAssetTrackSegment {
 	return rv
 }
 
-// Deprecated: use NewAVAssetTrackSegment instead.
-var NewAssetTrackSegment = NewAVAssetTrackSegment
+// Deprecated: Use [NewAVAssetTrackSegment] instead.
+//
+//go:fix inline
+func NewAssetTrackSegment() AVAssetTrackSegment {
+	return NewAVAssetTrackSegment()
+}
 
 // The time range of the track that this segment presents.
 //

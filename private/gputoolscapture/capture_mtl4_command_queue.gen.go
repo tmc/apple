@@ -3,10 +3,12 @@
 package gputoolscapture
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -53,20 +55,29 @@ func (cc CaptureMTL4CommandQueueClass) Alloc() CaptureMTL4CommandQueue {
 //   - [CaptureMTL4CommandQueue._postCommitCount]
 //   - [CaptureMTL4CommandQueue._signalCompletionHandlersCount]
 //   - [CaptureMTL4CommandQueue._triggerCommitCountAtIndex]
+//   - [CaptureMTL4CommandQueue.AddInternalResidencySet]
+//   - [CaptureMTL4CommandQueue.AddInternalResidencySetsCount]
 //   - [CaptureMTL4CommandQueue.AddResidencySet]
 //   - [CaptureMTL4CommandQueue.AddResidencySetsCount]
 //   - [CaptureMTL4CommandQueue.GetBaseObject]
 //   - [CaptureMTL4CommandQueue.CommitCount]
 //   - [CaptureMTL4CommandQueue.CommitCountOptions]
+//   - [CaptureMTL4CommandQueue.CommitBlock]
 //   - [CaptureMTL4CommandQueue.CopyBufferMappingsFromBufferToBufferOperationsCount]
 //   - [CaptureMTL4CommandQueue.CopyTextureMappingsFromTextureToTextureOperationsCount]
 //   - [CaptureMTL4CommandQueue.Device]
+//   - [CaptureMTL4CommandQueue.GetBackgroundGPUPriority]
+//   - [CaptureMTL4CommandQueue.GetGPUPriority]
 //   - [CaptureMTL4CommandQueue.Label]
 //   - [CaptureMTL4CommandQueue.LastCommittedCommandBuffer]
 //   - [CaptureMTL4CommandQueue.LastCommittedCommandBufferGeneration]
 //   - [CaptureMTL4CommandQueue.OriginalObject]
+//   - [CaptureMTL4CommandQueue.RemoveInternalResidencySet]
+//   - [CaptureMTL4CommandQueue.RemoveInternalResidencySetsCount]
 //   - [CaptureMTL4CommandQueue.RemoveResidencySet]
 //   - [CaptureMTL4CommandQueue.RemoveResidencySetsCount]
+//   - [CaptureMTL4CommandQueue.SetBackgroundGPUPriority]
+//   - [CaptureMTL4CommandQueue.SetGPUPriority]
 //   - [CaptureMTL4CommandQueue.SignalDrawable]
 //   - [CaptureMTL4CommandQueue.SignalEventValue]
 //   - [CaptureMTL4CommandQueue.StreamReference]
@@ -77,6 +88,7 @@ func (cc CaptureMTL4CommandQueueClass) Alloc() CaptureMTL4CommandQueue {
 //   - [CaptureMTL4CommandQueue.UpdateTextureMappingsHeapOperationsCount]
 //   - [CaptureMTL4CommandQueue.WaitForDrawable]
 //   - [CaptureMTL4CommandQueue.WaitForEventValue]
+//   - [CaptureMTL4CommandQueue.WaitForEventValueTimeout]
 //   - [CaptureMTL4CommandQueue.InitWithBaseObjectCaptureDevice]
 //   - [CaptureMTL4CommandQueue.DebugDescription]
 //   - [CaptureMTL4CommandQueue.Description]
@@ -105,20 +117,29 @@ var _ ICaptureMTL4CommandQueue = CaptureMTL4CommandQueue{}
 //   - [ICaptureMTL4CommandQueue._postCommitCount]
 //   - [ICaptureMTL4CommandQueue._signalCompletionHandlersCount]
 //   - [ICaptureMTL4CommandQueue._triggerCommitCountAtIndex]
+//   - [ICaptureMTL4CommandQueue.AddInternalResidencySet]
+//   - [ICaptureMTL4CommandQueue.AddInternalResidencySetsCount]
 //   - [ICaptureMTL4CommandQueue.AddResidencySet]
 //   - [ICaptureMTL4CommandQueue.AddResidencySetsCount]
 //   - [ICaptureMTL4CommandQueue.GetBaseObject]
 //   - [ICaptureMTL4CommandQueue.CommitCount]
 //   - [ICaptureMTL4CommandQueue.CommitCountOptions]
+//   - [ICaptureMTL4CommandQueue.CommitBlock]
 //   - [ICaptureMTL4CommandQueue.CopyBufferMappingsFromBufferToBufferOperationsCount]
 //   - [ICaptureMTL4CommandQueue.CopyTextureMappingsFromTextureToTextureOperationsCount]
 //   - [ICaptureMTL4CommandQueue.Device]
+//   - [ICaptureMTL4CommandQueue.GetBackgroundGPUPriority]
+//   - [ICaptureMTL4CommandQueue.GetGPUPriority]
 //   - [ICaptureMTL4CommandQueue.Label]
 //   - [ICaptureMTL4CommandQueue.LastCommittedCommandBuffer]
 //   - [ICaptureMTL4CommandQueue.LastCommittedCommandBufferGeneration]
 //   - [ICaptureMTL4CommandQueue.OriginalObject]
+//   - [ICaptureMTL4CommandQueue.RemoveInternalResidencySet]
+//   - [ICaptureMTL4CommandQueue.RemoveInternalResidencySetsCount]
 //   - [ICaptureMTL4CommandQueue.RemoveResidencySet]
 //   - [ICaptureMTL4CommandQueue.RemoveResidencySetsCount]
+//   - [ICaptureMTL4CommandQueue.SetBackgroundGPUPriority]
+//   - [ICaptureMTL4CommandQueue.SetGPUPriority]
 //   - [ICaptureMTL4CommandQueue.SignalDrawable]
 //   - [ICaptureMTL4CommandQueue.SignalEventValue]
 //   - [ICaptureMTL4CommandQueue.StreamReference]
@@ -129,6 +150,7 @@ var _ ICaptureMTL4CommandQueue = CaptureMTL4CommandQueue{}
 //   - [ICaptureMTL4CommandQueue.UpdateTextureMappingsHeapOperationsCount]
 //   - [ICaptureMTL4CommandQueue.WaitForDrawable]
 //   - [ICaptureMTL4CommandQueue.WaitForEventValue]
+//   - [ICaptureMTL4CommandQueue.WaitForEventValueTimeout]
 //   - [ICaptureMTL4CommandQueue.InitWithBaseObjectCaptureDevice]
 //   - [ICaptureMTL4CommandQueue.DebugDescription]
 //   - [ICaptureMTL4CommandQueue.Description]
@@ -146,20 +168,29 @@ type ICaptureMTL4CommandQueue interface {
 	_postCommitCount(commit []objectivec.IObject, count uint64)
 	_signalCompletionHandlersCount(handlers []objectivec.IObject, count uint64)
 	_triggerCommitCountAtIndex(commit []objectivec.IObject, count uint64, index uint64)
+	AddInternalResidencySet(set objectivec.IObject)
+	AddInternalResidencySetsCount(sets []objectivec.IObject, count uint64)
 	AddResidencySet(set objectivec.IObject)
 	AddResidencySetsCount(sets []objectivec.IObject, count uint64)
 	GetBaseObject() unsafe.Pointer
 	CommitCount(commit []objectivec.IObject, count uint64)
 	CommitCountOptions(commit []objectivec.IObject, count uint64, options objectivec.IObject)
+	CommitBlock(block VoidHandler)
 	CopyBufferMappingsFromBufferToBufferOperationsCount(buffer objectivec.IObject, buffer2 objectivec.IObject, operations unsafe.Pointer, count uint64)
 	CopyTextureMappingsFromTextureToTextureOperationsCount(texture objectivec.IObject, texture2 objectivec.IObject, operations unsafe.Pointer, count uint64)
 	Device() unsafe.Pointer
+	GetBackgroundGPUPriority() uint64
+	GetGPUPriority() uint64
 	Label() string
 	LastCommittedCommandBuffer() objectivec.IObject
 	LastCommittedCommandBufferGeneration() uint64
 	OriginalObject() objectivec.IObject
+	RemoveInternalResidencySet(set objectivec.IObject)
+	RemoveInternalResidencySetsCount(sets []objectivec.IObject, count uint64)
 	RemoveResidencySet(set objectivec.IObject)
 	RemoveResidencySetsCount(sets []objectivec.IObject, count uint64)
+	SetBackgroundGPUPriority(gPUPriority uint64) bool
+	SetGPUPriority(gPUPriority uint64) bool
 	SignalDrawable(drawable objectivec.IObject)
 	SignalEventValue(event objectivec.IObject, value uint64)
 	StreamReference() uint64
@@ -170,6 +201,7 @@ type ICaptureMTL4CommandQueue interface {
 	UpdateTextureMappingsHeapOperationsCount(mappings objectivec.IObject, heap objectivec.IObject, operations unsafe.Pointer, count uint64)
 	WaitForDrawable(drawable objectivec.IObject)
 	WaitForEventValue(event objectivec.IObject, value uint64)
+	WaitForEventValueTimeout(event objectivec.IObject, value uint64, timeout uint16)
 	InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4CommandQueue
 	DebugDescription() string
 	Description() string
@@ -332,6 +364,12 @@ func (c CaptureMTL4CommandQueue) TriggerCommitCountAtIndex(commit []objectivec.I
 func (c CaptureMTL4CommandQueue) CanTriggerCommitCountAtIndex() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_triggerCommit:count:atIndex:"))
 }
+func (c CaptureMTL4CommandQueue) AddInternalResidencySet(set objectivec.IObject) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addInternalResidencySet:"), set)
+}
+func (c CaptureMTL4CommandQueue) AddInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addInternalResidencySets:count:"), objc.CArray(sets), count)
+}
 func (c CaptureMTL4CommandQueue) AddResidencySet(set objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addResidencySet:"), set)
 }
@@ -344,11 +382,24 @@ func (c CaptureMTL4CommandQueue) CommitCount(commit []objectivec.IObject, count 
 func (c CaptureMTL4CommandQueue) CommitCountOptions(commit []objectivec.IObject, count uint64, options objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commit:count:options:"), objc.CArray(commit), count, options)
 }
+func (c CaptureMTL4CommandQueue) CommitBlock(block VoidHandler) {
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("commitBlock:"), _block0)
+}
 func (c CaptureMTL4CommandQueue) CopyBufferMappingsFromBufferToBufferOperationsCount(buffer objectivec.IObject, buffer2 objectivec.IObject, operations unsafe.Pointer, count uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyBufferMappingsFromBuffer:toBuffer:operations:count:"), buffer, buffer2, objc.CArray(operations), count)
 }
 func (c CaptureMTL4CommandQueue) CopyTextureMappingsFromTextureToTextureOperationsCount(texture objectivec.IObject, texture2 objectivec.IObject, operations unsafe.Pointer, count uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("copyTextureMappingsFromTexture:toTexture:operations:count:"), texture, texture2, objc.CArray(operations), count)
+}
+func (c CaptureMTL4CommandQueue) GetBackgroundGPUPriority() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("getBackgroundGPUPriority"))
+	return rv
+}
+func (c CaptureMTL4CommandQueue) GetGPUPriority() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("getGPUPriority"))
+	return rv
 }
 func (c CaptureMTL4CommandQueue) LastCommittedCommandBuffer() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("lastCommittedCommandBuffer"))
@@ -362,11 +413,25 @@ func (c CaptureMTL4CommandQueue) OriginalObject() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("originalObject"))
 	return objectivec.Object{ID: rv}
 }
+func (c CaptureMTL4CommandQueue) RemoveInternalResidencySet(set objectivec.IObject) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeInternalResidencySet:"), set)
+}
+func (c CaptureMTL4CommandQueue) RemoveInternalResidencySetsCount(sets []objectivec.IObject, count uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeInternalResidencySets:count:"), objc.CArray(sets), count)
+}
 func (c CaptureMTL4CommandQueue) RemoveResidencySet(set objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResidencySet:"), set)
 }
 func (c CaptureMTL4CommandQueue) RemoveResidencySetsCount(sets []objectivec.IObject, count uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("removeResidencySets:count:"), objc.CArray(sets), count)
+}
+func (c CaptureMTL4CommandQueue) SetBackgroundGPUPriority(gPUPriority uint64) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setBackgroundGPUPriority:"), gPUPriority)
+	return rv
+}
+func (c CaptureMTL4CommandQueue) SetGPUPriority(gPUPriority uint64) bool {
+	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setGPUPriority:"), gPUPriority)
+	return rv
 }
 func (c CaptureMTL4CommandQueue) SignalDrawable(drawable objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("signalDrawable:"), drawable)
@@ -388,6 +453,9 @@ func (c CaptureMTL4CommandQueue) WaitForDrawable(drawable objectivec.IObject) {
 }
 func (c CaptureMTL4CommandQueue) WaitForEventValue(event objectivec.IObject, value uint64) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForEvent:value:"), event, value)
+}
+func (c CaptureMTL4CommandQueue) WaitForEventValueTimeout(event objectivec.IObject, value uint64, timeout uint16) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("waitForEvent:value:timeout:"), event, value, timeout)
 }
 func (c CaptureMTL4CommandQueue) InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4CommandQueue {
 	rv := objc.SendIfResponds[CaptureMTL4CommandQueue](c.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
@@ -433,4 +501,15 @@ func (c CaptureMTL4CommandQueue) TraceContext() *GTTraceContext {
 func (c CaptureMTL4CommandQueue) TraceStream() *GTTraceStream {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("traceStream"))
 	return (*GTTraceStream)(rv)
+}
+
+// CommitBlockSync is a synchronous wrapper around [CaptureMTL4CommandQueue.CommitBlock].
+// It blocks until the completion handler fires or the context is cancelled.
+func (c CaptureMTL4CommandQueue) CommitBlockSync(ctx context.Context) error {
+	done := objcresult.New(func(*struct{}) {})
+	c.CommitBlock(func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

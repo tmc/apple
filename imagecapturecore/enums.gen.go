@@ -177,8 +177,6 @@ func (e ICMediaPresentation) String() string {
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICReturnCodeOffset
 type ICReturnCodeOffset int
 
-const ()
-
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICReturnConnectionError/Code
 type ICReturnConnectionErrorCode int
 

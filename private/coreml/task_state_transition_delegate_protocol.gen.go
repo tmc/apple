@@ -89,7 +89,11 @@ func (o MLTaskStateTransitionDelegateObject) OnSuspensionWithTaskContext(context
 type MLTaskStateTransitionDelegateConfig struct {
 
 	// Other Methods
-	OnCancellation func()
+	OnCancellation              func()
+	OnCompletionWithTaskContext func(context objectivec.IObject)
+	OnFailureWithTaskContext    func(context objectivec.IObject)
+	OnResumptionWithTaskContext func(context objectivec.IObject)
+	OnSuspensionWithTaskContext func(context objectivec.IObject)
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -108,6 +112,10 @@ type MLTaskStateTransitionDelegateConfig struct {
 func NewMLTaskStateTransitionDelegate(config MLTaskStateTransitionDelegateConfig) MLTaskStateTransitionDelegateObject {
 	instance, err := delegateClassMLTaskStateTransitionDelegate.New(&config, []bool{
 		config.OnCancellation != nil,
+		config.OnCompletionWithTaskContext != nil,
+		config.OnFailureWithTaskContext != nil,
+		config.OnResumptionWithTaskContext != nil,
+		config.OnSuspensionWithTaskContext != nil,
 	})
 	if err != nil {
 		panic(fmt.Sprintf("NewMLTaskStateTransitionDelegate: %v", err))
@@ -139,6 +147,102 @@ var delegateClassMLTaskStateTransitionDelegate = objc.NewDelegateClass("MLTaskSt
 				}
 			}()
 			fn()
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "onCompletionWithTaskContext:",
+		Fn: func(self objc.ID, _cmd objc.SEL, contextID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MLTaskStateTransitionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OnCompletionWithTaskContext == nil {
+				return
+			}
+			fn := _delegateConfig.OnCompletionWithTaskContext
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MLTaskStateTransitionDelegate", "onCompletionWithTaskContext:")
+				}
+			}()
+			context := objectivec.ObjectFromID(contextID)
+			fn(context)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "onFailureWithTaskContext:",
+		Fn: func(self objc.ID, _cmd objc.SEL, contextID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MLTaskStateTransitionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OnFailureWithTaskContext == nil {
+				return
+			}
+			fn := _delegateConfig.OnFailureWithTaskContext
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MLTaskStateTransitionDelegate", "onFailureWithTaskContext:")
+				}
+			}()
+			context := objectivec.ObjectFromID(contextID)
+			fn(context)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "onResumptionWithTaskContext:",
+		Fn: func(self objc.ID, _cmd objc.SEL, contextID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MLTaskStateTransitionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OnResumptionWithTaskContext == nil {
+				return
+			}
+			fn := _delegateConfig.OnResumptionWithTaskContext
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MLTaskStateTransitionDelegate", "onResumptionWithTaskContext:")
+				}
+			}()
+			context := objectivec.ObjectFromID(contextID)
+			fn(context)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "onSuspensionWithTaskContext:",
+		Fn: func(self objc.ID, _cmd objc.SEL, contextID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MLTaskStateTransitionDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.OnSuspensionWithTaskContext == nil {
+				return
+			}
+			fn := _delegateConfig.OnSuspensionWithTaskContext
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MLTaskStateTransitionDelegate", "onSuspensionWithTaskContext:")
+				}
+			}()
+			context := objectivec.ObjectFromID(contextID)
+			fn(context)
 			_delegateDone = true
 		},
 	},

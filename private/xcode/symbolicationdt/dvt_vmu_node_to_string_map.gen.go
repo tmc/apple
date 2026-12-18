@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -122,6 +123,10 @@ func NewDvtVMUNodeToStringMap() DvtVMUNodeToStringMap {
 
 func NewDvtVMUNodeToStringMapWithCoder(coder objectivec.IObject) DvtVMUNodeToStringMap {
 	instance := getDvtVMUNodeToStringMapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUNodeToStringMap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUNodeToStringMapFromID(rv)
 }
@@ -152,7 +157,8 @@ func (d DvtVMUNodeToStringMap) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMUNodeToStringMap) EnumerateHexAddressesInStrings(strings VoidHandler) {
-	_block0, _ := NewVoidBlock(strings)
+	_block0, _cleanup0 := NewVoidBlock(strings)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateHexAddressesInStrings:"), _block0)
 }
 func (d DvtVMUNodeToStringMap) ResymbolicateObjectDescriptionStringsWithGraph(graph objectivec.IObject) {
@@ -182,14 +188,10 @@ func (_DvtVMUNodeToStringMapClass DvtVMUNodeToStringMapClass) SupportsSecureCodi
 // EnumerateHexAddressesInStringsSync is a synchronous wrapper around [DvtVMUNodeToStringMap.EnumerateHexAddressesInStrings].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUNodeToStringMap) EnumerateHexAddressesInStringsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateHexAddressesInStrings(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

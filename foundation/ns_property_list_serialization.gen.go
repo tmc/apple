@@ -131,7 +131,6 @@ func (_PropertyListSerializationClass PropertyListSerializationClass) DataWithPr
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_PropertyListSerializationClass.class), objc.Sel("dataWithPropertyList:format:options:error:"), plist, format, opt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSData{}, NSErrorFrom(errorPtr)
 	}
 	return NSDataFromID(rv), nil
@@ -165,7 +164,6 @@ func (_PropertyListSerializationClass PropertyListSerializationClass) WritePrope
 	var errorPtr objc.ID
 	rv := objc.Send[int](objc.ID(_PropertyListSerializationClass.class), objc.Sel("writePropertyList:toStream:format:options:error:"), plist, stream, format, opt, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -196,7 +194,6 @@ func (_PropertyListSerializationClass PropertyListSerializationClass) PropertyLi
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_PropertyListSerializationClass.class), objc.Sel("propertyListWithData:options:format:error:"), data, opt, unsafe.Pointer(format), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -227,7 +224,6 @@ func (_PropertyListSerializationClass PropertyListSerializationClass) PropertyLi
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_PropertyListSerializationClass.class), objc.Sel("propertyListWithStream:options:format:error:"), stream, opt, unsafe.Pointer(format), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

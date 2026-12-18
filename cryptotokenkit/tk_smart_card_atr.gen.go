@@ -195,7 +195,8 @@ func (t TKSmartCardATR) InitWithBytes(bytes foundation.NSData) TKSmartCardATR {
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKSmartCardATR/init(source:)
 func (t TKSmartCardATR) InitWithSource(source IntVoidHandler) TKSmartCardATR {
-	_block0, _ := NewIntVoidBlock(source)
+	_block0, _cleanup0 := NewIntVoidBlock(source)
+	defer _cleanup0()
 	rv := objc.Send[TKSmartCardATR](t.ID, objc.Sel("initWithSource:"), _block0)
 	return rv
 }

@@ -64,7 +64,6 @@ func (sc SignpostAnimationIntervalClass) Alloc() SignpostAnimationInterval {
 //   - [SignpostAnimationInterval.AllSystemwideClientDrawables]
 //   - [SignpostAnimationInterval.AllSystemwideCommits]
 //   - [SignpostAnimationInterval.AllTransactionLifetimes]
-//   - [SignpostAnimationInterval.AnimationType]
 //   - [SignpostAnimationInterval.CompositeIntervals]
 //   - [SignpostAnimationInterval.SetCompositeIntervals]
 //   - [SignpostAnimationInterval.ContributedFirstFrameGlitches]
@@ -79,7 +78,6 @@ func (sc SignpostAnimationIntervalClass) Alloc() SignpostAnimationInterval {
 //   - [SignpostAnimationInterval.FirstFrameGlitchTimeRatio]
 //   - [SignpostAnimationInterval.FirstFrameGlitchTimeRatioMsPerS]
 //   - [SignpostAnimationInterval.FirstFrameGlitches]
-//   - [SignpostAnimationInterval.FirstFrameGraceTimeMs]
 //   - [SignpostAnimationInterval.FirstFrameLifetimes]
 //   - [SignpostAnimationInterval.FrameCount]
 //   - [SignpostAnimationInterval.FrameRate]
@@ -147,7 +145,6 @@ var _ ISignpostAnimationInterval = SignpostAnimationInterval{}
 //   - [ISignpostAnimationInterval.AllSystemwideClientDrawables]
 //   - [ISignpostAnimationInterval.AllSystemwideCommits]
 //   - [ISignpostAnimationInterval.AllTransactionLifetimes]
-//   - [ISignpostAnimationInterval.AnimationType]
 //   - [ISignpostAnimationInterval.CompositeIntervals]
 //   - [ISignpostAnimationInterval.SetCompositeIntervals]
 //   - [ISignpostAnimationInterval.ContributedFirstFrameGlitches]
@@ -162,7 +159,6 @@ var _ ISignpostAnimationInterval = SignpostAnimationInterval{}
 //   - [ISignpostAnimationInterval.FirstFrameGlitchTimeRatio]
 //   - [ISignpostAnimationInterval.FirstFrameGlitchTimeRatioMsPerS]
 //   - [ISignpostAnimationInterval.FirstFrameGlitches]
-//   - [ISignpostAnimationInterval.FirstFrameGraceTimeMs]
 //   - [ISignpostAnimationInterval.FirstFrameLifetimes]
 //   - [ISignpostAnimationInterval.FrameCount]
 //   - [ISignpostAnimationInterval.FrameRate]
@@ -219,7 +215,6 @@ type ISignpostAnimationInterval interface {
 	AllSystemwideClientDrawables() foundation.INSArray
 	AllSystemwideCommits() foundation.INSArray
 	AllTransactionLifetimes() foundation.INSArray
-	AnimationType() uint64
 	CompositeIntervals() foundation.INSArray
 	SetCompositeIntervals(value foundation.INSArray)
 	ContributedFirstFrameGlitches() foundation.INSArray
@@ -234,7 +229,6 @@ type ISignpostAnimationInterval interface {
 	FirstFrameGlitchTimeRatio() float64
 	FirstFrameGlitchTimeRatioMsPerS() float64
 	FirstFrameGlitches() foundation.INSArray
-	FirstFrameGraceTimeMs() uint64
 	FirstFrameLifetimes() foundation.INSArray
 	FrameCount() uint64
 	FrameRate() float32
@@ -646,10 +640,6 @@ func (s SignpostAnimationInterval) AllTransactionLifetimes() foundation.INSArray
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("allTransactionLifetimes"))
 	return foundation.NSArrayFromID(objc.ID(rv))
 }
-func (s SignpostAnimationInterval) AnimationType() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("animationType"))
-	return rv
-}
 func (s SignpostAnimationInterval) CompositeIntervals() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("compositeIntervals"))
 	return foundation.NSArrayFromID(objc.ID(rv))
@@ -684,10 +674,6 @@ func (s SignpostAnimationInterval) FirstFrameGlitchTimeRatioMsPerS() float64 {
 func (s SignpostAnimationInterval) FirstFrameGlitches() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameGlitches"))
 	return foundation.NSArrayFromID(objc.ID(rv))
-}
-func (s SignpostAnimationInterval) FirstFrameGraceTimeMs() uint64 {
-	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("firstFrameGraceTimeMs"))
-	return rv
 }
 func (s SignpostAnimationInterval) FirstFrameLifetimes() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("firstFrameLifetimes"))

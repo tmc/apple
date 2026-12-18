@@ -127,8 +127,12 @@ func NewAVSynchronizedLayer() AVSynchronizedLayer {
 	return rv
 }
 
-// Deprecated: use NewAVSynchronizedLayer instead.
-var NewSynchronizedLayer = NewAVSynchronizedLayer
+// Deprecated: Use [NewAVSynchronizedLayer] instead.
+//
+//go:fix inline
+func NewSynchronizedLayer() AVSynchronizedLayer {
+	return NewAVSynchronizedLayer()
+}
 
 // Creates a new synchronized layer with timing synchronized with a given
 // player item.
@@ -145,8 +149,12 @@ func NewAVSynchronizedLayerWithPlayerItem(playerItem IAVPlayerItem) AVSynchroniz
 	return AVSynchronizedLayerFromID(rv)
 }
 
-// Deprecated: use NewAVSynchronizedLayerWithPlayerItem instead.
-var NewSynchronizedLayerWithPlayerItem = NewAVSynchronizedLayerWithPlayerItem
+// Deprecated: Use [NewAVSynchronizedLayerWithPlayerItem] instead.
+//
+//go:fix inline
+func NewSynchronizedLayerWithPlayerItem(playerItem IAVPlayerItem) AVSynchronizedLayer {
+	return NewAVSynchronizedLayerWithPlayerItem(playerItem)
+}
 
 // The player item to which the timing of the layer is synchronized.
 //

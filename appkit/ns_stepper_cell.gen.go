@@ -140,8 +140,12 @@ func NewNSStepperCell() NSStepperCell {
 	return rv
 }
 
-// Deprecated: use NewNSStepperCell instead.
-var NewStepperCell = NewNSStepperCell
+// Deprecated: Use [NewNSStepperCell] instead.
+//
+//go:fix inline
+func NewStepperCell() NSStepperCell {
+	return NewNSStepperCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -165,8 +169,12 @@ func NewNSStepperCellImageCell(image INSImage) NSStepperCell {
 	return NSStepperCellFromID(rv)
 }
 
-// Deprecated: use NewNSStepperCellImageCell instead.
-var NewStepperCellImageCell = NewNSStepperCellImageCell
+// Deprecated: Use [NewNSStepperCellImageCell] instead.
+//
+//go:fix inline
+func NewStepperCellImageCell(image INSImage) NSStepperCell {
+	return NewNSStepperCellImageCell(image)
+}
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -193,8 +201,12 @@ func NewNSStepperCellTextCell(string_ string) NSStepperCell {
 	return NSStepperCellFromID(rv)
 }
 
-// Deprecated: use NewNSStepperCellTextCell instead.
-var NewStepperCellTextCell = NewNSStepperCellTextCell
+// Deprecated: Use [NewNSStepperCellTextCell] instead.
+//
+//go:fix inline
+func NewStepperCellTextCell(string_ string) NSStepperCell {
+	return NewNSStepperCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSStepperCellWithCoder(coder foundation.INSCoder) NSStepperCell {
@@ -203,8 +215,12 @@ func NewNSStepperCellWithCoder(coder foundation.INSCoder) NSStepperCell {
 	return NSStepperCellFromID(rv)
 }
 
-// Deprecated: use NewNSStepperCellWithCoder instead.
-var NewStepperCellWithCoder = NewNSStepperCellWithCoder
+// Deprecated: Use [NewNSStepperCellWithCoder] instead.
+//
+//go:fix inline
+func NewStepperCellWithCoder(coder foundation.INSCoder) NSStepperCell {
+	return NewNSStepperCellWithCoder(coder)
+}
 
 // The maximum value for the receiver.
 //

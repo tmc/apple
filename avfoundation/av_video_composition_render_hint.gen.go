@@ -105,8 +105,12 @@ func NewAVVideoCompositionRenderHint() AVVideoCompositionRenderHint {
 	return rv
 }
 
-// Deprecated: use NewAVVideoCompositionRenderHint instead.
-var NewVideoCompositionRenderHint = NewAVVideoCompositionRenderHint
+// Deprecated: Use [NewAVVideoCompositionRenderHint] instead.
+//
+//go:fix inline
+func NewVideoCompositionRenderHint() AVVideoCompositionRenderHint {
+	return NewAVVideoCompositionRenderHint()
+}
 
 // The start time of the upcoming composition requests.
 //

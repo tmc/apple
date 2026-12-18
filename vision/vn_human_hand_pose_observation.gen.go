@@ -158,7 +158,6 @@ func (h VNHumanHandPoseObservation) RecognizedPointForJointNameError(jointName V
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](h.ID, objc.Sel("recognizedPointForJointName:error:"), jointName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNRecognizedPoint{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNRecognizedPointFromID(rv), nil
@@ -178,7 +177,6 @@ func (h VNHumanHandPoseObservation) RecognizedPointsForJointsGroupNameError(join
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](h.ID, objc.Sel("recognizedPointsForJointsGroupName:error:"), jointsGroupName, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil

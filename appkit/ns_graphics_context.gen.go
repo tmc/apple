@@ -242,8 +242,12 @@ func NewNSGraphicsContext() NSGraphicsContext {
 	return rv
 }
 
-// Deprecated: use NewNSGraphicsContext instead.
-var NewGraphicsContext = NewNSGraphicsContext
+// Deprecated: Use [NewNSGraphicsContext] instead.
+//
+//go:fix inline
+func NewGraphicsContext() NSGraphicsContext {
+	return NewNSGraphicsContext()
+}
 
 // Creates a graphics context using the specified attributes.
 //
@@ -270,8 +274,12 @@ func NewNSGraphicsContextWithAttributes(attributes foundation.INSDictionary) NSG
 	return NSGraphicsContextFromID(rv)
 }
 
-// Deprecated: use NewNSGraphicsContextWithAttributes instead.
-var NewGraphicsContextWithAttributes = NewNSGraphicsContextWithAttributes
+// Deprecated: Use [NewNSGraphicsContextWithAttributes] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithAttributes(attributes foundation.INSDictionary) NSGraphicsContext {
+	return NewNSGraphicsContextWithAttributes(attributes)
+}
 
 // Creates a new graphics context using the specified bitmap image
 // representation object as the context destination.
@@ -298,8 +306,12 @@ func NewNSGraphicsContextWithBitmapImageRep(bitmapRep INSBitmapImageRep) NSGraph
 	return NSGraphicsContextFromID(rv)
 }
 
-// Deprecated: use NewNSGraphicsContextWithBitmapImageRep instead.
-var NewGraphicsContextWithBitmapImageRep = NewNSGraphicsContextWithBitmapImageRep
+// Deprecated: Use [NewNSGraphicsContextWithBitmapImageRep] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithBitmapImageRep(bitmapRep INSBitmapImageRep) NSGraphicsContext {
+	return NewNSGraphicsContextWithBitmapImageRep(bitmapRep)
+}
 
 // Creates a new graphics context from the specified Core Graphics context and
 // the initial flipped state.
@@ -323,8 +335,12 @@ func NewNSGraphicsContextWithCGContextFlipped(graphicsPort coregraphics.CGContex
 	return NSGraphicsContextFromID(rv)
 }
 
-// Deprecated: use NewNSGraphicsContextWithCGContextFlipped instead.
-var NewGraphicsContextWithCGContextFlipped = NewNSGraphicsContextWithCGContextFlipped
+// Deprecated: Use [NewNSGraphicsContextWithCGContextFlipped] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithCGContextFlipped(graphicsPort coregraphics.CGContextRef, initialFlippedState bool) NSGraphicsContext {
+	return NewNSGraphicsContextWithCGContextFlipped(graphicsPort, initialFlippedState)
+}
 
 // Creates a new graphics context from the specified graphics port.
 //
@@ -347,8 +363,12 @@ func NewNSGraphicsContextWithGraphicsPortFlipped(graphicsPort unsafe.Pointer, in
 	return NSGraphicsContextFromID(rv)
 }
 
-// Deprecated: use NewNSGraphicsContextWithGraphicsPortFlipped instead.
-var NewGraphicsContextWithGraphicsPortFlipped = NewNSGraphicsContextWithGraphicsPortFlipped
+// Deprecated: Use [NewNSGraphicsContextWithGraphicsPortFlipped] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithGraphicsPortFlipped(graphicsPort unsafe.Pointer, initialFlippedState bool) NSGraphicsContext {
+	return NewNSGraphicsContextWithGraphicsPortFlipped(graphicsPort, initialFlippedState)
+}
 
 // Creates a new graphics context for drawing into a window.
 //
@@ -365,8 +385,12 @@ func NewNSGraphicsContextWithWindow(window INSWindow) NSGraphicsContext {
 	return NSGraphicsContextFromID(rv)
 }
 
-// Deprecated: use NewNSGraphicsContextWithWindow instead.
-var NewGraphicsContextWithWindow = NewNSGraphicsContextWithWindow
+// Deprecated: Use [NewNSGraphicsContextWithWindow] instead.
+//
+//go:fix inline
+func NewGraphicsContextWithWindow(window INSWindow) NSGraphicsContext {
+	return NewNSGraphicsContextWithWindow(window)
+}
 
 // Forces any buffered operations or data to be sent to the graphics
 // context’s destination.

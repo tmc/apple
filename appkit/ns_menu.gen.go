@@ -1090,8 +1090,12 @@ func NewNSMenu() NSMenu {
 	return rv
 }
 
-// Deprecated: use NewNSMenu instead.
-var NewMenu = NewNSMenu
+// Deprecated: Use [NewNSMenu] instead.
+//
+//go:fix inline
+func NewMenu() NSMenu {
+	return NewNSMenu()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSMenu/init(coder:)
 func NewNSMenuWithCoder(coder foundation.INSCoder) NSMenu {
@@ -1100,8 +1104,12 @@ func NewNSMenuWithCoder(coder foundation.INSCoder) NSMenu {
 	return NSMenuFromID(rv)
 }
 
-// Deprecated: use NewNSMenuWithCoder instead.
-var NewMenuWithCoder = NewNSMenuWithCoder
+// Deprecated: Use [NewNSMenuWithCoder] instead.
+//
+//go:fix inline
+func NewMenuWithCoder(coder foundation.INSCoder) NSMenu {
+	return NewNSMenuWithCoder(coder)
+}
 
 // Initializes and returns a menu having the specified title and with
 // autoenabling of menu items turned on.
@@ -1124,8 +1132,12 @@ func NewNSMenuWithTitle(title string) NSMenu {
 	return NSMenuFromID(rv)
 }
 
-// Deprecated: use NewNSMenuWithTitle instead.
-var NewMenuWithTitle = NewNSMenuWithTitle
+// Deprecated: Use [NewNSMenuWithTitle] instead.
+//
+//go:fix inline
+func NewMenuWithTitle(title string) NSMenu {
+	return NewNSMenuWithTitle(title)
+}
 
 // Initializes and returns a menu having the specified title and with
 // autoenabling of menu items turned on.

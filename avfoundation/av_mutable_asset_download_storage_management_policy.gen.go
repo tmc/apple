@@ -102,8 +102,12 @@ func NewAVMutableAssetDownloadStorageManagementPolicy() AVMutableAssetDownloadSt
 	return rv
 }
 
-// Deprecated: use NewAVMutableAssetDownloadStorageManagementPolicy instead.
-var NewMutableAssetDownloadStorageManagementPolicy = NewAVMutableAssetDownloadStorageManagementPolicy
+// Deprecated: Use [NewAVMutableAssetDownloadStorageManagementPolicy] instead.
+//
+//go:fix inline
+func NewMutableAssetDownloadStorageManagementPolicy() AVMutableAssetDownloadStorageManagementPolicy {
+	return NewAVMutableAssetDownloadStorageManagementPolicy()
+}
 
 // SetExpirationDate sets the expirationDate property. The superclass provides its getter.
 //

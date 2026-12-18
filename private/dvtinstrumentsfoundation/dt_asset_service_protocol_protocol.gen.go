@@ -11,6 +11,9 @@ import (
 type DTAssetServiceProtocol interface {
 	objectivec.IObject
 
+	// ClearBackgroundAssetsOverride protocol.
+	ClearBackgroundAssetsOverride()
+
 	// RegisterApplicationIdentifierManifest protocol.
 	RegisterApplicationIdentifierManifest(identifier objectivec.IObject, manifest objectivec.IObject) objectivec.IObject
 
@@ -19,6 +22,9 @@ type DTAssetServiceProtocol interface {
 
 	// StartServerForApplicationWithDevicePath protocol.
 	StartServerForApplicationWithDevicePath(path objectivec.IObject) objectivec.IObject
+
+	// StartServerForBackgroundAssets protocol.
+	StartServerForBackgroundAssets() objectivec.IObject
 }
 
 // DTAssetServiceProtocolObject wraps an existing Objective-C object that conforms to the DTAssetServiceProtocol protocol.
@@ -38,6 +44,9 @@ func DTAssetServiceProtocolObjectFromID(id objc.ID) DTAssetServiceProtocolObject
 	}
 }
 
+func (o DTAssetServiceProtocolObject) ClearBackgroundAssetsOverride() {
+	objc.SendIfResponds[struct{}](o.ID, objc.Sel("clearBackgroundAssetsOverride"))
+}
 func (o DTAssetServiceProtocolObject) RegisterApplicationIdentifierManifest(identifier objectivec.IObject, manifest objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("registerApplicationIdentifier:manifest:"), identifier, manifest)
 	return objectivec.Object{ID: rv}
@@ -48,5 +57,9 @@ func (o DTAssetServiceProtocolObject) StartServer() objectivec.IObject {
 }
 func (o DTAssetServiceProtocolObject) StartServerForApplicationWithDevicePath(path objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("startServerForApplicationWithDevicePath:"), path)
+	return objectivec.Object{ID: rv}
+}
+func (o DTAssetServiceProtocolObject) StartServerForBackgroundAssets() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("startServerForBackgroundAssets"))
 	return objectivec.Object{ID: rv}
 }

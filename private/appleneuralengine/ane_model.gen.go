@@ -157,10 +157,24 @@ var _ IANEModel = ANEModel{}
 //   - [IANEModel.SetString_id]
 //   - [IANEModel.SymbolIndicesForProcedureIndexIndexArrayKey]
 //   - [IANEModel.UpdateModelAttributesState]
+//   - [IANEModel.ExternConstants]
+//   - [IANEModel.SetExternConstants]
+//   - [IANEModel.NumInputs]
+//   - [IANEModel.SetNumInputs]
+//   - [IANEModel.NumOutputs]
+//   - [IANEModel.SetNumOutputs]
+//   - [IANEModel.Procedures]
+//   - [IANEModel.SetProcedures]
+//   - [IANEModel.ProceduresCount]
+//   - [IANEModel.SetModelURL]
+//   - [IANEModel.SetMpsConstants]
+//   - [IANEModel.UpdateFromModelShouldUpdateModelURLShouldUpdateUUID]
+//   - [IANEModel.UpdateModelAttributesStateProgramHandleIntermediateBufferHandleQueueDepthNumInputsNumOutputs]
 //   - [IANEModel.InitWithCoder]
 //   - [IANEModel.InitWithModelAtURLKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURL]
 //   - [IANEModel.InitWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringId]
 //   - [IANEModel.InitWithModelIdentifier]
+//   - [IANEModel.InitWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringIdMpsConstantsExternConstantsProgramHandleIntermediateBufferHandleQueueDepthPerfStatsMaskState]
 type IANEModel interface {
 	objectivec.IObject
 
@@ -205,10 +219,24 @@ type IANEModel interface {
 	SetString_id(value uint64)
 	SymbolIndicesForProcedureIndexIndexArrayKey(index uint32, key objectivec.IObject) objectivec.IObject
 	UpdateModelAttributesState(attributes objectivec.IObject, state uint64)
+	ExternConstants() foundation.INSDictionary
+	SetExternConstants(value foundation.INSDictionary)
+	NumInputs() uint32
+	SetNumInputs(value uint32)
+	NumOutputs() uint32
+	SetNumOutputs(value uint32)
+	Procedures() foundation.INSArray
+	SetProcedures(value foundation.INSArray)
+	ProceduresCount() uint32
+	SetModelURL(url foundation.NSURL)
+	SetMpsConstants(constants objectivec.IObject)
+	UpdateFromModelShouldUpdateModelURLShouldUpdateUUID(model objectivec.IObject, url bool, uuid bool)
+	UpdateModelAttributesStateProgramHandleIntermediateBufferHandleQueueDepthNumInputsNumOutputs(attributes objectivec.IObject, state uint64, handle uint64, handle2 uint64, depth int8, inputs uint32, outputs uint32)
 	InitWithCoder(coder foundation.INSCoder) ANEModel
 	InitWithModelAtURLKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURL(url foundation.NSURL, key objectivec.IObject, source int64, uRLIdentifier objectivec.IObject, attributes objectivec.IObject, url2 bool) ANEModel
 	InitWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringId(url foundation.NSURL, url2 foundation.NSURL, uid objectivec.IObject, key objectivec.IObject, source int64, uRLIdentifier objectivec.IObject, attributes objectivec.IObject, url3 bool, string_id uint64, id bool) ANEModel
 	InitWithModelIdentifier(identifier objectivec.IObject) ANEModel
+	InitWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringIdMpsConstantsExternConstantsProgramHandleIntermediateBufferHandleQueueDepthPerfStatsMaskState(url foundation.NSURL, url2 foundation.NSURL, uid objectivec.IObject, key objectivec.IObject, source int64, uRLIdentifier objectivec.IObject, attributes objectivec.IObject, url3 bool, string_id uint64, id bool, constants objectivec.IObject, constants2 objectivec.IObject, handle uint64, handle2 uint64, depth int8, mask uint32, state uint64) ANEModel
 	InitWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringIdMpsConstants(url foundation.NSURL, url2 foundation.NSURL, uid objectivec.IObject, key objectivec.IObject, source int64, uRLIdentifier objectivec.IObject, attributes objectivec.IObject, url3 bool, string_id uint64, id bool, constants objectivec.IObject) ANEModel
 	UpdateModelAttributesStateProgramHandleIntermediateBufferHandleQueueDepth(attributes objectivec.IObject, state uint64, handle uint64, handle2 uint64, depth int8)
 }

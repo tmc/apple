@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -164,8 +165,12 @@ func NewAVCaptureSlider() AVCaptureSlider {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureSlider instead.
-var NewCaptureSlider = NewAVCaptureSlider
+// Deprecated: Use [NewAVCaptureSlider] instead.
+//
+//go:fix inline
+func NewCaptureSlider() AVCaptureSlider {
+	return NewAVCaptureSlider()
+}
 
 // Creates a continuous slider control that selects a value from a bounded
 // range.
@@ -190,8 +195,12 @@ func NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTit
 	return AVCaptureSliderFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue instead.
-var NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue = NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue
+// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue] instead.
+//
+//go:fix inline
+func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle string, symbolName string, minValue float32, maxValue float32) AVCaptureSlider {
+	return NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValue(localizedTitle, symbolName, minValue, maxValue)
+}
 
 // Creates a discrete slider control that selects a stepped value from a
 // bounded range.
@@ -221,8 +230,12 @@ func NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localize
 	return AVCaptureSliderFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep instead.
-var NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep = NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep
+// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep] instead.
+//
+//go:fix inline
+func NewCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle string, symbolName string, minValue float32, maxValue float32, step float32) AVCaptureSlider {
+	return NewAVCaptureSliderWithLocalizedTitleSymbolNameMinValueMaxValueStep(localizedTitle, symbolName, minValue, maxValue, step)
+}
 
 // Creates a discrete slider control that selects a value from a list.
 //
@@ -244,8 +257,12 @@ func NewAVCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle string,
 	return AVCaptureSliderFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureSliderWithLocalizedTitleSymbolNameValues instead.
-var NewCaptureSliderWithLocalizedTitleSymbolNameValues = NewAVCaptureSliderWithLocalizedTitleSymbolNameValues
+// Deprecated: Use [NewAVCaptureSliderWithLocalizedTitleSymbolNameValues] instead.
+//
+//go:fix inline
+func NewCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle string, symbolName string, values []foundation.NSNumber) AVCaptureSlider {
+	return NewAVCaptureSliderWithLocalizedTitleSymbolNameValues(localizedTitle, symbolName, values)
+}
 
 // Creates a continuous slider control that selects a value from a bounded
 // range.
@@ -421,14 +438,17 @@ func (c AVCaptureSlider) LocalizedTitle() string {
 // SetActionQueueActionSync is a synchronous wrapper around [AVCaptureSlider.SetActionQueueAction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c AVCaptureSlider) SetActionQueueActionSync(ctx context.Context, actionQueue dispatch.Queue) (float32, error) {
-	done := make(chan float32, 1)
-	c.SetActionQueueAction(actionQueue, func(val float32) {
-		done <- val
+	done := objcresult.New(func(r *float32) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0.0, ctx.Err()
+	c.SetActionQueueAction(actionQueue, func(val float32) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0.0, _err
 	}
+	return *_res, nil
 }

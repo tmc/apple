@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -306,16 +307,21 @@ func (u URLSessionWebSocketTask) CloseReason() INSData {
 // SendPingWithPongReceiveHandlerSync is a synchronous wrapper around [URLSessionWebSocketTask.SendPingWithPongReceiveHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLSessionWebSocketTask) SendPingWithPongReceiveHandlerSync(ctx context.Context) error {
-	done := make(chan error, 1)
-	u.SendPingWithPongReceiveHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.SendPingWithPongReceiveHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // ReceiveMessage is a synchronous wrapper around [URLSessionWebSocketTask.ReceiveMessageWithCompletionHandler].
@@ -325,29 +331,44 @@ func (u URLSessionWebSocketTask) ReceiveMessage(ctx context.Context) (*NSURLSess
 		val *NSURLSessionWebSocketMessage
 		err error
 	}
-	done := make(chan result, 1)
-	u.ReceiveMessageWithCompletionHandler(func(val *NSURLSessionWebSocketMessage, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	u.ReceiveMessageWithCompletionHandler(func(val *NSURLSessionWebSocketMessage, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SendMessage is a synchronous wrapper around [URLSessionWebSocketTask.SendMessageCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLSessionWebSocketTask) SendMessage(ctx context.Context, message INSURLSessionWebSocketMessage) error {
-	done := make(chan error, 1)
-	u.SendMessageCompletionHandler(message, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.SendMessageCompletionHandler(message, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

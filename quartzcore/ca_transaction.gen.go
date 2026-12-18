@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -319,7 +320,8 @@ var _catransaction_setcompletionblock_p0_key byte
 //
 // See: https://developer.apple.com/documentation/QuartzCore/CATransaction/setCompletionBlock(_:)
 func (_CATransactionClass CATransactionClass) SetCompletionBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_CATransactionClass.class), objc.Sel("setCompletionBlock:"), _block0)
 }
 
@@ -349,14 +351,10 @@ func (_CATransactionClass CATransactionClass) Unlock() {
 // SetCompletionBlockSync is a synchronous wrapper around [CATransaction.SetCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (tc CATransactionClass) SetCompletionBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	tc.SetCompletionBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -47,6 +47,9 @@ func (o GanacheBufferViewerSingleFieldDataSourceObject) NumberOfFields() uint64 
 	return rv
 }
 func (o GanacheBufferViewerSingleFieldDataSourceObject) ValueForFieldAtIndexRowTypeDataRowDataComponentError(index uint64, row uint64, type_ uint64, row2 uint64, component uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("valueForFieldAtIndex:row:type:dataRow:dataComponent:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "valueForFieldAtIndex:row:type:dataRow:dataComponent:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("valueForFieldAtIndex:row:type:dataRow:dataComponent:error:"), index, row, type_, row2, component)
 	if err != nil {
 		return nil, err

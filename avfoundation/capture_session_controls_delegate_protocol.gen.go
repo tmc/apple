@@ -133,9 +133,12 @@ type AVCaptureSessionControlsDelegateConfig struct {
 
 // NewAVCaptureSessionControlsDelegate creates an Objective-C object implementing the [AVCaptureSessionControlsDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVCaptureSessionControlsDelegateObject] satisfies the [AVCaptureSessionControlsDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -144,116 +147,116 @@ type AVCaptureSessionControlsDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcapturesessioncontrolsdelegate
 func NewAVCaptureSessionControlsDelegate(config AVCaptureSessionControlsDelegateConfig) AVCaptureSessionControlsDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVCaptureSessionControlsDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.SessionControlsDidBecomeActive != nil {
-		fn := config.SessionControlsDidBecomeActive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sessionControlsDidBecomeActive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsDidBecomeActive:")
-					}
-				}()
-				session := AVCaptureSessionFromID(sessionID)
-				fn(session)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SessionControlsWillEnterFullscreenAppearance != nil {
-		fn := config.SessionControlsWillEnterFullscreenAppearance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sessionControlsWillEnterFullscreenAppearance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsWillEnterFullscreenAppearance:")
-					}
-				}()
-				session := AVCaptureSessionFromID(sessionID)
-				fn(session)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SessionControlsWillExitFullscreenAppearance != nil {
-		fn := config.SessionControlsWillExitFullscreenAppearance
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sessionControlsWillExitFullscreenAppearance:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsWillExitFullscreenAppearance:")
-					}
-				}()
-				session := AVCaptureSessionFromID(sessionID)
-				fn(session)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.SessionControlsDidBecomeInactive != nil {
-		fn := config.SessionControlsDidBecomeInactive
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("sessionControlsDidBecomeInactive:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsDidBecomeInactive:")
-					}
-				}()
-				session := AVCaptureSessionFromID(sessionID)
-				fn(session)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVCaptureSessionControlsDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVCaptureSessionControlsDelegate.New(&config, []bool{
+		config.SessionControlsDidBecomeActive != nil,
+		config.SessionControlsWillEnterFullscreenAppearance != nil,
+		config.SessionControlsWillExitFullscreenAppearance != nil,
+		config.SessionControlsDidBecomeInactive != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVCaptureSessionControlsDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVCaptureSessionControlsDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVCaptureSessionControlsDelegateObjectFromID(instance)
 }
+
+// delegateClassAVCaptureSessionControlsDelegate holds the Objective-C classes behind
+// [NewAVCaptureSessionControlsDelegate]. Its methods are shared by every object and find the
+// object's [AVCaptureSessionControlsDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVCaptureSessionControlsDelegate = objc.NewDelegateClass("AVCaptureSessionControlsDelegate",
+	objc.DelegateMethod{
+		Selector: "sessionControlsDidBecomeActive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureSessionControlsDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SessionControlsDidBecomeActive == nil {
+				return
+			}
+			fn := _delegateConfig.SessionControlsDidBecomeActive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsDidBecomeActive:")
+				}
+			}()
+			session := AVCaptureSessionFromID(sessionID)
+			fn(session)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "sessionControlsWillEnterFullscreenAppearance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureSessionControlsDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SessionControlsWillEnterFullscreenAppearance == nil {
+				return
+			}
+			fn := _delegateConfig.SessionControlsWillEnterFullscreenAppearance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsWillEnterFullscreenAppearance:")
+				}
+			}()
+			session := AVCaptureSessionFromID(sessionID)
+			fn(session)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "sessionControlsWillExitFullscreenAppearance:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureSessionControlsDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SessionControlsWillExitFullscreenAppearance == nil {
+				return
+			}
+			fn := _delegateConfig.SessionControlsWillExitFullscreenAppearance
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsWillExitFullscreenAppearance:")
+				}
+			}()
+			session := AVCaptureSessionFromID(sessionID)
+			fn(session)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "sessionControlsDidBecomeInactive:",
+		Fn: func(self objc.ID, _cmd objc.SEL, sessionID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureSessionControlsDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SessionControlsDidBecomeInactive == nil {
+				return
+			}
+			fn := _delegateConfig.SessionControlsDidBecomeInactive
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureSessionControlsDelegate", "sessionControlsDidBecomeInactive:")
+				}
+			}()
+			session := AVCaptureSessionFromID(sessionID)
+			fn(session)
+			_delegateDone = true
+		},
+	},
+)

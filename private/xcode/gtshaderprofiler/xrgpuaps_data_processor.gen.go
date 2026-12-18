@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -328,6 +329,10 @@ func NewXRGPUAPSDataProcessor() XRGPUAPSDataProcessor {
 
 func NewXRGPUAPSDataProcessorWithGPUGenerationVariantRevConfigOptions(gPUGeneration uint32, variant uint32, rev uint32, config foundation.INSDictionary, options uint32) XRGPUAPSDataProcessor {
 	instance := getXRGPUAPSDataProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGPUGeneration:variant:rev:config:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRGPUAPSDataProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGPUGeneration:variant:rev:config:options:"), gPUGeneration, variant, rev, config, options)
 	return XRGPUAPSDataProcessorFromID(rv)
 }
@@ -465,7 +470,8 @@ func (x XRGPUAPSDataProcessor) EncodeRawData() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (x XRGPUAPSDataProcessor) EnumerateShaders(shaders VoidHandler) {
-	_block0, _ := NewVoidBlock(shaders)
+	_block0, _cleanup0 := NewVoidBlock(shaders)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](x.ID, objc.Sel("enumerateShaders:"), _block0)
 }
 func (x XRGPUAPSDataProcessor) GetAPSDerivedCounterDataTimestampsSampleCountCounterIndexCount(data **float64, timestamps **uint64, index uint32, count2 uint32) (uint64, bool) {
@@ -726,14 +732,10 @@ func (x XRGPUAPSDataProcessor) SampleInterval() uint64 {
 // EnumerateShadersSync is a synchronous wrapper around [XRGPUAPSDataProcessor.EnumerateShaders].
 // It blocks until the completion handler fires or the context is cancelled.
 func (x XRGPUAPSDataProcessor) EnumerateShadersSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	x.EnumerateShaders(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

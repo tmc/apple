@@ -103,8 +103,12 @@ func NewNSEPSImageRep() NSEPSImageRep {
 	return rv
 }
 
-// Deprecated: use NewNSEPSImageRep instead.
-var NewEPSImageRep = NewNSEPSImageRep
+// Deprecated: Use [NewNSEPSImageRep] instead.
+//
+//go:fix inline
+func NewEPSImageRep() NSEPSImageRep {
+	return NewNSEPSImageRep()
+}
 
 // Creates and returns an image representation object from data in an
 // unarchiver.
@@ -116,8 +120,12 @@ func NewNSEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
 	return NSEPSImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSEPSImageRepWithCoder instead.
-var NewEPSImageRepWithCoder = NewNSEPSImageRepWithCoder
+// Deprecated: Use [NewNSEPSImageRepWithCoder] instead.
+//
+//go:fix inline
+func NewEPSImageRepWithCoder(coder foundation.INSCoder) NSEPSImageRep {
+	return NewNSEPSImageRepWithCoder(coder)
+}
 
 // Returns a representation of an image initialized with the specified EPS
 // data.
@@ -141,8 +149,12 @@ func NewNSEPSImageRepWithData(epsData foundation.NSData) NSEPSImageRep {
 	return NSEPSImageRepFromID(rv)
 }
 
-// Deprecated: use NewNSEPSImageRepWithData instead.
-var NewEPSImageRepWithData = NewNSEPSImageRepWithData
+// Deprecated: Use [NewNSEPSImageRepWithData] instead.
+//
+//go:fix inline
+func NewEPSImageRepWithData(epsData foundation.NSData) NSEPSImageRep {
+	return NewNSEPSImageRepWithData(epsData)
+}
 
 // The rectangle that bounds the image representation.
 //

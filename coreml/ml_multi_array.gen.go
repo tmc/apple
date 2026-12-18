@@ -341,7 +341,6 @@ func NewMLMultiArrayWithShapeDataTypeError(shape []foundation.NSNumber, dataType
 	instance := getMLMultiArrayClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:error:"), objectivec.IObjectSliceToNSArray(shape), dataType, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -408,7 +407,6 @@ func (m MLMultiArray) InitWithShapeDataTypeError(shape []foundation.NSNumber, da
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithShape:dataType:error:"), objectivec.IObjectSliceToNSArray(shape), dataType, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MLMultiArrayFromID(rv), nil
@@ -448,7 +446,6 @@ func (m MLMultiArray) InitWithDataPointerShapeDataTypeStridesDeallocatorError(da
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithDataPointer:shape:dataType:strides:deallocator:error:"), dataPointer, objectivec.IObjectSliceToNSArray(shape), dataType, objectivec.IObjectSliceToNSArray(strides), objc.ID(_block4), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLMultiArray{}, foundation.NSErrorFrom(errorPtr)
 	}
 	objc.AssociateBlockWithReceiver(rv, &_mlmultiarray_initwithdatapointer_shape_datatype_strides_deallocator_error_p4_key, objc.Block(_block4))

@@ -104,6 +104,10 @@ func NewXRGPUAPSDerivedCounter() XRGPUAPSDerivedCounter {
 
 func NewXRGPUAPSDerivedCounterWithNameDocStringTypeCounterId(name objectivec.IObject, string_ objectivec.IObject, type_ uint32, id uint64) XRGPUAPSDerivedCounter {
 	instance := getXRGPUAPSDerivedCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:docString:type:counterId:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRGPUAPSDerivedCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:docString:type:counterId:"), name, string_, type_, id)
 	return XRGPUAPSDerivedCounterFromID(rv)
 }

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -165,12 +166,20 @@ func NewGTMioShaderExecutionHistoryRootNode() GTMioShaderExecutionHistoryRootNod
 
 func NewGTMioShaderExecutionHistoryRootNodeWithStyleOptionsDelegate(style uint32, options uint32, delegate objectivec.IObject) GTMioShaderExecutionHistoryRootNode {
 	instance := getGTMioShaderExecutionHistoryRootNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStyle:options:delegate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryRootNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStyle:options:delegate:"), style, options, delegate)
 	return GTMioShaderExecutionHistoryRootNodeFromID(rv)
 }
 
 func NewGTMioShaderExecutionHistoryRootNodeWithTypeParent(type_ uint32, parent objectivec.IObject) GTMioShaderExecutionHistoryRootNode {
 	instance := getGTMioShaderExecutionHistoryRootNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryRootNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:parent:"), type_, parent)
 	return GTMioShaderExecutionHistoryRootNodeFromID(rv)
 }
@@ -215,7 +224,8 @@ func (g GTMioShaderExecutionHistoryRootNode) DumpTree(tree objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dumpTree:"), tree)
 }
 func (g GTMioShaderExecutionHistoryRootNode) EnumerateFunctionCallSites(sites VoidHandler) {
-	_block0, _ := NewVoidBlock(sites)
+	_block0, _cleanup0 := NewVoidBlock(sites)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateFunctionCallSites:"), _block0)
 }
 func (g GTMioShaderExecutionHistoryRootNode) FunctionCallSitesForIdentifier(identifier uint64) objectivec.IObject {
@@ -281,14 +291,10 @@ func (g GTMioShaderExecutionHistoryRootNode) Style() uint32 {
 // EnumerateFunctionCallSitesSync is a synchronous wrapper around [GTMioShaderExecutionHistoryRootNode.EnumerateFunctionCallSites].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioShaderExecutionHistoryRootNode) EnumerateFunctionCallSitesSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateFunctionCallSites(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

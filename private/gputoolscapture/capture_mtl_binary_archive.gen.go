@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -212,7 +213,6 @@ func (c CaptureMTLBinaryArchive) AddComputePipelineFunctionsWithDescriptorError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addComputePipelineFunctionsWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -225,7 +225,6 @@ func (c CaptureMTLBinaryArchive) AddComputePipelineFunctionsWithDescriptorOption
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addComputePipelineFunctionsWithDescriptor:options:error:"), descriptor, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -238,7 +237,6 @@ func (c CaptureMTLBinaryArchive) AddFunctionWithDescriptorLibraryError(descripto
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addFunctionWithDescriptor:library:error:"), descriptor, library, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -251,7 +249,6 @@ func (c CaptureMTLBinaryArchive) AddLibraryWithDescriptorError(descriptor object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addLibraryWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -264,7 +261,6 @@ func (c CaptureMTLBinaryArchive) AddMeshRenderPipelineFunctionsWithDescriptorErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addMeshRenderPipelineFunctionsWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -277,7 +273,6 @@ func (c CaptureMTLBinaryArchive) AddMeshRenderPipelineFunctionsWithDescriptorOpt
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addMeshRenderPipelineFunctionsWithDescriptor:options:error:"), descriptor, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -290,7 +285,6 @@ func (c CaptureMTLBinaryArchive) AddRenderPipelineFunctionsWithDescriptorError(d
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addRenderPipelineFunctionsWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -303,7 +297,6 @@ func (c CaptureMTLBinaryArchive) AddRenderPipelineFunctionsWithDescriptorOptions
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addRenderPipelineFunctionsWithDescriptor:options:error:"), descriptor, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -316,7 +309,6 @@ func (c CaptureMTLBinaryArchive) AddTileRenderPipelineFunctionsWithDescriptorErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addTileRenderPipelineFunctionsWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -329,7 +321,6 @@ func (c CaptureMTLBinaryArchive) AddTileRenderPipelineFunctionsWithDescriptorOpt
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("addTileRenderPipelineFunctionsWithDescriptor:options:error:"), descriptor, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -339,12 +330,14 @@ func (c CaptureMTLBinaryArchive) AddTileRenderPipelineFunctionsWithDescriptorOpt
 
 }
 func (c CaptureMTLBinaryArchive) EnumerateArchivesFromBackingFile(file VoidHandler) bool {
-	_block0, _ := NewVoidBlock(file)
+	_block0, _cleanup0 := NewVoidBlock(file)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("enumerateArchivesFromBackingFile:"), _block0)
 	return rv
 }
 func (c CaptureMTLBinaryArchive) EnumerateArchivesFromPipelineCollection(collection VoidHandler) bool {
-	_block0, _ := NewVoidBlock(collection)
+	_block0, _cleanup0 := NewVoidBlock(collection)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("enumerateArchivesFromPipelineCollection:"), _block0)
 	return rv
 }
@@ -364,7 +357,6 @@ func (c CaptureMTLBinaryArchive) SerializeToURLError(url foundation.NSURL) (bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("serializeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -377,7 +369,6 @@ func (c CaptureMTLBinaryArchive) SerializeToURLOptionsError(url foundation.NSURL
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("serializeToURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -465,29 +456,21 @@ func (c CaptureMTLBinaryArchive) TraceStream() GTTraceStreamRef {
 // EnumerateArchivesFromBackingFileSync is a synchronous wrapper around [CaptureMTLBinaryArchive.EnumerateArchivesFromBackingFile].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLBinaryArchive) EnumerateArchivesFromBackingFileSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.EnumerateArchivesFromBackingFile(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateArchivesFromPipelineCollectionSync is a synchronous wrapper around [CaptureMTLBinaryArchive.EnumerateArchivesFromPipelineCollection].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLBinaryArchive) EnumerateArchivesFromPipelineCollectionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.EnumerateArchivesFromPipelineCollection(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -137,8 +137,12 @@ func NewNSExtensionItem() NSExtensionItem {
 	return rv
 }
 
-// Deprecated: use NewNSExtensionItem instead.
-var NewExtensionItem = NewNSExtensionItem
+// Deprecated: Use [NewNSExtensionItem] instead.
+//
+//go:fix inline
+func NewExtensionItem() NSExtensionItem {
+	return NewNSExtensionItem()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSExtensionItem/init(coder:)
 func NewNSExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
@@ -147,8 +151,12 @@ func NewNSExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
 	return NSExtensionItemFromID(rv)
 }
 
-// Deprecated: use NewNSExtensionItemWithCoder instead.
-var NewExtensionItemWithCoder = NewNSExtensionItemWithCoder
+// Deprecated: Use [NewNSExtensionItemWithCoder] instead.
+//
+//go:fix inline
+func NewExtensionItemWithCoder(coder INSCoder) NSExtensionItem {
+	return NewNSExtensionItemWithCoder(coder)
+}
 
 // Encodes the receiver using a given archiver.
 //

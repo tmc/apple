@@ -52,7 +52,8 @@ func MEFormatReaderObjectFromID(id objc.ID) MEFormatReaderObject {
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MEFormatReader/loadFileInfo(completionHandler:)
 func (o MEFormatReaderObject) LoadFileInfoWithCompletionHandler(completionHandler MEFileInfoErrorHandler) {
-	_block0, _ := NewMEFileInfoErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewMEFileInfoErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("loadFileInfoWithCompletionHandler:"), _block0)
 }
 
@@ -62,7 +63,8 @@ func (o MEFormatReaderObject) LoadFileInfoWithCompletionHandler(completionHandle
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MEFormatReader/loadMetadata(completionHandler:)
 func (o MEFormatReaderObject) LoadMetadataWithCompletionHandler(completionHandler AVMetadataItemArrayErrorHandler) {
-	_block0, _ := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewAVMetadataItemArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("loadMetadataWithCompletionHandler:"), _block0)
 }
 
@@ -73,7 +75,8 @@ func (o MEFormatReaderObject) LoadMetadataWithCompletionHandler(completionHandle
 //
 // See: https://developer.apple.com/documentation/MediaExtension/MEFormatReader/loadTrackReaders(completionHandler:)
 func (o MEFormatReaderObject) LoadTrackReadersWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("loadTrackReadersWithCompletionHandler:"), _block0)
 }
 
@@ -99,6 +102,7 @@ func (o MEFormatReaderObject) LoadTrackReadersWithCompletionHandler(completionHa
 // [MEFileInfo.FragmentsStatus.containsFragments]: https://developer.apple.com/documentation/MediaExtension/MEFileInfo/FragmentsStatus-swift.enum/containsFragments
 // [MEFileInfo.FragmentsStatus]: https://developer.apple.com/documentation/MediaExtension/MEFileInfo/FragmentsStatus-swift.enum
 func (o MEFormatReaderObject) ParseAdditionalFragmentsWithCompletionHandler(completionHandler MEFormatReaderParseAdditionalFragmentsStatusErrorHandler) {
-	_block0, _ := NewMEFormatReaderParseAdditionalFragmentsStatusErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewMEFormatReaderParseAdditionalFragmentsStatusErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("parseAdditionalFragmentsWithCompletionHandler:"), _block0)
 }

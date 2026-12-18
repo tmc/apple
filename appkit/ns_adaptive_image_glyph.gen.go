@@ -157,8 +157,12 @@ func NewNSAdaptiveImageGlyph() NSAdaptiveImageGlyph {
 	return rv
 }
 
-// Deprecated: use NewNSAdaptiveImageGlyph instead.
-var NewAdaptiveImageGlyph = NewNSAdaptiveImageGlyph
+// Deprecated: Use [NewNSAdaptiveImageGlyph] instead.
+//
+//go:fix inline
+func NewAdaptiveImageGlyph() NSAdaptiveImageGlyph {
+	return NewNSAdaptiveImageGlyph()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/init(coder:)
 func NewNSAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGlyph {
@@ -167,8 +171,12 @@ func NewNSAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImage
 	return NSAdaptiveImageGlyphFromID(rv)
 }
 
-// Deprecated: use NewNSAdaptiveImageGlyphWithCoder instead.
-var NewAdaptiveImageGlyphWithCoder = NewNSAdaptiveImageGlyphWithCoder
+// Deprecated: Use [NewNSAdaptiveImageGlyphWithCoder] instead.
+//
+//go:fix inline
+func NewAdaptiveImageGlyphWithCoder(coder foundation.INSCoder) NSAdaptiveImageGlyph {
+	return NewNSAdaptiveImageGlyphWithCoder(coder)
+}
 
 // Create an adaptive image glyph from the previously saved data.
 //
@@ -194,8 +202,12 @@ func NewNSAdaptiveImageGlyphWithImageContent(imageContent foundation.NSData) NSA
 	return NSAdaptiveImageGlyphFromID(rv)
 }
 
-// Deprecated: use NewNSAdaptiveImageGlyphWithImageContent instead.
-var NewAdaptiveImageGlyphWithImageContent = NewNSAdaptiveImageGlyphWithImageContent
+// Deprecated: Use [NewNSAdaptiveImageGlyphWithImageContent] instead.
+//
+//go:fix inline
+func NewAdaptiveImageGlyphWithImageContent(imageContent foundation.NSData) NSAdaptiveImageGlyph {
+	return NewNSAdaptiveImageGlyphWithImageContent(imageContent)
+}
 
 // Create an adaptive image glyph from the previously saved data.
 //
@@ -283,6 +295,6 @@ func (a NSAdaptiveImageGlyph) ContentDescription() string {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSAdaptiveImageGlyph/contentType
 func (_NSAdaptiveImageGlyphClass NSAdaptiveImageGlyphClass) ContentType() uniformtypeidentifiers.UTType {
-	rv := objc.Send[uniformtypeidentifiers.UTType](objc.ID(_NSAdaptiveImageGlyphClass.class), objc.Sel("contentType"))
-	return uniformtypeidentifiers.UTType(rv)
+	rv := objc.Send[objc.ID](objc.ID(_NSAdaptiveImageGlyphClass.class), objc.Sel("contentType"))
+	return uniformtypeidentifiers.UTTypeFromID(objc.ID(rv))
 }

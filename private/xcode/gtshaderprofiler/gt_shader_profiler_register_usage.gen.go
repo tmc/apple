@@ -100,6 +100,10 @@ func NewGTShaderProfilerRegisterUsage() GTShaderProfilerRegisterUsage {
 
 func NewGTShaderProfilerRegisterUsageWithBitsetString(string_ objectivec.IObject) GTShaderProfilerRegisterUsage {
 	instance := getGTShaderProfilerRegisterUsageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBitsetString:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerRegisterUsage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBitsetString:"), string_)
 	return GTShaderProfilerRegisterUsageFromID(rv)
 }

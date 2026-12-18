@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -105,7 +106,8 @@ func NewTransparentProxyManager() NETransparentProxyManager {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NETransparentProxyManager/loadAllFromPreferences(completionHandler:)
 func (_NETransparentProxyManagerClass NETransparentProxyManagerClass) LoadAllFromPreferencesWithCompletionHandler(completionHandler NETransparentProxyManagerArrayErrorHandler) {
-	_block0, _ := NewNETransparentProxyManagerArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewNETransparentProxyManagerArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_NETransparentProxyManagerClass.class), objc.Sel("loadAllFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -116,18 +118,23 @@ func (tc NETransparentProxyManagerClass) LoadAllFromPreferences(ctx context.Cont
 		val []NETransparentProxyManager
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	tc.LoadAllFromPreferencesWithCompletionHandler(func(val *[]NETransparentProxyManager, err error) {
 		var out []NETransparentProxyManager
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

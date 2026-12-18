@@ -133,8 +133,12 @@ func NewNSCollectionLayoutSpacing() NSCollectionLayoutSpacing {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionLayoutSpacing instead.
-var NewCollectionLayoutSpacing = NewNSCollectionLayoutSpacing
+// Deprecated: Use [NewNSCollectionLayoutSpacing] instead.
+//
+//go:fix inline
+func NewCollectionLayoutSpacing() NSCollectionLayoutSpacing {
+	return NewNSCollectionLayoutSpacing()
+}
 
 // Creates a space equivalent to the specified number of points.
 //

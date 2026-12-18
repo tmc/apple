@@ -81,6 +81,7 @@ var _ IANEInMemoryModelDescriptor = ANEInMemoryModelDescriptor{}
 //   - [IANEInMemoryModelDescriptor.OptionsPlistHash]
 //   - [IANEInMemoryModelDescriptor.Weights]
 //   - [IANEInMemoryModelDescriptor.WeightsHash]
+//   - [IANEInMemoryModelDescriptor.PerFileHashes]
 //   - [IANEInMemoryModelDescriptor.InitWithNetworkTextWeightsOptionsPlistIsMILModel]
 type IANEInMemoryModelDescriptor interface {
 	objectivec.IObject
@@ -96,6 +97,7 @@ type IANEInMemoryModelDescriptor interface {
 	OptionsPlistHash() string
 	Weights() foundation.INSDictionary
 	WeightsHash() string
+	PerFileHashes() foundation.INSDictionary
 	InitWithNetworkTextWeightsOptionsPlistIsMILModel(text objectivec.IObject, weights objectivec.IObject, plist objectivec.IObject, mILModel bool) ANEInMemoryModelDescriptor
 }
 

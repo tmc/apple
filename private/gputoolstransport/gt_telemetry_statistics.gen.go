@@ -52,6 +52,8 @@ func (gc GTTelemetryStatisticsClass) Alloc() GTTelemetryStatistics {
 //   - [GTTelemetryStatistics.SetLayers]
 //   - [GTTelemetryStatistics.Queues]
 //   - [GTTelemetryStatistics.SetQueues]
+//   - [GTTelemetryStatistics.TemporalScalers]
+//   - [GTTelemetryStatistics.SetTemporalScalers]
 //   - [GTTelemetryStatistics.InitWithCoder]
 type GTTelemetryStatistics struct {
 	objectivec.Object
@@ -76,6 +78,8 @@ var _ IGTTelemetryStatistics = GTTelemetryStatistics{}
 //   - [IGTTelemetryStatistics.SetLayers]
 //   - [IGTTelemetryStatistics.Queues]
 //   - [IGTTelemetryStatistics.SetQueues]
+//   - [IGTTelemetryStatistics.TemporalScalers]
+//   - [IGTTelemetryStatistics.SetTemporalScalers]
 //   - [IGTTelemetryStatistics.InitWithCoder]
 type IGTTelemetryStatistics interface {
 	objectivec.IObject
@@ -89,6 +93,8 @@ type IGTTelemetryStatistics interface {
 	SetLayers(value foundation.INSArray)
 	Queues() foundation.INSArray
 	SetQueues(value foundation.INSArray)
+	TemporalScalers() uint64
+	SetTemporalScalers(value uint64)
 	InitWithCoder(coder foundation.INSCoder) GTTelemetryStatistics
 }
 
@@ -154,4 +160,11 @@ func (g GTTelemetryStatistics) Queues() foundation.INSArray {
 }
 func (g GTTelemetryStatistics) SetQueues(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setQueues:"), value)
+}
+func (g GTTelemetryStatistics) TemporalScalers() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("temporalScalers"))
+	return rv
+}
+func (g GTTelemetryStatistics) SetTemporalScalers(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTemporalScalers:"), value)
 }

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -176,7 +177,6 @@ func NewDTKPCPUCounterAllocatorWithCPUError(cpu objectivec.IObject) (DTKPCPUCoun
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCPU:error:"), cpu, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DTKPCPUCounterAllocator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -189,7 +189,6 @@ func (d DTKPCPUCounterAllocator) _counterIndexForEventAbsoluteError(event object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("_counterIndexForEvent:absolute:error:"), event, absolute, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -213,7 +212,6 @@ func (d DTKPCPUCounterAllocator) _counterNameForEventError(event objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_counterNameForEvent:error:"), event, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -234,7 +232,8 @@ func (d DTKPCPUCounterAllocator) CanCounterNameForEventError() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_counterNameForEvent:error:"))
 }
 func (d DTKPCPUCounterAllocator) _enumerateAllocatedPMCsWithIndex(index VoidHandler) {
-	_block0, _ := NewVoidBlock(index)
+	_block0, _cleanup0 := NewVoidBlock(index)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_enumerateAllocatedPMCsWithIndex:"), _block0)
 }
 
@@ -328,7 +327,6 @@ func (d DTKPCPUCounterAllocator) _setErrorFromKpepErrorEventNameError(kpepError 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("_setErrorFromKpepError:eventName:error:"), kpepError, name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -352,7 +350,6 @@ func (d DTKPCPUCounterAllocator) AddPMCEventNameError(name objectivec.IObject) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("addPMCEventName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -370,14 +367,14 @@ func (d DTKPCPUCounterAllocator) ConfigurePMIActionIDError(id uint32) (int32, er
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("configurePMIActionID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
 
 }
 func (d DTKPCPUCounterAllocator) EnumerateAllocatedPMCs(pMCs VoidHandler) {
-	_block0, _ := NewVoidBlock(pMCs)
+	_block0, _cleanup0 := NewVoidBlock(pMCs)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateAllocatedPMCs:"), _block0)
 }
 func (d DTKPCPUCounterAllocator) ForceCounters(counters *objc.ID) int32 {
@@ -392,7 +389,6 @@ func (d DTKPCPUCounterAllocator) SetPMIEventNamePmiThresholdError(name objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("setPMIEventName:pmiThreshold:error:"), name, threshold, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -414,7 +410,6 @@ func (d DTKPCPUCounterAllocator) InitWithCPUError(cpu objectivec.IObject) (DTKPC
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithCPU:error:"), cpu, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DTKPCPUCounterAllocator{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DTKPCPUCounterAllocatorFromID(rv), nil
@@ -449,29 +444,21 @@ func (d DTKPCPUCounterAllocator) PmiThreshold() uint64 {
 // _enumerateAllocatedPMCsWithIndexSync is a synchronous wrapper around [DTKPCPUCounterAllocator._enumerateAllocatedPMCsWithIndex].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTKPCPUCounterAllocator) _enumerateAllocatedPMCsWithIndexSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._enumerateAllocatedPMCsWithIndex(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateAllocatedPMCsSync is a synchronous wrapper around [DTKPCPUCounterAllocator.EnumerateAllocatedPMCs].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTKPCPUCounterAllocator) EnumerateAllocatedPMCsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateAllocatedPMCs(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -135,8 +135,12 @@ func NewNSOpenGLView() NSOpenGLView {
 	return rv
 }
 
-// Deprecated: use NewNSOpenGLView instead.
-var NewOpenGLView = NewNSOpenGLView
+// Deprecated: Use [NewNSOpenGLView] instead.
+//
+//go:fix inline
+func NewOpenGLView() NSOpenGLView {
+	return NewNSOpenGLView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -153,8 +157,12 @@ func NewNSOpenGLViewWithCoder(coder foundation.INSCoder) NSOpenGLView {
 	return NSOpenGLViewFromID(rv)
 }
 
-// Deprecated: use NewNSOpenGLViewWithCoder instead.
-var NewOpenGLViewWithCoder = NewNSOpenGLViewWithCoder
+// Deprecated: Use [NewNSOpenGLViewWithCoder] instead.
+//
+//go:fix inline
+func NewOpenGLViewWithCoder(coder foundation.INSCoder) NSOpenGLView {
+	return NewNSOpenGLViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -178,8 +186,12 @@ func NewNSOpenGLViewWithFrame(frameRect corefoundation.CGRect) NSOpenGLView {
 	return NSOpenGLViewFromID(rv)
 }
 
-// Deprecated: use NewNSOpenGLViewWithFrame instead.
-var NewOpenGLViewWithFrame = NewNSOpenGLViewWithFrame
+// Deprecated: Use [NewNSOpenGLViewWithFrame] instead.
+//
+//go:fix inline
+func NewOpenGLViewWithFrame(frameRect corefoundation.CGRect) NSOpenGLView {
+	return NewNSOpenGLViewWithFrame(frameRect)
+}
 
 // Returns an [NSOpenGLView] object initialized with the specified frame
 // rectangle and pixel format.
@@ -202,8 +214,12 @@ func NewNSOpenGLViewWithFramePixelFormat(frameRect corefoundation.CGRect, format
 	return NSOpenGLViewFromID(rv)
 }
 
-// Deprecated: use NewNSOpenGLViewWithFramePixelFormat instead.
-var NewOpenGLViewWithFramePixelFormat = NewNSOpenGLViewWithFramePixelFormat
+// Deprecated: Use [NewNSOpenGLViewWithFramePixelFormat] instead.
+//
+//go:fix inline
+func NewOpenGLViewWithFramePixelFormat(frameRect corefoundation.CGRect, format INSOpenGLPixelFormat) NSOpenGLView {
+	return NewNSOpenGLViewWithFramePixelFormat(frameRect, format)
+}
 
 // The [NSOpenGLPixelFormat] object associated with the receiver.
 //

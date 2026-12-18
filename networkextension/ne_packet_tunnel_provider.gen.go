@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/network"
 	"github.com/tmc/apple/objc"
 )
@@ -236,7 +237,8 @@ func NewPacketTunnelProvider() NEPacketTunnelProvider {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (p NEPacketTunnelProvider) StartTunnelWithOptionsCompletionHandler(options foundation.INSDictionary, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](p.ID, objc.Sel("startTunnelWithOptions:completionHandler:"), options, _block1)
 }
 
@@ -258,7 +260,8 @@ func (p NEPacketTunnelProvider) StartTunnelWithOptionsCompletionHandler(options 
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEPacketTunnelProvider/stopTunnel(with:completionHandler:)
 func (p NEPacketTunnelProvider) StopTunnelWithReasonCompletionHandler(reason NEProviderStopReason, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](p.ID, objc.Sel("stopTunnelWithReason:completionHandler:"), reason, _block1)
 }
 
@@ -300,29 +303,30 @@ func (p NEPacketTunnelProvider) VirtualInterface() network.NWInterface {
 // StartTunnelWithOptions is a synchronous wrapper around [NEPacketTunnelProvider.StartTunnelWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NEPacketTunnelProvider) StartTunnelWithOptions(ctx context.Context, options foundation.INSDictionary) error {
-	done := make(chan error, 1)
-	p.StartTunnelWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	p.StartTunnelWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // StopTunnelWithReason is a synchronous wrapper around [NEPacketTunnelProvider.StopTunnelWithReasonCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NEPacketTunnelProvider) StopTunnelWithReason(ctx context.Context, reason NEProviderStopReason) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.StopTunnelWithReasonCompletionHandler(reason, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

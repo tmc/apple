@@ -105,8 +105,12 @@ func NewAVMetricPlayerItemInitialLikelyToKeepUpEvent() AVMetricPlayerItemInitial
 	return rv
 }
 
-// Deprecated: use NewAVMetricPlayerItemInitialLikelyToKeepUpEvent instead.
-var NewMetricPlayerItemInitialLikelyToKeepUpEvent = NewAVMetricPlayerItemInitialLikelyToKeepUpEvent
+// Deprecated: Use [NewAVMetricPlayerItemInitialLikelyToKeepUpEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemInitialLikelyToKeepUpEvent() AVMetricPlayerItemInitialLikelyToKeepUpEvent {
+	return NewAVMetricPlayerItemInitialLikelyToKeepUpEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemInitialLikelyToKeepUpEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemInitialLikelyToKeepUpEvent {
@@ -115,8 +119,12 @@ func NewAVMetricPlayerItemInitialLikelyToKeepUpEventWithCoder(coder foundation.I
 	return AVMetricPlayerItemInitialLikelyToKeepUpEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricPlayerItemInitialLikelyToKeepUpEventWithCoder instead.
-var NewMetricPlayerItemInitialLikelyToKeepUpEventWithCoder = NewAVMetricPlayerItemInitialLikelyToKeepUpEventWithCoder
+// Deprecated: Use [NewAVMetricPlayerItemInitialLikelyToKeepUpEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemInitialLikelyToKeepUpEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemInitialLikelyToKeepUpEvent {
+	return NewAVMetricPlayerItemInitialLikelyToKeepUpEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemInitialLikelyToKeepUpEvent/contentKeyRequestEvents
 func (m AVMetricPlayerItemInitialLikelyToKeepUpEvent) ContentKeyRequestEvents() []AVMetricContentKeyRequestEvent {

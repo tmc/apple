@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -137,7 +138,8 @@ func (i IOGPUMetalMTLLateEvalEvent) NewSharedEventHandle() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (i IOGPUMetalMTLLateEvalEvent) NotifyListenerAtValueBlock(listener objectivec.IObject, value uint64, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](i.ID, objc.Sel("notifyListener:atValue:block:"), listener, value, _block2)
 }
 func (i IOGPUMetalMTLLateEvalEvent) RetainedLabel() objectivec.IObject {
@@ -180,14 +182,10 @@ func (i IOGPUMetalMTLLateEvalEvent) Superclass() objc.Class {
 // NotifyListenerAtValueBlockSync is a synchronous wrapper around [IOGPUMetalMTLLateEvalEvent.NotifyListenerAtValueBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (i IOGPUMetalMTLLateEvalEvent) NotifyListenerAtValueBlockSync(ctx context.Context, listener objectivec.IObject, value uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	i.NotifyListenerAtValueBlock(listener, value, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

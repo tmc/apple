@@ -145,6 +145,9 @@ func (p PLDefaults) UserDefaultsObjectForKeyForApplicationIDSynchronize(key obje
 	return objectivec.Object{ID: rv}
 }
 
+func (_PLDefaultsClass PLDefaultsClass) AddActiveTaskingRequest(request objectivec.IObject) {
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("addActiveTaskingRequest:"), request)
+}
 func (_PLDefaultsClass PLDefaultsClass) AllDefaultsEnabled() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLDefaultsClass.class), objc.Sel("allDefaultsEnabled"))
 	return objectivec.Object{ID: rv}
@@ -260,6 +263,12 @@ func (_PLDefaultsClass PLDefaultsClass) OldFullMode() bool {
 func (_PLDefaultsClass PLDefaultsClass) RegisterEPLNotificationWithQueue(queue objectivec.IObject) {
 	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("registerEPLNotificationWithQueue:"), queue)
 }
+func (_PLDefaultsClass PLDefaultsClass) RemoveActiveTaskingRequest(request objectivec.IObject) {
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("removeActiveTaskingRequest:"), request)
+}
+func (_PLDefaultsClass PLDefaultsClass) RemoveAllActiveTaskingRequests() {
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("removeAllActiveTaskingRequests"))
+}
 func (_PLDefaultsClass PLDefaultsClass) ResetUserDefaultCacheForKey(key objectivec.IObject) {
 	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("resetUserDefaultCacheForKey:"), key)
 }
@@ -277,6 +286,9 @@ func (_PLDefaultsClass PLDefaultsClass) SetClassNameDebugEnabled(name objectivec
 }
 func (_PLDefaultsClass PLDefaultsClass) SetClassNameDebugEnabledForKey(name objectivec.IObject, enabled bool, key objectivec.IObject) {
 	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setClassName:debugEnabled:forKey:"), name, enabled, key)
+}
+func (_PLDefaultsClass PLDefaultsClass) SetLastUploadDateForSubmitReason(date objectivec.IObject, reason objectivec.IObject) {
+	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setLastUploadDate:ForSubmitReason:"), date, reason)
 }
 func (_PLDefaultsClass PLDefaultsClass) SetObjectForKey(object objectivec.IObject, key objectivec.IObject) {
 	objc.SendIfResponds[struct{}](objc.ID(_PLDefaultsClass.class), objc.Sel("setObject:forKey:"), object, key)

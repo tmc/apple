@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -169,8 +170,10 @@ func (g GTRelayedXPCConnection) CanSetRoutingPropertiesForMessage() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setRoutingPropertiesForMessage:"))
 }
 func (g GTRelayedXPCConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
-	_block1, _ := NewVoidBlock(handler2)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(handler2)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
 }
 func (g GTRelayedXPCConnection) Cancel() {
@@ -197,7 +200,8 @@ func (g GTRelayedXPCConnection) SendMessage(message objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:"), message)
 }
 func (g GTRelayedXPCConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
 }
 func (g GTRelayedXPCConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
@@ -207,7 +211,6 @@ func (g GTRelayedXPCConnection) SendMessageWithReplySyncError(sync objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -236,29 +239,21 @@ func (g GTRelayedXPCConnection) SetError(value objectivec.Object) {
 // ActivateWithMessageHandlerAndErrorHandlerSync is a synchronous wrapper around [GTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTRelayedXPCConnection) ActivateWithMessageHandlerAndErrorHandlerSync(ctx context.Context, handler VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.ActivateWithMessageHandlerAndErrorHandler(handler, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SendMessageReplyHandlerSync is a synchronous wrapper around [GTRelayedXPCConnection.SendMessageReplyHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTRelayedXPCConnection) SendMessageReplyHandlerSync(ctx context.Context, message objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SendMessageReplyHandler(message, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

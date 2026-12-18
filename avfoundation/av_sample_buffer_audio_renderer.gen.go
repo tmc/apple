@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -212,8 +213,12 @@ func NewAVSampleBufferAudioRenderer() AVSampleBufferAudioRenderer {
 	return rv
 }
 
-// Deprecated: use NewAVSampleBufferAudioRenderer instead.
-var NewSampleBufferAudioRenderer = NewAVSampleBufferAudioRenderer
+// Deprecated: Use [NewAVSampleBufferAudioRenderer] instead.
+//
+//go:fix inline
+func NewSampleBufferAudioRenderer() AVSampleBufferAudioRenderer {
+	return NewAVSampleBufferAudioRenderer()
+}
 
 // Flushes queued sample buffers with presentation time stamps later than or
 // equal to the specified time.
@@ -241,10 +246,11 @@ var NewSampleBufferAudioRenderer = NewAVSampleBufferAudioRenderer
 // because the source time was too close to (or earlier than) the current time
 // or because the current configuration of the receiver does not support
 // flushing at a particular time. In these cases, the caller can choose to
-// flush all enqueued media data by invoking
-// [AVSampleBufferDisplayLayer.Flush].
+// flush all enqueued media data by invoking [flush()].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferAudioRenderer/flush(fromSourceTime:completionHandler:)
+//
+// [flush()]: https://developer.apple.com/documentation/AVFoundation/AVSampleBufferDisplayLayer/flush()
 func (s AVSampleBufferAudioRenderer) FlushFromSourceTimeCompletionHandler(time coremedia.CMTime, completionHandler BoolHandler) {
 	_block1, _cleanup1 := NewBoolBlock(completionHandler)
 	defer _cleanup1()
@@ -511,29 +517,28 @@ func (s AVSampleBufferAudioRenderer) Error() foundation.NSError {
 // FlushFromSourceTime is a synchronous wrapper around [AVSampleBufferAudioRenderer.FlushFromSourceTimeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSampleBufferAudioRenderer) FlushFromSourceTime(ctx context.Context, time coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	s.FlushFromSourceTimeCompletionHandler(time, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	s.FlushFromSourceTimeCompletionHandler(time, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // RequestMediaDataWhenReadyOnQueueUsingBlockSync is a synchronous wrapper around [AVSampleBufferAudioRenderer.RequestMediaDataWhenReadyOnQueueUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSampleBufferAudioRenderer) RequestMediaDataWhenReadyOnQueueUsingBlockSync(ctx context.Context, queue dispatch.Queue) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.RequestMediaDataWhenReadyOnQueueUsingBlock(queue, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

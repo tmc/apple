@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -180,7 +181,8 @@ func (p LAPublicKey) CanVerifyUsingSecKeyAlgorithm(algorithm corefoundation.CFSt
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPublicKey/encrypt(_:algorithm:completion:)
 func (p LAPublicKey) EncryptDataSecKeyAlgorithmCompletion(data foundation.NSData, algorithm corefoundation.CFStringRef, handler DataErrorHandler) {
-	_block2, _ := NewDataErrorBlock(handler)
+	_block2, _cleanup2 := NewDataErrorBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](p.ID, objc.Sel("encryptData:secKeyAlgorithm:completion:"), data, algorithm, _block2)
 }
 
@@ -195,7 +197,8 @@ func (p LAPublicKey) EncryptDataSecKeyAlgorithmCompletion(data foundation.NSData
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPublicKey/exportBytes(completion:)
 func (p LAPublicKey) ExportBytesWithCompletion(handler DataErrorHandler) {
-	_block0, _ := NewDataErrorBlock(handler)
+	_block0, _cleanup0 := NewDataErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](p.ID, objc.Sel("exportBytesWithCompletion:"), _block0)
 }
 
@@ -216,7 +219,8 @@ func (p LAPublicKey) ExportBytesWithCompletion(handler DataErrorHandler) {
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LAPublicKey/verify(_:signature:algorithm:completion:)
 func (p LAPublicKey) VerifyDataSignatureSecKeyAlgorithmCompletion(signedData foundation.NSData, signature foundation.NSData, algorithm corefoundation.CFStringRef, handler ErrorHandler) {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	objc.Send[struct{}](p.ID, objc.Sel("verifyData:signature:secKeyAlgorithm:completion:"), signedData, signature, algorithm, _block3)
 }
 
@@ -227,16 +231,26 @@ func (p LAPublicKey) EncryptDataSecKeyAlgorithmCompletionSync(ctx context.Contex
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	p.EncryptDataSecKeyAlgorithmCompletion(data, algorithm, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	p.EncryptDataSecKeyAlgorithmCompletion(data, algorithm, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // ExportBytes is a synchronous wrapper around [LAPublicKey.ExportBytesWithCompletion].
@@ -246,29 +260,44 @@ func (p LAPublicKey) ExportBytes(ctx context.Context) (*foundation.NSData, error
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	p.ExportBytesWithCompletion(func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	p.ExportBytesWithCompletion(func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // VerifyDataSignatureSecKeyAlgorithmCompletionSync is a synchronous wrapper around [LAPublicKey.VerifyDataSignatureSecKeyAlgorithmCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p LAPublicKey) VerifyDataSignatureSecKeyAlgorithmCompletionSync(ctx context.Context, signedData foundation.NSData, signature foundation.NSData, algorithm corefoundation.CFStringRef) error {
-	done := make(chan error, 1)
-	p.VerifyDataSignatureSecKeyAlgorithmCompletion(signedData, signature, algorithm, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	p.VerifyDataSignatureSecKeyAlgorithmCompletion(signedData, signature, algorithm, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

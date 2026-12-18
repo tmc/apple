@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -120,11 +121,13 @@ func (s SLSFullScreenPidReporter) ReceiveMessages(messages objectivec.IObject) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("receiveMessages:"), messages)
 }
 func (s SLSFullScreenPidReporter) ReportFullScreenStatusWithFilterAndHandler(filter objectivec.IObject, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("reportFullScreenStatusWithFilter:andHandler:"), filter, _block1)
 }
 func (s SLSFullScreenPidReporter) SetDisconnectHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setDisconnectHandler:"), _block0)
 }
 
@@ -136,29 +139,21 @@ func (_SLSFullScreenPidReporterClass SLSFullScreenPidReporterClass) SharedReport
 // ReportFullScreenStatusWithFilterAndHandlerSync is a synchronous wrapper around [SLSFullScreenPidReporter.ReportFullScreenStatusWithFilterAndHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSFullScreenPidReporter) ReportFullScreenStatusWithFilterAndHandlerSync(ctx context.Context, filter objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.ReportFullScreenStatusWithFilterAndHandler(filter, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetDisconnectHandlerSync is a synchronous wrapper around [SLSFullScreenPidReporter.SetDisconnectHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSFullScreenPidReporter) SetDisconnectHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetDisconnectHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

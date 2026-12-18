@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -140,32 +141,33 @@ func NewGTBulkDataServiceXPCProxyWithConnectionRemoteProperties(connection objec
 }
 
 func (g GTBulkDataServiceXPCProxy) DownloadDataCompletionHandler(data uint64, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadData:completionHandler:"), data, _block1)
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataError(data uint64) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptionsChunkHandler(data uint64, options objectivec.IObject, handler VoidHandler) {
-	_block2, _ := NewVoidBlock(handler)
+	_block2, _cleanup2 := NewVoidBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadData:usingTransferOptions:chunkHandler:"), data, options, _block2)
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptionsCompletionHandler(data uint64, options objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadData:usingTransferOptions:completionHandler:"), data, options, _block2)
 }
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptionsError(data uint64, options objectivec.IObject) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadData:usingTransferOptions:error:"), data, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -175,7 +177,6 @@ func (g GTBulkDataServiceXPCProxy) NewUploadWithDescriptorError(descriptor objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("newUploadWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -189,7 +190,6 @@ func (g GTBulkDataServiceXPCProxy) UploadChunkForHandleIsFinalChunkError(chunk o
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("uploadChunk:forHandle:isFinalChunk:error:"), chunk, handle, chunk2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -199,28 +199,28 @@ func (g GTBulkDataServiceXPCProxy) UploadChunkForHandleIsFinalChunkError(chunk o
 
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataCompletionHandler(data objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("uploadData:completionHandler:"), data, _block1)
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataError(data objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("uploadData:error:"), data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
 
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataUsingTransferOptionsCompletionHandler(data objectivec.IObject, options objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("uploadData:usingTransferOptions:completionHandler:"), data, options, _block2)
 }
 func (g GTBulkDataServiceXPCProxy) UploadDataUsingTransferOptionsError(data objectivec.IObject, options objectivec.IObject) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("uploadData:usingTransferOptions:error:"), data, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -234,74 +234,90 @@ func (g GTBulkDataServiceXPCProxy) InitWithConnectionRemoteProperties(connection
 // DownloadData is a synchronous wrapper around [GTBulkDataServiceXPCProxy.DownloadDataCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTBulkDataServiceXPCProxy) DownloadData(ctx context.Context, data uint64) error {
-	done := make(chan error, 1)
-	g.DownloadDataCompletionHandler(data, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.DownloadDataCompletionHandler(data, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // DownloadDataUsingTransferOptionsChunkHandlerSync is a synchronous wrapper around [GTBulkDataServiceXPCProxy.DownloadDataUsingTransferOptionsChunkHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptionsChunkHandlerSync(ctx context.Context, data uint64, options objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.DownloadDataUsingTransferOptionsChunkHandler(data, options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // DownloadDataUsingTransferOptions is a synchronous wrapper around [GTBulkDataServiceXPCProxy.DownloadDataUsingTransferOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTBulkDataServiceXPCProxy) DownloadDataUsingTransferOptions(ctx context.Context, data uint64, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.DownloadDataUsingTransferOptionsCompletionHandler(data, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.DownloadDataUsingTransferOptionsCompletionHandler(data, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // UploadData is a synchronous wrapper around [GTBulkDataServiceXPCProxy.UploadDataCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTBulkDataServiceXPCProxy) UploadData(ctx context.Context, data objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.UploadDataCompletionHandler(data, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.UploadDataCompletionHandler(data, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // UploadDataUsingTransferOptions is a synchronous wrapper around [GTBulkDataServiceXPCProxy.UploadDataUsingTransferOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTBulkDataServiceXPCProxy) UploadDataUsingTransferOptions(ctx context.Context, data objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.UploadDataUsingTransferOptionsCompletionHandler(data, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.UploadDataUsingTransferOptionsCompletionHandler(data, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

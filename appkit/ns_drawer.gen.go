@@ -757,8 +757,12 @@ func NewNSDrawer() NSDrawer {
 	return rv
 }
 
-// Deprecated: use NewNSDrawer instead.
-var NewDrawer = NewNSDrawer
+// Deprecated: Use [NewNSDrawer] instead.
+//
+//go:fix inline
+func NewDrawer() NSDrawer {
+	return NewNSDrawer()
+}
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -771,8 +775,12 @@ func NewNSDrawerWithCoder(coder foundation.INSCoder) NSDrawer {
 	return NSDrawerFromID(rv)
 }
 
-// Deprecated: use NewNSDrawerWithCoder instead.
-var NewDrawerWithCoder = NewNSDrawerWithCoder
+// Deprecated: Use [NewNSDrawerWithCoder] instead.
+//
+//go:fix inline
+func NewDrawerWithCoder(coder foundation.INSCoder) NSDrawer {
+	return NewNSDrawerWithCoder(coder)
+}
 
 // Creates a new drawer with the given size on the specified edge of the
 // parent window.
@@ -801,8 +809,12 @@ func NewNSDrawerWithContentSizePreferredEdge(contentSize corefoundation.CGSize, 
 	return NSDrawerFromID(rv)
 }
 
-// Deprecated: use NewNSDrawerWithContentSizePreferredEdge instead.
-var NewDrawerWithContentSizePreferredEdge = NewNSDrawerWithContentSizePreferredEdge
+// Deprecated: Use [NewNSDrawerWithContentSizePreferredEdge] instead.
+//
+//go:fix inline
+func NewDrawerWithContentSizePreferredEdge(contentSize corefoundation.CGSize, edge foundation.NSRectEdge) NSDrawer {
+	return NewNSDrawerWithContentSizePreferredEdge(contentSize, edge)
+}
 
 // Returns the activation point for the user interface element.
 //

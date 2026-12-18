@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -162,18 +163,30 @@ func NewDvtVMUGraphStackLogReader() DvtVMUGraphStackLogReader {
 
 func NewDvtVMUGraphStackLogReaderWithCoder(coder objectivec.IObject) DvtVMUGraphStackLogReader {
 	instance := getDvtVMUGraphStackLogReaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUGraphStackLogReader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUGraphStackLogReaderFromID(rv)
 }
 
 func NewDvtVMUGraphStackLogReaderWithCoreSymbolicatorGraphDebugTimerZonesZonesCount(core objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, zones *VMUZoneNode, count uint32) DvtVMUGraphStackLogReader {
 	instance := getDvtVMUGraphStackLogReaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCore:symbolicator:graph:debugTimer:zones:zonesCount:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUGraphStackLogReader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCore:symbolicator:graph:debugTimer:zones:zonesCount:"), core, symbolicator, graph, timer, unsafe.Pointer(zones), count)
 	return DvtVMUGraphStackLogReaderFromID(rv)
 }
 
 func NewDvtVMUGraphStackLogReaderWithTaskSymbolicatorGraphDebugTimerCollectDisklogs(task objectivec.IObject, symbolicator CSTypeRef, graph objectivec.IObject, timer objectivec.IObject, disklogs bool) DvtVMUGraphStackLogReader {
 	instance := getDvtVMUGraphStackLogReaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:symbolicator:graph:debugTimer:collectDisklogs:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUGraphStackLogReader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:symbolicator:graph:debugTimer:collectDisklogs:"), task, symbolicator, graph, timer, disklogs)
 	return DvtVMUGraphStackLogReaderFromID(rv)
 }
@@ -241,7 +254,8 @@ func (d DvtVMUGraphStackLogReader) CopyOriginalUniquingTable(table objectivec.IO
 	return rv
 }
 func (d DvtVMUGraphStackLogReader) EnumerateUniquingTable(table VoidHandler) {
-	_block0, _ := NewVoidBlock(table)
+	_block0, _cleanup0 := NewVoidBlock(table)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateUniquingTable:"), _block0)
 }
 func (d DvtVMUGraphStackLogReader) PopulateBacktraceUniquingTableWithCoreZonesZonesCount(core objectivec.IObject, zones *VMUZoneNode, count uint32) bool {
@@ -260,7 +274,8 @@ func (d DvtVMUGraphStackLogReader) StackIDForNode(node uint32) uint64 {
 	return rv
 }
 func (d DvtVMUGraphStackLogReader) StreamFullStackLogsToBlock(block VoidHandler) int32 {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("streamFullStackLogsToBlock:"), _block0)
 	return rv
 }
@@ -315,29 +330,21 @@ func (d DvtVMUGraphStackLogReader) NodesInUniquingTable() uint64 {
 // EnumerateUniquingTableSync is a synchronous wrapper around [DvtVMUGraphStackLogReader.EnumerateUniquingTable].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUGraphStackLogReader) EnumerateUniquingTableSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateUniquingTable(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // StreamFullStackLogsToBlockSync is a synchronous wrapper around [DvtVMUGraphStackLogReader.StreamFullStackLogsToBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUGraphStackLogReader) StreamFullStackLogsToBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.StreamFullStackLogsToBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

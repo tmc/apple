@@ -123,8 +123,12 @@ func NewAVAssetWriterInputPixelBufferAdaptor() AVAssetWriterInputPixelBufferAdap
 	return rv
 }
 
-// Deprecated: use NewAVAssetWriterInputPixelBufferAdaptor instead.
-var NewAssetWriterInputPixelBufferAdaptor = NewAVAssetWriterInputPixelBufferAdaptor
+// Deprecated: Use [NewAVAssetWriterInputPixelBufferAdaptor] instead.
+//
+//go:fix inline
+func NewAssetWriterInputPixelBufferAdaptor() AVAssetWriterInputPixelBufferAdaptor {
+	return NewAVAssetWriterInputPixelBufferAdaptor()
+}
 
 // Creates a new pixel buffer adaptor to receive pixel buffers for writing to
 // the output file.
@@ -153,8 +157,12 @@ func NewAVAssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBuffe
 	return AVAssetWriterInputPixelBufferAdaptorFromID(rv)
 }
 
-// Deprecated: use NewAVAssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes instead.
-var NewAssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes = NewAVAssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes
+// Deprecated: Use [NewAVAssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes] instead.
+//
+//go:fix inline
+func NewAssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes(input IAVAssetWriterInput, sourcePixelBufferAttributes foundation.INSDictionary) AVAssetWriterInputPixelBufferAdaptor {
+	return NewAVAssetWriterInputPixelBufferAdaptorWithAssetWriterInputSourcePixelBufferAttributes(input, sourcePixelBufferAttributes)
+}
 
 // Returns a new pixel buffer adaptor that appends pixel buffers to write to
 // the output file.
@@ -192,9 +200,8 @@ func (_AVAssetWriterInputPixelBufferAdaptorClass AVAssetWriterInputPixelBufferAd
 // # Discussion
 //
 // For maximum efficiency, you should create [CVPixelBuffer] objects for
-// [AVAssetWriterInputPixelBufferAdaptor.AppendPixelBufferWithPresentationTime]
-// by using this pool with the [CVPixelBufferPoolCreatePixelBuffer(_:_:_:)]
-// function.
+// [append(_:withPresentationTime:)] by using this pool with the
+// [CVPixelBufferPoolCreatePixelBuffer(_:_:_:)] function.
 //
 // This value is `nil` prior to calling
 // [AVAssetWriter.StartSessionAtSourceTime]on the associated [AVAssetWriter]
@@ -206,6 +213,7 @@ func (_AVAssetWriterInputPixelBufferAdaptorClass AVAssetWriterInputPixelBufferAd
 //
 // [CVPixelBufferPoolCreatePixelBuffer(_:_:_:)]: https://developer.apple.com/documentation/CoreVideo/CVPixelBufferPoolCreatePixelBuffer(_:_:_:)
 // [CVPixelBuffer]: https://developer.apple.com/documentation/CoreVideo/cvpixelbuffer-q2e
+// [append(_:withPresentationTime:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInputPixelBufferAdaptor/append(_:withPresentationTime:)
 func (a AVAssetWriterInputPixelBufferAdaptor) PixelBufferPool() corevideo.CVImageBufferRef {
 	rv := objc.Send[corevideo.CVImageBufferRef](a.ID, objc.Sel("pixelBufferPool"))
 	return corevideo.CVImageBufferRef(rv)

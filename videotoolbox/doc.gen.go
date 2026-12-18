@@ -60,7 +60,14 @@
 //
 // # Errors
 //
-//   - [Error Code Constants]: Constants for Video Toolbox operation error codes.//
+//   - [Error Code Constants]: Constants for Video Toolbox operation error codes.
+//
+// # Variables
+//
+//   - [KVTCompressionPreset_ConsistentQuality]
+//   - [KVTCompressionPropertyKey_ConstantQualityFactor]
+//   - [KVTCompressionPropertyKey_LogTransferFunction]: Indicates that the transfer function or gamma of the content is a log format and identifies the specific log curve.
+//   - [KVTProjectionKind_AppleImmersiveVideo]//
 //
 // # Key Types
 //

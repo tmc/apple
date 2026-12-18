@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -112,11 +113,13 @@ func NewCaptureICBSnapshot() CaptureICBSnapshot {
 }
 
 func (c CaptureICBSnapshot) AddRangeShapshot4EncodeRangeCopy(shapshot4 uint64, copy_ VoidHandler) {
-	_block1, _ := NewVoidBlock(copy_)
+	_block1, _cleanup1 := NewVoidBlock(copy_)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addRangeShapshot4:encodeRangeCopy:"), shapshot4, _block1)
 }
 func (c CaptureICBSnapshot) AddRangeShapshotOffsetEncodeRangeCopy(shapshot objectivec.IObject, offset uint64, copy_ VoidHandler) {
-	_block2, _ := NewVoidBlock(copy_)
+	_block2, _cleanup2 := NewVoidBlock(copy_)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addRangeShapshot:offset:encodeRangeCopy:"), shapshot, offset, _block2)
 }
 func (c CaptureICBSnapshot) AllocateRangeSnapshot() {
@@ -126,7 +129,8 @@ func (c CaptureICBSnapshot) Serialize() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("serialize"))
 }
 func (c CaptureICBSnapshot) InitWithICBMapTraceEncoderEncodeCopy(icb objectivec.IObject, map_ objectivec.IObject, encoder *GTTraceEncoder, copy_ VoidHandler) CaptureICBSnapshot {
-	_block3, _ := NewVoidBlock(copy_)
+	_block3, _cleanup3 := NewVoidBlock(copy_)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[CaptureICBSnapshot](c.ID, objc.Sel("initWithICB:map:traceEncoder:encodeCopy:"), icb, map_, encoder, _block3)
 	return rv
 }
@@ -147,44 +151,21 @@ func (c CaptureICBSnapshot) RangeArg() byte {
 // AddRangeShapshot4EncodeRangeCopySync is a synchronous wrapper around [CaptureICBSnapshot.AddRangeShapshot4EncodeRangeCopy].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureICBSnapshot) AddRangeShapshot4EncodeRangeCopySync(ctx context.Context, shapshot4 uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.AddRangeShapshot4EncodeRangeCopy(shapshot4, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // AddRangeShapshotOffsetEncodeRangeCopySync is a synchronous wrapper around [CaptureICBSnapshot.AddRangeShapshotOffsetEncodeRangeCopy].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureICBSnapshot) AddRangeShapshotOffsetEncodeRangeCopySync(ctx context.Context, shapshot objectivec.IObject, offset uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.AddRangeShapshotOffsetEncodeRangeCopy(shapshot, offset, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithICBMapTraceEncoderEncodeCopySync is a synchronous wrapper around [CaptureICBSnapshot.InitWithICBMapTraceEncoderEncodeCopy].
-// It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureICBSnapshot) InitWithICBMapTraceEncoderEncodeCopySync(ctx context.Context, icb objectivec.IObject, map_ objectivec.IObject, encoder *GTTraceEncoder) error {
-	done := make(chan struct{}, 1)
-	c.InitWithICBMapTraceEncoderEncodeCopy(icb, map_, encoder, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -129,8 +129,12 @@ func NewNSScriptWhoseTest() NSScriptWhoseTest {
 	return rv
 }
 
-// Deprecated: use NewNSScriptWhoseTest instead.
-var NewScriptWhoseTest = NewNSScriptWhoseTest
+// Deprecated: Use [NewNSScriptWhoseTest] instead.
+//
+//go:fix inline
+func NewScriptWhoseTest() NSScriptWhoseTest {
+	return NewNSScriptWhoseTest()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptWhoseTest/init(coder:)
 func NewNSScriptWhoseTestWithCoder(inCoder INSCoder) NSScriptWhoseTest {
@@ -139,8 +143,12 @@ func NewNSScriptWhoseTestWithCoder(inCoder INSCoder) NSScriptWhoseTest {
 	return NSScriptWhoseTestFromID(rv)
 }
 
-// Deprecated: use NewNSScriptWhoseTestWithCoder instead.
-var NewScriptWhoseTestWithCoder = NewNSScriptWhoseTestWithCoder
+// Deprecated: Use [NewNSScriptWhoseTestWithCoder] instead.
+//
+//go:fix inline
+func NewScriptWhoseTestWithCoder(inCoder INSCoder) NSScriptWhoseTest {
+	return NewNSScriptWhoseTestWithCoder(inCoder)
+}
 
 // Returns a Boolean value that indicates whether the test represented by the
 // receiver evaluates to true.

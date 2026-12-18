@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -420,18 +421,17 @@ func (_HTTPCookieStorageClass HTTPCookieStorageClass) SharedHTTPCookieStorage() 
 // GetCookiesForTask is a synchronous wrapper around [HTTPCookieStorage.GetCookiesForTaskCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (h HTTPCookieStorage) GetCookiesForTask(ctx context.Context, task INSURLSessionTask) ([]NSHTTPCookie, error) {
-	done := make(chan []NSHTTPCookie, 1)
+	done := objcresult.New(func(*[]NSHTTPCookie) {})
 	h.GetCookiesForTaskCompletionHandler(task, func(val *[]NSHTTPCookie) {
 		var out []NSHTTPCookie
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }

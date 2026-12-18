@@ -185,8 +185,12 @@ func NewAVCaptureTimecodeGenerator() AVCaptureTimecodeGenerator {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureTimecodeGenerator instead.
-var NewCaptureTimecodeGenerator = NewAVCaptureTimecodeGenerator
+// Deprecated: Use [NewAVCaptureTimecodeGenerator] instead.
+//
+//go:fix inline
+func NewCaptureTimecodeGenerator() AVCaptureTimecodeGenerator {
+	return NewAVCaptureTimecodeGenerator()
+}
 
 // Generates an initial timecode intended to be the first in a sequence.
 //

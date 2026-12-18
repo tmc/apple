@@ -10,6 +10,7 @@ import (
 
 	"github.com/tmc/apple/audiotoolbox"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -158,7 +159,6 @@ func (a AVAudioUnit) LoadAudioUnitPresetAtURLError(url foundation.NSURL) (bool, 
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("loadAudioUnitPresetAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -254,14 +254,24 @@ func (ac AVAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx contex
 		val *AVAudioUnit
 		err error
 	}
-	done := make(chan result, 1)
-	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(audioComponentDescription, options, func(val *AVAudioUnit, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(audioComponentDescription, options, func(val *AVAudioUnit, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

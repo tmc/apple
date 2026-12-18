@@ -312,8 +312,12 @@ func NewNSURLRequest() NSURLRequest {
 	return rv
 }
 
-// Deprecated: use NewNSURLRequest instead.
-var NewURLRequest = NewNSURLRequest
+// Deprecated: Use [NewNSURLRequest] instead.
+//
+//go:fix inline
+func NewURLRequest() NSURLRequest {
+	return NewNSURLRequest()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func NewNSURLRequestWithCoder(coder INSCoder) NSURLRequest {
@@ -322,8 +326,12 @@ func NewNSURLRequestWithCoder(coder INSCoder) NSURLRequest {
 	return NSURLRequestFromID(rv)
 }
 
-// Deprecated: use NewNSURLRequestWithCoder instead.
-var NewURLRequestWithCoder = NewNSURLRequestWithCoder
+// Deprecated: Use [NewNSURLRequestWithCoder] instead.
+//
+//go:fix inline
+func NewURLRequestWithCoder(coder INSCoder) NSURLRequest {
+	return NewNSURLRequestWithCoder(coder)
+}
 
 // Creates a URL request for a specified URL.
 //
@@ -346,8 +354,12 @@ func NewNSURLRequestWithURL(URL INSURL) NSURLRequest {
 	return NSURLRequestFromID(rv)
 }
 
-// Deprecated: use NewNSURLRequestWithURL instead.
-var NewURLRequestWithURL = NewNSURLRequestWithURL
+// Deprecated: Use [NewNSURLRequestWithURL] instead.
+//
+//go:fix inline
+func NewURLRequestWithURL(URL INSURL) NSURLRequest {
+	return NewNSURLRequestWithURL(URL)
+}
 
 // Creates a URL request with the specified URL, cache policy, and timeout
 // values.
@@ -373,8 +385,12 @@ func NewNSURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NS
 	return NSURLRequestFromID(rv)
 }
 
-// Deprecated: use NewNSURLRequestWithURLCachePolicyTimeoutInterval instead.
-var NewURLRequestWithURLCachePolicyTimeoutInterval = NewNSURLRequestWithURLCachePolicyTimeoutInterval
+// Deprecated: Use [NewNSURLRequestWithURLCachePolicyTimeoutInterval] instead.
+//
+//go:fix inline
+func NewURLRequestWithURLCachePolicyTimeoutInterval(URL INSURL, cachePolicy NSURLRequestCachePolicy, timeoutInterval float64) NSURLRequest {
+	return NewNSURLRequestWithURLCachePolicyTimeoutInterval(URL, cachePolicy, timeoutInterval)
+}
 
 // Creates a URL request for a specified URL.
 //

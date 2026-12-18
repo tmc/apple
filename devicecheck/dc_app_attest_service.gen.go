@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -196,7 +197,8 @@ func NewDCAppAttestService() DCAppAttestService {
 //
 // [DCError]: https://developer.apple.com/documentation/DeviceCheck/DCError-swift.struct
 func (d DCAppAttestService) GenerateKeyWithCompletionHandler(completionHandler StringErrorHandler) {
-	_block0, _ := NewStringErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewStringErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("generateKeyWithCompletionHandler:"), _block0)
 }
 
@@ -253,7 +255,8 @@ func (d DCAppAttestService) GenerateKeyWithCompletionHandler(completionHandler S
 // [Validating apps that connect to your server]: https://developer.apple.com/documentation/DeviceCheck/validating-apps-that-connect-to-your-server
 // [serverUnavailable]: https://developer.apple.com/documentation/DeviceCheck/DCError-swift.struct/serverUnavailable
 func (d DCAppAttestService) AttestKeyClientDataHashCompletionHandler(keyId string, clientDataHash foundation.NSData, completionHandler DataErrorHandler) {
-	_block2, _ := NewDataErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewDataErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](d.ID, objc.Sel("attestKey:clientDataHash:completionHandler:"), objc.String(keyId), clientDataHash, _block2)
 }
 
@@ -296,7 +299,8 @@ func (d DCAppAttestService) AttestKeyClientDataHashCompletionHandler(keyId strin
 // [DCError]: https://developer.apple.com/documentation/DeviceCheck/DCError-swift.struct
 // [Establishing your app’s integrity]: https://developer.apple.com/documentation/DeviceCheck/establishing-your-app-s-integrity
 func (d DCAppAttestService) GenerateAssertionClientDataHashCompletionHandler(keyId string, clientDataHash foundation.NSData, completionHandler DataErrorHandler) {
-	_block2, _ := NewDataErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewDataErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](d.ID, objc.Sel("generateAssertion:clientDataHash:completionHandler:"), objc.String(keyId), clientDataHash, _block2)
 }
 
@@ -343,16 +347,26 @@ func (d DCAppAttestService) GenerateKey(ctx context.Context) (*string, error) {
 		val *string
 		err error
 	}
-	done := make(chan result, 1)
-	d.GenerateKeyWithCompletionHandler(func(val *string, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	d.GenerateKeyWithCompletionHandler(func(val *string, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // AttestKeyClientDataHash is a synchronous wrapper around [DCAppAttestService.AttestKeyClientDataHashCompletionHandler].
@@ -362,16 +376,26 @@ func (d DCAppAttestService) AttestKeyClientDataHash(ctx context.Context, keyId s
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	d.AttestKeyClientDataHashCompletionHandler(keyId, clientDataHash, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	d.AttestKeyClientDataHashCompletionHandler(keyId, clientDataHash, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // GenerateAssertionClientDataHash is a synchronous wrapper around [DCAppAttestService.GenerateAssertionClientDataHashCompletionHandler].
@@ -381,14 +405,24 @@ func (d DCAppAttestService) GenerateAssertionClientDataHash(ctx context.Context,
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	d.GenerateAssertionClientDataHashCompletionHandler(keyId, clientDataHash, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	d.GenerateAssertionClientDataHashCompletionHandler(keyId, clientDataHash, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

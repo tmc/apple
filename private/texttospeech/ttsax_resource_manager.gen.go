@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -49,7 +50,6 @@ func (tc TTSAXResourceManagerClass) Alloc() TTSAXResourceManager {
 //   - [TTSAXResourceManager._observers]
 //   - [TTSAXResourceManager.Set_observers]
 //   - [TTSAXResourceManager._performBlockOnObservers]
-//   - [TTSAXResourceManager._resourceWithVoiceIdAssetId]
 //   - [TTSAXResourceManager._resourcesWithTypeSubTypeLanguageCode]
 //   - [TTSAXResourceManager.AddObserver]
 //   - [TTSAXResourceManager.AllAvailableLanguages]
@@ -86,7 +86,6 @@ var _ ITTSAXResourceManager = TTSAXResourceManager{}
 //   - [ITTSAXResourceManager._observers]
 //   - [ITTSAXResourceManager.Set_observers]
 //   - [ITTSAXResourceManager._performBlockOnObservers]
-//   - [ITTSAXResourceManager._resourceWithVoiceIdAssetId]
 //   - [ITTSAXResourceManager._resourcesWithTypeSubTypeLanguageCode]
 //   - [ITTSAXResourceManager.AddObserver]
 //   - [ITTSAXResourceManager.AllAvailableLanguages]
@@ -112,7 +111,6 @@ type ITTSAXResourceManager interface {
 	_observers() foundation.NSHashTable
 	Set_observers(value foundation.NSHashTable)
 	_performBlockOnObservers(observers VoidHandler)
-	_resourceWithVoiceIdAssetId(id objectivec.IObject, id2 objectivec.IObject) objectivec.IObject
 	_resourcesWithTypeSubTypeLanguageCode(type_ uint64, type_2 uint64, code objectivec.IObject) objectivec.IObject
 	AddObserver(observer objectivec.IObject)
 	AllAvailableLanguages() foundation.INSSet
@@ -152,7 +150,8 @@ func NewTTSAXResourceManager() TTSAXResourceManager {
 }
 
 func (t TTSAXResourceManager) _performBlockOnObservers(observers VoidHandler) {
-	_block0, _ := NewVoidBlock(observers)
+	_block0, _cleanup0 := NewVoidBlock(observers)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](t.ID, objc.Sel("_performBlockOnObservers:"), _block0)
 }
 
@@ -169,24 +168,6 @@ func (t TTSAXResourceManager) PerformBlockOnObservers(observers VoidHandler) err
 // CanPerformBlockOnObservers reports whether the receiver responds to the private selector _performBlockOnObservers:.
 func (t TTSAXResourceManager) CanPerformBlockOnObservers() bool {
 	return objc.RespondsToSelector(t.ID, objc.Sel("_performBlockOnObservers:"))
-}
-func (t TTSAXResourceManager) _resourceWithVoiceIdAssetId(id objectivec.IObject, id2 objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_resourceWithVoiceId:assetId:"), id, id2)
-	return objectivec.Object{ID: rv}
-}
-
-// ResourceWithVoiceIdAssetId is an exported wrapper for the private method _resourceWithVoiceIdAssetId.
-func (t TTSAXResourceManager) ResourceWithVoiceIdAssetId(id objectivec.IObject, id2 objectivec.IObject) (objectivec.IObject, error) {
-	if !objc.RespondsToSelector(t.ID, objc.Sel("_resourceWithVoiceId:assetId:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_resourceWithVoiceId:assetId:"}
-		return nil, err
-	}
-	return t._resourceWithVoiceIdAssetId(id, id2), nil
-}
-
-// CanResourceWithVoiceIdAssetId reports whether the receiver responds to the private selector _resourceWithVoiceId:assetId:.
-func (t TTSAXResourceManager) CanResourceWithVoiceIdAssetId() bool {
-	return objc.RespondsToSelector(t.ID, objc.Sel("_resourceWithVoiceId:assetId:"))
 }
 func (t TTSAXResourceManager) _resourcesWithTypeSubTypeLanguageCode(type_ uint64, type_2 uint64, code objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("_resourcesWithType:subType:languageCode:"), type_, type_2, code)
@@ -293,14 +274,10 @@ func (t TTSAXResourceManager) SetAllAvailableLanguages(value foundation.INSSet) 
 // _performBlockOnObserversSync is a synchronous wrapper around [TTSAXResourceManager._performBlockOnObservers].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TTSAXResourceManager) _performBlockOnObserversSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t._performBlockOnObservers(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

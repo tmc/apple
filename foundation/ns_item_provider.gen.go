@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/uniformtypeidentifiers"
@@ -363,8 +364,12 @@ func NewNSItemProvider() NSItemProvider {
 	return rv
 }
 
-// Deprecated: use NewNSItemProvider instead.
-var NewItemProvider = NewNSItemProvider
+// Deprecated: Use [NewNSItemProvider] instead.
+//
+//go:fix inline
+func NewItemProvider() NSItemProvider {
+	return NewNSItemProvider()
+}
 
 // Provides data-backed content from an existing file.
 //
@@ -390,8 +395,12 @@ func NewNSItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: use NewNSItemProviderWithContentsOfURL instead.
-var NewItemProviderWithContentsOfURL = NewNSItemProviderWithContentsOfURL
+// Deprecated: Use [NewNSItemProviderWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewItemProviderWithContentsOfURL(fileURL INSURL) NSItemProvider {
+	return NewNSItemProviderWithContentsOfURL(fileURL)
+}
 
 // Provides data-backed content from an existing file with the specified
 // parameters.
@@ -425,8 +434,12 @@ func NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibili
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: use NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility instead.
-var NewItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility = NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility
+// Deprecated: Use [NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility] instead.
+//
+//go:fix inline
+func NewItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL INSURL, contentType objectivec.IObject, openInPlace bool, coordinated bool, visibility NSItemProviderRepresentationVisibility) NSItemProvider {
+	return NewNSItemProviderWithContentsOfURLContentTypeOpenInPlaceCoordinatedVisibility(fileURL, contentType, openInPlace, coordinated, visibility)
+}
 
 // Creates an item provider with an object, according to the item provider
 // type coercion policy.
@@ -454,8 +467,12 @@ func NewNSItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: use NewNSItemProviderWithItemTypeIdentifier instead.
-var NewItemProviderWithItemTypeIdentifier = NewNSItemProviderWithItemTypeIdentifier
+// Deprecated: Use [NewNSItemProviderWithItemTypeIdentifier] instead.
+//
+//go:fix inline
+func NewItemProviderWithItemTypeIdentifier(item NSSecureCoding, typeIdentifier string) NSItemProvider {
+	return NewNSItemProviderWithItemTypeIdentifier(item, typeIdentifier)
+}
 
 // Creates a new item provider, employing a specified object’s type
 // identifiers to specify the data representations eligible for the provider
@@ -470,8 +487,12 @@ func NewNSItemProviderWithObject(object NSItemProviderWriting) NSItemProvider {
 	return NSItemProviderFromID(rv)
 }
 
-// Deprecated: use NewNSItemProviderWithObject instead.
-var NewItemProviderWithObject = NewNSItemProviderWithObject
+// Deprecated: Use [NewNSItemProviderWithObject] instead.
+//
+//go:fix inline
+func NewItemProviderWithObject(object NSItemProviderWriting) NSItemProvider {
+	return NewNSItemProviderWithObject(object)
+}
 
 // Provides data-backed content from an existing file.
 //
@@ -1210,16 +1231,24 @@ func (i NSItemProvider) LoadItemForTypeIdentifierOptions(ctx context.Context, ty
 		val NSSecureCoding
 		err error
 	}
-	done := make(chan result, 1)
-	i.LoadItemForTypeIdentifierOptionsCompletionHandler(typeIdentifier, options, func(val NSSecureCoding, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	i.LoadItemForTypeIdentifierOptionsCompletionHandler(typeIdentifier, options, func(val NSSecureCoding, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadDataRepresentationForTypeIdentifier is a synchronous wrapper around [NSItemProvider.LoadDataRepresentationForTypeIdentifierCompletionHandler].
@@ -1229,16 +1258,26 @@ func (i NSItemProvider) LoadDataRepresentationForTypeIdentifier(ctx context.Cont
 		val *NSData
 		err error
 	}
-	done := make(chan result, 1)
-	i.LoadDataRepresentationForTypeIdentifierCompletionHandler(typeIdentifier, func(val *NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	i.LoadDataRepresentationForTypeIdentifierCompletionHandler(typeIdentifier, func(val *NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadFileRepresentationForTypeIdentifier is a synchronous wrapper around [NSItemProvider.LoadFileRepresentationForTypeIdentifierCompletionHandler].
@@ -1248,16 +1287,26 @@ func (i NSItemProvider) LoadFileRepresentationForTypeIdentifier(ctx context.Cont
 		val *NSURL
 		err error
 	}
-	done := make(chan result, 1)
-	i.LoadFileRepresentationForTypeIdentifierCompletionHandler(typeIdentifier, func(val *NSURL, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	i.LoadFileRepresentationForTypeIdentifierCompletionHandler(typeIdentifier, func(val *NSURL, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadObjectOfClass is a synchronous wrapper around [NSItemProvider.LoadObjectOfClassCompletionHandler].
@@ -1267,16 +1316,26 @@ func (i NSItemProvider) LoadObjectOfClass(ctx context.Context, aClass objc.Class
 		val NSItemProviderReading
 		err error
 	}
-	done := make(chan result, 1)
-	i.LoadObjectOfClassCompletionHandler(aClass, func(val NSItemProviderReading, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	i.LoadObjectOfClassCompletionHandler(aClass, func(val NSItemProviderReading, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadPreviewImageWithOptions is a synchronous wrapper around [NSItemProvider.LoadPreviewImageWithOptionsCompletionHandler].
@@ -1286,16 +1345,24 @@ func (i NSItemProvider) LoadPreviewImageWithOptions(ctx context.Context, options
 		val NSSecureCoding
 		err error
 	}
-	done := make(chan result, 1)
-	i.LoadPreviewImageWithOptionsCompletionHandler(options, func(val NSSecureCoding, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	i.LoadPreviewImageWithOptionsCompletionHandler(options, func(val NSSecureCoding, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RegisterItemForTypeIdentifierLoadHandlerSync is a synchronous wrapper around [NSItemProvider.RegisterItemForTypeIdentifierLoadHandler].
@@ -1305,16 +1372,24 @@ func (i NSItemProvider) RegisterItemForTypeIdentifierLoadHandlerSync(ctx context
 		val objectivec.Class
 		err error
 	}
-	done := make(chan result, 1)
-	i.RegisterItemForTypeIdentifierLoadHandler(typeIdentifier, func(val objectivec.Class, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(objectivec.Class), ctx.Err()
+	i.RegisterItemForTypeIdentifierLoadHandler(typeIdentifier, func(val objectivec.Class, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(objectivec.Class), _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadDataRepresentationForContentType is a synchronous wrapper around [NSItemProvider.LoadDataRepresentationForContentTypeCompletionHandler].
@@ -1324,14 +1399,24 @@ func (i NSItemProvider) LoadDataRepresentationForContentType(ctx context.Context
 		val *NSData
 		err error
 	}
-	done := make(chan result, 1)
-	i.LoadDataRepresentationForContentTypeCompletionHandler(contentType, func(val *NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	i.LoadDataRepresentationForContentTypeCompletionHandler(contentType, func(val *NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

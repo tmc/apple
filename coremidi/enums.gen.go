@@ -82,22 +82,6 @@ func (e KMIDI) String() string {
 	}
 }
 
-type KMIDIInvalidUniqueIDConstants int32
-
-const (
-	// KMIDIInvalidUniqueID: An invalid identifier.
-	KMIDIInvalidUniqueID KMIDIInvalidUniqueIDConstants = 0
-)
-
-func (e KMIDIInvalidUniqueIDConstants) String() string {
-	switch e {
-	case KMIDIInvalidUniqueID:
-		return "KMIDIInvalidUniqueID"
-	default:
-		return fmt.Sprintf("KMIDIInvalidUniqueIDConstants(%d)", e)
-	}
-}
-
 type KmidithruconnectionMaxendpoints uint32
 
 const (
@@ -142,42 +126,26 @@ func (e MIDICICategoryOptions) String() string {
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIDeviceType
 type MIDICIDeviceType uint8
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIManagementMessageType
 type MIDICIManagementMessageType uint8
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProcessInquiryMessageType
 type MIDICIProcessInquiryMessageType uint8
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileMessageType
 type MIDICIProfileMessageType uint8
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIProfileType
 type MIDICIProfileType uint8
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICIPropertyExchangeMessageType
 type MIDICIPropertyExchangeMessageType uint8
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDICVStatus
 type MIDICVStatus uint32
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIMessageType
 type MIDIMessageType uint32
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDINetworkConnectionPolicy
 type MIDINetworkConnectionPolicy uint
@@ -204,15 +172,12 @@ func (e MIDINetworkConnectionPolicy) String() string {
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDINoteAttribute
 type MIDINoteAttribute uint8
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDINotificationMessageID
 type MIDINotificationMessageID int32
 
 const (
 	// KMIDIMsgIOError: A driver I/O error occurred.
-	KMIDIMsgIOError       MIDINotificationMessageID = 7
-	KMIDIMsgInternalStart MIDINotificationMessageID = 4096
+	KMIDIMsgIOError MIDINotificationMessageID = 7
 	// KMIDIMsgObjectAdded: The system added a device, entity, or endpoint.
 	KMIDIMsgObjectAdded MIDINotificationMessageID = 2
 	// KMIDIMsgObjectRemoved: The system removed a device, entity, or endpoint.
@@ -231,8 +196,6 @@ func (e MIDINotificationMessageID) String() string {
 	switch e {
 	case KMIDIMsgIOError:
 		return "KMIDIMsgIOError"
-	case KMIDIMsgInternalStart:
-		return "KMIDIMsgInternalStart"
 	case KMIDIMsgObjectAdded:
 		return "KMIDIMsgObjectAdded"
 	case KMIDIMsgObjectRemoved:
@@ -337,17 +300,11 @@ func (e MIDIProgramChangeOptions) String() string {
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIProtocolID
 type MIDIProtocolID int32
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDISysExStatus
 type MIDISysExStatus uint32
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDISystemStatus
 type MIDISystemStatus uint32
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDITransformControlType
 type MIDITransformControlType uint8
@@ -434,22 +391,14 @@ func (e MIDITransformType) String() string {
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPCIObjectBackingType
 type MIDIUMPCIObjectBackingType uint8
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPFunctionBlockDirection
 type MIDIUMPFunctionBlockDirection int32
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPFunctionBlockMIDI1Info
 type MIDIUMPFunctionBlockMIDI1Info int32
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPFunctionBlockUIHint
 type MIDIUMPFunctionBlockUIHint int32
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUMPProtocolOptions
 type MIDIUMPProtocolOptions uint8
@@ -470,17 +419,16 @@ func (e MIDIUMPProtocolOptions) String() string {
 	}
 }
 
+const (
+	// KMIDIInvalidUniqueID: An invalid identifier.
+	KMIDIInvalidUniqueID MIDIUniqueID = 0
+)
+
 // See: https://developer.apple.com/documentation/CoreMIDI/MIDIUtilityStatus
 type MIDIUtilityStatus uint32
-
-const ()
 
 // See: https://developer.apple.com/documentation/CoreMIDI/UMPStreamMessageFormat
 type UMPStreamMessageFormat uint8
 
-const ()
-
 // See: https://developer.apple.com/documentation/CoreMIDI/UMPStreamMessageStatus
 type UMPStreamMessageStatus uint32
-
-const ()

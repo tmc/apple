@@ -111,8 +111,12 @@ func NewNSUnitPowerWithCoder(coder INSCoder) UnitPower {
 	return UnitPowerFromID(rv)
 }
 
-// Deprecated: use NewNSUnitPowerWithCoder instead.
-var NewUnitPowerWithCoder = NewNSUnitPowerWithCoder
+// Deprecated: Use [NewNSUnitPowerWithCoder] instead.
+//
+//go:fix inline
+func NewUnitPowerWithCoder(coder INSCoder) UnitPower {
+	return NewNSUnitPowerWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -129,8 +133,12 @@ func NewNSUnitPowerWithSymbol(symbol string) UnitPower {
 	return UnitPowerFromID(rv)
 }
 
-// Deprecated: use NewNSUnitPowerWithSymbol instead.
-var NewUnitPowerWithSymbol = NewNSUnitPowerWithSymbol
+// Deprecated: Use [NewNSUnitPowerWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitPowerWithSymbol(symbol string) UnitPower {
+	return NewNSUnitPowerWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -155,8 +163,12 @@ func NewNSUnitPowerWithSymbolConverter(symbol string, converter INSUnitConverter
 	return UnitPowerFromID(rv)
 }
 
-// Deprecated: use NewNSUnitPowerWithSymbolConverter instead.
-var NewUnitPowerWithSymbolConverter = NewNSUnitPowerWithSymbolConverter
+// Deprecated: Use [NewNSUnitPowerWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitPowerWithSymbolConverter(symbol string, converter INSUnitConverter) UnitPower {
+	return NewNSUnitPowerWithSymbolConverter(symbol, converter)
+}
 
 // The terawatts unit of power.
 //

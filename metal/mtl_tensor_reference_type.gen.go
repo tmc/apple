@@ -114,8 +114,12 @@ func NewMTLTensorReferenceType() MTLTensorReferenceType {
 	return rv
 }
 
-// Deprecated: use NewMTLTensorReferenceType instead.
-var NewTensorReferenceType = NewMTLTensorReferenceType
+// Deprecated: Use [NewMTLTensorReferenceType] instead.
+//
+//go:fix inline
+func NewTensorReferenceType() MTLTensorReferenceType {
+	return NewMTLTensorReferenceType()
+}
 
 // A value that represents the read/write permissions of the tensor.
 //

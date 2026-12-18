@@ -131,7 +131,6 @@ func (d DIEncryptionCreator) AddPublicKeyEntryWithXpcHandlerError(handler object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addPublicKeyEntryWithXpcHandler:error:"), handler, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -144,7 +143,6 @@ func (d DIEncryptionCreator) AddSymmetricKeyEntryWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addSymmetricKeyEntryWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -157,7 +155,6 @@ func (d DIEncryptionCreator) CreateAndStoreInSystemKeychainWithAccountError(acco
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createAndStoreInSystemKeychainWithAccount:error:"), account, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -170,7 +167,6 @@ func (d DIEncryptionCreator) CreateWithXpcHandlerError(handler objectivec.IObjec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createWithXpcHandler:error:"), handler, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -184,7 +180,6 @@ func (_DIEncryptionCreatorClass DIEncryptionCreatorClass) GetPublicKeyWithCertif
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIEncryptionCreatorClass.class), objc.Sel("getPublicKeyWithCertificate:error:"), certificate, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

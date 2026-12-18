@@ -35,7 +35,12 @@ func NewGCControllerAxisValueChangedHandlerBlock(handler GCControllerAxisValueCh
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCControllerAxisInput, extra0 float32) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float32) {
+		var primitive GCControllerAxisInput
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCControllerAxisInputFromID(primitiveID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -91,7 +96,12 @@ func NewGCControllerButtonTouchedChangedHandlerBlock(handler GCControllerButtonT
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCControllerButtonInput, extra0 float32, extra1 bool, extra2 bool) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float32, extra1 bool, extra2 bool) {
+		var primitive GCControllerButtonInput
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCControllerButtonInputFromID(primitiveID)
+		}
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -105,7 +115,12 @@ func NewGCControllerButtonValueChangedHandlerBlock(handler GCControllerButtonVal
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCControllerButtonInput, extra0 float32, extra1 bool) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float32, extra1 bool) {
+		var primitive GCControllerButtonInput
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCControllerButtonInputFromID(primitiveID)
+		}
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -140,7 +155,12 @@ func NewGCControllerDirectionPadValueChangedHandlerBlock(handler GCControllerDir
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCControllerDirectionPad, extra0 float32, extra1 float32) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float32, extra1 float32) {
+		var primitive GCControllerDirectionPad
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCControllerDirectionPadFromID(primitiveID)
+		}
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -196,7 +216,12 @@ func NewGCControllerTouchpadHandlerBlock(handler GCControllerTouchpadHandler) (o
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCControllerTouchpad, extra0 float32, extra1 float32, extra2 float32, extra3 bool) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float32, extra1 float32, extra2 float32, extra3 bool) {
+		var primitive GCControllerTouchpad
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCControllerTouchpadFromID(primitiveID)
+		}
 		handler(primitive, extra0, extra1, extra2, extra3)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -257,7 +282,17 @@ func NewGCExtendedGamepadValueChangedHandlerBlock(handler GCExtendedGamepadValue
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCExtendedGamepad, extra0 GCControllerElement) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
+		var primitive GCExtendedGamepad
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCExtendedGamepadFromID(primitiveID)
+		}
+		var extra0 GCControllerElement
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = GCControllerElementFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -298,7 +333,17 @@ func NewGCGamepadValueChangedHandlerBlock(handler GCGamepadValueChangedHandler) 
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCGamepad, extra0 GCControllerElement) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
+		var primitive GCGamepad
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCGamepadFromID(primitiveID)
+		}
+		var extra0 GCControllerElement
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = GCControllerElementFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -339,7 +384,17 @@ func NewGCKeyboardValueChangedHandlerBlock(handler GCKeyboardValueChangedHandler
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCKeyboardInput, extra0 GCControllerButtonInput, extra1 int, extra2 bool) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1 int, extra2 bool) {
+		var primitive GCKeyboardInput
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCKeyboardInputFromID(primitiveID)
+		}
+		var extra0 GCControllerButtonInput
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = GCControllerButtonInputFromID(extra0ID)
+		}
 		handler(primitive, extra0, extra1, extra2)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -380,7 +435,17 @@ func NewGCMicroGamepadValueChangedHandlerBlock(handler GCMicroGamepadValueChange
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCMicroGamepad, extra0 GCControllerElement) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
+		var primitive GCMicroGamepad
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCMicroGamepadFromID(primitiveID)
+		}
+		var extra0 GCControllerElement
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = GCControllerElementFromID(extra0ID)
+		}
 		handler(primitive, extra0)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -415,7 +480,12 @@ func NewGCMotionValueChangedHandlerBlock(handler GCMotionValueChangedHandler) (o
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal GCMotion) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID) {
+		var primitiveVal GCMotion
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitiveVal = GCMotionFromID(primitiveID)
+		}
 		handler(primitiveVal)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -450,7 +520,12 @@ func NewGCMouseMovedBlock(handler GCMouseMoved) (objc.ID, func()) {
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive GCMouseInput, extra0 float32, extra1 float32) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 float32, extra1 float32) {
+		var primitive GCMouseInput
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = GCMouseInputFromID(primitiveID)
+		}
 		handler(primitive, extra0, extra1)
 	})
 	return objc.ID(block), func() { block.Release() }

@@ -146,8 +146,12 @@ func NewAVPlayerItemLegibleOutput() AVPlayerItemLegibleOutput {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemLegibleOutput instead.
-var NewPlayerItemLegibleOutput = NewAVPlayerItemLegibleOutput
+// Deprecated: Use [NewAVPlayerItemLegibleOutput] instead.
+//
+//go:fix inline
+func NewPlayerItemLegibleOutput() AVPlayerItemLegibleOutput {
+	return NewAVPlayerItemLegibleOutput()
+}
 
 // Creates an initialized legible-output object.
 //
@@ -187,8 +191,12 @@ func NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation(subtyp
 	return AVPlayerItemLegibleOutputFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation instead.
-var NewPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation = NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation
+// Deprecated: Use [NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation] instead.
+//
+//go:fix inline
+func NewPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation(subtypes []foundation.NSNumber) AVPlayerItemLegibleOutput {
+	return NewAVPlayerItemLegibleOutputWithMediaSubtypesForNativeRepresentation(subtypes)
+}
 
 // Creates an initialized legible-output object.
 //

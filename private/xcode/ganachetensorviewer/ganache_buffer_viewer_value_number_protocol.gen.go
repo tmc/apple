@@ -11,6 +11,9 @@ import (
 type GanacheBufferViewerValueNumber interface {
 	objectivec.IObject
 
+	// Compare protocol.
+	Compare() objectivec.IObject
+
 	// Imaginary protocol.
 	Imaginary() objectivec.IObject
 
@@ -38,6 +41,10 @@ func GanacheBufferViewerValueNumberObjectFromID(id objc.ID) GanacheBufferViewerV
 	}
 }
 
+func (o GanacheBufferViewerValueNumberObject) Compare() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("compare"))
+	return objectivec.Object{ID: rv}
+}
 func (o GanacheBufferViewerValueNumberObject) Imaginary() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("imaginary"))
 	return objectivec.Object{ID: rv}

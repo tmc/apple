@@ -145,8 +145,12 @@ func NewNSLengthFormatterWithCoder(coder INSCoder) LengthFormatter {
 	return LengthFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSLengthFormatterWithCoder instead.
-var NewLengthFormatterWithCoder = NewNSLengthFormatterWithCoder
+// Deprecated: Use [NewNSLengthFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewLengthFormatterWithCoder(coder INSCoder) LengthFormatter {
+	return NewNSLengthFormatterWithCoder(coder)
+}
 
 // Returns a length string for the provided value.
 //

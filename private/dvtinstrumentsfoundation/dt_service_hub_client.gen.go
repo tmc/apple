@@ -85,7 +85,6 @@ func (_DTServiceHubClientClass DTServiceHubClientClass) BlessSimulatorServiceHub
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DTServiceHubClientClass.class), objc.Sel("blessSimulatorServiceHub:error:"), hub, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -106,7 +105,6 @@ func (_DTServiceHubClientClass DTServiceHubClientClass) LocalConnectionWithAutho
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTServiceHubClientClass.class), objc.Sel("localConnectionWithAuthorization:returningServerPid:error:"), authorization, pid, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -116,7 +114,6 @@ func (_DTServiceHubClientClass DTServiceHubClientClass) LocalDeviceConnectionWit
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DTServiceHubClientClass.class), objc.Sel("localDeviceConnectionWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

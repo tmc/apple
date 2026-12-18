@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -194,7 +195,8 @@ func NewHTTPCookieStore() WKHTTPCookieStore {
 //
 // [HTTPCookie]: https://developer.apple.com/documentation/Foundation/HTTPCookie
 func (h WKHTTPCookieStore) GetAllCookies(completionHandler NSHTTPCookieArrayHandler) {
-	_block0, _ := NewNSHTTPCookieArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewNSHTTPCookieArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](h.ID, objc.Sel("getAllCookies:"), _block0)
 }
 
@@ -208,7 +210,8 @@ func (h WKHTTPCookieStore) GetAllCookies(completionHandler NSHTTPCookieArrayHand
 //
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/setCookie(_:completionHandler:)
 func (h WKHTTPCookieStore) SetCookieCompletionHandler(cookie foundation.NSHTTPCookie, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](h.ID, objc.Sel("setCookie:completionHandler:"), cookie, _block1)
 }
 
@@ -222,7 +225,8 @@ func (h WKHTTPCookieStore) SetCookieCompletionHandler(cookie foundation.NSHTTPCo
 //
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/delete(_:completionHandler:)
 func (h WKHTTPCookieStore) DeleteCookieCompletionHandler(cookie foundation.NSHTTPCookie, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](h.ID, objc.Sel("deleteCookie:completionHandler:"), cookie, _block1)
 }
 
@@ -239,7 +243,8 @@ func (h WKHTTPCookieStore) DeleteCookieCompletionHandler(cookie foundation.NSHTT
 //
 // [WKHTTPCookieStore.CookiePolicy]: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/CookiePolicy
 func (h WKHTTPCookieStore) GetCookiePolicy(completionHandler WKCookiePolicyHandler) {
-	_block0, _ := NewWKCookiePolicyBlock(completionHandler)
+	_block0, _cleanup0 := NewWKCookiePolicyBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](h.ID, objc.Sel("getCookiePolicy:"), _block0)
 }
 
@@ -253,7 +258,8 @@ func (h WKHTTPCookieStore) GetCookiePolicy(completionHandler WKCookiePolicyHandl
 //
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/setCookiePolicy(_:completionHandler:)
 func (h WKHTTPCookieStore) SetCookiePolicyCompletionHandler(policy WKCookiePolicy, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](h.ID, objc.Sel("setCookiePolicy:completionHandler:"), policy, _block1)
 }
 
@@ -287,85 +293,76 @@ func (h WKHTTPCookieStore) RemoveObserver(observer WKHTTPCookieStoreObserver) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKHTTPCookieStore/setCookies(_:completionHandler:)
 func (h WKHTTPCookieStore) SetCookiesCompletionHandler(cookies []foundation.NSHTTPCookie, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](h.ID, objc.Sel("setCookies:completionHandler:"), cookies, _block1)
 }
 
 // GetAllCookiesSync is a synchronous wrapper around [WKHTTPCookieStore.GetAllCookies].
 // It blocks until the completion handler fires or the context is cancelled.
 func (h WKHTTPCookieStore) GetAllCookiesSync(ctx context.Context) ([]foundation.NSHTTPCookie, error) {
-	done := make(chan []foundation.NSHTTPCookie, 1)
+	done := objcresult.New(func(*[]foundation.NSHTTPCookie) {})
 	h.GetAllCookies(func(val *[]foundation.NSHTTPCookie) {
 		var out []foundation.NSHTTPCookie
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // SetCookie is a synchronous wrapper around [WKHTTPCookieStore.SetCookieCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (h WKHTTPCookieStore) SetCookie(ctx context.Context, cookie foundation.NSHTTPCookie) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	h.SetCookieCompletionHandler(cookie, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // DeleteCookie is a synchronous wrapper around [WKHTTPCookieStore.DeleteCookieCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (h WKHTTPCookieStore) DeleteCookie(ctx context.Context, cookie foundation.NSHTTPCookie) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	h.DeleteCookieCompletionHandler(cookie, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // GetCookiePolicySync is a synchronous wrapper around [WKHTTPCookieStore.GetCookiePolicy].
 // It blocks until the completion handler fires or the context is cancelled.
 func (h WKHTTPCookieStore) GetCookiePolicySync(ctx context.Context) (int, error) {
-	done := make(chan int, 1)
-	h.GetCookiePolicy(func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	h.GetCookiePolicy(func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }
 
 // SetCookiePolicy is a synchronous wrapper around [WKHTTPCookieStore.SetCookiePolicyCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (h WKHTTPCookieStore) SetCookiePolicy(ctx context.Context, policy WKCookiePolicy) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	h.SetCookiePolicyCompletionHandler(policy, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/private/signpostsupport"
@@ -219,14 +220,16 @@ func (s SignpostSupportObjectSerializer) SerializeNotificationsWithIntervalTimeo
 var _signpostsupportobjectserializer_setserializedlogmessageblock_p0_key byte
 
 func (s SignpostSupportObjectSerializer) SetSerializedLogMessageBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerializedLogMessageBlock:"), _block0)
 }
 
 var _signpostsupportobjectserializer_setserializedsignposteventblock_p0_key byte
 
 func (s SignpostSupportObjectSerializer) SetSerializedSignpostEventBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setSerializedSignpostEventBlock:"), _block0)
 }
 
@@ -283,29 +286,21 @@ func (s SignpostSupportObjectSerializer) SetRedactPrivacySensitiveData(value boo
 // SetSerializedLogMessageBlockSync is a synchronous wrapper around [SignpostSupportObjectSerializer.SetSerializedLogMessageBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostSupportObjectSerializer) SetSerializedLogMessageBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetSerializedLogMessageBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetSerializedSignpostEventBlockSync is a synchronous wrapper around [SignpostSupportObjectSerializer.SetSerializedSignpostEventBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostSupportObjectSerializer) SetSerializedSignpostEventBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetSerializedSignpostEventBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

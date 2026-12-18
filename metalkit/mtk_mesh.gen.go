@@ -194,7 +194,6 @@ func NewMTKMeshWithMeshDeviceError(mesh objectivec.IObject, device metal.MTLDevi
 	instance := getMTKMeshClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMesh:device:error:"), mesh, device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MTKMesh{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -243,7 +242,6 @@ func (m MTKMesh) InitWithMeshDeviceError(mesh objectivec.IObject, device metal.M
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithMesh:device:error:"), mesh, device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MTKMesh{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MTKMeshFromID(rv), nil
@@ -296,7 +294,6 @@ func (_MTKMeshClass MTKMeshClass) NewMeshesFromAssetDeviceSourceMeshesError(asse
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](objc.ID(_MTKMeshClass.class), objc.Sel("newMeshesFromAsset:device:sourceMeshes:error:"), asset, device, unsafe.Pointer(sourceMeshes), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) MTKMesh {

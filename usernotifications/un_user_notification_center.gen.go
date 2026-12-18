@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -258,7 +259,8 @@ func NewUNUserNotificationCenter() UNUserNotificationCenter {
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/getNotificationSettings(completionHandler:)
 func (u UNUserNotificationCenter) GetNotificationSettingsWithCompletionHandler(completionHandler UNNotificationSettingsHandler) {
-	_block0, _ := NewUNNotificationSettingsBlock(completionHandler)
+	_block0, _cleanup0 := NewUNNotificationSettingsBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](u.ID, objc.Sel("getNotificationSettingsWithCompletionHandler:"), _block0)
 }
 
@@ -276,7 +278,8 @@ func (u UNUserNotificationCenter) GetNotificationSettingsWithCompletionHandler(c
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/setBadgeCount(_:withCompletionHandler:)
 func (u UNUserNotificationCenter) SetBadgeCountWithCompletionHandler(newBadgeCount int, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("setBadgeCount:withCompletionHandler:"), newBadgeCount, _block1)
 }
 
@@ -326,7 +329,8 @@ func (u UNUserNotificationCenter) SetBadgeCountWithCompletionHandler(newBadgeCou
 //
 // [UNAuthorizationOptions]: https://developer.apple.com/documentation/UserNotifications/UNAuthorizationOptions
 func (u UNUserNotificationCenter) RequestAuthorizationWithOptionsCompletionHandler(options UNAuthorizationOptions, completionHandler BoolErrorHandler) {
-	_block1, _ := NewBoolErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewBoolErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("requestAuthorizationWithOptions:completionHandler:"), options, _block1)
 }
 
@@ -357,7 +361,8 @@ func (u UNUserNotificationCenter) RequestAuthorizationWithOptionsCompletionHandl
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/add(_:withCompletionHandler:)
 func (u UNUserNotificationCenter) AddNotificationRequestWithCompletionHandler(request IUNNotificationRequest, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("addNotificationRequest:withCompletionHandler:"), request, _block1)
 }
 
@@ -377,7 +382,8 @@ func (u UNUserNotificationCenter) AddNotificationRequestWithCompletionHandler(re
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/getPendingNotificationRequests(completionHandler:)
 func (u UNUserNotificationCenter) GetPendingNotificationRequestsWithCompletionHandler(completionHandler UNNotificationRequestArrayHandler) {
-	_block0, _ := NewUNNotificationRequestArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewUNNotificationRequestArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](u.ID, objc.Sel("getPendingNotificationRequestsWithCompletionHandler:"), _block0)
 }
 
@@ -434,7 +440,8 @@ func (u UNUserNotificationCenter) RemoveAllPendingNotificationRequests() {
 //
 // See: https://developer.apple.com/documentation/UserNotifications/UNUserNotificationCenter/getDeliveredNotifications(completionHandler:)
 func (u UNUserNotificationCenter) GetDeliveredNotificationsWithCompletionHandler(completionHandler UNNotificationArrayHandler) {
-	_block0, _ := NewUNNotificationArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewUNNotificationArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](u.ID, objc.Sel("getDeliveredNotificationsWithCompletionHandler:"), _block0)
 }
 
@@ -576,31 +583,35 @@ func (u UNUserNotificationCenter) SupportsContentExtensions() bool {
 // GetNotificationSettings is a synchronous wrapper around [UNUserNotificationCenter.GetNotificationSettingsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u UNUserNotificationCenter) GetNotificationSettings(ctx context.Context) (*UNNotificationSettings, error) {
-	done := make(chan *UNNotificationSettings, 1)
-	u.GetNotificationSettingsWithCompletionHandler(func(val *UNNotificationSettings) {
-		done <- val
+	done := objcresult.New(func(val *UNNotificationSettings) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	u.GetNotificationSettingsWithCompletionHandler(func(val *UNNotificationSettings) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
 
 // SetBadgeCount is a synchronous wrapper around [UNUserNotificationCenter.SetBadgeCountWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u UNUserNotificationCenter) SetBadgeCount(ctx context.Context, newBadgeCount int) error {
-	done := make(chan error, 1)
-	u.SetBadgeCountWithCompletionHandler(newBadgeCount, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.SetBadgeCountWithCompletionHandler(newBadgeCount, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestAuthorizationWithOptions is a synchronous wrapper around [UNUserNotificationCenter.RequestAuthorizationWithOptionsCompletionHandler].
@@ -610,67 +621,78 @@ func (u UNUserNotificationCenter) RequestAuthorizationWithOptions(ctx context.Co
 		val bool
 		err error
 	}
-	done := make(chan result, 1)
-	u.RequestAuthorizationWithOptionsCompletionHandler(options, func(val bool, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return false, ctx.Err()
+	u.RequestAuthorizationWithOptionsCompletionHandler(options, func(val bool, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return _res.val, _res.err
 }
 
 // AddNotificationRequest is a synchronous wrapper around [UNUserNotificationCenter.AddNotificationRequestWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u UNUserNotificationCenter) AddNotificationRequest(ctx context.Context, request IUNNotificationRequest) error {
-	done := make(chan error, 1)
-	u.AddNotificationRequestWithCompletionHandler(request, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.AddNotificationRequestWithCompletionHandler(request, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // GetPendingNotificationRequests is a synchronous wrapper around [UNUserNotificationCenter.GetPendingNotificationRequestsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u UNUserNotificationCenter) GetPendingNotificationRequests(ctx context.Context) ([]UNNotificationRequest, error) {
-	done := make(chan []UNNotificationRequest, 1)
+	done := objcresult.New(func(*[]UNNotificationRequest) {})
 	u.GetPendingNotificationRequestsWithCompletionHandler(func(val *[]UNNotificationRequest) {
 		var out []UNNotificationRequest
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // GetDeliveredNotifications is a synchronous wrapper around [UNUserNotificationCenter.GetDeliveredNotificationsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u UNUserNotificationCenter) GetDeliveredNotifications(ctx context.Context) ([]UNNotification, error) {
-	done := make(chan []UNNotification, 1)
+	done := objcresult.New(func(*[]UNNotification) {})
 	u.GetDeliveredNotificationsWithCompletionHandler(func(val *[]UNNotification) {
 		var out []UNNotification
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }

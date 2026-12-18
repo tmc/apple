@@ -158,7 +158,6 @@ func (e NSEntityMigrationPolicy) BeginEntityMappingManagerError(mapping INSEntit
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("beginEntityMapping:manager:error:"), mapping, manager, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -197,7 +196,6 @@ func (e NSEntityMigrationPolicy) CreateDestinationInstancesForSourceInstanceEnti
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("createDestinationInstancesForSourceInstance:entityMapping:manager:error:"), sInstance, mapping, manager, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -224,7 +222,6 @@ func (e NSEntityMigrationPolicy) EndInstanceCreationForEntityMappingManagerError
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("endInstanceCreationForEntityMapping:manager:error:"), mapping, manager, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -255,7 +252,6 @@ func (e NSEntityMigrationPolicy) CreateRelationshipsForDestinationInstanceEntity
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("createRelationshipsForDestinationInstance:entityMapping:manager:error:"), dInstance, mapping, manager, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -285,7 +281,6 @@ func (e NSEntityMigrationPolicy) EndRelationshipCreationForEntityMappingManagerE
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("endRelationshipCreationForEntityMapping:manager:error:"), mapping, manager, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -315,7 +310,6 @@ func (e NSEntityMigrationPolicy) PerformCustomValidationForEntityMappingManagerE
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("performCustomValidationForEntityMapping:manager:error:"), mapping, manager, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -343,7 +337,6 @@ func (e NSEntityMigrationPolicy) EndEntityMappingManagerError(mapping INSEntityM
 	var errorPtr objc.ID
 	rv := objc.Send[bool](e.ID, objc.Sel("endEntityMapping:manager:error:"), mapping, manager, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

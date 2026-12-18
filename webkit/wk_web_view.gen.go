@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/security"
@@ -1004,7 +1005,8 @@ func (w WKWebView) StopLoadingWithSender(sender objectivec.IObject) {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/startDownload(using:completionHandler:)
 func (w WKWebView) StartDownloadUsingRequestCompletionHandler(request foundation.NSURLRequest, completionHandler WKDownloadHandler) {
-	_block1, _ := NewWKDownloadBlock(completionHandler)
+	_block1, _cleanup1 := NewWKDownloadBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("startDownloadUsingRequest:completionHandler:"), request, _block1)
 }
 
@@ -1021,7 +1023,8 @@ func (w WKWebView) StartDownloadUsingRequestCompletionHandler(request foundation
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/resumeDownload(fromResumeData:completionHandler:)
 func (w WKWebView) ResumeDownloadFromResumeDataCompletionHandler(resumeData foundation.NSData, completionHandler WKDownloadHandler) {
-	_block1, _ := NewWKDownloadBlock(completionHandler)
+	_block1, _cleanup1 := NewWKDownloadBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("resumeDownloadFromResumeData:completionHandler:"), resumeData, _block1)
 }
 
@@ -1042,7 +1045,8 @@ func (w WKWebView) SetMagnificationCenteredAtPoint(magnification float64, point 
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/pauseAllMediaPlayback(completionHandler:)
 func (w WKWebView) PauseAllMediaPlaybackWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](w.ID, objc.Sel("pauseAllMediaPlaybackWithCompletionHandler:"), _block0)
 }
 
@@ -1053,7 +1057,8 @@ func (w WKWebView) PauseAllMediaPlaybackWithCompletionHandler(completionHandler 
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/requestMediaPlaybackState(completionHandler:)
 func (w WKWebView) RequestMediaPlaybackStateWithCompletionHandler(completionHandler WKMediaPlaybackStateHandler) {
-	_block0, _ := NewWKMediaPlaybackStateBlock(completionHandler)
+	_block0, _cleanup0 := NewWKMediaPlaybackStateBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](w.ID, objc.Sel("requestMediaPlaybackStateWithCompletionHandler:"), _block0)
 }
 
@@ -1074,7 +1079,8 @@ func (w WKWebView) RequestMediaPlaybackStateWithCompletionHandler(completionHand
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setAllMediaPlaybackSuspended(_:completionHandler:)
 func (w WKWebView) SetAllMediaPlaybackSuspendedCompletionHandler(suspended bool, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("setAllMediaPlaybackSuspended:completionHandler:"), suspended, _block1)
 }
 
@@ -1086,7 +1092,8 @@ func (w WKWebView) SetAllMediaPlaybackSuspendedCompletionHandler(suspended bool,
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/closeAllMediaPresentations(completionHandler:)
 func (w WKWebView) CloseAllMediaPresentationsWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](w.ID, objc.Sel("closeAllMediaPresentationsWithCompletionHandler:"), _block0)
 }
 
@@ -1100,7 +1107,8 @@ func (w WKWebView) CloseAllMediaPresentationsWithCompletionHandler(completionHan
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setCameraCaptureState(_:completionHandler:)
 func (w WKWebView) SetCameraCaptureStateCompletionHandler(state WKMediaCaptureState, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("setCameraCaptureState:completionHandler:"), state, _block1)
 }
 
@@ -1114,7 +1122,8 @@ func (w WKWebView) SetCameraCaptureStateCompletionHandler(state WKMediaCaptureSt
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/setMicrophoneCaptureState(_:completionHandler:)
 func (w WKWebView) SetMicrophoneCaptureStateCompletionHandler(state WKMediaCaptureState, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("setMicrophoneCaptureState:completionHandler:"), state, _block1)
 }
 
@@ -1199,7 +1208,8 @@ func (w WKWebView) GoToBackForwardListItem(item IWKBackForwardListItem) IWKNavig
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/evaluateJavaScript(_:completionHandler:)
 func (w WKWebView) EvaluateJavaScriptCompletionHandler(javaScriptString string, completionHandler ObjectErrorHandler) {
-	_block1, _ := NewObjectErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewObjectErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("evaluateJavaScript:completionHandler:"), objc.String(javaScriptString), _block1)
 }
 
@@ -1218,7 +1228,8 @@ func (w WKWebView) EvaluateJavaScriptCompletionHandler(javaScriptString string, 
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/takeSnapshot(with:completionHandler:)
 func (w WKWebView) TakeSnapshotWithConfigurationCompletionHandler(snapshotConfiguration IWKSnapshotConfiguration, completionHandler ImageErrorHandler) {
-	_block1, _ := NewImageErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewImageErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("takeSnapshotWithConfiguration:completionHandler:"), snapshotConfiguration, _block1)
 }
 
@@ -1245,13 +1256,15 @@ func (w WKWebView) SetMinimumViewportInsetMaximumViewportInset(minimumViewportIn
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/fetchData(of:completionHandler:)
 func (w WKWebView) FetchDataOfTypesCompletionHandler(dataTypes WKWebViewDataType, completionHandler DataErrorHandler) {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("fetchDataOfTypes:completionHandler:"), dataTypes, _block1)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/restoreData(_:completionHandler:)
 func (w WKWebView) RestoreDataCompletionHandler(data foundation.NSData, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("restoreData:completionHandler:"), data, _block1)
 }
 
@@ -1269,7 +1282,8 @@ func (w WKWebView) RestoreDataCompletionHandler(data foundation.NSData, completi
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/createPDFWithConfiguration:completionHandler:
 func (w WKWebView) CreatePDFWithConfigurationCompletionHandler(pdfConfiguration IWKPDFConfiguration, completionHandler DataErrorHandler) {
-	_block1, _ := NewDataErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewDataErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](w.ID, objc.Sel("createPDFWithConfiguration:completionHandler:"), pdfConfiguration, _block1)
 }
 
@@ -1283,7 +1297,8 @@ func (w WKWebView) CreatePDFWithConfigurationCompletionHandler(pdfConfiguration 
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/createWebArchiveDataWithCompletionHandler:
 func (w WKWebView) CreateWebArchiveDataWithCompletionHandler(completionHandler DataErrorHandler) {
-	_block0, _ := NewDataErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewDataErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](w.ID, objc.Sel("createWebArchiveDataWithCompletionHandler:"), _block0)
 }
 
@@ -1302,7 +1317,8 @@ func (w WKWebView) CreateWebArchiveDataWithCompletionHandler(completionHandler D
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebView/findString:withConfiguration:completionHandler:
 func (w WKWebView) FindStringWithConfigurationCompletionHandler(string_ string, configuration IWKFindConfiguration, completionHandler WKFindResultHandler) {
-	_block2, _ := NewWKFindResultBlock(completionHandler)
+	_block2, _cleanup2 := NewWKFindResultBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](w.ID, objc.Sel("findString:withConfiguration:completionHandler:"), objc.String(string_), configuration, _block2)
 }
 
@@ -1777,121 +1793,102 @@ func (w WKWebView) CertificateChain() foundation.INSArray {
 // StartDownloadUsingRequest is a synchronous wrapper around [WKWebView.StartDownloadUsingRequestCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) StartDownloadUsingRequest(ctx context.Context, request foundation.NSURLRequest) (*WKDownload, error) {
-	done := make(chan *WKDownload, 1)
-	w.StartDownloadUsingRequestCompletionHandler(request, func(val *WKDownload) {
-		done <- val
+	done := objcresult.New(func(val *WKDownload) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	w.StartDownloadUsingRequestCompletionHandler(request, func(val *WKDownload) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
 
 // ResumeDownloadFromResumeData is a synchronous wrapper around [WKWebView.ResumeDownloadFromResumeDataCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) ResumeDownloadFromResumeData(ctx context.Context, resumeData foundation.NSData) (*WKDownload, error) {
-	done := make(chan *WKDownload, 1)
-	w.ResumeDownloadFromResumeDataCompletionHandler(resumeData, func(val *WKDownload) {
-		done <- val
+	done := objcresult.New(func(val *WKDownload) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	w.ResumeDownloadFromResumeDataCompletionHandler(resumeData, func(val *WKDownload) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
 
 // PauseAllMediaPlayback is a synchronous wrapper around [WKWebView.PauseAllMediaPlaybackWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) PauseAllMediaPlayback(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	w.PauseAllMediaPlaybackWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RequestMediaPlaybackState is a synchronous wrapper around [WKWebView.RequestMediaPlaybackStateWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) RequestMediaPlaybackState(ctx context.Context) (int, error) {
-	done := make(chan int, 1)
-	w.RequestMediaPlaybackStateWithCompletionHandler(func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	w.RequestMediaPlaybackStateWithCompletionHandler(func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }
 
 // SetAllMediaPlaybackSuspended is a synchronous wrapper around [WKWebView.SetAllMediaPlaybackSuspendedCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) SetAllMediaPlaybackSuspended(ctx context.Context, suspended bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	w.SetAllMediaPlaybackSuspendedCompletionHandler(suspended, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // CloseAllMediaPresentations is a synchronous wrapper around [WKWebView.CloseAllMediaPresentationsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) CloseAllMediaPresentations(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	w.CloseAllMediaPresentationsWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetCameraCaptureState is a synchronous wrapper around [WKWebView.SetCameraCaptureStateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) SetCameraCaptureState(ctx context.Context, state WKMediaCaptureState) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	w.SetCameraCaptureStateCompletionHandler(state, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetMicrophoneCaptureState is a synchronous wrapper around [WKWebView.SetMicrophoneCaptureStateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) SetMicrophoneCaptureState(ctx context.Context, state WKMediaCaptureState) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	w.SetMicrophoneCaptureStateCompletionHandler(state, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EvaluateJavaScript is a synchronous wrapper around [WKWebView.EvaluateJavaScriptCompletionHandler].
@@ -1901,16 +1898,24 @@ func (w WKWebView) EvaluateJavaScript(ctx context.Context, javaScriptString stri
 		val objectivec.IObject
 		err error
 	}
-	done := make(chan result, 1)
-	w.EvaluateJavaScriptCompletionHandler(javaScriptString, func(val objectivec.IObject, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.EvaluateJavaScriptCompletionHandler(javaScriptString, func(val objectivec.IObject, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // TakeSnapshotWithConfiguration is a synchronous wrapper around [WKWebView.TakeSnapshotWithConfigurationCompletionHandler].
@@ -1920,16 +1925,26 @@ func (w WKWebView) TakeSnapshotWithConfiguration(ctx context.Context, snapshotCo
 		val *appkit.NSImage
 		err error
 	}
-	done := make(chan result, 1)
-	w.TakeSnapshotWithConfigurationCompletionHandler(snapshotConfiguration, func(val *appkit.NSImage, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.TakeSnapshotWithConfigurationCompletionHandler(snapshotConfiguration, func(val *appkit.NSImage, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchDataOfTypes is a synchronous wrapper around [WKWebView.FetchDataOfTypesCompletionHandler].
@@ -1939,31 +1954,46 @@ func (w WKWebView) FetchDataOfTypes(ctx context.Context, dataTypes WKWebViewData
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	w.FetchDataOfTypesCompletionHandler(dataTypes, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.FetchDataOfTypesCompletionHandler(dataTypes, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RestoreData is a synchronous wrapper around [WKWebView.RestoreDataCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) RestoreData(ctx context.Context, data foundation.NSData) error {
-	done := make(chan error, 1)
-	w.RestoreDataCompletionHandler(data, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	w.RestoreDataCompletionHandler(data, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // CreatePDFWithConfiguration is a synchronous wrapper around [WKWebView.CreatePDFWithConfigurationCompletionHandler].
@@ -1973,16 +2003,26 @@ func (w WKWebView) CreatePDFWithConfiguration(ctx context.Context, pdfConfigurat
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	w.CreatePDFWithConfigurationCompletionHandler(pdfConfiguration, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.CreatePDFWithConfigurationCompletionHandler(pdfConfiguration, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // CreateWebArchiveData is a synchronous wrapper around [WKWebView.CreateWebArchiveDataWithCompletionHandler].
@@ -1992,29 +2032,38 @@ func (w WKWebView) CreateWebArchiveData(ctx context.Context) (*foundation.NSData
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	w.CreateWebArchiveDataWithCompletionHandler(func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	w.CreateWebArchiveDataWithCompletionHandler(func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FindStringWithConfiguration is a synchronous wrapper around [WKWebView.FindStringWithConfigurationCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (w WKWebView) FindStringWithConfiguration(ctx context.Context, string_ string, configuration IWKFindConfiguration) (*WKFindResult, error) {
-	done := make(chan *WKFindResult, 1)
-	w.FindStringWithConfigurationCompletionHandler(string_, configuration, func(val *WKFindResult) {
-		done <- val
+	done := objcresult.New(func(val *WKFindResult) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	w.FindStringWithConfigurationCompletionHandler(string_, configuration, func(val *WKFindResult) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

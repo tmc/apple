@@ -100,6 +100,10 @@ func NewDvtVMUFieldValue() DvtVMUFieldValue {
 
 func NewDvtVMUFieldValueWithFieldValue(field objectivec.IObject, value uint64) DvtVMUFieldValue {
 	instance := getDvtVMUFieldValueClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithField:value:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFieldValue{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithField:value:"), field, value)
 	return DvtVMUFieldValueFromID(rv)
 }

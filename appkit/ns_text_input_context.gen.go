@@ -210,8 +210,12 @@ func NewNSTextInputContext() NSTextInputContext {
 	return rv
 }
 
-// Deprecated: use NewNSTextInputContext instead.
-var NewTextInputContext = NewNSTextInputContext
+// Deprecated: Use [NewNSTextInputContext] instead.
+//
+//go:fix inline
+func NewTextInputContext() NSTextInputContext {
+	return NewNSTextInputContext()
+}
 
 // The designated initializer
 //
@@ -222,8 +226,12 @@ func NewNSTextInputContextWithClient(client NSTextInputClient) NSTextInputContex
 	return NSTextInputContextFromID(rv)
 }
 
-// Deprecated: use NewNSTextInputContextWithClient instead.
-var NewTextInputContextWithClient = NewNSTextInputContextWithClient
+// Deprecated: Use [NewNSTextInputContextWithClient] instead.
+//
+//go:fix inline
+func NewTextInputContextWithClient(client NSTextInputClient) NSTextInputContext {
+	return NewNSTextInputContextWithClient(client)
+}
 
 // The designated initializer
 //

@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -195,24 +196,37 @@ func NewGTMioEncoderQuadData() GTMioEncoderQuadData {
 
 func NewGTMioEncoderQuadDataWithTraceDataEncoderFunctionIndexDrawIndexProgramTypeOptions(data objectivec.IObject, index uint32, index2 uint32, type_ uint16, options uint64) GTMioEncoderQuadData {
 	instance := getGTMioEncoderQuadDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:encoderFunctionIndex:drawIndex:programType:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioEncoderQuadData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:encoderFunctionIndex:drawIndex:programType:options:"), data, index, index2, type_, options)
 	return GTMioEncoderQuadDataFromID(rv)
 }
 
 func NewGTMioEncoderQuadDataWithTraceDataEncoderFunctionIndexPipelineStateIdProgramTypeOptions(data objectivec.IObject, index uint32, id uint64, type_ uint16, options uint64) GTMioEncoderQuadData {
 	instance := getGTMioEncoderQuadDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:encoderFunctionIndex:pipelineStateId:programType:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioEncoderQuadData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:encoderFunctionIndex:pipelineStateId:programType:options:"), data, index, id, type_, options)
 	return GTMioEncoderQuadDataFromID(rv)
 }
 
 func NewGTMioEncoderQuadDataWithTraceDataEncoderFunctionIndexProgramTypeOptions(data objectivec.IObject, index uint32, type_ uint16, options uint64) GTMioEncoderQuadData {
 	instance := getGTMioEncoderQuadDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraceData:encoderFunctionIndex:programType:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioEncoderQuadData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraceData:encoderFunctionIndex:programType:options:"), data, index, type_, options)
 	return GTMioEncoderQuadDataFromID(rv)
 }
 
 func (g GTMioEncoderQuadData) _buildCliquesEncoderFunctionIndexProgramTypeCliqueFilter(cliques objectivec.IObject, index uint32, type_ uint16, filter VoidHandler) bool {
-	_block3, _ := NewVoidBlock(filter)
+	_block3, _cleanup3 := NewVoidBlock(filter)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_buildCliques:encoderFunctionIndex:programType:cliqueFilter:"), cliques, index, type_, _block3)
 	return rv
 }
@@ -231,7 +245,8 @@ func (g GTMioEncoderQuadData) CanBuildCliquesEncoderFunctionIndexProgramTypeCliq
 	return objc.RespondsToSelector(g.ID, objc.Sel("_buildCliques:encoderFunctionIndex:programType:cliqueFilter:"))
 }
 func (g GTMioEncoderQuadData) _buildComputeEncoderFunctionIndexProgramTypeCliqueFilter(compute objectivec.IObject, index uint32, type_ uint16, filter VoidHandler) bool {
-	_block3, _ := NewVoidBlock(filter)
+	_block3, _cleanup3 := NewVoidBlock(filter)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_buildCompute:encoderFunctionIndex:programType:cliqueFilter:"), compute, index, type_, _block3)
 	return rv
 }
@@ -250,7 +265,8 @@ func (g GTMioEncoderQuadData) CanBuildComputeEncoderFunctionIndexProgramTypeCliq
 	return objc.RespondsToSelector(g.ID, objc.Sel("_buildCompute:encoderFunctionIndex:programType:cliqueFilter:"))
 }
 func (g GTMioEncoderQuadData) _buildFragmentEncoderFunctionIndexProgramTypeCliqueFilter(fragment objectivec.IObject, index uint32, type_ uint16, filter VoidHandler) bool {
-	_block3, _ := NewVoidBlock(filter)
+	_block3, _cleanup3 := NewVoidBlock(filter)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_buildFragment:encoderFunctionIndex:programType:cliqueFilter:"), fragment, index, type_, _block3)
 	return rv
 }
@@ -287,7 +303,8 @@ func (g GTMioEncoderQuadData) CanHandleClique() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_handleClique:"))
 }
 func (g GTMioEncoderQuadData) BuildEncoderFunctionIndexCliqueFilter(build objectivec.IObject, index uint32, filter VoidHandler) bool {
-	_block2, _ := NewVoidBlock(filter)
+	_block2, _cleanup2 := NewVoidBlock(filter)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("build:encoderFunctionIndex:cliqueFilter:"), build, index, _block2)
 	return rv
 }
@@ -312,15 +329,18 @@ func (g GTMioEncoderQuadData) DrawIndexesForQuadLocation(location uint64) object
 	return objectivec.Object{ID: rv}
 }
 func (g GTMioEncoderQuadData) EnumerateCliquesForQuadEnumerator(quad *GTMioQuadLocation, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateCliquesForQuad:enumerator:"), quad, _block1)
 }
 func (g GTMioEncoderQuadData) EnumerateCliquesForQuadLocationEnumerator(location uint64, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateCliquesForQuadLocation:enumerator:"), location, _block1)
 }
 func (g GTMioEncoderQuadData) EnumerateOrderedQuads(quads VoidHandler) {
-	_block0, _ := NewVoidBlock(quads)
+	_block0, _cleanup0 := NewVoidBlock(quads)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateOrderedQuads:"), _block0)
 }
 func (g GTMioEncoderQuadData) InstructionsExecutedForQuadLocationThreadInstructionsExectuedActiveThreadInstructionsExecutedTotalInstructionsExectuedNumActiveThreads(location uint64, exectued *uint64, executed *uint64, exectued2 *uint64, threads *uint32) {
@@ -415,104 +435,76 @@ func (g GTMioEncoderQuadData) Width() uint32 {
 // _buildCliquesEncoderFunctionIndexProgramTypeCliqueFilterSync is a synchronous wrapper around [GTMioEncoderQuadData._buildCliquesEncoderFunctionIndexProgramTypeCliqueFilter].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioEncoderQuadData) _buildCliquesEncoderFunctionIndexProgramTypeCliqueFilterSync(ctx context.Context, cliques objectivec.IObject, index uint32, type_ uint16) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g._buildCliquesEncoderFunctionIndexProgramTypeCliqueFilter(cliques, index, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _buildComputeEncoderFunctionIndexProgramTypeCliqueFilterSync is a synchronous wrapper around [GTMioEncoderQuadData._buildComputeEncoderFunctionIndexProgramTypeCliqueFilter].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioEncoderQuadData) _buildComputeEncoderFunctionIndexProgramTypeCliqueFilterSync(ctx context.Context, compute objectivec.IObject, index uint32, type_ uint16) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g._buildComputeEncoderFunctionIndexProgramTypeCliqueFilter(compute, index, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _buildFragmentEncoderFunctionIndexProgramTypeCliqueFilterSync is a synchronous wrapper around [GTMioEncoderQuadData._buildFragmentEncoderFunctionIndexProgramTypeCliqueFilter].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioEncoderQuadData) _buildFragmentEncoderFunctionIndexProgramTypeCliqueFilterSync(ctx context.Context, fragment objectivec.IObject, index uint32, type_ uint16) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g._buildFragmentEncoderFunctionIndexProgramTypeCliqueFilter(fragment, index, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // BuildEncoderFunctionIndexCliqueFilterSync is a synchronous wrapper around [GTMioEncoderQuadData.BuildEncoderFunctionIndexCliqueFilter].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioEncoderQuadData) BuildEncoderFunctionIndexCliqueFilterSync(ctx context.Context, build objectivec.IObject, index uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.BuildEncoderFunctionIndexCliqueFilter(build, index, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateCliquesForQuadEnumeratorSync is a synchronous wrapper around [GTMioEncoderQuadData.EnumerateCliquesForQuadEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioEncoderQuadData) EnumerateCliquesForQuadEnumeratorSync(ctx context.Context, quad *GTMioQuadLocation) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateCliquesForQuadEnumerator(quad, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateCliquesForQuadLocationEnumeratorSync is a synchronous wrapper around [GTMioEncoderQuadData.EnumerateCliquesForQuadLocationEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioEncoderQuadData) EnumerateCliquesForQuadLocationEnumeratorSync(ctx context.Context, location uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateCliquesForQuadLocationEnumerator(location, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateOrderedQuadsSync is a synchronous wrapper around [GTMioEncoderQuadData.EnumerateOrderedQuads].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioEncoderQuadData) EnumerateOrderedQuadsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateOrderedQuads(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -52,17 +52,16 @@ func (dc DTAssetResponseServiceClass) Alloc() DTAssetResponseService {
 //   - [DTAssetResponseService.Hash]
 //   - [DTAssetResponseService.Superclass]
 type DTAssetResponseService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTAssetResponseServiceFromID constructs a [DTAssetResponseService] from an objc.ID.
 func DTAssetResponseServiceFromID(id objc.ID) DTAssetResponseService {
-	return DTAssetResponseService{objectivec.Object{ID: id}}
+	return DTAssetResponseService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTAssetResponseService embeds objectivec.Object because the parent type is
-// unavailable, but IDTAssetResponseService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTAssetResponseService implements IDTAssetResponseService.
+var _ IDTAssetResponseService = DTAssetResponseService{}
 
 // An interface definition for the [DTAssetResponseService] class.
 //

@@ -163,7 +163,6 @@ func (d VNDetectBarcodesRequest) SupportedSymbologiesAndReturnError() ([]string,
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](d.ID, objc.Sel("supportedSymbologiesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSliceToStrings(rv), nil

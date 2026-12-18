@@ -119,8 +119,12 @@ func NewAVCaptionRendererScene() AVCaptionRendererScene {
 	return rv
 }
 
-// Deprecated: use NewAVCaptionRendererScene instead.
-var NewCaptionRendererScene = NewAVCaptionRendererScene
+// Deprecated: Use [NewAVCaptionRendererScene] instead.
+//
+//go:fix inline
+func NewCaptionRendererScene() AVCaptionRendererScene {
+	return NewAVCaptionRendererScene()
+}
 
 // The time range during which the system doesn’t modify the scene.
 //

@@ -1333,8 +1333,12 @@ func NewNSView() NSView {
 	return rv
 }
 
-// Deprecated: use NewNSView instead.
-var NewView = NewNSView
+// Deprecated: Use [NewNSView] instead.
+//
+//go:fix inline
+func NewView() NSView {
+	return NewNSView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -1351,8 +1355,12 @@ func NewNSViewWithCoder(coder foundation.INSCoder) NSView {
 	return NSViewFromID(rv)
 }
 
-// Deprecated: use NewNSViewWithCoder instead.
-var NewViewWithCoder = NewNSViewWithCoder
+// Deprecated: Use [NewNSViewWithCoder] instead.
+//
+//go:fix inline
+func NewViewWithCoder(coder foundation.INSCoder) NSView {
+	return NewNSViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -1376,8 +1384,12 @@ func NewNSViewWithFrame(frameRect corefoundation.CGRect) NSView {
 	return NSViewFromID(rv)
 }
 
-// Deprecated: use NewNSViewWithFrame instead.
-var NewViewWithFrame = NewNSViewWithFrame
+// Deprecated: Use [NewNSViewWithFrame] instead.
+//
+//go:fix inline
+func NewViewWithFrame(frameRect corefoundation.CGRect) NSView {
+	return NewNSViewWithFrame(frameRect)
+}
 
 // Restores the view to an initial state so that it can be reused.
 //
@@ -4015,8 +4027,8 @@ func (v NSView) DiscardCursorRects() {
 }
 
 // Displays the view and all its subviews if possible, invoking each of the
-// [NSView] methods [NSView.LockFocus], [NSView.DrawRect], and
-// [NSView.UnlockFocus] as necessary.
+// [NSView] methods [lockFocus()], [NSView.DrawRect], and [unlockFocus()] as
+// necessary.
 //
 // # Discussion
 //
@@ -4025,6 +4037,9 @@ func (v NSView) DiscardCursorRects() {
 // covered by the view, and begins displaying from there.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/display()
+//
+// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
+// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/unlockFocus()
 func (v NSView) Display() {
 	objc.Send[struct{}](v.ID, objc.Sel("display"))
 }
@@ -4034,13 +4049,16 @@ func (v NSView) Display() {
 //
 // # Discussion
 //
-// This method invokes the [NSView] methods [NSView.LockFocus],
-// [NSView.DrawRect], and [NSView.UnlockFocus] as necessary. If the view
-// isn’t opaque, this method backs up the view hierarchy to the first opaque
-// ancestor, calculates the portion of the opaque ancestor covered by the
-// view, and begins displaying from there.
+// This method invokes the [NSView] methods [lockFocus()], [NSView.DrawRect],
+// and [unlockFocus()] as necessary. If the view isn’t opaque, this method
+// backs up the view hierarchy to the first opaque ancestor, calculates the
+// portion of the opaque ancestor covered by the view, and begins displaying
+// from there.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/displayIfNeeded()
+//
+// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
+// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/unlockFocus()
 func (v NSView) DisplayIfNeeded() {
 	objc.Send[struct{}](v.ID, objc.Sel("displayIfNeeded"))
 }
@@ -4087,8 +4105,8 @@ func (v NSView) DisplayIfNeededInRectIgnoringOpacity(rect corefoundation.CGRect)
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/displayLink(target:selector:)
 func (v NSView) DisplayLinkWithTargetSelector(target objectivec.IObject, selector objc.SEL) quartzcore.CADisplayLink {
-	rv := objc.Send[quartzcore.CADisplayLink](v.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
-	return quartzcore.CADisplayLink(rv)
+	rv := objc.Send[objc.ID](v.ID, objc.Sel("displayLinkWithTarget:selector:"), target, selector)
+	return quartzcore.CADisplayLinkFromID(rv)
 }
 
 // Acts as [NSView.Display], but confining drawing to a rectangular region of
@@ -4371,10 +4389,12 @@ func (v NSView) EndDocument() {
 // # Discussion
 //
 // This method is invoked after each page is printed. It invokes
-// [NSView.UnlockFocus]. This method also generates comments for the bounding
-// box and page fonts, if they were specified as being at the end of the page.
+// [unlockFocus()]. This method also generates comments for the bounding box
+// and page fonts, if they were specified as being at the end of the page.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/endPage()
+//
+// [unlockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/unlockFocus()
 func (v NSView) EndPage() {
 	objc.Send[struct{}](v.ID, objc.Sel("endPage"))
 }
@@ -4893,8 +4913,8 @@ func (v NSView) LocationOfPrintRect(rect corefoundation.CGRect) corefoundation.C
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/makeBackingLayer()
 func (v NSView) MakeBackingLayer() quartzcore.CALayer {
-	rv := objc.Send[quartzcore.CALayer](v.ID, objc.Sel("makeBackingLayer"))
-	return quartzcore.CALayer(rv)
+	rv := objc.Send[objc.ID](v.ID, objc.Sel("makeBackingLayer"))
+	return quartzcore.CALayerFromID(rv)
 }
 
 // Overridden by subclasses to return a context-sensitive pop-up menu for a
@@ -6960,9 +6980,9 @@ func (v NSView) TranslateOriginToPoint(translation corefoundation.CGPoint) {
 // # Discussion
 //
 // This method performs the shifting of dirty rectangles that an equivalent
-// [NSView.ScrollRectBy] operation would cause, without performing the actual
-// scroll operation. It is only useful in very rare cases where a view
-// implements its own low-level scrolling mechanics.
+// [scroll(_:by:)] operation would cause, without performing the actual scroll
+// operation. It is only useful in very rare cases where a view implements its
+// own low-level scrolling mechanics.
 //
 // This method:
 //
@@ -6980,6 +7000,7 @@ func (v NSView) TranslateOriginToPoint(translation corefoundation.CGPoint) {
 // See: https://developer.apple.com/documentation/AppKit/NSView/translateRectsNeedingDisplay(in:by:)
 //
 // [Transforming View Coordinates To and From Base Space]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/CocoaViewsGuide/WorkingWithAViewHierarchy/WorkingWithAViewHierarchy.html#//apple_ref/doc/uid/TP40002978-CH4-SW25
+// [scroll(_:by:)]: https://developer.apple.com/documentation/AppKit/NSView/scroll(_:by:)
 func (v NSView) TranslateRectsNeedingDisplayInRectBy(clipRect corefoundation.CGRect, delta corefoundation.CGSize) {
 	objc.Send[struct{}](v.ID, objc.Sel("translateRectsNeedingDisplayInRect:by:"), clipRect, delta)
 }
@@ -7818,12 +7839,14 @@ func (v NSView) CanBecomeKeyView() bool {
 //
 // Check the value of this property before attempting to force drawing to a
 // specific context. For example, if the value of this property is false, do
-// not call [NSView.LockFocus] or do issue any drawing commands from the view.
-// You do not need to check whether drawing can occur when calling the
+// not call [lockFocus()] or do issue any drawing commands from the view. You
+// do not need to check whether drawing can occur when calling the
 // [NSView.Display] method or any of its related methods. The display methods
 // perform appropriate checks before asking the view to draw itself.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/canDraw
+//
+// [lockFocus()]: https://developer.apple.com/documentation/AppKit/NSView/lockFocus()
 func (v NSView) CanDraw() bool {
 	rv := objc.Send[bool](v.ID, objc.Sel("canDraw"))
 	return rv
@@ -8598,8 +8621,8 @@ func (v NSView) LastBaselineOffsetFromBottom() float64 {
 //
 // See: https://developer.apple.com/documentation/AppKit/NSView/layer
 func (v NSView) Layer() quartzcore.CALayer {
-	rv := objc.Send[quartzcore.CALayer](v.ID, objc.Sel("layer"))
-	return quartzcore.CALayer(rv)
+	rv := objc.Send[objc.ID](v.ID, objc.Sel("layer"))
+	return quartzcore.CALayerFromID(objc.ID(rv))
 }
 func (v NSView) SetLayer(value quartzcore.CALayer) {
 	objc.Send[struct{}](v.ID, objc.Sel("setLayer:"), value)

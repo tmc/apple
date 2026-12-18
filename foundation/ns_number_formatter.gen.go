@@ -759,8 +759,12 @@ func NewNSNumberFormatterWithCoder(coder INSCoder) NumberFormatter {
 	return NumberFormatterFromID(rv)
 }
 
-// Deprecated: use NewNSNumberFormatterWithCoder instead.
-var NewNumberFormatterWithCoder = NewNSNumberFormatterWithCoder
+// Deprecated: Use [NewNSNumberFormatterWithCoder] instead.
+//
+//go:fix inline
+func NewNumberFormatterWithCoder(coder INSCoder) NumberFormatter {
+	return NewNSNumberFormatterWithCoder(coder)
+}
 
 // Returns an [NSNumber] object created by parsing a given string.
 //

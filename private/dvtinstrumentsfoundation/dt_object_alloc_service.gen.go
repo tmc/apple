@@ -56,17 +56,16 @@ func (dc DTObjectAllocServiceClass) Alloc() DTObjectAllocService {
 //   - [DTObjectAllocService.Hash]
 //   - [DTObjectAllocService.Superclass]
 type DTObjectAllocService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTObjectAllocServiceFromID constructs a [DTObjectAllocService] from an objc.ID.
 func DTObjectAllocServiceFromID(id objc.ID) DTObjectAllocService {
-	return DTObjectAllocService{objectivec.Object{ID: id}}
+	return DTObjectAllocService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTObjectAllocService embeds objectivec.Object because the parent type is
-// unavailable, but IDTObjectAllocService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTObjectAllocService implements IDTObjectAllocService.
+var _ IDTObjectAllocService = DTObjectAllocService{}
 
 // An interface definition for the [DTObjectAllocService] class.
 //

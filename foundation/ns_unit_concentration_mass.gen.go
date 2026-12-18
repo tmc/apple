@@ -114,8 +114,12 @@ func NewNSUnitConcentrationMassWithCoder(coder INSCoder) UnitConcentrationMass {
 	return UnitConcentrationMassFromID(rv)
 }
 
-// Deprecated: use NewNSUnitConcentrationMassWithCoder instead.
-var NewUnitConcentrationMassWithCoder = NewNSUnitConcentrationMassWithCoder
+// Deprecated: Use [NewNSUnitConcentrationMassWithCoder] instead.
+//
+//go:fix inline
+func NewUnitConcentrationMassWithCoder(coder INSCoder) UnitConcentrationMass {
+	return NewNSUnitConcentrationMassWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -132,8 +136,12 @@ func NewNSUnitConcentrationMassWithSymbol(symbol string) UnitConcentrationMass {
 	return UnitConcentrationMassFromID(rv)
 }
 
-// Deprecated: use NewNSUnitConcentrationMassWithSymbol instead.
-var NewUnitConcentrationMassWithSymbol = NewNSUnitConcentrationMassWithSymbol
+// Deprecated: Use [NewNSUnitConcentrationMassWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitConcentrationMassWithSymbol(symbol string) UnitConcentrationMass {
+	return NewNSUnitConcentrationMassWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -158,8 +166,12 @@ func NewNSUnitConcentrationMassWithSymbolConverter(symbol string, converter INSU
 	return UnitConcentrationMassFromID(rv)
 }
 
-// Deprecated: use NewNSUnitConcentrationMassWithSymbolConverter instead.
-var NewUnitConcentrationMassWithSymbolConverter = NewNSUnitConcentrationMassWithSymbolConverter
+// Deprecated: Use [NewNSUnitConcentrationMassWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitConcentrationMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitConcentrationMass {
+	return NewNSUnitConcentrationMassWithSymbolConverter(symbol, converter)
+}
 
 // Returns the millimoles per liter unit with the specified number of grams
 // per mole.

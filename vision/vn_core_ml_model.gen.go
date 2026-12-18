@@ -143,7 +143,6 @@ func NewVNCoreMLModelForMLModelError(model *coreml.MLModel) (VNCoreMLModel, erro
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getVNCoreMLModelClass().class), objc.Sel("modelForMLModel:error:"), model.ID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNCoreMLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

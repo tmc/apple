@@ -99,5 +99,9 @@ func NewAVAssetResourceRenewalRequest() AVAssetResourceRenewalRequest {
 	return rv
 }
 
-// Deprecated: use NewAVAssetResourceRenewalRequest instead.
-var NewAssetResourceRenewalRequest = NewAVAssetResourceRenewalRequest
+// Deprecated: Use [NewAVAssetResourceRenewalRequest] instead.
+//
+//go:fix inline
+func NewAssetResourceRenewalRequest() AVAssetResourceRenewalRequest {
+	return NewAVAssetResourceRenewalRequest()
+}

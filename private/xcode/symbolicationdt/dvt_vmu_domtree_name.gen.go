@@ -100,12 +100,20 @@ func NewDvtVMUDomtreeName() DvtVMUDomtreeName {
 
 func NewDvtVMUDomtreeNameWithArray(array objectivec.IObject) DvtVMUDomtreeName {
 	instance := getDvtVMUDomtreeNameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDomtreeName{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArray:"), array)
 	return DvtVMUDomtreeNameFromID(rv)
 }
 
 func NewDvtVMUDomtreeNameWithDict(dict objectivec.IObject) DvtVMUDomtreeName {
 	instance := getDvtVMUDomtreeNameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDict:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDomtreeName{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDict:"), dict)
 	return DvtVMUDomtreeNameFromID(rv)
 }

@@ -139,8 +139,12 @@ func NewAVVideoCompositionRenderContext() AVVideoCompositionRenderContext {
 	return rv
 }
 
-// Deprecated: use NewAVVideoCompositionRenderContext instead.
-var NewVideoCompositionRenderContext = NewAVVideoCompositionRenderContext
+// Deprecated: Use [NewAVVideoCompositionRenderContext] instead.
+//
+//go:fix inline
+func NewVideoCompositionRenderContext() AVVideoCompositionRenderContext {
+	return NewAVVideoCompositionRenderContext()
+}
 
 // The video composition being rendered.
 //

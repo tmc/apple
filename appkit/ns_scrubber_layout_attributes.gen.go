@@ -129,8 +129,12 @@ func NewNSScrubberLayoutAttributes() NSScrubberLayoutAttributes {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberLayoutAttributes instead.
-var NewScrubberLayoutAttributes = NewNSScrubberLayoutAttributes
+// Deprecated: Use [NewNSScrubberLayoutAttributes] instead.
+//
+//go:fix inline
+func NewScrubberLayoutAttributes() NSScrubberLayoutAttributes {
+	return NewNSScrubberLayoutAttributes()
+}
 
 // Creates a new layout attributes object for the specified scrubber item
 // index.
@@ -148,8 +152,12 @@ func NewNSScrubberLayoutAttributesForItemAtIndex(index int) NSScrubberLayoutAttr
 	return NSScrubberLayoutAttributesFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberLayoutAttributesForItemAtIndex instead.
-var NewScrubberLayoutAttributesForItemAtIndex = NewNSScrubberLayoutAttributesForItemAtIndex
+// Deprecated: Use [NewNSScrubberLayoutAttributesForItemAtIndex] instead.
+//
+//go:fix inline
+func NewScrubberLayoutAttributesForItemAtIndex(index int) NSScrubberLayoutAttributes {
+	return NewNSScrubberLayoutAttributesForItemAtIndex(index)
+}
 
 // The item’s alpha value.
 //

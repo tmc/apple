@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -237,7 +238,8 @@ func (s SLSEventAuthenticationMessage) MatchesMessageData(data objectivec.IObjec
 	return rv
 }
 func (s SLSEventAuthenticationMessage) ValidateWithOptionsAndResultBlock(options objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("validateWithOptions:andResultBlock:"), options, _block1)
 }
 func (s SLSEventAuthenticationMessage) InitWithBasisSignature(basis objectivec.IObject, signature objectivec.IObject) SLSEventAuthenticationMessage {
@@ -326,14 +328,10 @@ func (s SLSEventAuthenticationMessage) Timestamp() uint64 {
 // ValidateWithOptionsAndResultBlockSync is a synchronous wrapper around [SLSEventAuthenticationMessage.ValidateWithOptionsAndResultBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSEventAuthenticationMessage) ValidateWithOptionsAndResultBlockSync(ctx context.Context, options objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.ValidateWithOptionsAndResultBlock(options, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

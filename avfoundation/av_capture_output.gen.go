@@ -157,8 +157,12 @@ func NewAVCaptureOutput() AVCaptureOutput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureOutput instead.
-var NewCaptureOutput = NewAVCaptureOutput
+// Deprecated: Use [NewAVCaptureOutput] instead.
+//
+//go:fix inline
+func NewCaptureOutput() AVCaptureOutput {
+	return NewAVCaptureOutput()
+}
 
 // Returns the first connection with an input port of a specified media type.
 //

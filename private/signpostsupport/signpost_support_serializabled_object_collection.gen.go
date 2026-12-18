@@ -161,7 +161,8 @@ func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializ
 	return objc.RespondsToSelector(objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_deserializedDictionaryForData:errorOut:"))
 }
 func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) _enumerateSignpostObjectsInDeserializedCollectionDictionaryProcessingBlockErrorOut(dictionary objectivec.IObject, block VoidHandler, out *objc.ID) bool {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_enumerateSignpostObjectsInDeserializedCollectionDictionary:processingBlock:errorOut:"), dictionary, _block1, out)
 	return rv
 }
@@ -198,7 +199,8 @@ func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializ
 	return objc.RespondsToSelector(objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("_versionIsSupported:"))
 }
 func (_SignpostSupportSerializabledObjectCollectionClass SignpostSupportSerializabledObjectCollectionClass) EnumerateSignpostSupportObjectsInSerializedCollectionProcessingBlockErrorOut(collection objectivec.IObject, block VoidHandler, out *objc.ID) bool {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[bool](objc.ID(_SignpostSupportSerializabledObjectCollectionClass.class), objc.Sel("enumerateSignpostSupportObjectsInSerializedCollection:processingBlock:errorOut:"), collection, _block1, out)
 	return rv
 }

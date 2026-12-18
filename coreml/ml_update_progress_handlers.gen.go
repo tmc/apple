@@ -3,7 +3,6 @@
 package coreml
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -127,19 +126,4 @@ func (u MLUpdateProgressHandlers) InitForEventsProgressHandlerCompletionHandler(
 	defer _cleanup2()
 	rv := objc.Send[MLUpdateProgressHandlers](u.ID, objc.Sel("initForEvents:progressHandler:completionHandler:"), interestedEvents, _block1, _block2)
 	return rv
-}
-
-// InitForEventsProgressHandler is a synchronous wrapper around [MLUpdateProgressHandlers.InitForEventsProgressHandlerCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (u MLUpdateProgressHandlers) InitForEventsProgressHandler(ctx context.Context, interestedEvents MLUpdateProgressEvent, progressHandler MLUpdateContextHandler) (*MLUpdateContext, error) {
-	done := make(chan *MLUpdateContext, 1)
-	u.InitForEventsProgressHandlerCompletionHandler(interestedEvents, progressHandler, func(val *MLUpdateContext) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

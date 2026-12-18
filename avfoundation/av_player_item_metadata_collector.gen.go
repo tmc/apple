@@ -140,8 +140,12 @@ func NewAVPlayerItemMetadataCollector() AVPlayerItemMetadataCollector {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemMetadataCollector instead.
-var NewPlayerItemMetadataCollector = NewAVPlayerItemMetadataCollector
+// Deprecated: Use [NewAVPlayerItemMetadataCollector] instead.
+//
+//go:fix inline
+func NewPlayerItemMetadataCollector() AVPlayerItemMetadataCollector {
+	return NewAVPlayerItemMetadataCollector()
+}
 
 // Creates a metadata collector to access a stream’s metadata groups
 // matching the specified array of identifiers and classifying labels.
@@ -190,8 +194,12 @@ func NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels(identifier
 	return AVPlayerItemMetadataCollectorFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels instead.
-var NewPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels = NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels
+// Deprecated: Use [NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels] instead.
+//
+//go:fix inline
+func NewPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels(identifiers []string, classifyingLabels []string) AVPlayerItemMetadataCollector {
+	return NewAVPlayerItemMetadataCollectorWithIdentifiersClassifyingLabels(identifiers, classifyingLabels)
+}
 
 // Creates a metadata collector to access a stream’s metadata groups
 // matching the specified array of identifiers and classifying labels.

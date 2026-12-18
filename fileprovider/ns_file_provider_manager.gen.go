@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -309,7 +310,8 @@ func NewFileProviderManagerForDomain(domain INSFileProviderDomain) NSFileProvide
 //
 // [EDEADLK]: https://developer.apple.com/documentation/Foundation/POSIXError/EDEADLK
 func (f NSFileProviderManager) GetUserVisibleURLForItemIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler URLErrorHandler) {
-	_block1, _ := NewURLErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewURLErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("getUserVisibleURLForItemIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
@@ -358,7 +360,8 @@ func (f NSFileProviderManager) GetUserVisibleURLForItemIdentifierCompletionHandl
 // [NSFileProviderError.Code.noSuchItem]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/noSuchItem
 // [NSFileProviderError.Code.syncAnchorExpired]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/syncAnchorExpired
 func (f NSFileProviderManager) ReimportItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("reimportItemsBelowItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
@@ -418,7 +421,8 @@ func (f NSFileProviderManager) ReimportItemsBelowItemWithIdentifierCompletionHan
 // [Synchronizing the File Provider Extension]: https://developer.apple.com/documentation/FileProvider/synchronizing-the-file-provider-extension
 // [underlyingErrors]: https://developer.apple.com/documentation/Foundation/NSError/underlyingErrors
 func (f NSFileProviderManager) EvictItemWithIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("evictItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
@@ -426,7 +430,8 @@ func (f NSFileProviderManager) EvictItemWithIdentifierCompletionHandler(itemIden
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/requestModification(of:forItemWithIdentifier:options:completionHandler:)
 func (f NSFileProviderManager) RequestModificationOfFieldsForItemWithIdentifierOptionsCompletionHandler(fields NSFileProviderItemFields, itemIdentifier NSFileProviderItemIdentifier, options NSFileProviderModifyItemOptions, completionHandler ErrorHandler) {
-	_block3, _ := NewErrorBlock(completionHandler)
+	_block3, _cleanup3 := NewErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](f.ID, objc.Sel("requestModificationOfFields:forItemWithIdentifier:options:completionHandler:"), fields, itemIdentifier, options, _block3)
 }
 
@@ -467,7 +472,8 @@ func (f NSFileProviderManager) EnumeratorForPendingItems() NSFileProviderPending
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/register(_:forItemWithIdentifier:completionHandler:)
 func (f NSFileProviderManager) RegisterURLSessionTaskForItemWithIdentifierCompletionHandler(task foundation.NSURLSessionTask, identifier NSFileProviderItemIdentifier, completion ErrorHandler) {
-	_block2, _ := NewErrorBlock(completion)
+	_block2, _cleanup2 := NewErrorBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("registerURLSessionTask:forItemWithIdentifier:completionHandler:"), task, identifier, _block2)
 }
 
@@ -477,7 +483,8 @@ func (f NSFileProviderManager) RegisterURLSessionTaskForItemWithIdentifierComple
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/signalEnumerator(for:completionHandler:)
 func (f NSFileProviderManager) SignalEnumeratorForContainerItemIdentifierCompletionHandler(containerItemIdentifier NSFileProviderItemIdentifier, completion ErrorHandler) {
-	_block1, _ := NewErrorBlock(completion)
+	_block1, _cleanup1 := NewErrorBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("signalEnumeratorForContainerItemIdentifier:completionHandler:"), containerItemIdentifier, _block1)
 }
 
@@ -504,7 +511,8 @@ func (f NSFileProviderManager) SignalEnumeratorForContainerItemIdentifierComplet
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/waitForChanges(below:completionHandler:)
 func (f NSFileProviderManager) WaitForChangesOnItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("waitForChangesOnItemsBelowItemWithIdentifier:completionHandler:"), itemIdentifier, _block1)
 }
 
@@ -576,7 +584,8 @@ func (f NSFileProviderManager) GlobalProgressForKind(kind foundation.NSProgressF
 //
 // [NSFileProviderManager.DisconnectionOptions]: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/DisconnectionOptions
 func (f NSFileProviderManager) DisconnectWithReasonOptionsCompletionHandler(localizedReason string, options NSFileProviderManagerDisconnectionOptions, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("disconnectWithReason:options:completionHandler:"), objc.String(localizedReason), options, _block2)
 }
 
@@ -596,7 +605,8 @@ func (f NSFileProviderManager) DisconnectWithReasonOptionsCompletionHandler(loca
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/reconnect(completionHandler:)
 func (f NSFileProviderManager) ReconnectWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](f.ID, objc.Sel("reconnectWithCompletionHandler:"), _block0)
 }
 
@@ -620,7 +630,8 @@ func (f NSFileProviderManager) ReconnectWithCompletionHandler(completionHandler 
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/waitForStabilization(completionHandler:)
 func (f NSFileProviderManager) WaitForStabilizationWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](f.ID, objc.Sel("waitForStabilizationWithCompletionHandler:"), _block0)
 }
 
@@ -653,7 +664,6 @@ func (f NSFileProviderManager) TemporaryDirectoryURLWithError() (foundation.NSUR
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("temporaryDirectoryURLWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSURL{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSURLFromID(rv), nil
@@ -671,7 +681,8 @@ func (f NSFileProviderManager) TemporaryDirectoryURLWithError() (foundation.NSUR
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/claimKnownFolders(_:localizedReason:completionHandler:)
 func (f NSFileProviderManager) ClaimKnownFoldersLocalizedReasonCompletionHandler(knownFolders INSFileProviderKnownFolderLocations, localizedReason string, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("claimKnownFolders:localizedReason:completionHandler:"), knownFolders, objc.String(localizedReason), _block2)
 }
 
@@ -685,7 +696,8 @@ func (f NSFileProviderManager) ClaimKnownFoldersLocalizedReasonCompletionHandler
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/releaseKnownFolders(_:localizedReason:completionHandler:)
 func (f NSFileProviderManager) ReleaseKnownFoldersLocalizedReasonCompletionHandler(knownFolders NSFileProviderKnownFolders, localizedReason string, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("releaseKnownFolders:localizedReason:completionHandler:"), knownFolders, objc.String(localizedReason), _block2)
 }
 
@@ -696,7 +708,6 @@ func (f NSFileProviderManager) StateDirectoryURLWithError() (foundation.NSURL, e
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("stateDirectoryURLWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSURL{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSURLFromID(rv), nil
@@ -707,7 +718,8 @@ func (f NSFileProviderManager) StateDirectoryURLWithError() (foundation.NSURL, e
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/getService(named:for:completionHandler:)
 func (f NSFileProviderManager) GetServiceWithNameItemIdentifierCompletionHandler(serviceName foundation.NSFileProviderServiceName, itemIdentifier NSFileProviderItemIdentifier, completionHandler FileProviderServiceErrorHandler) {
-	_block2, _ := NewFileProviderServiceErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewFileProviderServiceErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("getServiceWithName:itemIdentifier:completionHandler:"), serviceName, itemIdentifier, _block2)
 }
 
@@ -726,7 +738,6 @@ func (f NSFileProviderManager) ListAvailableTestingOperationsWithError() ([]obje
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](f.ID, objc.Sel("listAvailableTestingOperationsWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
@@ -751,7 +762,6 @@ func (f NSFileProviderManager) RunTestingOperationsError(operations []objectivec
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("runTestingOperations:error:"), objectivec.IObjectSliceToNSArray(operations), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -783,7 +793,8 @@ func (f NSFileProviderManager) RunTestingOperationsError(operations []objectivec
 // [NSFileProviderError.Code.notAuthenticated]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/notAuthenticated
 // [NSFileProviderError.Code.serverUnreachable]: https://developer.apple.com/documentation/FileProvider/NSFileProviderError/Code/serverUnreachable
 func (f NSFileProviderManager) SignalErrorResolvedCompletionHandler(error_ foundation.NSError, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](f.ID, objc.Sel("signalErrorResolved:completionHandler:"), error_, _block1)
 }
 
@@ -829,7 +840,8 @@ func (f NSFileProviderManager) SignalErrorResolvedCompletionHandler(error_ found
 // [Error]: https://developer.apple.com/documentation/Swift/Error
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NSFileProviderManager) RequestDiagnosticCollectionForItemWithIdentifierErrorReasonCompletionHandler(itemIdentifier NSFileProviderItemIdentifier, errorReason foundation.NSError, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](f.ID, objc.Sel("requestDiagnosticCollectionForItemWithIdentifier:errorReason:completionHandler:"), itemIdentifier, errorReason, _block2)
 }
 
@@ -853,7 +865,8 @@ func (f NSFileProviderManager) RequestDiagnosticCollectionForItemWithIdentifierE
 //
 // [NSFileNoSuchFileError]: https://developer.apple.com/documentation/Foundation/NSFileNoSuchFileError-swift.var
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetIdentifierForUserVisibleFileAtURLCompletionHandler(url foundation.NSURL, completionHandler StringStringErrorHandler) {
-	_block1, _ := NewStringStringErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewStringStringErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("getIdentifierForUserVisibleFileAtURL:completionHandler:"), url, _block1)
 }
 
@@ -900,7 +913,8 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetIdentifierForUs
 // [NSFileProviderExtension]: https://developer.apple.com/documentation/FileProvider/NSFileProviderExtension
 // [NSFileWriteFileExistsError]: https://developer.apple.com/documentation/Foundation/NSFileWriteFileExistsError-swift.var
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) ImportDomainFromDirectoryAtURLCompletionHandler(domain INSFileProviderDomain, url foundation.NSURL, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("importDomain:fromDirectoryAtURL:completionHandler:"), domain, url, _block2)
 }
 
@@ -910,7 +924,8 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) ImportDomainFromDi
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/add(_:completionHandler:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) AddDomainCompletionHandler(domain INSFileProviderDomain, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("addDomain:completionHandler:"), domain, _block1)
 }
 
@@ -920,7 +935,8 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) AddDomainCompletio
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/getDomainsWithCompletionHandler(_:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetDomainsWithCompletionHandler(completionHandler NSFileProviderDomainArrayErrorHandler) {
-	_block0, _ := NewNSFileProviderDomainArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewNSFileProviderDomainArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("getDomainsWithCompletionHandler:"), _block0)
 }
 
@@ -938,7 +954,8 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) GetDomainsWithComp
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/remove(_:completionHandler:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainCompletionHandler(domain INSFileProviderDomain, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeDomain:completionHandler:"), domain, _block1)
 }
 
@@ -962,7 +979,8 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainComple
 //
 // [NSFileProviderManager.DomainRemovalMode]: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/DomainRemovalMode
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainModeCompletionHandler(domain INSFileProviderDomain, mode NSFileProviderDomainRemovalMode, completionHandler URLErrorHandler) {
-	_block2, _ := NewURLErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewURLErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeDomain:mode:completionHandler:"), domain, mode, _block2)
 }
 
@@ -978,7 +996,8 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveDomainModeCo
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderManager/removeAllDomains(completionHandler:)
 func (_NSFileProviderManagerClass NSFileProviderManagerClass) RemoveAllDomainsWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("removeAllDomainsWithCompletionHandler:"), _block0)
 }
 
@@ -989,136 +1008,186 @@ func (f NSFileProviderManager) GetUserVisibleURLForItemIdentifier(ctx context.Co
 		val *foundation.NSURL
 		err error
 	}
-	done := make(chan result, 1)
-	f.GetUserVisibleURLForItemIdentifierCompletionHandler(itemIdentifier, func(val *foundation.NSURL, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	f.GetUserVisibleURLForItemIdentifierCompletionHandler(itemIdentifier, func(val *foundation.NSURL, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // ReimportItemsBelowItemWithIdentifier is a synchronous wrapper around [NSFileProviderManager.ReimportItemsBelowItemWithIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) ReimportItemsBelowItemWithIdentifier(ctx context.Context, itemIdentifier NSFileProviderItemIdentifier) error {
-	done := make(chan error, 1)
-	f.ReimportItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.ReimportItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // EvictItemWithIdentifier is a synchronous wrapper around [NSFileProviderManager.EvictItemWithIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) EvictItemWithIdentifier(ctx context.Context, itemIdentifier NSFileProviderItemIdentifier) error {
-	done := make(chan error, 1)
-	f.EvictItemWithIdentifierCompletionHandler(itemIdentifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.EvictItemWithIdentifierCompletionHandler(itemIdentifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestModificationOfFieldsForItemWithIdentifierOptions is a synchronous wrapper around [NSFileProviderManager.RequestModificationOfFieldsForItemWithIdentifierOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) RequestModificationOfFieldsForItemWithIdentifierOptions(ctx context.Context, fields NSFileProviderItemFields, itemIdentifier NSFileProviderItemIdentifier, options NSFileProviderModifyItemOptions) error {
-	done := make(chan error, 1)
-	f.RequestModificationOfFieldsForItemWithIdentifierOptionsCompletionHandler(fields, itemIdentifier, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.RequestModificationOfFieldsForItemWithIdentifierOptionsCompletionHandler(fields, itemIdentifier, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RegisterURLSessionTaskForItemWithIdentifier is a synchronous wrapper around [NSFileProviderManager.RegisterURLSessionTaskForItemWithIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) RegisterURLSessionTaskForItemWithIdentifier(ctx context.Context, task foundation.NSURLSessionTask, identifier NSFileProviderItemIdentifier) error {
-	done := make(chan error, 1)
-	f.RegisterURLSessionTaskForItemWithIdentifierCompletionHandler(task, identifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.RegisterURLSessionTaskForItemWithIdentifierCompletionHandler(task, identifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SignalEnumeratorForContainerItemIdentifier is a synchronous wrapper around [NSFileProviderManager.SignalEnumeratorForContainerItemIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) SignalEnumeratorForContainerItemIdentifier(ctx context.Context, containerItemIdentifier NSFileProviderItemIdentifier) error {
-	done := make(chan error, 1)
-	f.SignalEnumeratorForContainerItemIdentifierCompletionHandler(containerItemIdentifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.SignalEnumeratorForContainerItemIdentifierCompletionHandler(containerItemIdentifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // WaitForChangesOnItemsBelowItemWithIdentifier is a synchronous wrapper around [NSFileProviderManager.WaitForChangesOnItemsBelowItemWithIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) WaitForChangesOnItemsBelowItemWithIdentifier(ctx context.Context, itemIdentifier NSFileProviderItemIdentifier) error {
-	done := make(chan error, 1)
-	f.WaitForChangesOnItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.WaitForChangesOnItemsBelowItemWithIdentifierCompletionHandler(itemIdentifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // ImportDomainFromDirectoryAtURL is a synchronous wrapper around [NSFileProviderManager.ImportDomainFromDirectoryAtURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (fc NSFileProviderManagerClass) ImportDomainFromDirectoryAtURL(ctx context.Context, domain INSFileProviderDomain, url foundation.NSURL) error {
-	done := make(chan error, 1)
-	fc.ImportDomainFromDirectoryAtURLCompletionHandler(domain, url, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	fc.ImportDomainFromDirectoryAtURLCompletionHandler(domain, url, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // AddDomain is a synchronous wrapper around [NSFileProviderManager.AddDomainCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (fc NSFileProviderManagerClass) AddDomain(ctx context.Context, domain INSFileProviderDomain) error {
-	done := make(chan error, 1)
-	fc.AddDomainCompletionHandler(domain, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	fc.AddDomainCompletionHandler(domain, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // GetDomains is a synchronous wrapper around [NSFileProviderManager.GetDomainsWithCompletionHandler].
@@ -1128,35 +1197,45 @@ func (fc NSFileProviderManagerClass) GetDomains(ctx context.Context) ([]NSFilePr
 		val []NSFileProviderDomain
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	fc.GetDomainsWithCompletionHandler(func(val *[]NSFileProviderDomain, err error) {
 		var out []NSFileProviderDomain
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RemoveDomain is a synchronous wrapper around [NSFileProviderManager.RemoveDomainCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (fc NSFileProviderManagerClass) RemoveDomain(ctx context.Context, domain INSFileProviderDomain) error {
-	done := make(chan error, 1)
-	fc.RemoveDomainCompletionHandler(domain, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	fc.RemoveDomainCompletionHandler(domain, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RemoveDomainMode is a synchronous wrapper around [NSFileProviderManager.RemoveDomainModeCompletionHandler].
@@ -1166,106 +1245,146 @@ func (fc NSFileProviderManagerClass) RemoveDomainMode(ctx context.Context, domai
 		val *foundation.NSURL
 		err error
 	}
-	done := make(chan result, 1)
-	fc.RemoveDomainModeCompletionHandler(domain, mode, func(val *foundation.NSURL, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	fc.RemoveDomainModeCompletionHandler(domain, mode, func(val *foundation.NSURL, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RemoveAllDomains is a synchronous wrapper around [NSFileProviderManager.RemoveAllDomainsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (fc NSFileProviderManagerClass) RemoveAllDomains(ctx context.Context) error {
-	done := make(chan error, 1)
-	fc.RemoveAllDomainsWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	fc.RemoveAllDomainsWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // DisconnectWithReasonOptions is a synchronous wrapper around [NSFileProviderManager.DisconnectWithReasonOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) DisconnectWithReasonOptions(ctx context.Context, localizedReason string, options NSFileProviderManagerDisconnectionOptions) error {
-	done := make(chan error, 1)
-	f.DisconnectWithReasonOptionsCompletionHandler(localizedReason, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.DisconnectWithReasonOptionsCompletionHandler(localizedReason, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // Reconnect is a synchronous wrapper around [NSFileProviderManager.ReconnectWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) Reconnect(ctx context.Context) error {
-	done := make(chan error, 1)
-	f.ReconnectWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.ReconnectWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // WaitForStabilization is a synchronous wrapper around [NSFileProviderManager.WaitForStabilizationWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) WaitForStabilization(ctx context.Context) error {
-	done := make(chan error, 1)
-	f.WaitForStabilizationWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.WaitForStabilizationWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // ClaimKnownFoldersLocalizedReason is a synchronous wrapper around [NSFileProviderManager.ClaimKnownFoldersLocalizedReasonCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) ClaimKnownFoldersLocalizedReason(ctx context.Context, knownFolders INSFileProviderKnownFolderLocations, localizedReason string) error {
-	done := make(chan error, 1)
-	f.ClaimKnownFoldersLocalizedReasonCompletionHandler(knownFolders, localizedReason, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.ClaimKnownFoldersLocalizedReasonCompletionHandler(knownFolders, localizedReason, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // ReleaseKnownFoldersLocalizedReason is a synchronous wrapper around [NSFileProviderManager.ReleaseKnownFoldersLocalizedReasonCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) ReleaseKnownFoldersLocalizedReason(ctx context.Context, knownFolders NSFileProviderKnownFolders, localizedReason string) error {
-	done := make(chan error, 1)
-	f.ReleaseKnownFoldersLocalizedReasonCompletionHandler(knownFolders, localizedReason, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.ReleaseKnownFoldersLocalizedReasonCompletionHandler(knownFolders, localizedReason, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // GetServiceWithNameItemIdentifier is a synchronous wrapper around [NSFileProviderManager.GetServiceWithNameItemIdentifierCompletionHandler].
@@ -1275,44 +1394,64 @@ func (f NSFileProviderManager) GetServiceWithNameItemIdentifier(ctx context.Cont
 		val *foundation.NSFileProviderService
 		err error
 	}
-	done := make(chan result, 1)
-	f.GetServiceWithNameItemIdentifierCompletionHandler(serviceName, itemIdentifier, func(val *foundation.NSFileProviderService, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	f.GetServiceWithNameItemIdentifierCompletionHandler(serviceName, itemIdentifier, func(val *foundation.NSFileProviderService, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SignalErrorResolved is a synchronous wrapper around [NSFileProviderManager.SignalErrorResolvedCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) SignalErrorResolved(ctx context.Context, error_ foundation.NSError) error {
-	done := make(chan error, 1)
-	f.SignalErrorResolvedCompletionHandler(error_, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.SignalErrorResolvedCompletionHandler(error_, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RequestDiagnosticCollectionForItemWithIdentifierErrorReason is a synchronous wrapper around [NSFileProviderManager.RequestDiagnosticCollectionForItemWithIdentifierErrorReasonCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileProviderManager) RequestDiagnosticCollectionForItemWithIdentifierErrorReason(ctx context.Context, itemIdentifier NSFileProviderItemIdentifier, errorReason foundation.NSError) error {
-	done := make(chan error, 1)
-	f.RequestDiagnosticCollectionForItemWithIdentifierErrorReasonCompletionHandler(itemIdentifier, errorReason, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.RequestDiagnosticCollectionForItemWithIdentifierErrorReasonCompletionHandler(itemIdentifier, errorReason, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

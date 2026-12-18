@@ -5,6 +5,7 @@ package virtualization
 import (
 	"context"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	publicapi "github.com/tmc/apple/virtualization"
@@ -265,14 +266,19 @@ func (v VZGraphicsDisplay) InitWithVirtualMachineGraphicsDeviceIndexFramebufferI
 // _takeScreenshot is a synchronous wrapper around [VZGraphicsDisplay._takeScreenshotWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZGraphicsDisplay) _takeScreenshot(ctx context.Context) error {
-	done := make(chan error, 1)
-	v._takeScreenshotWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._takeScreenshotWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

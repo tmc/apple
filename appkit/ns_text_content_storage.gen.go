@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -168,8 +169,12 @@ func NewNSTextContentStorage() NSTextContentStorage {
 	return rv
 }
 
-// Deprecated: use NewNSTextContentStorage instead.
-var NewTextContentStorage = NewNSTextContentStorage
+// Deprecated: Use [NewNSTextContentStorage] instead.
+//
+//go:fix inline
+func NewTextContentStorage() NSTextContentStorage {
+	return NewNSTextContentStorage()
+}
 
 // Creates a new content manager object from data in an unarchiver.
 //
@@ -184,8 +189,12 @@ func NewNSTextContentStorageWithCoder(coder foundation.INSCoder) NSTextContentSt
 	return NSTextContentStorageFromID(rv)
 }
 
-// Deprecated: use NewNSTextContentStorageWithCoder instead.
-var NewTextContentStorageWithCoder = NewNSTextContentStorageWithCoder
+// Deprecated: Use [NewNSTextContentStorageWithCoder] instead.
+//
+//go:fix inline
+func NewTextContentStorageWithCoder(coder foundation.INSCoder) NSTextContentStorage {
+	return NewNSTextContentStorageWithCoder(coder)
+}
 
 // Returns the text element corresponding to object’s attributed string.
 //
@@ -292,14 +301,10 @@ func (o NSTextContentStorage) SetTextStorage(value NSTextStorage) {
 // PerformEditingTransactionForTextStorageUsingBlockSync is a synchronous wrapper around [NSTextContentStorage.PerformEditingTransactionForTextStorageUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t NSTextContentStorage) PerformEditingTransactionForTextStorageUsingBlockSync(ctx context.Context, textStorage NSTextStorage) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.PerformEditingTransactionForTextStorageUsingBlock(textStorage, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

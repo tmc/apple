@@ -118,8 +118,12 @@ func NewSKWarpGeometryGrid() SKWarpGeometryGrid {
 	return rv
 }
 
-// Deprecated: use NewSKWarpGeometryGrid instead.
-var NewWarpGeometryGrid = NewSKWarpGeometryGrid
+// Deprecated: Use [NewSKWarpGeometryGrid] instead.
+//
+//go:fix inline
+func NewWarpGeometryGrid() SKWarpGeometryGrid {
+	return NewSKWarpGeometryGrid()
+}
 
 // Tells you when to intialize a grid that was loaded from an archive.
 //
@@ -130,8 +134,12 @@ func NewSKWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometry
 	return SKWarpGeometryGridFromID(rv)
 }
 
-// Deprecated: use NewSKWarpGeometryGridWithCoder instead.
-var NewWarpGeometryGridWithCoder = NewSKWarpGeometryGridWithCoder
+// Deprecated: Use [NewSKWarpGeometryGridWithCoder] instead.
+//
+//go:fix inline
+func NewWarpGeometryGridWithCoder(aDecoder foundation.INSCoder) SKWarpGeometryGrid {
+	return NewSKWarpGeometryGridWithCoder(aDecoder)
+}
 
 // Creates a warp geometry grid of a specified size.
 //
@@ -159,8 +167,12 @@ func NewSKWarpGeometryGridWithColumnsRows(cols int, rows int) SKWarpGeometryGrid
 	return SKWarpGeometryGridFromID(rv)
 }
 
-// Deprecated: use NewSKWarpGeometryGridWithColumnsRows instead.
-var NewWarpGeometryGridWithColumnsRows = NewSKWarpGeometryGridWithColumnsRows
+// Deprecated: Use [NewSKWarpGeometryGridWithColumnsRows] instead.
+//
+//go:fix inline
+func NewWarpGeometryGridWithColumnsRows(cols int, rows int) SKWarpGeometryGrid {
+	return NewSKWarpGeometryGridWithColumnsRows(cols, rows)
+}
 
 // The object’s number of columns.
 //

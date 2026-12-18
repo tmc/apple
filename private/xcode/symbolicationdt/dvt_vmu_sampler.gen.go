@@ -60,7 +60,7 @@ func (dc DvtVMUSamplerClass) Alloc() DvtVMUSampler {
 //   - [DvtVMUSampler.Pid]
 //   - [DvtVMUSampler.PreloadSymbols]
 //   - [DvtVMUSampler.PrintRecursiveBacktraceThreadIndex]
-//   - [DvtVMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
+//   - [DvtVMUSampler.RecordSampleToTimestampThread]
 //   - [DvtVMUSampler.SampleAllThreadsOnce]
 //   - [DvtVMUSampler.SampleCount]
 //   - [DvtVMUSampler.SampleForDurationInterval]
@@ -128,7 +128,7 @@ var _ IDvtVMUSampler = DvtVMUSampler{}
 //   - [IDvtVMUSampler.Pid]
 //   - [IDvtVMUSampler.PreloadSymbols]
 //   - [IDvtVMUSampler.PrintRecursiveBacktraceThreadIndex]
-//   - [IDvtVMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
+//   - [IDvtVMUSampler.RecordSampleToTimestampThread]
 //   - [IDvtVMUSampler.SampleAllThreadsOnce]
 //   - [IDvtVMUSampler.SampleCount]
 //   - [IDvtVMUSampler.SampleForDurationInterval]
@@ -182,7 +182,7 @@ type IDvtVMUSampler interface {
 	Pid() int32
 	PreloadSymbols()
 	PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32)
-	RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64
+	RecordSampleToTimestampThread(to objectivec.IObject, timestamp uint64, thread uint32) uint64
 	SampleAllThreadsOnce() objectivec.IObject
 	SampleCount() uint32
 	SampleForDurationInterval(duration uint32, interval uint32)
@@ -239,36 +239,60 @@ func NewDvtVMUSampler() DvtVMUSampler {
 
 func NewDvtVMUSamplerWithPID(pid int32) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:"), pid)
 	return DvtVMUSamplerFromID(rv)
 }
 
 func NewDvtVMUSamplerWithPIDOptions(pid int32, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:options:"), pid, options)
 	return DvtVMUSamplerFromID(rv)
 }
 
 func NewDvtVMUSamplerWithPIDOrTaskOptions(pid int32, task uint32, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:orTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:orTask:options:"), pid, task, options)
 	return DvtVMUSamplerFromID(rv)
 }
 
 func NewDvtVMUSamplerWithPIDTaskProcessNameIs64BitOptions(pid int32, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:"), pid, task, name, bit, options)
 	return DvtVMUSamplerFromID(rv)
 }
 
 func NewDvtVMUSamplerWithTask(task uint32) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return DvtVMUSamplerFromID(rv)
 }
 
 func NewDvtVMUSamplerWithTaskOptions(task uint32, options uint64) DvtVMUSampler {
 	instance := getDvtVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:options:"), task, options)
 	return DvtVMUSamplerFromID(rv)
 }
@@ -370,8 +394,8 @@ func (d DvtVMUSampler) PreloadSymbols() {
 func (d DvtVMUSampler) PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("printRecursiveBacktrace:threadIndex:"), backtrace, index)
 }
-func (d DvtVMUSampler) RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64 {
-	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("recordSampleTo:timestamp:thread:clearMemoryCache:"), to, timestamp, thread, cache)
+func (d DvtVMUSampler) RecordSampleToTimestampThread(to objectivec.IObject, timestamp uint64, thread uint32) uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("recordSampleTo:timestamp:thread:"), to, timestamp, thread)
 	return rv
 }
 func (d DvtVMUSampler) SampleAllThreadsOnce() objectivec.IObject {

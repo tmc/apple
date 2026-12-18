@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/quartzcore"
@@ -156,8 +157,12 @@ func NewNSAnimationContext() NSAnimationContext {
 	return rv
 }
 
-// Deprecated: use NewNSAnimationContext instead.
-var NewAnimationContext = NewNSAnimationContext
+// Deprecated: Use [NewNSAnimationContext] instead.
+//
+//go:fix inline
+func NewAnimationContext() NSAnimationContext {
+	return NewNSAnimationContext()
+}
 
 // Creates a new animation grouping.
 //
@@ -295,8 +300,8 @@ func (a NSAnimationContext) SetDuration(value foundation.TimeInterval) {
 // [animationTimingFunction()]: https://developer.apple.com/documentation/QuartzCore/CATransaction/animationTimingFunction()
 // [setAnimationTimingFunction(_:)]: https://developer.apple.com/documentation/QuartzCore/CATransaction/setAnimationTimingFunction(_:)
 func (a NSAnimationContext) TimingFunction() quartzcore.CAMediaTimingFunction {
-	rv := objc.Send[quartzcore.CAMediaTimingFunction](a.ID, objc.Sel("timingFunction"))
-	return quartzcore.CAMediaTimingFunction(rv)
+	rv := objc.Send[objc.ID](a.ID, objc.Sel("timingFunction"))
+	return quartzcore.CAMediaTimingFunctionFromID(objc.ID(rv))
 }
 func (a NSAnimationContext) SetTimingFunction(value quartzcore.CAMediaTimingFunction) {
 	objc.Send[struct{}](a.ID, objc.Sel("setTimingFunction:"), value)
@@ -343,29 +348,24 @@ func (_NSAnimationContextClass NSAnimationContextClass) CurrentContext() NSAnima
 // RunAnimationGroupSync is a synchronous wrapper around [NSAnimationContext.RunAnimationGroupCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac NSAnimationContextClass) RunAnimationGroupSync(ctx context.Context, changes AnimationContextHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	ac.RunAnimationGroupCompletionHandler(changes, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // RunAnimationGroupSyncSync is a synchronous wrapper around [NSAnimationContext.RunAnimationGroup].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac NSAnimationContextClass) RunAnimationGroupSyncSync(ctx context.Context) (*NSAnimationContext, error) {
-	done := make(chan *NSAnimationContext, 1)
-	ac.RunAnimationGroup(func(val *NSAnimationContext) {
-		done <- val
+	done := objcresult.New(func(val *NSAnimationContext) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	ac.RunAnimationGroup(func(val *NSAnimationContext) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

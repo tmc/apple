@@ -59,7 +59,6 @@ func (cc CaptureMTLParallelRenderCommandEncoderClass) Alloc() CaptureMTLParallel
 //   - [CaptureMTLParallelRenderCommandEncoder.PopDebugGroup]
 //   - [CaptureMTLParallelRenderCommandEncoder.PushDebugGroup]
 //   - [CaptureMTLParallelRenderCommandEncoder.RenderCommandEncoder]
-//   - [CaptureMTLParallelRenderCommandEncoder.SampledRenderCommandEncoderWithProgramInfoBufferCapacity]
 //   - [CaptureMTLParallelRenderCommandEncoder.SeparateCommits]
 //   - [CaptureMTLParallelRenderCommandEncoder.SetColorStoreActionAtIndex]
 //   - [CaptureMTLParallelRenderCommandEncoder.SetColorStoreActionOptionsAtIndex]
@@ -106,7 +105,6 @@ var _ ICaptureMTLParallelRenderCommandEncoder = CaptureMTLParallelRenderCommandE
 //   - [ICaptureMTLParallelRenderCommandEncoder.PopDebugGroup]
 //   - [ICaptureMTLParallelRenderCommandEncoder.PushDebugGroup]
 //   - [ICaptureMTLParallelRenderCommandEncoder.RenderCommandEncoder]
-//   - [ICaptureMTLParallelRenderCommandEncoder.SampledRenderCommandEncoderWithProgramInfoBufferCapacity]
 //   - [ICaptureMTLParallelRenderCommandEncoder.SeparateCommits]
 //   - [ICaptureMTLParallelRenderCommandEncoder.SetColorStoreActionAtIndex]
 //   - [ICaptureMTLParallelRenderCommandEncoder.SetColorStoreActionOptionsAtIndex]
@@ -142,7 +140,6 @@ type ICaptureMTLParallelRenderCommandEncoder interface {
 	PopDebugGroup()
 	PushDebugGroup(group objectivec.IObject)
 	RenderCommandEncoder() objectivec.IObject
-	SampledRenderCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject
 	SeparateCommits() bool
 	SetColorStoreActionAtIndex(action uint64, index uint64)
 	SetColorStoreActionOptionsAtIndex(options uint64, index uint64)
@@ -215,10 +212,6 @@ func (c CaptureMTLParallelRenderCommandEncoder) PushDebugGroup(group objectivec.
 }
 func (c CaptureMTLParallelRenderCommandEncoder) RenderCommandEncoder() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("renderCommandEncoder"))
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLParallelRenderCommandEncoder) SampledRenderCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledRenderCommandEncoderWithProgramInfoBuffer:capacity:"), buffer, capacity)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLParallelRenderCommandEncoder) SeparateCommits() bool {

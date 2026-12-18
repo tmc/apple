@@ -197,8 +197,12 @@ func NewNSWritingToolsCoordinatorContext() NSWritingToolsCoordinatorContext {
 	return rv
 }
 
-// Deprecated: use NewNSWritingToolsCoordinatorContext instead.
-var NewWritingToolsCoordinatorContext = NewNSWritingToolsCoordinatorContext
+// Deprecated: Use [NewNSWritingToolsCoordinatorContext] instead.
+//
+//go:fix inline
+func NewWritingToolsCoordinatorContext() NSWritingToolsCoordinatorContext {
+	return NewNSWritingToolsCoordinatorContext()
+}
 
 // Creates a context object with the specified attributed string and range
 // information.
@@ -232,8 +236,12 @@ func NewNSWritingToolsCoordinatorContextWithAttributedStringRange(attributedStri
 	return NSWritingToolsCoordinatorContextFromID(rv)
 }
 
-// Deprecated: use NewNSWritingToolsCoordinatorContextWithAttributedStringRange instead.
-var NewWritingToolsCoordinatorContextWithAttributedStringRange = NewNSWritingToolsCoordinatorContextWithAttributedStringRange
+// Deprecated: Use [NewNSWritingToolsCoordinatorContextWithAttributedStringRange] instead.
+//
+//go:fix inline
+func NewWritingToolsCoordinatorContextWithAttributedStringRange(attributedString foundation.NSAttributedString, range_ foundation.NSRange) NSWritingToolsCoordinatorContext {
+	return NewNSWritingToolsCoordinatorContextWithAttributedStringRange(attributedString, range_)
+}
 
 // Creates a context object with the specified attributed string and range
 // information.

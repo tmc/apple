@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -230,7 +231,8 @@ func NewFilterManager() NEFilterManager {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](f.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -252,7 +254,8 @@ func (f NEFilterManager) LoadFromPreferencesWithCompletionHandler(completionHand
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](f.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -277,7 +280,8 @@ func (f NEFilterManager) SaveToPreferencesWithCompletionHandler(completionHandle
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (f NEFilterManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](f.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -374,44 +378,59 @@ func (f NEFilterManager) SetDisableEncryptedDNSSettings(value bool) {
 // LoadFromPreferences is a synchronous wrapper around [NEFilterManager.LoadFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NEFilterManager) LoadFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	f.LoadFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.LoadFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SaveToPreferences is a synchronous wrapper around [NEFilterManager.SaveToPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NEFilterManager) SaveToPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	f.SaveToPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.SaveToPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RemoveFromPreferences is a synchronous wrapper around [NEFilterManager.RemoveFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NEFilterManager) RemoveFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	f.RemoveFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	f.RemoveFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

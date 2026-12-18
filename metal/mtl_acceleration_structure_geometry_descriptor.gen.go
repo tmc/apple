@@ -163,8 +163,12 @@ func NewMTLAccelerationStructureGeometryDescriptor() MTLAccelerationStructureGeo
 	return rv
 }
 
-// Deprecated: use NewMTLAccelerationStructureGeometryDescriptor instead.
-var NewAccelerationStructureGeometryDescriptor = NewMTLAccelerationStructureGeometryDescriptor
+// Deprecated: Use [NewMTLAccelerationStructureGeometryDescriptor] instead.
+//
+//go:fix inline
+func NewAccelerationStructureGeometryDescriptor() MTLAccelerationStructureGeometryDescriptor {
+	return NewMTLAccelerationStructureGeometryDescriptor()
+}
 
 // A label for the geometry structure, suitable for debugging.
 //

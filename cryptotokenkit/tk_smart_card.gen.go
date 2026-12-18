@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -249,7 +250,8 @@ func NewTKSmartCard() TKSmartCard {
 // [TKError.Code]: https://developer.apple.com/documentation/CryptoTokenKit/TKError/Code
 // [TKErrorDomain]: https://developer.apple.com/documentation/CryptoTokenKit/TKErrorDomain
 func (t TKSmartCard) BeginSessionWithReply(reply BoolErrorHandler) {
-	_block0, _ := NewBoolErrorBlock(reply)
+	_block0, _cleanup0 := NewBoolErrorBlock(reply)
+	defer _cleanup0()
 	objc.Send[struct{}](t.ID, objc.Sel("beginSessionWithReply:"), _block0)
 }
 
@@ -276,7 +278,8 @@ func (t TKSmartCard) BeginSessionWithReply(reply BoolErrorHandler) {
 // [TKError.Code]: https://developer.apple.com/documentation/CryptoTokenKit/TKError/Code
 // [TKErrorDomain]: https://developer.apple.com/documentation/CryptoTokenKit/TKErrorDomain
 func (t TKSmartCard) TransmitRequestReply(request foundation.NSData, reply DataErrorHandler) {
-	_block1, _ := NewDataErrorBlock(reply)
+	_block1, _cleanup1 := NewDataErrorBlock(reply)
+	defer _cleanup1()
 	objc.Send[struct{}](t.ID, objc.Sel("transmitRequest:reply:"), request, _block1)
 }
 
@@ -497,16 +500,24 @@ func (t TKSmartCard) BeginSessionWithReplySync(ctx context.Context) (bool, error
 		val bool
 		err error
 	}
-	done := make(chan result, 1)
-	t.BeginSessionWithReply(func(val bool, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return false, ctx.Err()
+	t.BeginSessionWithReply(func(val bool, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return _res.val, _res.err
 }
 
 // TransmitRequestReplySync is a synchronous wrapper around [TKSmartCard.TransmitRequestReply].
@@ -516,14 +527,24 @@ func (t TKSmartCard) TransmitRequestReplySync(ctx context.Context, request found
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	t.TransmitRequestReply(request, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	t.TransmitRequestReply(request, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

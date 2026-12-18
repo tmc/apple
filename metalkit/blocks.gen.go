@@ -45,11 +45,16 @@ func NewMTKTextureLoaderCallbackBlock(handler MTKTextureLoaderCallback) (objc.ID
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID) {
 		var primitive metal.MTLTexture
 		if primitiveID != 0 {
 			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
 			primitive = metal.MTLTextureObjectFromID(primitiveID)
+		}
+		var extra0 foundation.NSError
+		if extra0ID != 0 {
+			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
+			extra0 = foundation.NSErrorFromID(extra0ID)
 		}
 		handler(primitive, extra0)
 	})

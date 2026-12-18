@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -231,7 +232,6 @@ func NewDIConvertParamsForInplaceWithExistingParamsError(params objectivec.IObje
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForInplaceWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -249,7 +249,6 @@ func NewDIConvertParamsForInplaceWithURLError(url foundation.NSURL) (DIConvertPa
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForInplaceWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -277,7 +276,6 @@ func NewDIConvertParamsWithInputURLOutputURLError(url foundation.NSURL, url2 fou
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInputURL:outputURL:error:"), url, url2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -295,7 +293,6 @@ func NewDIConvertParamsWithInputURLOutputURLShadowURLsError(url foundation.NSURL
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInputURL:outputURL:shadowURLs:error:"), url, url2, uRLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -313,7 +310,6 @@ func NewDIConvertParamsWithURLError(url foundation.NSURL) (DIConvertParams, erro
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -332,7 +328,6 @@ func (d DIConvertParams) CopyUpdatedOutputURLWithError() (objectivec.IObject, er
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("copyUpdatedOutputURLWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -346,7 +341,6 @@ func (d DIConvertParams) OnConvertCompletionWithInErrorOutError(inError objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("onConvertCompletionWithInError:outError:"), inError, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -359,7 +353,6 @@ func (d DIConvertParams) OpenDeviceAsRootWithError() (objectivec.IObject, error)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("openDeviceAsRootWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -369,7 +362,6 @@ func (d DIConvertParams) PrepareConvertWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("prepareConvertWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -379,7 +371,6 @@ func (d DIConvertParams) PrepareParamsForSquashWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("prepareParamsForSquashWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -392,7 +383,6 @@ func (d DIConvertParams) PrepareParamsWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("prepareParamsWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -405,7 +395,6 @@ func (d DIConvertParams) SetPassphraseEncryptionMethodError(passphrase string, m
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setPassphrase:encryptionMethod:error:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), method, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -418,7 +407,6 @@ func (d DIConvertParams) SetPassphraseError(passphrase string) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setPassphrase:error:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -435,7 +423,6 @@ func (d DIConvertParams) ValidateFileWithURLError(url foundation.NSURL) (bool, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("validateFileWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -452,7 +439,6 @@ func (d DIConvertParams) InitForInplaceWithExistingParamsError(params objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initForInplaceWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIConvertParamsFromID(rv), nil
@@ -462,7 +448,6 @@ func (d DIConvertParams) InitForInplaceWithURLError(url foundation.NSURL) (DICon
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initForInplaceWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIConvertParamsFromID(rv), nil
@@ -472,7 +457,6 @@ func (d DIConvertParams) InitWithInputURLOutputURLError(url foundation.NSURL, ur
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithInputURL:outputURL:error:"), url, url2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIConvertParamsFromID(rv), nil
@@ -482,7 +466,6 @@ func (d DIConvertParams) InitWithInputURLOutputURLShadowURLsError(url foundation
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithInputURL:outputURL:shadowURLs:error:"), url, url2, uRLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIConvertParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIConvertParamsFromID(rv), nil
@@ -589,14 +572,10 @@ func (d DIConvertParams) SetUseFormatMappingInfo(value bool) {
 // ConvertWithCompletionBlockSync is a synchronous wrapper around [DIConvertParams.ConvertWithCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DIConvertParams) ConvertWithCompletionBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.ConvertWithCompletionBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

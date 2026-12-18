@@ -117,8 +117,12 @@ func NewNSTableHeaderCell() NSTableHeaderCell {
 	return rv
 }
 
-// Deprecated: use NewNSTableHeaderCell instead.
-var NewTableHeaderCell = NewNSTableHeaderCell
+// Deprecated: Use [NewNSTableHeaderCell] instead.
+//
+//go:fix inline
+func NewTableHeaderCell() NSTableHeaderCell {
+	return NewNSTableHeaderCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -142,8 +146,12 @@ func NewNSTableHeaderCellImageCell(image INSImage) NSTableHeaderCell {
 	return NSTableHeaderCellFromID(rv)
 }
 
-// Deprecated: use NewNSTableHeaderCellImageCell instead.
-var NewTableHeaderCellImageCell = NewNSTableHeaderCellImageCell
+// Deprecated: Use [NewNSTableHeaderCellImageCell] instead.
+//
+//go:fix inline
+func NewTableHeaderCellImageCell(image INSImage) NSTableHeaderCell {
+	return NewNSTableHeaderCellImageCell(image)
+}
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -160,8 +168,12 @@ func NewNSTableHeaderCellTextCell(string_ string) NSTableHeaderCell {
 	return NSTableHeaderCellFromID(rv)
 }
 
-// Deprecated: use NewNSTableHeaderCellTextCell instead.
-var NewTableHeaderCellTextCell = NewNSTableHeaderCellTextCell
+// Deprecated: Use [NewNSTableHeaderCellTextCell] instead.
+//
+//go:fix inline
+func NewTableHeaderCellTextCell(string_ string) NSTableHeaderCell {
+	return NewNSTableHeaderCellTextCell(string_)
+}
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -178,8 +190,12 @@ func NewNSTableHeaderCellWithCoder(coder foundation.INSCoder) NSTableHeaderCell 
 	return NSTableHeaderCellFromID(rv)
 }
 
-// Deprecated: use NewNSTableHeaderCellWithCoder instead.
-var NewTableHeaderCellWithCoder = NewNSTableHeaderCellWithCoder
+// Deprecated: Use [NewNSTableHeaderCellWithCoder] instead.
+//
+//go:fix inline
+func NewTableHeaderCellWithCoder(coder foundation.INSCoder) NSTableHeaderCell {
+	return NewNSTableHeaderCellWithCoder(coder)
+}
 
 // Draws a sorting indicator given a cell frame contained inside a view.
 //

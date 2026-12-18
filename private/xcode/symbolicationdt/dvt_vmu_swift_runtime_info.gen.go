@@ -135,6 +135,10 @@ func NewDvtVMUSwiftRuntimeInfo() DvtVMUSwiftRuntimeInfo {
 
 func NewDvtVMUSwiftRuntimeInfoWithSwiftCoreTask(core CSTypeRef, task objectivec.IObject) DvtVMUSwiftRuntimeInfo {
 	instance := getDvtVMUSwiftRuntimeInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSwiftCore:task:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSwiftRuntimeInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSwiftCore:task:"), core, task)
 	return DvtVMUSwiftRuntimeInfoFromID(rv)
 }

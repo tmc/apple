@@ -12,6 +12,26 @@ import (
 
 // C struct types
 
+// CATransform3D
+type CATransform3D struct {
+	Field1  float64
+	Field2  float64
+	Field3  float64
+	Field4  float64
+	Field5  float64
+	Field6  float64
+	Field7  float64
+	Field8  float64
+	Field9  float64
+	Field10 float64
+	Field11 float64
+	Field12 float64
+	Field13 float64
+	Field14 float64
+	Field15 float64
+	Field16 float64
+}
+
 // CGColorSpace
 type CGColorSpace struct {
 }
@@ -50,58 +70,8 @@ type GTError struct {
 type GTMTL4RenderPassDescriptor struct {
 }
 
-// GTMTL4SMComputeCommandEncoder
-type GTMTL4SMComputeCommandEncoder struct {
-	Field1 uint64
-	Field2 uint64
-	Field3 [62]uint64
-	Field4 [31]uint32
-	Field5 uint32
-	Field6 uint32
-	Field7 [4]int8
-}
-
-// GTMTL4SMMachineLearningCommandEncoder
-type GTMTL4SMMachineLearningCommandEncoder struct {
-	Field1 uint64
-	Field2 uint64
-}
-
-// GTMTL4SMRenderCommandEncoder
-type GTMTL4SMRenderCommandEncoder struct {
-	Field1  GTMTL4RenderPassDescriptorRef
-	Field2  [5]uint64
-	Field3  [310]uint64
-	Field4  uint64
-	Field5  uint64
-	Field6  uint64
-	Field7  [16]GTMTLViewport
-	Field8  uint64
-	Field9  [16]GTMTLScissorRect
-	Field10 uint64
-	Field11 GTMTLVertexAmplificationViewMappingRef
-	Field12 [8]uint64
-	Field13 GTMTLLogicalToPhysicalColorAttachmentMap
-	Field14 float32
-	Field15 float32
-	Field16 float32
-	Field17 [4]float32
-	Field18 uint32
-	Field19 uint32
-	Field20 float32
-	Field21 [31]uint32
-	Field22 [31]uint32
-	Field23 [31]uint32
-	Field24 uint32
-	Field25 uint32
-	Field26 uint8
-	Field27 uint8
-	Field28 uint8
-	Field29 uint8
-	Field30 uint8
-	Field31 uint8
-	Field32 uint8
-	Field33 [5]uint8
+// GTMTLAccelerationStructureDescriptor
+type GTMTLAccelerationStructureDescriptor struct {
 }
 
 // GTMTLAccelerationStructurePassDescriptor
@@ -243,7 +213,7 @@ type GTMTLRenderPassDescriptor struct {
 	Field21 uint8
 	Field22 uint8
 	Field23 uint8
-	Field24 [1]uint8
+	Field24 uint8
 }
 
 // GTMTLRenderPassSampleBufferAttachmentDescriptor
@@ -279,7 +249,7 @@ type GTMTLReplayClient struct {
 
 // GTMTLReplayController
 type GTMTLReplayController struct {
-	// Field39 is a flexible tail. Preserve its alignment without adding storage.
+	// Field40 is a flexible tail. Preserve its alignment without adding storage.
 	_       [0]GTMTLReplayThreadData
 	Field1  GTMTLReplayDataSourceRef
 	Field2  objectivec.Object
@@ -303,22 +273,23 @@ type GTMTLReplayController struct {
 	Field20 objectivec.Object
 	Field21 objectivec.Object
 	Field22 objectivec.Object
-	Field23 [1]uint64
-	Field24 GTCaptureArchiveDecompressorRef
-	Field25 GTMTLSMCommandEncoder
-	Field26 GTMTLSMCommandEncoder
-	Field27 uint64
-	Field28 uint64
-	Field29 [2]uint32
-	Field30 [1]uint64
-	Field31 [1]uint64
-	Field32 [4]uint64
-	Field33 [3]uint64
-	Field34 objectivec.Object
-	Field35 objectivec.Object
-	Field36 int32
-	Field37 bool
-	Field38 [3]int8
+	Field23 objectivec.Object
+	Field24 objectivec.Object
+	Field25 [1]uint64
+	Field26 GTCaptureArchiveDecompressorRef
+	Field27 GTSMMTLCommandEncoder
+	Field28 GTSMMTLCommandEncoder
+	Field29 uint64
+	Field30 uint64
+	Field31 [2]uint32
+	Field32 [1]uint64
+	Field33 [1]uint64
+	Field34 [4]uint64
+	Field35 [3]uint64
+	Field36 objectivec.Object
+	Field37 objectivec.Object
+	Field38 int32
+	Field39 [4]int8
 }
 
 // GTMTLReplayDataSource
@@ -329,21 +300,22 @@ type GTMTLReplayDataSource struct {
 	Field4  AprHashTRef
 	Field5  AprHashTRef
 	Field6  AprHashTRef
-	Field7  GTMTLSMContextRef
+	Field7  GTSMMTLContextRef
 	Field8  objectivec.Object
 	Field9  GTMTLCaptureDescriptorInternalRef
 	Field10 GTTraceContextRef
 	Field11 GTRange
-	Field12 [15]uint64
-	Field13 [11]uint64
+	Field12 [17]uint64
+	Field13 [12]uint64
 	Field14 GTError
 	Field15 GTMTLCaptureEnvironmentRef
-	Field16 objectivec.Object
+	Field16 unsafe.Pointer
 	Field17 objectivec.Object
 	Field18 objectivec.Object
 	Field19 objectivec.Object
 	Field20 objectivec.Object
 	Field21 objectivec.Object
+	Field22 objectivec.Object
 }
 
 // GTMTLReplayDeviceInfo
@@ -406,30 +378,156 @@ type GTMTLReplayWireframeRenderer struct {
 type GTMTLResourceStatePassDescriptor struct {
 }
 
-// GTMTLSMCommandEncoder
-type GTMTLSMCommandEncoder struct {
-	Field1 GTMTLSMObject
+// GTMTLScissorRect
+type GTMTLScissorRect struct {
+	Field1 uint64
+	Field2 uint64
+	Field3 uint64
+	Field4 uint64
+}
+
+// GTMTLTensorExtents
+type GTMTLTensorExtents struct {
+	Field1 uint64
+	Field2 [16]uint64
+}
+
+// GTMTLTensorSlice
+type GTMTLTensorSlice struct {
+	Field1 GTMTLTensorExtents
+	Field2 GTMTLTensorExtents
+}
+
+// GTMTLVertexAmplificationViewMapping
+type GTMTLVertexAmplificationViewMapping struct {
+}
+
+// GTMTLViewport
+type GTMTLViewport struct {
+	Field1 float64
+	Field2 float64
+	Field3 float64
+	Field4 float64
+	Field5 float64
+	Field6 float64
+}
+
+// GTNextDrawableConfig
+type GTNextDrawableConfig struct {
+	Field1 objectivec.Object
+	Field2 uint64
+	Field3 uint64
+	Field4 bool
+	Field5 [7]int8
+}
+
+// GTPerfStateGroup
+type GTPerfStateGroup struct {
+}
+
+// GTRange
+type GTRange struct {
+	Field1 uint64
+	Field2 uint64
+}
+
+// GTRegisterPressureInfo
+type GTRegisterPressureInfo struct {
+	AllocGPRCount                    uint32
+	InstructionRegisterPressureInfos [3]uint64
+}
+
+// GTRegisterPressureInstructionInfo
+type GTRegisterPressureInstructionInfo struct {
+}
+
+// GTResourceRestoreRequest
+type GTResourceRestoreRequest struct {
+	Field1 uint64
+	Field2 uint64
+	Field3 uint64
+	Field4 *byte
+	Field5 [52]uint64
+}
+
+// GTSMMTL4ComputeCommandEncoder
+type GTSMMTL4ComputeCommandEncoder struct {
+	Field1 uint64
+	Field2 uint64
+	Field3 [62]uint64
+	Field4 [31]uint32
+	Field5 uint32
+	Field6 uint32
+	Field7 [4]int8
+}
+
+// GTSMMTL4MachineLearningCommandEncoder
+type GTSMMTL4MachineLearningCommandEncoder struct {
+	Field1 uint64
+	Field2 uint64
+}
+
+// GTSMMTL4RenderCommandEncoder
+type GTSMMTL4RenderCommandEncoder struct {
+	Field1  GTMTL4RenderPassDescriptorRef
+	Field2  [5]uint64
+	Field3  [310]uint64
+	Field4  uint64
+	Field5  uint64
+	Field6  uint64
+	Field7  [16]GTMTLViewport
+	Field8  uint64
+	Field9  [16]GTMTLScissorRect
+	Field10 uint64
+	Field11 GTMTLVertexAmplificationViewMappingRef
+	Field12 [8]uint64
+	Field13 GTMTLLogicalToPhysicalColorAttachmentMap
+	Field14 float32
+	Field15 float32
+	Field16 float32
+	Field17 [4]float32
+	Field18 uint32
+	Field19 uint32
+	Field20 float32
+	Field21 [31]uint32
+	Field22 [31]uint32
+	Field23 [31]uint32
+	Field24 uint32
+	Field25 uint32
+	Field26 uint8
+	Field27 uint8
+	Field28 uint8
+	Field29 uint8
+	Field30 uint8
+	Field31 uint8
+	Field32 uint8
+	Field33 [5]uint8
+}
+
+// GTSMMTLCommandEncoder
+type GTSMMTLCommandEncoder struct {
+	Field1 GTSMMTLObject
 	Field2 uint64
 	Field3 *byte
 	Field4 [1389]uint64
 }
 
-// GTMTLSMContext
-type GTMTLSMContext struct {
+// GTSMMTLContext
+type GTSMMTLContext struct {
 }
 
-// GTMTLSMObject
-type GTMTLSMObject struct {
+// GTSMMTLObject
+type GTSMMTLObject struct {
 	Field1 uint32
 	Field2 uint32
 	Field3 uint64
 	Field4 uint64
 	Field5 uint64
-	Field6 GTMTLSMObjectRef
+	Field6 GTSMMTLObjectRef
 }
 
-// GTMTLSMParallelCommandEncoder
-type GTMTLSMParallelCommandEncoder struct {
+// GTSMMTLParallelCommandEncoder
+type GTSMMTLParallelCommandEncoder struct {
 	Field1 GTMTLRenderPassDescriptorRef
 	Field2 [8]uint64
 	Field3 [8]uint64
@@ -440,8 +538,8 @@ type GTMTLSMParallelCommandEncoder struct {
 	Field8 [4]int8
 }
 
-// GTMTLSMRenderCommandEncoder
-type GTMTLSMRenderCommandEncoder struct {
+// GTSMMTLRenderCommandEncoder
+type GTSMMTLRenderCommandEncoder struct {
 	Field1  GTMTLRenderPassDescriptorRef
 	Field2  [1]uint64
 	Field3  [1]uint64
@@ -517,78 +615,6 @@ type GTMTLSMRenderCommandEncoder struct {
 	Field73 uint8
 	Field74 uint8
 	Field75 [5]int8
-}
-
-// GTMTLScissorRect
-type GTMTLScissorRect struct {
-	Field1 uint64
-	Field2 uint64
-	Field3 uint64
-	Field4 uint64
-}
-
-// GTMTLTensorExtents
-type GTMTLTensorExtents struct {
-	Field1 uint64
-	Field2 [16]uint64
-}
-
-// GTMTLTensorSlice
-type GTMTLTensorSlice struct {
-	Field1 GTMTLTensorExtents
-	Field2 GTMTLTensorExtents
-}
-
-// GTMTLVertexAmplificationViewMapping
-type GTMTLVertexAmplificationViewMapping struct {
-}
-
-// GTMTLViewport
-type GTMTLViewport struct {
-	Field1 float64
-	Field2 float64
-	Field3 float64
-	Field4 float64
-	Field5 float64
-	Field6 float64
-}
-
-// GTNextDrawableConfig
-type GTNextDrawableConfig struct {
-	Field1 objectivec.Object
-	Field2 uint64
-	Field3 uint64
-	Field4 bool
-	Field5 [7]int8
-}
-
-// GTPerfStateGroup
-type GTPerfStateGroup struct {
-}
-
-// GTRange
-type GTRange struct {
-	Field1 uint64
-	Field2 uint64
-}
-
-// GTRegisterPressureInfo
-type GTRegisterPressureInfo struct {
-	AllocGPRCount                    uint32
-	InstructionRegisterPressureInfos [3]uint64
-}
-
-// GTRegisterPressureInstructionInfo
-type GTRegisterPressureInstructionInfo struct {
-}
-
-// GTResourceRestoreRequest
-type GTResourceRestoreRequest struct {
-	Field1 uint64
-	Field2 uint64
-	Field3 uint64
-	Field4 *byte
-	Field5 [52]uint64
 }
 
 // GTShaderProfilerBinaryInfo

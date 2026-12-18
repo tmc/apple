@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -73,6 +74,7 @@ func (vc VMUTaskMemoryCacheClass) Alloc() VMUTaskMemoryCache {
 //   - [VMUTaskMemoryCache.PrintMemoryCache]
 //   - [VMUTaskMemoryCache.ProcRegionFileNameForAddress]
 //   - [VMUTaskMemoryCache.ReadPointerAtValue]
+//   - [VMUTaskMemoryCache.SetMappingRangeOverridesOverrideCount]
 //   - [VMUTaskMemoryCache.SetRegionInfoBlock]
 //   - [VMUTaskMemoryCache.StartPeekingWithError]
 //   - [VMUTaskMemoryCache.StopPeekingWithError]
@@ -126,6 +128,7 @@ var _ IVMUTaskMemoryCache = VMUTaskMemoryCache{}
 //   - [IVMUTaskMemoryCache.PrintMemoryCache]
 //   - [IVMUTaskMemoryCache.ProcRegionFileNameForAddress]
 //   - [IVMUTaskMemoryCache.ReadPointerAtValue]
+//   - [IVMUTaskMemoryCache.SetMappingRangeOverridesOverrideCount]
 //   - [IVMUTaskMemoryCache.SetRegionInfoBlock]
 //   - [IVMUTaskMemoryCache.StartPeekingWithError]
 //   - [IVMUTaskMemoryCache.StopPeekingWithError]
@@ -168,6 +171,7 @@ type IVMUTaskMemoryCache interface {
 	PrintMemoryCache()
 	ProcRegionFileNameForAddress(address uint64) objectivec.IObject
 	ReadPointerAtValue(at uint64) (uint64, bool)
+	SetMappingRangeOverridesOverrideCount(overrides unsafe.Pointer, count uint64)
 	SetRegionInfoBlock(block VoidHandler)
 	StartPeekingWithError() (bool, error)
 	StopPeekingWithError() (bool, error)
@@ -210,7 +214,6 @@ func NewVMUTaskMemoryCacheWithCorePathOriginalBinaryPathsError(path objectivec.I
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUTaskMemoryCache{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -269,7 +272,6 @@ func (v VMUTaskMemoryCache) CopyBytesFromAddressSizeToError(address uint64, size
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("copyBytesFromAddress:size:to:error:"), address, size, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -283,7 +285,8 @@ func (v VMUTaskMemoryCache) CopyRangeTo(range_ VMURange, to unsafe.Pointer) bool
 	return rv
 }
 func (v VMUTaskMemoryCache) EnumerateMemoryCache(cache VoidHandler) {
-	_block0, _ := NewVoidBlock(cache)
+	_block0, _cleanup0 := NewVoidBlock(cache)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateMemoryCache:"), _block0)
 }
 func (v VMUTaskMemoryCache) ExistingMappingForAddressSize(address uint64, size uint64) objectivec.IObject {
@@ -319,7 +322,6 @@ func (v VMUTaskMemoryCache) MachVMPageRangeQueryWithAddressSizeDispositionsDispo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMPageRangeQueryWithAddress:size:dispositions:dispositionsCount:error:"), address, size, dispositions, unsafe.Pointer(&count), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -338,7 +340,6 @@ func (v VMUTaskMemoryCache) MachVMRegionRecurseSubmapInfo64onAddressSizeNestingD
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("machVMRegionRecurseSubmapInfo64onAddress:size:nestingDepth:info:error:"), unsafe.Pointer(&address), unsafe.Pointer(&size), depth, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -356,7 +357,6 @@ func (v VMUTaskMemoryCache) MappingForAddressSizeError(address uint64, size uint
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mappingForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -366,7 +366,6 @@ func (v VMUTaskMemoryCache) MappingSliceForAddressSizeError(address uint64, size
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("mappingSliceForAddress:size:error:"), address, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -392,18 +391,21 @@ func (v VMUTaskMemoryCache) ReadPointerAtValue(at uint64) (uint64, bool) {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("readPointerAt:value:"), at, unsafe.Pointer(&value))
 	return value, rv
 }
+func (v VMUTaskMemoryCache) SetMappingRangeOverridesOverrideCount(overrides unsafe.Pointer, count uint64) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setMappingRangeOverrides:overrideCount:"), overrides, count)
+}
 
 var _vmutaskmemorycache_setregioninfoblock_p0_key byte
 
 func (v VMUTaskMemoryCache) SetRegionInfoBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setRegionInfoBlock:"), _block0)
 }
 func (v VMUTaskMemoryCache) StartPeekingWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("startPeekingWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -416,7 +418,6 @@ func (v VMUTaskMemoryCache) StopPeekingWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("stopPeekingWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -437,7 +438,6 @@ func (v VMUTaskMemoryCache) TaskThreadsWithListListCntError(list **uint32, cnt *
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("taskThreadsWithList:listCnt:error:"), unsafe.Pointer(list), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -450,7 +450,6 @@ func (v VMUTaskMemoryCache) ThreadGetStateWithFlavorOldStateOldStateCntError(sta
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("threadGetState:withFlavor:oldState:oldStateCnt:error:"), state, flavor, unsafe.Pointer(state2), unsafe.Pointer(cnt), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -468,14 +467,14 @@ func (v VMUTaskMemoryCache) TryPeekAtAddressOutPtr(address uint64, ptr unsafe.Po
 	return rv
 }
 func (v VMUTaskMemoryCache) WithBytesFromAddressSizeBlock(address uint64, size uint64, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("withBytesFromAddress:size:block:"), address, size, _block2)
 }
 func (v VMUTaskMemoryCache) InitWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (VMUTaskMemoryCache, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](v.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VMUTaskMemoryCache{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VMUTaskMemoryCacheFromID(rv), nil
@@ -507,44 +506,32 @@ func (v VMUTaskMemoryCache) PageSize() uint64 {
 // EnumerateMemoryCacheSync is a synchronous wrapper around [VMUTaskMemoryCache.EnumerateMemoryCache].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryCache) EnumerateMemoryCacheSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateMemoryCache(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetRegionInfoBlockSync is a synchronous wrapper around [VMUTaskMemoryCache.SetRegionInfoBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryCache) SetRegionInfoBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.SetRegionInfoBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WithBytesFromAddressSizeBlockSync is a synchronous wrapper around [VMUTaskMemoryCache.WithBytesFromAddressSizeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUTaskMemoryCache) WithBytesFromAddressSizeBlockSync(ctx context.Context, address uint64, size uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.WithBytesFromAddressSizeBlock(address, size, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

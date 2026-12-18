@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -117,8 +118,12 @@ func NewAVSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
 	return rv
 }
 
-// Deprecated: use NewAVSampleBufferGeneratorBatch instead.
-var NewSampleBufferGeneratorBatch = NewAVSampleBufferGeneratorBatch
+// Deprecated: Use [NewAVSampleBufferGeneratorBatch] instead.
+//
+//go:fix inline
+func NewSampleBufferGeneratorBatch() AVSampleBufferGeneratorBatch {
+	return NewAVSampleBufferGeneratorBatch()
+}
 
 // Loads sample data asynchronously for all sample buffers within a batch.
 //
@@ -151,14 +156,19 @@ func (s AVSampleBufferGeneratorBatch) Cancel() {
 // MakeDataReady is a synchronous wrapper around [AVSampleBufferGeneratorBatch.MakeDataReadyWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s AVSampleBufferGeneratorBatch) MakeDataReady(ctx context.Context) error {
-	done := make(chan error, 1)
-	s.MakeDataReadyWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	s.MakeDataReadyWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

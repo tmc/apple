@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -174,8 +175,12 @@ func NewAVCaptureIndexPicker() AVCaptureIndexPicker {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureIndexPicker instead.
-var NewCaptureIndexPicker = NewAVCaptureIndexPicker
+// Deprecated: Use [NewAVCaptureIndexPicker] instead.
+//
+//go:fix inline
+func NewCaptureIndexPicker() AVCaptureIndexPicker {
+	return NewAVCaptureIndexPicker()
+}
 
 // Creates an object to select an index from a set of values.
 //
@@ -197,8 +202,12 @@ func NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(loc
 	return AVCaptureIndexPickerFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles instead.
-var NewCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles = NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles
+// Deprecated: Use [NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles] instead.
+//
+//go:fix inline
+func NewCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(localizedTitle string, symbolName string, localizedIndexTitles []string) AVCaptureIndexPicker {
+	return NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameLocalizedIndexTitles(localizedTitle, symbolName, localizedIndexTitles)
+}
 
 // Creates a control to pick a value from the specified number of indexes.
 //
@@ -221,8 +230,12 @@ func NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes(localize
 	return AVCaptureIndexPickerFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes instead.
-var NewCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes = NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes
+// Deprecated: Use [NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes] instead.
+//
+//go:fix inline
+func NewCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes(localizedTitle string, symbolName string, numberOfIndexes int) AVCaptureIndexPicker {
+	return NewAVCaptureIndexPickerWithLocalizedTitleSymbolNameNumberOfIndexes(localizedTitle, symbolName, numberOfIndexes)
+}
 
 // Creates a control to pick a value from the specified number of indexes.
 //
@@ -371,14 +384,17 @@ func (c AVCaptureIndexPicker) LocalizedIndexTitles() []string {
 // SetActionQueueActionSync is a synchronous wrapper around [AVCaptureIndexPicker.SetActionQueueAction].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c AVCaptureIndexPicker) SetActionQueueActionSync(ctx context.Context, actionQueue dispatch.Queue) (int, error) {
-	done := make(chan int, 1)
-	c.SetActionQueueAction(actionQueue, func(val int) {
-		done <- val
+	done := objcresult.New(func(r *int) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	c.SetActionQueueAction(actionQueue, func(val int) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return *_res, nil
 }

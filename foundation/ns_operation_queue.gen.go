@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/dispatch"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -661,29 +662,21 @@ func (_OperationQueueClass OperationQueueClass) CurrentQueue() NSOperationQueue 
 // AddOperationWithBlockSync is a synchronous wrapper around [OperationQueue.AddOperationWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (o OperationQueue) AddOperationWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	o.AddOperationWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // AddBarrierBlockSync is a synchronous wrapper around [OperationQueue.AddBarrierBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (o OperationQueue) AddBarrierBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	o.AddBarrierBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

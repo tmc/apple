@@ -6,6 +6,7 @@ import (
 	"context"
 
 	publicapi "github.com/tmc/apple/avfaudio"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -54,14 +55,19 @@ func (a AVAudioUnitComponent) ValidateWithResultsInCompletionHandler(results obj
 // ValidateWithResultsIn is a synchronous wrapper around [AVAudioUnitComponent.ValidateWithResultsInCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioUnitComponent) ValidateWithResultsIn(ctx context.Context, results objectivec.IObject) (bool, error) {
-	done := make(chan error, 1)
-	rv := a.ValidateWithResultsInCompletionHandler(results, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return rv, err
-	case <-ctx.Done():
-		return rv, ctx.Err()
+	rv := a.ValidateWithResultsInCompletionHandler(results, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }

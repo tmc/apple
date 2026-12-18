@@ -201,6 +201,10 @@ func NewGTAGX2ShaderProfiler() GTAGX2ShaderProfiler {
 
 func NewGTAGX2ShaderProfilerWithStreamDataForTargetIndex(data objectivec.IObject, index int32) GTAGX2ShaderProfiler {
 	instance := getGTAGX2ShaderProfilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamData:forTargetIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderProfiler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamData:forTargetIndex:"), data, index)
 	return GTAGX2ShaderProfilerFromID(rv)
 }

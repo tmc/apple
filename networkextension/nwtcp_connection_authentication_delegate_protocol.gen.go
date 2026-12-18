@@ -86,7 +86,8 @@ func (o NWTCPConnectionAuthenticationDelegateObject) ShouldEvaluateTrustForConne
 //
 // [SecTrust]: https://developer.apple.com/documentation/Security/SecTrust
 func (o NWTCPConnectionAuthenticationDelegateObject) EvaluateTrustForConnectionPeerCertificateChainCompletionHandler(connection INWTCPConnection, peerCertificateChain []objectivec.IObject, completion SecTrustRefHandler) {
-	_block2, _ := NewSecTrustRefBlock(completion)
+	_block2, _cleanup2 := NewSecTrustRefBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("evaluateTrustForConnection:peerCertificateChain:completionHandler:"), connection, peerCertificateChain, _block2)
 }
 
@@ -140,7 +141,8 @@ func (o NWTCPConnectionAuthenticationDelegateObject) ShouldProvideIdentityForCon
 // [SecCertificate]: https://developer.apple.com/documentation/Security/SecCertificate
 // [SecIdentity]: https://developer.apple.com/documentation/Security/SecIdentity
 func (o NWTCPConnectionAuthenticationDelegateObject) ProvideIdentityForConnectionCompletionHandler(connection INWTCPConnection, completion SecIdentityRefArrayHandler) {
-	_block1, _ := NewSecIdentityRefArrayBlock(completion)
+	_block1, _cleanup1 := NewSecIdentityRefArrayBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("provideIdentityForConnection:completionHandler:"), connection, _block1)
 }
 

@@ -93,5 +93,9 @@ func NewAVPlayerItemSampleBufferOutputConfiguration() AVPlayerItemSampleBufferOu
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemSampleBufferOutputConfiguration instead.
-var NewPlayerItemSampleBufferOutputConfiguration = NewAVPlayerItemSampleBufferOutputConfiguration
+// Deprecated: Use [NewAVPlayerItemSampleBufferOutputConfiguration] instead.
+//
+//go:fix inline
+func NewPlayerItemSampleBufferOutputConfiguration() AVPlayerItemSampleBufferOutputConfiguration {
+	return NewAVPlayerItemSampleBufferOutputConfiguration()
+}

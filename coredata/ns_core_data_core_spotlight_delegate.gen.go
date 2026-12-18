@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corespotlight"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -393,29 +394,30 @@ func (c NSCoreDataCoreSpotlightDelegate) IsIndexingEnabled() bool {
 // DeleteSpotlightIndex is a synchronous wrapper around [NSCoreDataCoreSpotlightDelegate.DeleteSpotlightIndexWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c NSCoreDataCoreSpotlightDelegate) DeleteSpotlightIndex(ctx context.Context) error {
-	done := make(chan error, 1)
-	c.DeleteSpotlightIndexWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.DeleteSpotlightIndexWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandlerSync is a synchronous wrapper around [NSCoreDataCoreSpotlightDelegate.SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c NSCoreDataCoreSpotlightDelegate) SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandlerSync(ctx context.Context, searchableIndex *corespotlight.CSSearchableIndex) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(searchableIndex, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

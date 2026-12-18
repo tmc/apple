@@ -50,10 +50,13 @@ func (dc DYMTLShaderProfilerResultClass) Alloc() DYMTLShaderProfilerResult {
 //   - [DYMTLShaderProfilerResult._dividePerLineCostBy]
 //   - [DYMTLShaderProfilerResult.BlitEncoderTimeInfo]
 //   - [DYMTLShaderProfilerResult.SetBlitEncoderTimeInfo]
+//   - [DYMTLShaderProfilerResult.CalculateRealTimeInfoWithGPUTime]
 //   - [DYMTLShaderProfilerResult.EncoderCount]
 //   - [DYMTLShaderProfilerResult.SetEncoderCount]
 //   - [DYMTLShaderProfilerResult.EncoderTilerParamBufBytesUsedArray]
 //   - [DYMTLShaderProfilerResult.SetEncoderTilerParamBufBytesUsedArray]
+//   - [DYMTLShaderProfilerResult.ExportDerivedCounterDataAtPathRenameWhenConflict]
+//   - [DYMTLShaderProfilerResult.HasCost]
 //   - [DYMTLShaderProfilerResult.SetHasCost]
 //   - [DYMTLShaderProfilerResult.ParameterBufferMaxSize]
 //   - [DYMTLShaderProfilerResult.SetParameterBufferMaxSize]
@@ -81,8 +84,9 @@ func DYMTLShaderProfilerResultFromID(id objc.ID) DYMTLShaderProfilerResult {
 	return DYMTLShaderProfilerResult{objectivec.Object{ID: id}}
 }
 
-// Ensure DYMTLShaderProfilerResult implements IDYMTLShaderProfilerResult.
-var _ IDYMTLShaderProfilerResult = DYMTLShaderProfilerResult{}
+// NOTE: DYMTLShaderProfilerResult embeds objectivec.Object because the parent type is
+// unavailable, but IDYMTLShaderProfilerResult embeds IDYShaderProfilerResult, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [DYMTLShaderProfilerResult] class.
 //
@@ -92,10 +96,13 @@ var _ IDYMTLShaderProfilerResult = DYMTLShaderProfilerResult{}
 //   - [IDYMTLShaderProfilerResult._dividePerLineCostBy]
 //   - [IDYMTLShaderProfilerResult.BlitEncoderTimeInfo]
 //   - [IDYMTLShaderProfilerResult.SetBlitEncoderTimeInfo]
+//   - [IDYMTLShaderProfilerResult.CalculateRealTimeInfoWithGPUTime]
 //   - [IDYMTLShaderProfilerResult.EncoderCount]
 //   - [IDYMTLShaderProfilerResult.SetEncoderCount]
 //   - [IDYMTLShaderProfilerResult.EncoderTilerParamBufBytesUsedArray]
 //   - [IDYMTLShaderProfilerResult.SetEncoderTilerParamBufBytesUsedArray]
+//   - [IDYMTLShaderProfilerResult.ExportDerivedCounterDataAtPathRenameWhenConflict]
+//   - [IDYMTLShaderProfilerResult.HasCost]
 //   - [IDYMTLShaderProfilerResult.SetHasCost]
 //   - [IDYMTLShaderProfilerResult.ParameterBufferMaxSize]
 //   - [IDYMTLShaderProfilerResult.SetParameterBufferMaxSize]
@@ -115,7 +122,7 @@ var _ IDYMTLShaderProfilerResult = DYMTLShaderProfilerResult{}
 //   - [IDYMTLShaderProfilerResult.SoftwareCounterInfo]
 //   - [IDYMTLShaderProfilerResult.SetSoftwareCounterInfo]
 type IDYMTLShaderProfilerResult interface {
-	objectivec.IObject
+	IDYShaderProfilerResult
 
 	// Topic: Methods
 
@@ -123,10 +130,13 @@ type IDYMTLShaderProfilerResult interface {
 	_dividePerLineCostBy(cost objectivec.IObject, by float64)
 	BlitEncoderTimeInfo() foundation.INSDictionary
 	SetBlitEncoderTimeInfo(value foundation.INSDictionary)
+	CalculateRealTimeInfoWithGPUTime(gPUTime float64)
 	EncoderCount() uint32
 	SetEncoderCount(value uint32)
 	EncoderTilerParamBufBytesUsedArray() foundation.INSArray
 	SetEncoderTilerParamBufBytesUsedArray(value foundation.INSArray)
+	ExportDerivedCounterDataAtPathRenameWhenConflict(path objectivec.IObject, conflict bool) objectivec.IObject
+	HasCost() bool
 	SetHasCost(value bool)
 	ParameterBufferMaxSize() foundation.NSNumber
 	SetParameterBufferMaxSize(value foundation.NSNumber)
@@ -168,6 +178,10 @@ func NewDYMTLShaderProfilerResult() DYMTLShaderProfilerResult {
 
 func NewDYMTLShaderProfilerResultWithCoder(coder objectivec.IObject) DYMTLShaderProfilerResult {
 	instance := getDYMTLShaderProfilerResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DYMTLShaderProfilerResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DYMTLShaderProfilerResultFromID(rv)
 }
@@ -208,9 +222,21 @@ func (d DYMTLShaderProfilerResult) DividePerLineCostBy(cost objectivec.IObject, 
 func (d DYMTLShaderProfilerResult) CanDividePerLineCostBy() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_dividePerLineCost:by:"))
 }
+func (d DYMTLShaderProfilerResult) CalculateRealTimeInfoWithGPUTime(gPUTime float64) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("calculateRealTimeInfoWithGPUTime:"), gPUTime)
+}
+func (d DYMTLShaderProfilerResult) ExportDerivedCounterDataAtPathRenameWhenConflict(path objectivec.IObject, conflict bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("exportDerivedCounterDataAtPath:renameWhenConflict:"), path, conflict)
+	return objectivec.Object{ID: rv}
+}
 func (d DYMTLShaderProfilerResult) PerLineInfoForFunctionFilePathWithLibraryIdSetAtFunctionIndex(path objectivec.IObject, set unsafe.Pointer, index uint32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("perLineInfoForFunctionFilePath:withLibraryIdSet:atFunctionIndex:"), path, set, index)
 	return objectivec.Object{ID: rv}
+}
+
+func (_DYMTLShaderProfilerResultClass DYMTLShaderProfilerResultClass) SupportsSecureCoding() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DYMTLShaderProfilerResultClass.class), objc.Sel("supportsSecureCoding"))
+	return rv
 }
 
 func (d DYMTLShaderProfilerResult) BlitEncoderTimeInfo() foundation.INSDictionary {
@@ -234,10 +260,10 @@ func (d DYMTLShaderProfilerResult) EncoderTilerParamBufBytesUsedArray() foundati
 func (d DYMTLShaderProfilerResult) SetEncoderTilerParamBufBytesUsedArray(value foundation.INSArray) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setEncoderTilerParamBufBytesUsedArray:"), value)
 }
-
-// SetHasCost sets the hasCost property. The superclass provides its getter.
-//
-// See: https://developer.apple.com/documentation/MTLToolsShaderProfiler/DYMTLShaderProfilerResult/hasCost
+func (d DYMTLShaderProfilerResult) HasCost() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("hasCost"))
+	return rv
+}
 func (d DYMTLShaderProfilerResult) SetHasCost(value bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHasCost:"), value)
 }

@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/quartzcore"
 )
 
 // The class instance for the [GTMTLTextureRenderEncoder] class.
@@ -107,7 +106,7 @@ type IGTMTLTextureRenderEncoder interface {
 	ResetCommand()
 	SetAnchor(anchor corefoundation.CGPoint)
 	SetBoundsContentsScale(bounds corefoundation.CGRect, scale float64)
-	SetTransform(transform quartzcore.CATransform3D)
+	SetTransform(transform CATransform3D)
 	SetWaitForEventValue(event objectivec.IObject, value uint64)
 	SubmitCommand()
 	InitWithDevice(device objectivec.IObject) GTMTLTextureRenderEncoder
@@ -166,7 +165,7 @@ func (g GTMTLTextureRenderEncoder) SetAnchor(anchor corefoundation.CGPoint) {
 func (g GTMTLTextureRenderEncoder) SetBoundsContentsScale(bounds corefoundation.CGRect, scale float64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setBounds:contentsScale:"), bounds, scale)
 }
-func (g GTMTLTextureRenderEncoder) SetTransform(transform quartzcore.CATransform3D) {
+func (g GTMTLTextureRenderEncoder) SetTransform(transform CATransform3D) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTransform:"), transform)
 }
 func (g GTMTLTextureRenderEncoder) SetWaitForEventValue(event objectivec.IObject, value uint64) {

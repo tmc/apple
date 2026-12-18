@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -310,7 +311,8 @@ func (d DTSysmonTapLocalDelegate) CanFetchWhileArchiving() bool {
 	return rv
 }
 func (d DTSysmonTapLocalDelegate) FetchDataForReasonBlock(reason uint64, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("fetchDataForReason:block:"), reason, _block1)
 }
 func (d DTSysmonTapLocalDelegate) Pause() {
@@ -357,14 +359,10 @@ func (d DTSysmonTapLocalDelegate) Superclass() objc.Class {
 // FetchDataForReasonBlockSync is a synchronous wrapper around [DTSysmonTapLocalDelegate.FetchDataForReasonBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTSysmonTapLocalDelegate) FetchDataForReasonBlockSync(ctx context.Context, reason uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.FetchDataForReasonBlock(reason, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -86,6 +86,10 @@ func (nc NSTextFieldCellClass) Alloc() NSTextFieldCell {
 //   - [NSTextFieldCell.DrawsBackground]: A Boolean value that indicates whether the cell draws its background color.
 //   - [NSTextFieldCell.SetDrawsBackground]
 //
+// # Managing the Field Editor
+//
+//   - [NSTextFieldCell.SetWantsNotificationForMarkedText]: Directs the cell’s associated field editor to post text change notifications.
+//
 // # Managing Placeholder Strings
 //
 //   - [NSTextFieldCell.PlaceholderString]: The placeholder text for the cell, specified as a plain text string.
@@ -132,6 +136,10 @@ func NSTextFieldCellFromID(id objc.ID) NSTextFieldCell {
 //   - [INSTextFieldCell.DrawsBackground]: A Boolean value that indicates whether the cell draws its background color.
 //   - [INSTextFieldCell.SetDrawsBackground]
 //
+// # Managing the Field Editor
+//
+//   - [INSTextFieldCell.SetWantsNotificationForMarkedText]: Directs the cell’s associated field editor to post text change notifications.
+//
 // # Managing Placeholder Strings
 //
 //   - [INSTextFieldCell.PlaceholderString]: The placeholder text for the cell, specified as a plain text string.
@@ -169,6 +177,11 @@ type INSTextFieldCell interface {
 	DrawsBackground() bool
 	SetDrawsBackground(value bool)
 
+	// Topic: Managing the Field Editor
+
+	// Directs the cell’s associated field editor to post text change notifications.
+	SetWantsNotificationForMarkedText(flag bool)
+
 	// Topic: Managing Placeholder Strings
 
 	// The placeholder text for the cell, specified as a plain text string.
@@ -204,8 +217,12 @@ func NewNSTextFieldCell() NSTextFieldCell {
 	return rv
 }
 
-// Deprecated: use NewNSTextFieldCell instead.
-var NewTextFieldCell = NewNSTextFieldCell
+// Deprecated: Use [NewNSTextFieldCell] instead.
+//
+//go:fix inline
+func NewTextFieldCell() NSTextFieldCell {
+	return NewNSTextFieldCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -229,8 +246,12 @@ func NewNSTextFieldCellImageCell(image INSImage) NSTextFieldCell {
 	return NSTextFieldCellFromID(rv)
 }
 
-// Deprecated: use NewNSTextFieldCellImageCell instead.
-var NewTextFieldCellImageCell = NewNSTextFieldCellImageCell
+// Deprecated: Use [NewNSTextFieldCellImageCell] instead.
+//
+//go:fix inline
+func NewTextFieldCellImageCell(image INSImage) NSTextFieldCell {
+	return NewNSTextFieldCellImageCell(image)
+}
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -247,8 +268,12 @@ func NewNSTextFieldCellTextCell(string_ string) NSTextFieldCell {
 	return NSTextFieldCellFromID(rv)
 }
 
-// Deprecated: use NewNSTextFieldCellTextCell instead.
-var NewTextFieldCellTextCell = NewNSTextFieldCellTextCell
+// Deprecated: Use [NewNSTextFieldCellTextCell] instead.
+//
+//go:fix inline
+func NewTextFieldCellTextCell(string_ string) NSTextFieldCell {
+	return NewNSTextFieldCellTextCell(string_)
+}
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -265,8 +290,24 @@ func NewNSTextFieldCellWithCoder(coder foundation.INSCoder) NSTextFieldCell {
 	return NSTextFieldCellFromID(rv)
 }
 
-// Deprecated: use NewNSTextFieldCellWithCoder instead.
-var NewTextFieldCellWithCoder = NewNSTextFieldCellWithCoder
+// Deprecated: Use [NewNSTextFieldCellWithCoder] instead.
+//
+//go:fix inline
+func NewTextFieldCellWithCoder(coder foundation.INSCoder) NSTextFieldCell {
+	return NewNSTextFieldCellWithCoder(coder)
+}
+
+// Directs the cell’s associated field editor to post text change
+// notifications.
+//
+// flag: If true, the field editor posts text change notifications
+// (NSTextDidChangeNotification) while editing marked text; if false,
+// notifications are delayed until the marked text confirmation.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSTextFieldCell/setWantsNotificationForMarkedText(_:)
+func (t NSTextFieldCell) SetWantsNotificationForMarkedText(flag bool) {
+	objc.Send[struct{}](t.ID, objc.Sel("setWantsNotificationForMarkedText:"), flag)
+}
 
 // The color to use to draw the cell’s text.
 //

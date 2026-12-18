@@ -102,7 +102,8 @@ func (g GTReplayADSReplyStream) DispatchMessageReplyConnection(message objective
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("dispatchMessage:replyConnection:"), message, connection)
 }
 func (g GTReplayADSReplyStream) InitWithCallbackBulkDataProxyAndToken(callback VoidHandler, proxy objectivec.IObject, token objectivec.IObject) GTReplayADSReplyStream {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[GTReplayADSReplyStream](g.ID, objc.Sel("initWithCallback:bulkDataProxy:andToken:"), _block0, proxy, token)
 	return rv
 }

@@ -55,6 +55,8 @@ func (gc GTMioCounterDataClass) Alloc() GTMioCounterData {
 //   - [GTMioCounterData.SampleInterval]
 //   - [GTMioCounterData.Scope]
 //   - [GTMioCounterData.ScopeIndex]
+//   - [GTMioCounterData.TimeWeightedAverageForTimeRangeBeginEnd]
+//   - [GTMioCounterData.TimeWeightedAverageForTimeRanges]
 //   - [GTMioCounterData.Timestamps]
 //   - [GTMioCounterData.ValueType]
 //   - [GTMioCounterData.Values]
@@ -84,6 +86,8 @@ var _ IGTMioCounterData = GTMioCounterData{}
 //   - [IGTMioCounterData.SampleInterval]
 //   - [IGTMioCounterData.Scope]
 //   - [IGTMioCounterData.ScopeIndex]
+//   - [IGTMioCounterData.TimeWeightedAverageForTimeRangeBeginEnd]
+//   - [IGTMioCounterData.TimeWeightedAverageForTimeRanges]
 //   - [IGTMioCounterData.Timestamps]
 //   - [IGTMioCounterData.ValueType]
 //   - [IGTMioCounterData.Values]
@@ -102,6 +106,8 @@ type IGTMioCounterData interface {
 	SampleInterval() uint64
 	Scope() uint16
 	ScopeIndex() uint64
+	TimeWeightedAverageForTimeRangeBeginEnd(begin uint64, end uint64) float64
+	TimeWeightedAverageForTimeRanges(ranges objectivec.IObject) float64
 	Timestamps() unsafe.Pointer
 	ValueType() uint16
 	Values() unsafe.Pointer
@@ -129,10 +135,22 @@ func NewGTMioCounterData() GTMioCounterData {
 
 func NewGTMioCounterDataWithContainerIndexScopeScopeIndex(container unsafe.Pointer, index uint64, scope uint16, index2 uint64) GTMioCounterData {
 	instance := getGTMioCounterDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContainer:index:scope:scopeIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioCounterData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:index:scope:scopeIndex:"), container, index, scope, index2)
 	return GTMioCounterDataFromID(rv)
 }
 
+func (g GTMioCounterData) TimeWeightedAverageForTimeRangeBeginEnd(begin uint64, end uint64) float64 {
+	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("timeWeightedAverageForTimeRangeBegin:end:"), begin, end)
+	return rv
+}
+func (g GTMioCounterData) TimeWeightedAverageForTimeRanges(ranges objectivec.IObject) float64 {
+	rv := objc.SendIfResponds[float64](g.ID, objc.Sel("timeWeightedAverageForTimeRanges:"), ranges)
+	return rv
+}
 func (g GTMioCounterData) InitWithContainerIndexScopeScopeIndex(container unsafe.Pointer, index uint64, scope uint16, index2 uint64) GTMioCounterData {
 	rv := objc.SendIfResponds[GTMioCounterData](g.ID, objc.Sel("initWithContainer:index:scope:scopeIndex:"), container, index, scope, index2)
 	return rv

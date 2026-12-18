@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -159,7 +160,8 @@ func (g GTMTLCaptureServiceXPCProxy) Resume() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resume"))
 }
 func (g GTMTLCaptureServiceXPCProxy) StartWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("startWithDescriptor:completionHandler:"), descriptor, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -182,15 +184,20 @@ func (g GTMTLCaptureServiceXPCProxy) ServiceProperties() IGTServiceProperties {
 
 // StartWithDescriptor is a synchronous wrapper around [GTMTLCaptureServiceXPCProxy.StartWithDescriptorCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (g GTMTLCaptureServiceXPCProxy) StartWithDescriptor(ctx context.Context, descriptor objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.StartWithDescriptorCompletionHandler(descriptor, func(err error) {
-		done <- err
+func (g GTMTLCaptureServiceXPCProxy) StartWithDescriptor(ctx context.Context, descriptor objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := g.StartWithDescriptorCompletionHandler(descriptor, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }

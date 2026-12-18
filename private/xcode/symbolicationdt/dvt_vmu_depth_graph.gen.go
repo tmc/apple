@@ -110,6 +110,10 @@ func NewDvtVMUDepthGraph() DvtVMUDepthGraph {
 
 func NewDvtVMUDepthGraphWithGraph(graph objectivec.IObject) DvtVMUDepthGraph {
 	instance := getDvtVMUDepthGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUDepthGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUDepthGraphFromID(rv)
 }

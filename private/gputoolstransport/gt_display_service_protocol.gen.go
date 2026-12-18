@@ -39,7 +39,8 @@ func GTDisplayServiceObjectFromID(id objc.ID) GTDisplayServiceObject {
 }
 
 func (o GTDisplayServiceObject) ShowCompletionHandler(show objectivec.IObject, handler GTDisplayResponseHandler) objectivec.IObject {
-	_block1, _ := NewGTDisplayResponseBlock(handler)
+	_block1, _cleanup1 := NewGTDisplayResponseBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("show:completionHandler:"), show, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -47,7 +48,8 @@ func (o GTDisplayServiceObject) TerminateProcess() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("terminateProcess"))
 }
 func (o GTDisplayServiceObject) UpdateCompletionHandler(update objectivec.IObject, handler GTDisplayResponseHandler) objectivec.IObject {
-	_block1, _ := NewGTDisplayResponseBlock(handler)
+	_block1, _cleanup1 := NewGTDisplayResponseBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("update:completionHandler:"), update, _block1)
 	return objectivec.Object{ID: rv}
 }

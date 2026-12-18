@@ -4,16 +4,16 @@
 //
 // # Key Types
 //
-//   - [PLUtilities]
-//   - [PLCoreStorage]
-//   - [PLSQLiteConnection]
 //   - [PLSubmissionConfig]
+//   - [PLUtilities]
+//   - [PLSQLiteConnection]
+//   - [PLCoreStorage]
+//   - [PLContextualizedMetricData]
 //   - [PLEntryDefinition]
 //   - [PLSubmissions]
 //   - [PLPlatform]
+//   - [PLStorageCache]
 //   - [PLEntry]
-//   - [PLArchiveManager]
-//   - [PLOperator]
 package powerlogcore
 
 import (

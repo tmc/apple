@@ -131,8 +131,12 @@ func NewMTLRenderPassSampleBufferAttachmentDescriptor() MTLRenderPassSampleBuffe
 	return rv
 }
 
-// Deprecated: use NewMTLRenderPassSampleBufferAttachmentDescriptor instead.
-var NewRenderPassSampleBufferAttachmentDescriptor = NewMTLRenderPassSampleBufferAttachmentDescriptor
+// Deprecated: Use [NewMTLRenderPassSampleBufferAttachmentDescriptor] instead.
+//
+//go:fix inline
+func NewRenderPassSampleBufferAttachmentDescriptor() MTLRenderPassSampleBufferAttachmentDescriptor {
+	return NewMTLRenderPassSampleBufferAttachmentDescriptor()
+}
 
 // A specialized memory buffer that the GPU uses to store its counter data
 // during the render pass.

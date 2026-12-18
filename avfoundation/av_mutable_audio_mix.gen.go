@@ -98,8 +98,12 @@ func NewAVMutableAudioMix() AVMutableAudioMix {
 	return rv
 }
 
-// Deprecated: use NewAVMutableAudioMix instead.
-var NewMutableAudioMix = NewAVMutableAudioMix
+// Deprecated: Use [NewAVMutableAudioMix] instead.
+//
+//go:fix inline
+func NewMutableAudioMix() AVMutableAudioMix {
+	return NewAVMutableAudioMix()
+}
 
 // Returns a new mutable audio mix.
 //

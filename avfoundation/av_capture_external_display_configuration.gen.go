@@ -124,8 +124,12 @@ func NewAVCaptureExternalDisplayConfiguration() AVCaptureExternalDisplayConfigur
 	return rv
 }
 
-// Deprecated: use NewAVCaptureExternalDisplayConfiguration instead.
-var NewCaptureExternalDisplayConfiguration = NewAVCaptureExternalDisplayConfiguration
+// Deprecated: Use [NewAVCaptureExternalDisplayConfiguration] instead.
+//
+//go:fix inline
+func NewCaptureExternalDisplayConfiguration() AVCaptureExternalDisplayConfiguration {
+	return NewAVCaptureExternalDisplayConfiguration()
+}
 
 // A property indicating whether the color space of the configurator’s
 // preview layer should be preserved on the output display by avoiding color

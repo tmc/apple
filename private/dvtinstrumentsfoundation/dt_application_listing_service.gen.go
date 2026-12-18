@@ -55,17 +55,16 @@ func (dc DTApplicationListingServiceClass) Alloc() DTApplicationListingService {
 //   - [DTApplicationListingService.Hash]
 //   - [DTApplicationListingService.Superclass]
 type DTApplicationListingService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTApplicationListingServiceFromID constructs a [DTApplicationListingService] from an objc.ID.
 func DTApplicationListingServiceFromID(id objc.ID) DTApplicationListingService {
-	return DTApplicationListingService{objectivec.Object{ID: id}}
+	return DTApplicationListingService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTApplicationListingService embeds objectivec.Object because the parent type is
-// unavailable, but IDTApplicationListingService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTApplicationListingService implements IDTApplicationListingService.
+var _ IDTApplicationListingService = DTApplicationListingService{}
 
 // An interface definition for the [DTApplicationListingService] class.
 //

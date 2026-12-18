@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -180,7 +181,6 @@ func (v NEVPNConnection) StartVPNTunnelAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("startVPNTunnelAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -210,7 +210,6 @@ func (v NEVPNConnection) StartVPNTunnelWithOptionsAndReturnError(options foundat
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("startVPNTunnelWithOptions:andReturnError:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -253,7 +252,8 @@ func (v NEVPNConnection) StopVPNTunnel() {
 // [NEVPNConnectionErrorDomain]: https://developer.apple.com/documentation/NetworkExtension/NEVPNConnectionErrorDomain
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v NEVPNConnection) FetchLastDisconnectErrorWithCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("fetchLastDisconnectErrorWithCompletionHandler:"), _block0)
 }
 
@@ -290,14 +290,19 @@ func (v NEVPNConnection) ConnectedDate() foundation.NSDate {
 // FetchLastDisconnectError is a synchronous wrapper around [NEVPNConnection.FetchLastDisconnectErrorWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v NEVPNConnection) FetchLastDisconnectError(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.FetchLastDisconnectErrorWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.FetchLastDisconnectErrorWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

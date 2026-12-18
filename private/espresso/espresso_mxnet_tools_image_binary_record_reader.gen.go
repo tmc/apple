@@ -151,7 +151,6 @@ func NewEspressoMxnetToolsImageBinaryRecordReaderWithRecFileError(file objective
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRecFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return EspressoMxnetToolsImageBinaryRecordReader{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -176,7 +175,6 @@ func (e EspressoMxnetToolsImageBinaryRecordReader) NextRecordAndError() (bool, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("nextRecordAndError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -189,7 +187,6 @@ func (e EspressoMxnetToolsImageBinaryRecordReader) SeekRecordWithIDError(id *Mxn
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](e.ID, objc.Sel("seekRecordWithID:error:"), unsafe.Pointer(id), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -202,7 +199,6 @@ func (e EspressoMxnetToolsImageBinaryRecordReader) InitWithRecFileError(file obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithRecFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(EspressoMxnetToolsImageBinaryRecordReader), foundation.NSErrorFrom(errorPtr)
 	}
 	return EspressoMxnetToolsImageBinaryRecordReaderFromID(rv), nil

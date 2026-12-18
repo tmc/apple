@@ -205,8 +205,12 @@ func NewNSURLConnection() NSURLConnection {
 	return rv
 }
 
-// Deprecated: use NewNSURLConnection instead.
-var NewURLConnection = NewNSURLConnection
+// Deprecated: Use [NewNSURLConnection] instead.
+//
+//go:fix inline
+func NewURLConnection() NSURLConnection {
+	return NewNSURLConnection()
+}
 
 // Returns an initialized URL connection and begins to load the data for the
 // URL request.
@@ -246,8 +250,12 @@ func NewNSURLConnectionWithRequestDelegate(request INSURLRequest, delegate objec
 	return NSURLConnectionFromID(rv)
 }
 
-// Deprecated: use NewNSURLConnectionWithRequestDelegate instead.
-var NewURLConnectionWithRequestDelegate = NewNSURLConnectionWithRequestDelegate
+// Deprecated: Use [NewNSURLConnectionWithRequestDelegate] instead.
+//
+//go:fix inline
+func NewURLConnectionWithRequestDelegate(request INSURLRequest, delegate objectivec.IObject) NSURLConnection {
+	return NewNSURLConnectionWithRequestDelegate(request, delegate)
+}
 
 // Returns an initialized URL connection and begins to load the data for the
 // URL request, if specified.
@@ -282,8 +290,12 @@ func NewNSURLConnectionWithRequestDelegateStartImmediately(request INSURLRequest
 	return NSURLConnectionFromID(rv)
 }
 
-// Deprecated: use NewNSURLConnectionWithRequestDelegateStartImmediately instead.
-var NewURLConnectionWithRequestDelegateStartImmediately = NewNSURLConnectionWithRequestDelegateStartImmediately
+// Deprecated: Use [NewNSURLConnectionWithRequestDelegateStartImmediately] instead.
+//
+//go:fix inline
+func NewURLConnectionWithRequestDelegateStartImmediately(request INSURLRequest, delegate objectivec.IObject, startImmediately bool) NSURLConnection {
+	return NewNSURLConnectionWithRequestDelegateStartImmediately(request, delegate, startImmediately)
+}
 
 // Causes the connection to begin loading data, if it has not already.
 //

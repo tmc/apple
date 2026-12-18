@@ -50,6 +50,8 @@ func (gc GTShaderProfilerCounterSpecClass) Alloc() GTShaderProfilerCounterSpec {
 //   - [GTShaderProfilerCounterSpec.CounterTableGroups]
 //   - [GTShaderProfilerCounterSpec.Counters]
 //   - [GTShaderProfilerCounterSpec.FilterSynonyms]
+//   - [GTShaderProfilerCounterSpec.PerBatchIdEncoderContributionCounterNames]
+//   - [GTShaderProfilerCounterSpec.RawConfigDictionary]
 //   - [GTShaderProfilerCounterSpec.TimelineGroups]
 //   - [GTShaderProfilerCounterSpec.UpdateMioNonOverlappingCounters]
 //   - [GTShaderProfilerCounterSpec.InitWithSpecFile]
@@ -74,6 +76,8 @@ var _ IGTShaderProfilerCounterSpec = GTShaderProfilerCounterSpec{}
 //   - [IGTShaderProfilerCounterSpec.CounterTableGroups]
 //   - [IGTShaderProfilerCounterSpec.Counters]
 //   - [IGTShaderProfilerCounterSpec.FilterSynonyms]
+//   - [IGTShaderProfilerCounterSpec.PerBatchIdEncoderContributionCounterNames]
+//   - [IGTShaderProfilerCounterSpec.RawConfigDictionary]
 //   - [IGTShaderProfilerCounterSpec.TimelineGroups]
 //   - [IGTShaderProfilerCounterSpec.UpdateMioNonOverlappingCounters]
 //   - [IGTShaderProfilerCounterSpec.InitWithSpecFile]
@@ -87,6 +91,8 @@ type IGTShaderProfilerCounterSpec interface {
 	CounterTableGroups() foundation.INSArray
 	Counters() foundation.INSArray
 	FilterSynonyms() foundation.INSDictionary
+	PerBatchIdEncoderContributionCounterNames() objectivec.IObject
+	RawConfigDictionary() foundation.INSDictionary
 	TimelineGroups() foundation.INSArray
 	UpdateMioNonOverlappingCounters(counters objectivec.IObject)
 	InitWithSpecFile(file objectivec.IObject) GTShaderProfilerCounterSpec
@@ -113,6 +119,10 @@ func NewGTShaderProfilerCounterSpec() GTShaderProfilerCounterSpec {
 
 func NewGTShaderProfilerCounterSpecWithSpecFile(file objectivec.IObject) GTShaderProfilerCounterSpec {
 	instance := getGTShaderProfilerCounterSpecClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpecFile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerCounterSpec{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpecFile:"), file)
 	return GTShaderProfilerCounterSpecFromID(rv)
 }
@@ -123,6 +133,10 @@ func (g GTShaderProfilerCounterSpec) BatchIdFilterableCounterNames() objectivec.
 }
 func (g GTShaderProfilerCounterSpec) CounterFromName(name objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("counterFromName:"), name)
+	return objectivec.Object{ID: rv}
+}
+func (g GTShaderProfilerCounterSpec) PerBatchIdEncoderContributionCounterNames() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("perBatchIdEncoderContributionCounterNames"))
 	return objectivec.Object{ID: rv}
 }
 func (g GTShaderProfilerCounterSpec) UpdateMioNonOverlappingCounters(counters objectivec.IObject) {
@@ -148,6 +162,10 @@ func (g GTShaderProfilerCounterSpec) Counters() foundation.INSArray {
 }
 func (g GTShaderProfilerCounterSpec) FilterSynonyms() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("filterSynonyms"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (g GTShaderProfilerCounterSpec) RawConfigDictionary() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("rawConfigDictionary"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
 func (g GTShaderProfilerCounterSpec) TimelineGroups() foundation.INSArray {

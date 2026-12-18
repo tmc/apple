@@ -53,11 +53,11 @@ func (gc GTResourceBindingProviderClass) Alloc() GTResourceBindingProvider {
 //   - [GTResourceBindingProvider._isDeferredStoreAction]
 //   - [GTResourceBindingProvider._loadIndirectCommandFunc]
 //   - [GTResourceBindingProvider._processBindingsForEncoderRange]
-//   - [GTResourceBindingProvider._processBindingsForFunctionIndexSubCommandIndex]
+//   - [GTResourceBindingProvider._processBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly]
 //   - [GTResourceBindingProvider._processCommandBufferResidencySetBindingsEndIndex]
 //   - [GTResourceBindingProvider._processCommandQueueResidencySetBindingsEndIndex]
 //   - [GTResourceBindingProvider._processIndirectCommandSubCommandIndexBindings]
-//   - [GTResourceBindingProvider._processNonEncoderBindings]
+//   - [GTResourceBindingProvider._processNonEncoderBindingsDirectBindingsOnly]
 //   - [GTResourceBindingProvider._residencySetBindings]
 //   - [GTResourceBindingProvider._updateParallelEncoderForRange]
 //   - [GTResourceBindingProvider.BindingsForEncoderRange]
@@ -88,11 +88,11 @@ var _ IGTResourceBindingProvider = GTResourceBindingProvider{}
 //   - [IGTResourceBindingProvider._isDeferredStoreAction]
 //   - [IGTResourceBindingProvider._loadIndirectCommandFunc]
 //   - [IGTResourceBindingProvider._processBindingsForEncoderRange]
-//   - [IGTResourceBindingProvider._processBindingsForFunctionIndexSubCommandIndex]
+//   - [IGTResourceBindingProvider._processBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly]
 //   - [IGTResourceBindingProvider._processCommandBufferResidencySetBindingsEndIndex]
 //   - [IGTResourceBindingProvider._processCommandQueueResidencySetBindingsEndIndex]
 //   - [IGTResourceBindingProvider._processIndirectCommandSubCommandIndexBindings]
-//   - [IGTResourceBindingProvider._processNonEncoderBindings]
+//   - [IGTResourceBindingProvider._processNonEncoderBindingsDirectBindingsOnly]
 //   - [IGTResourceBindingProvider._residencySetBindings]
 //   - [IGTResourceBindingProvider._updateParallelEncoderForRange]
 //   - [IGTResourceBindingProvider.BindingsForEncoderRange]
@@ -112,11 +112,11 @@ type IGTResourceBindingProvider interface {
 	_isDeferredStoreAction(action *GTMTLRenderPassDescriptor) bool
 	_loadIndirectCommandFunc(command *IndirectCommand, func_ *GTTraceFunc)
 	_processBindingsForEncoderRange(range_ foundation.NSRange)
-	_processBindingsForFunctionIndexSubCommandIndex(index uint64, index2 int64)
+	_processBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly(index uint64, index2 int64, only bool)
 	_processCommandBufferResidencySetBindingsEndIndex(bindings uint64, index uint64)
 	_processCommandQueueResidencySetBindingsEndIndex(bindings uint64, index uint64)
 	_processIndirectCommandSubCommandIndexBindings(command *IndirectCommand, index int64, bindings AprHashTRef)
-	_processNonEncoderBindings(bindings uint64)
+	_processNonEncoderBindingsDirectBindingsOnly(bindings uint64, only bool)
 	_residencySetBindings(bindings int32)
 	_updateParallelEncoderForRange(range_ foundation.NSRange)
 	BindingsForEncoderRange(range_ foundation.NSRange) *AprArrayHeader
@@ -281,23 +281,23 @@ func (g GTResourceBindingProvider) ProcessBindingsForEncoderRange(range_ foundat
 func (g GTResourceBindingProvider) CanProcessBindingsForEncoderRange() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processBindingsForEncoderRange:"))
 }
-func (g GTResourceBindingProvider) _processBindingsForFunctionIndexSubCommandIndex(index uint64, index2 int64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:"), index, index2)
+func (g GTResourceBindingProvider) _processBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly(index uint64, index2 int64, only bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:directBindingsOnly:"), index, index2, only)
 }
 
-// ProcessBindingsForFunctionIndexSubCommandIndex is an exported wrapper for the private method _processBindingsForFunctionIndexSubCommandIndex.
-func (g GTResourceBindingProvider) ProcessBindingsForFunctionIndexSubCommandIndex(index uint64, index2 int64) error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_processBindingsForFunctionIndex:subCommandIndex:"}
+// ProcessBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly is an exported wrapper for the private method _processBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly.
+func (g GTResourceBindingProvider) ProcessBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly(index uint64, index2 int64, only bool) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:directBindingsOnly:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_processBindingsForFunctionIndex:subCommandIndex:directBindingsOnly:"}
 		return err
 	}
-	g._processBindingsForFunctionIndexSubCommandIndex(index, index2)
+	g._processBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly(index, index2, only)
 	return nil
 }
 
-// CanProcessBindingsForFunctionIndexSubCommandIndex reports whether the receiver responds to the private selector _processBindingsForFunctionIndex:subCommandIndex:.
-func (g GTResourceBindingProvider) CanProcessBindingsForFunctionIndexSubCommandIndex() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:"))
+// CanProcessBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly reports whether the receiver responds to the private selector _processBindingsForFunctionIndex:subCommandIndex:directBindingsOnly:.
+func (g GTResourceBindingProvider) CanProcessBindingsForFunctionIndexSubCommandIndexDirectBindingsOnly() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_processBindingsForFunctionIndex:subCommandIndex:directBindingsOnly:"))
 }
 func (g GTResourceBindingProvider) _processCommandBufferResidencySetBindingsEndIndex(bindings uint64, index uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processCommandBufferResidencySetBindings:endIndex:"), bindings, index)
@@ -353,23 +353,23 @@ func (g GTResourceBindingProvider) ProcessIndirectCommandSubCommandIndexBindings
 func (g GTResourceBindingProvider) CanProcessIndirectCommandSubCommandIndexBindings() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_processIndirectCommand:subCommandIndex:bindings:"))
 }
-func (g GTResourceBindingProvider) _processNonEncoderBindings(bindings uint64) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processNonEncoderBindings:"), bindings)
+func (g GTResourceBindingProvider) _processNonEncoderBindingsDirectBindingsOnly(bindings uint64, only bool) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_processNonEncoderBindings:directBindingsOnly:"), bindings, only)
 }
 
-// ProcessNonEncoderBindings is an exported wrapper for the private method _processNonEncoderBindings.
-func (g GTResourceBindingProvider) ProcessNonEncoderBindings(bindings uint64) error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_processNonEncoderBindings:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_processNonEncoderBindings:"}
+// ProcessNonEncoderBindingsDirectBindingsOnly is an exported wrapper for the private method _processNonEncoderBindingsDirectBindingsOnly.
+func (g GTResourceBindingProvider) ProcessNonEncoderBindingsDirectBindingsOnly(bindings uint64, only bool) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_processNonEncoderBindings:directBindingsOnly:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_processNonEncoderBindings:directBindingsOnly:"}
 		return err
 	}
-	g._processNonEncoderBindings(bindings)
+	g._processNonEncoderBindingsDirectBindingsOnly(bindings, only)
 	return nil
 }
 
-// CanProcessNonEncoderBindings reports whether the receiver responds to the private selector _processNonEncoderBindings:.
-func (g GTResourceBindingProvider) CanProcessNonEncoderBindings() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_processNonEncoderBindings:"))
+// CanProcessNonEncoderBindingsDirectBindingsOnly reports whether the receiver responds to the private selector _processNonEncoderBindings:directBindingsOnly:.
+func (g GTResourceBindingProvider) CanProcessNonEncoderBindingsDirectBindingsOnly() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_processNonEncoderBindings:directBindingsOnly:"))
 }
 func (g GTResourceBindingProvider) _residencySetBindings(bindings int32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_residencySetBindings:"), bindings)

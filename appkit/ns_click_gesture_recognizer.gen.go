@@ -132,8 +132,12 @@ func NewNSClickGestureRecognizer() NSClickGestureRecognizer {
 	return rv
 }
 
-// Deprecated: use NewNSClickGestureRecognizer instead.
-var NewClickGestureRecognizer = NewNSClickGestureRecognizer
+// Deprecated: Use [NewNSClickGestureRecognizer] instead.
+//
+//go:fix inline
+func NewClickGestureRecognizer() NSClickGestureRecognizer {
+	return NewNSClickGestureRecognizer()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSGestureRecognizer/init(coder:)
 func NewNSClickGestureRecognizerWithCoder(coder foundation.INSCoder) NSClickGestureRecognizer {
@@ -142,8 +146,12 @@ func NewNSClickGestureRecognizerWithCoder(coder foundation.INSCoder) NSClickGest
 	return NSClickGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSClickGestureRecognizerWithCoder instead.
-var NewClickGestureRecognizerWithCoder = NewNSClickGestureRecognizerWithCoder
+// Deprecated: Use [NewNSClickGestureRecognizerWithCoder] instead.
+//
+//go:fix inline
+func NewClickGestureRecognizerWithCoder(coder foundation.INSCoder) NSClickGestureRecognizer {
+	return NewNSClickGestureRecognizerWithCoder(coder)
+}
 
 // Initializes the gesture recognizer with the specified target and action
 // information.
@@ -177,8 +185,12 @@ func NewNSClickGestureRecognizerWithTargetAction(target objectivec.IObject, acti
 	return NSClickGestureRecognizerFromID(rv)
 }
 
-// Deprecated: use NewNSClickGestureRecognizerWithTargetAction instead.
-var NewClickGestureRecognizerWithTargetAction = NewNSClickGestureRecognizerWithTargetAction
+// Deprecated: Use [NewNSClickGestureRecognizerWithTargetAction] instead.
+//
+//go:fix inline
+func NewClickGestureRecognizerWithTargetAction(target objectivec.IObject, action objc.SEL) NSClickGestureRecognizer {
+	return NewNSClickGestureRecognizerWithTargetAction(target, action)
+}
 
 // A bit mask of the button (or buttons) required to recognize this click.
 //

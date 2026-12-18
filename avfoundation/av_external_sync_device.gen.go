@@ -133,8 +133,12 @@ func NewAVExternalSyncDevice() AVExternalSyncDevice {
 	return rv
 }
 
-// Deprecated: use NewAVExternalSyncDevice instead.
-var NewExternalSyncDevice = NewAVExternalSyncDevice
+// Deprecated: Use [NewAVExternalSyncDevice] instead.
+//
+//go:fix inline
+func NewExternalSyncDevice() AVExternalSyncDevice {
+	return NewAVExternalSyncDevice()
+}
 
 // A clock representing the source of time from the external sync device.
 //

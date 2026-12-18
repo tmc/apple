@@ -114,8 +114,12 @@ func NewAVPlayerItemAccessLog() AVPlayerItemAccessLog {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemAccessLog instead.
-var NewPlayerItemAccessLog = NewAVPlayerItemAccessLog
+// Deprecated: Use [NewAVPlayerItemAccessLog] instead.
+//
+//go:fix inline
+func NewPlayerItemAccessLog() AVPlayerItemAccessLog {
+	return NewAVPlayerItemAccessLog()
+}
 
 // Returns a serialized representation of the access log in the Extended Log
 // File Format.

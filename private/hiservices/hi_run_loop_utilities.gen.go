@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -131,21 +132,18 @@ func (_HIRunLoopUtilitiesClass HIRunLoopUtilitiesClass) AddRunLoopModesForDeferr
 	objc.SendIfResponds[struct{}](objc.ID(_HIRunLoopUtilitiesClass.class), objc.Sel("addRunLoopModesForDeferredActions:"), actions)
 }
 func (_HIRunLoopUtilitiesClass HIRunLoopUtilitiesClass) DeferActions(actions VoidHandler) {
-	_block0, _ := NewVoidBlock(actions)
+	_block0, _cleanup0 := NewVoidBlock(actions)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](objc.ID(_HIRunLoopUtilitiesClass.class), objc.Sel("deferActions:"), _block0)
 }
 
 // DeferActionsSync is a synchronous wrapper around [HIRunLoopUtilities.DeferActions].
 // It blocks until the completion handler fires or the context is cancelled.
 func (hc HIRunLoopUtilitiesClass) DeferActionsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	hc.DeferActions(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

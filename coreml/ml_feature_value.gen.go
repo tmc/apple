@@ -220,7 +220,6 @@ func NewMLFeatureValueWithCGImageConstraintOptionsError(cgImage coregraphics.CGI
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:constraint:options:error:"), cgImage, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -257,7 +256,6 @@ func NewMLFeatureValueWithCGImageOrientationConstraintOptionsError(cgImage coreg
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:orientation:constraint:options:error:"), cgImage, orientation, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -299,7 +297,6 @@ func NewMLFeatureValueWithCGImageOrientationPixelsWidePixelsHighPixelFormatTypeO
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cgImage, orientation, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -338,7 +335,6 @@ func NewMLFeatureValueWithCGImagePixelsWidePixelsHighPixelFormatTypeOptionsError
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithCGImage:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), cgImage, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -377,7 +373,6 @@ func NewMLFeatureValueWithDictionaryError(value foundation.INSDictionary) (MLFea
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithDictionary:error:"), value, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -429,7 +424,6 @@ func NewMLFeatureValueWithImageAtURLConstraintOptionsError(url foundation.NSURL,
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:constraint:options:error:"), url, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -467,7 +461,6 @@ func NewMLFeatureValueWithImageAtURLOrientationConstraintOptionsError(url founda
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:orientation:constraint:options:error:"), url, orientation, constraint, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -510,7 +503,6 @@ func NewMLFeatureValueWithImageAtURLOrientationPixelsWidePixelsHighPixelFormatTy
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:orientation:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, orientation, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -550,7 +542,6 @@ func NewMLFeatureValueWithImageAtURLPixelsWidePixelsHighPixelFormatTypeOptionsEr
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getMLFeatureValueClass().class), objc.Sel("featureValueWithImageAtURL:pixelsWide:pixelsHigh:pixelFormatType:options:error:"), url, pixelsWide, pixelsHigh, pixelFormatType, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MLFeatureValue{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

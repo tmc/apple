@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -511,16 +512,26 @@ func (c CKDatabase) FetchRecordWithID(ctx context.Context, recordID ICKRecordID)
 		val *CKRecord
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchRecordWithIDCompletionHandler(recordID, func(val *CKRecord, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchRecordWithIDCompletionHandler(recordID, func(val *CKRecord, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SaveRecord is a synchronous wrapper around [CKDatabase.SaveRecordCompletionHandler].
@@ -530,16 +541,26 @@ func (c CKDatabase) SaveRecord(ctx context.Context, record ICKRecord) (*CKRecord
 		val *CKRecord
 		err error
 	}
-	done := make(chan result, 1)
-	c.SaveRecordCompletionHandler(record, func(val *CKRecord, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.SaveRecordCompletionHandler(record, func(val *CKRecord, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // DeleteRecordWithID is a synchronous wrapper around [CKDatabase.DeleteRecordWithIDCompletionHandler].
@@ -549,16 +570,26 @@ func (c CKDatabase) DeleteRecordWithID(ctx context.Context, recordID ICKRecordID
 		val *CKRecordID
 		err error
 	}
-	done := make(chan result, 1)
-	c.DeleteRecordWithIDCompletionHandler(recordID, func(val *CKRecordID, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.DeleteRecordWithIDCompletionHandler(recordID, func(val *CKRecordID, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchAllRecordZones is a synchronous wrapper around [CKDatabase.FetchAllRecordZonesWithCompletionHandler].
@@ -568,20 +599,25 @@ func (c CKDatabase) FetchAllRecordZones(ctx context.Context) ([]CKRecordZone, er
 		val []CKRecordZone
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	c.FetchAllRecordZonesWithCompletionHandler(func(val *[]CKRecordZone, err error) {
 		var out []CKRecordZone
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchRecordZoneWithID is a synchronous wrapper around [CKDatabase.FetchRecordZoneWithIDCompletionHandler].
@@ -591,16 +627,26 @@ func (c CKDatabase) FetchRecordZoneWithID(ctx context.Context, zoneID ICKRecordZ
 		val *CKRecordZone
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchRecordZoneWithIDCompletionHandler(zoneID, func(val *CKRecordZone, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchRecordZoneWithIDCompletionHandler(zoneID, func(val *CKRecordZone, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SaveRecordZone is a synchronous wrapper around [CKDatabase.SaveRecordZoneCompletionHandler].
@@ -610,16 +656,26 @@ func (c CKDatabase) SaveRecordZone(ctx context.Context, zone ICKRecordZone) (*CK
 		val *CKRecordZone
 		err error
 	}
-	done := make(chan result, 1)
-	c.SaveRecordZoneCompletionHandler(zone, func(val *CKRecordZone, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.SaveRecordZoneCompletionHandler(zone, func(val *CKRecordZone, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // DeleteRecordZoneWithID is a synchronous wrapper around [CKDatabase.DeleteRecordZoneWithIDCompletionHandler].
@@ -629,16 +685,26 @@ func (c CKDatabase) DeleteRecordZoneWithID(ctx context.Context, zoneID ICKRecord
 		val *CKRecordZoneID
 		err error
 	}
-	done := make(chan result, 1)
-	c.DeleteRecordZoneWithIDCompletionHandler(zoneID, func(val *CKRecordZoneID, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.DeleteRecordZoneWithIDCompletionHandler(zoneID, func(val *CKRecordZoneID, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchAllSubscriptions is a synchronous wrapper around [CKDatabase.FetchAllSubscriptionsWithCompletionHandler].
@@ -648,20 +714,25 @@ func (c CKDatabase) FetchAllSubscriptions(ctx context.Context) ([]CKSubscription
 		val []CKSubscription
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	c.FetchAllSubscriptionsWithCompletionHandler(func(val *[]CKSubscription, err error) {
 		var out []CKSubscription
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SaveSubscription is a synchronous wrapper around [CKDatabase.SaveSubscriptionCompletionHandler].
@@ -671,14 +742,24 @@ func (c CKDatabase) SaveSubscription(ctx context.Context, subscription ICKSubscr
 		val *CKSubscription
 		err error
 	}
-	done := make(chan result, 1)
-	c.SaveSubscriptionCompletionHandler(subscription, func(val *CKSubscription, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.SaveSubscriptionCompletionHandler(subscription, func(val *CKSubscription, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -110,7 +111,8 @@ func NewEPDeveloperTool() EPDeveloperTool {
 //
 // See: https://developer.apple.com/documentation/ExecutionPolicy/EPDeveloperTool/requestAccess(completionHandler:)
 func (e EPDeveloperTool) RequestDeveloperToolAccessWithCompletionHandler(handler BoolHandler) {
-	_block0, _ := NewBoolBlock(handler)
+	_block0, _cleanup0 := NewBoolBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](e.ID, objc.Sel("requestDeveloperToolAccessWithCompletionHandler:"), _block0)
 }
 
@@ -123,14 +125,17 @@ func (e EPDeveloperTool) AuthorizationStatus() EPDeveloperToolStatus {
 // RequestDeveloperToolAccess is a synchronous wrapper around [EPDeveloperTool.RequestDeveloperToolAccessWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e EPDeveloperTool) RequestDeveloperToolAccess(ctx context.Context) (bool, error) {
-	done := make(chan bool, 1)
-	e.RequestDeveloperToolAccessWithCompletionHandler(func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	e.RequestDeveloperToolAccessWithCompletionHandler(func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

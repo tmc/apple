@@ -50,6 +50,7 @@ func (vc VMUWiredMemoryInfoClass) Alloc() VMUWiredMemoryInfo {
 //   - [VMUWiredMemoryInfo.GetTagNameForSite]
 //   - [VMUWiredMemoryInfo.ResetMachInfo]
 //   - [VMUWiredMemoryInfo.Sample]
+//   - [VMUWiredMemoryInfo.SampleRedacted]
 //   - [VMUWiredMemoryInfo.VmRegionInfo]
 //   - [VMUWiredMemoryInfo.ZoneInfo]
 //   - [VMUWiredMemoryInfo.InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount]
@@ -74,6 +75,7 @@ var _ IVMUWiredMemoryInfo = VMUWiredMemoryInfo{}
 //   - [IVMUWiredMemoryInfo.GetTagNameForSite]
 //   - [IVMUWiredMemoryInfo.ResetMachInfo]
 //   - [IVMUWiredMemoryInfo.Sample]
+//   - [IVMUWiredMemoryInfo.SampleRedacted]
 //   - [IVMUWiredMemoryInfo.VmRegionInfo]
 //   - [IVMUWiredMemoryInfo.ZoneInfo]
 //   - [IVMUWiredMemoryInfo.InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount]
@@ -87,6 +89,7 @@ type IVMUWiredMemoryInfo interface {
 	GetTagNameForSite(site uint64) objectivec.IObject
 	ResetMachInfo()
 	Sample() bool
+	SampleRedacted() bool
 	VmRegionInfo() objectivec.IObject
 	ZoneInfo() objectivec.IObject
 	InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names *MachZoneName, count uint32, info *MachZoneInfoData, count2 uint32, info2 *MachMemoryInfo, count3 uint32) VMUWiredMemoryInfo
@@ -138,6 +141,10 @@ func (v VMUWiredMemoryInfo) ResetMachInfo() {
 }
 func (v VMUWiredMemoryInfo) Sample() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("sample"))
+	return rv
+}
+func (v VMUWiredMemoryInfo) SampleRedacted() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("sampleRedacted"))
 	return rv
 }
 func (v VMUWiredMemoryInfo) VmRegionInfo() objectivec.IObject {

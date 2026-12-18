@@ -260,7 +260,6 @@ func (i NSIncrementalStore) ExecuteRequestWithContextError(request INSPersistent
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("executeRequest:withContext:error:"), request, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -294,7 +293,6 @@ func (i NSIncrementalStore) NewValuesForObjectWithIDWithContextError(objectID IN
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("newValuesForObjectWithID:withContext:error:"), objectID, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSIncrementalStoreNode{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSIncrementalStoreNodeFromID(rv), nil
@@ -338,7 +336,6 @@ func (i NSIncrementalStore) NewValueForRelationshipForObjectWithIDWithContextErr
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](i.ID, objc.Sel("newValueForRelationship:forObjectWithID:withContext:error:"), relationship, objectID, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -370,7 +367,6 @@ func (i NSIncrementalStore) ObtainPermanentIDsForObjectsError(array []NSManagedO
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](i.ID, objc.Sel("obtainPermanentIDsForObjects:error:"), objectivec.IObjectSliceToNSArray(array), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) NSManagedObjectID {

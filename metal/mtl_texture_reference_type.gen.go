@@ -109,8 +109,12 @@ func NewMTLTextureReferenceType() MTLTextureReferenceType {
 	return rv
 }
 
-// Deprecated: use NewMTLTextureReferenceType instead.
-var NewTextureReferenceType = NewMTLTextureReferenceType
+// Deprecated: Use [NewMTLTextureReferenceType] instead.
+//
+//go:fix inline
+func NewTextureReferenceType() MTLTextureReferenceType {
+	return NewMTLTextureReferenceType()
+}
 
 // The texture type of the texture.
 //

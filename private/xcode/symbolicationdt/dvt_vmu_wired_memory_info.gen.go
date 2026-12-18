@@ -45,11 +45,13 @@ func (dc DvtVMUWiredMemoryInfoClass) Alloc() DvtVMUWiredMemoryInfo {
 
 // # Methods
 //
+//   - [DvtVMUWiredMemoryInfo._kextLookupDictionary]
 //   - [DvtVMUWiredMemoryInfo.CounterInfo]
 //   - [DvtVMUWiredMemoryInfo.GetCounterNameForSite]
 //   - [DvtVMUWiredMemoryInfo.GetTagNameForSite]
 //   - [DvtVMUWiredMemoryInfo.ResetMachInfo]
 //   - [DvtVMUWiredMemoryInfo.Sample]
+//   - [DvtVMUWiredMemoryInfo.SampleRedacted]
 //   - [DvtVMUWiredMemoryInfo.VmRegionInfo]
 //   - [DvtVMUWiredMemoryInfo.ZoneInfo]
 //   - [DvtVMUWiredMemoryInfo.InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount]
@@ -74,11 +76,13 @@ var _ IDvtVMUWiredMemoryInfo = DvtVMUWiredMemoryInfo{}
 //
 // # Methods
 //
+//   - [IDvtVMUWiredMemoryInfo._kextLookupDictionary]
 //   - [IDvtVMUWiredMemoryInfo.CounterInfo]
 //   - [IDvtVMUWiredMemoryInfo.GetCounterNameForSite]
 //   - [IDvtVMUWiredMemoryInfo.GetTagNameForSite]
 //   - [IDvtVMUWiredMemoryInfo.ResetMachInfo]
 //   - [IDvtVMUWiredMemoryInfo.Sample]
+//   - [IDvtVMUWiredMemoryInfo.SampleRedacted]
 //   - [IDvtVMUWiredMemoryInfo.VmRegionInfo]
 //   - [IDvtVMUWiredMemoryInfo.ZoneInfo]
 //   - [IDvtVMUWiredMemoryInfo.InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount]
@@ -87,11 +91,13 @@ type IDvtVMUWiredMemoryInfo interface {
 
 	// Topic: Methods
 
+	_kextLookupDictionary() objectivec.IObject
 	CounterInfo() objectivec.IObject
 	GetCounterNameForSite(site uint64) objectivec.IObject
 	GetTagNameForSite(site uint64) objectivec.IObject
 	ResetMachInfo()
 	Sample() bool
+	SampleRedacted() bool
 	VmRegionInfo() objectivec.IObject
 	ZoneInfo() objectivec.IObject
 	InitWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names *MachZoneName, count uint32, info *MachZoneInfoData, count2 uint32, info2 *MachMemoryInfo, count3 uint32) DvtVMUWiredMemoryInfo
@@ -118,10 +124,32 @@ func NewDvtVMUWiredMemoryInfo() DvtVMUWiredMemoryInfo {
 
 func NewDvtVMUWiredMemoryInfoWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names *MachZoneName, count uint32, info *MachZoneInfoData, count2 uint32, info2 *MachMemoryInfo, count3 uint32) DvtVMUWiredMemoryInfo {
 	instance := getDvtVMUWiredMemoryInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUWiredMemoryInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:"), unsafe.Pointer(names), count, unsafe.Pointer(info), count2, unsafe.Pointer(info2), count3)
 	return DvtVMUWiredMemoryInfoFromID(rv)
 }
 
+func (d DvtVMUWiredMemoryInfo) _kextLookupDictionary() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_kextLookupDictionary"))
+	return objectivec.Object{ID: rv}
+}
+
+// KextLookupDictionary is an exported wrapper for the private method _kextLookupDictionary.
+func (d DvtVMUWiredMemoryInfo) KextLookupDictionary() (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_kextLookupDictionary")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_kextLookupDictionary"}
+		return nil, err
+	}
+	return d._kextLookupDictionary(), nil
+}
+
+// CanKextLookupDictionary reports whether the receiver responds to the private selector _kextLookupDictionary.
+func (d DvtVMUWiredMemoryInfo) CanKextLookupDictionary() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_kextLookupDictionary"))
+}
 func (d DvtVMUWiredMemoryInfo) CounterInfo() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("counterInfo"))
 	return objectivec.Object{ID: rv}
@@ -139,6 +167,10 @@ func (d DvtVMUWiredMemoryInfo) ResetMachInfo() {
 }
 func (d DvtVMUWiredMemoryInfo) Sample() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("sample"))
+	return rv
+}
+func (d DvtVMUWiredMemoryInfo) SampleRedacted() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("sampleRedacted"))
 	return rv
 }
 func (d DvtVMUWiredMemoryInfo) VmRegionInfo() objectivec.IObject {

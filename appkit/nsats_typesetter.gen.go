@@ -95,8 +95,12 @@ func NewNSATSTypesetter() NSATSTypesetter {
 	return rv
 }
 
-// Deprecated: use NewNSATSTypesetter instead.
-var NewATSTypesetter = NewNSATSTypesetter
+// Deprecated: Use [NewNSATSTypesetter] instead.
+//
+//go:fix inline
+func NewATSTypesetter() NSATSTypesetter {
+	return NewNSATSTypesetter()
+}
 
 // Returns a shared instance of the typesetter.
 //

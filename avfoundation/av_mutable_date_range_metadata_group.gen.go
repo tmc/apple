@@ -118,8 +118,12 @@ func NewAVMutableDateRangeMetadataGroup() AVMutableDateRangeMetadataGroup {
 	return rv
 }
 
-// Deprecated: use NewAVMutableDateRangeMetadataGroup instead.
-var NewMutableDateRangeMetadataGroup = NewAVMutableDateRangeMetadataGroup
+// Deprecated: Use [NewAVMutableDateRangeMetadataGroup] instead.
+//
+//go:fix inline
+func NewMutableDateRangeMetadataGroup() AVMutableDateRangeMetadataGroup {
+	return NewAVMutableDateRangeMetadataGroup()
+}
 
 // Initializes an instance of [AVDateRangeMetadataGroup] with a collection of
 // metadata items.
@@ -148,8 +152,12 @@ func NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetad
 	return AVMutableDateRangeMetadataGroupFromID(rv)
 }
 
-// Deprecated: use NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate instead.
-var NewMutableDateRangeMetadataGroupWithItemsStartDateEndDate = NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate
+// Deprecated: Use [NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate] instead.
+//
+//go:fix inline
+func NewMutableDateRangeMetadataGroupWithItemsStartDateEndDate(items []AVMetadataItem, startDate foundation.NSDate, endDate foundation.NSDate) AVMutableDateRangeMetadataGroup {
+	return NewAVMutableDateRangeMetadataGroupWithItemsStartDateEndDate(items, startDate, endDate)
+}
 
 // SetItems sets the items property. The superclass provides its getter.
 //

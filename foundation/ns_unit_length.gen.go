@@ -112,8 +112,12 @@ func NewNSUnitLengthWithCoder(coder INSCoder) UnitLength {
 	return UnitLengthFromID(rv)
 }
 
-// Deprecated: use NewNSUnitLengthWithCoder instead.
-var NewUnitLengthWithCoder = NewNSUnitLengthWithCoder
+// Deprecated: Use [NewNSUnitLengthWithCoder] instead.
+//
+//go:fix inline
+func NewUnitLengthWithCoder(coder INSCoder) UnitLength {
+	return NewNSUnitLengthWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -130,8 +134,12 @@ func NewNSUnitLengthWithSymbol(symbol string) UnitLength {
 	return UnitLengthFromID(rv)
 }
 
-// Deprecated: use NewNSUnitLengthWithSymbol instead.
-var NewUnitLengthWithSymbol = NewNSUnitLengthWithSymbol
+// Deprecated: Use [NewNSUnitLengthWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitLengthWithSymbol(symbol string) UnitLength {
+	return NewNSUnitLengthWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -156,8 +164,12 @@ func NewNSUnitLengthWithSymbolConverter(symbol string, converter INSUnitConverte
 	return UnitLengthFromID(rv)
 }
 
-// Deprecated: use NewNSUnitLengthWithSymbolConverter instead.
-var NewUnitLengthWithSymbolConverter = NewNSUnitLengthWithSymbolConverter
+// Deprecated: Use [NewNSUnitLengthWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitLengthWithSymbolConverter(symbol string, converter INSUnitConverter) UnitLength {
+	return NewNSUnitLengthWithSymbolConverter(symbol, converter)
+}
 
 // The megameters unit of length.
 //

@@ -117,7 +117,6 @@ func NewDIChpassParamsWithURLError(url foundation.NSURL) (DIChpassParams, error)
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIChpassParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -130,7 +129,6 @@ func (d DIChpassParams) ChangePassWithXpcHandlerError(handler objectivec.IObject
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("changePassWithXpcHandler:error:"), handler, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -143,7 +141,6 @@ func (d DIChpassParams) ChpassWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("chpassWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -156,7 +153,6 @@ func (d DIChpassParams) PrepareImageWithXpcHandlerFileModeEncChpassError(handler
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("prepareImageWithXpcHandler:fileMode:encChpass:error:"), handler, mode, chpass, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

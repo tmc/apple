@@ -70,7 +70,8 @@ func UNUserNotificationCenterDelegateObjectFromID(id objc.ID) UNUserNotification
 //
 // [Declaring your actionable notification types]: https://developer.apple.com/documentation/UserNotifications/declaring-your-actionable-notification-types
 func (o UNUserNotificationCenterDelegateObject) UserNotificationCenterDidReceiveNotificationResponseWithCompletionHandler(center IUNUserNotificationCenter, response IUNNotificationResponse, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("userNotificationCenter:didReceiveNotificationResponse:withCompletionHandler:"), center, response, _block2)
 }
 
@@ -116,7 +117,8 @@ func (o UNUserNotificationCenterDelegateObject) UserNotificationCenterDidReceive
 //
 // [UNNotificationPresentationOptionNone]: https://developer.apple.com/documentation/UserNotifications/UNNotificationPresentationOptionNone
 func (o UNUserNotificationCenterDelegateObject) UserNotificationCenterWillPresentNotificationWithCompletionHandler(center IUNUserNotificationCenter, notification IUNNotification, completionHandler UNNotificationPresentationOptionsHandler) {
-	_block2, _ := NewUNNotificationPresentationOptionsBlock(completionHandler)
+	_block2, _cleanup2 := NewUNNotificationPresentationOptionsBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("userNotificationCenter:willPresentNotification:withCompletionHandler:"), center, notification, _block2)
 }
 

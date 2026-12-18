@@ -13,6 +13,18 @@ import (
 type CLPCPolicyAccess interface {
 	objectivec.IObject
 
+	// GetDeviceOrientationMode protocol.
+	GetDeviceOrientationMode(mode *objc.ID) uint64
+
+	// GetDeviceThermalMode protocol.
+	GetDeviceThermalMode(mode *objc.ID) uint64
+
+	// IsInAssistantMode protocol.
+	IsInAssistantMode(mode *objc.ID) uint64
+
+	// IsInCameraMode protocol.
+	IsInCameraMode(mode *objc.ID) uint64
+
 	// IsInContextualPowerMode protocol.
 	IsInContextualPowerMode(mode *objc.ID) uint64
 
@@ -40,11 +52,23 @@ type CLPCPolicyAccess interface {
 	// IsLowPowerModeCandidateError protocol.
 	IsLowPowerModeCandidateError(candidate uint64) (bool, error)
 
+	// SetAssistantModeOptionsError protocol.
+	SetAssistantModeOptionsError(mode bool, options uint64) (bool, error)
+
 	// SetCLPCTrialIDError protocol.
 	SetCLPCTrialIDError(id uint64) (bool, error)
 
+	// SetCameraModeOptionsError protocol.
+	SetCameraModeOptionsError(mode bool, options uint64) (bool, error)
+
 	// SetContextualPowerModeOptionsError protocol.
 	SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error)
+
+	// SetDeviceOrientationModeError protocol.
+	SetDeviceOrientationModeError(mode uint64) (bool, error)
+
+	// SetDeviceThermalModeError protocol.
+	SetDeviceThermalModeError(mode uint64) (bool, error)
 
 	// SetDockModeOptionsError protocol.
 	SetDockModeOptionsError(mode bool, options uint64) (bool, error)
@@ -94,6 +118,22 @@ func CLPCPolicyAccessObjectFromID(id objc.ID) CLPCPolicyAccessObject {
 	}
 }
 
+func (o CLPCPolicyAccessObject) GetDeviceOrientationMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("getDeviceOrientationMode:"), unsafe.Pointer(mode))
+	return rv
+}
+func (o CLPCPolicyAccessObject) GetDeviceThermalMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("getDeviceThermalMode:"), unsafe.Pointer(mode))
+	return rv
+}
+func (o CLPCPolicyAccessObject) IsInAssistantMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInAssistantMode:"), unsafe.Pointer(mode))
+	return rv
+}
+func (o CLPCPolicyAccessObject) IsInCameraMode(mode *objc.ID) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInCameraMode:"), unsafe.Pointer(mode))
+	return rv
+}
 func (o CLPCPolicyAccessObject) IsInContextualPowerMode(mode *objc.ID) uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("isInContextualPowerMode:"), unsafe.Pointer(mode))
 	return rv
@@ -127,27 +167,79 @@ func (o CLPCPolicyAccessObject) IsInTaskingMode(mode *objc.ID) uint64 {
 	return rv
 }
 func (o CLPCPolicyAccessObject) IsLowPowerModeCandidateError(candidate uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("isLowPowerModeCandidate:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "isLowPowerModeCandidate:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("isLowPowerModeCandidate:error:"), candidate)
 	if err != nil {
 		return false, err
 	}
 	return rv, nil
 }
+func (o CLPCPolicyAccessObject) SetAssistantModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setAssistantMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setAssistantMode:options:error:"}
+	}
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setAssistantMode:options:error:"), mode, options)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
 func (o CLPCPolicyAccessObject) SetCLPCTrialIDError(id uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setCLPCTrialID:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setCLPCTrialID:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setCLPCTrialID:error:"), id)
 	if err != nil {
 		return false, err
 	}
 	return rv, nil
 }
+func (o CLPCPolicyAccessObject) SetCameraModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setCameraMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setCameraMode:options:error:"}
+	}
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setCameraMode:options:error:"), mode, options)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
 func (o CLPCPolicyAccessObject) SetContextualPowerModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setContextualPowerMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setContextualPowerMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setContextualPowerMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
 	}
 	return rv, nil
 }
+func (o CLPCPolicyAccessObject) SetDeviceOrientationModeError(mode uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setDeviceOrientationMode:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setDeviceOrientationMode:error:"}
+	}
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setDeviceOrientationMode:error:"), mode)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
+func (o CLPCPolicyAccessObject) SetDeviceThermalModeError(mode uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setDeviceThermalMode:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setDeviceThermalMode:error:"}
+	}
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setDeviceThermalMode:error:"), mode)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
 func (o CLPCPolicyAccessObject) SetDockModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setDockMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setDockMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setDockMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
@@ -155,6 +247,9 @@ func (o CLPCPolicyAccessObject) SetDockModeOptionsError(mode bool, options uint6
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetGameModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setGameMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setGameMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setGameMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
@@ -162,6 +257,9 @@ func (o CLPCPolicyAccessObject) SetGameModeOptionsError(mode bool, options uint6
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetGameModeOnProcessTargetProcessOptionsError(process bool, process2 int32, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setGameModeOnProcess:targetProcess:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setGameModeOnProcess:targetProcess:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setGameModeOnProcess:targetProcess:options:error:"), process, process2, options)
 	if err != nil {
 		return false, err
@@ -169,6 +267,9 @@ func (o CLPCPolicyAccessObject) SetGameModeOnProcessTargetProcessOptionsError(pr
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetHotInPocketModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setHotInPocketMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setHotInPocketMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setHotInPocketMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
@@ -176,6 +277,9 @@ func (o CLPCPolicyAccessObject) SetHotInPocketModeOptionsError(mode bool, option
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetIntelligentBatteryLifeModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setIntelligentBatteryLifeMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setIntelligentBatteryLifeMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setIntelligentBatteryLifeMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
@@ -183,6 +287,9 @@ func (o CLPCPolicyAccessObject) SetIntelligentBatteryLifeModeOptionsError(mode b
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetLowPowerModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setLowPowerMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setLowPowerMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setLowPowerMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
@@ -190,6 +297,9 @@ func (o CLPCPolicyAccessObject) SetLowPowerModeOptionsError(mode bool, options u
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetPowerTargetToTargetWattsWithReasonCodeError(target uint64, watts float32, code int32) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setPowerTarget:toTargetWatts:withReasonCode:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setPowerTarget:toTargetWatts:withReasonCode:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setPowerTarget:toTargetWatts:withReasonCode:error:"), target, watts, code)
 	if err != nil {
 		return false, err
@@ -197,6 +307,9 @@ func (o CLPCPolicyAccessObject) SetPowerTargetToTargetWattsWithReasonCodeError(t
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetSustainableModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setSustainableMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setSustainableMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setSustainableMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
@@ -204,6 +317,9 @@ func (o CLPCPolicyAccessObject) SetSustainableModeOptionsError(mode bool, option
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetTaskingModeOptionsError(mode bool, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setTaskingMode:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setTaskingMode:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setTaskingMode:options:error:"), mode, options)
 	if err != nil {
 		return false, err
@@ -211,6 +327,9 @@ func (o CLPCPolicyAccessObject) SetTaskingModeOptionsError(mode bool, options ui
 	return rv, nil
 }
 func (o CLPCPolicyAccessObject) SetWorkloadPowerBudgetOptionsError(budget float32, options uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setWorkloadPowerBudget:options:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setWorkloadPowerBudget:options:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setWorkloadPowerBudget:options:error:"), budget, options)
 	if err != nil {
 		return false, err

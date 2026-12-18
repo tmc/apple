@@ -122,6 +122,10 @@ func NewGTShaderProfilerCounterGroupInfo() GTShaderProfilerCounterGroupInfo {
 
 func NewGTShaderProfilerCounterGroupInfoWithSpecParent(spec objectivec.IObject, parent objectivec.IObject) GTShaderProfilerCounterGroupInfo {
 	instance := getGTShaderProfilerCounterGroupInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpec:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerCounterGroupInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpec:parent:"), spec, parent)
 	return GTShaderProfilerCounterGroupInfoFromID(rv)
 }

@@ -127,8 +127,12 @@ func NewAVMediaPresentationSelector() AVMediaPresentationSelector {
 	return rv
 }
 
-// Deprecated: use NewAVMediaPresentationSelector instead.
-var NewMediaPresentationSelector = NewAVMediaPresentationSelector
+// Deprecated: Use [NewAVMediaPresentationSelector] instead.
+//
+//go:fix inline
+func NewMediaPresentationSelector() AVMediaPresentationSelector {
+	return NewAVMediaPresentationSelector()
+}
 
 // Returns the display name for the selector that best matches the specified
 // locale identifier.

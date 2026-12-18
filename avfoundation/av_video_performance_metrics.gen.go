@@ -122,8 +122,12 @@ func NewAVVideoPerformanceMetrics() AVVideoPerformanceMetrics {
 	return rv
 }
 
-// Deprecated: use NewAVVideoPerformanceMetrics instead.
-var NewVideoPerformanceMetrics = NewAVVideoPerformanceMetrics
+// Deprecated: Use [NewAVVideoPerformanceMetrics] instead.
+//
+//go:fix inline
+func NewVideoPerformanceMetrics() AVVideoPerformanceMetrics {
+	return NewAVVideoPerformanceMetrics()
+}
 
 // The total number of corrupted frames.
 //

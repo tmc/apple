@@ -145,7 +145,6 @@ func (r VNRecognizedPoints3DObservation) RecognizedPointForKeyError(pointKey VNR
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](r.ID, objc.Sel("recognizedPointForKey:error:"), objc.String(string(pointKey)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNRecognizedPoint3D{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNRecognizedPoint3DFromID(rv), nil
@@ -165,7 +164,6 @@ func (r VNRecognizedPoints3DObservation) RecognizedPointsForGroupKeyError(groupK
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](r.ID, objc.Sel("recognizedPointsForGroupKey:error:"), objc.String(string(groupKey)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	publicapi "github.com/tmc/apple/virtualization"
@@ -185,59 +186,79 @@ func (v VZMacOSRestoreImage) Configurations() (foundation.INSArray, error) {
 // _fetchAvailableImages is a synchronous wrapper around [VZMacOSRestoreImage._fetchAvailableImagesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (vc VZMacOSRestoreImageClass) _fetchAvailableImages(ctx context.Context) error {
-	done := make(chan error, 1)
-	vc._fetchAvailableImagesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	vc._fetchAvailableImagesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _fetchLatestSupportedWithOptions is a synchronous wrapper around [VZMacOSRestoreImage._fetchLatestSupportedWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (vc VZMacOSRestoreImageClass) _fetchLatestSupportedWithOptions(ctx context.Context, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	vc._fetchLatestSupportedWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	vc._fetchLatestSupportedWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _loadCatalogWithOptions is a synchronous wrapper around [VZMacOSRestoreImage._loadCatalogWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (vc VZMacOSRestoreImageClass) _loadCatalogWithOptions(ctx context.Context, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	vc._loadCatalogWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	vc._loadCatalogWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _loadFileURLDeviceClassParser is a synchronous wrapper around [VZMacOSRestoreImage._loadFileURLDeviceClassParserCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (vc VZMacOSRestoreImageClass) _loadFileURLDeviceClassParser(ctx context.Context, url foundation.NSURL, parser objectivec.IObject) error {
-	done := make(chan error, 1)
-	vc._loadFileURLDeviceClassParserCompletionHandler(url, parser, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	vc._loadFileURLDeviceClassParserCompletionHandler(url, parser, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

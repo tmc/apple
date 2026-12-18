@@ -179,8 +179,12 @@ func NewNSColorList() NSColorList {
 	return rv
 }
 
-// Deprecated: use NewNSColorList instead.
-var NewColorList = NewNSColorList
+// Deprecated: Use [NewNSColorList] instead.
+//
+//go:fix inline
+func NewColorList() NSColorList {
+	return NewNSColorList()
+}
 
 // Searches the available color lists array and returns the color list with
 // the specified name.
@@ -199,8 +203,12 @@ func NewNSColorListNamed(name NSColorListName) NSColorList {
 	return NSColorListFromID(rv)
 }
 
-// Deprecated: use NewNSColorListNamed instead.
-var NewColorListNamed = NewNSColorListNamed
+// Deprecated: Use [NewNSColorListNamed] instead.
+//
+//go:fix inline
+func NewColorListNamed(name NSColorListName) NSColorList {
+	return NewNSColorListNamed(name)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/init(coder:)
 func NewNSColorListWithCoder(coder foundation.INSCoder) NSColorList {
@@ -209,8 +217,12 @@ func NewNSColorListWithCoder(coder foundation.INSCoder) NSColorList {
 	return NSColorListFromID(rv)
 }
 
-// Deprecated: use NewNSColorListWithCoder instead.
-var NewColorListWithCoder = NewNSColorListWithCoder
+// Deprecated: Use [NewNSColorListWithCoder] instead.
+//
+//go:fix inline
+func NewColorListWithCoder(coder foundation.INSCoder) NSColorList {
+	return NewNSColorListWithCoder(coder)
+}
 
 // Initializes and returns a color list, registering it under the specified
 // name if it isn’t in use already.
@@ -228,17 +240,23 @@ var NewColorListWithCoder = NewNSColorListWithCoder
 // of `nil`, indicating that the color list doesn’t need to be initialized
 // from a file. Note that this method does not add the color list to
 // [NSColorListClass.AvailableColorLists] until the color list is saved into
-// the user’s path with [NSColorList.WriteToFile] with a value of `nil`.
+// the user’s path with [write(toFile:)] with a value of `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/init(name:)
+//
+// [write(toFile:)]: https://developer.apple.com/documentation/AppKit/NSColorList/write(toFile:)
 func NewNSColorListWithName(name NSColorListName) NSColorList {
 	instance := getNSColorListClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:"), objc.String(string(name)))
 	return NSColorListFromID(rv)
 }
 
-// Deprecated: use NewNSColorListWithName instead.
-var NewColorListWithName = NewNSColorListWithName
+// Deprecated: Use [NewNSColorListWithName] instead.
+//
+//go:fix inline
+func NewColorListWithName(name NSColorListName) NSColorList {
+	return NewNSColorListWithName(name)
+}
 
 // Initializes and returns a color list from the specified file, registering
 // it under the specified name if it isn’t in use already.
@@ -254,17 +272,23 @@ var NewColorListWithName = NewNSColorListWithName
 //
 // Note that this method does not add the color list to
 // [NSColorListClass.AvailableColorLists] until the color list is saved into
-// the user’s path with [NSColorList.WriteToFile] with a value of `nil`.
+// the user’s path with [write(toFile:)] with a value of `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/init(name:fromFile:)
+//
+// [write(toFile:)]: https://developer.apple.com/documentation/AppKit/NSColorList/write(toFile:)
 func NewNSColorListWithNameFromFile(name NSColorListName, path string) NSColorList {
 	instance := getNSColorListClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithName:fromFile:"), objc.String(string(name)), objc.String(path))
 	return NSColorListFromID(rv)
 }
 
-// Deprecated: use NewNSColorListWithNameFromFile instead.
-var NewColorListWithNameFromFile = NewNSColorListWithNameFromFile
+// Deprecated: Use [NewNSColorListWithNameFromFile] instead.
+//
+//go:fix inline
+func NewColorListWithNameFromFile(name NSColorListName, path string) NSColorList {
+	return NewNSColorListWithNameFromFile(name, path)
+}
 
 // Initializes and returns a color list, registering it under the specified
 // name if it isn’t in use already.
@@ -282,9 +306,11 @@ var NewColorListWithNameFromFile = NewNSColorListWithNameFromFile
 // of `nil`, indicating that the color list doesn’t need to be initialized
 // from a file. Note that this method does not add the color list to
 // [NSColorListClass.AvailableColorLists] until the color list is saved into
-// the user’s path with [NSColorList.WriteToFile] with a value of `nil`.
+// the user’s path with [write(toFile:)] with a value of `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/init(name:)
+//
+// [write(toFile:)]: https://developer.apple.com/documentation/AppKit/NSColorList/write(toFile:)
 func (c NSColorList) InitWithName(name NSColorListName) NSColorList {
 	rv := objc.Send[NSColorList](c.ID, objc.Sel("initWithName:"), objc.String(string(name)))
 	return rv
@@ -304,9 +330,11 @@ func (c NSColorList) InitWithName(name NSColorListName) NSColorList {
 //
 // Note that this method does not add the color list to
 // [NSColorListClass.AvailableColorLists] until the color list is saved into
-// the user’s path with [NSColorList.WriteToFile] with a value of `nil`.
+// the user’s path with [write(toFile:)] with a value of `nil`.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSColorList/init(name:fromFile:)
+//
+// [write(toFile:)]: https://developer.apple.com/documentation/AppKit/NSColorList/write(toFile:)
 func (c NSColorList) InitWithNameFromFile(name NSColorListName, path string) NSColorList {
 	rv := objc.Send[NSColorList](c.ID, objc.Sel("initWithName:fromFile:"), objc.String(string(name)), objc.String(path))
 	return rv
@@ -401,7 +429,6 @@ func (c NSColorList) WriteToURLError(url foundation.NSURL) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("writeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -146,7 +147,8 @@ func (v VMUNodeGroup) Count() int64 {
 	return rv
 }
 func (v VMUNodeGroup) EnumerateNodesWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("enumerateNodesWithBlock:"), _block0)
 }
 func (v VMUNodeGroup) Nodes() unsafe.Pointer {
@@ -166,14 +168,10 @@ func (v VMUNodeGroup) Name() string {
 // EnumerateNodesWithBlockSync is a synchronous wrapper around [VMUNodeGroup.EnumerateNodesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUNodeGroup) EnumerateNodesWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.EnumerateNodesWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

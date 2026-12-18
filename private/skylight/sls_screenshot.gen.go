@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -48,7 +49,6 @@ func (sc SLSScreenshotClass) Alloc() SLSScreenshot {
 
 // # Methods
 //
-//   - [SLSScreenshot.BridgingHandler]
 //   - [SLSScreenshot.Filter]
 //   - [SLSScreenshot.SetFilter]
 //   - [SLSScreenshot.Properties]
@@ -56,7 +56,6 @@ func (sc SLSScreenshotClass) Alloc() SLSScreenshot {
 //   - [SLSScreenshot.Queue]
 //   - [SLSScreenshot.SetQueue]
 //   - [SLSScreenshot.SetHandler]
-//   - [SLSScreenshot.ZeroWeakSelf]
 type SLSScreenshot struct {
 	objectivec.Object
 }
@@ -73,7 +72,6 @@ var _ ISLSScreenshot = SLSScreenshot{}
 //
 // # Methods
 //
-//   - [ISLSScreenshot.BridgingHandler]
 //   - [ISLSScreenshot.Filter]
 //   - [ISLSScreenshot.SetFilter]
 //   - [ISLSScreenshot.Properties]
@@ -81,13 +79,11 @@ var _ ISLSScreenshot = SLSScreenshot{}
 //   - [ISLSScreenshot.Queue]
 //   - [ISLSScreenshot.SetQueue]
 //   - [ISLSScreenshot.SetHandler]
-//   - [ISLSScreenshot.ZeroWeakSelf]
 type ISLSScreenshot interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	BridgingHandler() VoidHandler
 	Filter() ISLContentFilter
 	SetFilter(value ISLContentFilter)
 	Properties() foundation.INSDictionary
@@ -95,7 +91,6 @@ type ISLSScreenshot interface {
 	Queue() objectivec.Object
 	SetQueue(value objectivec.Object)
 	SetHandler(handler VoidHandler)
-	ZeroWeakSelf() VoidHandler
 }
 
 // Init initializes the instance.
@@ -118,7 +113,8 @@ func NewSLSScreenshot() SLSScreenshot {
 }
 
 func (s SLSScreenshot) SetHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHandler:"), _block0)
 }
 
@@ -127,11 +123,11 @@ func (_SLSScreenshotClass SLSScreenshotClass) ConvertContentStreamPropertiesToSc
 	return objectivec.Object{ID: rv}
 }
 func (_SLSScreenshotClass SLSScreenshotClass) CreateScreenshotPropertiesQueueHandlerError(screenshot objectivec.IObject, properties objectivec.IObject, queue objectivec.IObject, handler func()) (bool, error) {
-	_block3, _ := NewVoidBlock(handler)
+	_block3, _cleanup3 := NewVoidBlock(handler)
+	defer _cleanup3()
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_SLSScreenshotClass.class), objc.Sel("createScreenshot:properties:queue:handler:error:"), screenshot, properties, queue, _block3, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -145,11 +141,6 @@ func (_SLSScreenshotClass SLSScreenshotClass) ReplaceColorSpaceInDictionaryWithP
 	return rv
 }
 
-func (s SLSScreenshot) BridgingHandler() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("bridgingHandler"))
-	_ = rv
-	return nil
-}
 func (s SLSScreenshot) Filter() ISLContentFilter {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("filter"))
 	return SLContentFilterFromID(objc.ID(rv))
@@ -171,23 +162,14 @@ func (s SLSScreenshot) Queue() objectivec.Object {
 func (s SLSScreenshot) SetQueue(value objectivec.Object) {
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setQueue:"), value)
 }
-func (s SLSScreenshot) ZeroWeakSelf() VoidHandler {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("zeroWeakSelf"))
-	_ = rv
-	return nil
-}
 
 // SetHandlerSync is a synchronous wrapper around [SLSScreenshot.SetHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SLSScreenshot) SetHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

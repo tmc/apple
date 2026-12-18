@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -151,7 +152,8 @@ func (d DTSysmonTapConfig) SetPids(pids objectivec.IObject) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setPids:"), pids)
 }
 func (d DTSysmonTapConfig) SetSessionHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSessionHandler:"), _block0)
 }
 
@@ -194,14 +196,10 @@ func (d DTSysmonTapConfig) SetSystemAttributes(value foundation.INSArray) {
 // SetSessionHandlerSync is a synchronous wrapper around [DTSysmonTapConfig.SetSessionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTSysmonTapConfig) SetSessionHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetSessionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

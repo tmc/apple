@@ -48,7 +48,8 @@ func WKWebExtensionTabObjectFromID(id objc.ID) WKWebExtensionTabObject {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/activate(for:completionHandler:)
 func (o WKWebExtensionTabObject) ActivateForWebExtensionContextCompletionHandler(context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("activateForWebExtensionContext:completionHandler:"), context, _block1)
 }
 
@@ -65,7 +66,8 @@ func (o WKWebExtensionTabObject) ActivateForWebExtensionContextCompletionHandler
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/close(for:completionHandler:)
 func (o WKWebExtensionTabObject) CloseForWebExtensionContextCompletionHandler(context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("closeForWebExtensionContext:completionHandler:"), context, _block1)
 }
 
@@ -83,7 +85,8 @@ func (o WKWebExtensionTabObject) CloseForWebExtensionContextCompletionHandler(co
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/detectWebpageLocale(for:completionHandler:)
 func (o WKWebExtensionTabObject) DetectWebpageLocaleForWebExtensionContextCompletionHandler(context IWKWebExtensionContext, completionHandler LocaleErrorHandler) {
-	_block1, _ := NewLocaleErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewLocaleErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("detectWebpageLocaleForWebExtensionContext:completionHandler:"), context, _block1)
 }
 
@@ -106,7 +109,8 @@ func (o WKWebExtensionTabObject) DetectWebpageLocaleForWebExtensionContextComple
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/duplicate(using:for:completionHandler:)
 func (o WKWebExtensionTabObject) DuplicateUsingConfigurationForWebExtensionContextCompletionHandler(configuration IWKWebExtensionTabConfiguration, context IWKWebExtensionContext, completionHandler WKWebExtensionTabErrorHandler) {
-	_block2, _ := NewWKWebExtensionTabErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewWKWebExtensionTabErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("duplicateUsingConfiguration:forWebExtensionContext:completionHandler:"), configuration, context, _block2)
 }
 
@@ -124,7 +128,8 @@ func (o WKWebExtensionTabObject) DuplicateUsingConfigurationForWebExtensionConte
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/goBack(for:completionHandler:)
 func (o WKWebExtensionTabObject) GoBackForWebExtensionContextCompletionHandler(context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("goBackForWebExtensionContext:completionHandler:"), context, _block1)
 }
 
@@ -142,7 +147,8 @@ func (o WKWebExtensionTabObject) GoBackForWebExtensionContextCompletionHandler(c
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/goForward(for:completionHandler:)
 func (o WKWebExtensionTabObject) GoForwardForWebExtensionContextCompletionHandler(context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("goForwardForWebExtensionContext:completionHandler:"), context, _block1)
 }
 
@@ -278,7 +284,8 @@ func (o WKWebExtensionTabObject) IsSelectedForWebExtensionContext(context IWKWeb
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/loadURL(_:for:completionHandler:)
 func (o WKWebExtensionTabObject) LoadURLForWebExtensionContextCompletionHandler(url foundation.NSURL, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("loadURL:forWebExtensionContext:completionHandler:"), url, context, _block2)
 }
 
@@ -330,7 +337,8 @@ func (o WKWebExtensionTabObject) PendingURLForWebExtensionContext(context IWKWeb
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/reload(fromOrigin:for:completionHandler:)
 func (o WKWebExtensionTabObject) ReloadFromOriginForWebExtensionContextCompletionHandler(fromOrigin bool, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("reloadFromOrigin:forWebExtensionContext:completionHandler:"), fromOrigin, context, _block2)
 }
 
@@ -349,7 +357,8 @@ func (o WKWebExtensionTabObject) ReloadFromOriginForWebExtensionContextCompletio
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/setMuted(_:for:completionHandler:)
 func (o WKWebExtensionTabObject) SetMutedForWebExtensionContextCompletionHandler(muted bool, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setMuted:forWebExtensionContext:completionHandler:"), muted, context, _block2)
 }
 
@@ -369,7 +378,8 @@ func (o WKWebExtensionTabObject) SetMutedForWebExtensionContextCompletionHandler
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/setParentTab(_:for:completionHandler:)
 func (o WKWebExtensionTabObject) SetParentTabForWebExtensionContextCompletionHandler(parentTab WKWebExtensionTab, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setParentTab:forWebExtensionContext:completionHandler:"), parentTab, context, _block2)
 }
 
@@ -392,7 +402,8 @@ func (o WKWebExtensionTabObject) SetParentTabForWebExtensionContextCompletionHan
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/setPinned(_:for:completionHandler:)
 func (o WKWebExtensionTabObject) SetPinnedForWebExtensionContextCompletionHandler(pinned bool, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setPinned:forWebExtensionContext:completionHandler:"), pinned, context, _block2)
 }
 
@@ -411,7 +422,8 @@ func (o WKWebExtensionTabObject) SetPinnedForWebExtensionContextCompletionHandle
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/setReaderModeActive(_:for:completionHandler:)
 func (o WKWebExtensionTabObject) SetReaderModeActiveForWebExtensionContextCompletionHandler(active bool, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setReaderModeActive:forWebExtensionContext:completionHandler:"), active, context, _block2)
 }
 
@@ -434,7 +446,8 @@ func (o WKWebExtensionTabObject) SetReaderModeActiveForWebExtensionContextComple
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/setSelected(_:for:completionHandler:)
 func (o WKWebExtensionTabObject) SetSelectedForWebExtensionContextCompletionHandler(selected bool, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setSelected:forWebExtensionContext:completionHandler:"), selected, context, _block2)
 }
 
@@ -453,7 +466,8 @@ func (o WKWebExtensionTabObject) SetSelectedForWebExtensionContextCompletionHand
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/setZoomFactor(_:for:completionHandler:)
 func (o WKWebExtensionTabObject) SetZoomFactorForWebExtensionContextCompletionHandler(zoomFactor float64, context IWKWebExtensionContext, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("setZoomFactor:forWebExtensionContext:completionHandler:"), zoomFactor, context, _block2)
 }
 
@@ -521,7 +535,8 @@ func (o WKWebExtensionTabObject) SizeForWebExtensionContext(context IWKWebExtens
 //
 // See: https://developer.apple.com/documentation/WebKit/WKWebExtensionTab/takeSnapshot(using:for:completionHandler:)
 func (o WKWebExtensionTabObject) TakeSnapshotUsingConfigurationForWebExtensionContextCompletionHandler(configuration IWKSnapshotConfiguration, context IWKWebExtensionContext, completionHandler ImageErrorHandler) {
-	_block2, _ := NewImageErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewImageErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("takeSnapshotUsingConfiguration:forWebExtensionContext:completionHandler:"), configuration, context, _block2)
 }
 

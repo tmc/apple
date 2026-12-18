@@ -94,42 +94,70 @@ func NewDvtVMUFakeSampler() DvtVMUFakeSampler {
 
 func NewDvtVMUFakeSamplerWithPID(pid int32) DvtVMUFakeSampler {
 	instance := getDvtVMUFakeSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFakeSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:"), pid)
 	return DvtVMUFakeSamplerFromID(rv)
 }
 
 func NewDvtVMUFakeSamplerWithPIDOptions(pid int32, options uint64) DvtVMUFakeSampler {
 	instance := getDvtVMUFakeSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFakeSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:options:"), pid, options)
 	return DvtVMUFakeSamplerFromID(rv)
 }
 
 func NewDvtVMUFakeSamplerWithPIDOrTaskOptions(pid int32, task uint32, options uint64) DvtVMUFakeSampler {
 	instance := getDvtVMUFakeSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:orTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFakeSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:orTask:options:"), pid, task, options)
 	return DvtVMUFakeSamplerFromID(rv)
 }
 
 func NewDvtVMUFakeSamplerWithPIDTaskProcessNameIs64BitOptions(pid int32, task uint32, name objectivec.IObject, bit bool, options uint64) DvtVMUFakeSampler {
 	instance := getDvtVMUFakeSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFakeSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:"), pid, task, name, bit, options)
 	return DvtVMUFakeSamplerFromID(rv)
 }
 
 func NewDvtVMUFakeSamplerWithProcessObjectGraph(graph objectivec.IObject) DvtVMUFakeSampler {
 	instance := getDvtVMUFakeSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcessObjectGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFakeSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcessObjectGraph:"), graph)
 	return DvtVMUFakeSamplerFromID(rv)
 }
 
 func NewDvtVMUFakeSamplerWithTask(task uint32) DvtVMUFakeSampler {
 	instance := getDvtVMUFakeSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFakeSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return DvtVMUFakeSamplerFromID(rv)
 }
 
 func NewDvtVMUFakeSamplerWithTaskOptions(task uint32, options uint64) DvtVMUFakeSampler {
 	instance := getDvtVMUFakeSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUFakeSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:options:"), task, options)
 	return DvtVMUFakeSamplerFromID(rv)
 }

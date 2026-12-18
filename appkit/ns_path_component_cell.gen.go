@@ -107,8 +107,12 @@ func NewNSPathComponentCell() NSPathComponentCell {
 	return rv
 }
 
-// Deprecated: use NewNSPathComponentCell instead.
-var NewPathComponentCell = NewNSPathComponentCell
+// Deprecated: Use [NewNSPathComponentCell] instead.
+//
+//go:fix inline
+func NewPathComponentCell() NSPathComponentCell {
+	return NewNSPathComponentCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -132,8 +136,12 @@ func NewNSPathComponentCellImageCell(image INSImage) NSPathComponentCell {
 	return NSPathComponentCellFromID(rv)
 }
 
-// Deprecated: use NewNSPathComponentCellImageCell instead.
-var NewPathComponentCellImageCell = NewNSPathComponentCellImageCell
+// Deprecated: Use [NewNSPathComponentCellImageCell] instead.
+//
+//go:fix inline
+func NewPathComponentCellImageCell(image INSImage) NSPathComponentCell {
+	return NewNSPathComponentCellImageCell(image)
+}
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -150,8 +158,12 @@ func NewNSPathComponentCellTextCell(string_ string) NSPathComponentCell {
 	return NSPathComponentCellFromID(rv)
 }
 
-// Deprecated: use NewNSPathComponentCellTextCell instead.
-var NewPathComponentCellTextCell = NewNSPathComponentCellTextCell
+// Deprecated: Use [NewNSPathComponentCellTextCell] instead.
+//
+//go:fix inline
+func NewPathComponentCellTextCell(string_ string) NSPathComponentCell {
+	return NewNSPathComponentCellTextCell(string_)
+}
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -168,8 +180,12 @@ func NewNSPathComponentCellWithCoder(coder foundation.INSCoder) NSPathComponentC
 	return NSPathComponentCellFromID(rv)
 }
 
-// Deprecated: use NewNSPathComponentCellWithCoder instead.
-var NewPathComponentCellWithCoder = NewNSPathComponentCellWithCoder
+// Deprecated: Use [NewNSPathComponentCellWithCoder] instead.
+//
+//go:fix inline
+func NewPathComponentCellWithCoder(coder foundation.INSCoder) NSPathComponentCell {
+	return NewNSPathComponentCellWithCoder(coder)
+}
 
 // The portion of the path from the root through the component represented by
 // the receiver.

@@ -138,10 +138,10 @@ func (e KIOAsyncReservedIndexConstants) String() string {
 	}
 }
 
-type KIOCFSerializeTo uint
+type KIOCFSerializeTo uint32
 
 const (
-	KIOCFSerializeToBinary KIOCFSerializeTo = 0
+	KIOCFSerializeToBinary KIOCFSerializeTo = 1
 )
 
 func (e KIOCFSerializeTo) String() string {

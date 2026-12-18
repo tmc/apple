@@ -110,8 +110,12 @@ func NewAVFragmentedAsset() AVFragmentedAsset {
 	return rv
 }
 
-// Deprecated: use NewAVFragmentedAsset instead.
-var NewFragmentedAsset = NewAVFragmentedAsset
+// Deprecated: Use [NewAVFragmentedAsset] instead.
+//
+//go:fix inline
+func NewFragmentedAsset() AVFragmentedAsset {
+	return NewAVFragmentedAsset()
+}
 
 // Creates an asset that models the media at the specified URL.
 //
@@ -123,8 +127,12 @@ func NewAVFragmentedAssetWithURL(URL foundation.NSURL) AVFragmentedAsset {
 	return AVFragmentedAssetFromID(rv)
 }
 
-// Deprecated: use NewAVFragmentedAssetWithURL instead.
-var NewFragmentedAssetWithURL = NewAVFragmentedAssetWithURL
+// Deprecated: Use [NewAVFragmentedAssetWithURL] instead.
+//
+//go:fix inline
+func NewFragmentedAssetWithURL(URL foundation.NSURL) AVFragmentedAsset {
+	return NewAVFragmentedAssetWithURL(URL)
+}
 
 // Creates an asset that models the media resource at the specified URL.
 //
@@ -148,8 +156,12 @@ func NewAVFragmentedAssetWithURLOptions(URL foundation.NSURL, options foundation
 	return AVFragmentedAssetFromID(rv)
 }
 
-// Deprecated: use NewAVFragmentedAssetWithURLOptions instead.
-var NewFragmentedAssetWithURLOptions = NewAVFragmentedAssetWithURLOptions
+// Deprecated: Use [NewAVFragmentedAssetWithURLOptions] instead.
+//
+//go:fix inline
+func NewFragmentedAssetWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedAsset {
+	return NewAVFragmentedAssetWithURLOptions(URL, options)
+}
 
 // A Boolean value that indicates whether an asset that supports fragment
 // minding is currently associated with a fragment minder.

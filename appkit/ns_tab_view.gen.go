@@ -339,8 +339,12 @@ func NewNSTabView() NSTabView {
 	return rv
 }
 
-// Deprecated: use NewNSTabView instead.
-var NewTabView = NewNSTabView
+// Deprecated: Use [NewNSTabView] instead.
+//
+//go:fix inline
+func NewTabView() NSTabView {
+	return NewNSTabView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -357,8 +361,12 @@ func NewNSTabViewWithCoder(coder foundation.INSCoder) NSTabView {
 	return NSTabViewFromID(rv)
 }
 
-// Deprecated: use NewNSTabViewWithCoder instead.
-var NewTabViewWithCoder = NewNSTabViewWithCoder
+// Deprecated: Use [NewNSTabViewWithCoder] instead.
+//
+//go:fix inline
+func NewTabViewWithCoder(coder foundation.INSCoder) NSTabView {
+	return NewNSTabViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -382,8 +390,12 @@ func NewNSTabViewWithFrame(frameRect corefoundation.CGRect) NSTabView {
 	return NSTabViewFromID(rv)
 }
 
-// Deprecated: use NewNSTabViewWithFrame instead.
-var NewTabViewWithFrame = NewNSTabViewWithFrame
+// Deprecated: Use [NewNSTabViewWithFrame] instead.
+//
+//go:fix inline
+func NewTabViewWithFrame(frameRect corefoundation.CGRect) NSTabView {
+	return NewNSTabViewWithFrame(frameRect)
+}
 
 // Adds the specified tab item.
 //

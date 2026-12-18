@@ -113,8 +113,12 @@ func NewAVCoordinatedPlaybackParticipant() AVCoordinatedPlaybackParticipant {
 	return rv
 }
 
-// Deprecated: use NewAVCoordinatedPlaybackParticipant instead.
-var NewCoordinatedPlaybackParticipant = NewAVCoordinatedPlaybackParticipant
+// Deprecated: Use [NewAVCoordinatedPlaybackParticipant] instead.
+//
+//go:fix inline
+func NewCoordinatedPlaybackParticipant() AVCoordinatedPlaybackParticipant {
+	return NewAVCoordinatedPlaybackParticipant()
+}
 
 // A unique identifier for the participant.
 //

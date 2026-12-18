@@ -139,7 +139,6 @@ func NewPLThreadStatsWithTimeFilterWithPercentFilterWithProcessThreadMappingWith
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTimeFilter:withPercentFilter:withProcessThreadMapping:withError:"), filter, filter2, mapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return PLThreadStats{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -172,7 +171,6 @@ func (p PLThreadStats) InitWithTimeFilterWithPercentFilterWithProcessThreadMappi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("initWithTimeFilter:withPercentFilter:withProcessThreadMapping:withError:"), filter, filter2, mapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return PLThreadStats{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return PLThreadStatsFromID(rv), nil

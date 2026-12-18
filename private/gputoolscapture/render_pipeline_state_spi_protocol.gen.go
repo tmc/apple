@@ -206,38 +206,8 @@ type MTLRenderPipelineStateSPI interface {
 	// SetEmulationVertexShaderIntermediateBufferSlot protocol.
 	SetEmulationVertexShaderIntermediateBufferSlot(slot uint64)
 
-	// SetFragmentGlobalConstantsBase protocol.
-	SetFragmentGlobalConstantsBase(base uint64)
-
-	// SetFragmentGlobalConstantsSize protocol.
-	SetFragmentGlobalConstantsSize(size uint64)
-
-	// SetMeshGlobalConstantsBase protocol.
-	SetMeshGlobalConstantsBase(base uint64)
-
-	// SetMeshGlobalConstantsSize protocol.
-	SetMeshGlobalConstantsSize(size uint64)
-
-	// SetObjectGlobalConstantsBase protocol.
-	SetObjectGlobalConstantsBase(base uint64)
-
-	// SetObjectGlobalConstantsSize protocol.
-	SetObjectGlobalConstantsSize(size uint64)
-
-	// SetTileGlobalConstantsBase protocol.
-	SetTileGlobalConstantsBase(base uint64)
-
-	// SetTileGlobalConstantsSize protocol.
-	SetTileGlobalConstantsSize(size uint64)
-
 	// SetUsesMeshShaderEmulation protocol.
 	SetUsesMeshShaderEmulation(emulation bool)
-
-	// SetVertexGlobalConstantsBase protocol.
-	SetVertexGlobalConstantsBase(base uint64)
-
-	// SetVertexGlobalConstantsSize protocol.
-	SetVertexGlobalConstantsSize(size uint64)
 
 	// ShaderValidationState protocol.
 	ShaderValidationState() int64
@@ -442,6 +412,9 @@ func (o MTLRenderPipelineStateSPIObject) NewObjectIntersectionFunctionTableWithD
 	return objectivec.Object{ID: rv}
 }
 func (o MTLRenderPipelineStateSPIObject) NewRenderPipelineStateWithAdditionalBinaryFunctionsFragmentAdditionalBinaryFunctionsError(functions objectivec.IObject, functions2 objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithAdditionalBinaryFunctions:fragmentAdditionalBinaryFunctions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithAdditionalBinaryFunctions:fragmentAdditionalBinaryFunctions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithAdditionalBinaryFunctions:fragmentAdditionalBinaryFunctions:error:"), functions, functions2)
 	if err != nil {
 		return nil, err
@@ -453,6 +426,9 @@ func (o MTLRenderPipelineStateSPIObject) NewTileIntersectionFunctionTableWithDes
 	return objectivec.Object{ID: rv}
 }
 func (o MTLRenderPipelineStateSPIObject) NewTileRenderPipelineStateWithAdditionalBinaryFunctionsError(functions objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newTileRenderPipelineStateWithAdditionalBinaryFunctions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newTileRenderPipelineStateWithAdditionalBinaryFunctions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newTileRenderPipelineStateWithAdditionalBinaryFunctions:error:"), functions)
 	if err != nil {
 		return nil, err
@@ -549,38 +525,8 @@ func (o MTLRenderPipelineStateSPIObject) SetEmulationPrimitiveTopology(topology 
 func (o MTLRenderPipelineStateSPIObject) SetEmulationVertexShaderIntermediateBufferSlot(slot uint64) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setEmulationVertexShaderIntermediateBufferSlot:"), slot)
 }
-func (o MTLRenderPipelineStateSPIObject) SetFragmentGlobalConstantsBase(base uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setFragmentGlobalConstantsBase:"), base)
-}
-func (o MTLRenderPipelineStateSPIObject) SetFragmentGlobalConstantsSize(size uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setFragmentGlobalConstantsSize:"), size)
-}
-func (o MTLRenderPipelineStateSPIObject) SetMeshGlobalConstantsBase(base uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshGlobalConstantsBase:"), base)
-}
-func (o MTLRenderPipelineStateSPIObject) SetMeshGlobalConstantsSize(size uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setMeshGlobalConstantsSize:"), size)
-}
-func (o MTLRenderPipelineStateSPIObject) SetObjectGlobalConstantsBase(base uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectGlobalConstantsBase:"), base)
-}
-func (o MTLRenderPipelineStateSPIObject) SetObjectGlobalConstantsSize(size uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setObjectGlobalConstantsSize:"), size)
-}
-func (o MTLRenderPipelineStateSPIObject) SetTileGlobalConstantsBase(base uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setTileGlobalConstantsBase:"), base)
-}
-func (o MTLRenderPipelineStateSPIObject) SetTileGlobalConstantsSize(size uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setTileGlobalConstantsSize:"), size)
-}
 func (o MTLRenderPipelineStateSPIObject) SetUsesMeshShaderEmulation(emulation bool) {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setUsesMeshShaderEmulation:"), emulation)
-}
-func (o MTLRenderPipelineStateSPIObject) SetVertexGlobalConstantsBase(base uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVertexGlobalConstantsBase:"), base)
-}
-func (o MTLRenderPipelineStateSPIObject) SetVertexGlobalConstantsSize(size uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setVertexGlobalConstantsSize:"), size)
 }
 func (o MTLRenderPipelineStateSPIObject) ShaderValidationState() int64 {
 	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("shaderValidationState"))

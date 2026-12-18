@@ -111,8 +111,12 @@ func NewNSInflectionRule() NSInflectionRule {
 	return rv
 }
 
-// Deprecated: use NewNSInflectionRule instead.
-var NewInflectionRule = NewNSInflectionRule
+// Deprecated: Use [NewNSInflectionRule] instead.
+//
+//go:fix inline
+func NewInflectionRule() NSInflectionRule {
+	return NewNSInflectionRule()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSCoding/init(coder:)
 func (i NSInflectionRule) InitWithCoder(coder INSCoder) NSInflectionRule {

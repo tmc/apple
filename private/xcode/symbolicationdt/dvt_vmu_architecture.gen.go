@@ -125,12 +125,20 @@ func NewDvtVMUArchitecture() DvtVMUArchitecture {
 
 func NewDvtVMUArchitectureWithCoder(coder objectivec.IObject) DvtVMUArchitecture {
 	instance := getDvtVMUArchitectureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUArchitecture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUArchitectureFromID(rv)
 }
 
 func NewDvtVMUArchitectureWithCpuTypeCpuSubtype(type_ int32, subtype int32) DvtVMUArchitecture {
 	instance := getDvtVMUArchitectureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCpuType:cpuSubtype:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUArchitecture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCpuType:cpuSubtype:"), type_, subtype)
 	return DvtVMUArchitectureFromID(rv)
 }

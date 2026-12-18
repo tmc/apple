@@ -113,8 +113,12 @@ func NewNSUnitAngleWithCoder(coder INSCoder) UnitAngle {
 	return UnitAngleFromID(rv)
 }
 
-// Deprecated: use NewNSUnitAngleWithCoder instead.
-var NewUnitAngleWithCoder = NewNSUnitAngleWithCoder
+// Deprecated: Use [NewNSUnitAngleWithCoder] instead.
+//
+//go:fix inline
+func NewUnitAngleWithCoder(coder INSCoder) UnitAngle {
+	return NewNSUnitAngleWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -131,8 +135,12 @@ func NewNSUnitAngleWithSymbol(symbol string) UnitAngle {
 	return UnitAngleFromID(rv)
 }
 
-// Deprecated: use NewNSUnitAngleWithSymbol instead.
-var NewUnitAngleWithSymbol = NewNSUnitAngleWithSymbol
+// Deprecated: Use [NewNSUnitAngleWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitAngleWithSymbol(symbol string) UnitAngle {
+	return NewNSUnitAngleWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -157,8 +165,12 @@ func NewNSUnitAngleWithSymbolConverter(symbol string, converter INSUnitConverter
 	return UnitAngleFromID(rv)
 }
 
-// Deprecated: use NewNSUnitAngleWithSymbolConverter instead.
-var NewUnitAngleWithSymbolConverter = NewNSUnitAngleWithSymbolConverter
+// Deprecated: Use [NewNSUnitAngleWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitAngleWithSymbolConverter(symbol string, converter INSUnitConverter) UnitAngle {
+	return NewNSUnitAngleWithSymbolConverter(symbol, converter)
+}
 
 // The degrees unit of angle.
 //

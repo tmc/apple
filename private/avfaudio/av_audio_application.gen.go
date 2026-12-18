@@ -10,6 +10,7 @@ import (
 
 	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -144,7 +145,6 @@ func (a AVAudioApplication) PrivateSetInputMuteStateChangeHandlerError(handler f
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMuteStateChangeHandler:error:"), _block0, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -159,7 +159,6 @@ func (a AVAudioApplication) PrivateSetInputMutedContextError(muted bool, context
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -174,7 +173,6 @@ func (a AVAudioApplication) PrivateSetInputMutedPrimaryOrDelegateContextError(de
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMutedPrimaryOrDelegate:context:error:"), delegate, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -189,7 +187,6 @@ func (a AVAudioApplication) PrivateSetInputMutedProxyError(proxy bool) (bool, er
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("privateSetInputMutedProxy:error:"), proxy, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -229,7 +226,6 @@ func (a AVAudioApplication) SetInputMutedContextError(muted bool, context object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("setInputMuted:context:error:"), muted, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -262,7 +258,6 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) AllowAppToInitiatePlayba
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("allowAppToInitiatePlaybackTemporarily:error:"), temporarily, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -290,13 +285,18 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) GetEnhanceDialogueLevelE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("getEnhanceDialogueLevel:error:"), unsafe.Pointer(&level), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
 		return 0, errors.New("getEnhanceDialogueLevel:error: returned NO with nil NSError")
 	}
 	return level, nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+func (_AVAudioApplicationClass AVAudioApplicationClass) HomeAccessorySupportsEnhanceDialogue() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("homeAccessorySupportsEnhanceDialogue"))
+	return rv
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -316,7 +316,6 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialogueLevelE
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialogueLevel:error:"), level, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -331,7 +330,6 @@ func (_AVAudioApplicationClass AVAudioApplicationClass) SetEnhanceDialoguePrefer
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_AVAudioApplicationClass.class), objc.Sel("setEnhanceDialoguePreference:error:"), preference, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -364,14 +362,19 @@ func (a AVAudioApplication) ClientID() uint32 {
 // RequestRecordPermission is a synchronous wrapper around [AVAudioApplication.RequestRecordPermissionWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioApplication) RequestRecordPermission(ctx context.Context) error {
-	done := make(chan error, 1)
-	a.RequestRecordPermissionWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	a.RequestRecordPermissionWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

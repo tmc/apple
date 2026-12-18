@@ -116,7 +116,6 @@ func NewMKDIDeviceWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject,
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBSDName:numBlocks:blockSize:error:"), bSDName, blocks, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MKDIDevice{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -129,7 +128,6 @@ func (m MKDIDevice) PartitionDiskWithGPTTypeIDError(id uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("partitionDiskWithGPTTypeID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -142,7 +140,6 @@ func (m MKDIDevice) ResizeDataPartitionWithPartitionUUIDPartitionNumBlocksError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("resizeDataPartitionWithPartitionUUID:partitionNumBlocks:error:"), uuid, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -155,7 +152,6 @@ func (m MKDIDevice) UpdatePartitionMapWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](m.ID, objc.Sel("updatePartitionMapWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -168,7 +164,6 @@ func (m MKDIDevice) InitWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](m.ID, objc.Sel("initWithBSDName:numBlocks:blockSize:error:"), bSDName, blocks, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return MKDIDevice{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return MKDIDeviceFromID(rv), nil

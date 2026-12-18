@@ -108,8 +108,12 @@ func NewMTLVertexBufferLayoutDescriptorArray() MTLVertexBufferLayoutDescriptorAr
 	return rv
 }
 
-// Deprecated: use NewMTLVertexBufferLayoutDescriptorArray instead.
-var NewVertexBufferLayoutDescriptorArray = NewMTLVertexBufferLayoutDescriptorArray
+// Deprecated: Use [NewMTLVertexBufferLayoutDescriptorArray] instead.
+//
+//go:fix inline
+func NewVertexBufferLayoutDescriptorArray() MTLVertexBufferLayoutDescriptorArray {
+	return NewMTLVertexBufferLayoutDescriptorArray()
+}
 
 // Returns the state of the specified vertex buffer layout.
 //

@@ -147,8 +147,12 @@ func NewNSPDFInfo() NSPDFInfo {
 	return rv
 }
 
-// Deprecated: use NewNSPDFInfo instead.
-var NewPDFInfo = NewNSPDFInfo
+// Deprecated: Use [NewNSPDFInfo] instead.
+//
+//go:fix inline
+func NewPDFInfo() NSPDFInfo {
+	return NewNSPDFInfo()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/init(coder:)
 func NewNSPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
@@ -157,8 +161,12 @@ func NewNSPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
 	return NSPDFInfoFromID(rv)
 }
 
-// Deprecated: use NewNSPDFInfoWithCoder instead.
-var NewPDFInfoWithCoder = NewNSPDFInfoWithCoder
+// Deprecated: Use [NewNSPDFInfoWithCoder] instead.
+//
+//go:fix inline
+func NewPDFInfoWithCoder(coder foundation.INSCoder) NSPDFInfo {
+	return NewNSPDFInfoWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPDFInfo/init(coder:)
 func (p NSPDFInfo) InitWithCoder(coder foundation.INSCoder) NSPDFInfo {

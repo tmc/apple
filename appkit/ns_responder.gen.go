@@ -595,8 +595,12 @@ func NewNSResponder() NSResponder {
 	return rv
 }
 
-// Deprecated: use NewNSResponder instead.
-var NewResponder = NewNSResponder
+// Deprecated: Use [NewNSResponder] instead.
+//
+//go:fix inline
+func NewResponder() NSResponder {
+	return NewNSResponder()
+}
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -609,8 +613,12 @@ func NewNSResponderWithCoder(coder foundation.INSCoder) NSResponder {
 	return NSResponderFromID(rv)
 }
 
-// Deprecated: use NewNSResponderWithCoder instead.
-var NewResponderWithCoder = NewNSResponderWithCoder
+// Deprecated: Use [NewNSResponderWithCoder] instead.
+//
+//go:fix inline
+func NewResponderWithCoder(coder foundation.INSCoder) NSResponder {
+	return NewNSResponderWithCoder(coder)
+}
 
 // Notifies the receiver that it’s about to become first responder in its
 // [NSWindow].

@@ -94,12 +94,20 @@ func NewGTMioInstructionALUSubPipeCountCounter() GTMioInstructionALUSubPipeCount
 
 func NewGTMioInstructionALUSubPipeCountCounterWithContainerIndexScopeScopeIndex(container unsafe.Pointer, index uint64, scope uint16, index2 uint64) GTMioInstructionALUSubPipeCountCounter {
 	instance := getGTMioInstructionALUSubPipeCountCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContainer:index:scope:scopeIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioInstructionALUSubPipeCountCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:index:scope:scopeIndex:"), container, index, scope, index2)
 	return GTMioInstructionALUSubPipeCountCounterFromID(rv)
 }
 
 func NewGTMioInstructionALUSubPipeCountCounterWithContainerInstructionCategoryScopeScopeIndex(container unsafe.Pointer, category uint16, scope uint16, index uint64) GTMioInstructionALUSubPipeCountCounter {
 	instance := getGTMioInstructionALUSubPipeCountCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContainer:instructionCategory:scope:scopeIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioInstructionALUSubPipeCountCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContainer:instructionCategory:scope:scopeIndex:"), container, category, scope, index)
 	return GTMioInstructionALUSubPipeCountCounterFromID(rv)
 }

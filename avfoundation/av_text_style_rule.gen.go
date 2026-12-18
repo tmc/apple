@@ -128,8 +128,12 @@ func NewAVTextStyleRule() AVTextStyleRule {
 	return rv
 }
 
-// Deprecated: use NewAVTextStyleRule instead.
-var NewTextStyleRule = NewAVTextStyleRule
+// Deprecated: Use [NewAVTextStyleRule] instead.
+//
+//go:fix inline
+func NewTextStyleRule() AVTextStyleRule {
+	return NewAVTextStyleRule()
+}
 
 // Creates a text style rule object with the specified style attributes.
 //
@@ -153,8 +157,12 @@ func NewAVTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes foundation.
 	return AVTextStyleRuleFromID(rv)
 }
 
-// Deprecated: use NewAVTextStyleRuleWithTextMarkupAttributes instead.
-var NewTextStyleRuleWithTextMarkupAttributes = NewAVTextStyleRuleWithTextMarkupAttributes
+// Deprecated: Use [NewAVTextStyleRuleWithTextMarkupAttributes] instead.
+//
+//go:fix inline
+func NewTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes foundation.INSDictionary) AVTextStyleRule {
+	return NewAVTextStyleRuleWithTextMarkupAttributes(textMarkupAttributes)
+}
 
 // Creates a text style rule object with the specified style attributes and
 // text range information.
@@ -181,8 +189,12 @@ func NewAVTextStyleRuleWithTextMarkupAttributesTextSelector(textMarkupAttributes
 	return AVTextStyleRuleFromID(rv)
 }
 
-// Deprecated: use NewAVTextStyleRuleWithTextMarkupAttributesTextSelector instead.
-var NewTextStyleRuleWithTextMarkupAttributesTextSelector = NewAVTextStyleRuleWithTextMarkupAttributesTextSelector
+// Deprecated: Use [NewAVTextStyleRuleWithTextMarkupAttributesTextSelector] instead.
+//
+//go:fix inline
+func NewTextStyleRuleWithTextMarkupAttributesTextSelector(textMarkupAttributes foundation.INSDictionary, textSelector string) AVTextStyleRule {
+	return NewAVTextStyleRuleWithTextMarkupAttributesTextSelector(textMarkupAttributes, textSelector)
+}
 
 // Creates a text style rule object with the specified style attributes.
 //

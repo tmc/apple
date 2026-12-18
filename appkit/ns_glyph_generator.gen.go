@@ -111,8 +111,12 @@ func NewNSGlyphGenerator() NSGlyphGenerator {
 	return rv
 }
 
-// Deprecated: use NewNSGlyphGenerator instead.
-var NewGlyphGenerator = NewNSGlyphGenerator
+// Deprecated: Use [NewNSGlyphGenerator] instead.
+//
+//go:fix inline
+func NewGlyphGenerator() NSGlyphGenerator {
+	return NewNSGlyphGenerator()
+}
 
 // Generates glyphs for the specified glyph storage object ([NSLayoutManager]
 // by default).

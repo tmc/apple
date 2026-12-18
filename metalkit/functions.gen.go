@@ -4,9 +4,11 @@ package metalkit
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 )
@@ -101,6 +103,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the MetalKit C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the MetalKit C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the MetalKit symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -127,22 +143,25 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _mTKMetalVertexDescriptorFromModelIO func(modelIODescriptor *objc.ID) *metal.MTLVertexDescriptor
+var _mTKMetalVertexDescriptorFromModelIOSymbol uintptr
 var _mTKMetalVertexDescriptorFromModelIOErr error
 
 // TryMTKMetalVertexDescriptorFromModelIO is like [MTKMetalVertexDescriptorFromModelIO] but returns an error
 // instead of panicking if MTKMetalVertexDescriptorFromModelIO is unavailable at run time.
 func TryMTKMetalVertexDescriptorFromModelIO(modelIODescriptor *objc.ID) (*metal.MTLVertexDescriptor, error) {
-	if _mTKMetalVertexDescriptorFromModelIO == nil {
+	if _mTKMetalVertexDescriptorFromModelIOSymbol == 0 {
 		return nil, symbolCallError("MTKMetalVertexDescriptorFromModelIO", "10.11", _mTKMetalVertexDescriptorFromModelIOErr)
 	}
-	return _mTKMetalVertexDescriptorFromModelIO(modelIODescriptor), nil
+	_r1 := appleffi.Call1(_mTKMetalVertexDescriptorFromModelIOSymbol, uintptr(unsafe.Pointer(modelIODescriptor)))
+	return *(*(*metal.MTLVertexDescriptor))(unsafe.Pointer(&_r1)), nil
 }
 
 // MTKMetalVertexDescriptorFromModelIO returns a partially converted Metal vertex descriptor.
 //
 // It panics if MTKMetalVertexDescriptorFromModelIO is unavailable at run time;
 // use [TryMTKMetalVertexDescriptorFromModelIO] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKMetalVertexDescriptorFromModelIO(_:)
 func MTKMetalVertexDescriptorFromModelIO(modelIODescriptor *objc.ID) *metal.MTLVertexDescriptor {
@@ -153,22 +172,25 @@ func MTKMetalVertexDescriptorFromModelIO(modelIODescriptor *objc.ID) *metal.MTLV
 	return result
 }
 
-var _mTKMetalVertexDescriptorFromModelIOWithError func(modelIODescriptor *objc.ID, err *foundation.NSError) *metal.MTLVertexDescriptor
+var _mTKMetalVertexDescriptorFromModelIOWithErrorSymbol uintptr
 var _mTKMetalVertexDescriptorFromModelIOWithErrorErr error
 
 // TryMTKMetalVertexDescriptorFromModelIOWithError is like [MTKMetalVertexDescriptorFromModelIOWithError] but returns an error
 // instead of panicking if MTKMetalVertexDescriptorFromModelIOWithError is unavailable at run time.
 func TryMTKMetalVertexDescriptorFromModelIOWithError(modelIODescriptor *objc.ID, err *foundation.NSError) (*metal.MTLVertexDescriptor, error) {
-	if _mTKMetalVertexDescriptorFromModelIOWithError == nil {
+	if _mTKMetalVertexDescriptorFromModelIOWithErrorSymbol == 0 {
 		return nil, symbolCallError("MTKMetalVertexDescriptorFromModelIOWithError", "10.12", _mTKMetalVertexDescriptorFromModelIOWithErrorErr)
 	}
-	return _mTKMetalVertexDescriptorFromModelIOWithError(modelIODescriptor, err), nil
+	_r1 := appleffi.Call2(_mTKMetalVertexDescriptorFromModelIOWithErrorSymbol, uintptr(unsafe.Pointer(modelIODescriptor)), uintptr(unsafe.Pointer(err)))
+	return *(*(*metal.MTLVertexDescriptor))(unsafe.Pointer(&_r1)), nil
 }
 
 // MTKMetalVertexDescriptorFromModelIOWithError returns a partially converted Metal vertex descriptor, reporting any error that occurs.
 //
 // It panics if MTKMetalVertexDescriptorFromModelIOWithError is unavailable at run time;
 // use [TryMTKMetalVertexDescriptorFromModelIOWithError] to get an error instead.
+//
+// Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKMetalVertexDescriptorFromModelIOWithError
 func MTKMetalVertexDescriptorFromModelIOWithError(modelIODescriptor *objc.ID, err *foundation.NSError) *metal.MTLVertexDescriptor {
@@ -179,22 +201,25 @@ func MTKMetalVertexDescriptorFromModelIOWithError(modelIODescriptor *objc.ID, er
 	return result
 }
 
-var _mTKMetalVertexFormatFromModelIO func(vertexFormat uint) metal.MTLVertexFormat
+var _mTKMetalVertexFormatFromModelIOSymbol uintptr
 var _mTKMetalVertexFormatFromModelIOErr error
 
 // TryMTKMetalVertexFormatFromModelIO is like [MTKMetalVertexFormatFromModelIO] but returns an error
 // instead of panicking if MTKMetalVertexFormatFromModelIO is unavailable at run time.
 func TryMTKMetalVertexFormatFromModelIO(vertexFormat uint) (metal.MTLVertexFormat, error) {
-	if _mTKMetalVertexFormatFromModelIO == nil {
+	if _mTKMetalVertexFormatFromModelIOSymbol == 0 {
 		return *new(metal.MTLVertexFormat), symbolCallError("MTKMetalVertexFormatFromModelIO", "10.11", _mTKMetalVertexFormatFromModelIOErr)
 	}
-	return _mTKMetalVertexFormatFromModelIO(vertexFormat), nil
+	_r1 := appleffi.Call1(_mTKMetalVertexFormatFromModelIOSymbol, uintptr(vertexFormat))
+	return metal.MTLVertexFormat(_r1), nil
 }
 
 // MTKMetalVertexFormatFromModelIO returns a converted Metal vertex format.
 //
 // It panics if MTKMetalVertexFormatFromModelIO is unavailable at run time;
 // use [TryMTKMetalVertexFormatFromModelIO] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKMetalVertexFormatFromModelIO(_:)
 func MTKMetalVertexFormatFromModelIO(vertexFormat uint) metal.MTLVertexFormat {
@@ -205,22 +230,25 @@ func MTKMetalVertexFormatFromModelIO(vertexFormat uint) metal.MTLVertexFormat {
 	return result
 }
 
-var _mTKModelIOVertexDescriptorFromMetal func(metalDescriptor *metal.MTLVertexDescriptor) *objc.ID
+var _mTKModelIOVertexDescriptorFromMetalSymbol uintptr
 var _mTKModelIOVertexDescriptorFromMetalErr error
 
 // TryMTKModelIOVertexDescriptorFromMetal is like [MTKModelIOVertexDescriptorFromMetal] but returns an error
 // instead of panicking if MTKModelIOVertexDescriptorFromMetal is unavailable at run time.
 func TryMTKModelIOVertexDescriptorFromMetal(metalDescriptor *metal.MTLVertexDescriptor) (*objc.ID, error) {
-	if _mTKModelIOVertexDescriptorFromMetal == nil {
+	if _mTKModelIOVertexDescriptorFromMetalSymbol == 0 {
 		return nil, symbolCallError("MTKModelIOVertexDescriptorFromMetal", "10.11", _mTKModelIOVertexDescriptorFromMetalErr)
 	}
-	return _mTKModelIOVertexDescriptorFromMetal(metalDescriptor), nil
+	_r1 := appleffi.Call1(_mTKModelIOVertexDescriptorFromMetalSymbol, uintptr(unsafe.Pointer(metalDescriptor)))
+	return *(*(*objc.ID))(unsafe.Pointer(&_r1)), nil
 }
 
 // MTKModelIOVertexDescriptorFromMetal returns a partially converted Model I/O vertex descriptor.
 //
 // It panics if MTKModelIOVertexDescriptorFromMetal is unavailable at run time;
 // use [TryMTKModelIOVertexDescriptorFromMetal] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKModelIOVertexDescriptorFromMetal(_:)
 func MTKModelIOVertexDescriptorFromMetal(metalDescriptor *metal.MTLVertexDescriptor) *objc.ID {
@@ -231,22 +259,25 @@ func MTKModelIOVertexDescriptorFromMetal(metalDescriptor *metal.MTLVertexDescrip
 	return result
 }
 
-var _mTKModelIOVertexDescriptorFromMetalWithError func(metalDescriptor *metal.MTLVertexDescriptor, err *foundation.NSError) *objc.ID
+var _mTKModelIOVertexDescriptorFromMetalWithErrorSymbol uintptr
 var _mTKModelIOVertexDescriptorFromMetalWithErrorErr error
 
 // TryMTKModelIOVertexDescriptorFromMetalWithError is like [MTKModelIOVertexDescriptorFromMetalWithError] but returns an error
 // instead of panicking if MTKModelIOVertexDescriptorFromMetalWithError is unavailable at run time.
 func TryMTKModelIOVertexDescriptorFromMetalWithError(metalDescriptor *metal.MTLVertexDescriptor, err *foundation.NSError) (*objc.ID, error) {
-	if _mTKModelIOVertexDescriptorFromMetalWithError == nil {
+	if _mTKModelIOVertexDescriptorFromMetalWithErrorSymbol == 0 {
 		return nil, symbolCallError("MTKModelIOVertexDescriptorFromMetalWithError", "10.12", _mTKModelIOVertexDescriptorFromMetalWithErrorErr)
 	}
-	return _mTKModelIOVertexDescriptorFromMetalWithError(metalDescriptor, err), nil
+	_r1 := appleffi.Call2(_mTKModelIOVertexDescriptorFromMetalWithErrorSymbol, uintptr(unsafe.Pointer(metalDescriptor)), uintptr(unsafe.Pointer(err)))
+	return *(*(*objc.ID))(unsafe.Pointer(&_r1)), nil
 }
 
 // MTKModelIOVertexDescriptorFromMetalWithError returns a partially converted Model I/O vertex descriptor, reporting any error that occurs.
 //
 // It panics if MTKModelIOVertexDescriptorFromMetalWithError is unavailable at run time;
 // use [TryMTKModelIOVertexDescriptorFromMetalWithError] to get an error instead.
+//
+// Introduced in macOS 10.12.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKModelIOVertexDescriptorFromMetalWithError
 func MTKModelIOVertexDescriptorFromMetalWithError(metalDescriptor *metal.MTLVertexDescriptor, err *foundation.NSError) *objc.ID {
@@ -257,22 +288,25 @@ func MTKModelIOVertexDescriptorFromMetalWithError(metalDescriptor *metal.MTLVert
 	return result
 }
 
-var _mTKModelIOVertexFormatFromMetal func(vertexFormat metal.MTLVertexFormat) uint
+var _mTKModelIOVertexFormatFromMetalSymbol uintptr
 var _mTKModelIOVertexFormatFromMetalErr error
 
 // TryMTKModelIOVertexFormatFromMetal is like [MTKModelIOVertexFormatFromMetal] but returns an error
 // instead of panicking if MTKModelIOVertexFormatFromMetal is unavailable at run time.
 func TryMTKModelIOVertexFormatFromMetal(vertexFormat metal.MTLVertexFormat) (uint, error) {
-	if _mTKModelIOVertexFormatFromMetal == nil {
+	if _mTKModelIOVertexFormatFromMetalSymbol == 0 {
 		return 0, symbolCallError("MTKModelIOVertexFormatFromMetal", "10.11", _mTKModelIOVertexFormatFromMetalErr)
 	}
-	return _mTKModelIOVertexFormatFromMetal(vertexFormat), nil
+	_r1 := appleffi.Call1(_mTKModelIOVertexFormatFromMetalSymbol, uintptr(vertexFormat))
+	return uint(_r1), nil
 }
 
 // MTKModelIOVertexFormatFromMetal returns a converted Model I/O vertex format.
 //
 // It panics if MTKModelIOVertexFormatFromMetal is unavailable at run time;
 // use [TryMTKModelIOVertexFormatFromMetal] to get an error instead.
+//
+// Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKModelIOVertexFormatFromMetal(_:)
 func MTKModelIOVertexFormatFromMetal(vertexFormat metal.MTLVertexFormat) uint {
@@ -287,10 +321,10 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_mTKMetalVertexDescriptorFromModelIO, &_mTKMetalVertexDescriptorFromModelIOErr, frameworkHandle, "MTKMetalVertexDescriptorFromModelIO", "10.11")
-	registerFunc(&_mTKMetalVertexDescriptorFromModelIOWithError, &_mTKMetalVertexDescriptorFromModelIOWithErrorErr, frameworkHandle, "MTKMetalVertexDescriptorFromModelIOWithError", "10.12")
-	registerFunc(&_mTKMetalVertexFormatFromModelIO, &_mTKMetalVertexFormatFromModelIOErr, frameworkHandle, "MTKMetalVertexFormatFromModelIO", "10.11")
-	registerFunc(&_mTKModelIOVertexDescriptorFromMetal, &_mTKModelIOVertexDescriptorFromMetalErr, frameworkHandle, "MTKModelIOVertexDescriptorFromMetal", "10.11")
-	registerFunc(&_mTKModelIOVertexDescriptorFromMetalWithError, &_mTKModelIOVertexDescriptorFromMetalWithErrorErr, frameworkHandle, "MTKModelIOVertexDescriptorFromMetalWithError", "10.12")
-	registerFunc(&_mTKModelIOVertexFormatFromMetal, &_mTKModelIOVertexFormatFromMetalErr, frameworkHandle, "MTKModelIOVertexFormatFromMetal", "10.11")
+	registerSymbol(&_mTKMetalVertexDescriptorFromModelIOSymbol, &_mTKMetalVertexDescriptorFromModelIOErr, frameworkHandle, "MTKMetalVertexDescriptorFromModelIO", "10.11")
+	registerSymbol(&_mTKMetalVertexDescriptorFromModelIOWithErrorSymbol, &_mTKMetalVertexDescriptorFromModelIOWithErrorErr, frameworkHandle, "MTKMetalVertexDescriptorFromModelIOWithError", "10.12")
+	registerSymbol(&_mTKMetalVertexFormatFromModelIOSymbol, &_mTKMetalVertexFormatFromModelIOErr, frameworkHandle, "MTKMetalVertexFormatFromModelIO", "10.11")
+	registerSymbol(&_mTKModelIOVertexDescriptorFromMetalSymbol, &_mTKModelIOVertexDescriptorFromMetalErr, frameworkHandle, "MTKModelIOVertexDescriptorFromMetal", "10.11")
+	registerSymbol(&_mTKModelIOVertexDescriptorFromMetalWithErrorSymbol, &_mTKModelIOVertexDescriptorFromMetalWithErrorErr, frameworkHandle, "MTKModelIOVertexDescriptorFromMetalWithError", "10.12")
+	registerSymbol(&_mTKModelIOVertexFormatFromMetalSymbol, &_mTKModelIOVertexFormatFromMetalErr, frameworkHandle, "MTKModelIOVertexFormatFromMetal", "10.11")
 }

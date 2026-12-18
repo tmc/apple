@@ -210,12 +210,20 @@ func NewGTAGX2ShaderBinary() GTAGX2ShaderBinary {
 
 func NewGTAGX2ShaderBinaryWithCoder(coder objectivec.IObject) GTAGX2ShaderBinary {
 	instance := getGTAGX2ShaderBinaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderBinary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTAGX2ShaderBinaryFromID(rv)
 }
 
 func NewGTAGX2ShaderBinaryWithKeyTypeTypeNameDylibAnalysisResult(key objectivec.IObject, type_ uint32, name objectivec.IObject, dylib bool, result objectivec.IObject) GTAGX2ShaderBinary {
 	instance := getGTAGX2ShaderBinaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKey:type:typeName:dylib:analysisResult:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderBinary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKey:type:typeName:dylib:analysisResult:"), key, type_, name, dylib, result)
 	return GTAGX2ShaderBinaryFromID(rv)
 }

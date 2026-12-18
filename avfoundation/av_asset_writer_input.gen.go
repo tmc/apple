@@ -333,8 +333,12 @@ func NewAVAssetWriterInput() AVAssetWriterInput {
 	return rv
 }
 
-// Deprecated: use NewAVAssetWriterInput instead.
-var NewAssetWriterInput = NewAVAssetWriterInput
+// Deprecated: Use [NewAVAssetWriterInput] instead.
+//
+//go:fix inline
+func NewAssetWriterInput() AVAssetWriterInput {
+	return NewAVAssetWriterInput()
+}
 
 // Creates an input to append sample buffers of the specified type to the
 // output file.
@@ -401,8 +405,12 @@ func NewAVAssetWriterInputWithMediaTypeOutputSettings(mediaType AVMediaType, out
 	return AVAssetWriterInputFromID(rv)
 }
 
-// Deprecated: use NewAVAssetWriterInputWithMediaTypeOutputSettings instead.
-var NewAssetWriterInputWithMediaTypeOutputSettings = NewAVAssetWriterInputWithMediaTypeOutputSettings
+// Deprecated: Use [NewAVAssetWriterInputWithMediaTypeOutputSettings] instead.
+//
+//go:fix inline
+func NewAssetWriterInputWithMediaTypeOutputSettings(mediaType AVMediaType, outputSettings foundation.INSDictionary) AVAssetWriterInput {
+	return NewAVAssetWriterInputWithMediaTypeOutputSettings(mediaType, outputSettings)
+}
 
 // Creates an input that appends sample buffers of the specified type and
 // format hint to the output file.
@@ -437,8 +445,12 @@ func NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint(mediaType 
 	return AVAssetWriterInputFromID(rv)
 }
 
-// Deprecated: use NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint instead.
-var NewAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint = NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint
+// Deprecated: Use [NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint] instead.
+//
+//go:fix inline
+func NewAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint(mediaType AVMediaType, outputSettings foundation.INSDictionary, sourceFormatHint coremedia.CMFormatDescriptionRef) AVAssetWriterInput {
+	return NewAVAssetWriterInputWithMediaTypeOutputSettingsSourceFormatHint(mediaType, outputSettings, sourceFormatHint)
+}
 
 // Creates an input to append sample buffers of the specified type to the
 // output file.
@@ -590,10 +602,12 @@ func (a AVAssetWriterInput) AddTrackAssociationWithTrackOfInputType(input IAVAss
 // on the input’s media data to complete the ideal interleaving pattern.
 //
 // After calling this method from the serial queue passed to
-// [AVAssetWriterInput.RequestMediaDataWhenReadyOnQueueUsingBlock], the input
-// issues no more invocations of the callback it passes to that method.
+// [requestMediaDataWhenReady(on:using:)], the input issues no more
+// invocations of the callback it passes to that method.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/markAsFinished()
+//
+// [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
 func (a AVAssetWriterInput) MarkAsFinished() {
 	objc.Send[struct{}](a.ID, objc.Sel("markAsFinished"))
 }
@@ -619,11 +633,9 @@ func (a AVAssetWriterInput) MarkAsFinished() {
 // another pass.
 //
 // Calling this method effectively cancels any previous invocation of
-// [AVAssetWriterInput.RequestMediaDataWhenReadyOnQueueUsingBlock], which
-// means that you may call
-// [AVAssetWriterInput.RequestMediaDataWhenReadyOnQueueUsingBlock] again for
-// each new pass. This method provides a convenient way to consolidate these
-// invocations in your code.
+// [requestMediaDataWhenReady(on:using:)], which means that you may call
+// [requestMediaDataWhenReady(on:using:)] again for each new pass. This method
+// provides a convenient way to consolidate these invocations in your code.
 //
 // After each pass, you have the option of keeping the most recent results by
 // calling [AVAssetWriterInput.MarkAsFinished], instead of this method. If the
@@ -636,6 +648,8 @@ func (a AVAssetWriterInput) MarkAsFinished() {
 // `nil` after calling this method.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/markCurrentPassAsFinished()
+//
+// [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
 func (a AVAssetWriterInput) MarkCurrentPassAsFinished() {
 	objc.Send[struct{}](a.ID, objc.Sel("markCurrentPassAsFinished"))
 }
@@ -653,8 +667,8 @@ func (a AVAssetWriterInput) MarkCurrentPassAsFinished() {
 //
 // - Gets the value of the [AVAssetWriterInput.CurrentPassDescription]
 // property and configures media data source accordingly. - Calls the
-// [AVAssetWriterInput.RequestMediaDataWhenReadyOnQueueUsingBlock] method to
-// begin appending data for the current pass.
+// [requestMediaDataWhenReady(on:using:)] method to begin appending data for
+// the current pass.
 //
 // After you’ve appended all media data for the current pass, call the
 // [AVAssetWriterInput.MarkCurrentPassAsFinished] method have the system
@@ -666,6 +680,8 @@ func (a AVAssetWriterInput) MarkCurrentPassAsFinished() {
 // [AVAssetWriterInput.CurrentPassDescription] becoming `nil`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/respondToEachPassDescription(on:using:)
+//
+// [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
 func (a AVAssetWriterInput) RespondToEachPassDescriptionOnQueueUsingBlock(queue dispatch.Queue, block dispatch.DispatchBlock) {
 	objc.Send[struct{}](a.ID, objc.Sel("respondToEachPassDescriptionOnQueue:usingBlock:"), uintptr(queue.Handle()), block)
 }
@@ -1070,10 +1086,8 @@ func (a AVAssetWriterInput) SetExpectsMediaDataInRealTime(value bool) {
 // Apps that write media data from a non-real-time source, such as an instance
 // of [AVAssetReader], wait to generate or retrieve more media data while this
 // property value is false. To control of the supply of non-real-time media
-// data, use the
-// [AVAssetWriterInput.RequestMediaDataWhenReadyOnQueueUsingBlock] method to
-// specify a callback for the input to invoke when it’s ready to append more
-// data.
+// data, use the [requestMediaDataWhenReady(on:using:)] method to specify a
+// callback for the input to invoke when it’s ready to append more data.
 //
 // Apps that write media data from a real-time source, such as an instance of
 // [AVCaptureOutput], set the input’s
@@ -1098,6 +1112,8 @@ func (a AVAssetWriterInput) SetExpectsMediaDataInRealTime(value bool) {
 // observers on a specific thread.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/isReadyForMoreMediaData
+//
+// [requestMediaDataWhenReady(on:using:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/requestMediaDataWhenReady(on:using:)
 func (a AVAssetWriterInput) IsReadyForMoreMediaData() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("isReadyForMoreMediaData"))
 	return rv
@@ -1123,11 +1139,13 @@ func (a AVAssetWriterInput) IsReadyForMoreMediaData() bool {
 // The default value is false. Currently the only way for this property to
 // become true is when the value of
 // [AVAssetWriterInput.PerformsMultiPassEncodingIfSupported] is true. The
-// final value is available after you call [AVAssetWriter.StartWriting].
+// final value is available after you call [startWriting()].
 //
 // This property is key-value observable.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/canPerformMultiplePasses
+//
+// [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (a AVAssetWriterInput) CanPerformMultiplePasses() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("canPerformMultiplePasses"))
 	return rv
@@ -1147,10 +1165,9 @@ func (a AVAssetWriterInput) CanPerformMultiplePasses() bool {
 // [AVAssetWriterInput.CanPerformMultiplePasses] is false, in which case the
 // asset writer only performs a single pass.
 //
-// The value of this property is `nil` before you call
-// [AVAssetWriter.StartWriting] on the containing asset writer. It transitions
-// to an initial non-`nil` value during the call to
-// [AVAssetWriter.StartWriting], and changes only after a call to
+// The value of this property is `nil` before you call [startWriting()] on the
+// containing asset writer. It transitions to an initial non-`nil` value
+// during the call to [startWriting()], and changes only after a call to
 // [AVAssetWriterInput.MarkCurrentPassAsFinished]. You can use the
 // [AVAssetWriterInput.RespondToEachPassDescriptionOnQueueUsingBlock] to have
 // the system call you at the beginning of each pass.
@@ -1159,6 +1176,8 @@ func (a AVAssetWriterInput) CanPerformMultiplePasses() bool {
 // observer on a specific thread.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/currentPassDescription
+//
+// [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (a AVAssetWriterInput) CurrentPassDescription() IAVAssetWriterInputPassDescription {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("currentPassDescription"))
 	return AVAssetWriterInputPassDescriptionFromID(objc.ID(rv))
@@ -1183,9 +1202,8 @@ func (a AVAssetWriterInput) CurrentPassDescription() IAVAssetWriterInputPassDesc
 // same asset writer may be false more often and for longer periods of time.
 // In particular, the value of [AVAssetWriterInput.ReadyForMoreMediaData] for
 // inputs that don’t perform multiple passes may start as false after
-// calling the method asset writer’s [AVAssetWriter.StartWriting] method,
-// and may not change to true until after all multipass inputs complete their
-// final pass.
+// calling the method asset writer’s [startWriting()] method, and may not
+// change to true until after all multipass inputs complete their final pass.
 //
 // When the value of this property is true, the input may store data in one or
 // more temporary files before writing compressed samples to the output file.
@@ -1197,9 +1215,11 @@ func (a AVAssetWriterInput) CurrentPassDescription() IAVAssetWriterInputPassDesc
 // configurations benefit from performing multiple passes over the source
 // media. To determine whether the selected encoder can perform multiple
 // passes, query the value of [AVAssetWriterInput.CanPerformMultiplePasses]
-// after calling [AVAssetWriter.StartWriting].
+// after calling [startWriting()].
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetWriterInput/performsMultiPassEncodingIfSupported
+//
+// [startWriting()]: https://developer.apple.com/documentation/AVFoundation/AVAssetWriter/startWriting()
 func (a AVAssetWriterInput) PerformsMultiPassEncodingIfSupported() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("performsMultiPassEncodingIfSupported"))
 	return rv

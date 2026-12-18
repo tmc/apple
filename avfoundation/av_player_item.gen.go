@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -740,8 +741,12 @@ func NewAVPlayerItem() AVPlayerItem {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItem instead.
-var NewPlayerItem = NewAVPlayerItem
+// Deprecated: Use [NewAVPlayerItem] instead.
+//
+//go:fix inline
+func NewPlayerItem() AVPlayerItem {
+	return NewAVPlayerItem()
+}
 
 // Creates a player item for a specified asset.
 //
@@ -758,8 +763,12 @@ func NewAVPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
 	return AVPlayerItemFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemWithAsset instead.
-var NewPlayerItemWithAsset = NewAVPlayerItemWithAsset
+// Deprecated: Use [NewAVPlayerItemWithAsset] instead.
+//
+//go:fix inline
+func NewPlayerItemWithAsset(asset IAVAsset) AVPlayerItem {
+	return NewAVPlayerItemWithAsset(asset)
+}
 
 // Creates a player item with the specified asset and the asset keys to
 // automatically load.
@@ -789,8 +798,12 @@ func NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automa
 	return AVPlayerItemFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys instead.
-var NewPlayerItemWithAssetAutomaticallyLoadedAssetKeys = NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys
+// Deprecated: Use [NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys] instead.
+//
+//go:fix inline
+func NewPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset IAVAsset, automaticallyLoadedAssetKeys []string) AVPlayerItem {
+	return NewAVPlayerItemWithAssetAutomaticallyLoadedAssetKeys(asset, automaticallyLoadedAssetKeys)
+}
 
 // Creates a player item with a specified URL.
 //
@@ -820,8 +833,12 @@ func NewAVPlayerItemWithURL(URL foundation.NSURL) AVPlayerItem {
 	return AVPlayerItemFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerItemWithURL instead.
-var NewPlayerItemWithURL = NewAVPlayerItemWithURL
+// Deprecated: Use [NewAVPlayerItemWithURL] instead.
+//
+//go:fix inline
+func NewPlayerItemWithURL(URL foundation.NSURL) AVPlayerItem {
+	return NewAVPlayerItemWithURL(URL)
+}
 
 // Creates a player item with a specified URL.
 //
@@ -2390,59 +2407,64 @@ func (p AVPlayerItem) TimedMetadata() []AVMetadataItem {
 // SeekToTime is a synchronous wrapper around [AVPlayerItem.SeekToTimeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayerItem) SeekToTime(ctx context.Context, time coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeCompletionHandler(time, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToTimeCompletionHandler(time, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // SeekToTimeToleranceBeforeToleranceAfter is a synchronous wrapper around [AVPlayerItem.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayerItem) SeekToTimeToleranceBeforeToleranceAfter(ctx context.Context, time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // SeekToDate is a synchronous wrapper around [AVPlayerItem.SeekToDateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayerItem) SeekToDate(ctx context.Context, date foundation.NSDate) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToDateCompletionHandler(date, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToDateCompletionHandler(date, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // RequestContentAuthorizationAsynchronouslyWithTimeoutInterval is a synchronous wrapper around [AVPlayerItem.RequestContentAuthorizationAsynchronouslyWithTimeoutIntervalCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayerItem) RequestContentAuthorizationAsynchronouslyWithTimeoutInterval(ctx context.Context, timeoutInterval foundation.NSTimeInterval) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.RequestContentAuthorizationAsynchronouslyWithTimeoutIntervalCompletionHandler(timeoutInterval, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

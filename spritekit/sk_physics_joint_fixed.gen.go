@@ -91,8 +91,12 @@ func NewSKPhysicsJointFixed() SKPhysicsJointFixed {
 	return rv
 }
 
-// Deprecated: use NewSKPhysicsJointFixed instead.
-var NewPhysicsJointFixed = NewSKPhysicsJointFixed
+// Deprecated: Use [NewSKPhysicsJointFixed] instead.
+//
+//go:fix inline
+func NewPhysicsJointFixed() SKPhysicsJointFixed {
+	return NewSKPhysicsJointFixed()
+}
 
 // Creates a new fixed joint.
 //

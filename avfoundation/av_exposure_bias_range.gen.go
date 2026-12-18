@@ -112,8 +112,12 @@ func NewAVExposureBiasRange() AVExposureBiasRange {
 	return rv
 }
 
-// Deprecated: use NewAVExposureBiasRange instead.
-var NewExposureBiasRange = NewAVExposureBiasRange
+// Deprecated: Use [NewAVExposureBiasRange] instead.
+//
+//go:fix inline
+func NewExposureBiasRange() AVExposureBiasRange {
+	return NewAVExposureBiasRange()
+}
 
 // Determines whether the range contains the specified exposure bias.
 //

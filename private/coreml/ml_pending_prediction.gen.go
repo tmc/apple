@@ -3,11 +3,9 @@
 package coreml
 
 import (
-	"context"
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -126,28 +124,4 @@ func (m MLPendingPrediction) InitWithPredictionRequestCompletionHandler(request 
 func (m MLPendingPrediction) PredictionRequest() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](m.ID, objc.Sel("predictionRequest"))
 	return rv
-}
-
-// SPI: undocumented; may change or disappear between OS releases.
-//
-// InitWithPredictionRequest is a synchronous wrapper around [MLPendingPrediction.InitWithPredictionRequestCompletionHandler].
-//
-// Deprecated: Use [MLPendingPrediction.InitWithPredictionRequestCompletionHandler] to keep the initialized object.
-// This wrapper discards it and may wait until the context is canceled.
-func (m MLPendingPrediction) InitWithPredictionRequest(ctx context.Context, request objectivec.IObject) error {
-	done := objcresult.New(func(errp *error) {
-		if *errp != nil {
-			if rel, ok := (*errp).(interface{ Release() }); ok {
-				rel.Release()
-			}
-		}
-	})
-	m.InitWithPredictionRequestCompletionHandler(request, func(err error) {
-		done.Deliver(&err)
-	})
-	_errp, _err := done.Wait(ctx, nil)
-	if _err != nil {
-		return _err
-	}
-	return *_errp
 }

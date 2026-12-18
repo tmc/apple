@@ -90,8 +90,12 @@ func NewNSPropertySpecifier() NSPropertySpecifier {
 	return rv
 }
 
-// Deprecated: use NewNSPropertySpecifier instead.
-var NewPropertySpecifier = NewNSPropertySpecifier
+// Deprecated: Use [NewNSPropertySpecifier] instead.
+//
+//go:fix inline
+func NewPropertySpecifier() NSPropertySpecifier {
+	return NewNSPropertySpecifier()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSScriptObjectSpecifier/init(coder:)
 func NewNSPropertySpecifierWithCoder(inCoder INSCoder) NSPropertySpecifier {
@@ -100,8 +104,12 @@ func NewNSPropertySpecifierWithCoder(inCoder INSCoder) NSPropertySpecifier {
 	return NSPropertySpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSPropertySpecifierWithCoder instead.
-var NewPropertySpecifierWithCoder = NewNSPropertySpecifierWithCoder
+// Deprecated: Use [NewNSPropertySpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewPropertySpecifierWithCoder(inCoder INSCoder) NSPropertySpecifier {
+	return NewNSPropertySpecifierWithCoder(inCoder)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -126,8 +134,12 @@ func NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey(cl
 	return NSPropertySpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
-var NewPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey
+// Deprecated: Use [NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSPropertySpecifier {
+	return NewNSPropertySpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -148,5 +160,9 @@ func NewNSPropertySpecifierWithContainerSpecifierKey(container INSScriptObjectSp
 	return NSPropertySpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSPropertySpecifierWithContainerSpecifierKey instead.
-var NewPropertySpecifierWithContainerSpecifierKey = NewNSPropertySpecifierWithContainerSpecifierKey
+// Deprecated: Use [NewNSPropertySpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewPropertySpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSPropertySpecifier {
+	return NewNSPropertySpecifierWithContainerSpecifierKey(container, property)
+}

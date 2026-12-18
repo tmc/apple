@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -579,16 +580,19 @@ func (s SFSpeechRecognizer) Locale() foundation.NSLocale {
 // RequestAuthorizationSync is a synchronous wrapper around [SFSpeechRecognizer.RequestAuthorization].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc SFSpeechRecognizerClass) RequestAuthorizationSync(ctx context.Context) (SFSpeechRecognizerAuthorizationStatus, error) {
-	done := make(chan SFSpeechRecognizerAuthorizationStatus, 1)
-	sc.RequestAuthorization(func(val SFSpeechRecognizerAuthorizationStatus) {
-		done <- val
+	done := objcresult.New(func(r *SFSpeechRecognizerAuthorizationStatus) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(SFSpeechRecognizerAuthorizationStatus), ctx.Err()
+	sc.RequestAuthorization(func(val SFSpeechRecognizerAuthorizationStatus) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(SFSpeechRecognizerAuthorizationStatus), _err
 	}
+	return *_res, nil
 }
 
 // RecognitionTaskWithRequestResultHandlerSync is a synchronous wrapper around [SFSpeechRecognizer.RecognitionTaskWithRequestResultHandler].
@@ -598,14 +602,24 @@ func (s SFSpeechRecognizer) RecognitionTaskWithRequestResultHandlerSync(ctx cont
 		val *SFSpeechRecognitionResult
 		err error
 	}
-	done := make(chan result, 1)
-	s.RecognitionTaskWithRequestResultHandler(request, func(val *SFSpeechRecognitionResult, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	s.RecognitionTaskWithRequestResultHandler(request, func(val *SFSpeechRecognitionResult, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

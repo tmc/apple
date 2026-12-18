@@ -258,7 +258,6 @@ func (d DTKPTrigger) AddPMCEventNamedError(named objectivec.IObject) (int32, err
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("addPMCEventNamed:error:"), named, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil

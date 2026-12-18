@@ -173,8 +173,12 @@ func NewNSMeasurement() NSMeasurement {
 	return rv
 }
 
-// Deprecated: use NewNSMeasurement instead.
-var NewMeasurement = NewNSMeasurement
+// Deprecated: Use [NewNSMeasurement] instead.
+//
+//go:fix inline
+func NewMeasurement() NSMeasurement {
+	return NewNSMeasurement()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSMeasurement/init(coder:)
 func NewNSMeasurementWithCoder(coder INSCoder) NSMeasurement {
@@ -183,8 +187,12 @@ func NewNSMeasurementWithCoder(coder INSCoder) NSMeasurement {
 	return NSMeasurementFromID(rv)
 }
 
-// Deprecated: use NewNSMeasurementWithCoder instead.
-var NewMeasurementWithCoder = NewNSMeasurementWithCoder
+// Deprecated: Use [NewNSMeasurementWithCoder] instead.
+//
+//go:fix inline
+func NewMeasurementWithCoder(coder INSCoder) NSMeasurement {
+	return NewNSMeasurementWithCoder(coder)
+}
 
 // Initializes a new measurement with a specified double-precision
 // floating-point value and unit.
@@ -205,8 +213,12 @@ func NewNSMeasurementWithDoubleValueUnit(doubleValue float64, unit unsafe.Pointe
 	return NSMeasurementFromID(rv)
 }
 
-// Deprecated: use NewNSMeasurementWithDoubleValueUnit instead.
-var NewMeasurementWithDoubleValueUnit = NewNSMeasurementWithDoubleValueUnit
+// Deprecated: Use [NewNSMeasurementWithDoubleValueUnit] instead.
+//
+//go:fix inline
+func NewMeasurementWithDoubleValueUnit(doubleValue float64, unit unsafe.Pointer) NSMeasurement {
+	return NewNSMeasurementWithDoubleValueUnit(doubleValue, unit)
+}
 
 // Initializes a new measurement with a specified double-precision
 // floating-point value and unit.

@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -110,7 +111,8 @@ func NewGTDisplayServiceXPCProxyWithConnectionRemoteProperties(connection object
 }
 
 func (g GTDisplayServiceXPCProxy) ShowCompletionHandler(show objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("show:completionHandler:"), show, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -118,7 +120,8 @@ func (g GTDisplayServiceXPCProxy) TerminateProcess() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("terminateProcess"))
 }
 func (g GTDisplayServiceXPCProxy) UpdateCompletionHandler(update objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("update:completionHandler:"), update, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -129,30 +132,40 @@ func (g GTDisplayServiceXPCProxy) InitWithConnectionRemoteProperties(connection 
 
 // Show is a synchronous wrapper around [GTDisplayServiceXPCProxy.ShowCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (g GTDisplayServiceXPCProxy) Show(ctx context.Context, show objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.ShowCompletionHandler(show, func(err error) {
-		done <- err
+func (g GTDisplayServiceXPCProxy) Show(ctx context.Context, show objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := g.ShowCompletionHandler(show, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // Update is a synchronous wrapper around [GTDisplayServiceXPCProxy.UpdateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (g GTDisplayServiceXPCProxy) Update(ctx context.Context, update objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.UpdateCompletionHandler(update, func(err error) {
-		done <- err
+func (g GTDisplayServiceXPCProxy) Update(ctx context.Context, update objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := g.UpdateCompletionHandler(update, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }

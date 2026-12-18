@@ -3,7 +3,6 @@
 package iogpu
 
 import (
-	"context"
 	"sync"
 	"unsafe"
 
@@ -478,7 +477,8 @@ func (i IOGPUMetalTexture) InitWithDeviceDescriptorPlacementSparseBytesPlacement
 var _iogpumetaltexture_initwithdevice_descriptor_sysmempointer_sysmemsize_sysmemlength_sysmemrowbytes_args_argssize_deallocator_p8_key byte
 
 func (i IOGPUMetalTexture) InitWithDeviceDescriptorSysMemPointerSysMemSizeSysMemLengthSysMemRowBytesArgsArgsSizeDeallocator(device objectivec.IObject, descriptor objectivec.IObject, pointer unsafe.Pointer, size uint64, length uint64, bytes uint64, args *IOGPUNewResourceArgs, size2 uint32, deallocator VoidHandler) IOGPUMetalTexture {
-	_block8, _ := NewVoidBlock(deallocator)
+	_block8, _cleanup8 := NewVoidBlock(deallocator)
+	defer _cleanup8()
 	rv := objc.SendIfResponds[IOGPUMetalTexture](i.ID, objc.Sel("initWithDevice:descriptor:sysMemPointer:sysMemSize:sysMemLength:sysMemRowBytes:args:argsSize:deallocator:"), device, descriptor, pointer, size, length, bytes, args, size2, _block8)
 	return rv
 }
@@ -642,19 +642,4 @@ func (i IOGPUMetalTexture) Usage() uint64 {
 func (i IOGPUMetalTexture) Width() uint64 {
 	rv := objc.SendIfResponds[uint64](i.ID, objc.Sel("width"))
 	return rv
-}
-
-// InitWithDeviceDescriptorSysMemPointerSysMemSizeSysMemLengthSysMemRowBytesArgsArgsSizeDeallocatorSync is a synchronous wrapper around [IOGPUMetalTexture.InitWithDeviceDescriptorSysMemPointerSysMemSizeSysMemLengthSysMemRowBytesArgsArgsSizeDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalTexture) InitWithDeviceDescriptorSysMemPointerSysMemSizeSysMemLengthSysMemRowBytesArgsArgsSizeDeallocatorSync(ctx context.Context, device objectivec.IObject, descriptor objectivec.IObject, pointer unsafe.Pointer, size uint64, length uint64, bytes uint64, args *IOGPUNewResourceArgs, size2 uint32) error {
-	done := make(chan struct{}, 1)
-	i.InitWithDeviceDescriptorSysMemPointerSysMemSizeSysMemLengthSysMemRowBytesArgsArgsSizeDeallocator(device, descriptor, pointer, size, length, bytes, args, size2, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

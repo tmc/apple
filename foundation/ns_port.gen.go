@@ -214,8 +214,12 @@ func NewNSPortWithCoder(coder INSCoder) Port {
 	return PortFromID(rv)
 }
 
-// Deprecated: use NewNSPortWithCoder instead.
-var NewPortWithCoder = NewNSPortWithCoder
+// Deprecated: Use [NewNSPortWithCoder] instead.
+//
+//go:fix inline
+func NewPortWithCoder(coder INSCoder) Port {
+	return NewNSPortWithCoder(coder)
+}
 
 // Marks the receiver as invalid and posts an [didBecomeInvalidNotification]
 // to the default notification center.

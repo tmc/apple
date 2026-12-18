@@ -155,6 +155,10 @@ func NewGTAGX2ShaderProfilerPipelineState() GTAGX2ShaderProfilerPipelineState {
 
 func NewGTAGX2ShaderProfilerPipelineStateWithCoder(coder objectivec.IObject) GTAGX2ShaderProfilerPipelineState {
 	instance := getGTAGX2ShaderProfilerPipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderProfilerPipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTAGX2ShaderProfilerPipelineStateFromID(rv)
 }

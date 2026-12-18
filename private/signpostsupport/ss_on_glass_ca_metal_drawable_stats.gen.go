@@ -45,6 +45,7 @@ func (sc SSOnGlassCAMetalDrawableStatsClass) Alloc() SSOnGlassCAMetalDrawableSta
 
 // # Methods
 //
+//   - [SSOnGlassCAMetalDrawableStats.DetachedStats]
 //   - [SSOnGlassCAMetalDrawableStats.DictionaryRepresentation]
 //   - [SSOnGlassCAMetalDrawableStats.InFlightCPUEndToEndIntervalStats]
 //   - [SSOnGlassCAMetalDrawableStats.InFlightCommandBufferCountStats]
@@ -54,6 +55,16 @@ func (sc SSOnGlassCAMetalDrawableStatsClass) Alloc() SSOnGlassCAMetalDrawableSta
 //   - [SSOnGlassCAMetalDrawableStats.InFlightTotalEndToEndIntervalStats]
 //   - [SSOnGlassCAMetalDrawableStats.InFlightWaitForGlassStats]
 //   - [SSOnGlassCAMetalDrawableStats.JsonDescription]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXAutoExposureEnabledStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXEnabledStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXExposureStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXFrameInterpolatorDeltaTimeStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXFrameInterpolatorEnabledStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXInputHeightStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXInputWidthStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXScalingRatioStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXTargetHeightStats]
+//   - [SSOnGlassCAMetalDrawableStats.MetalFXTargetWidthStats]
 //   - [SSOnGlassCAMetalDrawableStats.OnGlassIntervalStats]
 //   - [SSOnGlassCAMetalDrawableStats.InitWithOnGlassDrawableIntervals]
 //   - [SSOnGlassCAMetalDrawableStats.DebugDescription]
@@ -76,6 +87,7 @@ var _ ISSOnGlassCAMetalDrawableStats = SSOnGlassCAMetalDrawableStats{}
 //
 // # Methods
 //
+//   - [ISSOnGlassCAMetalDrawableStats.DetachedStats]
 //   - [ISSOnGlassCAMetalDrawableStats.DictionaryRepresentation]
 //   - [ISSOnGlassCAMetalDrawableStats.InFlightCPUEndToEndIntervalStats]
 //   - [ISSOnGlassCAMetalDrawableStats.InFlightCommandBufferCountStats]
@@ -85,6 +97,16 @@ var _ ISSOnGlassCAMetalDrawableStats = SSOnGlassCAMetalDrawableStats{}
 //   - [ISSOnGlassCAMetalDrawableStats.InFlightTotalEndToEndIntervalStats]
 //   - [ISSOnGlassCAMetalDrawableStats.InFlightWaitForGlassStats]
 //   - [ISSOnGlassCAMetalDrawableStats.JsonDescription]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXAutoExposureEnabledStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXEnabledStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXExposureStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXFrameInterpolatorDeltaTimeStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXFrameInterpolatorEnabledStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXInputHeightStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXInputWidthStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXScalingRatioStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXTargetHeightStats]
+//   - [ISSOnGlassCAMetalDrawableStats.MetalFXTargetWidthStats]
 //   - [ISSOnGlassCAMetalDrawableStats.OnGlassIntervalStats]
 //   - [ISSOnGlassCAMetalDrawableStats.InitWithOnGlassDrawableIntervals]
 //   - [ISSOnGlassCAMetalDrawableStats.DebugDescription]
@@ -96,6 +118,7 @@ type ISSOnGlassCAMetalDrawableStats interface {
 
 	// Topic: Methods
 
+	DetachedStats() ISignpostSupportValueStats
 	DictionaryRepresentation() objectivec.IObject
 	InFlightCPUEndToEndIntervalStats() ISignpostSupportValueStats
 	InFlightCommandBufferCountStats() ISignpostSupportValueStats
@@ -105,6 +128,16 @@ type ISSOnGlassCAMetalDrawableStats interface {
 	InFlightTotalEndToEndIntervalStats() ISignpostSupportValueStats
 	InFlightWaitForGlassStats() ISignpostSupportValueStats
 	JsonDescription(description uint64) objectivec.IObject
+	MetalFXAutoExposureEnabledStats() ISignpostSupportValueStats
+	MetalFXEnabledStats() ISignpostSupportValueStats
+	MetalFXExposureStats() ISignpostSupportValueStats
+	MetalFXFrameInterpolatorDeltaTimeStats() ISignpostSupportValueStats
+	MetalFXFrameInterpolatorEnabledStats() ISignpostSupportValueStats
+	MetalFXInputHeightStats() ISignpostSupportValueStats
+	MetalFXInputWidthStats() ISignpostSupportValueStats
+	MetalFXScalingRatioStats() ISignpostSupportValueStats
+	MetalFXTargetHeightStats() ISignpostSupportValueStats
+	MetalFXTargetWidthStats() ISignpostSupportValueStats
 	OnGlassIntervalStats() ISignpostSupportValueStats
 	InitWithOnGlassDrawableIntervals(intervals objectivec.IObject) SSOnGlassCAMetalDrawableStats
 	DebugDescription() string
@@ -163,6 +196,10 @@ func (s SSOnGlassCAMetalDrawableStats) Description() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("description"))
 	return foundation.NSStringFromID(rv).String()
 }
+func (s SSOnGlassCAMetalDrawableStats) DetachedStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("detachedStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
 func (s SSOnGlassCAMetalDrawableStats) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
@@ -193,6 +230,46 @@ func (s SSOnGlassCAMetalDrawableStats) InFlightTotalEndToEndIntervalStats() ISig
 }
 func (s SSOnGlassCAMetalDrawableStats) InFlightWaitForGlassStats() ISignpostSupportValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("inFlightWaitForGlassStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXAutoExposureEnabledStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXAutoExposureEnabledStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXEnabledStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXEnabledStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXExposureStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXExposureStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXFrameInterpolatorDeltaTimeStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXFrameInterpolatorDeltaTimeStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXFrameInterpolatorEnabledStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXFrameInterpolatorEnabledStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXInputHeightStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXInputHeightStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXInputWidthStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXInputWidthStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXScalingRatioStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXScalingRatioStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXTargetHeightStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXTargetHeightStats"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SSOnGlassCAMetalDrawableStats) MetalFXTargetWidthStats() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("metalFXTargetWidthStats"))
 	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
 func (s SSOnGlassCAMetalDrawableStats) OnGlassIntervalStats() ISignpostSupportValueStats {

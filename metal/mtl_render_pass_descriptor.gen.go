@@ -275,8 +275,12 @@ func NewMTLRenderPassDescriptor() MTLRenderPassDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLRenderPassDescriptor instead.
-var NewRenderPassDescriptor = NewMTLRenderPassDescriptor
+// Deprecated: Use [NewMTLRenderPassDescriptor] instead.
+//
+//go:fix inline
+func NewRenderPassDescriptor() MTLRenderPassDescriptor {
+	return NewMTLRenderPassDescriptor()
+}
 
 // Retrieves the programmable sample positions set for a render pass.
 //

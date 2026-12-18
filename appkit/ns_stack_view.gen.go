@@ -367,8 +367,12 @@ func NewNSStackView() NSStackView {
 	return rv
 }
 
-// Deprecated: use NewNSStackView instead.
-var NewStackView = NewNSStackView
+// Deprecated: Use [NewNSStackView] instead.
+//
+//go:fix inline
+func NewStackView() NSStackView {
+	return NewNSStackView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -385,8 +389,12 @@ func NewNSStackViewWithCoder(coder foundation.INSCoder) NSStackView {
 	return NSStackViewFromID(rv)
 }
 
-// Deprecated: use NewNSStackViewWithCoder instead.
-var NewStackViewWithCoder = NewNSStackViewWithCoder
+// Deprecated: Use [NewNSStackViewWithCoder] instead.
+//
+//go:fix inline
+func NewStackViewWithCoder(coder foundation.INSCoder) NSStackView {
+	return NewNSStackViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -410,8 +418,12 @@ func NewNSStackViewWithFrame(frameRect corefoundation.CGRect) NSStackView {
 	return NSStackViewFromID(rv)
 }
 
-// Deprecated: use NewNSStackViewWithFrame instead.
-var NewStackViewWithFrame = NewNSStackViewWithFrame
+// Deprecated: Use [NewNSStackViewWithFrame] instead.
+//
+//go:fix inline
+func NewStackViewWithFrame(frameRect corefoundation.CGRect) NSStackView {
+	return NewNSStackViewWithFrame(frameRect)
+}
 
 // Creates and returns a stack view with a specified array of views.
 //
@@ -434,8 +446,12 @@ func NewNSStackViewWithViews(views []NSView) NSStackView {
 	return NSStackViewFromID(rv)
 }
 
-// Deprecated: use NewNSStackViewWithViews instead.
-var NewStackViewWithViews = NewNSStackViewWithViews
+// Deprecated: Use [NewNSStackViewWithViews] instead.
+//
+//go:fix inline
+func NewStackViewWithViews(views []NSView) NSStackView {
+	return NewNSStackViewWithViews(views)
+}
 
 // Adds a view to the end of the stack view gravity area.
 //

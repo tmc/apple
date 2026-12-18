@@ -50,8 +50,11 @@ func (sc SignpostUpdateSequenceIntervalClass) Alloc() SignpostUpdateSequenceInte
 //   - [SignpostUpdateSequenceInterval.SetCommits]
 //   - [SignpostUpdateSequenceInterval.FrameLifetime]
 //   - [SignpostUpdateSequenceInterval.SetFrameLifetime]
+//   - [SignpostUpdateSequenceInterval.InstructionsRetired]
 //   - [SignpostUpdateSequenceInterval.Pid]
 //   - [SignpostUpdateSequenceInterval.SetPid]
+//   - [SignpostUpdateSequenceInterval.ThreadID]
+//   - [SignpostUpdateSequenceInterval.SetThreadID]
 //   - [SignpostUpdateSequenceInterval.InitWithIntervalIsLong]
 //   - [SignpostUpdateSequenceInterval.IsImplicit]
 //   - [SignpostUpdateSequenceInterval.IsPotentiallyLong]
@@ -76,8 +79,11 @@ var _ ISignpostUpdateSequenceInterval = SignpostUpdateSequenceInterval{}
 //   - [ISignpostUpdateSequenceInterval.SetCommits]
 //   - [ISignpostUpdateSequenceInterval.FrameLifetime]
 //   - [ISignpostUpdateSequenceInterval.SetFrameLifetime]
+//   - [ISignpostUpdateSequenceInterval.InstructionsRetired]
 //   - [ISignpostUpdateSequenceInterval.Pid]
 //   - [ISignpostUpdateSequenceInterval.SetPid]
+//   - [ISignpostUpdateSequenceInterval.ThreadID]
+//   - [ISignpostUpdateSequenceInterval.SetThreadID]
 //   - [ISignpostUpdateSequenceInterval.InitWithIntervalIsLong]
 //   - [ISignpostUpdateSequenceInterval.IsImplicit]
 //   - [ISignpostUpdateSequenceInterval.IsPotentiallyLong]
@@ -91,8 +97,11 @@ type ISignpostUpdateSequenceInterval interface {
 	SetCommits(value foundation.INSArray)
 	FrameLifetime() ISignpostFrameLifetimeInterval
 	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
+	InstructionsRetired() uint64
 	Pid() int32
 	SetPid(value int32)
+	ThreadID() uint64
+	SetThreadID(value uint64)
 	InitWithIntervalIsLong(interval objectivec.IObject, long bool) SignpostUpdateSequenceInterval
 	IsImplicit() bool
 	IsPotentiallyLong() bool
@@ -188,6 +197,10 @@ func (s SignpostUpdateSequenceInterval) IsImplicit() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isImplicit"))
 	return rv
 }
+func (s SignpostUpdateSequenceInterval) InstructionsRetired() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("instructionsRetired"))
+	return rv
+}
 func (s SignpostUpdateSequenceInterval) Pid() int32 {
 	rv := objc.SendIfResponds[int32](s.ID, objc.Sel("pid"))
 	return rv
@@ -198,4 +211,11 @@ func (s SignpostUpdateSequenceInterval) SetPid(value int32) {
 func (s SignpostUpdateSequenceInterval) IsPotentiallyLong() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
 	return rv
+}
+func (s SignpostUpdateSequenceInterval) ThreadID() uint64 {
+	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("threadID"))
+	return rv
+}
+func (s SignpostUpdateSequenceInterval) SetThreadID(value uint64) {
+	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setThreadID:"), value)
 }

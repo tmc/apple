@@ -161,7 +161,6 @@ func (r VNRecognizedText) BoundingBoxForRangeError(range_ foundation.NSRange) (I
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](r.ID, objc.Sel("boundingBoxForRange:error:"), range_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNRectangleObservation{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNRectangleObservationFromID(rv), nil

@@ -163,8 +163,12 @@ func NewNSMutableIndexSet() NSMutableIndexSet {
 	return rv
 }
 
-// Deprecated: use NewNSMutableIndexSet instead.
-var NewMutableIndexSet = NewNSMutableIndexSet
+// Deprecated: Use [NewNSMutableIndexSet] instead.
+//
+//go:fix inline
+func NewMutableIndexSet() NSMutableIndexSet {
+	return NewNSMutableIndexSet()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSIndexSet/init(coder:)
 func NewNSMutableIndexSetWithCoder(coder INSCoder) NSMutableIndexSet {
@@ -173,8 +177,12 @@ func NewNSMutableIndexSetWithCoder(coder INSCoder) NSMutableIndexSet {
 	return NSMutableIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSMutableIndexSetWithCoder instead.
-var NewMutableIndexSetWithCoder = NewNSMutableIndexSetWithCoder
+// Deprecated: Use [NewNSMutableIndexSetWithCoder] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithCoder(coder INSCoder) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithCoder(coder)
+}
 
 // Initializes an allocated [NSIndexSet] object with an index.
 //
@@ -191,8 +199,12 @@ func NewNSMutableIndexSetWithIndex(value uint) NSMutableIndexSet {
 	return NSMutableIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSMutableIndexSetWithIndex instead.
-var NewMutableIndexSetWithIndex = NewNSMutableIndexSetWithIndex
+// Deprecated: Use [NewNSMutableIndexSetWithIndex] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithIndex(value uint) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithIndex(value)
+}
 
 // Initializes an allocated [NSIndexSet] object with an index set.
 //
@@ -213,8 +225,12 @@ func NewNSMutableIndexSetWithIndexSet(indexSet INSIndexSet) NSMutableIndexSet {
 	return NSMutableIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSMutableIndexSetWithIndexSet instead.
-var NewMutableIndexSetWithIndexSet = NewNSMutableIndexSetWithIndexSet
+// Deprecated: Use [NewNSMutableIndexSetWithIndexSet] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithIndexSet(indexSet INSIndexSet) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithIndexSet(indexSet)
+}
 
 // Initializes an allocated [NSIndexSet] object with an index range.
 //
@@ -245,8 +261,12 @@ func NewNSMutableIndexSetWithIndexesInRange(range_ NSRange) NSMutableIndexSet {
 	return NSMutableIndexSetFromID(rv)
 }
 
-// Deprecated: use NewNSMutableIndexSetWithIndexesInRange instead.
-var NewMutableIndexSetWithIndexesInRange = NewNSMutableIndexSetWithIndexesInRange
+// Deprecated: Use [NewNSMutableIndexSetWithIndexesInRange] instead.
+//
+//go:fix inline
+func NewMutableIndexSetWithIndexesInRange(range_ NSRange) NSMutableIndexSet {
+	return NewNSMutableIndexSetWithIndexesInRange(range_)
+}
 
 // Adds an index to the receiver.
 //

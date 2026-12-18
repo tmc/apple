@@ -129,8 +129,12 @@ func NewAVCaptureStillImageOutput() AVCaptureStillImageOutput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureStillImageOutput instead.
-var NewCaptureStillImageOutput = NewAVCaptureStillImageOutput
+// Deprecated: Use [NewAVCaptureStillImageOutput] instead.
+//
+//go:fix inline
+func NewCaptureStillImageOutput() AVCaptureStillImageOutput {
+	return NewAVCaptureStillImageOutput()
+}
 
 // Indicates whether a still image is being captured.
 //

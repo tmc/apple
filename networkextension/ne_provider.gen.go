@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -162,7 +163,8 @@ func NewProvider() NEProvider {
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEProvider/sleep(completionHandler:)
 func (p NEProvider) SleepWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](p.ID, objc.Sel("sleepWithCompletionHandler:"), _block0)
 }
 
@@ -219,14 +221,10 @@ func (p NEProvider) DefaultPath() INWPath {
 // Sleep is a synchronous wrapper around [NEProvider.SleepWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NEProvider) Sleep(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SleepWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

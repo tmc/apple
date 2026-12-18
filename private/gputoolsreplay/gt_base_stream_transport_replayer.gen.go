@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -255,7 +256,8 @@ func (g GTBaseStreamTransportReplayer) CanRelayBufferInnerSize() bool {
 	return objc.RespondsToSelector(g.ID, objc.Sel("_relayBufferInner:size:"))
 }
 func (g GTBaseStreamTransportReplayer) _syncTmuToHeaderIoBlock(header *DyTransportMessageUnpackS, block VoidHandler) int64 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("_syncTmuToHeader:ioBlock:"), header, _block1)
 	return rv
 }
@@ -349,14 +351,10 @@ func (g GTBaseStreamTransportReplayer) CanWriteBuffers() bool {
 // _syncTmuToHeaderIoBlockSync is a synchronous wrapper around [GTBaseStreamTransportReplayer._syncTmuToHeaderIoBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTBaseStreamTransportReplayer) _syncTmuToHeaderIoBlockSync(ctx context.Context, header *DyTransportMessageUnpackS) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g._syncTmuToHeaderIoBlock(header, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

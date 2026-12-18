@@ -192,7 +192,6 @@ func NewNLEmbeddingWithContentsOfURLError(url foundation.NSURL) (NLEmbedding, er
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNLEmbeddingClass().class), objc.Sel("embeddingWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLEmbedding{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -605,7 +604,6 @@ func (_NLEmbeddingClass NLEmbeddingClass) WriteEmbeddingForDictionaryLanguageRev
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NLEmbeddingClass.class), objc.Sel("writeEmbeddingForDictionary:language:revision:toURL:error:"), dictionary, objc.String(string(language)), revision, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

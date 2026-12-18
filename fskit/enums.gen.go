@@ -217,7 +217,8 @@ type FSExtentType int
 
 const (
 	// FSExtentTypeData: An extent type to indicate valid data.
-	FSExtentTypeData FSExtentType = 0
+	FSExtentTypeData     FSExtentType = 0
+	FSExtentTypeReadOnly FSExtentType = 2
 	// FSExtentTypeZeroFill: An extent type to indicate uninitialized data.
 	FSExtentTypeZeroFill FSExtentType = 1
 )
@@ -226,6 +227,8 @@ func (e FSExtentType) String() string {
 	switch e {
 	case FSExtentTypeData:
 		return "FSExtentTypeData"
+	case FSExtentTypeReadOnly:
+		return "FSExtentTypeReadOnly"
 	case FSExtentTypeZeroFill:
 		return "FSExtentTypeZeroFill"
 	default:

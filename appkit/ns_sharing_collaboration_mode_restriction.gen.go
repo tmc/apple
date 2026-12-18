@@ -156,8 +156,12 @@ func NewNSSharingCollaborationModeRestriction() NSSharingCollaborationModeRestri
 	return rv
 }
 
-// Deprecated: use NewNSSharingCollaborationModeRestriction instead.
-var NewSharingCollaborationModeRestriction = NewNSSharingCollaborationModeRestriction
+// Deprecated: Use [NewNSSharingCollaborationModeRestriction] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestriction() NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestriction()
+}
 
 // disabledMode: The disabled type of sharing
 //
@@ -168,8 +172,12 @@ func NewNSSharingCollaborationModeRestrictionWithDisabledMode(disabledMode NSSha
 	return NSSharingCollaborationModeRestrictionFromID(rv)
 }
 
-// Deprecated: use NewNSSharingCollaborationModeRestrictionWithDisabledMode instead.
-var NewSharingCollaborationModeRestrictionWithDisabledMode = NewNSSharingCollaborationModeRestrictionWithDisabledMode
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledMode] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledMode(disabledMode NSSharingCollaborationMode) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledMode(disabledMode)
+}
 
 // disabledMode: The disabled type of sharing
 //
@@ -184,8 +192,12 @@ func NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMess
 	return NSSharingCollaborationModeRestrictionFromID(rv)
 }
 
-// Deprecated: use NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage instead.
-var NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage = NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessage(disabledMode, alertTitle, alertMessage)
+}
 
 // disabledMode: The disabled type of sharing
 //
@@ -202,8 +214,12 @@ func NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMess
 	return NSSharingCollaborationModeRestrictionFromID(rv)
 }
 
-// Deprecated: use NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle instead.
-var NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle = NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitle(disabledMode, alertTitle, alertMessage, alertDismissButtonTitle)
+}
 
 // disabledMode: The disabled type of sharing
 //
@@ -225,8 +241,12 @@ func NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMess
 	return NSSharingCollaborationModeRestrictionFromID(rv)
 }
 
-// Deprecated: use NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL instead.
-var NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL = NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL
+// Deprecated: Use [NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL] instead.
+//
+//go:fix inline
+func NewSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(disabledMode NSSharingCollaborationMode, alertTitle string, alertMessage string, alertDismissButtonTitle string, alertRecoverySuggestionButtonTitle string, alertRecoverySuggestionButtonLaunchURL foundation.NSURL) NSSharingCollaborationModeRestriction {
+	return NewNSSharingCollaborationModeRestrictionWithDisabledModeAlertTitleAlertMessageAlertDismissButtonTitleAlertRecoverySuggestionButtonTitleAlertRecoverySuggestionButtonLaunchURL(disabledMode, alertTitle, alertMessage, alertDismissButtonTitle, alertRecoverySuggestionButtonTitle, alertRecoverySuggestionButtonLaunchURL)
+}
 
 // disabledMode: The disabled type of sharing
 //

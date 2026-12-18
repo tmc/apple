@@ -60,7 +60,7 @@ func (vc VMUSamplerClass) Alloc() VMUSampler {
 //   - [VMUSampler.Pid]
 //   - [VMUSampler.PreloadSymbols]
 //   - [VMUSampler.PrintRecursiveBacktraceThreadIndex]
-//   - [VMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
+//   - [VMUSampler.RecordSampleToTimestampThread]
 //   - [VMUSampler.SampleAllThreadsOnce]
 //   - [VMUSampler.SampleCount]
 //   - [VMUSampler.SampleForDurationInterval]
@@ -125,7 +125,7 @@ var _ IVMUSampler = VMUSampler{}
 //   - [IVMUSampler.Pid]
 //   - [IVMUSampler.PreloadSymbols]
 //   - [IVMUSampler.PrintRecursiveBacktraceThreadIndex]
-//   - [IVMUSampler.RecordSampleToTimestampThreadClearMemoryCache]
+//   - [IVMUSampler.RecordSampleToTimestampThread]
 //   - [IVMUSampler.SampleAllThreadsOnce]
 //   - [IVMUSampler.SampleCount]
 //   - [IVMUSampler.SampleForDurationInterval]
@@ -179,7 +179,7 @@ type IVMUSampler interface {
 	Pid() int32
 	PreloadSymbols()
 	PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32)
-	RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64
+	RecordSampleToTimestampThread(to objectivec.IObject, timestamp uint64, thread uint32) uint64
 	SampleAllThreadsOnce() objectivec.IObject
 	SampleCount() uint32
 	SampleForDurationInterval(duration uint32, interval uint32)
@@ -391,8 +391,8 @@ func (v VMUSampler) PreloadSymbols() {
 func (v VMUSampler) PrintRecursiveBacktraceThreadIndex(backtrace objectivec.IObject, index uint32) {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("printRecursiveBacktrace:threadIndex:"), backtrace, index)
 }
-func (v VMUSampler) RecordSampleToTimestampThreadClearMemoryCache(to objectivec.IObject, timestamp uint64, thread uint32, cache bool) uint64 {
-	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("recordSampleTo:timestamp:thread:clearMemoryCache:"), to, timestamp, thread, cache)
+func (v VMUSampler) RecordSampleToTimestampThread(to objectivec.IObject, timestamp uint64, thread uint32) uint64 {
+	rv := objc.SendIfResponds[uint64](v.ID, objc.Sel("recordSampleTo:timestamp:thread:"), to, timestamp, thread)
 	return rv
 }
 func (v VMUSampler) SampleAllThreadsOnce() objectivec.IObject {

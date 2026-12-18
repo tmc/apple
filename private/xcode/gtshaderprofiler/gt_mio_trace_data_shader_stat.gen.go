@@ -100,6 +100,10 @@ func NewGTMioTraceDataShaderStat() GTMioTraceDataShaderStat {
 
 func NewGTMioTraceDataShaderStatWithStat(stat GTMioTraceDataShaderStatInternal) GTMioTraceDataShaderStat {
 	instance := getGTMioTraceDataShaderStatClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStat:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceDataShaderStat{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStat:"), stat)
 	return GTMioTraceDataShaderStatFromID(rv)
 }

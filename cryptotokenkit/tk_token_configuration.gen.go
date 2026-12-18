@@ -164,7 +164,6 @@ func (t TKTokenConfiguration) CertificateForObjectIDError(objectID TKTokenObject
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("certificateForObjectID:error:"), objectID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return TKTokenKeychainCertificate{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return TKTokenKeychainCertificateFromID(rv), nil
@@ -191,7 +190,6 @@ func (t TKTokenConfiguration) KeyForObjectIDError(objectID TKTokenObjectID) (ITK
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("keyForObjectID:error:"), objectID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return TKTokenKeychainKey{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return TKTokenKeychainKeyFromID(rv), nil

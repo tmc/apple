@@ -106,8 +106,12 @@ func NewMTLBlitPassDescriptor() MTLBlitPassDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLBlitPassDescriptor instead.
-var NewBlitPassDescriptor = NewMTLBlitPassDescriptor
+// Deprecated: Use [NewMTLBlitPassDescriptor] instead.
+//
+//go:fix inline
+func NewBlitPassDescriptor() MTLBlitPassDescriptor {
+	return NewMTLBlitPassDescriptor()
+}
 
 // Creates a new blit pass descriptor with a default configuration.
 //

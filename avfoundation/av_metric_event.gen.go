@@ -108,8 +108,12 @@ func NewAVMetricEvent() AVMetricEvent {
 	return rv
 }
 
-// Deprecated: use NewAVMetricEvent instead.
-var NewMetricEvent = NewAVMetricEvent
+// Deprecated: Use [NewAVMetricEvent] instead.
+//
+//go:fix inline
+func NewMetricEvent() AVMetricEvent {
+	return NewAVMetricEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricEventWithCoder(coder foundation.INSCoder) AVMetricEvent {
@@ -118,8 +122,12 @@ func NewAVMetricEventWithCoder(coder foundation.INSCoder) AVMetricEvent {
 	return AVMetricEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricEventWithCoder instead.
-var NewMetricEventWithCoder = NewAVMetricEventWithCoder
+// Deprecated: Use [NewAVMetricEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricEventWithCoder(coder foundation.INSCoder) AVMetricEvent {
+	return NewAVMetricEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func (m AVMetricEvent) InitWithCoder(coder foundation.INSCoder) AVMetricEvent {

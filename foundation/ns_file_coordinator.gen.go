@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -256,8 +257,12 @@ func NewNSFileCoordinator() NSFileCoordinator {
 	return rv
 }
 
-// Deprecated: use NewNSFileCoordinator instead.
-var NewFileCoordinator = NewNSFileCoordinator
+// Deprecated: Use [NewNSFileCoordinator] instead.
+//
+//go:fix inline
+func NewFileCoordinator() NSFileCoordinator {
+	return NewNSFileCoordinator()
+}
 
 // Initializes and returns a file coordinator object using the specified file
 // presenter.
@@ -317,8 +322,12 @@ func NewNSFileCoordinatorWithFilePresenter(filePresenterOrNil NSFilePresenter) N
 	return NSFileCoordinatorFromID(rv)
 }
 
-// Deprecated: use NewNSFileCoordinatorWithFilePresenter instead.
-var NewFileCoordinatorWithFilePresenter = NewNSFileCoordinatorWithFilePresenter
+// Deprecated: Use [NewNSFileCoordinatorWithFilePresenter] instead.
+//
+//go:fix inline
+func NewFileCoordinatorWithFilePresenter(filePresenterOrNil NSFilePresenter) NSFileCoordinator {
+	return NewNSFileCoordinatorWithFilePresenter(filePresenterOrNil)
+}
 
 // Initializes and returns a file coordinator object using the specified file
 // presenter.
@@ -1094,29 +1103,27 @@ func (_NSFileCoordinatorClass NSFileCoordinatorClass) FilePresenters() []objecti
 // CoordinateReadingItemAtURLOptionsErrorByAccessorSync is a synchronous wrapper around [NSFileCoordinator.CoordinateReadingItemAtURLOptionsErrorByAccessor].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileCoordinator) CoordinateReadingItemAtURLOptionsErrorByAccessorSync(ctx context.Context, url INSURL, options NSFileCoordinatorReadingOptions, outError *objc.ID) (*NSURL, error) {
-	done := make(chan *NSURL, 1)
-	f.CoordinateReadingItemAtURLOptionsErrorByAccessor(url, options, outError, func(val *NSURL) {
-		done <- val
+	done := objcresult.New(func(val *NSURL) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	f.CoordinateReadingItemAtURLOptionsErrorByAccessor(url, options, outError, func(val *NSURL) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }
 
 // CoordinateWritingItemAtURLOptionsErrorByAccessorSync is a synchronous wrapper around [NSFileCoordinator.CoordinateWritingItemAtURLOptionsErrorByAccessor].
 // It blocks until the completion handler fires or the context is cancelled.
 func (f NSFileCoordinator) CoordinateWritingItemAtURLOptionsErrorByAccessorSync(ctx context.Context, url INSURL, options NSFileCoordinatorWritingOptions, outError *objc.ID) (*NSURL, error) {
-	done := make(chan *NSURL, 1)
-	f.CoordinateWritingItemAtURLOptionsErrorByAccessor(url, options, outError, func(val *NSURL) {
-		done <- val
+	done := objcresult.New(func(val *NSURL) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	f.CoordinateWritingItemAtURLOptionsErrorByAccessor(url, options, outError, func(val *NSURL) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

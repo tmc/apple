@@ -106,7 +106,6 @@ func NewETOptimizerDefinitionWithOptimizationAlgorithmParametersError(algorithm 
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptimizationAlgorithm:parameters:error:"), algorithm, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETOptimizerDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -119,7 +118,6 @@ func (e ETOptimizerDefinition) InitWithOptimizationAlgorithmParametersError(algo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithOptimizationAlgorithm:parameters:error:"), algorithm, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETOptimizerDefinition{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ETOptimizerDefinitionFromID(rv), nil

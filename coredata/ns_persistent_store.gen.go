@@ -325,7 +325,6 @@ func (p NSPersistentStore) LoadMetadata() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("loadMetadata:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -385,7 +384,6 @@ func (_NSPersistentStoreClass NSPersistentStoreClass) MetadataForPersistentStore
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSPersistentStoreClass.class), objc.Sel("metadataForPersistentStoreWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -407,7 +405,6 @@ func (_NSPersistentStoreClass NSPersistentStoreClass) SetMetadataForPersistentSt
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSPersistentStoreClass.class), objc.Sel("setMetadata:forPersistentStoreWithURL:error:"), metadata, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

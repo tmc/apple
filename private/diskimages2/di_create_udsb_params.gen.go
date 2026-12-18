@@ -113,7 +113,6 @@ func NewDICreateUDSBParamsWithURLError(url foundation.NSURL) (DICreateUDSBParams
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateUDSBParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -131,7 +130,6 @@ func NewDICreateUDSBParamsWithURLNumBlocksError(url foundation.NSURL, blocks uin
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:numBlocks:error:"), url, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateUDSBParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

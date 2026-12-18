@@ -175,8 +175,12 @@ func NewNSWhoseSpecifier() NSWhoseSpecifier {
 	return rv
 }
 
-// Deprecated: use NewNSWhoseSpecifier instead.
-var NewWhoseSpecifier = NewNSWhoseSpecifier
+// Deprecated: Use [NewNSWhoseSpecifier] instead.
+//
+//go:fix inline
+func NewWhoseSpecifier() NSWhoseSpecifier {
+	return NewNSWhoseSpecifier()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSWhoseSpecifier/init(coder:)
 func NewNSWhoseSpecifierWithCoder(inCoder INSCoder) NSWhoseSpecifier {
@@ -185,8 +189,12 @@ func NewNSWhoseSpecifierWithCoder(inCoder INSCoder) NSWhoseSpecifier {
 	return NSWhoseSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSWhoseSpecifierWithCoder instead.
-var NewWhoseSpecifierWithCoder = NewNSWhoseSpecifierWithCoder
+// Deprecated: Use [NewNSWhoseSpecifierWithCoder] instead.
+//
+//go:fix inline
+func NewWhoseSpecifierWithCoder(inCoder INSCoder) NSWhoseSpecifier {
+	return NewNSWhoseSpecifierWithCoder(inCoder)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with the given
 // attributes.
@@ -211,8 +219,12 @@ func NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKey(class
 	return NSWhoseSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKey instead.
-var NewWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKey = NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKey
+// Deprecated: Use [NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string) NSWhoseSpecifier {
+	return NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKey(classDesc, container, property)
+}
 
 // Returns an [NSWhoseSpecifier] object initialized with the given attributes.
 //
@@ -241,8 +253,12 @@ func NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKeyTest(c
 	return NSWhoseSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKeyTest instead.
-var NewWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKeyTest = NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKeyTest
+// Deprecated: Use [NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKeyTest] instead.
+//
+//go:fix inline
+func NewWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKeyTest(classDesc INSScriptClassDescription, container INSScriptObjectSpecifier, property string, test INSScriptWhoseTest) NSWhoseSpecifier {
+	return NewNSWhoseSpecifierWithContainerClassDescriptionContainerSpecifierKeyTest(classDesc, container, property, test)
+}
 
 // Returns an [NSScriptObjectSpecifier] object initialized with a given
 // container specifier and key.
@@ -263,8 +279,12 @@ func NewNSWhoseSpecifierWithContainerSpecifierKey(container INSScriptObjectSpeci
 	return NSWhoseSpecifierFromID(rv)
 }
 
-// Deprecated: use NewNSWhoseSpecifierWithContainerSpecifierKey instead.
-var NewWhoseSpecifierWithContainerSpecifierKey = NewNSWhoseSpecifierWithContainerSpecifierKey
+// Deprecated: Use [NewNSWhoseSpecifierWithContainerSpecifierKey] instead.
+//
+//go:fix inline
+func NewWhoseSpecifierWithContainerSpecifierKey(container INSScriptObjectSpecifier, property string) NSWhoseSpecifier {
+	return NewNSWhoseSpecifierWithContainerSpecifierKey(container, property)
+}
 
 // Returns an [NSWhoseSpecifier] object initialized with the given attributes.
 //

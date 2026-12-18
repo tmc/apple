@@ -67,6 +67,5 @@ AVSpeechSynthesisVoice.Quality quality
 AVSpeechSynthesisVoice.VoiceTraits voiceTraits
 AVSpeechSynthesizer.IsPaused isPaused
 AVSpeechSynthesizer.IsSpeaking isSpeaking
-AVSpeechSynthesizer.SpeakUtterance _speakUtterance:
 AVSpeechUtterance.AttributedSpeechString attributedSpeechString
 AVSpeechUtterance.SpeechString speechString

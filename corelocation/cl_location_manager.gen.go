@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -151,6 +152,11 @@ func (cc CLLocationManagerClass) Alloc() CLLocationManager {
 //   - [CLLocationManager.Location]: The most recently retrieved user location.
 //   - [CLLocationManager.Heading]: The most recently reported heading.
 //
+// # Instance Properties
+//
+//   - [CLLocationManager.HeadingBody]
+//   - [CLLocationManager.SetHeadingBody]
+//
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager
 //
 // [Configuring your app to use location services]: https://developer.apple.com/documentation/CoreLocation/configuring-your-app-to-use-location-services
@@ -243,6 +249,11 @@ func CLLocationManagerFromID(id objc.ID) CLLocationManager {
 //
 //   - [ICLLocationManager.Location]: The most recently retrieved user location.
 //   - [ICLLocationManager.Heading]: The most recently reported heading.
+//
+// # Instance Properties
+//
+//   - [ICLLocationManager.HeadingBody]
+//   - [ICLLocationManager.SetHeadingBody]
 //
 // See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager
 type ICLLocationManager interface {
@@ -350,6 +361,11 @@ type ICLLocationManager interface {
 	Location() ICLLocation
 	// The most recently reported heading.
 	Heading() ICLHeading
+
+	// Topic: Instance Properties
+
+	HeadingBody() CLBodyIdentifiable
+	SetHeadingBody(value CLBodyIdentifiable)
 
 	// A Boolean value indicating whether the location manager is able to generate heading-related events.
 	HeadingAvailable() bool
@@ -573,7 +589,8 @@ func (l CLLocationManager) RequestAlwaysAuthorization() {
 //
 // [NSLocationTemporaryUsageDescriptionDictionary]: https://developer.apple.com/documentation/BundleResources/Information-Property-List/NSLocationTemporaryUsageDescriptionDictionary
 func (l CLLocationManager) RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion(purposeKey string, completion ErrorHandler) {
-	_block1, _ := NewErrorBlock(completion)
+	_block1, _cleanup1 := NewErrorBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](l.ID, objc.Sel("requestTemporaryFullAccuracyAuthorizationWithPurposeKey:completion:"), objc.String(purposeKey), _block1)
 }
 
@@ -1411,6 +1428,15 @@ func (l CLLocationManager) Heading() ICLHeading {
 	return CLHeadingFromID(objc.ID(rv))
 }
 
+// See: https://developer.apple.com/documentation/CoreLocation/CLLocationManager/headingBody
+func (l CLLocationManager) HeadingBody() CLBodyIdentifiable {
+	rv := objc.Send[objc.ID](l.ID, objc.Sel("headingBody"))
+	return CLBodyIdentifiableObjectFromID(rv)
+}
+func (l CLLocationManager) SetHeadingBody(value CLBodyIdentifiable) {
+	objc.Send[struct{}](l.ID, objc.Sel("setHeadingBody:"), value)
+}
+
 // A Boolean value indicating whether the location manager is able to generate
 // heading-related events.
 //
@@ -1487,14 +1513,19 @@ func (l CLLocationManager) RangedRegions() foundation.INSSet {
 // RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletionSync is a synchronous wrapper around [CLLocationManager.RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (l CLLocationManager) RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletionSync(ctx context.Context, purposeKey string) error {
-	done := make(chan error, 1)
-	l.RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion(purposeKey, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	l.RequestTemporaryFullAccuracyAuthorizationWithPurposeKeyCompletion(purposeKey, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

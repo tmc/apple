@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -168,7 +169,8 @@ func NewDTProcessorTraceTapConfigWithPlist(plist objectivec.IObject) DTProcessor
 }
 
 func (d DTProcessorTraceTapConfig) SetTapHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setTapHandler:"), _block0)
 }
 
@@ -253,14 +255,10 @@ func (d DTProcessorTraceTapConfig) SetTargetSystems(value foundation.INSSet) {
 // SetTapHandlerSync is a synchronous wrapper around [DTProcessorTraceTapConfig.SetTapHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTProcessorTraceTapConfig) SetTapHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetTapHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

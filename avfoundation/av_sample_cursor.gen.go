@@ -231,8 +231,12 @@ func NewAVSampleCursor() AVSampleCursor {
 	return rv
 }
 
-// Deprecated: use NewAVSampleCursor instead.
-var NewSampleCursor = NewAVSampleCursor
+// Deprecated: Use [NewAVSampleCursor] instead.
+//
+//go:fix inline
+func NewSampleCursor() AVSampleCursor {
+	return NewAVSampleCursor()
+}
 
 // Moves the cursor by a given delta time on the decode timeline.
 //

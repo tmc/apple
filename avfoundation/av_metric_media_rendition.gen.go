@@ -100,8 +100,12 @@ func NewAVMetricMediaRendition() AVMetricMediaRendition {
 	return rv
 }
 
-// Deprecated: use NewAVMetricMediaRendition instead.
-var NewMetricMediaRendition = NewAVMetricMediaRendition
+// Deprecated: Use [NewAVMetricMediaRendition] instead.
+//
+//go:fix inline
+func NewMetricMediaRendition() AVMetricMediaRendition {
+	return NewAVMetricMediaRendition()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaRendition/init(coder:)
 func NewAVMetricMediaRenditionWithCoder(coder foundation.INSCoder) AVMetricMediaRendition {
@@ -110,8 +114,12 @@ func NewAVMetricMediaRenditionWithCoder(coder foundation.INSCoder) AVMetricMedia
 	return AVMetricMediaRenditionFromID(rv)
 }
 
-// Deprecated: use NewAVMetricMediaRenditionWithCoder instead.
-var NewMetricMediaRenditionWithCoder = NewAVMetricMediaRenditionWithCoder
+// Deprecated: Use [NewAVMetricMediaRenditionWithCoder] instead.
+//
+//go:fix inline
+func NewMetricMediaRenditionWithCoder(coder foundation.INSCoder) AVMetricMediaRendition {
+	return NewAVMetricMediaRenditionWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaRendition/init(coder:)
 func (m AVMetricMediaRendition) InitWithCoder(coder foundation.INSCoder) AVMetricMediaRendition {

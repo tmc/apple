@@ -19,6 +19,9 @@ type GPURawCounterProtocol interface {
 
 	// Name protocol.
 	Name() objectivec.IObject
+
+	// SubEventList protocol.
+	SubEventList() objectivec.IObject
 }
 
 // GPURawCounterProtocolObject wraps an existing Objective-C object that conforms to the GPURawCounterProtocol protocol.
@@ -48,5 +51,9 @@ func (o GPURawCounterProtocolObject) Description() objectivec.IObject {
 }
 func (o GPURawCounterProtocolObject) Name() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("name"))
+	return objectivec.Object{ID: rv}
+}
+func (o GPURawCounterProtocolObject) SubEventList() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("subEventList"))
 	return objectivec.Object{ID: rv}
 }

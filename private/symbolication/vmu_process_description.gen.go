@@ -68,6 +68,8 @@ func (vc VMUProcessDescriptionClass) Alloc() VMUProcessDescription {
 //   - [VMUProcessDescription.DateAndVersionDescription]
 //   - [VMUProcessDescription.DisplayName]
 //   - [VMUProcessDescription.ExecutablePath]
+//   - [VMUProcessDescription.HasRootsPresent]
+//   - [VMUProcessDescription.SetHasRootsPresent]
 //   - [VMUProcessDescription.IdleExitStatus]
 //   - [VMUProcessDescription.Is64Bit]
 //   - [VMUProcessDescription.IsTranslated]
@@ -85,9 +87,9 @@ func (vc VMUProcessDescriptionClass) Alloc() VMUProcessDescription {
 //   - [VMUProcessDescription.ProcessVersion]
 //   - [VMUProcessDescription.ProcessVersionDictionary]
 //   - [VMUProcessDescription.SetCrashReporterInfo]
-//   - [VMUProcessDescription.TargetUsesExtraPointerBits]
 //   - [VMUProcessDescription.Task]
 //   - [VMUProcessDescription.TaskIsCorpse]
+//   - [VMUProcessDescription.UsesMTE]
 //   - [VMUProcessDescription.ValueForEnvVar]
 //   - [VMUProcessDescription.InitFromCorpseOrCore]
 //   - [VMUProcessDescription.InitFromLiveProcess]
@@ -134,6 +136,8 @@ var _ IVMUProcessDescription = VMUProcessDescription{}
 //   - [IVMUProcessDescription.DateAndVersionDescription]
 //   - [IVMUProcessDescription.DisplayName]
 //   - [IVMUProcessDescription.ExecutablePath]
+//   - [IVMUProcessDescription.HasRootsPresent]
+//   - [IVMUProcessDescription.SetHasRootsPresent]
 //   - [IVMUProcessDescription.IdleExitStatus]
 //   - [IVMUProcessDescription.Is64Bit]
 //   - [IVMUProcessDescription.IsTranslated]
@@ -151,9 +155,9 @@ var _ IVMUProcessDescription = VMUProcessDescription{}
 //   - [IVMUProcessDescription.ProcessVersion]
 //   - [IVMUProcessDescription.ProcessVersionDictionary]
 //   - [IVMUProcessDescription.SetCrashReporterInfo]
-//   - [IVMUProcessDescription.TargetUsesExtraPointerBits]
 //   - [IVMUProcessDescription.Task]
 //   - [IVMUProcessDescription.TaskIsCorpse]
+//   - [IVMUProcessDescription.UsesMTE]
 //   - [IVMUProcessDescription.ValueForEnvVar]
 //   - [IVMUProcessDescription.InitFromCorpseOrCore]
 //   - [IVMUProcessDescription.InitFromLiveProcess]
@@ -189,6 +193,8 @@ type IVMUProcessDescription interface {
 	DateAndVersionDescription() objectivec.IObject
 	DisplayName() objectivec.IObject
 	ExecutablePath() objectivec.IObject
+	HasRootsPresent() bool
+	SetHasRootsPresent(value bool)
 	IdleExitStatus() uint32
 	Is64Bit() bool
 	IsTranslated() bool
@@ -206,9 +212,9 @@ type IVMUProcessDescription interface {
 	ProcessVersion() objectivec.IObject
 	ProcessVersionDictionary() objectivec.IObject
 	SetCrashReporterInfo()
-	TargetUsesExtraPointerBits(bits uint32) bool
 	Task() uint32
 	TaskIsCorpse() bool
+	UsesMTE() bool
 	ValueForEnvVar(var_ objectivec.IObject) objectivec.IObject
 	InitFromCorpseOrCore() bool
 	InitFromLiveProcess()
@@ -583,16 +589,16 @@ func (v VMUProcessDescription) ProcessVersionDictionary() objectivec.IObject {
 func (v VMUProcessDescription) SetCrashReporterInfo() {
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setCrashReporterInfo"))
 }
-func (v VMUProcessDescription) TargetUsesExtraPointerBits(bits uint32) bool {
-	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("targetUsesExtraPointerBits:"), bits)
-	return rv
-}
 func (v VMUProcessDescription) Task() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("task"))
 	return rv
 }
 func (v VMUProcessDescription) TaskIsCorpse() bool {
 	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("taskIsCorpse"))
+	return rv
+}
+func (v VMUProcessDescription) UsesMTE() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("usesMTE"))
 	return rv
 }
 func (v VMUProcessDescription) ValueForEnvVar(var_ objectivec.IObject) objectivec.IObject {
@@ -636,6 +642,13 @@ func (_VMUProcessDescriptionClass VMUProcessDescriptionClass) SymbolicatorFromBi
 	return CSTypeRef(rv)
 }
 
+func (v VMUProcessDescription) HasRootsPresent() bool {
+	rv := objc.SendIfResponds[bool](v.ID, objc.Sel("hasRootsPresent"))
+	return rv
+}
+func (v VMUProcessDescription) SetHasRootsPresent(value bool) {
+	objc.SendIfResponds[struct{}](v.ID, objc.Sel("setHasRootsPresent:"), value)
+}
 func (v VMUProcessDescription) IdleExitStatus() uint32 {
 	rv := objc.SendIfResponds[uint32](v.ID, objc.Sel("idleExitStatus"))
 	return rv

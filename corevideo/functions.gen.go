@@ -1048,7 +1048,7 @@ func TryCVDisplayLinkSetOutputHandler(displayLink CVDisplayLinkRef, handler CVDi
 		return handler(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _cVDisplayLinkSetOutputHandler(displayLink, _block0), nil
 }
 

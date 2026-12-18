@@ -101,8 +101,12 @@ func NewMTLIntersectionFunctionTableDescriptor() MTLIntersectionFunctionTableDes
 	return rv
 }
 
-// Deprecated: use NewMTLIntersectionFunctionTableDescriptor instead.
-var NewIntersectionFunctionTableDescriptor = NewMTLIntersectionFunctionTableDescriptor
+// Deprecated: Use [NewMTLIntersectionFunctionTableDescriptor] instead.
+//
+//go:fix inline
+func NewIntersectionFunctionTableDescriptor() MTLIntersectionFunctionTableDescriptor {
+	return NewMTLIntersectionFunctionTableDescriptor()
+}
 
 // Creates an intersection function table descriptor.
 //

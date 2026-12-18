@@ -67,7 +67,8 @@ func WKDownloadDelegateObjectFromID(id objc.ID) WKDownloadDelegateObject {
 //
 // See: https://developer.apple.com/documentation/WebKit/WKDownloadDelegate/download(_:decideDestinationUsing:suggestedFilename:completionHandler:)
 func (o WKDownloadDelegateObject) DownloadDecideDestinationUsingResponseSuggestedFilenameCompletionHandler(download IWKDownload, response foundation.NSURLResponse, suggestedFilename string, completionHandler URLHandler) {
-	_block3, _ := NewURLBlock(completionHandler)
+	_block3, _cleanup3 := NewURLBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("download:decideDestinationUsingResponse:suggestedFilename:completionHandler:"), download, response, objc.String(suggestedFilename), _block3)
 }
 
@@ -123,7 +124,8 @@ func (o WKDownloadDelegateObject) DownloadDidFailWithErrorResumeData(download IW
 //
 // [URLSession.AuthChallengeDisposition.rejectProtectionSpace]: https://developer.apple.com/documentation/Foundation/URLSession/AuthChallengeDisposition/rejectProtectionSpace
 func (o WKDownloadDelegateObject) DownloadDidReceiveAuthenticationChallengeCompletionHandler(download IWKDownload, challenge foundation.NSURLAuthenticationChallenge, completionHandler IntURLCredentialHandler) {
-	_block2, _ := NewIntURLCredentialBlock(completionHandler)
+	_block2, _cleanup2 := NewIntURLCredentialBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("download:didReceiveAuthenticationChallenge:completionHandler:"), download, challenge, _block2)
 }
 
@@ -149,13 +151,15 @@ func (o WKDownloadDelegateObject) DownloadDidReceiveAuthenticationChallengeCompl
 //
 // See: https://developer.apple.com/documentation/WebKit/WKDownloadDelegate/download(_:willPerformHTTPRedirection:newRequest:decisionHandler:)
 func (o WKDownloadDelegateObject) DownloadWillPerformHTTPRedirectionNewRequestDecisionHandler(download IWKDownload, response foundation.NSHTTPURLResponse, request foundation.NSURLRequest, decisionHandler WKDownloadRedirectPolicyHandler) {
-	_block3, _ := NewWKDownloadRedirectPolicyBlock(decisionHandler)
+	_block3, _cleanup3 := NewWKDownloadRedirectPolicyBlock(decisionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](o.ID, objc.Sel("download:willPerformHTTPRedirection:newRequest:decisionHandler:"), download, response, request, _block3)
 }
 
 // See: https://developer.apple.com/documentation/WebKit/WKDownloadDelegate/download(_:decidePlaceholderPolicy:)
 func (o WKDownloadDelegateObject) DownloadDecidePlaceholderPolicy(download IWKDownload, completionHandler IntURLHandler) {
-	_block1, _ := NewIntURLBlock(completionHandler)
+	_block1, _cleanup1 := NewIntURLBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("download:decidePlaceholderPolicy:"), download, _block1)
 }
 
@@ -166,7 +170,8 @@ func (o WKDownloadDelegateObject) DownloadDidReceiveFinalURL(download IWKDownloa
 
 // See: https://developer.apple.com/documentation/WebKit/WKDownloadDelegate/download(_:didReceivePlaceholderURL:completionHandler:)
 func (o WKDownloadDelegateObject) DownloadDidReceivePlaceholderURLCompletionHandler(download IWKDownload, url foundation.NSURL, completionHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(completionHandler)
+	_block2, _cleanup2 := NewVoidBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("download:didReceivePlaceholderURL:completionHandler:"), download, url, _block2)
 }
 

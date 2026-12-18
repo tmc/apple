@@ -104,8 +104,12 @@ func NewAVRenderedCaptionImage() AVRenderedCaptionImage {
 	return rv
 }
 
-// Deprecated: use NewAVRenderedCaptionImage instead.
-var NewRenderedCaptionImage = NewAVRenderedCaptionImage
+// Deprecated: Use [NewAVRenderedCaptionImage] instead.
+//
+//go:fix inline
+func NewRenderedCaptionImage() AVRenderedCaptionImage {
+	return NewAVRenderedCaptionImage()
+}
 
 // An object that contains pixel data for the rendered caption.
 //

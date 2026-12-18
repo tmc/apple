@@ -45,15 +45,15 @@ func (dc DTAssetResponseBrokerClass) Alloc() DTAssetResponseBroker {
 
 // # Methods
 //
-//   - [DTAssetResponseBroker.ActiveHandlerWithIdentifier]
-//   - [DTAssetResponseBroker.ActiveHandlers]
-//   - [DTAssetResponseBroker.SetActiveHandlers]
-//   - [DTAssetResponseBroker.ActiveHandlersQueue]
-//   - [DTAssetResponseBroker.SetActiveHandlersQueue]
 //   - [DTAssetResponseBroker.CanContinueServingRequestWithIdentifier]
 //   - [DTAssetResponseBroker.ForwardMessage]
-//   - [DTAssetResponseBroker.RegisterHandler]
-//   - [DTAssetResponseBroker.UnregisterHandler]
+//   - [DTAssetResponseBroker.HandlerForIdentifier]
+//   - [DTAssetResponseBroker.Handlers]
+//   - [DTAssetResponseBroker.SetHandlers]
+//   - [DTAssetResponseBroker.HandlersQueue]
+//   - [DTAssetResponseBroker.SetHandlersQueue]
+//   - [DTAssetResponseBroker.RegisterHandlerForIdentifier]
+//   - [DTAssetResponseBroker.UnregisterIdentifier]
 type DTAssetResponseBroker struct {
 	objectivec.Object
 }
@@ -70,29 +70,29 @@ var _ IDTAssetResponseBroker = DTAssetResponseBroker{}
 //
 // # Methods
 //
-//   - [IDTAssetResponseBroker.ActiveHandlerWithIdentifier]
-//   - [IDTAssetResponseBroker.ActiveHandlers]
-//   - [IDTAssetResponseBroker.SetActiveHandlers]
-//   - [IDTAssetResponseBroker.ActiveHandlersQueue]
-//   - [IDTAssetResponseBroker.SetActiveHandlersQueue]
 //   - [IDTAssetResponseBroker.CanContinueServingRequestWithIdentifier]
 //   - [IDTAssetResponseBroker.ForwardMessage]
-//   - [IDTAssetResponseBroker.RegisterHandler]
-//   - [IDTAssetResponseBroker.UnregisterHandler]
+//   - [IDTAssetResponseBroker.HandlerForIdentifier]
+//   - [IDTAssetResponseBroker.Handlers]
+//   - [IDTAssetResponseBroker.SetHandlers]
+//   - [IDTAssetResponseBroker.HandlersQueue]
+//   - [IDTAssetResponseBroker.SetHandlersQueue]
+//   - [IDTAssetResponseBroker.RegisterHandlerForIdentifier]
+//   - [IDTAssetResponseBroker.UnregisterIdentifier]
 type IDTAssetResponseBroker interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
-	ActiveHandlerWithIdentifier(identifier objectivec.IObject) objectivec.IObject
-	ActiveHandlers() foundation.INSDictionary
-	SetActiveHandlers(value foundation.INSDictionary)
-	ActiveHandlersQueue() objectivec.Object
-	SetActiveHandlersQueue(value objectivec.Object)
 	CanContinueServingRequestWithIdentifier(identifier objectivec.IObject) bool
 	ForwardMessage(message objectivec.IObject)
-	RegisterHandler(handler objectivec.IObject)
-	UnregisterHandler(handler objectivec.IObject)
+	HandlerForIdentifier(identifier objectivec.IObject)
+	Handlers() foundation.INSDictionary
+	SetHandlers(value foundation.INSDictionary)
+	HandlersQueue() objectivec.Object
+	SetHandlersQueue(value objectivec.Object)
+	RegisterHandlerForIdentifier(handler VoidHandler, identifier objectivec.IObject)
+	UnregisterIdentifier(identifier objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -114,10 +114,6 @@ func NewDTAssetResponseBroker() DTAssetResponseBroker {
 	return rv
 }
 
-func (d DTAssetResponseBroker) ActiveHandlerWithIdentifier(identifier objectivec.IObject) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeHandlerWithIdentifier:"), identifier)
-	return objectivec.Object{ID: rv}
-}
 func (d DTAssetResponseBroker) CanContinueServingRequestWithIdentifier(identifier objectivec.IObject) bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("canContinueServingRequestWithIdentifier:"), identifier)
 	return rv
@@ -125,11 +121,16 @@ func (d DTAssetResponseBroker) CanContinueServingRequestWithIdentifier(identifie
 func (d DTAssetResponseBroker) ForwardMessage(message objectivec.IObject) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("forwardMessage:"), message)
 }
-func (d DTAssetResponseBroker) RegisterHandler(handler objectivec.IObject) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("registerHandler:"), handler)
+func (d DTAssetResponseBroker) HandlerForIdentifier(identifier objectivec.IObject) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handlerForIdentifier:"), identifier)
 }
-func (d DTAssetResponseBroker) UnregisterHandler(handler objectivec.IObject) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unregisterHandler:"), handler)
+func (d DTAssetResponseBroker) RegisterHandlerForIdentifier(handler VoidHandler, identifier objectivec.IObject) {
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("registerHandler:forIdentifier:"), _block0, identifier)
+}
+func (d DTAssetResponseBroker) UnregisterIdentifier(identifier objectivec.IObject) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("unregisterIdentifier:"), identifier)
 }
 
 func (_DTAssetResponseBrokerClass DTAssetResponseBrokerClass) SharedBroker() DTAssetResponseBroker {
@@ -137,17 +138,17 @@ func (_DTAssetResponseBrokerClass DTAssetResponseBrokerClass) SharedBroker() DTA
 	return DTAssetResponseBrokerFromID(rv)
 }
 
-func (d DTAssetResponseBroker) ActiveHandlers() foundation.INSDictionary {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeHandlers"))
+func (d DTAssetResponseBroker) Handlers() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("handlers"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
 }
-func (d DTAssetResponseBroker) SetActiveHandlers(value foundation.INSDictionary) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setActiveHandlers:"), value)
+func (d DTAssetResponseBroker) SetHandlers(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHandlers:"), value)
 }
-func (d DTAssetResponseBroker) ActiveHandlersQueue() objectivec.Object {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("activeHandlersQueue"))
+func (d DTAssetResponseBroker) HandlersQueue() objectivec.Object {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("handlersQueue"))
 	return objectivec.ObjectFromID(objc.ID(rv))
 }
-func (d DTAssetResponseBroker) SetActiveHandlersQueue(value objectivec.Object) {
-	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setActiveHandlersQueue:"), value)
+func (d DTAssetResponseBroker) SetHandlersQueue(value objectivec.Object) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setHandlersQueue:"), value)
 }

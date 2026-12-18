@@ -356,8 +356,12 @@ func NewNSXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
 	return XMLNodeFromID(rv)
 }
 
-// Deprecated: use NewNSXMLNodeWithKind instead.
-var NewXMLNodeWithKind = NewNSXMLNodeWithKind
+// Deprecated: Use [NewNSXMLNodeWithKind] instead.
+//
+//go:fix inline
+func NewXMLNodeWithKind(kind NSXMLNodeKind) XMLNode {
+	return NewNSXMLNodeWithKind(kind)
+}
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind and one or more initialization options.
@@ -394,8 +398,12 @@ func NewNSXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) X
 	return XMLNodeFromID(rv)
 }
 
-// Deprecated: use NewNSXMLNodeWithKindOptions instead.
-var NewXMLNodeWithKindOptions = NewNSXMLNodeWithKindOptions
+// Deprecated: Use [NewNSXMLNodeWithKindOptions] instead.
+//
+//go:fix inline
+func NewXMLNodeWithKindOptions(kind NSXMLNodeKind, options NSXMLNodeOptions) XMLNode {
+	return NewNSXMLNodeWithKindOptions(kind, options)
+}
 
 // Returns an [NSXMLNode] instance initialized with the constant indicating
 // node kind.
@@ -603,7 +611,6 @@ func (x XMLNode) NodesForXPathError(xpath string) ([]NSXMLNode, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](x.ID, objc.Sel("nodesForXPath:error:"), objc.String(xpath), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) NSXMLNode {
@@ -632,7 +639,6 @@ func (x XMLNode) ObjectsForXQueryError(xquery string) (INSArray, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("objectsForXQuery:error:"), objc.String(xquery), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return NSArrayFromID(rv), nil
@@ -660,7 +666,6 @@ func (x XMLNode) ObjectsForXQueryConstantsError(xquery string, constants INSDict
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](x.ID, objc.Sel("objectsForXQuery:constants:error:"), objc.String(xquery), constants, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, NSErrorFrom(errorPtr)
 	}
 	return NSArrayFromID(rv), nil

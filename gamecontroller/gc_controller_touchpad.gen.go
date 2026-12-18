@@ -62,12 +62,9 @@ func (gc GCControllerTouchpadClass) Alloc() GCControllerTouchpad {
 //
 // # Getting change information
 //
-//   - [GCControllerTouchpad.TouchDown]: The block that the element calls when the user begins touching the touchpad.
-//   - [GCControllerTouchpad.SetTouchDown]
-//   - [GCControllerTouchpad.TouchMoved]: The block that the element calls when the user continues touching the touchpad, not when the user begins or ends touching the touchpad.
-//   - [GCControllerTouchpad.SetTouchMoved]
-//   - [GCControllerTouchpad.TouchUp]: The block that the element calls when the user finishes touching the touchpad.
-//   - [GCControllerTouchpad.SetTouchUp]
+//   - [GCControllerTouchpad.SetTouchDown]: The block that the element calls when the user begins touching the touchpad.
+//   - [GCControllerTouchpad.SetTouchMoved]: The block that the element calls when the user continues touching the touchpad, not when the user begins or ends touching the touchpad.
+//   - [GCControllerTouchpad.SetTouchUp]: The block that the element calls when the user finishes touching the touchpad.
 //
 // # Setting snapshot values
 //
@@ -103,12 +100,9 @@ func GCControllerTouchpadFromID(id objc.ID) GCControllerTouchpad {
 //
 // # Getting change information
 //
-//   - [IGCControllerTouchpad.TouchDown]: The block that the element calls when the user begins touching the touchpad.
-//   - [IGCControllerTouchpad.SetTouchDown]
-//   - [IGCControllerTouchpad.TouchMoved]: The block that the element calls when the user continues touching the touchpad, not when the user begins or ends touching the touchpad.
-//   - [IGCControllerTouchpad.SetTouchMoved]
-//   - [IGCControllerTouchpad.TouchUp]: The block that the element calls when the user finishes touching the touchpad.
-//   - [IGCControllerTouchpad.SetTouchUp]
+//   - [IGCControllerTouchpad.SetTouchDown]: The block that the element calls when the user begins touching the touchpad.
+//   - [IGCControllerTouchpad.SetTouchMoved]: The block that the element calls when the user continues touching the touchpad, not when the user begins or ends touching the touchpad.
+//   - [IGCControllerTouchpad.SetTouchUp]: The block that the element calls when the user finishes touching the touchpad.
 //
 // # Setting snapshot values
 //
@@ -136,13 +130,10 @@ type IGCControllerTouchpad interface {
 	// Topic: Getting change information
 
 	// The block that the element calls when the user begins touching the touchpad.
-	TouchDown() GCControllerTouchpadFloat32Float32Float32BoolHandler
 	SetTouchDown(value GCControllerTouchpadFloat32Float32Float32BoolHandler)
 	// The block that the element calls when the user continues touching the touchpad, not when the user begins or ends touching the touchpad.
-	TouchMoved() GCControllerTouchpadFloat32Float32Float32BoolHandler
 	SetTouchMoved(value GCControllerTouchpadFloat32Float32Float32BoolHandler)
 	// The block that the element calls when the user finishes touching the touchpad.
-	TouchUp() GCControllerTouchpadFloat32Float32Float32BoolHandler
 	SetTouchUp(value GCControllerTouchpadFloat32Float32Float32BoolHandler)
 
 	// Topic: Setting snapshot values
@@ -247,11 +238,6 @@ func (g GCControllerTouchpad) SetReportsAbsoluteTouchSurfaceValues(value bool) {
 // touchpad.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerTouchpad/touchDown
-func (g GCControllerTouchpad) TouchDown() GCControllerTouchpadFloat32Float32Float32BoolHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("touchDown"))
-	_ = rv
-	return nil
-}
 func (g GCControllerTouchpad) SetTouchDown(value GCControllerTouchpadFloat32Float32Float32BoolHandler) {
 	block, cleanup := NewGCControllerTouchpadFloat32Float32Float32BoolBlock(value)
 	defer cleanup()
@@ -262,11 +248,6 @@ func (g GCControllerTouchpad) SetTouchDown(value GCControllerTouchpadFloat32Floa
 // touchpad, not when the user begins or ends touching the touchpad.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerTouchpad/touchMoved
-func (g GCControllerTouchpad) TouchMoved() GCControllerTouchpadFloat32Float32Float32BoolHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("touchMoved"))
-	_ = rv
-	return nil
-}
 func (g GCControllerTouchpad) SetTouchMoved(value GCControllerTouchpadFloat32Float32Float32BoolHandler) {
 	block, cleanup := NewGCControllerTouchpadFloat32Float32Float32BoolBlock(value)
 	defer cleanup()
@@ -282,11 +263,6 @@ func (g GCControllerTouchpad) SetTouchMoved(value GCControllerTouchpadFloat32Flo
 // the touchpad.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerTouchpad/touchUp
-func (g GCControllerTouchpad) TouchUp() GCControllerTouchpadFloat32Float32Float32BoolHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("touchUp"))
-	_ = rv
-	return nil
-}
 func (g GCControllerTouchpad) SetTouchUp(value GCControllerTouchpadFloat32Float32Float32BoolHandler) {
 	block, cleanup := NewGCControllerTouchpadFloat32Float32Float32BoolBlock(value)
 	defer cleanup()

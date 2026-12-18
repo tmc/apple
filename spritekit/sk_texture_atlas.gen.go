@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -146,8 +147,12 @@ func NewSKTextureAtlas() SKTextureAtlas {
 	return rv
 }
 
-// Deprecated: use NewSKTextureAtlas instead.
-var NewTextureAtlas = NewSKTextureAtlas
+// Deprecated: Use [NewSKTextureAtlas] instead.
+//
+//go:fix inline
+func NewTextureAtlas() SKTextureAtlas {
+	return NewSKTextureAtlas()
+}
 
 // Creates a texture atlas from data stored in the app bundle.
 //
@@ -168,8 +173,12 @@ func NewSKTextureAtlasNamed(name string) SKTextureAtlas {
 	return SKTextureAtlasFromID(rv)
 }
 
-// Deprecated: use NewSKTextureAtlasNamed instead.
-var NewTextureAtlasNamed = NewSKTextureAtlasNamed
+// Deprecated: Use [NewSKTextureAtlasNamed] instead.
+//
+//go:fix inline
+func NewTextureAtlasNamed(name string) SKTextureAtlas {
+	return NewSKTextureAtlasNamed(name)
+}
 
 // Creates a texture atlas from a set of image files.
 //
@@ -210,8 +219,12 @@ func NewSKTextureAtlasWithDictionary(properties foundation.INSDictionary) SKText
 	return SKTextureAtlasFromID(rv)
 }
 
-// Deprecated: use NewSKTextureAtlasWithDictionary instead.
-var NewTextureAtlasWithDictionary = NewSKTextureAtlasWithDictionary
+// Deprecated: Use [NewSKTextureAtlasWithDictionary] instead.
+//
+//go:fix inline
+func NewTextureAtlasWithDictionary(properties foundation.INSDictionary) SKTextureAtlas {
+	return NewSKTextureAtlasWithDictionary(properties)
+}
 
 // Creates a texture from data stored in the texture atlas.
 //
@@ -316,14 +329,10 @@ func (t SKTextureAtlas) TextureNames() []string {
 // Preload is a synchronous wrapper around [SKTextureAtlas.PreloadWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t SKTextureAtlas) Preload(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.PreloadWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

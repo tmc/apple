@@ -1665,7 +1665,7 @@ func TryAERemoteProcessResolverScheduleWithRunLoop(ref AERemoteProcessResolverRe
 		callback(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_aERemoteProcessResolverScheduleWithRunLoop(ref, runLoop, runLoopMode, _block0, ctx)
 	return nil
 }
@@ -22179,7 +22179,7 @@ func TryLSSharedFileListAddObserver(inList LSSharedFileListRef, inRunloop corefo
 		callback(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_lSSharedFileListAddObserver(inList, inRunloop, inRunloopMode, _block0, context)
 	return nil
 }
@@ -22764,7 +22764,7 @@ func TryLSSharedFileListRemoveObserver(inList LSSharedFileListRef, inRunloop cor
 		callback(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_lSSharedFileListRemoveObserver(inList, inRunloop, inRunloopMode, _block0, context)
 	return nil
 }
@@ -24431,7 +24431,7 @@ func TryMDQuerySetCreateResultFunction(query MDQueryRef, func_ MDQueryCreateResu
 		return func_(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_mDQuerySetCreateResultFunction(query, _block0, context, cb)
 	return nil
 }
@@ -24463,7 +24463,7 @@ func TryMDQuerySetCreateValueFunction(query MDQueryRef, func_ MDQueryCreateValue
 		return func_(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_mDQuerySetCreateValueFunction(query, _block0, context, cb)
 	return nil
 }
@@ -24576,7 +24576,7 @@ func TryMDQuerySetSortComparator(query MDQueryRef, comparator MDQuerySortCompara
 		return comparator(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_mDQuerySetSortComparator(query, _block0, context)
 	return nil
 }
@@ -26920,7 +26920,7 @@ func TryNewAECoerceDescUPP(userRoutine AECoerceDescProcPtr) (AECoerceDescUPP, er
 		return userRoutine(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newAECoerceDescUPP(_block0), nil
 }
 
@@ -26953,7 +26953,7 @@ func TryNewAECoercePtrUPP(userRoutine AECoercePtrProcPtr) (AECoercePtrUPP, error
 		return userRoutine(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4, blockArg5)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newAECoercePtrUPP(_block0), nil
 }
 
@@ -26986,7 +26986,7 @@ func TryNewAEDisposeExternalUPP(userRoutine AEDisposeExternalProcPtr) (AEDispose
 		userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newAEDisposeExternalUPP(_block0), nil
 }
 
@@ -27019,7 +27019,7 @@ func TryNewAEEventHandlerUPP(userRoutine AEEventHandlerProcPtr) (AEEventHandlerU
 		return userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newAEEventHandlerUPP(_block0), nil
 }
 
@@ -27835,7 +27835,7 @@ func TryNewIndexToUCStringUPP(userRoutine IndexToUCStringProcPtr) (IndexToUCStri
 		return userRoutine(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newIndexToUCStringUPP(_block0), nil
 }
 
@@ -27898,7 +27898,7 @@ func TryNewOSLAccessorUPP(userRoutine OSLAccessorProcPtr) (OSLAccessorUPP, error
 		return userRoutine(blockArg0, blockArg1, blockArg2, blockArg3, blockArg4, blockArg5, blockArg6)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLAccessorUPP(_block0), nil
 }
 
@@ -27931,7 +27931,7 @@ func TryNewOSLAdjustMarksUPP(userRoutine OSLAdjustMarksProcPtr) (OSLAdjustMarksU
 		return userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLAdjustMarksUPP(_block0), nil
 }
 
@@ -27964,7 +27964,7 @@ func TryNewOSLCompareUPP(userRoutine OSLCompareProcPtr) (OSLCompareUPP, error) {
 		return userRoutine(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLCompareUPP(_block0), nil
 }
 
@@ -27997,7 +27997,7 @@ func TryNewOSLCountUPP(userRoutine OSLCountProcPtr) (OSLCountUPP, error) {
 		return userRoutine(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLCountUPP(_block0), nil
 }
 
@@ -28028,7 +28028,7 @@ func TryNewOSLDisposeTokenUPP(userRoutine OSLDisposeTokenProcPtr) (OSLDisposeTok
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) int16 { return userRoutine(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLDisposeTokenUPP(_block0), nil
 }
 
@@ -28059,7 +28059,7 @@ func TryNewOSLGetErrDescUPP(userRoutine OSLGetErrDescProcPtr) (OSLGetErrDescUPP,
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) int16 { return userRoutine(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLGetErrDescUPP(_block0), nil
 }
 
@@ -28092,7 +28092,7 @@ func TryNewOSLGetMarkTokenUPP(userRoutine OSLGetMarkTokenProcPtr) (OSLGetMarkTok
 		return userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLGetMarkTokenUPP(_block0), nil
 }
 
@@ -28125,7 +28125,7 @@ func TryNewOSLMarkUPP(userRoutine OSLMarkProcPtr) (OSLMarkUPP, error) {
 		return userRoutine(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _newOSLMarkUPP(_block0), nil
 }
 

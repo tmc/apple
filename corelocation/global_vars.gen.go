@@ -17,10 +17,34 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreLocation/kCLDistanceFilterNone
 	KCLDistanceFilterNone CLLocationDistance
+)
+
+var (
+	// CLTimeIntervalMax is a value representing an unlimited amount of time.
+	//
+	// See: https://developer.apple.com/documentation/CoreLocation/CLTimeIntervalMax
+	CLTimeIntervalMax foundation.NSTimeInterval
+)
+
+var (
+	// KCLErrorDomain is the domain for Core Location errors.
+	//
+	// See: https://developer.apple.com/documentation/CoreLocation/kCLErrorDomain
+	KCLErrorDomain string
+	// KCLErrorUserInfoAlternateRegionKey is a key in the user information dictionary of an error relating to a delayed region-monitoring response.
+	//
+	// See: https://developer.apple.com/documentation/CoreLocation/kCLErrorUserInfoAlternateRegionKey
+	KCLErrorUserInfoAlternateRegionKey string
+)
+
+var (
 	// KCLHeadingFilterNone is a constant indicating that all header values should be reported.
 	//
 	// See: https://developer.apple.com/documentation/CoreLocation/kCLHeadingFilterNone
 	KCLHeadingFilterNone CLLocationDegrees
+)
+
+var (
 	// KCLLocationAccuracyBest is the best level of accuracy available.
 	//
 	// See: https://developer.apple.com/documentation/CoreLocation/kCLLocationAccuracyBest
@@ -49,24 +73,6 @@ var (
 	//
 	// See: https://developer.apple.com/documentation/CoreLocation/kCLLocationAccuracyThreeKilometers
 	KCLLocationAccuracyThreeKilometers CLLocationAccuracy
-)
-
-var (
-	// CLTimeIntervalMax is a value representing an unlimited amount of time.
-	//
-	// See: https://developer.apple.com/documentation/CoreLocation/CLTimeIntervalMax
-	CLTimeIntervalMax foundation.NSTimeInterval
-)
-
-var (
-	// KCLErrorDomain is the domain for Core Location errors.
-	//
-	// See: https://developer.apple.com/documentation/CoreLocation/kCLErrorDomain
-	KCLErrorDomain string
-	// KCLErrorUserInfoAlternateRegionKey is a key in the user information dictionary of an error relating to a delayed region-monitoring response.
-	//
-	// See: https://developer.apple.com/documentation/CoreLocation/kCLErrorUserInfoAlternateRegionKey
-	KCLErrorUserInfoAlternateRegionKey string
 )
 
 var (

@@ -59,6 +59,9 @@ func CLPCReportingAccessObjectFromID(id objc.ID) CLPCReportingAccessObject {
 }
 
 func (o CLPCReportingAccessObject) EnableStatsError(stats objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("enableStats:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "enableStats:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("enableStats:error:"), stats)
 	if err != nil {
 		return false, err
@@ -78,6 +81,9 @@ func (o CLPCReportingAccessObject) ReadStats(stats *objc.ID) objectivec.IObject 
 	return objectivec.Object{ID: rv}
 }
 func (o CLPCReportingAccessObject) SchemaIDForStatIDError(id uint64) (uint64, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("schemaIDForStatID:error:")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "schemaIDForStatID:error:"}
+	}
 	rv, err := objc.SendWithError[uint64](o.ID, objc.Sel("schemaIDForStatID:error:"), id)
 	if err != nil {
 		return 0, err
@@ -85,12 +91,21 @@ func (o CLPCReportingAccessObject) SchemaIDForStatIDError(id uint64) (uint64, er
 	return rv, nil
 }
 func (o CLPCReportingAccessObject) SetNumberOfThreadGroupsError(groups objectivec.IObject) error {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setNumberOfThreadGroups:error:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setNumberOfThreadGroups:error:"}
+	}
 	return objc.CallWithError(o.ID, objc.Sel("setNumberOfThreadGroups:error:"), groups)
 }
 func (o CLPCReportingAccessObject) SetPreviousTimestampError(timestamp objectivec.IObject) error {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setPreviousTimestamp:error:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "setPreviousTimestamp:error:"}
+	}
 	return objc.CallWithError(o.ID, objc.Sel("setPreviousTimestamp:error:"), timestamp)
 }
 func (o CLPCReportingAccessObject) SetTGSortingMetricError(metric uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setTGSortingMetric:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setTGSortingMetric:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setTGSortingMetric:error:"), metric)
 	if err != nil {
 		return false, err

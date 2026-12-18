@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -354,7 +355,8 @@ func NewCameraFile() ICCameraFile {
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestThumbnailData(options:completion:)
 func (c ICCameraFile) RequestThumbnailDataWithOptionsCompletion(options foundation.INSDictionary, completion DataErrorHandler) {
-	_block1, _ := NewDataErrorBlock(completion)
+	_block1, _cleanup1 := NewDataErrorBlock(completion)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("requestThumbnailDataWithOptions:completion:"), options, _block1)
 }
 
@@ -368,7 +370,8 @@ func (c ICCameraFile) RequestThumbnailDataWithOptionsCompletion(options foundati
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestDownload(options:completion:)
 func (c ICCameraFile) RequestDownloadWithOptionsCompletion(options foundation.INSDictionary, completion StringErrorHandler) foundation.Progress {
-	_block1, _ := NewStringErrorBlock(completion)
+	_block1, _cleanup1 := NewStringErrorBlock(completion)
+	defer _cleanup1()
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("requestDownloadWithOptions:completion:"), options, _block1)
 	return foundation.NSProgressFromID(rv)
 }
@@ -383,19 +386,22 @@ func (c ICCameraFile) RequestDownloadWithOptionsCompletion(options foundation.IN
 //
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestReadData(atOffset:length:completion:)
 func (c ICCameraFile) RequestReadDataAtOffsetLengthCompletion(offset int64, length int64, completion DataErrorHandler) {
-	_block2, _ := NewDataErrorBlock(completion)
+	_block2, _cleanup2 := NewDataErrorBlock(completion)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("requestReadDataAtOffset:length:completion:"), offset, length, _block2)
 }
 
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestFingerprint(completion:)
 func (c ICCameraFile) RequestFingerprintWithCompletion(completion StringErrorHandler) {
-	_block0, _ := NewStringErrorBlock(completion)
+	_block0, _cleanup0 := NewStringErrorBlock(completion)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("requestFingerprintWithCompletion:"), _block0)
 }
 
 // See: https://developer.apple.com/documentation/ImageCaptureCore/ICCameraFile/requestSecurityScopedURL(completion:)
 func (c ICCameraFile) RequestSecurityScopedURLWithCompletion(completion URLErrorHandler) {
-	_block0, _ := NewURLErrorBlock(completion)
+	_block0, _cleanup0 := NewURLErrorBlock(completion)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("requestSecurityScopedURLWithCompletion:"), _block0)
 }
 
@@ -633,16 +639,26 @@ func (c ICCameraFile) RequestThumbnailDataWithOptionsCompletionSync(ctx context.
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.RequestThumbnailDataWithOptionsCompletion(options, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.RequestThumbnailDataWithOptionsCompletion(options, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RequestDownloadWithOptionsCompletionSync is a synchronous wrapper around [ICCameraFile.RequestDownloadWithOptionsCompletion].
@@ -652,16 +668,26 @@ func (c ICCameraFile) RequestDownloadWithOptionsCompletionSync(ctx context.Conte
 		val *string
 		err error
 	}
-	done := make(chan result, 1)
-	c.RequestDownloadWithOptionsCompletion(options, func(val *string, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.RequestDownloadWithOptionsCompletion(options, func(val *string, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RequestReadDataAtOffsetLengthCompletionSync is a synchronous wrapper around [ICCameraFile.RequestReadDataAtOffsetLengthCompletion].
@@ -671,16 +697,26 @@ func (c ICCameraFile) RequestReadDataAtOffsetLengthCompletionSync(ctx context.Co
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	c.RequestReadDataAtOffsetLengthCompletion(offset, length, func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.RequestReadDataAtOffsetLengthCompletion(offset, length, func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RequestFingerprint is a synchronous wrapper around [ICCameraFile.RequestFingerprintWithCompletion].
@@ -690,16 +726,26 @@ func (c ICCameraFile) RequestFingerprint(ctx context.Context) (*string, error) {
 		val *string
 		err error
 	}
-	done := make(chan result, 1)
-	c.RequestFingerprintWithCompletion(func(val *string, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.RequestFingerprintWithCompletion(func(val *string, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RequestSecurityScopedURL is a synchronous wrapper around [ICCameraFile.RequestSecurityScopedURLWithCompletion].
@@ -709,14 +755,24 @@ func (c ICCameraFile) RequestSecurityScopedURL(ctx context.Context) (*foundation
 		val *foundation.NSURL
 		err error
 	}
-	done := make(chan result, 1)
-	c.RequestSecurityScopedURLWithCompletion(func(val *foundation.NSURL, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.RequestSecurityScopedURLWithCompletion(func(val *foundation.NSURL, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

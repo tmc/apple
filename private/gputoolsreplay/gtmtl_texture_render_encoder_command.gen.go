@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/quartzcore"
 )
 
 // The class instance for the [GTMTLTextureRenderEncoderCommand] class.
@@ -128,8 +127,8 @@ type IGTMTLTextureRenderEncoderCommand interface {
 	SetShrinkToFit(value bool)
 	Texture() unsafe.Pointer
 	SetTexture(value unsafe.Pointer)
-	Transform() quartzcore.CATransform3D
-	SetTransform(value quartzcore.CATransform3D)
+	Transform() CATransform3D
+	SetTransform(value CATransform3D)
 	WaitEvent() unsafe.Pointer
 	SetWaitEvent(value unsafe.Pointer)
 	WaitEventValue() uint64
@@ -211,11 +210,11 @@ func (g GTMTLTextureRenderEncoderCommand) Texture() unsafe.Pointer {
 func (g GTMTLTextureRenderEncoderCommand) SetTexture(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTexture:"), value)
 }
-func (g GTMTLTextureRenderEncoderCommand) Transform() quartzcore.CATransform3D {
-	rv := objc.SendIfResponds[quartzcore.CATransform3D](g.ID, objc.Sel("transform"))
-	return quartzcore.CATransform3D(rv)
+func (g GTMTLTextureRenderEncoderCommand) Transform() CATransform3D {
+	rv := objc.SendIfResponds[CATransform3D](g.ID, objc.Sel("transform"))
+	return CATransform3D(rv)
 }
-func (g GTMTLTextureRenderEncoderCommand) SetTransform(value quartzcore.CATransform3D) {
+func (g GTMTLTextureRenderEncoderCommand) SetTransform(value CATransform3D) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTransform:"), value)
 }
 func (g GTMTLTextureRenderEncoderCommand) WaitEvent() unsafe.Pointer {

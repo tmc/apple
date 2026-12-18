@@ -218,6 +218,10 @@ func (_PLGestaltUtilitiesClass PLGestaltUtilitiesClass) HasPearl() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLGestaltUtilitiesClass.class), objc.Sel("hasPearl"))
 	return rv
 }
+func (_PLGestaltUtilitiesClass PLGestaltUtilitiesClass) HasPencil() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLGestaltUtilitiesClass.class), objc.Sel("hasPencil"))
+	return rv
+}
 func (_PLGestaltUtilitiesClass PLGestaltUtilitiesClass) HasPerseus() bool {
 	rv := objc.SendIfResponds[bool](objc.ID(_PLGestaltUtilitiesClass.class), objc.Sel("hasPerseus"))
 	return rv

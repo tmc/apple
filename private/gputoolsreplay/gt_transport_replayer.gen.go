@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -289,7 +290,6 @@ func (g GTTransportReplayer) _packMessageError(message objectivec.IObject) (bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("_packMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -334,7 +334,6 @@ func (g GTTransportReplayer) _sendMessageError(message objectivec.IObject) (int6
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int64](g.ID, objc.Sel("_sendMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -372,7 +371,6 @@ func (g GTTransportReplayer) RelayMessageError(message objectivec.IObject) (bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("relayMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -385,7 +383,6 @@ func (g GTTransportReplayer) SendError(send objectivec.IObject) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:error:"), send, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -395,7 +392,8 @@ func (g GTTransportReplayer) SendError(send objectivec.IObject) (bool, error) {
 
 }
 func (g GTTransportReplayer) SendErrorReplyQueueTimeoutHandler(send objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
-	_block4, _ := NewVoidBlock(handler)
+	_block4, _cleanup4 := NewVoidBlock(handler)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:error:replyQueue:timeout:handler:"), send, error_, queue, timeout, _block4)
 	return rv
 }
@@ -403,7 +401,6 @@ func (g GTTransportReplayer) SendInReplyToError(send objectivec.IObject, to obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:inReplyTo:error:"), send, to, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -413,7 +410,8 @@ func (g GTTransportReplayer) SendInReplyToError(send objectivec.IObject, to obje
 
 }
 func (g GTTransportReplayer) SendInReplyToErrorReplyQueueTimeoutHandler(send objectivec.IObject, to objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
-	_block5, _ := NewVoidBlock(handler)
+	_block5, _cleanup5 := NewVoidBlock(handler)
+	defer _cleanup5()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("send:inReplyTo:error:replyQueue:timeout:handler:"), send, to, error_, queue, timeout, _block5)
 	return rv
 }
@@ -421,7 +419,6 @@ func (g GTTransportReplayer) SendNewMessageError(message int32) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("sendNewMessage:error:"), message, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -431,7 +428,8 @@ func (g GTTransportReplayer) SendNewMessageError(message int32) (bool, error) {
 
 }
 func (g GTTransportReplayer) SendNewMessageErrorReplyQueueTimeoutHandler(message int32, error_ *objc.ID, queue objectivec.IObject, timeout uint64, handler VoidHandler) bool {
-	_block4, _ := NewVoidBlock(handler)
+	_block4, _cleanup4 := NewVoidBlock(handler)
+	defer _cleanup4()
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("sendNewMessage:error:replyQueue:timeout:handler:"), message, error_, queue, timeout, _block4)
 	return rv
 }
@@ -487,44 +485,32 @@ func (g GTTransportReplayer) Url() foundation.NSURL {
 // SendErrorReplyQueueTimeoutHandlerSync is a synchronous wrapper around [GTTransportReplayer.SendErrorReplyQueueTimeoutHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportReplayer) SendErrorReplyQueueTimeoutHandlerSync(ctx context.Context, send objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SendErrorReplyQueueTimeoutHandler(send, error_, queue, timeout, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SendInReplyToErrorReplyQueueTimeoutHandlerSync is a synchronous wrapper around [GTTransportReplayer.SendInReplyToErrorReplyQueueTimeoutHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportReplayer) SendInReplyToErrorReplyQueueTimeoutHandlerSync(ctx context.Context, send objectivec.IObject, to objectivec.IObject, error_ *objc.ID, queue objectivec.IObject, timeout uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SendInReplyToErrorReplyQueueTimeoutHandler(send, to, error_, queue, timeout, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SendNewMessageErrorReplyQueueTimeoutHandlerSync is a synchronous wrapper around [GTTransportReplayer.SendNewMessageErrorReplyQueueTimeoutHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportReplayer) SendNewMessageErrorReplyQueueTimeoutHandlerSync(ctx context.Context, message int32, error_ *objc.ID, queue objectivec.IObject, timeout uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SendNewMessageErrorReplyQueueTimeoutHandler(message, error_, queue, timeout, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

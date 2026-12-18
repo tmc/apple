@@ -114,12 +114,20 @@ func NewGTMioShaderExecutionHistoryInstructionNode() GTMioShaderExecutionHistory
 
 func NewGTMioShaderExecutionHistoryInstructionNodeWithInstructionIndexLocationBinaryParent(index uint32, location *GTMioShaderBinaryDebugLocation, binary objectivec.IObject, parent objectivec.IObject) GTMioShaderExecutionHistoryInstructionNode {
 	instance := getGTMioShaderExecutionHistoryInstructionNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInstructionIndex:location:binary:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryInstructionNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInstructionIndex:location:binary:parent:"), index, unsafe.Pointer(location), binary, parent)
 	return GTMioShaderExecutionHistoryInstructionNodeFromID(rv)
 }
 
 func NewGTMioShaderExecutionHistoryInstructionNodeWithTypeParent(type_ uint32, parent objectivec.IObject) GTMioShaderExecutionHistoryInstructionNode {
 	instance := getGTMioShaderExecutionHistoryInstructionNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderExecutionHistoryInstructionNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:parent:"), type_, parent)
 	return GTMioShaderExecutionHistoryInstructionNodeFromID(rv)
 }

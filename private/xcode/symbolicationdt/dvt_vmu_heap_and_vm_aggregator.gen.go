@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -116,6 +117,10 @@ func NewDvtVMUHeapAndVMAggregator() DvtVMUHeapAndVMAggregator {
 
 func NewDvtVMUHeapAndVMAggregatorWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) DvtVMUHeapAndVMAggregator {
 	instance := getDvtVMUHeapAndVMAggregatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUHeapAndVMAggregator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:options:"), graph, options)
 	return DvtVMUHeapAndVMAggregatorFromID(rv)
 }
@@ -142,11 +147,13 @@ func (d DvtVMUHeapAndVMAggregator) AnalyzeMemgraph() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("analyzeMemgraph"))
 }
 func (d DvtVMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateBinaryCountDataSortedBy:withBlock:"), by, _block1)
 }
 func (d DvtVMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlock(by uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateHeapAndVMSortedBy:withBlock:"), by, _block1)
 }
 func (d DvtVMUHeapAndVMAggregator) InitWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) DvtVMUHeapAndVMAggregator {
@@ -166,29 +173,21 @@ func (d DvtVMUHeapAndVMAggregator) HeapZoneAggregates() foundation.INSArray {
 // EnumerateBinaryCountDataSortedByWithBlockSync is a synchronous wrapper around [DvtVMUHeapAndVMAggregator.EnumerateBinaryCountDataSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUHeapAndVMAggregator) EnumerateBinaryCountDataSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateBinaryCountDataSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateHeapAndVMSortedByWithBlockSync is a synchronous wrapper around [DvtVMUHeapAndVMAggregator.EnumerateHeapAndVMSortedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUHeapAndVMAggregator) EnumerateHeapAndVMSortedByWithBlockSync(ctx context.Context, by uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateHeapAndVMSortedByWithBlock(by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

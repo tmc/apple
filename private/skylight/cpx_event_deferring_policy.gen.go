@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -139,7 +140,8 @@ func (c CPXEventDeferringPolicy) AppendDescriptionToStream(stream objectivec.IOb
 }
 
 func (_CPXEventDeferringPolicyClass CPXEventDeferringPolicyClass) Build(build VoidHandler) objectivec.IObject {
-	_block0, _ := NewVoidBlock(build)
+	_block0, _cleanup0 := NewVoidBlock(build)
+	defer _cleanup0()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_CPXEventDeferringPolicyClass.class), objc.Sel("build:"), _block0)
 	return objectivec.Object{ID: rv}
 }
@@ -167,14 +169,10 @@ func (c CPXEventDeferringPolicy) SetKeyThiefConnectionID(value uint32) {
 // BuildSync is a synchronous wrapper around [CPXEventDeferringPolicy.Build].
 // It blocks until the completion handler fires or the context is cancelled.
 func (cc CPXEventDeferringPolicyClass) BuildSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	cc.Build(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

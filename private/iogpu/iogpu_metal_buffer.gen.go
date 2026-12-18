@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -339,7 +340,8 @@ func (i IOGPUMetalBuffer) RemoveAllDebugMarkers() {
 var _iogpumetalbuffer_replacebackingwithbytesnocopy_length_deallocator_p2_key byte
 
 func (i IOGPUMetalBuffer) ReplaceBackingWithBytesNoCopyLengthDeallocator(copy_ unsafe.Pointer, length uint64, deallocator VoidHandler) bool {
-	_block2, _ := NewVoidBlock(deallocator)
+	_block2, _cleanup2 := NewVoidBlock(deallocator)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[bool](i.ID, objc.Sel("replaceBackingWithBytesNoCopy:length:deallocator:"), copy_, length, _block2)
 	return rv
 }
@@ -351,7 +353,8 @@ func (i IOGPUMetalBuffer) ReplaceBackingWithRangesReadOnly(ranges objectivec.IOb
 var _iogpumetalbuffer_initstandinwithdevice_bytesnocopy_length_deallocator_p3_key byte
 
 func (i IOGPUMetalBuffer) InitStandinWithDeviceBytesNoCopyLengthDeallocator(device objectivec.IObject, copy_ unsafe.Pointer, length uint64, deallocator VoidHandler) IOGPUMetalBuffer {
-	_block3, _ := NewVoidBlock(deallocator)
+	_block3, _cleanup3 := NewVoidBlock(deallocator)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[IOGPUMetalBuffer](i.ID, objc.Sel("initStandinWithDevice:bytesNoCopy:length:deallocator:"), device, copy_, length, _block3)
 	return rv
 }
@@ -371,7 +374,8 @@ func (i IOGPUMetalBuffer) InitWithDeviceIosurfaceGpuAddressArgsArgsSize(device o
 var _iogpumetalbuffer_initwithdevice_pointer_length_alignment_options_sysmemsize_gpuaddress_args_argssize_deallocator_p9_key byte
 
 func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocator(device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, args *IOGPUNewResourceArgs, size2 uint32, deallocator VoidHandler) IOGPUMetalBuffer {
-	_block9, _ := NewVoidBlock(deallocator)
+	_block9, _cleanup9 := NewVoidBlock(deallocator)
+	defer _cleanup9()
 	rv := objc.SendIfResponds[IOGPUMetalBuffer](i.ID, objc.Sel("initWithDevice:pointer:length:alignment:options:sysMemSize:gpuAddress:args:argsSize:deallocator:"), device, pointer, length, alignment, options, size, address, args, size2, _block9)
 	return rv
 }
@@ -379,7 +383,8 @@ func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeG
 var _iogpumetalbuffer_initwithdevice_pointer_length_alignment_options_sysmemsize_gpuaddress_gputag_args_argssize_deallocator_p10_key byte
 
 func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagArgsArgsSizeDeallocator(device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, tag uint64, args *IOGPUNewResourceArgs, size2 uint32, deallocator VoidHandler) IOGPUMetalBuffer {
-	_block10, _ := NewVoidBlock(deallocator)
+	_block10, _cleanup10 := NewVoidBlock(deallocator)
+	defer _cleanup10()
 	rv := objc.SendIfResponds[IOGPUMetalBuffer](i.ID, objc.Sel("initWithDevice:pointer:length:alignment:options:sysMemSize:gpuAddress:gpuTag:args:argsSize:deallocator:"), device, pointer, length, alignment, options, size, address, tag, args, size2, _block10)
 	return rv
 }
@@ -387,7 +392,8 @@ func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeG
 var _iogpumetalbuffer_initwithdevice_pointer_length_alignment_options_sysmemsize_gpuaddress_gputag_placementsparsepagesize_args_argssize_deallocator_p11_key byte
 
 func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizeArgsArgsSizeDeallocator(device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, tag uint64, size2 int64, args *IOGPUNewResourceArgs, size3 uint32, deallocator VoidHandler) IOGPUMetalBuffer {
-	_block11, _ := NewVoidBlock(deallocator)
+	_block11, _cleanup11 := NewVoidBlock(deallocator)
+	defer _cleanup11()
 	rv := objc.SendIfResponds[IOGPUMetalBuffer](i.ID, objc.Sel("initWithDevice:pointer:length:alignment:options:sysMemSize:gpuAddress:gpuTag:placementSparsePageSize:args:argsSize:deallocator:"), device, pointer, length, alignment, options, size, address, tag, size2, args, size3, _block11)
 	return rv
 }
@@ -395,7 +401,8 @@ func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeG
 var _iogpumetalbuffer_initwithdevice_pointer_length_alignment_options_sysmemsize_gpuaddress_gputag_placementsparsepagesize_placementsparseresidencybytes_args_argssize_deallocator_p12_key byte
 
 func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizePlacementSparseResidencyBytesArgsArgsSizeDeallocator(device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, tag uint64, size2 int64, bytes uint64, args *IOGPUNewResourceArgs, size3 uint32, deallocator VoidHandler) IOGPUMetalBuffer {
-	_block12, _ := NewVoidBlock(deallocator)
+	_block12, _cleanup12 := NewVoidBlock(deallocator)
+	defer _cleanup12()
 	rv := objc.SendIfResponds[IOGPUMetalBuffer](i.ID, objc.Sel("initWithDevice:pointer:length:alignment:options:sysMemSize:gpuAddress:gpuTag:placementSparsePageSize:placementSparseResidencyBytes:args:argsSize:deallocator:"), device, pointer, length, alignment, options, size, address, tag, size2, bytes, args, size3, _block12)
 	return rv
 }
@@ -403,7 +410,8 @@ func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeG
 var _iogpumetalbuffer_initwithdevice_pointer_length_options_sysmemsize_gpuaddress_args_argssize_deallocator_p8_key byte
 
 func (i IOGPUMetalBuffer) InitWithDevicePointerLengthOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocator(device objectivec.IObject, pointer unsafe.Pointer, length uint64, options uint64, size uint64, address uint64, args *IOGPUNewResourceArgs, size2 uint32, deallocator VoidHandler) IOGPUMetalBuffer {
-	_block8, _ := NewVoidBlock(deallocator)
+	_block8, _cleanup8 := NewVoidBlock(deallocator)
+	defer _cleanup8()
 	rv := objc.SendIfResponds[IOGPUMetalBuffer](i.ID, objc.Sel("initWithDevice:pointer:length:options:sysMemSize:gpuAddress:args:argsSize:deallocator:"), device, pointer, length, options, size, address, args, size2, _block8)
 	return rv
 }
@@ -411,7 +419,8 @@ func (i IOGPUMetalBuffer) InitWithDevicePointerLengthOptionsSysMemSizeGpuAddress
 var _iogpumetalbuffer_initwithdevice_pointer_length_options_sysmemsize_vidmemsize_args_argssize_deallocator_p8_key byte
 
 func (i IOGPUMetalBuffer) InitWithDevicePointerLengthOptionsSysMemSizeVidMemSizeArgsArgsSizeDeallocator(device objectivec.IObject, pointer unsafe.Pointer, length uint64, options uint64, size uint64, size2 uint64, args *IOGPUNewResourceArgs, size3 uint32, deallocator VoidHandler) IOGPUMetalBuffer {
-	_block8, _ := NewVoidBlock(deallocator)
+	_block8, _cleanup8 := NewVoidBlock(deallocator)
+	defer _cleanup8()
 	rv := objc.SendIfResponds[IOGPUMetalBuffer](i.ID, objc.Sel("initWithDevice:pointer:length:options:sysMemSize:vidMemSize:args:argsSize:deallocator:"), device, pointer, length, options, size, size2, args, size3, _block8)
 	return rv
 }
@@ -477,119 +486,10 @@ func (i IOGPUMetalBuffer) RemoteStorageBuffer() unsafe.Pointer {
 // ReplaceBackingWithBytesNoCopyLengthDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.ReplaceBackingWithBytesNoCopyLengthDeallocator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (i IOGPUMetalBuffer) ReplaceBackingWithBytesNoCopyLengthDeallocatorSync(ctx context.Context, copy_ unsafe.Pointer, length uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	i.ReplaceBackingWithBytesNoCopyLengthDeallocator(copy_, length, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitStandinWithDeviceBytesNoCopyLengthDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.InitStandinWithDeviceBytesNoCopyLengthDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalBuffer) InitStandinWithDeviceBytesNoCopyLengthDeallocatorSync(ctx context.Context, device objectivec.IObject, copy_ unsafe.Pointer, length uint64) error {
-	done := make(chan struct{}, 1)
-	i.InitStandinWithDeviceBytesNoCopyLengthDeallocator(device, copy_, length, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocatorSync(ctx context.Context, device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, args *IOGPUNewResourceArgs, size2 uint32) error {
-	done := make(chan struct{}, 1)
-	i.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocator(device, pointer, length, alignment, options, size, address, args, size2, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagArgsArgsSizeDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagArgsArgsSizeDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagArgsArgsSizeDeallocatorSync(ctx context.Context, device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, tag uint64, args *IOGPUNewResourceArgs, size2 uint32) error {
-	done := make(chan struct{}, 1)
-	i.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagArgsArgsSizeDeallocator(device, pointer, length, alignment, options, size, address, tag, args, size2, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizeArgsArgsSizeDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizeArgsArgsSizeDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizeArgsArgsSizeDeallocatorSync(ctx context.Context, device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, tag uint64, size2 int64, args *IOGPUNewResourceArgs, size3 uint32) error {
-	done := make(chan struct{}, 1)
-	i.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizeArgsArgsSizeDeallocator(device, pointer, length, alignment, options, size, address, tag, size2, args, size3, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizePlacementSparseResidencyBytesArgsArgsSizeDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizePlacementSparseResidencyBytesArgsArgsSizeDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalBuffer) InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizePlacementSparseResidencyBytesArgsArgsSizeDeallocatorSync(ctx context.Context, device objectivec.IObject, pointer unsafe.Pointer, length uint64, alignment uint32, options uint64, size uint64, address uint64, tag uint64, size2 int64, bytes uint64, args *IOGPUNewResourceArgs, size3 uint32) error {
-	done := make(chan struct{}, 1)
-	i.InitWithDevicePointerLengthAlignmentOptionsSysMemSizeGpuAddressGpuTagPlacementSparsePageSizePlacementSparseResidencyBytesArgsArgsSizeDeallocator(device, pointer, length, alignment, options, size, address, tag, size2, bytes, args, size3, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithDevicePointerLengthOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.InitWithDevicePointerLengthOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalBuffer) InitWithDevicePointerLengthOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocatorSync(ctx context.Context, device objectivec.IObject, pointer unsafe.Pointer, length uint64, options uint64, size uint64, address uint64, args *IOGPUNewResourceArgs, size2 uint32) error {
-	done := make(chan struct{}, 1)
-	i.InitWithDevicePointerLengthOptionsSysMemSizeGpuAddressArgsArgsSizeDeallocator(device, pointer, length, options, size, address, args, size2, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithDevicePointerLengthOptionsSysMemSizeVidMemSizeArgsArgsSizeDeallocatorSync is a synchronous wrapper around [IOGPUMetalBuffer.InitWithDevicePointerLengthOptionsSysMemSizeVidMemSizeArgsArgsSizeDeallocator].
-// It blocks until the completion handler fires or the context is cancelled.
-func (i IOGPUMetalBuffer) InitWithDevicePointerLengthOptionsSysMemSizeVidMemSizeArgsArgsSizeDeallocatorSync(ctx context.Context, device objectivec.IObject, pointer unsafe.Pointer, length uint64, options uint64, size uint64, size2 uint64, args *IOGPUNewResourceArgs, size3 uint32) error {
-	done := make(chan struct{}, 1)
-	i.InitWithDevicePointerLengthOptionsSysMemSizeVidMemSizeArgsArgsSizeDeallocator(device, pointer, length, options, size, size2, args, size3, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

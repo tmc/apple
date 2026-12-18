@@ -66,6 +66,7 @@ func WKScriptMessageHandlerWithReplyObjectFromID(id objc.ID) WKScriptMessageHand
 // [NSNumber]: https://developer.apple.com/documentation/Foundation/NSNumber
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
 func (o WKScriptMessageHandlerWithReplyObject) UserContentControllerDidReceiveScriptMessageReplyHandler(userContentController IWKUserContentController, message IWKScriptMessage, replyHandler IObjectStringHandler) {
-	_block2, _ := NewIObjectStringBlock(replyHandler)
+	_block2, _cleanup2 := NewIObjectStringBlock(replyHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("userContentController:didReceiveScriptMessage:replyHandler:"), userContentController, message, _block2)
 }

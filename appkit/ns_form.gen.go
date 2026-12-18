@@ -88,8 +88,12 @@ func NewNSForm() NSForm {
 	return rv
 }
 
-// Deprecated: use NewNSForm instead.
-var NewForm = NewNSForm
+// Deprecated: Use [NewNSForm] instead.
+//
+//go:fix inline
+func NewForm() NSForm {
+	return NewNSForm()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -100,8 +104,12 @@ func NewNSFormWithCoder(coder foundation.INSCoder) NSForm {
 	return NSFormFromID(rv)
 }
 
-// Deprecated: use NewNSFormWithCoder instead.
-var NewFormWithCoder = NewNSFormWithCoder
+// Deprecated: Use [NewNSFormWithCoder] instead.
+//
+//go:fix inline
+func NewFormWithCoder(coder foundation.INSCoder) NSForm {
+	return NewNSFormWithCoder(coder)
+}
 
 // Initializes a newly allocated matrix with the specified frame.
 //
@@ -124,8 +132,12 @@ func NewNSFormWithFrame(frameRect corefoundation.CGRect) NSForm {
 	return NSFormFromID(rv)
 }
 
-// Deprecated: use NewNSFormWithFrame instead.
-var NewFormWithFrame = NewNSFormWithFrame
+// Deprecated: Use [NewNSFormWithFrame] instead.
+//
+//go:fix inline
+func NewFormWithFrame(frameRect corefoundation.CGRect) NSForm {
+	return NewNSFormWithFrame(frameRect)
+}
 
 // Initializes and returns a newly allocated matrix of the specified size
 // using cells of the given class.
@@ -161,8 +173,12 @@ func NewNSFormWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefo
 	return NSFormFromID(rv)
 }
 
-// Deprecated: use NewNSFormWithFrameModeCellClassNumberOfRowsNumberOfColumns instead.
-var NewFormWithFrameModeCellClassNumberOfRowsNumberOfColumns = NewNSFormWithFrameModeCellClassNumberOfRowsNumberOfColumns
+// Deprecated: Use [NewNSFormWithFrameModeCellClassNumberOfRowsNumberOfColumns] instead.
+//
+//go:fix inline
+func NewFormWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objc.Class, rowsHigh int, colsWide int) NSForm {
+	return NewNSFormWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect, mode, factoryId, rowsHigh, colsWide)
+}
 
 // Initializes and returns a newly allocated matrix of the specified size
 // using the given cell as a prototype.
@@ -193,5 +209,9 @@ func NewNSFormWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefo
 	return NSFormFromID(rv)
 }
 
-// Deprecated: use NewNSFormWithFrameModePrototypeNumberOfRowsNumberOfColumns instead.
-var NewFormWithFrameModePrototypeNumberOfRowsNumberOfColumns = NewNSFormWithFrameModePrototypeNumberOfRowsNumberOfColumns
+// Deprecated: Use [NewNSFormWithFrameModePrototypeNumberOfRowsNumberOfColumns] instead.
+//
+//go:fix inline
+func NewFormWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, cell INSCell, rowsHigh int, colsWide int) NSForm {
+	return NewNSFormWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect, mode, cell, rowsHigh, colsWide)
+}

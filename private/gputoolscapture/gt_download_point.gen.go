@@ -3,9 +3,11 @@
 package gputoolscapture
 
 import (
+	"context"
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -45,7 +47,7 @@ func (gc GTDownloadPointClass) Alloc() GTDownloadPoint {
 
 // # Methods
 //
-//   - [GTDownloadPoint.CreateContext]
+//   - [GTDownloadPoint.CreateContextDownloadCallback]
 //   - [GTDownloadPoint.DownloadContext]
 //   - [GTDownloadPoint.DownloadEvent]
 //   - [GTDownloadPoint.SetDownloadEvent]
@@ -73,7 +75,7 @@ var _ IGTDownloadPoint = GTDownloadPoint{}
 //
 // # Methods
 //
-//   - [IGTDownloadPoint.CreateContext]
+//   - [IGTDownloadPoint.CreateContextDownloadCallback]
 //   - [IGTDownloadPoint.DownloadContext]
 //   - [IGTDownloadPoint.DownloadEvent]
 //   - [IGTDownloadPoint.SetDownloadEvent]
@@ -90,7 +92,7 @@ type IGTDownloadPoint interface {
 
 	// Topic: Methods
 
-	CreateContext(context *AprArrayHeader)
+	CreateContextDownloadCallback(context *AprArrayHeader, callback VoidHandler)
 	DownloadContext() IGTDownloadContext
 	DownloadEvent() unsafe.Pointer
 	SetDownloadEvent(value unsafe.Pointer)
@@ -123,8 +125,10 @@ func NewGTDownloadPoint() GTDownloadPoint {
 	return rv
 }
 
-func (g GTDownloadPoint) CreateContext(context *AprArrayHeader) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("createContext:"), unsafe.Pointer(context))
+func (g GTDownloadPoint) CreateContextDownloadCallback(context *AprArrayHeader, callback VoidHandler) {
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("createContext:downloadCallback:"), context, _block1)
 }
 
 func (g GTDownloadPoint) DownloadContext() IGTDownloadContext {
@@ -165,4 +169,15 @@ func (g GTDownloadPoint) WaitValue() uint64 {
 }
 func (g GTDownloadPoint) SetWaitValue(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setWaitValue:"), value)
+}
+
+// CreateContextDownloadCallbackSync is a synchronous wrapper around [GTDownloadPoint.CreateContextDownloadCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTDownloadPoint) CreateContextDownloadCallbackSync(ctx context.Context, context *AprArrayHeader) error {
+	done := objcresult.New(func(*struct{}) {})
+	g.CreateContextDownloadCallback(context, func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

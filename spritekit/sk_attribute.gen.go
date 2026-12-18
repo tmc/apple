@@ -51,8 +51,8 @@ func (sc SKAttributeClass) Alloc() SKAttribute {
 // with a unique name and data type, which is a [SKAttributeType] enum. After
 // creating an [SKShader] object, custom attributes are added to its
 // [SKShader.Attributes] array. Attribute values are set on the parent node
-// with [SKNode.SetValueForAttributeNamed] and can change for each execution
-// of a shader without the need for recompilation.
+// with [setValue(_:forAttribute:)] and can change for each execution of a
+// shader without the need for recompilation.
 //
 // The following listing shows how you can use an attribute to pass the size
 // of a sprite into a shader using an attribute. In this example,
@@ -72,6 +72,7 @@ func (sc SKAttributeClass) Alloc() SKAttribute {
 // See: https://developer.apple.com/documentation/SpriteKit/SKAttribute
 //
 // [SKAttributeType]: https://developer.apple.com/documentation/SpriteKit/SKAttributeType
+// [setValue(_:forAttribute:)]: https://developer.apple.com/documentation/SpriteKit/SKNode/setValue(_:forAttribute:)
 type SKAttribute struct {
 	objectivec.Object
 }
@@ -135,8 +136,12 @@ func NewSKAttribute() SKAttribute {
 	return rv
 }
 
-// Deprecated: use NewSKAttribute instead.
-var NewAttribute = NewSKAttribute
+// Deprecated: Use [NewSKAttribute] instead.
+//
+//go:fix inline
+func NewAttribute() SKAttribute {
+	return NewSKAttribute()
+}
 
 // Creates and initializes a new attribute object of a specified type with a
 // name that can be referenced within the shader.
@@ -164,8 +169,12 @@ func NewSKAttributeWithNameType(name string, type_ SKAttributeType) SKAttribute 
 	return SKAttributeFromID(rv)
 }
 
-// Deprecated: use NewSKAttributeWithNameType instead.
-var NewAttributeWithNameType = NewSKAttributeWithNameType
+// Deprecated: Use [NewSKAttributeWithNameType] instead.
+//
+//go:fix inline
+func NewAttributeWithNameType(name string, type_ SKAttributeType) SKAttribute {
+	return NewSKAttributeWithNameType(name, type_)
+}
 
 // Creates and initializes a new attribute object of a specified type with a
 // name that can be referenced within the shader.

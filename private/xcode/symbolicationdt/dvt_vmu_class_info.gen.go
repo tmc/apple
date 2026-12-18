@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -55,6 +56,7 @@ func (dc DvtVMUClassInfoClass) Alloc() DvtVMUClassInfo {
 //   - [DvtVMUClassInfo._copyWithInstanceSizeSuperclassOffsetAsVariantMutable]
 //   - [DvtVMUClassInfo._demangleClassName]
 //   - [DvtVMUClassInfo._determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc]
+//   - [DvtVMUClassInfo._determineIfCollectionClassStorage]
 //   - [DvtVMUClassInfo._freeLocalIvarList]
 //   - [DvtVMUClassInfo._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock]
 //   - [DvtVMUClassInfo._initWithClassTypeRealizedOnlyInfoMapObjectIdentifier]
@@ -113,6 +115,7 @@ func (dc DvtVMUClassInfoClass) Alloc() DvtVMUClassInfo {
 //   - [DvtVMUClassInfo.IsRealized]
 //   - [DvtVMUClassInfo.IsRootClass]
 //   - [DvtVMUClassInfo.IsStorageForSpecificOwnerClassInfo]
+//   - [DvtVMUClassInfo.IsStorageForSwiftOrCPlusPlusCollectionClassInfo]
 //   - [DvtVMUClassInfo.IvarCount]
 //   - [DvtVMUClassInfo.IvarGapForClassHierarchy]
 //   - [DvtVMUClassInfo.PointerSize]
@@ -159,6 +162,7 @@ var _ IDvtVMUClassInfo = DvtVMUClassInfo{}
 //   - [IDvtVMUClassInfo._copyWithInstanceSizeSuperclassOffsetAsVariantMutable]
 //   - [IDvtVMUClassInfo._demangleClassName]
 //   - [IDvtVMUClassInfo._determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc]
+//   - [IDvtVMUClassInfo._determineIfCollectionClassStorage]
 //   - [IDvtVMUClassInfo._freeLocalIvarList]
 //   - [IDvtVMUClassInfo._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock]
 //   - [IDvtVMUClassInfo._initWithClassTypeRealizedOnlyInfoMapObjectIdentifier]
@@ -217,6 +221,7 @@ var _ IDvtVMUClassInfo = DvtVMUClassInfo{}
 //   - [IDvtVMUClassInfo.IsRealized]
 //   - [IDvtVMUClassInfo.IsRootClass]
 //   - [IDvtVMUClassInfo.IsStorageForSpecificOwnerClassInfo]
+//   - [IDvtVMUClassInfo.IsStorageForSwiftOrCPlusPlusCollectionClassInfo]
 //   - [IDvtVMUClassInfo.IvarCount]
 //   - [IDvtVMUClassInfo.IvarGapForClassHierarchy]
 //   - [IDvtVMUClassInfo.PointerSize]
@@ -249,6 +254,7 @@ type IDvtVMUClassInfo interface {
 	_copyWithInstanceSizeSuperclassOffsetAsVariantMutable(size uint32, offset uint32, variant bool, mutable bool) objectivec.IObject
 	_demangleClassName()
 	_determineBinaryPathUsingObjectIdentifierRemoteClassNameLoc(identifier objectivec.IObject, loc uint64)
+	_determineIfCollectionClassStorage()
 	_freeLocalIvarList()
 	_identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock(isa uint64, metaclass bool, scanner objectivec.IObject, block VoidHandler)
 	_initWithClassTypeRealizedOnlyInfoMapObjectIdentifier(class uint64, type_ uint32, only bool, map_ objectivec.IObject, identifier objectivec.IObject) objectivec.IObject
@@ -307,6 +313,7 @@ type IDvtVMUClassInfo interface {
 	IsRealized() bool
 	IsRootClass() bool
 	IsStorageForSpecificOwnerClassInfo() bool
+	IsStorageForSwiftOrCPlusPlusCollectionClassInfo() bool
 	IvarCount() uint32
 	IvarGapForClassHierarchy() uint32
 	PointerSize() uint32
@@ -349,36 +356,60 @@ func NewDvtVMUClassInfo() DvtVMUClassInfo {
 
 func NewDvtVMUClassInfoSwiftClassWithNameClassInfoTypeSize(name objectivec.IObject, type_ uint32, size uint64) DvtVMUClassInfo {
 	instance := getDvtVMUClassInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initSwiftClassWithName:classInfoType:size:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSwiftClassWithName:classInfoType:size:"), name, type_, size)
 	return DvtVMUClassInfoFromID(rv)
 }
 
 func NewDvtVMUClassInfoWithClassNameBinaryPathType(name objectivec.IObject, path objectivec.IObject, type_ uint32) DvtVMUClassInfo {
 	instance := getDvtVMUClassInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClassName:binaryPath:type:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:binaryPath:type:"), name, path, type_)
 	return DvtVMUClassInfoFromID(rv)
 }
 
 func NewDvtVMUClassInfoWithClassTypeInfoMapObjectIdentifier(class uint64, type_ uint32, map_ objectivec.IObject, identifier objectivec.IObject) DvtVMUClassInfo {
 	instance := getDvtVMUClassInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClass:type:infoMap:objectIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClass:type:infoMap:objectIdentifier:"), class, type_, map_, identifier)
 	return DvtVMUClassInfoFromID(rv)
 }
 
 func NewDvtVMUClassInfoWithClosureContextTypeInfoInfoMapSwiftFieldMetadataContext(context uint64, info SwiftTypeinfo, map_ objectivec.IObject, context2 *LibSwiftRemoteMirrorWrapper) DvtVMUClassInfo {
 	instance := getDvtVMUClassInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClosureContext:typeInfo:infoMap:swiftFieldMetadataContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClosureContext:typeInfo:infoMap:swiftFieldMetadataContext:"), context, info, map_, unsafe.Pointer(context2))
 	return DvtVMUClassInfoFromID(rv)
 }
 
 func NewDvtVMUClassInfoWithCoder(coder objectivec.IObject) DvtVMUClassInfo {
 	instance := getDvtVMUClassInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUClassInfoFromID(rv)
 }
 
 func NewDvtVMUClassInfoWithRealizedClassTypeInfoMapObjectIdentifier(class uint64, type_ uint32, map_ objectivec.IObject, identifier objectivec.IObject) DvtVMUClassInfo {
 	instance := getDvtVMUClassInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRealizedClass:type:infoMap:objectIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRealizedClass:type:infoMap:objectIdentifier:"), class, type_, map_, identifier)
 	return DvtVMUClassInfoFromID(rv)
 }
@@ -386,9 +417,12 @@ func NewDvtVMUClassInfoWithRealizedClassTypeInfoMapObjectIdentifier(class uint64
 func NewDvtVMUClassInfoWithSerializerClassMapVersionError(serializer objectivec.IObject, map_ objectivec.IObject, version uint32) (DvtVMUClassInfo, error) {
 	var errorPtr objc.ID
 	instance := getDvtVMUClassInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSerializer:classMap:version:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUClassInfo{}, &objc.UnrecognizedSelectorError{Selector: "initWithSerializer:classMap:version:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DvtVMUClassInfo{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -398,8 +432,10 @@ func NewDvtVMUClassInfoWithSerializerClassMapVersionError(serializer objectivec.
 }
 
 func (d DvtVMUClassInfo) _addComplexActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
-	_block0, _ := NewVoidBlock(action)
-	_block1, _ := NewVoidBlock(evaluator)
+	_block0, _cleanup0 := NewVoidBlock(action)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(evaluator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_addComplexAction:withEvaluator:"), _block0, _block1)
 }
 
@@ -436,8 +472,10 @@ func (d DvtVMUClassInfo) CanAddFields() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_addFields:"))
 }
 func (d DvtVMUClassInfo) _addVariantActionWithEvaluator(action VoidHandler, evaluator VoidHandler) {
-	_block0, _ := NewVoidBlock(action)
-	_block1, _ := NewVoidBlock(evaluator)
+	_block0, _cleanup0 := NewVoidBlock(action)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(evaluator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_addVariantAction:withEvaluator:"), _block0, _block1)
 }
 
@@ -545,6 +583,24 @@ func (d DvtVMUClassInfo) DetermineBinaryPathUsingObjectIdentifierRemoteClassName
 func (d DvtVMUClassInfo) CanDetermineBinaryPathUsingObjectIdentifierRemoteClassNameLoc() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_determineBinaryPathUsingObjectIdentifier:remoteClassNameLoc:"))
 }
+func (d DvtVMUClassInfo) _determineIfCollectionClassStorage() {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_determineIfCollectionClassStorage"))
+}
+
+// DetermineIfCollectionClassStorage is an exported wrapper for the private method _determineIfCollectionClassStorage.
+func (d DvtVMUClassInfo) DetermineIfCollectionClassStorage() error {
+	if !objc.RespondsToSelector(d.ID, objc.Sel("_determineIfCollectionClassStorage")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_determineIfCollectionClassStorage"}
+		return err
+	}
+	d._determineIfCollectionClassStorage()
+	return nil
+}
+
+// CanDetermineIfCollectionClassStorage reports whether the receiver responds to the private selector _determineIfCollectionClassStorage.
+func (d DvtVMUClassInfo) CanDetermineIfCollectionClassStorage() bool {
+	return objc.RespondsToSelector(d.ID, objc.Sel("_determineIfCollectionClassStorage"))
+}
 func (d DvtVMUClassInfo) _freeLocalIvarList() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_freeLocalIvarList"))
 }
@@ -564,7 +620,8 @@ func (d DvtVMUClassInfo) CanFreeLocalIvarList() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_freeLocalIvarList"))
 }
 func (d DvtVMUClassInfo) _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock(isa uint64, metaclass bool, scanner objectivec.IObject, block VoidHandler) {
-	_block3, _ := NewVoidBlock(block)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_identifyObjCClassStructureBlocksForIsa:isMetaclass:withScanner:addressIdentifierBlock:"), isa, metaclass, scanner, _block3)
 }
 
@@ -619,7 +676,8 @@ func (d DvtVMUClassInfo) CanIvarGapForClass() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_ivarGapForClass"))
 }
 func (d DvtVMUClassInfo) _logDescriptionWithSuperclassesIndentationToLogger(superclasses bool, indentation int32, logger VoidHandler) {
-	_block2, _ := NewVoidBlock(logger)
+	_block2, _cleanup2 := NewVoidBlock(logger)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_logDescriptionWithSuperclasses:indentation:toLogger:"), superclasses, indentation, _block2)
 }
 
@@ -851,23 +909,28 @@ func (d DvtVMUClassInfo) EncodeWithCoder(coder foundation.INSCoder) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("encodeWithCoder:"), coder)
 }
 func (d DvtVMUClassInfo) EnumerateAllFieldsWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateAllFieldsWithBlock:"), _block0)
 }
 func (d DvtVMUClassInfo) EnumerateClassHierarchyWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateClassHierarchyWithBlock:"), _block0)
 }
 func (d DvtVMUClassInfo) EnumerateScanningLocationsForSizeWithBlock(size uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateScanningLocationsForSize:withBlock:"), size, _block1)
 }
 func (d DvtVMUClassInfo) EnumerateSublayoutsForSizeWithBlock(size uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateSublayoutsForSize:withBlock:"), size, _block1)
 }
 func (d DvtVMUClassInfo) EnumerateTypeFieldsWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateTypeFieldsWithBlock:"), _block0)
 }
 func (d DvtVMUClassInfo) FieldAtOrBeforeOffset(offset uint32) objectivec.IObject {
@@ -879,7 +942,8 @@ func (d DvtVMUClassInfo) FirstFieldWithName(name objectivec.IObject) objectivec.
 	return objectivec.Object{ID: rv}
 }
 func (d DvtVMUClassInfo) IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlock(scanner objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("identifyObjCClassStructureBlocksWithScanner:addressIdentifierBlock:"), scanner, _block1)
 }
 func (d DvtVMUClassInfo) InstanceSpecificInfoForObjectOfSizeWithScannerMemoryCache(object uint64, size uint32, scanner objectivec.IObject, cache objectivec.IObject) objectivec.IObject {
@@ -933,7 +997,6 @@ func (d DvtVMUClassInfo) InitWithSerializerClassMapVersionError(serializer objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithSerializer:classMap:version:error:"), serializer, map_, version, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return *new(DvtVMUClassInfo), foundation.NSErrorFrom(errorPtr)
 	}
 	return DvtVMUClassInfoFromID(rv), nil
@@ -1058,6 +1121,10 @@ func (d DvtVMUClassInfo) IsStorageForSpecificOwnerClassInfo() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStorageForSpecificOwnerClassInfo"))
 	return rv
 }
+func (d DvtVMUClassInfo) IsStorageForSwiftOrCPlusPlusCollectionClassInfo() bool {
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("isStorageForSwiftOrCPlusPlusCollectionClassInfo"))
+	return rv
+}
 func (d DvtVMUClassInfo) IvarCount() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("ivarCount"))
 	return rv
@@ -1098,149 +1165,109 @@ func (d DvtVMUClassInfo) UsesSwiftRefcounting() bool {
 // _addComplexActionWithEvaluatorSync is a synchronous wrapper around [DvtVMUClassInfo._addComplexActionWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) _addComplexActionWithEvaluatorSync(ctx context.Context, action VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._addComplexActionWithEvaluator(action, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _addVariantActionWithEvaluatorSync is a synchronous wrapper around [DvtVMUClassInfo._addVariantActionWithEvaluator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) _addVariantActionWithEvaluatorSync(ctx context.Context, action VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._addVariantActionWithEvaluator(action, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlockSync is a synchronous wrapper around [DvtVMUClassInfo._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) _identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlockSync(ctx context.Context, isa uint64, metaclass bool, scanner objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._identifyObjCClassStructureBlocksForIsaIsMetaclassWithScannerAddressIdentifierBlock(isa, metaclass, scanner, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _logDescriptionWithSuperclassesIndentationToLoggerSync is a synchronous wrapper around [DvtVMUClassInfo._logDescriptionWithSuperclassesIndentationToLogger].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) _logDescriptionWithSuperclassesIndentationToLoggerSync(ctx context.Context, superclasses bool, indentation int32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._logDescriptionWithSuperclassesIndentationToLogger(superclasses, indentation, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateAllFieldsWithBlockSync is a synchronous wrapper around [DvtVMUClassInfo.EnumerateAllFieldsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) EnumerateAllFieldsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateAllFieldsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateClassHierarchyWithBlockSync is a synchronous wrapper around [DvtVMUClassInfo.EnumerateClassHierarchyWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) EnumerateClassHierarchyWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateClassHierarchyWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateScanningLocationsForSizeWithBlockSync is a synchronous wrapper around [DvtVMUClassInfo.EnumerateScanningLocationsForSizeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) EnumerateScanningLocationsForSizeWithBlockSync(ctx context.Context, size uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateScanningLocationsForSizeWithBlock(size, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateSublayoutsForSizeWithBlockSync is a synchronous wrapper around [DvtVMUClassInfo.EnumerateSublayoutsForSizeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) EnumerateSublayoutsForSizeWithBlockSync(ctx context.Context, size uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateSublayoutsForSizeWithBlock(size, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateTypeFieldsWithBlockSync is a synchronous wrapper around [DvtVMUClassInfo.EnumerateTypeFieldsWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) EnumerateTypeFieldsWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateTypeFieldsWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlockSync is a synchronous wrapper around [DvtVMUClassInfo.IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUClassInfo) IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlockSync(ctx context.Context, scanner objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.IdentifyObjCClassStructureBlocksWithScannerAddressIdentifierBlock(scanner, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

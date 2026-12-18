@@ -122,8 +122,12 @@ func NewNSPurgeableData() NSPurgeableData {
 	return rv
 }
 
-// Deprecated: use NewNSPurgeableData instead.
-var NewPurgeableData = NewNSPurgeableData
+// Deprecated: Use [NewNSPurgeableData] instead.
+//
+//go:fix inline
+func NewPurgeableData() NSPurgeableData {
+	return NewNSPurgeableData()
+}
 
 // Initializes a data object with the given Base64 encoded data.
 //
@@ -153,8 +157,12 @@ func NewNSPurgeableDataWithBase64EncodedDataOptions(base64Data INSData, options 
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithBase64EncodedDataOptions instead.
-var NewPurgeableDataWithBase64EncodedDataOptions = NewNSPurgeableDataWithBase64EncodedDataOptions
+// Deprecated: Use [NewNSPurgeableDataWithBase64EncodedDataOptions] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithBase64EncodedDataOptions(base64Data INSData, options NSDataBase64DecodingOptions) NSPurgeableData {
+	return NewNSPurgeableDataWithBase64EncodedDataOptions(base64Data, options)
+}
 
 // Initializes a data object with the given Base64 encoded string.
 //
@@ -184,8 +192,12 @@ func NewNSPurgeableDataWithBase64EncodedStringOptions(base64String string, optio
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithBase64EncodedStringOptions instead.
-var NewPurgeableDataWithBase64EncodedStringOptions = NewNSPurgeableDataWithBase64EncodedStringOptions
+// Deprecated: Use [NewNSPurgeableDataWithBase64EncodedStringOptions] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithBase64EncodedStringOptions(base64String string, options NSDataBase64DecodingOptions) NSPurgeableData {
+	return NewNSPurgeableDataWithBase64EncodedStringOptions(base64String, options)
+}
 
 // Initializes a data object initialized with the given Base64 encoded string.
 //
@@ -211,8 +223,12 @@ func NewNSPurgeableDataWithBase64Encoding(base64String string) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithBase64Encoding instead.
-var NewPurgeableDataWithBase64Encoding = NewNSPurgeableDataWithBase64Encoding
+// Deprecated: Use [NewNSPurgeableDataWithBase64Encoding] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithBase64Encoding(base64String string) NSPurgeableData {
+	return NewNSPurgeableDataWithBase64Encoding(base64String)
+}
 
 // Initializes a data object filled with a given number of bytes copied from a
 // given buffer.
@@ -230,8 +246,12 @@ func NewNSPurgeableDataWithBytesLength(bytes []byte) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithBytesLength instead.
-var NewPurgeableDataWithBytesLength = NewNSPurgeableDataWithBytesLength
+// Deprecated: Use [NewNSPurgeableDataWithBytesLength] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithBytesLength(bytes []byte) NSPurgeableData {
+	return NewNSPurgeableDataWithBytesLength(bytes)
+}
 
 // Initializes a data object filled with a given number of bytes of data from
 // a given buffer.
@@ -261,8 +281,12 @@ func NewNSPurgeableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) 
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithBytesNoCopyLength instead.
-var NewPurgeableDataWithBytesNoCopyLength = NewNSPurgeableDataWithBytesNoCopyLength
+// Deprecated: Use [NewNSPurgeableDataWithBytesNoCopyLength] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithBytesNoCopyLength(bytes unsafe.Pointer, length uint) NSPurgeableData {
+	return NewNSPurgeableDataWithBytesNoCopyLength(bytes, length)
+}
 
 // Initializes a newly allocated data object by adding the given number of
 // bytes from the given buffer.
@@ -283,8 +307,12 @@ func NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, l
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone instead.
-var NewPurgeableDataWithBytesNoCopyLengthFreeWhenDone = NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone
+// Deprecated: Use [NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithBytesNoCopyLengthFreeWhenDone(bytes unsafe.Pointer, length uint, b bool) NSPurgeableData {
+	return NewNSPurgeableDataWithBytesNoCopyLengthFreeWhenDone(bytes, length, b)
+}
 
 // Returns an initialized mutable data object capable of holding the specified
 // number of bytes.
@@ -316,8 +344,12 @@ func NewNSPurgeableDataWithCapacity(capacity uint) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithCapacity instead.
-var NewPurgeableDataWithCapacity = NewNSPurgeableDataWithCapacity
+// Deprecated: Use [NewNSPurgeableDataWithCapacity] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithCapacity(capacity uint) NSPurgeableData {
+	return NewNSPurgeableDataWithCapacity(capacity)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(coder:)
 func NewNSPurgeableDataWithCoder(coder INSCoder) NSPurgeableData {
@@ -326,8 +358,12 @@ func NewNSPurgeableDataWithCoder(coder INSCoder) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithCoder instead.
-var NewPurgeableDataWithCoder = NewNSPurgeableDataWithCoder
+// Deprecated: Use [NewNSPurgeableDataWithCoder] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithCoder(coder INSCoder) NSPurgeableData {
+	return NewNSPurgeableDataWithCoder(coder)
+}
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -350,8 +386,12 @@ func NewNSPurgeableDataWithContentsOfFile(path string) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithContentsOfFile instead.
-var NewPurgeableDataWithContentsOfFile = NewNSPurgeableDataWithContentsOfFile
+// Deprecated: Use [NewNSPurgeableDataWithContentsOfFile] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithContentsOfFile(path string) NSPurgeableData {
+	return NewNSPurgeableDataWithContentsOfFile(path)
+}
 
 // Initializes a data object with the content of the file at a given path.
 //
@@ -375,7 +415,6 @@ func NewNSPurgeableDataWithContentsOfFileOptionsError(path string, readOptionsMa
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:options:error:"), objc.String(path), readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPurgeableData{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -384,8 +423,12 @@ func NewNSPurgeableDataWithContentsOfFileOptionsError(path string, readOptionsMa
 	return NSPurgeableDataFromID(rv), nil
 }
 
-// Deprecated: use NewNSPurgeableDataWithContentsOfFileOptionsError instead.
-var NewPurgeableDataWithContentsOfFileOptionsError = NewNSPurgeableDataWithContentsOfFileOptionsError
+// Deprecated: Use [NewNSPurgeableDataWithContentsOfFileOptionsError] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithContentsOfFileOptionsError(path string, readOptionsMask NSDataReadingOptions) (NSPurgeableData, error) {
+	return NewNSPurgeableDataWithContentsOfFileOptionsError(path, readOptionsMask)
+}
 
 // Initializes a data object with the contents of the mapped file specified by
 // a given path.
@@ -404,8 +447,12 @@ func NewNSPurgeableDataWithContentsOfMappedFile(path string) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithContentsOfMappedFile instead.
-var NewPurgeableDataWithContentsOfMappedFile = NewNSPurgeableDataWithContentsOfMappedFile
+// Deprecated: Use [NewNSPurgeableDataWithContentsOfMappedFile] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithContentsOfMappedFile(path string) NSPurgeableData {
+	return NewNSPurgeableDataWithContentsOfMappedFile(path)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:)
 func NewNSPurgeableDataWithContentsOfURL(url INSURL) NSPurgeableData {
@@ -414,8 +461,12 @@ func NewNSPurgeableDataWithContentsOfURL(url INSURL) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithContentsOfURL instead.
-var NewPurgeableDataWithContentsOfURL = NewNSPurgeableDataWithContentsOfURL
+// Deprecated: Use [NewNSPurgeableDataWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithContentsOfURL(url INSURL) NSPurgeableData {
+	return NewNSPurgeableDataWithContentsOfURL(url)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSData/init(contentsOf:options:)
 func NewNSPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSPurgeableData, error) {
@@ -423,7 +474,6 @@ func NewNSPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask
 	instance := getNSPurgeableDataClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:options:error:"), url, readOptionsMask, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPurgeableData{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -432,8 +482,12 @@ func NewNSPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask
 	return NSPurgeableDataFromID(rv), nil
 }
 
-// Deprecated: use NewNSPurgeableDataWithContentsOfURLOptionsError instead.
-var NewPurgeableDataWithContentsOfURLOptionsError = NewNSPurgeableDataWithContentsOfURLOptionsError
+// Deprecated: Use [NewNSPurgeableDataWithContentsOfURLOptionsError] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithContentsOfURLOptionsError(url INSURL, readOptionsMask NSDataReadingOptions) (NSPurgeableData, error) {
+	return NewNSPurgeableDataWithContentsOfURLOptionsError(url, readOptionsMask)
+}
 
 // Initializes a data object with the contents of another data object.
 //
@@ -450,8 +504,12 @@ func NewNSPurgeableDataWithData(data INSData) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithData instead.
-var NewPurgeableDataWithData = NewNSPurgeableDataWithData
+// Deprecated: Use [NewNSPurgeableDataWithData] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithData(data INSData) NSPurgeableData {
+	return NewNSPurgeableDataWithData(data)
+}
 
 // Initializes and returns a mutable data object containing a given number of
 // zeroed bytes.
@@ -470,8 +528,12 @@ func NewNSPurgeableDataWithLength(length uint) NSPurgeableData {
 	return NSPurgeableDataFromID(rv)
 }
 
-// Deprecated: use NewNSPurgeableDataWithLength instead.
-var NewPurgeableDataWithLength = NewNSPurgeableDataWithLength
+// Deprecated: Use [NewNSPurgeableDataWithLength] instead.
+//
+//go:fix inline
+func NewPurgeableDataWithLength(length uint) NSPurgeableData {
+	return NewNSPurgeableDataWithLength(length)
+}
 
 // Returns a Boolean value indicating whether the discardable contents are
 // still available and have been successfully accessed.

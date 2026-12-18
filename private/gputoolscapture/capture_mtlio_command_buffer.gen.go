@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -48,6 +49,7 @@ func (cc CaptureMTLIOCommandBufferClass) Alloc() CaptureMTLIOCommandBuffer {
 // # Methods
 //
 //   - [CaptureMTLIOCommandBuffer._preCommitWithIndex]
+//   - [CaptureMTLIOCommandBuffer._recordBlockStartWithFunctionIndex]
 //   - [CaptureMTLIOCommandBuffer.AddBarrier]
 //   - [CaptureMTLIOCommandBuffer.AddCompletedHandler]
 //   - [CaptureMTLIOCommandBuffer.GetBaseObject]
@@ -100,6 +102,7 @@ var _ ICaptureMTLIOCommandBuffer = CaptureMTLIOCommandBuffer{}
 // # Methods
 //
 //   - [ICaptureMTLIOCommandBuffer._preCommitWithIndex]
+//   - [ICaptureMTLIOCommandBuffer._recordBlockStartWithFunctionIndex]
 //   - [ICaptureMTLIOCommandBuffer.AddBarrier]
 //   - [ICaptureMTLIOCommandBuffer.AddCompletedHandler]
 //   - [ICaptureMTLIOCommandBuffer.GetBaseObject]
@@ -141,6 +144,7 @@ type ICaptureMTLIOCommandBuffer interface {
 	// Topic: Methods
 
 	_preCommitWithIndex(index uint64)
+	_recordBlockStartWithFunctionIndex(index uint64)
 	AddBarrier()
 	AddCompletedHandler(handler VoidHandler)
 	GetBaseObject() unsafe.Pointer
@@ -225,11 +229,30 @@ func (c CaptureMTLIOCommandBuffer) PreCommitWithIndex(index uint64) error {
 func (c CaptureMTLIOCommandBuffer) CanPreCommitWithIndex() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("_preCommitWithIndex:"))
 }
+func (c CaptureMTLIOCommandBuffer) _recordBlockStartWithFunctionIndex(index uint64) {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("_recordBlockStartWithFunctionIndex:"), index)
+}
+
+// RecordBlockStartWithFunctionIndex is an exported wrapper for the private method _recordBlockStartWithFunctionIndex.
+func (c CaptureMTLIOCommandBuffer) RecordBlockStartWithFunctionIndex(index uint64) error {
+	if !objc.RespondsToSelector(c.ID, objc.Sel("_recordBlockStartWithFunctionIndex:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_recordBlockStartWithFunctionIndex:"}
+		return err
+	}
+	c._recordBlockStartWithFunctionIndex(index)
+	return nil
+}
+
+// CanRecordBlockStartWithFunctionIndex reports whether the receiver responds to the private selector _recordBlockStartWithFunctionIndex:.
+func (c CaptureMTLIOCommandBuffer) CanRecordBlockStartWithFunctionIndex() bool {
+	return objc.RespondsToSelector(c.ID, objc.Sel("_recordBlockStartWithFunctionIndex:"))
+}
 func (c CaptureMTLIOCommandBuffer) AddBarrier() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addBarrier"))
 }
 func (c CaptureMTLIOCommandBuffer) AddCompletedHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addCompletedHandler:"), _block0)
 }
 func (c CaptureMTLIOCommandBuffer) Commit() {
@@ -353,14 +376,10 @@ func (c CaptureMTLIOCommandBuffer) TraceStream() GTTraceStreamRef {
 // AddCompletedHandlerSync is a synchronous wrapper around [CaptureMTLIOCommandBuffer.AddCompletedHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLIOCommandBuffer) AddCompletedHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.AddCompletedHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

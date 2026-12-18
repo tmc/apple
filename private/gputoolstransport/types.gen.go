@@ -66,3 +66,11 @@ type MessageRemoteRoutingInfo struct {
 	Field4 bool
 	Field5 [7]int8
 }
+
+// OSUnfairLockS
+type OSUnfairLockS struct {
+	_os_unfair_lock_opaque uint32
+}
+
+// Os_unfair_lock_s is a type alias for OSUnfairLockS for use in objc.Send[T] calls.
+type Os_unfair_lock_s = OSUnfairLockS

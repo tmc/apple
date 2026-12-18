@@ -112,8 +112,12 @@ func NewMTLSharedEventListener() MTLSharedEventListener {
 	return rv
 }
 
-// Deprecated: use NewMTLSharedEventListener instead.
-var NewSharedEventListener = NewMTLSharedEventListener
+// Deprecated: Use [NewMTLSharedEventListener] instead.
+//
+//go:fix inline
+func NewSharedEventListener() MTLSharedEventListener {
+	return NewMTLSharedEventListener()
+}
 
 // Creates a new shareable event listener with a specific dispatch queue.
 //
@@ -124,8 +128,12 @@ func NewMTLSharedEventListenerWithDispatchQueue(dispatchQueue dispatch.Queue) MT
 	return MTLSharedEventListenerFromID(rv)
 }
 
-// Deprecated: use NewMTLSharedEventListenerWithDispatchQueue instead.
-var NewSharedEventListenerWithDispatchQueue = NewMTLSharedEventListenerWithDispatchQueue
+// Deprecated: Use [NewMTLSharedEventListenerWithDispatchQueue] instead.
+//
+//go:fix inline
+func NewSharedEventListenerWithDispatchQueue(dispatchQueue dispatch.Queue) MTLSharedEventListener {
+	return NewMTLSharedEventListenerWithDispatchQueue(dispatchQueue)
+}
 
 // Creates a new shareable event listener with a specific dispatch queue.
 //

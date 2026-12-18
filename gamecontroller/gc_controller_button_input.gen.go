@@ -56,12 +56,9 @@ func (gc GCControllerButtonInputClass) Alloc() GCControllerButtonInput {
 //
 // # Getting change information
 //
-//   - [GCControllerButtonInput.TouchedChangedHandler]: The block that the element calls when the user touches the button.
-//   - [GCControllerButtonInput.SetTouchedChangedHandler]
-//   - [GCControllerButtonInput.PressedChangedHandler]: The block that the element calls when the user presses or releases the button.
-//   - [GCControllerButtonInput.SetPressedChangedHandler]
-//   - [GCControllerButtonInput.ValueChangedHandler]: The block that the element calls when the user changes the level of pressure on the button.
-//   - [GCControllerButtonInput.SetValueChangedHandler]
+//   - [GCControllerButtonInput.SetTouchedChangedHandler]: The block that the element calls when the user touches the button.
+//   - [GCControllerButtonInput.SetPressedChangedHandler]: The block that the element calls when the user presses or releases the button.
+//   - [GCControllerButtonInput.SetValueChangedHandler]: The block that the element calls when the user changes the level of pressure on the button.
 //
 // # Setting snapshot values
 //
@@ -92,12 +89,9 @@ func GCControllerButtonInputFromID(id objc.ID) GCControllerButtonInput {
 //
 // # Getting change information
 //
-//   - [IGCControllerButtonInput.TouchedChangedHandler]: The block that the element calls when the user touches the button.
-//   - [IGCControllerButtonInput.SetTouchedChangedHandler]
-//   - [IGCControllerButtonInput.PressedChangedHandler]: The block that the element calls when the user presses or releases the button.
-//   - [IGCControllerButtonInput.SetPressedChangedHandler]
-//   - [IGCControllerButtonInput.ValueChangedHandler]: The block that the element calls when the user changes the level of pressure on the button.
-//   - [IGCControllerButtonInput.SetValueChangedHandler]
+//   - [IGCControllerButtonInput.SetTouchedChangedHandler]: The block that the element calls when the user touches the button.
+//   - [IGCControllerButtonInput.SetPressedChangedHandler]: The block that the element calls when the user presses or releases the button.
+//   - [IGCControllerButtonInput.SetValueChangedHandler]: The block that the element calls when the user changes the level of pressure on the button.
 //
 // # Setting snapshot values
 //
@@ -119,13 +113,10 @@ type IGCControllerButtonInput interface {
 	// Topic: Getting change information
 
 	// The block that the element calls when the user touches the button.
-	TouchedChangedHandler() GCControllerButtonInputFloat32BoolBoolHandler
 	SetTouchedChangedHandler(value GCControllerButtonInputFloat32BoolBoolHandler)
 	// The block that the element calls when the user presses or releases the button.
-	PressedChangedHandler() GCControllerButtonInputFloat32BoolHandler
 	SetPressedChangedHandler(value GCControllerButtonInputFloat32BoolHandler)
 	// The block that the element calls when the user changes the level of pressure on the button.
-	ValueChangedHandler() GCControllerButtonInputFloat32BoolHandler
 	SetValueChangedHandler(value GCControllerButtonInputFloat32BoolHandler)
 
 	// Topic: Setting snapshot values
@@ -229,11 +220,6 @@ func (g GCControllerButtonInput) Value() float32 {
 // before pressing the button.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerButtonInput/touchedChangedHandler
-func (g GCControllerButtonInput) TouchedChangedHandler() GCControllerButtonInputFloat32BoolBoolHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("touchedChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCControllerButtonInput) SetTouchedChangedHandler(value GCControllerButtonInputFloat32BoolBoolHandler) {
 	block, cleanup := NewGCControllerButtonInputFloat32BoolBoolBlock(value)
 	defer cleanup()
@@ -250,11 +236,6 @@ func (g GCControllerButtonInput) SetTouchedChangedHandler(value GCControllerButt
 // property changes.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerButtonInput/pressedChangedHandler
-func (g GCControllerButtonInput) PressedChangedHandler() GCControllerButtonInputFloat32BoolHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("pressedChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCControllerButtonInput) SetPressedChangedHandler(value GCControllerButtonInputFloat32BoolHandler) {
 	block, cleanup := NewGCControllerButtonInputFloat32BoolBlock(value)
 	defer cleanup()
@@ -269,11 +250,6 @@ func (g GCControllerButtonInput) SetPressedChangedHandler(value GCControllerButt
 // Set this handler when you want to know when the pressure level changes.
 //
 // See: https://developer.apple.com/documentation/GameController/GCControllerButtonInput/valueChangedHandler
-func (g GCControllerButtonInput) ValueChangedHandler() GCControllerButtonInputFloat32BoolHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCControllerButtonInput) SetValueChangedHandler(value GCControllerButtonInputFloat32BoolHandler) {
 	block, cleanup := NewGCControllerButtonInputFloat32BoolBlock(value)
 	defer cleanup()

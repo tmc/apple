@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -199,8 +200,10 @@ func (g GTServiceConnection) CanSetRoutingPropertiesForMessageWithReplyStreamId(
 	return objc.RespondsToSelector(g.ID, objc.Sel("_setRoutingPropertiesForMessage:withReplyStreamId:"))
 }
 func (g GTServiceConnection) ActivateWithMessageHandlerAndErrorHandler(handler VoidHandler, handler2 VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
-	_block1, _ := NewVoidBlock(handler2)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
+	_block1, _cleanup1 := NewVoidBlock(handler2)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("activateWithMessageHandler:andErrorHandler:"), _block0, _block1)
 }
 func (g GTServiceConnection) Cancel() {
@@ -227,14 +230,16 @@ func (g GTServiceConnection) SendMessage(message objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:"), message)
 }
 func (g GTServiceConnection) SendMessageReplyHandler(message objectivec.IObject, handler VoidHandler) {
-	_block1, _ := NewVoidBlock(handler)
+	_block1, _cleanup1 := NewVoidBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:replyHandler:"), message, _block1)
 }
 func (g GTServiceConnection) SendMessageWithReplyStreamId(message objectivec.IObject, id uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:withReplyStreamId:"), message, id)
 }
 func (g GTServiceConnection) SendMessageWithReplyStreamIdReplyHandler(message objectivec.IObject, id uint64, handler VoidHandler) {
-	_block2, _ := NewVoidBlock(handler)
+	_block2, _cleanup2 := NewVoidBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("sendMessage:withReplyStreamId:replyHandler:"), message, id, _block2)
 }
 func (g GTServiceConnection) SendMessageAndWaitForDelivery(delivery objectivec.IObject) {
@@ -244,7 +249,6 @@ func (g GTServiceConnection) SendMessageWithReplySyncError(sync objectivec.IObje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:error:"), sync, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -254,7 +258,6 @@ func (g GTServiceConnection) SendMessageWithReplySyncReplyStreamIdError(sync obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("sendMessageWithReplySync:replyStreamId:error:"), sync, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -284,44 +287,32 @@ func (g GTServiceConnection) SetError(value objectivec.Object) {
 // ActivateWithMessageHandlerAndErrorHandlerSync is a synchronous wrapper around [GTServiceConnection.ActivateWithMessageHandlerAndErrorHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTServiceConnection) ActivateWithMessageHandlerAndErrorHandlerSync(ctx context.Context, handler VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.ActivateWithMessageHandlerAndErrorHandler(handler, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SendMessageReplyHandlerSync is a synchronous wrapper around [GTServiceConnection.SendMessageReplyHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTServiceConnection) SendMessageReplyHandlerSync(ctx context.Context, message objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SendMessageReplyHandler(message, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SendMessageWithReplyStreamIdReplyHandlerSync is a synchronous wrapper around [GTServiceConnection.SendMessageWithReplyStreamIdReplyHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTServiceConnection) SendMessageWithReplyStreamIdReplyHandlerSync(ctx context.Context, message objectivec.IObject, id uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SendMessageWithReplyStreamIdReplyHandler(message, id, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

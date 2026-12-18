@@ -135,8 +135,12 @@ func NewAVAssetWritingPlanner() AVAssetWritingPlanner {
 	return rv
 }
 
-// Deprecated: use NewAVAssetWritingPlanner instead.
-var NewAssetWritingPlanner = NewAVAssetWritingPlanner
+// Deprecated: Use [NewAVAssetWritingPlanner] instead.
+//
+//go:fix inline
+func NewAssetWritingPlanner() AVAssetWritingPlanner {
+	return NewAVAssetWritingPlanner()
+}
 
 // Returns segment boundary recommendations for a given source video asset
 // track.

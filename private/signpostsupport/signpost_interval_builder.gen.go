@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -458,7 +459,8 @@ func (s SignpostIntervalBuilder) ProcessEndEventIntervalBuilderSourceIsAnimation
 	return objectivec.Object{ID: rv}
 }
 func (s SignpostIntervalBuilder) RunSynchronized(synchronized VoidHandler) {
-	_block0, _ := NewVoidBlock(synchronized)
+	_block0, _cleanup0 := NewVoidBlock(synchronized)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("runSynchronized:"), _block0)
 }
 func (s SignpostIntervalBuilder) SignpostIsAnimationMetadata(metadata objectivec.IObject) bool {
@@ -606,14 +608,10 @@ func (s SignpostIntervalBuilder) SetTotalSkyLightCompositeIntervalCount(value ui
 // RunSynchronizedSync is a synchronous wrapper around [SignpostIntervalBuilder.RunSynchronized].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostIntervalBuilder) RunSynchronizedSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.RunSynchronized(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

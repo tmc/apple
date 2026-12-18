@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	publicapi "github.com/tmc/apple/virtualization"
@@ -930,104 +931,139 @@ func (v VZVirtualMachine) SetState(value int64) {
 // _createCore is a synchronous wrapper around [VZVirtualMachine._createCoreWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) _createCore(ctx context.Context) error {
-	done := make(chan error, 1)
-	v._createCoreWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._createCoreWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _createCores is a synchronous wrapper around [VZVirtualMachine._createCoresWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) _createCores(ctx context.Context) error {
-	done := make(chan error, 1)
-	v._createCoresWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._createCoresWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _createSharedMemoryCoresWithOptions is a synchronous wrapper around [VZVirtualMachine._createSharedMemoryCoresWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) _createSharedMemoryCoresWithOptions(ctx context.Context, options unsafe.Pointer) error {
-	done := make(chan error, 1)
-	v._createSharedMemoryCoresWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._createSharedMemoryCoresWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _enterRestrictedMode is a synchronous wrapper around [VZVirtualMachine._enterRestrictedModeWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) _enterRestrictedMode(ctx context.Context) error {
-	done := make(chan error, 1)
-	v._enterRestrictedModeWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._enterRestrictedModeWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _getUSBControllerLocationID is a synchronous wrapper around [VZVirtualMachine._getUSBControllerLocationIDWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) _getUSBControllerLocationID(ctx context.Context) error {
-	done := make(chan error, 1)
-	v._getUSBControllerLocationIDWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._getUSBControllerLocationIDWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _resetWithType is a synchronous wrapper around [VZVirtualMachine._resetWithTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) _resetWithType(ctx context.Context, type_ int64) error {
-	done := make(chan error, 1)
-	v._resetWithTypeCompletionHandler(type_, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._resetWithTypeCompletionHandler(type_, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // _saveMachineStateToURLOptions is a synchronous wrapper around [VZVirtualMachine._saveMachineStateToURLOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) _saveMachineStateToURLOptions(ctx context.Context, url foundation.NSURL, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	v._saveMachineStateToURLOptionsCompletionHandler(url, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v._saveMachineStateToURLOptionsCompletionHandler(url, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

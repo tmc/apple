@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -214,7 +215,6 @@ func (b FSBlockDeviceResource) MetadataFlushWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("metadataFlushWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -240,7 +240,6 @@ func (b FSBlockDeviceResource) AsynchronousMetadataFlushWithError() (bool, error
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("asynchronousMetadataFlushWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -272,7 +271,6 @@ func (b FSBlockDeviceResource) MetadataClearWithDelayedWritesError(rangesToClear
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("metadataClear:withDelayedWrites:error:"), objectivec.IObjectSliceToNSArray(rangesToClear), withDelayedWrites, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -297,7 +295,6 @@ func (b FSBlockDeviceResource) MetadataPurgeError(rangesToPurge []FSMetadataRang
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("metadataPurge:error:"), objectivec.IObjectSliceToNSArray(rangesToPurge), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -357,7 +354,6 @@ func (b FSBlockDeviceResource) DelayedMetadataWriteFromStartingAtLengthError(buf
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("delayedMetadataWriteFrom:startingAt:length:error:"), buffer, offset, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -401,7 +397,6 @@ func (b FSBlockDeviceResource) MetadataReadIntoStartingAtLengthError(buffer unsa
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("metadataReadInto:startingAt:length:error:"), buffer, offset, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -445,7 +440,6 @@ func (b FSBlockDeviceResource) MetadataWriteFromStartingAtLengthError(buffer uns
 	var errorPtr objc.ID
 	rv := objc.Send[bool](b.ID, objc.Sel("metadataWriteFrom:startingAt:length:error:"), buffer, offset, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -479,7 +473,8 @@ func (b FSBlockDeviceResource) MetadataWriteFromStartingAtLengthError(buffer uns
 //
 // See: https://developer.apple.com/documentation/FSKit/FSBlockDeviceResource/readInto:startingAt:length:completionHandler:
 func (b FSBlockDeviceResource) ReadIntoStartingAtLengthCompletionHandler(buffer unsafe.Pointer, offset int64, length uintptr, completionHandler size_tErrorHandler) {
-	_block3, _ := Newsize_tErrorBlock(completionHandler)
+	_block3, _cleanup3 := Newsize_tErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](b.ID, objc.Sel("readInto:startingAt:length:completionHandler:"), buffer, offset, length, _block3)
 }
 
@@ -509,7 +504,6 @@ func (b FSBlockDeviceResource) ReadIntoStartingAtLengthError(buffer unsafe.Point
 	var errorPtr objc.ID
 	rv := objc.Send[uintptr](b.ID, objc.Sel("readInto:startingAt:length:error:"), buffer, offset, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -541,7 +535,8 @@ func (b FSBlockDeviceResource) ReadIntoStartingAtLengthError(buffer unsafe.Point
 //
 // See: https://developer.apple.com/documentation/FSKit/FSBlockDeviceResource/writeFrom:startingAt:length:completionHandler:
 func (b FSBlockDeviceResource) WriteFromStartingAtLengthCompletionHandler(buffer unsafe.Pointer, offset int64, length uintptr, completionHandler size_tErrorHandler) {
-	_block3, _ := Newsize_tErrorBlock(completionHandler)
+	_block3, _cleanup3 := Newsize_tErrorBlock(completionHandler)
+	defer _cleanup3()
 	objc.Send[struct{}](b.ID, objc.Sel("writeFrom:startingAt:length:completionHandler:"), buffer, offset, length, _block3)
 }
 
@@ -572,7 +567,6 @@ func (b FSBlockDeviceResource) WriteFromStartingAtLengthError(buffer unsafe.Poin
 	var errorPtr objc.ID
 	rv := objc.Send[uintptr](b.ID, objc.Sel("writeFrom:startingAt:length:error:"), buffer, offset, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -635,16 +629,24 @@ func (b FSBlockDeviceResource) ReadIntoStartingAtLength(ctx context.Context, buf
 		val uintptr
 		err error
 	}
-	done := make(chan result, 1)
-	b.ReadIntoStartingAtLengthCompletionHandler(buffer, offset, length, func(val uintptr, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	b.ReadIntoStartingAtLengthCompletionHandler(buffer, offset, length, func(val uintptr, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return _res.val, _res.err
 }
 
 // WriteFromStartingAtLength is a synchronous wrapper around [FSBlockDeviceResource.WriteFromStartingAtLengthCompletionHandler].
@@ -654,14 +656,22 @@ func (b FSBlockDeviceResource) WriteFromStartingAtLength(ctx context.Context, bu
 		val uintptr
 		err error
 	}
-	done := make(chan result, 1)
-	b.WriteFromStartingAtLengthCompletionHandler(buffer, offset, length, func(val uintptr, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return 0, ctx.Err()
+	b.WriteFromStartingAtLengthCompletionHandler(buffer, offset, length, func(val uintptr, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return 0, _err
 	}
+	return _res.val, _res.err
 }

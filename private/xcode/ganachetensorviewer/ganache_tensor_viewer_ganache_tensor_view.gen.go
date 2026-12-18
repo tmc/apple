@@ -82,12 +82,20 @@ func NewGanacheTensorViewerGanacheTensorView() GanacheTensorViewerGanacheTensorV
 
 func NewGanacheTensorViewerGanacheTensorViewWithCoder(coder objectivec.IObject) GanacheTensorViewerGanacheTensorView {
 	instance := getGanacheTensorViewerGanacheTensorViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GanacheTensorViewerGanacheTensorView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GanacheTensorViewerGanacheTensorViewFromID(rv)
 }
 
 func NewGanacheTensorViewerGanacheTensorViewWithFrame(frame corefoundation.CGRect) GanacheTensorViewerGanacheTensorView {
 	instance := getGanacheTensorViewerGanacheTensorViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrame:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GanacheTensorViewerGanacheTensorView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frame)
 	return GanacheTensorViewerGanacheTensorViewFromID(rv)
 }

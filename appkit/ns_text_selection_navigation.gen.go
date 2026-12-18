@@ -201,8 +201,12 @@ func NewNSTextSelectionNavigation() NSTextSelectionNavigation {
 	return rv
 }
 
-// Deprecated: use NewNSTextSelectionNavigation instead.
-var NewTextSelectionNavigation = NewNSTextSelectionNavigation
+// Deprecated: Use [NewNSTextSelectionNavigation] instead.
+//
+//go:fix inline
+func NewTextSelectionNavigation() NSTextSelectionNavigation {
+	return NewNSTextSelectionNavigation()
+}
 
 // Creates a new object using the text selection data source you provide.
 //
@@ -215,8 +219,12 @@ func NewNSTextSelectionNavigationWithDataSource(dataSource NSTextSelectionDataSo
 	return NSTextSelectionNavigationFromID(rv)
 }
 
-// Deprecated: use NewNSTextSelectionNavigationWithDataSource instead.
-var NewTextSelectionNavigationWithDataSource = NewNSTextSelectionNavigationWithDataSource
+// Deprecated: Use [NewNSTextSelectionNavigationWithDataSource] instead.
+//
+//go:fix inline
+func NewTextSelectionNavigationWithDataSource(dataSource NSTextSelectionDataSource) NSTextSelectionNavigation {
+	return NewNSTextSelectionNavigationWithDataSource(dataSource)
+}
 
 // Creates a new object using the text selection data source you provide.
 //

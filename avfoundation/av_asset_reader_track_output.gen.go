@@ -194,8 +194,12 @@ func NewAVAssetReaderTrackOutput() AVAssetReaderTrackOutput {
 	return rv
 }
 
-// Deprecated: use NewAVAssetReaderTrackOutput instead.
-var NewAssetReaderTrackOutput = NewAVAssetReaderTrackOutput
+// Deprecated: Use [NewAVAssetReaderTrackOutput] instead.
+//
+//go:fix inline
+func NewAssetReaderTrackOutput() AVAssetReaderTrackOutput {
+	return NewAVAssetReaderTrackOutput()
+}
 
 // Creates an object that reads media data from an asset track.
 //
@@ -219,8 +223,12 @@ func NewAVAssetReaderTrackOutputWithTrackOutputSettings(track IAVAssetTrack, out
 	return AVAssetReaderTrackOutputFromID(rv)
 }
 
-// Deprecated: use NewAVAssetReaderTrackOutputWithTrackOutputSettings instead.
-var NewAssetReaderTrackOutputWithTrackOutputSettings = NewAVAssetReaderTrackOutputWithTrackOutputSettings
+// Deprecated: Use [NewAVAssetReaderTrackOutputWithTrackOutputSettings] instead.
+//
+//go:fix inline
+func NewAssetReaderTrackOutputWithTrackOutputSettings(track IAVAssetTrack, outputSettings foundation.INSDictionary) AVAssetReaderTrackOutput {
+	return NewAVAssetReaderTrackOutputWithTrackOutputSettings(track, outputSettings)
+}
 
 // Creates an object that reads media data from an asset track.
 //

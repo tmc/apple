@@ -71,7 +71,8 @@ func CSSearchableIndexDelegateObjectFromID(id objc.ID) CSSearchableIndexDelegate
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexAllSearchableItemsWithAcknowledgementHandler:)
 func (o CSSearchableIndexDelegateObject) SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(searchableIndex ICSSearchableIndex, acknowledgementHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(acknowledgementHandler)
+	_block1, _cleanup1 := NewVoidBlock(acknowledgementHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("searchableIndex:reindexAllSearchableItemsWithAcknowledgementHandler:"), searchableIndex, _block1)
 }
 
@@ -101,7 +102,8 @@ func (o CSSearchableIndexDelegateObject) SearchableIndexReindexAllSearchableItem
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:)
 func (o CSSearchableIndexDelegateObject) SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(searchableIndex ICSSearchableIndex, identifiers []string, acknowledgementHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(acknowledgementHandler)
+	_block2, _cleanup2 := NewVoidBlock(acknowledgementHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](o.ID, objc.Sel("searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"), searchableIndex, identifiers, _block2)
 }
 
@@ -137,8 +139,16 @@ func (o CSSearchableIndexDelegateObject) SearchableItemsDidUpdate(items []CSSear
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:searchableItemsHandler:)
 func (o CSSearchableIndexDelegateObject) SearchableItemsForIdentifiersSearchableItemsHandler(identifiers []string, searchableItemsHandler CSSearchableItemArrayHandler) {
-	_block1, _ := NewCSSearchableItemArrayBlock(searchableItemsHandler)
+	_block1, _cleanup1 := NewCSSearchableItemArrayBlock(searchableItemsHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](o.ID, objc.Sel("searchableItemsForIdentifiers:searchableItemsHandler:"), identifiers, _block1)
+}
+
+// See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableItems(forIdentifiers:protectionClass:searchableItemsHandler:)
+func (o CSSearchableIndexDelegateObject) SearchableItemsForIdentifiersProtectionClassSearchableItemsHandler(identifiers []string, protectionClass foundation.NSFileProtectionType, searchableItemsHandler CSSearchableItemArrayHandler) {
+	_block2, _cleanup2 := NewCSSearchableItemArrayBlock(searchableItemsHandler)
+	defer _cleanup2()
+	objc.Send[struct{}](o.ID, objc.Sel("searchableItemsForIdentifiers:protectionClass:searchableItemsHandler:"), identifiers, protectionClass, _block2)
 }
 
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/data(for:itemIdentifier:typeIdentifier:)

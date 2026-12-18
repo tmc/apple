@@ -106,6 +106,7 @@ func (cc CaptureMTL4FXTemporalDenoisedScalerClass) Alloc() CaptureMTL4FXTemporal
 //   - [CaptureMTL4FXTemporalDenoisedScaler.ReactiveMaskTexture]
 //   - [CaptureMTL4FXTemporalDenoisedScaler.SetReactiveMaskTexture]
 //   - [CaptureMTL4FXTemporalDenoisedScaler.ReactiveMaskTextureFormat]
+//   - [CaptureMTL4FXTemporalDenoisedScaler.ReactiveMaskTextureUsage]
 //   - [CaptureMTL4FXTemporalDenoisedScaler.ReactiveTextureUsage]
 //   - [CaptureMTL4FXTemporalDenoisedScaler.Reset]
 //   - [CaptureMTL4FXTemporalDenoisedScaler.RoughnessTexture]
@@ -217,6 +218,7 @@ var _ ICaptureMTL4FXTemporalDenoisedScaler = CaptureMTL4FXTemporalDenoisedScaler
 //   - [ICaptureMTL4FXTemporalDenoisedScaler.ReactiveMaskTexture]
 //   - [ICaptureMTL4FXTemporalDenoisedScaler.SetReactiveMaskTexture]
 //   - [ICaptureMTL4FXTemporalDenoisedScaler.ReactiveMaskTextureFormat]
+//   - [ICaptureMTL4FXTemporalDenoisedScaler.ReactiveMaskTextureUsage]
 //   - [ICaptureMTL4FXTemporalDenoisedScaler.ReactiveTextureUsage]
 //   - [ICaptureMTL4FXTemporalDenoisedScaler.Reset]
 //   - [ICaptureMTL4FXTemporalDenoisedScaler.RoughnessTexture]
@@ -317,6 +319,7 @@ type ICaptureMTL4FXTemporalDenoisedScaler interface {
 	ReactiveMaskTexture() unsafe.Pointer
 	SetReactiveMaskTexture(value unsafe.Pointer)
 	ReactiveMaskTextureFormat() uint64
+	ReactiveMaskTextureUsage() uint64
 	ReactiveTextureUsage() uint64
 	Reset() bool
 	RoughnessTexture() unsafe.Pointer
@@ -648,6 +651,10 @@ func (c CaptureMTL4FXTemporalDenoisedScaler) SetReactiveMaskTexture(value unsafe
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) ReactiveMaskTextureFormat() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("reactiveMaskTextureFormat"))
+	return rv
+}
+func (c CaptureMTL4FXTemporalDenoisedScaler) ReactiveMaskTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("reactiveMaskTextureUsage"))
 	return rv
 }
 func (c CaptureMTL4FXTemporalDenoisedScaler) ReactiveTextureUsage() uint64 {

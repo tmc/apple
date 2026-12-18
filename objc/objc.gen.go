@@ -66,7 +66,7 @@ func IDValueAt(addr uintptr) ID {
 	if addr == 0 {
 		return 0
 	}
-	return *(*ID)(unsafe.Pointer(addr))
+	return *(*ID)(*(*unsafe.Pointer)(unsafe.Pointer(&addr)))
 }
 
 // ValueAt loads a value of type T from a symbol address.
@@ -84,7 +84,7 @@ func ValueAt[T any](addr uintptr) T {
 		var zero T
 		return zero
 	}
-	return *(*T)(unsafe.Pointer(addr))
+	return *(*T)(*(*unsafe.Pointer)(unsafe.Pointer(&addr)))
 }
 
 // NewBlock creates an Objective-C block from a Go function.
@@ -136,7 +136,7 @@ var (
 )
 
 func blockLayout(block Block) *blockLayoutWithSignature {
-	return (*blockLayoutWithSignature)(unsafe.Pointer(uintptr(block)))
+	return (*blockLayoutWithSignature)(*(*unsafe.Pointer)(unsafe.Pointer(&block)))
 }
 
 // SetBlockSignature sets the Objective-C runtime signature for block without

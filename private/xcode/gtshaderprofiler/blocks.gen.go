@@ -222,6 +222,27 @@ func NewUint64Block(handler Uint64Handler) (objc.ID, func()) {
 	return objc.ID(block), func() { block.Release() }
 }
 
+// Uint64Uint64Uint16Handler handles completion with primitive and object results.
+//
+// Used by:
+//   - [GTMioTraceDurationProvider.EnumerateKicksForEncoderCallback]
+type Uint64Uint64Uint16Handler = func(uint64, uint64, uint16)
+
+// NewUint64Uint64Uint16Block wraps a Go [Uint64Uint64Uint16Handler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [GTMioTraceDurationProvider.EnumerateKicksForEncoderCallback]
+func NewUint64Uint64Uint16Block(handler Uint64Uint64Uint16Handler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, primitive uint64, extra0 uint64, extra1 uint16) {
+		handler(primitive, extra0, extra1)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // VoidHandler is the signature for a completion handler block.
 //
 // Used by:
@@ -239,6 +260,7 @@ func NewUint64Block(handler Uint64Handler) (objc.ID, func()) {
 //   - [GTMioEncoderQuadData._buildCliquesEncoderFunctionIndexProgramTypeCliqueFilter]
 //   - [GTMioEncoderQuadData._buildComputeEncoderFunctionIndexProgramTypeCliqueFilter]
 //   - [GTMioEncoderQuadData._buildFragmentEncoderFunctionIndexProgramTypeCliqueFilter]
+//   - [GTMioLLMBottleneckContext.EnumerateCounterNamesAndValues]
 //   - [GTMioShaderBinaryData.EnumerateBinaryRangesForFileLineEnumerator]
 //   - [GTMioShaderBinaryData.EnumerateDrawsWithProgramTypeEnumerator]
 //   - [GTMioShaderBinaryData.EnumerateEncoderCosts]
@@ -283,6 +305,7 @@ func NewUint64Block(handler Uint64Handler) (objc.ID, func()) {
 //   - [GTMioTraceTimelineData.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator]
 //   - [GTMioTraceTimelineData.EnumerateInstructionsForCliqueUscDataEnumerator]
 //   - [GTMioTraceTimelineData.EnumerateKickAtFunctionIndexEnumerator]
+//   - [GTMioTraceTimelineData.EnumerateKicksForEncoderCallback]
 //   - [GTMioTraceTimelineData.EnumeratePipelineStates]
 //   - [GTMioTraceTimelineData.EnumerateUniqueTracesForBinaryEnumerator]
 //   - [GTMioTraceTimelineData.ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilter]
@@ -294,6 +317,7 @@ func NewUint64Block(handler Uint64Handler) (objc.ID, func()) {
 //   - [GTMioUSCTraceData.EnumerateKickCliquesEnumerator]
 //   - [GTMioUSCTraceData.EnumerateKickTilesAtFunctionIndexDataMasterEnumerator]
 //   - [GTMioUSCTraceData.EnumerateKickTilesEnumerator]
+//   - [GTMioUSCTraceData.EnumerateKicksForEncoderCallback]
 //   - [GTMioUSCTraceData.EnumerateTileCliquesEnumerator]
 //   - [GTShaderProfilerAnalyzer.GenerateFullMCAReport]
 //   - [GTShaderProfilerAnalyzer.GenerateMCAOutputCallback]
@@ -325,6 +349,7 @@ type VoidHandler = func()
 //   - [GTMioEncoderQuadData._buildCliquesEncoderFunctionIndexProgramTypeCliqueFilter]
 //   - [GTMioEncoderQuadData._buildComputeEncoderFunctionIndexProgramTypeCliqueFilter]
 //   - [GTMioEncoderQuadData._buildFragmentEncoderFunctionIndexProgramTypeCliqueFilter]
+//   - [GTMioLLMBottleneckContext.EnumerateCounterNamesAndValues]
 //   - [GTMioShaderBinaryData.EnumerateBinaryRangesForFileLineEnumerator]
 //   - [GTMioShaderBinaryData.EnumerateDrawsWithProgramTypeEnumerator]
 //   - [GTMioShaderBinaryData.EnumerateEncoderCosts]
@@ -369,6 +394,7 @@ type VoidHandler = func()
 //   - [GTMioTraceTimelineData.EnumerateInstructionsForCliqueAtIndexUscIndexEnumerator]
 //   - [GTMioTraceTimelineData.EnumerateInstructionsForCliqueUscDataEnumerator]
 //   - [GTMioTraceTimelineData.EnumerateKickAtFunctionIndexEnumerator]
+//   - [GTMioTraceTimelineData.EnumerateKicksForEncoderCallback]
 //   - [GTMioTraceTimelineData.EnumeratePipelineStates]
 //   - [GTMioTraceTimelineData.EnumerateUniqueTracesForBinaryEnumerator]
 //   - [GTMioTraceTimelineData.ExecutionHistoryForPipelineStateDelegateProgressControllerCliqueFilter]
@@ -380,6 +406,7 @@ type VoidHandler = func()
 //   - [GTMioUSCTraceData.EnumerateKickCliquesEnumerator]
 //   - [GTMioUSCTraceData.EnumerateKickTilesAtFunctionIndexDataMasterEnumerator]
 //   - [GTMioUSCTraceData.EnumerateKickTilesEnumerator]
+//   - [GTMioUSCTraceData.EnumerateKicksForEncoderCallback]
 //   - [GTMioUSCTraceData.EnumerateTileCliquesEnumerator]
 //   - [GTShaderProfilerAnalyzer.GenerateFullMCAReport]
 //   - [GTShaderProfilerAnalyzer.GenerateMCAOutputCallback]

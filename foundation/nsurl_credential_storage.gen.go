@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -434,14 +435,13 @@ func (_URLCredentialStorageClass URLCredentialStorageClass) SharedCredentialStor
 // GetDefaultCredentialForProtectionSpaceTask is a synchronous wrapper around [URLCredentialStorage.GetDefaultCredentialForProtectionSpaceTaskCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLCredentialStorage) GetDefaultCredentialForProtectionSpaceTask(ctx context.Context, space INSURLProtectionSpace, task INSURLSessionTask) (*NSURLCredential, error) {
-	done := make(chan *NSURLCredential, 1)
-	u.GetDefaultCredentialForProtectionSpaceTaskCompletionHandler(space, task, func(val *NSURLCredential) {
-		done <- val
+	done := objcresult.New(func(val *NSURLCredential) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	u.GetDefaultCredentialForProtectionSpaceTaskCompletionHandler(space, task, func(val *NSURLCredential) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

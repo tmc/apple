@@ -10,6 +10,7 @@ import (
 
 	"github.com/tmc/apple/coremidi"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 	"github.com/tmc/apple/os"
@@ -483,9 +484,9 @@ type IAUAudioUnit interface {
 	// Topic: Optimizing Performance
 
 	// The audio unit’s processing latency, in seconds.
-	Latency() foundation.NSTimeInterval
+	Latency() foundation.TimeInterval
 	// The audio unit’s tail time, in seconds.
-	TailTime() foundation.NSTimeInterval
+	TailTime() foundation.TimeInterval
 	// Provides a trade-off between rendering quality and CPU load.
 	RenderQuality() int
 	SetRenderQuality(value int)
@@ -546,9 +547,9 @@ type IAUAudioUnit interface {
 	// The block that the output unit will call to get audio to send to the output.
 	SetOutputProvider(value IntAudioUnitRenderActionFlagsHandler)
 	// The audio device’s input latency, in seconds.
-	DeviceInputLatency() foundation.NSTimeInterval
+	DeviceInputLatency() foundation.TimeInterval
 	// The audio devic’s output latency, in seconds.
-	DeviceOutputLatency() foundation.NSTimeInterval
+	DeviceOutputLatency() foundation.TimeInterval
 	// Starts the audio hardware.
 	StartHardwareAndReturnError() (bool, error)
 	// Stops the audio hardware.
@@ -626,7 +627,6 @@ func NewAUAudioUnitWithComponentDescriptionError(componentDescription AudioCompo
 	instance := getAUAudioUnitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:error:"), componentDescription, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnit{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -666,7 +666,6 @@ func NewAUAudioUnitWithComponentDescriptionOptionsError(componentDescription Aud
 	instance := getAUAudioUnitClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithComponentDescription:options:error:"), componentDescription, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnit{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -703,7 +702,6 @@ func (a AUAudioUnit) InitWithComponentDescriptionError(componentDescription Audi
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithComponentDescription:error:"), componentDescription, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnit{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AUAudioUnitFromID(rv), nil
@@ -733,7 +731,6 @@ func (a AUAudioUnit) InitWithComponentDescriptionOptionsError(componentDescripti
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initWithComponentDescription:options:error:"), componentDescription, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AUAudioUnit{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AUAudioUnitFromID(rv), nil
@@ -821,7 +818,6 @@ func (a AUAudioUnit) SaveUserPresetError(userPreset IAUAudioUnitPreset) (bool, e
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("saveUserPreset:error:"), userPreset, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -836,7 +832,6 @@ func (a AUAudioUnit) DeleteUserPresetError(userPreset IAUAudioUnitPreset) (bool,
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("deleteUserPreset:error:"), userPreset, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -851,7 +846,6 @@ func (a AUAudioUnit) PresetStateForError(userPreset IAUAudioUnitPreset) (foundat
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("presetStateFor:error:"), userPreset, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -877,7 +871,6 @@ func (a AUAudioUnit) AllocateRenderResourcesAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("allocateRenderResourcesAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -994,7 +987,6 @@ func (a AUAudioUnit) EnableProfileCableOnChannelError(profile *coremidi.MIDICIPr
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("enableProfile:cable:onChannel:error:"), profile.ID, cable, channel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1009,7 +1001,6 @@ func (a AUAudioUnit) DisableProfileCableOnChannelError(profile *coremidi.MIDICIP
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("disableProfile:cable:onChannel:error:"), profile.ID, cable, channel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1034,7 +1025,6 @@ func (a AUAudioUnit) SetDeviceIDError(deviceID AUAudioObjectID) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("setDeviceID:error:"), deviceID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1057,7 +1047,6 @@ func (a AUAudioUnit) StartHardwareAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("startHardwareAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1481,9 +1470,9 @@ func (a AUAudioUnit) SetMaximumFramesToRender(value AUAudioFrameCount) {
 // `kAudioUnitProperty_Latency` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/latency
-func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
+func (a AUAudioUnit) Latency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("latency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The audio unit’s tail time, in seconds.
@@ -1499,9 +1488,9 @@ func (a AUAudioUnit) Latency() foundation.NSTimeInterval {
 // `kAudioUnitProperty_TailTime` API.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/tailTime
-func (a AUAudioUnit) TailTime() foundation.NSTimeInterval {
+func (a AUAudioUnit) TailTime() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("tailTime"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // Provides a trade-off between rendering quality and CPU load.
@@ -1789,17 +1778,17 @@ func (a AUAudioUnit) SetOutputProvider(value IntAudioUnitRenderActionFlagsHandle
 // The audio device’s input latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceInputLatency
-func (a AUAudioUnit) DeviceInputLatency() foundation.NSTimeInterval {
+func (a AUAudioUnit) DeviceInputLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceInputLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The audio devic’s output latency, in seconds.
 //
 // See: https://developer.apple.com/documentation/AudioToolbox/AUAudioUnit/deviceOutputLatency
-func (a AUAudioUnit) DeviceOutputLatency() foundation.NSTimeInterval {
+func (a AUAudioUnit) DeviceOutputLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("deviceOutputLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // A Boolean that indicates whether the audio unit provides a user interface,
@@ -1878,14 +1867,24 @@ func (ac AUAudioUnitClass) InstantiateWithComponentDescriptionOptions(ctx contex
 		val *AUAudioUnit
 		err error
 	}
-	done := make(chan result, 1)
-	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val *AUAudioUnit, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	ac.InstantiateWithComponentDescriptionOptionsCompletionHandler(componentDescription, options, func(val *AUAudioUnit, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

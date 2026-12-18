@@ -54,7 +54,7 @@ func (sc SignpostReaderHelperClass) Alloc() SignpostReaderHelper {
 //   - [SignpostReaderHelper.GenerateRapidSignpostSummaryWithStartDateEndDate]
 //   - [SignpostReaderHelper.GenerateSignpostSubmissionWithTagConfigWithAllowlistWithStartDateWithEndDateIncludeSPFile]
 //   - [SignpostReaderHelper.GenerateTaskingMSSWithStartDateEndDateAtPath]
-//   - [SignpostReaderHelper.GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpost]
+//   - [SignpostReaderHelper.GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpostCollectStateIntervalsChunkIntervalsStateAwareClientsAllowlist]
 //   - [SignpostReaderHelper.GetSignpostSummaryWithAllowlistWithStartDateWithEndDate]
 //   - [SignpostReaderHelper.ProcessSignpostWithConfigWithServiceType]
 type SignpostReaderHelper struct {
@@ -82,7 +82,7 @@ var _ ISignpostReaderHelper = SignpostReaderHelper{}
 //   - [ISignpostReaderHelper.GenerateRapidSignpostSummaryWithStartDateEndDate]
 //   - [ISignpostReaderHelper.GenerateSignpostSubmissionWithTagConfigWithAllowlistWithStartDateWithEndDateIncludeSPFile]
 //   - [ISignpostReaderHelper.GenerateTaskingMSSWithStartDateEndDateAtPath]
-//   - [ISignpostReaderHelper.GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpost]
+//   - [ISignpostReaderHelper.GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpostCollectStateIntervalsChunkIntervalsStateAwareClientsAllowlist]
 //   - [ISignpostReaderHelper.GetSignpostSummaryWithAllowlistWithStartDateWithEndDate]
 //   - [ISignpostReaderHelper.ProcessSignpostWithConfigWithServiceType]
 type ISignpostReaderHelper interface {
@@ -99,7 +99,7 @@ type ISignpostReaderHelper interface {
 	GenerateRapidSignpostSummaryWithStartDateEndDate(date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject
 	GenerateSignpostSubmissionWithTagConfigWithAllowlistWithStartDateWithEndDateIncludeSPFile(config objectivec.IObject, allowlist objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject, sPFile bool) objectivec.IObject
 	GenerateTaskingMSSWithStartDateEndDateAtPath(date objectivec.IObject, date2 objectivec.IObject, path objectivec.IObject) objectivec.IObject
-	GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpost(date objectivec.IObject, date2 objectivec.IObject, mXSignpost bool) objectivec.IObject
+	GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpostCollectStateIntervalsChunkIntervalsStateAwareClientsAllowlist(date objectivec.IObject, date2 objectivec.IObject, mXSignpost bool, intervals bool, intervals2 objectivec.IObject, allowlist objectivec.IObject) objectivec.IObject
 	GetSignpostSummaryWithAllowlistWithStartDateWithEndDate(allowlist objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject
 	ProcessSignpostWithConfigWithServiceType(config objectivec.IObject, type_ int32) objectivec.IObject
 }
@@ -150,8 +150,8 @@ func (s SignpostReaderHelper) GenerateTaskingMSSWithStartDateEndDateAtPath(date 
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("generateTaskingMSSWithStartDate:endDate:atPath:"), date, date2, path)
 	return objectivec.Object{ID: rv}
 }
-func (s SignpostReaderHelper) GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpost(date objectivec.IObject, date2 objectivec.IObject, mXSignpost bool) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("getSignpostMetricsWithStartDate:withEndDate:processMXSignpost:"), date, date2, mXSignpost)
+func (s SignpostReaderHelper) GetSignpostMetricsWithStartDateWithEndDateProcessMXSignpostCollectStateIntervalsChunkIntervalsStateAwareClientsAllowlist(date objectivec.IObject, date2 objectivec.IObject, mXSignpost bool, intervals bool, intervals2 objectivec.IObject, allowlist objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("getSignpostMetricsWithStartDate:withEndDate:processMXSignpost:collectStateIntervals:chunkIntervals:stateAwareClientsAllowlist:"), date, date2, mXSignpost, intervals, intervals2, allowlist)
 	return objectivec.Object{ID: rv}
 }
 func (s SignpostReaderHelper) GetSignpostSummaryWithAllowlistWithStartDateWithEndDate(allowlist objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) objectivec.IObject {
@@ -160,6 +160,11 @@ func (s SignpostReaderHelper) GetSignpostSummaryWithAllowlistWithStartDateWithEn
 }
 func (s SignpostReaderHelper) ProcessSignpostWithConfigWithServiceType(config objectivec.IObject, type_ int32) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("processSignpostWithConfig:withServiceType:"), config, type_)
+	return objectivec.Object{ID: rv}
+}
+
+func (_SignpostReaderHelperClass SignpostReaderHelperClass) ExtractStateIntervalsFromSignpostData(data objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_SignpostReaderHelperClass.class), objc.Sel("extractStateIntervalsFromSignpostData:"), data)
 	return objectivec.Object{ID: rv}
 }
 

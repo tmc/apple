@@ -214,8 +214,12 @@ func NewSKRenderer() SKRenderer {
 	return rv
 }
 
-// Deprecated: use NewSKRenderer instead.
-var NewRenderer = NewSKRenderer
+// Deprecated: Use [NewSKRenderer] instead.
+//
+//go:fix inline
+func NewRenderer() SKRenderer {
+	return NewSKRenderer()
+}
 
 // Initializes with a specific GPU to render into.
 //
@@ -237,8 +241,12 @@ func NewSKRendererWithDevice(device metal.MTLDevice) SKRenderer {
 	return SKRendererFromID(rv)
 }
 
-// Deprecated: use NewSKRendererWithDevice instead.
-var NewRendererWithDevice = NewSKRendererWithDevice
+// Deprecated: Use [NewSKRendererWithDevice] instead.
+//
+//go:fix inline
+func NewRendererWithDevice(device metal.MTLDevice) SKRenderer {
+	return NewSKRendererWithDevice(device)
+}
 
 // See: https://developer.apple.com/documentation/SpriteKit/SKRenderer/render(withViewport:commandBuffer:renderPassDescriptor:)
 func (r SKRenderer) RenderWithViewportCommandBufferRenderPassDescriptor(viewport corefoundation.CGRect, commandBuffer metal.MTLCommandBuffer, renderPassDescriptor metal.MTLRenderPassDescriptor) {

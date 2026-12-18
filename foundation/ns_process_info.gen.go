@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -215,6 +216,8 @@ func (pc ProcessInfoClass) Alloc() ProcessInfo {
 //
 //   - [ProcessInfo.HostName]: The name of the host computer on which the process is executing.
 //   - [ProcessInfo.OperatingSystemVersionString]: A string containing the version of the operating system on which the process is executing.
+//   - [ProcessInfo.OperatingSystemVersion]: The version of the operating system on which the process is executing.
+//   - [ProcessInfo.IsOperatingSystemAtLeastVersion]: Returns a Boolean value indicating whether the version of the operating system on which the process is executing is the same or later than the given version.
 //
 // # Getting Computer Information
 //
@@ -298,6 +301,8 @@ func NSProcessInfoFromID(id objc.ID) ProcessInfo { return ProcessInfoFromID(id) 
 //
 //   - [IProcessInfo.HostName]: The name of the host computer on which the process is executing.
 //   - [IProcessInfo.OperatingSystemVersionString]: A string containing the version of the operating system on which the process is executing.
+//   - [IProcessInfo.OperatingSystemVersion]: The version of the operating system on which the process is executing.
+//   - [IProcessInfo.IsOperatingSystemAtLeastVersion]: Returns a Boolean value indicating whether the version of the operating system on which the process is executing is the same or later than the given version.
 //
 // # Getting Computer Information
 //
@@ -376,6 +381,10 @@ type IProcessInfo interface {
 	HostName() string
 	// A string containing the version of the operating system on which the process is executing.
 	OperatingSystemVersionString() string
+	// The version of the operating system on which the process is executing.
+	OperatingSystemVersion() NSOperatingSystemVersion
+	// Returns a Boolean value indicating whether the version of the operating system on which the process is executing is the same or later than the given version.
+	IsOperatingSystemAtLeastVersion(version NSOperatingSystemVersion) bool
 
 	// Topic: Getting Computer Information
 
@@ -515,6 +524,28 @@ func (p ProcessInfo) DisableAutomaticTermination(reason string) {
 // See: https://developer.apple.com/documentation/Foundation/ProcessInfo/enableAutomaticTermination(_:)
 func (p ProcessInfo) EnableAutomaticTermination(reason string) {
 	objc.Send[struct{}](p.ID, objc.Sel("enableAutomaticTermination:"), objc.String(reason))
+}
+
+// Returns a Boolean value indicating whether the version of the operating
+// system on which the process is executing is the same or later than the
+// given version.
+//
+// version: The operating system version to test against.
+//
+// # Return Value
+//
+// true if the operating system on which the process is executing is the same
+// or later than the given version; otherwise false.
+//
+// # Discussion
+//
+// This method accounts for major, minor, and update versions of the operating
+// system.
+//
+// See: https://developer.apple.com/documentation/Foundation/ProcessInfo/isOperatingSystemAtLeast(_:)
+func (p ProcessInfo) IsOperatingSystemAtLeastVersion(version NSOperatingSystemVersion) bool {
+	rv := objc.Send[bool](p.ID, objc.Sel("isOperatingSystemAtLeastVersion:"), version)
+	return rv
 }
 
 // Indicates whether the device supports the requested performance tier.
@@ -791,6 +822,14 @@ func (p ProcessInfo) OperatingSystemVersionString() string {
 	return NSStringFromID(rv).String()
 }
 
+// The version of the operating system on which the process is executing.
+//
+// See: https://developer.apple.com/documentation/Foundation/ProcessInfo/operatingSystemVersion
+func (p ProcessInfo) OperatingSystemVersion() NSOperatingSystemVersion {
+	rv := objc.Send[NSOperatingSystemVersion](p.ID, objc.Sel("operatingSystemVersion"))
+	return NSOperatingSystemVersion(rv)
+}
+
 // The number of processing cores available on the computer.
 //
 // # Discussion
@@ -916,14 +955,10 @@ func (_ProcessInfoClass ProcessInfoClass) ProcessInfo() NSProcessInfo {
 // PerformActivityWithOptionsReasonUsingBlockSync is a synchronous wrapper around [ProcessInfo.PerformActivityWithOptionsReasonUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p ProcessInfo) PerformActivityWithOptionsReasonUsingBlockSync(ctx context.Context, options NSActivityOptions, reason string) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.PerformActivityWithOptionsReasonUsingBlock(options, reason, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

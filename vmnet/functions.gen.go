@@ -182,9 +182,12 @@ func TryVmnet_interface_add_ip_port_forwarding_rule(interface_ Interface_ref, pr
 	if _vmnet_interface_add_ip_port_forwarding_rule == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_interface_add_ip_port_forwarding_rule", "11.0", _vmnet_interface_add_ip_port_forwarding_ruleErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _vmnet_interface_add_ip_port_forwarding_rule(interface_, protocol_, external_port, address_family, internal_address, internal_port, _block0), nil
 }
 
@@ -204,18 +207,21 @@ func Vmnet_interface_add_ip_port_forwarding_rule(interface_ Interface_ref, proto
 	return result
 }
 
-var _vmnet_interface_add_port_forwarding_rule func(interface_ Interface_ref, protocol_ uint8, external_port uint16, internal_address kernel.In_addr, internal_port uint16, handler unsafe.Pointer) Vmnet_return_t
+var _vmnet_interface_add_port_forwarding_rule func(interface_ Interface_ref, protocol_ uint8, external_port uint16, internal_address kernel.InAddr, internal_port uint16, handler unsafe.Pointer) Vmnet_return_t
 var _vmnet_interface_add_port_forwarding_ruleErr error
 
 // TryVmnet_interface_add_port_forwarding_rule is like [Vmnet_interface_add_port_forwarding_rule] but returns an error
 // instead of panicking if vmnet_interface_add_port_forwarding_rule is unavailable at run time.
-func TryVmnet_interface_add_port_forwarding_rule(interface_ Interface_ref, protocol_ uint8, external_port uint16, internal_address kernel.In_addr, internal_port uint16, handler Vmnet_interface_completion_handler_t) (Vmnet_return_t, error) {
+func TryVmnet_interface_add_port_forwarding_rule(interface_ Interface_ref, protocol_ uint8, external_port uint16, internal_address kernel.InAddr, internal_port uint16, handler Vmnet_interface_completion_handler_t) (Vmnet_return_t, error) {
 	if _vmnet_interface_add_port_forwarding_rule == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_interface_add_port_forwarding_rule", "10.15", _vmnet_interface_add_port_forwarding_ruleErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _vmnet_interface_add_port_forwarding_rule(interface_, protocol_, external_port, internal_address, internal_port, _block0), nil
 }
 
@@ -229,7 +235,7 @@ func TryVmnet_interface_add_port_forwarding_rule(interface_ Interface_ref, proto
 // Deprecated: Deprecated since macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_interface_add_port_forwarding_rule(_:_:_:_:_:_:)
-func Vmnet_interface_add_port_forwarding_rule(interface_ Interface_ref, protocol_ uint8, external_port uint16, internal_address kernel.In_addr, internal_port uint16, handler Vmnet_interface_completion_handler_t) Vmnet_return_t {
+func Vmnet_interface_add_port_forwarding_rule(interface_ Interface_ref, protocol_ uint8, external_port uint16, internal_address kernel.InAddr, internal_port uint16, handler Vmnet_interface_completion_handler_t) Vmnet_return_t {
 	result, callErr := TryVmnet_interface_add_port_forwarding_rule(interface_, protocol_, external_port, internal_address, internal_port, handler)
 	if callErr != nil {
 		panic(callErr)
@@ -248,7 +254,7 @@ func TryVmnet_interface_get_ip_port_forwarding_rules(interface_ Interface_ref, a
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { handler(objectivec.ObjectFromID(blockArg0)) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vmnet_interface_get_ip_port_forwarding_rules(interface_, address_family, _block0), nil
 }
 
@@ -279,7 +285,7 @@ func TryVmnet_interface_get_port_forwarding_rules(interface_ Interface_ref, hand
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 objc.ID) { handler(objectivec.ObjectFromID(blockArg0)) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vmnet_interface_get_port_forwarding_rules(interface_, _block0), nil
 }
 
@@ -310,9 +316,12 @@ func TryVmnet_interface_remove_ip_port_forwarding_rule(interface_ Interface_ref,
 	if _vmnet_interface_remove_ip_port_forwarding_rule == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_interface_remove_ip_port_forwarding_rule", "11.0", _vmnet_interface_remove_ip_port_forwarding_ruleErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _vmnet_interface_remove_ip_port_forwarding_rule(interface_, protocol_, external_port, address_family, _block0), nil
 }
 
@@ -341,9 +350,12 @@ func TryVmnet_interface_remove_port_forwarding_rule(interface_ Interface_ref, pr
 	if _vmnet_interface_remove_port_forwarding_rule == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_interface_remove_port_forwarding_rule", "10.15", _vmnet_interface_remove_port_forwarding_ruleErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if handler != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _vmnet_interface_remove_port_forwarding_rule(interface_, protocol_, external_port, _block0), nil
 }
 
@@ -374,11 +386,14 @@ func TryVmnet_interface_set_event_callback(interface_ Interface_ref, event_mask 
 	if _vmnet_interface_set_event_callback == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_interface_set_event_callback", "10.10", _vmnet_interface_set_event_callbackErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Interface_event_t, blockArg1 objc.ID) {
-		callback(blockArg0, objectivec.ObjectFromID(blockArg1))
-	})
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	var _block0 unsafe.Pointer
+	if callback != nil {
+		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Interface_event_t, blockArg1 objc.ID) {
+			callback(blockArg0, objectivec.ObjectFromID(blockArg1))
+		})
+		defer _block0Value.Release()
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
+	}
 	return _vmnet_interface_set_event_callback(interface_, event_mask, uintptr(queue.Handle()), _block0), nil
 }
 
@@ -411,7 +426,7 @@ func TryVmnet_interface_start_with_network(network Vmnet_network_ref, interface_
 		start_block(blockArg0, objectivec.ObjectFromID(blockArg1))
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vmnet_interface_start_with_network(network, interface_desc, uintptr(queue.Handle()), _block0), nil
 }
 
@@ -459,16 +474,17 @@ func Vmnet_ip_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []
 	return result
 }
 
-var _vmnet_network_configuration_add_dhcp_reservation func(config Vmnet_network_configuration_ref, client *[6]byte, reservation *kernel.InAddr) Vmnet_return_t
+var _vmnet_network_configuration_add_dhcp_reservationSymbol uintptr
 var _vmnet_network_configuration_add_dhcp_reservationErr error
 
 // TryVmnet_network_configuration_add_dhcp_reservation is like [Vmnet_network_configuration_add_dhcp_reservation] but returns an error
 // instead of panicking if vmnet_network_configuration_add_dhcp_reservation is unavailable at run time.
-func TryVmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_configuration_ref, client *[6]byte, reservation *kernel.InAddr) (Vmnet_return_t, error) {
-	if _vmnet_network_configuration_add_dhcp_reservation == nil {
+func TryVmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_configuration_ref, client *[6]byte, reservation uintptr) (Vmnet_return_t, error) {
+	if _vmnet_network_configuration_add_dhcp_reservationSymbol == 0 {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_network_configuration_add_dhcp_reservation", "26.0", _vmnet_network_configuration_add_dhcp_reservationErr)
 	}
-	return _vmnet_network_configuration_add_dhcp_reservation(config, client, reservation), nil
+	_r1 := appleffi.Call3(_vmnet_network_configuration_add_dhcp_reservationSymbol, uintptr(config), uintptr(unsafe.Pointer(client)), reservation)
+	return Vmnet_return_t(_r1), nil
 }
 
 // Vmnet_network_configuration_add_dhcp_reservation.
@@ -479,7 +495,7 @@ func TryVmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_co
 // Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_add_dhcp_reservation(_:_:_:)
-func Vmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_configuration_ref, client *[6]byte, reservation *kernel.InAddr) Vmnet_return_t {
+func Vmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_configuration_ref, client *[6]byte, reservation uintptr) Vmnet_return_t {
 	result, callErr := TryVmnet_network_configuration_add_dhcp_reservation(config, client, reservation)
 	if callErr != nil {
 		panic(callErr)
@@ -487,16 +503,17 @@ func Vmnet_network_configuration_add_dhcp_reservation(config Vmnet_network_confi
 	return result
 }
 
-var _vmnet_network_configuration_add_port_forwarding_rule func(config Vmnet_network_configuration_ref, protocol_ uint8, address_family uint8, internal_port uint16, external_port uint16, internal_address unsafe.Pointer) Vmnet_return_t
+var _vmnet_network_configuration_add_port_forwarding_ruleSymbol uintptr
 var _vmnet_network_configuration_add_port_forwarding_ruleErr error
 
 // TryVmnet_network_configuration_add_port_forwarding_rule is like [Vmnet_network_configuration_add_port_forwarding_rule] but returns an error
 // instead of panicking if vmnet_network_configuration_add_port_forwarding_rule is unavailable at run time.
 func TryVmnet_network_configuration_add_port_forwarding_rule(config Vmnet_network_configuration_ref, protocol_ uint8, address_family uint8, internal_port uint16, external_port uint16, internal_address unsafe.Pointer) (Vmnet_return_t, error) {
-	if _vmnet_network_configuration_add_port_forwarding_rule == nil {
+	if _vmnet_network_configuration_add_port_forwarding_ruleSymbol == 0 {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_network_configuration_add_port_forwarding_rule", "26.0", _vmnet_network_configuration_add_port_forwarding_ruleErr)
 	}
-	return _vmnet_network_configuration_add_port_forwarding_rule(config, protocol_, address_family, internal_port, external_port, internal_address), nil
+	_r1 := appleffi.Call6(_vmnet_network_configuration_add_port_forwarding_ruleSymbol, uintptr(config), uintptr(protocol_), uintptr(address_family), uintptr(internal_port), uintptr(external_port), uintptr(internal_address))
+	return Vmnet_return_t(_r1), nil
 }
 
 // Vmnet_network_configuration_add_port_forwarding_rule.
@@ -515,16 +532,17 @@ func Vmnet_network_configuration_add_port_forwarding_rule(config Vmnet_network_c
 	return result
 }
 
-var _vmnet_network_configuration_create func(mode Operating_modes_t, status *Vmnet_return_t) Vmnet_network_configuration_ref
+var _vmnet_network_configuration_createSymbol uintptr
 var _vmnet_network_configuration_createErr error
 
 // TryVmnet_network_configuration_create is like [Vmnet_network_configuration_create] but returns an error
 // instead of panicking if vmnet_network_configuration_create is unavailable at run time.
 func TryVmnet_network_configuration_create(mode Operating_modes_t, status *Vmnet_return_t) (Vmnet_network_configuration_ref, error) {
-	if _vmnet_network_configuration_create == nil {
+	if _vmnet_network_configuration_createSymbol == 0 {
 		return *new(Vmnet_network_configuration_ref), symbolCallError("vmnet_network_configuration_create", "26.0", _vmnet_network_configuration_createErr)
 	}
-	return _vmnet_network_configuration_create(mode, status), nil
+	_r1 := appleffi.Call2(_vmnet_network_configuration_createSymbol, uintptr(mode), uintptr(unsafe.Pointer(status)))
+	return Vmnet_network_configuration_ref(_r1), nil
 }
 
 // Vmnet_network_configuration_create.
@@ -543,16 +561,16 @@ func Vmnet_network_configuration_create(mode Operating_modes_t, status *Vmnet_re
 	return result
 }
 
-var _vmnet_network_configuration_disable_dhcp func(config Vmnet_network_configuration_ref)
+var _vmnet_network_configuration_disable_dhcpSymbol uintptr
 var _vmnet_network_configuration_disable_dhcpErr error
 
 // TryVmnet_network_configuration_disable_dhcp is like [Vmnet_network_configuration_disable_dhcp] but returns an error
 // instead of panicking if vmnet_network_configuration_disable_dhcp is unavailable at run time.
 func TryVmnet_network_configuration_disable_dhcp(config Vmnet_network_configuration_ref) error {
-	if _vmnet_network_configuration_disable_dhcp == nil {
+	if _vmnet_network_configuration_disable_dhcpSymbol == 0 {
 		return symbolCallError("vmnet_network_configuration_disable_dhcp", "26.0", _vmnet_network_configuration_disable_dhcpErr)
 	}
-	_vmnet_network_configuration_disable_dhcp(config)
+	appleffi.Call1(_vmnet_network_configuration_disable_dhcpSymbol, uintptr(config))
 	return nil
 }
 
@@ -570,16 +588,16 @@ func Vmnet_network_configuration_disable_dhcp(config Vmnet_network_configuration
 	}
 }
 
-var _vmnet_network_configuration_disable_dns_proxy func(config Vmnet_network_configuration_ref)
+var _vmnet_network_configuration_disable_dns_proxySymbol uintptr
 var _vmnet_network_configuration_disable_dns_proxyErr error
 
 // TryVmnet_network_configuration_disable_dns_proxy is like [Vmnet_network_configuration_disable_dns_proxy] but returns an error
 // instead of panicking if vmnet_network_configuration_disable_dns_proxy is unavailable at run time.
 func TryVmnet_network_configuration_disable_dns_proxy(config Vmnet_network_configuration_ref) error {
-	if _vmnet_network_configuration_disable_dns_proxy == nil {
+	if _vmnet_network_configuration_disable_dns_proxySymbol == 0 {
 		return symbolCallError("vmnet_network_configuration_disable_dns_proxy", "26.0", _vmnet_network_configuration_disable_dns_proxyErr)
 	}
-	_vmnet_network_configuration_disable_dns_proxy(config)
+	appleffi.Call1(_vmnet_network_configuration_disable_dns_proxySymbol, uintptr(config))
 	return nil
 }
 
@@ -597,16 +615,16 @@ func Vmnet_network_configuration_disable_dns_proxy(config Vmnet_network_configur
 	}
 }
 
-var _vmnet_network_configuration_disable_nat44 func(config Vmnet_network_configuration_ref)
+var _vmnet_network_configuration_disable_nat44Symbol uintptr
 var _vmnet_network_configuration_disable_nat44Err error
 
 // TryVmnet_network_configuration_disable_nat44 is like [Vmnet_network_configuration_disable_nat44] but returns an error
 // instead of panicking if vmnet_network_configuration_disable_nat44 is unavailable at run time.
 func TryVmnet_network_configuration_disable_nat44(config Vmnet_network_configuration_ref) error {
-	if _vmnet_network_configuration_disable_nat44 == nil {
+	if _vmnet_network_configuration_disable_nat44Symbol == 0 {
 		return symbolCallError("vmnet_network_configuration_disable_nat44", "26.0", _vmnet_network_configuration_disable_nat44Err)
 	}
-	_vmnet_network_configuration_disable_nat44(config)
+	appleffi.Call1(_vmnet_network_configuration_disable_nat44Symbol, uintptr(config))
 	return nil
 }
 
@@ -624,16 +642,16 @@ func Vmnet_network_configuration_disable_nat44(config Vmnet_network_configuratio
 	}
 }
 
-var _vmnet_network_configuration_disable_nat66 func(config Vmnet_network_configuration_ref)
+var _vmnet_network_configuration_disable_nat66Symbol uintptr
 var _vmnet_network_configuration_disable_nat66Err error
 
 // TryVmnet_network_configuration_disable_nat66 is like [Vmnet_network_configuration_disable_nat66] but returns an error
 // instead of panicking if vmnet_network_configuration_disable_nat66 is unavailable at run time.
 func TryVmnet_network_configuration_disable_nat66(config Vmnet_network_configuration_ref) error {
-	if _vmnet_network_configuration_disable_nat66 == nil {
+	if _vmnet_network_configuration_disable_nat66Symbol == 0 {
 		return symbolCallError("vmnet_network_configuration_disable_nat66", "26.0", _vmnet_network_configuration_disable_nat66Err)
 	}
-	_vmnet_network_configuration_disable_nat66(config)
+	appleffi.Call1(_vmnet_network_configuration_disable_nat66Symbol, uintptr(config))
 	return nil
 }
 
@@ -651,16 +669,16 @@ func Vmnet_network_configuration_disable_nat66(config Vmnet_network_configuratio
 	}
 }
 
-var _vmnet_network_configuration_disable_router_advertisement func(config Vmnet_network_configuration_ref)
+var _vmnet_network_configuration_disable_router_advertisementSymbol uintptr
 var _vmnet_network_configuration_disable_router_advertisementErr error
 
 // TryVmnet_network_configuration_disable_router_advertisement is like [Vmnet_network_configuration_disable_router_advertisement] but returns an error
 // instead of panicking if vmnet_network_configuration_disable_router_advertisement is unavailable at run time.
 func TryVmnet_network_configuration_disable_router_advertisement(config Vmnet_network_configuration_ref) error {
-	if _vmnet_network_configuration_disable_router_advertisement == nil {
+	if _vmnet_network_configuration_disable_router_advertisementSymbol == 0 {
 		return symbolCallError("vmnet_network_configuration_disable_router_advertisement", "26.0", _vmnet_network_configuration_disable_router_advertisementErr)
 	}
-	_vmnet_network_configuration_disable_router_advertisement(config)
+	appleffi.Call1(_vmnet_network_configuration_disable_router_advertisementSymbol, uintptr(config))
 	return nil
 }
 
@@ -706,16 +724,17 @@ func Vmnet_network_configuration_set_external_interface(config Vmnet_network_con
 	return result
 }
 
-var _vmnet_network_configuration_set_ipv4_subnet func(config Vmnet_network_configuration_ref, subnet_addr *kernel.InAddr, subnet_mask *kernel.InAddr) Vmnet_return_t
+var _vmnet_network_configuration_set_ipv4_subnetSymbol uintptr
 var _vmnet_network_configuration_set_ipv4_subnetErr error
 
 // TryVmnet_network_configuration_set_ipv4_subnet is like [Vmnet_network_configuration_set_ipv4_subnet] but returns an error
 // instead of panicking if vmnet_network_configuration_set_ipv4_subnet is unavailable at run time.
-func TryVmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configuration_ref, subnet_addr *kernel.InAddr, subnet_mask *kernel.InAddr) (Vmnet_return_t, error) {
-	if _vmnet_network_configuration_set_ipv4_subnet == nil {
+func TryVmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configuration_ref, subnet_addr uintptr, subnet_mask uintptr) (Vmnet_return_t, error) {
+	if _vmnet_network_configuration_set_ipv4_subnetSymbol == 0 {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_network_configuration_set_ipv4_subnet", "26.0", _vmnet_network_configuration_set_ipv4_subnetErr)
 	}
-	return _vmnet_network_configuration_set_ipv4_subnet(config, subnet_addr, subnet_mask), nil
+	_r1 := appleffi.Call3(_vmnet_network_configuration_set_ipv4_subnetSymbol, uintptr(config), subnet_addr, subnet_mask)
+	return Vmnet_return_t(_r1), nil
 }
 
 // Vmnet_network_configuration_set_ipv4_subnet.
@@ -726,7 +745,7 @@ func TryVmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configu
 // Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_set_ipv4_subnet(_:_:_:)
-func Vmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configuration_ref, subnet_addr *kernel.InAddr, subnet_mask *kernel.InAddr) Vmnet_return_t {
+func Vmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configuration_ref, subnet_addr uintptr, subnet_mask uintptr) Vmnet_return_t {
 	result, callErr := TryVmnet_network_configuration_set_ipv4_subnet(config, subnet_addr, subnet_mask)
 	if callErr != nil {
 		panic(callErr)
@@ -734,16 +753,17 @@ func Vmnet_network_configuration_set_ipv4_subnet(config Vmnet_network_configurat
 	return result
 }
 
-var _vmnet_network_configuration_set_ipv6_prefix func(config Vmnet_network_configuration_ref, prefix unsafe.Pointer, len_ uint8) Vmnet_return_t
+var _vmnet_network_configuration_set_ipv6_prefixSymbol uintptr
 var _vmnet_network_configuration_set_ipv6_prefixErr error
 
 // TryVmnet_network_configuration_set_ipv6_prefix is like [Vmnet_network_configuration_set_ipv6_prefix] but returns an error
 // instead of panicking if vmnet_network_configuration_set_ipv6_prefix is unavailable at run time.
-func TryVmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configuration_ref, prefix unsafe.Pointer, len_ uint8) (Vmnet_return_t, error) {
-	if _vmnet_network_configuration_set_ipv6_prefix == nil {
+func TryVmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configuration_ref, prefix uintptr, len_ uint8) (Vmnet_return_t, error) {
+	if _vmnet_network_configuration_set_ipv6_prefixSymbol == 0 {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_network_configuration_set_ipv6_prefix", "26.0", _vmnet_network_configuration_set_ipv6_prefixErr)
 	}
-	return _vmnet_network_configuration_set_ipv6_prefix(config, prefix, len_), nil
+	_r1 := appleffi.Call3(_vmnet_network_configuration_set_ipv6_prefixSymbol, uintptr(config), prefix, uintptr(len_))
+	return Vmnet_return_t(_r1), nil
 }
 
 // Vmnet_network_configuration_set_ipv6_prefix.
@@ -754,7 +774,7 @@ func TryVmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configu
 // Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_configuration_set_ipv6_prefix(_:_:_:)
-func Vmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configuration_ref, prefix unsafe.Pointer, len_ uint8) Vmnet_return_t {
+func Vmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configuration_ref, prefix uintptr, len_ uint8) Vmnet_return_t {
 	result, callErr := TryVmnet_network_configuration_set_ipv6_prefix(config, prefix, len_)
 	if callErr != nil {
 		panic(callErr)
@@ -762,16 +782,17 @@ func Vmnet_network_configuration_set_ipv6_prefix(config Vmnet_network_configurat
 	return result
 }
 
-var _vmnet_network_configuration_set_mtu func(config Vmnet_network_configuration_ref, mtu uint32) Vmnet_return_t
+var _vmnet_network_configuration_set_mtuSymbol uintptr
 var _vmnet_network_configuration_set_mtuErr error
 
 // TryVmnet_network_configuration_set_mtu is like [Vmnet_network_configuration_set_mtu] but returns an error
 // instead of panicking if vmnet_network_configuration_set_mtu is unavailable at run time.
 func TryVmnet_network_configuration_set_mtu(config Vmnet_network_configuration_ref, mtu uint32) (Vmnet_return_t, error) {
-	if _vmnet_network_configuration_set_mtu == nil {
+	if _vmnet_network_configuration_set_mtuSymbol == 0 {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_network_configuration_set_mtu", "26.0", _vmnet_network_configuration_set_mtuErr)
 	}
-	return _vmnet_network_configuration_set_mtu(config, mtu), nil
+	_r1 := appleffi.Call2(_vmnet_network_configuration_set_mtuSymbol, uintptr(config), uintptr(mtu))
+	return Vmnet_return_t(_r1), nil
 }
 
 // Vmnet_network_configuration_set_mtu.
@@ -790,16 +811,17 @@ func Vmnet_network_configuration_set_mtu(config Vmnet_network_configuration_ref,
 	return result
 }
 
-var _vmnet_network_copy_serialization func(network Vmnet_network_ref, status *Vmnet_return_t) unsafe.Pointer
+var _vmnet_network_copy_serializationSymbol uintptr
 var _vmnet_network_copy_serializationErr error
 
 // TryVmnet_network_copy_serialization is like [Vmnet_network_copy_serialization] but returns an error
 // instead of panicking if vmnet_network_copy_serialization is unavailable at run time.
 func TryVmnet_network_copy_serialization(network Vmnet_network_ref, status *Vmnet_return_t) (unsafe.Pointer, error) {
-	if _vmnet_network_copy_serialization == nil {
+	if _vmnet_network_copy_serializationSymbol == 0 {
 		return nil, symbolCallError("vmnet_network_copy_serialization", "26.0", _vmnet_network_copy_serializationErr)
 	}
-	return _vmnet_network_copy_serialization(network, status), nil
+	_r1 := appleffi.Call2(_vmnet_network_copy_serializationSymbol, uintptr(network), uintptr(unsafe.Pointer(status)))
+	return *(*unsafe.Pointer)(unsafe.Pointer(&_r1)), nil
 }
 
 // Vmnet_network_copy_serialization.
@@ -818,16 +840,17 @@ func Vmnet_network_copy_serialization(network Vmnet_network_ref, status *Vmnet_r
 	return result
 }
 
-var _vmnet_network_create func(configuration Vmnet_network_configuration_ref, status *Vmnet_return_t) Vmnet_network_ref
+var _vmnet_network_createSymbol uintptr
 var _vmnet_network_createErr error
 
 // TryVmnet_network_create is like [Vmnet_network_create] but returns an error
 // instead of panicking if vmnet_network_create is unavailable at run time.
 func TryVmnet_network_create(configuration Vmnet_network_configuration_ref, status *Vmnet_return_t) (Vmnet_network_ref, error) {
-	if _vmnet_network_create == nil {
+	if _vmnet_network_createSymbol == 0 {
 		return *new(Vmnet_network_ref), symbolCallError("vmnet_network_create", "26.0", _vmnet_network_createErr)
 	}
-	return _vmnet_network_create(configuration, status), nil
+	_r1 := appleffi.Call2(_vmnet_network_createSymbol, uintptr(configuration), uintptr(unsafe.Pointer(status)))
+	return Vmnet_network_ref(_r1), nil
 }
 
 // Vmnet_network_create.
@@ -846,16 +869,17 @@ func Vmnet_network_create(configuration Vmnet_network_configuration_ref, status 
 	return result
 }
 
-var _vmnet_network_create_with_serialization func(network unsafe.Pointer, status *Vmnet_return_t) Vmnet_network_ref
+var _vmnet_network_create_with_serializationSymbol uintptr
 var _vmnet_network_create_with_serializationErr error
 
 // TryVmnet_network_create_with_serialization is like [Vmnet_network_create_with_serialization] but returns an error
 // instead of panicking if vmnet_network_create_with_serialization is unavailable at run time.
 func TryVmnet_network_create_with_serialization(network unsafe.Pointer, status *Vmnet_return_t) (Vmnet_network_ref, error) {
-	if _vmnet_network_create_with_serialization == nil {
+	if _vmnet_network_create_with_serializationSymbol == 0 {
 		return *new(Vmnet_network_ref), symbolCallError("vmnet_network_create_with_serialization", "26.0", _vmnet_network_create_with_serializationErr)
 	}
-	return _vmnet_network_create_with_serialization(network, status), nil
+	_r1 := appleffi.Call2(_vmnet_network_create_with_serializationSymbol, uintptr(network), uintptr(unsafe.Pointer(status)))
+	return Vmnet_network_ref(_r1), nil
 }
 
 // Vmnet_network_create_with_serialization.
@@ -874,16 +898,16 @@ func Vmnet_network_create_with_serialization(network unsafe.Pointer, status *Vmn
 	return result
 }
 
-var _vmnet_network_get_ipv4_subnet func(network Vmnet_network_ref, subnet *kernel.InAddr, mask *kernel.InAddr)
+var _vmnet_network_get_ipv4_subnetSymbol uintptr
 var _vmnet_network_get_ipv4_subnetErr error
 
 // TryVmnet_network_get_ipv4_subnet is like [Vmnet_network_get_ipv4_subnet] but returns an error
 // instead of panicking if vmnet_network_get_ipv4_subnet is unavailable at run time.
-func TryVmnet_network_get_ipv4_subnet(network Vmnet_network_ref, subnet *kernel.InAddr, mask *kernel.InAddr) error {
-	if _vmnet_network_get_ipv4_subnet == nil {
+func TryVmnet_network_get_ipv4_subnet(network Vmnet_network_ref, subnet uintptr, mask uintptr) error {
+	if _vmnet_network_get_ipv4_subnetSymbol == 0 {
 		return symbolCallError("vmnet_network_get_ipv4_subnet", "26.0", _vmnet_network_get_ipv4_subnetErr)
 	}
-	_vmnet_network_get_ipv4_subnet(network, subnet, mask)
+	appleffi.Call3(_vmnet_network_get_ipv4_subnetSymbol, uintptr(network), subnet, mask)
 	return nil
 }
 
@@ -895,18 +919,18 @@ func TryVmnet_network_get_ipv4_subnet(network Vmnet_network_ref, subnet *kernel.
 // Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_get_ipv4_subnet(_:_:_:)
-func Vmnet_network_get_ipv4_subnet(network Vmnet_network_ref, subnet *kernel.InAddr, mask *kernel.InAddr) {
+func Vmnet_network_get_ipv4_subnet(network Vmnet_network_ref, subnet uintptr, mask uintptr) {
 	if callErr := TryVmnet_network_get_ipv4_subnet(network, subnet, mask); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vmnet_network_get_ipv6_prefix func(network Vmnet_network_ref, prefix unsafe.Pointer, prefix_len *byte)
+var _vmnet_network_get_ipv6_prefix func(network Vmnet_network_ref, prefix uintptr, prefix_len *byte)
 var _vmnet_network_get_ipv6_prefixErr error
 
 // TryVmnet_network_get_ipv6_prefix is like [Vmnet_network_get_ipv6_prefix] but returns an error
 // instead of panicking if vmnet_network_get_ipv6_prefix is unavailable at run time.
-func TryVmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix unsafe.Pointer, prefix_len []byte) error {
+func TryVmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix uintptr, prefix_len []byte) error {
 	if _vmnet_network_get_ipv6_prefix == nil {
 		return symbolCallError("vmnet_network_get_ipv6_prefix", "26.0", _vmnet_network_get_ipv6_prefixErr)
 	}
@@ -922,18 +946,18 @@ func TryVmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix unsafe.P
 // Introduced in macOS 26.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_network_get_ipv6_prefix(_:_:_:)
-func Vmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix unsafe.Pointer, prefix_len []byte) {
+func Vmnet_network_get_ipv6_prefix(network Vmnet_network_ref, prefix uintptr, prefix_len []byte) {
 	if callErr := TryVmnet_network_get_ipv6_prefix(network, prefix, prefix_len); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _vmnet_port_forwarding_rule_get_details func(rule unsafe.Pointer, protocol_ *byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) Vmnet_return_t
+var _vmnet_port_forwarding_rule_get_details func(rule unsafe.Pointer, protocol_ *byte, external_port *uint16, internal_address uintptr, internal_port *uint16) Vmnet_return_t
 var _vmnet_port_forwarding_rule_get_detailsErr error
 
 // TryVmnet_port_forwarding_rule_get_details is like [Vmnet_port_forwarding_rule_get_details] but returns an error
 // instead of panicking if vmnet_port_forwarding_rule_get_details is unavailable at run time.
-func TryVmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) (Vmnet_return_t, error) {
+func TryVmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, internal_address uintptr, internal_port *uint16) (Vmnet_return_t, error) {
 	if _vmnet_port_forwarding_rule_get_details == nil {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_port_forwarding_rule_get_details", "10.15", _vmnet_port_forwarding_rule_get_detailsErr)
 	}
@@ -950,7 +974,7 @@ func TryVmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []
 // Deprecated: Deprecated since macOS 12.0.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_port_forwarding_rule_get_details(_:_:_:_:_:)
-func Vmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, internal_address *kernel.InAddr, internal_port *uint16) Vmnet_return_t {
+func Vmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byte, external_port *uint16, internal_address uintptr, internal_port *uint16) Vmnet_return_t {
 	result, callErr := TryVmnet_port_forwarding_rule_get_details(rule, protocol_, external_port, internal_address, internal_port)
 	if callErr != nil {
 		panic(callErr)
@@ -958,16 +982,17 @@ func Vmnet_port_forwarding_rule_get_details(rule unsafe.Pointer, protocol_ []byt
 	return result
 }
 
-var _vmnet_read func(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) Vmnet_return_t
+var _vmnet_readSymbol uintptr
 var _vmnet_readErr error
 
 // TryVmnet_read is like [Vmnet_read] but returns an error
 // instead of panicking if vmnet_read is unavailable at run time.
-func TryVmnet_read(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) (Vmnet_return_t, error) {
-	if _vmnet_read == nil {
+func TryVmnet_read(interface_ Interface_ref, packets uintptr, pktcnt *int32) (Vmnet_return_t, error) {
+	if _vmnet_readSymbol == 0 {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_read", "10.10", _vmnet_readErr)
 	}
-	return _vmnet_read(interface_, packets, pktcnt), nil
+	_r1 := appleffi.Call3(_vmnet_readSymbol, uintptr(interface_), packets, uintptr(unsafe.Pointer(pktcnt)))
+	return Vmnet_return_t(_r1), nil
 }
 
 // Vmnet_read attempts to read a specified number of packets from an interface.
@@ -978,7 +1003,7 @@ func TryVmnet_read(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) 
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_read(_:_:_:)
-func Vmnet_read(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) Vmnet_return_t {
+func Vmnet_read(interface_ Interface_ref, packets uintptr, pktcnt *int32) Vmnet_return_t {
 	result, callErr := TryVmnet_read(interface_, packets, pktcnt)
 	if callErr != nil {
 		panic(callErr)
@@ -999,7 +1024,7 @@ func TryVmnet_start_interface(interface_desc unsafe.Pointer, queue dispatch.Queu
 		handler(blockArg0, objectivec.ObjectFromID(blockArg1))
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vmnet_start_interface(interface_desc, uintptr(queue.Handle()), _block0), nil
 }
 
@@ -1030,7 +1055,7 @@ func TryVmnet_stop_interface(interface_ Interface_ref, queue dispatch.Queue, han
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 Vmnet_return_t) { handler(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _vmnet_stop_interface(interface_, uintptr(queue.Handle()), _block0), nil
 }
 
@@ -1050,16 +1075,17 @@ func Vmnet_stop_interface(interface_ Interface_ref, queue dispatch.Queue, handle
 	return result
 }
 
-var _vmnet_write func(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) Vmnet_return_t
+var _vmnet_writeSymbol uintptr
 var _vmnet_writeErr error
 
 // TryVmnet_write is like [Vmnet_write] but returns an error
 // instead of panicking if vmnet_write is unavailable at run time.
-func TryVmnet_write(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) (Vmnet_return_t, error) {
-	if _vmnet_write == nil {
+func TryVmnet_write(interface_ Interface_ref, packets uintptr, pktcnt *int32) (Vmnet_return_t, error) {
+	if _vmnet_writeSymbol == 0 {
 		return *new(Vmnet_return_t), symbolCallError("vmnet_write", "10.10", _vmnet_writeErr)
 	}
-	return _vmnet_write(interface_, packets, pktcnt), nil
+	_r1 := appleffi.Call3(_vmnet_writeSymbol, uintptr(interface_), packets, uintptr(unsafe.Pointer(pktcnt)))
+	return Vmnet_return_t(_r1), nil
 }
 
 // Vmnet_write attempts to write specified packets to an interface.
@@ -1070,7 +1096,7 @@ func TryVmnet_write(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32)
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/vmnet/vmnet_write(_:_:_:)
-func Vmnet_write(interface_ Interface_ref, packets *Vmpktdesc, pktcnt *int32) Vmnet_return_t {
+func Vmnet_write(interface_ Interface_ref, packets uintptr, pktcnt *int32) Vmnet_return_t {
 	result, callErr := TryVmnet_write(interface_, packets, pktcnt)
 	if callErr != nil {
 		panic(callErr)
@@ -1092,26 +1118,26 @@ func init() {
 	registerFunc(&_vmnet_interface_set_event_callback, &_vmnet_interface_set_event_callbackErr, frameworkHandle, "vmnet_interface_set_event_callback", "10.10")
 	registerFunc(&_vmnet_interface_start_with_network, &_vmnet_interface_start_with_networkErr, frameworkHandle, "vmnet_interface_start_with_network", "26.0")
 	registerFunc(&_vmnet_ip_port_forwarding_rule_get_details, &_vmnet_ip_port_forwarding_rule_get_detailsErr, frameworkHandle, "vmnet_ip_port_forwarding_rule_get_details", "11.0")
-	registerFunc(&_vmnet_network_configuration_add_dhcp_reservation, &_vmnet_network_configuration_add_dhcp_reservationErr, frameworkHandle, "vmnet_network_configuration_add_dhcp_reservation", "26.0")
-	registerFunc(&_vmnet_network_configuration_add_port_forwarding_rule, &_vmnet_network_configuration_add_port_forwarding_ruleErr, frameworkHandle, "vmnet_network_configuration_add_port_forwarding_rule", "26.0")
-	registerFunc(&_vmnet_network_configuration_create, &_vmnet_network_configuration_createErr, frameworkHandle, "vmnet_network_configuration_create", "26.0")
-	registerFunc(&_vmnet_network_configuration_disable_dhcp, &_vmnet_network_configuration_disable_dhcpErr, frameworkHandle, "vmnet_network_configuration_disable_dhcp", "26.0")
-	registerFunc(&_vmnet_network_configuration_disable_dns_proxy, &_vmnet_network_configuration_disable_dns_proxyErr, frameworkHandle, "vmnet_network_configuration_disable_dns_proxy", "26.0")
-	registerFunc(&_vmnet_network_configuration_disable_nat44, &_vmnet_network_configuration_disable_nat44Err, frameworkHandle, "vmnet_network_configuration_disable_nat44", "26.0")
-	registerFunc(&_vmnet_network_configuration_disable_nat66, &_vmnet_network_configuration_disable_nat66Err, frameworkHandle, "vmnet_network_configuration_disable_nat66", "26.0")
-	registerFunc(&_vmnet_network_configuration_disable_router_advertisement, &_vmnet_network_configuration_disable_router_advertisementErr, frameworkHandle, "vmnet_network_configuration_disable_router_advertisement", "26.0")
+	registerSymbol(&_vmnet_network_configuration_add_dhcp_reservationSymbol, &_vmnet_network_configuration_add_dhcp_reservationErr, frameworkHandle, "vmnet_network_configuration_add_dhcp_reservation", "26.0")
+	registerSymbol(&_vmnet_network_configuration_add_port_forwarding_ruleSymbol, &_vmnet_network_configuration_add_port_forwarding_ruleErr, frameworkHandle, "vmnet_network_configuration_add_port_forwarding_rule", "26.0")
+	registerSymbol(&_vmnet_network_configuration_createSymbol, &_vmnet_network_configuration_createErr, frameworkHandle, "vmnet_network_configuration_create", "26.0")
+	registerSymbol(&_vmnet_network_configuration_disable_dhcpSymbol, &_vmnet_network_configuration_disable_dhcpErr, frameworkHandle, "vmnet_network_configuration_disable_dhcp", "26.0")
+	registerSymbol(&_vmnet_network_configuration_disable_dns_proxySymbol, &_vmnet_network_configuration_disable_dns_proxyErr, frameworkHandle, "vmnet_network_configuration_disable_dns_proxy", "26.0")
+	registerSymbol(&_vmnet_network_configuration_disable_nat44Symbol, &_vmnet_network_configuration_disable_nat44Err, frameworkHandle, "vmnet_network_configuration_disable_nat44", "26.0")
+	registerSymbol(&_vmnet_network_configuration_disable_nat66Symbol, &_vmnet_network_configuration_disable_nat66Err, frameworkHandle, "vmnet_network_configuration_disable_nat66", "26.0")
+	registerSymbol(&_vmnet_network_configuration_disable_router_advertisementSymbol, &_vmnet_network_configuration_disable_router_advertisementErr, frameworkHandle, "vmnet_network_configuration_disable_router_advertisement", "26.0")
 	registerFunc(&_vmnet_network_configuration_set_external_interface, &_vmnet_network_configuration_set_external_interfaceErr, frameworkHandle, "vmnet_network_configuration_set_external_interface", "26.0")
-	registerFunc(&_vmnet_network_configuration_set_ipv4_subnet, &_vmnet_network_configuration_set_ipv4_subnetErr, frameworkHandle, "vmnet_network_configuration_set_ipv4_subnet", "26.0")
-	registerFunc(&_vmnet_network_configuration_set_ipv6_prefix, &_vmnet_network_configuration_set_ipv6_prefixErr, frameworkHandle, "vmnet_network_configuration_set_ipv6_prefix", "26.0")
-	registerFunc(&_vmnet_network_configuration_set_mtu, &_vmnet_network_configuration_set_mtuErr, frameworkHandle, "vmnet_network_configuration_set_mtu", "26.0")
-	registerFunc(&_vmnet_network_copy_serialization, &_vmnet_network_copy_serializationErr, frameworkHandle, "vmnet_network_copy_serialization", "26.0")
-	registerFunc(&_vmnet_network_create, &_vmnet_network_createErr, frameworkHandle, "vmnet_network_create", "26.0")
-	registerFunc(&_vmnet_network_create_with_serialization, &_vmnet_network_create_with_serializationErr, frameworkHandle, "vmnet_network_create_with_serialization", "26.0")
-	registerFunc(&_vmnet_network_get_ipv4_subnet, &_vmnet_network_get_ipv4_subnetErr, frameworkHandle, "vmnet_network_get_ipv4_subnet", "26.0")
+	registerSymbol(&_vmnet_network_configuration_set_ipv4_subnetSymbol, &_vmnet_network_configuration_set_ipv4_subnetErr, frameworkHandle, "vmnet_network_configuration_set_ipv4_subnet", "26.0")
+	registerSymbol(&_vmnet_network_configuration_set_ipv6_prefixSymbol, &_vmnet_network_configuration_set_ipv6_prefixErr, frameworkHandle, "vmnet_network_configuration_set_ipv6_prefix", "26.0")
+	registerSymbol(&_vmnet_network_configuration_set_mtuSymbol, &_vmnet_network_configuration_set_mtuErr, frameworkHandle, "vmnet_network_configuration_set_mtu", "26.0")
+	registerSymbol(&_vmnet_network_copy_serializationSymbol, &_vmnet_network_copy_serializationErr, frameworkHandle, "vmnet_network_copy_serialization", "26.0")
+	registerSymbol(&_vmnet_network_createSymbol, &_vmnet_network_createErr, frameworkHandle, "vmnet_network_create", "26.0")
+	registerSymbol(&_vmnet_network_create_with_serializationSymbol, &_vmnet_network_create_with_serializationErr, frameworkHandle, "vmnet_network_create_with_serialization", "26.0")
+	registerSymbol(&_vmnet_network_get_ipv4_subnetSymbol, &_vmnet_network_get_ipv4_subnetErr, frameworkHandle, "vmnet_network_get_ipv4_subnet", "26.0")
 	registerFunc(&_vmnet_network_get_ipv6_prefix, &_vmnet_network_get_ipv6_prefixErr, frameworkHandle, "vmnet_network_get_ipv6_prefix", "26.0")
 	registerFunc(&_vmnet_port_forwarding_rule_get_details, &_vmnet_port_forwarding_rule_get_detailsErr, frameworkHandle, "vmnet_port_forwarding_rule_get_details", "10.15")
-	registerFunc(&_vmnet_read, &_vmnet_readErr, frameworkHandle, "vmnet_read", "10.10")
+	registerSymbol(&_vmnet_readSymbol, &_vmnet_readErr, frameworkHandle, "vmnet_read", "10.10")
 	registerFunc(&_vmnet_start_interface, &_vmnet_start_interfaceErr, frameworkHandle, "vmnet_start_interface", "10.10")
 	registerFunc(&_vmnet_stop_interface, &_vmnet_stop_interfaceErr, frameworkHandle, "vmnet_stop_interface", "10.10")
-	registerFunc(&_vmnet_write, &_vmnet_writeErr, frameworkHandle, "vmnet_write", "10.10")
+	registerSymbol(&_vmnet_writeSymbol, &_vmnet_writeErr, frameworkHandle, "vmnet_write", "10.10")
 }

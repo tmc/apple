@@ -137,8 +137,8 @@ type IDIBaseParams interface {
 	// Topic: Methods
 
 	RAMdisk() bool
-	BlockSize() uint32
-	SetBlockSize(value uint32)
+	BlockSize() uint64
+	SetBlockSize(value uint64)
 	CryptoHeader() unsafe.Pointer
 	DeserializationError() foundation.NSError
 	SetDeserializationError(value foundation.NSError)
@@ -210,7 +210,6 @@ func NewDIBaseParamsWithURLError(url foundation.NSURL) (DIBaseParams, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIBaseParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -229,7 +228,6 @@ func (d DIBaseParams) OpenExistingImageWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("openExistingImageWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -242,7 +240,6 @@ func (d DIBaseParams) OpenExistingImageWithFlagsError(flags int32) (bool, error)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("openExistingImageWithFlags:error:"), flags, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -255,7 +252,6 @@ func (d DIBaseParams) PrepareImageWithXpcHandlerFileModeError(handler objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("prepareImageWithXpcHandler:fileMode:error:"), handler, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -268,7 +264,6 @@ func (d DIBaseParams) ReplaceDiskImageWithUnlockedBackendXPCError(xpc objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("replaceDiskImageWithUnlockedBackendXPC:error:"), xpc, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -289,7 +284,6 @@ func (d DIBaseParams) UnlockWithPassphraseError(passphrase string) (bool, error)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("unlockWithPassphrase:error:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -302,7 +296,6 @@ func (d DIBaseParams) ValidateDeserializationWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("validateDeserializationWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -319,7 +312,6 @@ func (d DIBaseParams) InitWithURLError(url foundation.NSURL) (DIBaseParams, erro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIBaseParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIBaseParamsFromID(rv), nil
@@ -335,11 +327,11 @@ func (d DIBaseParams) RAMdisk() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("RAMdisk"))
 	return rv
 }
-func (d DIBaseParams) BlockSize() uint32 {
-	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("blockSize"))
+func (d DIBaseParams) BlockSize() uint64 {
+	rv := objc.SendIfResponds[uint64](d.ID, objc.Sel("blockSize"))
 	return rv
 }
-func (d DIBaseParams) SetBlockSize(value uint32) {
+func (d DIBaseParams) SetBlockSize(value uint64) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setBlockSize:"), value)
 }
 func (d DIBaseParams) CryptoHeader() unsafe.Pointer {

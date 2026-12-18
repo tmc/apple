@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -99,8 +100,12 @@ func NewNSSliderAccessoryBehavior() NSSliderAccessoryBehavior {
 	return rv
 }
 
-// Deprecated: use NewNSSliderAccessoryBehavior instead.
-var NewSliderAccessoryBehavior = NewNSSliderAccessoryBehavior
+// Deprecated: Use [NewNSSliderAccessoryBehavior] instead.
+//
+//go:fix inline
+func NewSliderAccessoryBehavior() NSSliderAccessoryBehavior {
+	return NewNSSliderAccessoryBehavior()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSSliderAccessoryBehavior/init(coder:)
 func NewNSSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAccessoryBehavior {
@@ -109,8 +114,12 @@ func NewNSSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAc
 	return NSSliderAccessoryBehaviorFromID(rv)
 }
 
-// Deprecated: use NewNSSliderAccessoryBehaviorWithCoder instead.
-var NewSliderAccessoryBehaviorWithCoder = NewNSSliderAccessoryBehaviorWithCoder
+// Deprecated: Use [NewNSSliderAccessoryBehaviorWithCoder] instead.
+//
+//go:fix inline
+func NewSliderAccessoryBehaviorWithCoder(coder foundation.INSCoder) NSSliderAccessoryBehavior {
+	return NewNSSliderAccessoryBehaviorWithCoder(coder)
+}
 
 // The action is sent to the target on interaction.
 //
@@ -122,8 +131,12 @@ func NewNSSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, act
 	return NSSliderAccessoryBehaviorFromID(rv)
 }
 
-// Deprecated: use NewNSSliderAccessoryBehaviorWithTargetAction instead.
-var NewSliderAccessoryBehaviorWithTargetAction = NewNSSliderAccessoryBehaviorWithTargetAction
+// Deprecated: Use [NewNSSliderAccessoryBehaviorWithTargetAction] instead.
+//
+//go:fix inline
+func NewSliderAccessoryBehaviorWithTargetAction(target objectivec.IObject, action objc.SEL) NSSliderAccessoryBehavior {
+	return NewNSSliderAccessoryBehaviorWithTargetAction(target, action)
+}
 
 // Override point for custom subclasses to handle interaction.
 //
@@ -183,14 +196,13 @@ func (_NSSliderAccessoryBehaviorClass NSSliderAccessoryBehaviorClass) ValueStepB
 // BehaviorWithHandlerSync is a synchronous wrapper around [NSSliderAccessoryBehavior.BehaviorWithHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc NSSliderAccessoryBehaviorClass) BehaviorWithHandlerSync(ctx context.Context) (*NSSliderAccessory, error) {
-	done := make(chan *NSSliderAccessory, 1)
-	sc.BehaviorWithHandler(func(val *NSSliderAccessory) {
-		done <- val
+	done := objcresult.New(func(val *NSSliderAccessory) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	sc.BehaviorWithHandler(func(val *NSSliderAccessory) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

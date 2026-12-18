@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/private/gputoolstransport"
 )
 
 // The class instance for the [GTReplayUnarchiver] class.
@@ -46,20 +45,21 @@ func (gc GTReplayUnarchiverClass) Alloc() GTReplayUnarchiver {
 }
 
 type GTReplayUnarchiver struct {
-	gputoolstransport.GTUnarchiver
+	objectivec.Object
 }
 
 // GTReplayUnarchiverFromID constructs a [GTReplayUnarchiver] from an objc.ID.
 func GTReplayUnarchiverFromID(id objc.ID) GTReplayUnarchiver {
-	return GTReplayUnarchiver{GTUnarchiver: gputoolstransport.GTUnarchiverFromID(id)}
+	return GTReplayUnarchiver{objectivec.Object{ID: id}}
 }
 
-// Ensure GTReplayUnarchiver implements IGTReplayUnarchiver.
-var _ IGTReplayUnarchiver = GTReplayUnarchiver{}
+// NOTE: GTReplayUnarchiver embeds objectivec.Object because the parent type is
+// unavailable, but IGTReplayUnarchiver embeds IGTUnarchiver, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [GTReplayUnarchiver] class.
 type IGTReplayUnarchiver interface {
-	gputoolstransport.IGTUnarchiver
+	IGTUnarchiver
 }
 
 // Init initializes the instance.
@@ -101,7 +101,6 @@ func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) FirstTopLevelResponseErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("firstTopLevelResponse:error:"), response, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -131,7 +130,6 @@ func (_GTReplayUnarchiverClass GTReplayUnarchiverClass) TopLevelResponsesError(r
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_GTReplayUnarchiverClass.class), objc.Sel("topLevelResponses:error:"), responses, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

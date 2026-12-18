@@ -3,9 +3,10 @@
 package gputoolscapture
 
 import (
+	"context"
 	"sync"
-	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -45,12 +46,11 @@ func (gc GTResourceDownloaderClass) Alloc() GTResourceDownloader {
 
 // # Methods
 //
-//   - [GTResourceDownloader._downloadRequestAtPointDispatchGroup]
-//   - [GTResourceDownloader._downloadRequestOldAtPointDispatchGroup]
+//   - [GTResourceDownloader._downloadRequestAtPointDispatchGroupDownloadCallback]
 //   - [GTResourceDownloader.CommanndBufferDescriptor]
 //   - [GTResourceDownloader.DownloadQueue]
-//   - [GTResourceDownloader.DownloadRequest]
-//   - [GTResourceDownloader.DownloadRequestAtPoint]
+//   - [GTResourceDownloader.DownloadRequestAtPointDownloadCallback]
+//   - [GTResourceDownloader.DownloadRequestDownloadCallback]
 //   - [GTResourceDownloader.FillGPUBufferSizeContext]
 //   - [GTResourceDownloader.GetFramebufferPipeline]
 //   - [GTResourceDownloader.GetGPUBuffer]
@@ -74,12 +74,11 @@ var _ IGTResourceDownloader = GTResourceDownloader{}
 //
 // # Methods
 //
-//   - [IGTResourceDownloader._downloadRequestAtPointDispatchGroup]
-//   - [IGTResourceDownloader._downloadRequestOldAtPointDispatchGroup]
+//   - [IGTResourceDownloader._downloadRequestAtPointDispatchGroupDownloadCallback]
 //   - [IGTResourceDownloader.CommanndBufferDescriptor]
 //   - [IGTResourceDownloader.DownloadQueue]
-//   - [IGTResourceDownloader.DownloadRequest]
-//   - [IGTResourceDownloader.DownloadRequestAtPoint]
+//   - [IGTResourceDownloader.DownloadRequestAtPointDownloadCallback]
+//   - [IGTResourceDownloader.DownloadRequestDownloadCallback]
 //   - [IGTResourceDownloader.FillGPUBufferSizeContext]
 //   - [IGTResourceDownloader.GetFramebufferPipeline]
 //   - [IGTResourceDownloader.GetGPUBuffer]
@@ -92,12 +91,11 @@ type IGTResourceDownloader interface {
 
 	// Topic: Methods
 
-	_downloadRequestAtPointDispatchGroup(request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject)
-	_downloadRequestOldAtPointDispatchGroup(old *AprArrayHeader, point objectivec.IObject, group objectivec.IObject)
+	_downloadRequestAtPointDispatchGroupDownloadCallback(request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject, callback VoidHandler)
 	CommanndBufferDescriptor() objectivec.IObject
 	DownloadQueue() objectivec.IObject
-	DownloadRequest(request *AprArrayHeader)
-	DownloadRequestAtPoint(request *AprArrayHeader, point objectivec.IObject)
+	DownloadRequestAtPointDownloadCallback(request *AprArrayHeader, point objectivec.IObject, callback VoidHandler)
+	DownloadRequestDownloadCallback(request *AprArrayHeader, callback VoidHandler)
 	FillGPUBufferSizeContext(gPUBuffer objectivec.IObject, size uint64, context objectivec.IObject)
 	GetFramebufferPipeline(pipeline uint64) objectivec.IObject
 	GetGPUBuffer(gPUBuffer uint64) objectivec.IObject
@@ -136,41 +134,25 @@ func NewGTResourceDownloaderWithDevice(device objectivec.IObject) GTResourceDown
 	return GTResourceDownloaderFromID(rv)
 }
 
-func (g GTResourceDownloader) _downloadRequestAtPointDispatchGroup(request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:"), unsafe.Pointer(request), point, group)
+func (g GTResourceDownloader) _downloadRequestAtPointDispatchGroupDownloadCallback(request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject, callback VoidHandler) {
+	_block3, _cleanup3 := NewVoidBlock(callback)
+	defer _cleanup3()
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:downloadCallback:"), request, point, group, _block3)
 }
 
-// DownloadRequestAtPointDispatchGroup is an exported wrapper for the private method _downloadRequestAtPointDispatchGroup.
-func (g GTResourceDownloader) DownloadRequestAtPointDispatchGroup(request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject) error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_downloadRequest:atPoint:dispatchGroup:"}
+// DownloadRequestAtPointDispatchGroupDownloadCallback is an exported wrapper for the private method _downloadRequestAtPointDispatchGroupDownloadCallback.
+func (g GTResourceDownloader) DownloadRequestAtPointDispatchGroupDownloadCallback(request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject, callback VoidHandler) error {
+	if !objc.RespondsToSelector(g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:downloadCallback:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_downloadRequest:atPoint:dispatchGroup:downloadCallback:"}
 		return err
 	}
-	g._downloadRequestAtPointDispatchGroup(request, point, group)
+	g._downloadRequestAtPointDispatchGroupDownloadCallback(request, point, group, callback)
 	return nil
 }
 
-// CanDownloadRequestAtPointDispatchGroup reports whether the receiver responds to the private selector _downloadRequest:atPoint:dispatchGroup:.
-func (g GTResourceDownloader) CanDownloadRequestAtPointDispatchGroup() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:"))
-}
-func (g GTResourceDownloader) _downloadRequestOldAtPointDispatchGroup(old *AprArrayHeader, point objectivec.IObject, group objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("_downloadRequestOld:atPoint:dispatchGroup:"), unsafe.Pointer(old), point, group)
-}
-
-// DownloadRequestOldAtPointDispatchGroup is an exported wrapper for the private method _downloadRequestOldAtPointDispatchGroup.
-func (g GTResourceDownloader) DownloadRequestOldAtPointDispatchGroup(old *AprArrayHeader, point objectivec.IObject, group objectivec.IObject) error {
-	if !objc.RespondsToSelector(g.ID, objc.Sel("_downloadRequestOld:atPoint:dispatchGroup:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "_downloadRequestOld:atPoint:dispatchGroup:"}
-		return err
-	}
-	g._downloadRequestOldAtPointDispatchGroup(old, point, group)
-	return nil
-}
-
-// CanDownloadRequestOldAtPointDispatchGroup reports whether the receiver responds to the private selector _downloadRequestOld:atPoint:dispatchGroup:.
-func (g GTResourceDownloader) CanDownloadRequestOldAtPointDispatchGroup() bool {
-	return objc.RespondsToSelector(g.ID, objc.Sel("_downloadRequestOld:atPoint:dispatchGroup:"))
+// CanDownloadRequestAtPointDispatchGroupDownloadCallback reports whether the receiver responds to the private selector _downloadRequest:atPoint:dispatchGroup:downloadCallback:.
+func (g GTResourceDownloader) CanDownloadRequestAtPointDispatchGroupDownloadCallback() bool {
+	return objc.RespondsToSelector(g.ID, objc.Sel("_downloadRequest:atPoint:dispatchGroup:downloadCallback:"))
 }
 func (g GTResourceDownloader) CommanndBufferDescriptor() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("commanndBufferDescriptor"))
@@ -180,11 +162,15 @@ func (g GTResourceDownloader) DownloadQueue() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("downloadQueue"))
 	return objectivec.Object{ID: rv}
 }
-func (g GTResourceDownloader) DownloadRequest(request *AprArrayHeader) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadRequest:"), unsafe.Pointer(request))
+func (g GTResourceDownloader) DownloadRequestAtPointDownloadCallback(request *AprArrayHeader, point objectivec.IObject, callback VoidHandler) {
+	_block2, _cleanup2 := NewVoidBlock(callback)
+	defer _cleanup2()
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadRequest:atPoint:downloadCallback:"), request, point, _block2)
 }
-func (g GTResourceDownloader) DownloadRequestAtPoint(request *AprArrayHeader, point objectivec.IObject) {
-	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadRequest:atPoint:"), unsafe.Pointer(request), point)
+func (g GTResourceDownloader) DownloadRequestDownloadCallback(request *AprArrayHeader, callback VoidHandler) {
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("downloadRequest:downloadCallback:"), request, _block1)
 }
 func (g GTResourceDownloader) FillGPUBufferSizeContext(gPUBuffer objectivec.IObject, size uint64, context objectivec.IObject) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("fillGPUBuffer:size:context:"), gPUBuffer, size, context)
@@ -212,4 +198,37 @@ func (g GTResourceDownloader) GetGPUIndirectCommandBufferCount(buffer objectivec
 func (g GTResourceDownloader) InitWithDevice(device objectivec.IObject) GTResourceDownloader {
 	rv := objc.SendIfResponds[GTResourceDownloader](g.ID, objc.Sel("initWithDevice:"), device)
 	return rv
+}
+
+// _downloadRequestAtPointDispatchGroupDownloadCallbackSync is a synchronous wrapper around [GTResourceDownloader._downloadRequestAtPointDispatchGroupDownloadCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTResourceDownloader) _downloadRequestAtPointDispatchGroupDownloadCallbackSync(ctx context.Context, request *AprArrayHeader, point objectivec.IObject, group objectivec.IObject) error {
+	done := objcresult.New(func(*struct{}) {})
+	g._downloadRequestAtPointDispatchGroupDownloadCallback(request, point, group, func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// DownloadRequestAtPointDownloadCallbackSync is a synchronous wrapper around [GTResourceDownloader.DownloadRequestAtPointDownloadCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTResourceDownloader) DownloadRequestAtPointDownloadCallbackSync(ctx context.Context, request *AprArrayHeader, point objectivec.IObject) error {
+	done := objcresult.New(func(*struct{}) {})
+	g.DownloadRequestAtPointDownloadCallback(request, point, func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// DownloadRequestDownloadCallbackSync is a synchronous wrapper around [GTResourceDownloader.DownloadRequestDownloadCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTResourceDownloader) DownloadRequestDownloadCallbackSync(ctx context.Context, request *AprArrayHeader) error {
+	done := objcresult.New(func(*struct{}) {})
+	g.DownloadRequestDownloadCallback(request, func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

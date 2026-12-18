@@ -121,8 +121,12 @@ func NewNSTintConfiguration() NSTintConfiguration {
 	return rv
 }
 
-// Deprecated: use NewNSTintConfiguration instead.
-var NewTintConfiguration = NewNSTintConfiguration
+// Deprecated: Use [NewNSTintConfiguration] instead.
+//
+//go:fix inline
+func NewTintConfiguration() NSTintConfiguration {
+	return NewNSTintConfiguration()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(coder:)
 func NewNSTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguration {
@@ -131,8 +135,12 @@ func NewNSTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfigurat
 	return NSTintConfigurationFromID(rv)
 }
 
-// Deprecated: use NewNSTintConfigurationWithCoder instead.
-var NewTintConfigurationWithCoder = NewNSTintConfigurationWithCoder
+// Deprecated: Use [NewNSTintConfigurationWithCoder] instead.
+//
+//go:fix inline
+func NewTintConfigurationWithCoder(coder foundation.INSCoder) NSTintConfiguration {
+	return NewNSTintConfigurationWithCoder(coder)
+}
 
 // Creates a new tint configuration using a specific color value.
 //
@@ -144,8 +152,12 @@ func NewNSTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
 	return NSTintConfigurationFromID(rv)
 }
 
-// Deprecated: use NewNSTintConfigurationWithFixedColor instead.
-var NewTintConfigurationWithFixedColor = NewNSTintConfigurationWithFixedColor
+// Deprecated: Use [NewNSTintConfigurationWithFixedColor] instead.
+//
+//go:fix inline
+func NewTintConfigurationWithFixedColor(color INSColor) NSTintConfiguration {
+	return NewNSTintConfigurationWithFixedColor(color)
+}
 
 // Creates a new tint configuration for the system to use when the app’s
 // preferred accent color is in use.
@@ -166,8 +178,12 @@ func NewNSTintConfigurationWithPreferredColor(color INSColor) NSTintConfiguratio
 	return NSTintConfigurationFromID(rv)
 }
 
-// Deprecated: use NewNSTintConfigurationWithPreferredColor instead.
-var NewTintConfigurationWithPreferredColor = NewNSTintConfigurationWithPreferredColor
+// Deprecated: Use [NewNSTintConfigurationWithPreferredColor] instead.
+//
+//go:fix inline
+func NewTintConfigurationWithPreferredColor(color INSColor) NSTintConfiguration {
+	return NewNSTintConfigurationWithPreferredColor(color)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTintConfiguration/init(coder:)
 func (t NSTintConfiguration) InitWithCoder(coder foundation.INSCoder) NSTintConfiguration {

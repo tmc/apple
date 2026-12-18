@@ -198,8 +198,12 @@ func NewSKPhysicsWorld() SKPhysicsWorld {
 	return rv
 }
 
-// Deprecated: use NewSKPhysicsWorld instead.
-var NewPhysicsWorld = NewSKPhysicsWorld
+// Deprecated: Use [NewSKPhysicsWorld] instead.
+//
+//go:fix inline
+func NewPhysicsWorld() SKPhysicsWorld {
+	return NewSKPhysicsWorld()
+}
 
 // Adds a joint to the physics world.
 //

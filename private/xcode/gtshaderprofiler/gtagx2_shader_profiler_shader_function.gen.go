@@ -149,6 +149,10 @@ func NewGTAGX2ShaderProfilerShaderFunction() GTAGX2ShaderProfilerShaderFunction 
 
 func NewGTAGX2ShaderProfilerShaderFunctionWithCoder(coder objectivec.IObject) GTAGX2ShaderProfilerShaderFunction {
 	instance := getGTAGX2ShaderProfilerShaderFunctionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderProfilerShaderFunction{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTAGX2ShaderProfilerShaderFunctionFromID(rv)
 }

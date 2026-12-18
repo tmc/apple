@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -232,15 +233,18 @@ func (d DVTSecureSocketProxy) ReceiveDataFromConnectionAndWriteToSocket() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("receiveDataFromConnectionAndWriteToSocket"))
 }
 func (d DVTSecureSocketProxy) SetCleanupConnection(connection VoidHandler) {
-	_block0, _ := NewVoidBlock(connection)
+	_block0, _cleanup0 := NewVoidBlock(connection)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCleanupConnection:"), _block0)
 }
 func (d DVTSecureSocketProxy) SetReceiveDataFromConnection(connection VoidHandler) {
-	_block0, _ := NewVoidBlock(connection)
+	_block0, _cleanup0 := NewVoidBlock(connection)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setReceiveDataFromConnection:"), _block0)
 }
 func (d DVTSecureSocketProxy) SetSendDataToConnection(connection VoidHandler) {
-	_block0, _ := NewVoidBlock(connection)
+	_block0, _cleanup0 := NewVoidBlock(connection)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setSendDataToConnection:"), _block0)
 }
 
@@ -318,44 +322,32 @@ func (d DVTSecureSocketProxy) SetSocketIOChannel(value objectivec.Object) {
 // SetCleanupConnectionSync is a synchronous wrapper around [DVTSecureSocketProxy.SetCleanupConnection].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DVTSecureSocketProxy) SetCleanupConnectionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetCleanupConnection(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetReceiveDataFromConnectionSync is a synchronous wrapper around [DVTSecureSocketProxy.SetReceiveDataFromConnection].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DVTSecureSocketProxy) SetReceiveDataFromConnectionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetReceiveDataFromConnection(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetSendDataToConnectionSync is a synchronous wrapper around [DVTSecureSocketProxy.SetSendDataToConnection].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DVTSecureSocketProxy) SetSendDataToConnectionSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetSendDataToConnection(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

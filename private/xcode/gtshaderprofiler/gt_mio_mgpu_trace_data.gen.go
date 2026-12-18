@@ -135,6 +135,10 @@ func NewGTMioMGPUTraceData() GTMioMGPUTraceData {
 
 func NewGTMioMGPUTraceDataWithMGPUDataParent(mGPUData unsafe.Pointer, parent objectivec.IObject) GTMioMGPUTraceData {
 	instance := getGTMioMGPUTraceDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMGPUData:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioMGPUTraceData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMGPUData:parent:"), mGPUData, parent)
 	return GTMioMGPUTraceDataFromID(rv)
 }

@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -197,8 +198,12 @@ func NewNSTableViewDiffableDataSource() NSTableViewDiffableDataSource {
 	return rv
 }
 
-// Deprecated: use NewNSTableViewDiffableDataSource instead.
-var NewTableViewDiffableDataSource = NewNSTableViewDiffableDataSource
+// Deprecated: Use [NewNSTableViewDiffableDataSource] instead.
+//
+//go:fix inline
+func NewTableViewDiffableDataSource() NSTableViewDiffableDataSource {
+	return NewNSTableViewDiffableDataSource()
+}
 
 // Creates a diffable data source with the specified cell provider, and
 // connects it to the specified table view.
@@ -218,8 +223,12 @@ func NewNSTableViewDiffableDataSourceWithTableViewCellProvider(tableView INSTabl
 	return NSTableViewDiffableDataSourceFromID(rv)
 }
 
-// Deprecated: use NewNSTableViewDiffableDataSourceWithTableViewCellProvider instead.
-var NewTableViewDiffableDataSourceWithTableViewCellProvider = NewNSTableViewDiffableDataSourceWithTableViewCellProvider
+// Deprecated: Use [NewNSTableViewDiffableDataSourceWithTableViewCellProvider] instead.
+//
+//go:fix inline
+func NewTableViewDiffableDataSourceWithTableViewCellProvider(tableView INSTableView, cellProvider NSViewTableViewTableColumnInt64IObjectHandler) NSTableViewDiffableDataSource {
+	return NewNSTableViewDiffableDataSourceWithTableViewCellProvider(tableView, cellProvider)
+}
 
 var _nstableviewdiffabledatasource_initwithtableview_cellprovider_p1_key byte
 
@@ -670,14 +679,10 @@ func (t NSTableViewDiffableDataSource) SetDefaultRowAnimation(value NSTableViewA
 // ApplySnapshotAnimatingDifferencesCompletionSync is a synchronous wrapper around [NSTableViewDiffableDataSource.ApplySnapshotAnimatingDifferencesCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t NSTableViewDiffableDataSource) ApplySnapshotAnimatingDifferencesCompletionSync(ctx context.Context, snapshot INSDiffableDataSourceSnapshot, animatingDifferences bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	t.ApplySnapshotAnimatingDifferencesCompletion(snapshot, animatingDifferences, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

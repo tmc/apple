@@ -114,8 +114,12 @@ func NewAVMediaExtensionProperties() AVMediaExtensionProperties {
 	return rv
 }
 
-// Deprecated: use NewAVMediaExtensionProperties instead.
-var NewMediaExtensionProperties = NewAVMediaExtensionProperties
+// Deprecated: Use [NewAVMediaExtensionProperties] instead.
+//
+//go:fix inline
+func NewMediaExtensionProperties() AVMediaExtensionProperties {
+	return NewAVMediaExtensionProperties()
+}
 
 // The name of the Media Extension.
 //

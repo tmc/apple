@@ -163,7 +163,6 @@ func (g GTBaseSocketTransportReplayer) RelayMessageOverSharedMemoryTransportErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("relayMessageOverSharedMemoryTransport:error:"), transport, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

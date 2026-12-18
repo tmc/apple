@@ -173,8 +173,12 @@ func NewAVPortraitEffectsMatte() AVPortraitEffectsMatte {
 	return rv
 }
 
-// Deprecated: use NewAVPortraitEffectsMatte instead.
-var NewPortraitEffectsMatte = NewAVPortraitEffectsMatte
+// Deprecated: Use [NewAVPortraitEffectsMatte] instead.
+//
+//go:fix inline
+func NewPortraitEffectsMatte() AVPortraitEffectsMatte {
+	return NewAVPortraitEffectsMatte()
+}
 
 // Initializes a portrait effects matte instance from auxiliary image
 // information in an image file.
@@ -200,7 +204,6 @@ func NewAVPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDa
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getAVPortraitEffectsMatteClass().class), objc.Sel("portraitEffectsMatteFromDictionaryRepresentation:error:"), imageSourceAuxDataInfoDictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVPortraitEffectsMatte{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -209,8 +212,12 @@ func NewAVPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDa
 	return AVPortraitEffectsMatteFromID(rv), nil
 }
 
-// Deprecated: use NewAVPortraitEffectsMatteFromDictionaryRepresentationError instead.
-var NewPortraitEffectsMatteFromDictionaryRepresentationError = NewAVPortraitEffectsMatteFromDictionaryRepresentationError
+// Deprecated: Use [NewAVPortraitEffectsMatteFromDictionaryRepresentationError] instead.
+//
+//go:fix inline
+func NewPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary foundation.INSDictionary) (AVPortraitEffectsMatte, error) {
+	return NewAVPortraitEffectsMatteFromDictionaryRepresentationError(imageSourceAuxDataInfoDictionary)
+}
 
 // Returns a derivative portrait effects matte after applying the specified
 // EXIF orientation.
@@ -240,7 +247,6 @@ func (p AVPortraitEffectsMatte) PortraitEffectsMatteByReplacingPortraitEffectsMa
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("portraitEffectsMatteByReplacingPortraitEffectsMatteWithPixelBuffer:error:"), pixelBuffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVPortraitEffectsMatte{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVPortraitEffectsMatteFromID(rv), nil

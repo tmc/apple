@@ -158,7 +158,7 @@ func (p PLSQLStatement) IsInsert() bool {
 	return rv
 }
 func (p PLSQLStatement) Statement() Sqlite3StmtRef {
-	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("statement"))
+	rv := objc.SendIfResponds[Sqlite3StmtRef](p.ID, objc.Sel("statement"))
 	return Sqlite3StmtRef(rv)
 }
 func (p PLSQLStatement) SetStatement(value Sqlite3StmtRef) {

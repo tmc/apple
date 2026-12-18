@@ -222,8 +222,12 @@ func NewNSTextAttachment() NSTextAttachment {
 	return rv
 }
 
-// Deprecated: use NewNSTextAttachment instead.
-var NewTextAttachment = NewNSTextAttachment
+// Deprecated: Use [NewNSTextAttachment] instead.
+//
+//go:fix inline
+func NewTextAttachment() NSTextAttachment {
+	return NewNSTextAttachment()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSTextAttachment/init(coder:)
 func NewNSTextAttachmentWithCoder(coder foundation.INSCoder) NSTextAttachment {
@@ -232,8 +236,12 @@ func NewNSTextAttachmentWithCoder(coder foundation.INSCoder) NSTextAttachment {
 	return NSTextAttachmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextAttachmentWithCoder instead.
-var NewTextAttachmentWithCoder = NewNSTextAttachmentWithCoder
+// Deprecated: Use [NewNSTextAttachmentWithCoder] instead.
+//
+//go:fix inline
+func NewTextAttachmentWithCoder(coder foundation.INSCoder) NSTextAttachment {
+	return NewNSTextAttachmentWithCoder(coder)
+}
 
 // Creates a text attachment object with the specified data.
 //
@@ -263,8 +271,12 @@ func NewNSTextAttachmentWithDataOfType(contentData foundation.NSData, uti string
 	return NSTextAttachmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextAttachmentWithDataOfType instead.
-var NewTextAttachmentWithDataOfType = NewNSTextAttachmentWithDataOfType
+// Deprecated: Use [NewNSTextAttachmentWithDataOfType] instead.
+//
+//go:fix inline
+func NewTextAttachmentWithDataOfType(contentData foundation.NSData, uti string) NSTextAttachment {
+	return NewNSTextAttachmentWithDataOfType(contentData, uti)
+}
 
 // Creates a text attachment object to contain the specified file wrapper.
 //
@@ -290,8 +302,12 @@ func NewNSTextAttachmentWithFileWrapper(fileWrapper foundation.NSFileWrapper) NS
 	return NSTextAttachmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextAttachmentWithFileWrapper instead.
-var NewTextAttachmentWithFileWrapper = NewNSTextAttachmentWithFileWrapper
+// Deprecated: Use [NewNSTextAttachmentWithFileWrapper] instead.
+//
+//go:fix inline
+func NewTextAttachmentWithFileWrapper(fileWrapper foundation.NSFileWrapper) NSTextAttachment {
+	return NewNSTextAttachmentWithFileWrapper(fileWrapper)
+}
 
 // Creates a text attachment object to contain the specified file wrapper.
 //

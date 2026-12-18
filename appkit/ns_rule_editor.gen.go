@@ -346,8 +346,12 @@ func NewNSRuleEditor() NSRuleEditor {
 	return rv
 }
 
-// Deprecated: use NewNSRuleEditor instead.
-var NewRuleEditor = NewNSRuleEditor
+// Deprecated: Use [NewNSRuleEditor] instead.
+//
+//go:fix inline
+func NewRuleEditor() NSRuleEditor {
+	return NewNSRuleEditor()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -358,8 +362,12 @@ func NewNSRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
 	return NSRuleEditorFromID(rv)
 }
 
-// Deprecated: use NewNSRuleEditorWithCoder instead.
-var NewRuleEditorWithCoder = NewNSRuleEditorWithCoder
+// Deprecated: Use [NewNSRuleEditorWithCoder] instead.
+//
+//go:fix inline
+func NewRuleEditorWithCoder(coder foundation.INSCoder) NSRuleEditor {
+	return NewNSRuleEditorWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -387,8 +395,12 @@ func NewNSRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
 	return NSRuleEditorFromID(rv)
 }
 
-// Deprecated: use NewNSRuleEditorWithFrame instead.
-var NewRuleEditorWithFrame = NewNSRuleEditorWithFrame
+// Deprecated: Use [NewNSRuleEditorWithFrame] instead.
+//
+//go:fix inline
+func NewRuleEditorWithFrame(frameRect corefoundation.CGRect) NSRuleEditor {
+	return NewNSRuleEditorWithFrame(frameRect)
+}
 
 // Instructs the receiver to refetch criteria from its delegate.
 //

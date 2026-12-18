@@ -172,8 +172,12 @@ func NewNSScrubberLayout() NSScrubberLayout {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberLayout instead.
-var NewScrubberLayout = NewNSScrubberLayout
+// Deprecated: Use [NewNSScrubberLayout] instead.
+//
+//go:fix inline
+func NewScrubberLayout() NSScrubberLayout {
+	return NewNSScrubberLayout()
+}
 
 // Initializes and returns a newly allocated scrubber layout object from a
 // storyboard or nib file.
@@ -189,8 +193,12 @@ func NewNSScrubberLayoutWithCoder(coder foundation.INSCoder) NSScrubberLayout {
 	return NSScrubberLayoutFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberLayoutWithCoder instead.
-var NewScrubberLayoutWithCoder = NewNSScrubberLayoutWithCoder
+// Deprecated: Use [NewNSScrubberLayoutWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberLayoutWithCoder(coder foundation.INSCoder) NSScrubberLayout {
+	return NewNSScrubberLayoutWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated scrubber layout object from a
 // storyboard or nib file.

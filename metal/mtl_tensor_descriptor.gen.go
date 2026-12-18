@@ -154,8 +154,12 @@ func NewMTLTensorDescriptor() MTLTensorDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLTensorDescriptor instead.
-var NewTensorDescriptor = NewMTLTensorDescriptor
+// Deprecated: Use [NewMTLTensorDescriptor] instead.
+//
+//go:fix inline
+func NewTensorDescriptor() MTLTensorDescriptor {
+	return NewMTLTensorDescriptor()
+}
 
 // A value that configures the cache mode of CPU mapping of tensors you create
 // with this descriptor.

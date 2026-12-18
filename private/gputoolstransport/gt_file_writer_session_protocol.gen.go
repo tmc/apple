@@ -46,6 +46,9 @@ func (o GTFileWriterSessionObject) Finish(finish *objc.ID) bool {
 	return rv
 }
 func (o GTFileWriterSessionObject) SessionWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("sessionWithFileEntries:relativeToURL:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "sessionWithFileEntries:relativeToURL:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("sessionWithFileEntries:relativeToURL:options:error:"), entries, url, options)
 	if err != nil {
 		return nil, err
@@ -53,6 +56,7 @@ func (o GTFileWriterSessionObject) SessionWithFileEntriesRelativeToURLOptionsErr
 	return objectivec.Object{ID: rv}, nil
 }
 func (o GTFileWriterSessionObject) WriteFileDataCompletionHandler(data objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("writeFileData:completionHandler:"), data, _block1)
 }

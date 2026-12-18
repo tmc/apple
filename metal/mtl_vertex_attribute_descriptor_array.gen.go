@@ -109,8 +109,12 @@ func NewMTLVertexAttributeDescriptorArray() MTLVertexAttributeDescriptorArray {
 	return rv
 }
 
-// Deprecated: use NewMTLVertexAttributeDescriptorArray instead.
-var NewVertexAttributeDescriptorArray = NewMTLVertexAttributeDescriptorArray
+// Deprecated: Use [NewMTLVertexAttributeDescriptorArray] instead.
+//
+//go:fix inline
+func NewVertexAttributeDescriptorArray() MTLVertexAttributeDescriptorArray {
+	return NewMTLVertexAttributeDescriptorArray()
+}
 
 // Returns the state of the specified vertex attribute.
 //

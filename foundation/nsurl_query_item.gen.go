@@ -131,8 +131,12 @@ func NewNSURLQueryItem() NSURLQueryItem {
 	return rv
 }
 
-// Deprecated: use NewNSURLQueryItem instead.
-var NewURLQueryItem = NewNSURLQueryItem
+// Deprecated: Use [NewNSURLQueryItem] instead.
+//
+//go:fix inline
+func NewURLQueryItem() NSURLQueryItem {
+	return NewNSURLQueryItem()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSURLQueryItem/init(coder:)
 func NewNSURLQueryItemWithCoder(coder INSCoder) NSURLQueryItem {
@@ -141,8 +145,12 @@ func NewNSURLQueryItemWithCoder(coder INSCoder) NSURLQueryItem {
 	return NSURLQueryItemFromID(rv)
 }
 
-// Deprecated: use NewNSURLQueryItemWithCoder instead.
-var NewURLQueryItemWithCoder = NewNSURLQueryItemWithCoder
+// Deprecated: Use [NewNSURLQueryItemWithCoder] instead.
+//
+//go:fix inline
+func NewURLQueryItemWithCoder(coder INSCoder) NSURLQueryItem {
+	return NewNSURLQueryItemWithCoder(coder)
+}
 
 // Initializes a newly allocated query item with the specified name and value.
 //
@@ -171,8 +179,12 @@ func NewNSURLQueryItemWithNameValue(name string, value string) NSURLQueryItem {
 	return NSURLQueryItemFromID(rv)
 }
 
-// Deprecated: use NewNSURLQueryItemWithNameValue instead.
-var NewURLQueryItemWithNameValue = NewNSURLQueryItemWithNameValue
+// Deprecated: Use [NewNSURLQueryItemWithNameValue] instead.
+//
+//go:fix inline
+func NewURLQueryItemWithNameValue(name string, value string) NSURLQueryItem {
+	return NewNSURLQueryItemWithNameValue(name, value)
+}
 
 // Initializes a newly allocated query item with the specified name and value.
 //

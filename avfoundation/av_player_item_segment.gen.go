@@ -127,8 +127,12 @@ func NewAVPlayerItemSegment() AVPlayerItemSegment {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemSegment instead.
-var NewPlayerItemSegment = NewAVPlayerItemSegment
+// Deprecated: Use [NewAVPlayerItemSegment] instead.
+//
+//go:fix inline
+func NewPlayerItemSegment() AVPlayerItemSegment {
+	return NewAVPlayerItemSegment()
+}
 
 // The type content this segment represents.
 //

@@ -126,6 +126,10 @@ func NewGTMioShaderProfilerShaderFunction() GTMioShaderProfilerShaderFunction {
 
 func NewGTMioShaderProfilerShaderFunctionWithInfoTraceData(info unsafe.Pointer, data objectivec.IObject) GTMioShaderProfilerShaderFunction {
 	instance := getGTMioShaderProfilerShaderFunctionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInfo:traceData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioShaderProfilerShaderFunction{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInfo:traceData:"), info, data)
 	return GTMioShaderProfilerShaderFunctionFromID(rv)
 }

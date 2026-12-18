@@ -2067,7 +2067,7 @@ func TryCTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors core
 		return progressBlock(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _cTFontDescriptorMatchFontDescriptorsWithProgressHandler(descriptors, mandatoryAttributes, _block0), nil
 }
 
@@ -2114,16 +2114,23 @@ func CTFontDrawGlyphs(font CTFontRef, glyphs unsafe.Pointer, positions *corefoun
 	}
 }
 
-var _cTFontDrawImageFromAdaptiveImageProviderAtPoint func(font CTFontRef, provider CTAdaptiveImageProvidingObject, point corefoundation.CGPoint, context coregraphics.CGContextRef)
+var _cTFontDrawImageFromAdaptiveImageProviderAtPointSymbol uintptr
 var _cTFontDrawImageFromAdaptiveImageProviderAtPointErr error
 
 // TryCTFontDrawImageFromAdaptiveImageProviderAtPoint is like [CTFontDrawImageFromAdaptiveImageProviderAtPoint] but returns an error
 // instead of panicking if CTFontDrawImageFromAdaptiveImageProviderAtPoint is unavailable at run time.
 func TryCTFontDrawImageFromAdaptiveImageProviderAtPoint(font CTFontRef, provider CTAdaptiveImageProvidingObject, point corefoundation.CGPoint, context coregraphics.CGContextRef) error {
-	if _cTFontDrawImageFromAdaptiveImageProviderAtPoint == nil {
+	if _cTFontDrawImageFromAdaptiveImageProviderAtPointSymbol == 0 {
 		return symbolCallError("CTFontDrawImageFromAdaptiveImageProviderAtPoint", "15.0", _cTFontDrawImageFromAdaptiveImageProviderAtPointErr)
 	}
-	_cTFontDrawImageFromAdaptiveImageProviderAtPoint(font, provider, point, context)
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(font)
+	_args[1] = uintptr(provider.GetID())
+	_hfa2 := *(*[2]float64)(unsafe.Pointer(&point))
+	_args[2] = uintptr(math.Float64bits(_hfa2[0]))
+	_args[3] = uintptr(math.Float64bits(_hfa2[1]))
+	_args[4] = uintptr(context)
+	appleffi.Call(_cTFontDrawImageFromAdaptiveImageProviderAtPointSymbol, 5, &_args, 0xc)
 	return nil
 }
 
@@ -2209,62 +2216,6 @@ func TryCTFontGetAscent(font CTFontRef) (float64, error) {
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetAscent(_:)
 func CTFontGetAscent(font CTFontRef) float64 {
 	result, callErr := TryCTFontGetAscent(font)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cTFontGetBoundingBox func(font CTFontRef) corefoundation.CGRect
-var _cTFontGetBoundingBoxErr error
-
-// TryCTFontGetBoundingBox is like [CTFontGetBoundingBox] but returns an error
-// instead of panicking if CTFontGetBoundingBox is unavailable at run time.
-func TryCTFontGetBoundingBox(font CTFontRef) (corefoundation.CGRect, error) {
-	if _cTFontGetBoundingBox == nil {
-		return corefoundation.CGRect{}, symbolCallError("CTFontGetBoundingBox", "10.5", _cTFontGetBoundingBoxErr)
-	}
-	return _cTFontGetBoundingBox(font), nil
-}
-
-// CTFontGetBoundingBox returns the scaled bounding box of the given font.
-//
-// It panics if CTFontGetBoundingBox is unavailable at run time;
-// use [TryCTFontGetBoundingBox] to get an error instead.
-//
-// Introduced in macOS 10.5.
-//
-// See: https://developer.apple.com/documentation/CoreText/CTFontGetBoundingBox(_:)
-func CTFontGetBoundingBox(font CTFontRef) corefoundation.CGRect {
-	result, callErr := TryCTFontGetBoundingBox(font)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cTFontGetBoundingRectsForGlyphs func(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int) corefoundation.CGRect
-var _cTFontGetBoundingRectsForGlyphsErr error
-
-// TryCTFontGetBoundingRectsForGlyphs is like [CTFontGetBoundingRectsForGlyphs] but returns an error
-// instead of panicking if CTFontGetBoundingRectsForGlyphs is unavailable at run time.
-func TryCTFontGetBoundingRectsForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int) (corefoundation.CGRect, error) {
-	if _cTFontGetBoundingRectsForGlyphs == nil {
-		return corefoundation.CGRect{}, symbolCallError("CTFontGetBoundingRectsForGlyphs", "10.5", _cTFontGetBoundingRectsForGlyphsErr)
-	}
-	return _cTFontGetBoundingRectsForGlyphs(font, orientation, glyphs, boundingRects, count), nil
-}
-
-// CTFontGetBoundingRectsForGlyphs calculates the bounding rects for an array of glyphs and returns the overall bounding rectangle for the glyph run.
-//
-// It panics if CTFontGetBoundingRectsForGlyphs is unavailable at run time;
-// use [TryCTFontGetBoundingRectsForGlyphs] to get an error instead.
-//
-// Introduced in macOS 10.5.
-//
-// See: https://developer.apple.com/documentation/CoreText/CTFontGetBoundingRectsForGlyphs(_:_:_:_:_:)
-func CTFontGetBoundingRectsForGlyphs(font CTFontRef, orientation CTFontOrientation, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int) corefoundation.CGRect {
-	result, callErr := TryCTFontGetBoundingRectsForGlyphs(font, orientation, glyphs, boundingRects, count)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2508,34 +2459,6 @@ func CTFontGetMatrix(font CTFontRef) corefoundation.CGAffineTransform {
 	return result
 }
 
-var _cTFontGetOpticalBoundsForGlyphs func(font CTFontRef, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int, options uint) corefoundation.CGRect
-var _cTFontGetOpticalBoundsForGlyphsErr error
-
-// TryCTFontGetOpticalBoundsForGlyphs is like [CTFontGetOpticalBoundsForGlyphs] but returns an error
-// instead of panicking if CTFontGetOpticalBoundsForGlyphs is unavailable at run time.
-func TryCTFontGetOpticalBoundsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int, options uint) (corefoundation.CGRect, error) {
-	if _cTFontGetOpticalBoundsForGlyphs == nil {
-		return corefoundation.CGRect{}, symbolCallError("CTFontGetOpticalBoundsForGlyphs", "10.8", _cTFontGetOpticalBoundsForGlyphsErr)
-	}
-	return _cTFontGetOpticalBoundsForGlyphs(font, glyphs, boundingRects, count, options), nil
-}
-
-// CTFontGetOpticalBoundsForGlyphs calculates the optical bounds for an array of glyphs and returns the overall optical bounds for the run.
-//
-// It panics if CTFontGetOpticalBoundsForGlyphs is unavailable at run time;
-// use [TryCTFontGetOpticalBoundsForGlyphs] to get an error instead.
-//
-// Introduced in macOS 10.8.
-//
-// See: https://developer.apple.com/documentation/CoreText/CTFontGetOpticalBoundsForGlyphs(_:_:_:_:_:)
-func CTFontGetOpticalBoundsForGlyphs(font CTFontRef, glyphs unsafe.Pointer, boundingRects *corefoundation.CGRect, count int, options uint) corefoundation.CGRect {
-	result, callErr := TryCTFontGetOpticalBoundsForGlyphs(font, glyphs, boundingRects, count, options)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _cTFontGetPlatformFontSymbol uintptr
 var _cTFontGetPlatformFontErr error
 
@@ -2710,34 +2633,6 @@ func TryCTFontGetTypeID() (uint, error) {
 // See: https://developer.apple.com/documentation/CoreText/CTFontGetTypeID()
 func CTFontGetTypeID() uint {
 	result, callErr := TryCTFontGetTypeID()
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cTFontGetTypographicBoundsForAdaptiveImageProvider func(font CTFontRef, provider CTAdaptiveImageProvidingObject) corefoundation.CGRect
-var _cTFontGetTypographicBoundsForAdaptiveImageProviderErr error
-
-// TryCTFontGetTypographicBoundsForAdaptiveImageProvider is like [CTFontGetTypographicBoundsForAdaptiveImageProvider] but returns an error
-// instead of panicking if CTFontGetTypographicBoundsForAdaptiveImageProvider is unavailable at run time.
-func TryCTFontGetTypographicBoundsForAdaptiveImageProvider(font CTFontRef, provider CTAdaptiveImageProvidingObject) (corefoundation.CGRect, error) {
-	if _cTFontGetTypographicBoundsForAdaptiveImageProvider == nil {
-		return corefoundation.CGRect{}, symbolCallError("CTFontGetTypographicBoundsForAdaptiveImageProvider", "15.0", _cTFontGetTypographicBoundsForAdaptiveImageProviderErr)
-	}
-	return _cTFontGetTypographicBoundsForAdaptiveImageProvider(font, provider), nil
-}
-
-// CTFontGetTypographicBoundsForAdaptiveImageProvider.
-//
-// It panics if CTFontGetTypographicBoundsForAdaptiveImageProvider is unavailable at run time;
-// use [TryCTFontGetTypographicBoundsForAdaptiveImageProvider] to get an error instead.
-//
-// Introduced in macOS 15.0.
-//
-// See: https://developer.apple.com/documentation/CoreText/CTFontGetTypographicBoundsForAdaptiveImageProvider(_:_:)
-func CTFontGetTypographicBoundsForAdaptiveImageProvider(font CTFontRef, provider CTAdaptiveImageProvidingObject) corefoundation.CGRect {
-	result, callErr := TryCTFontGetTypographicBoundsForAdaptiveImageProvider(font, provider)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -2951,16 +2846,17 @@ func CTFontHasTable(font CTFontRef, tag CTFontTableTag) bool {
 	return result
 }
 
-var _cTFontManagerCompareFontFamilyNames func(family1 unsafe.Pointer, family2 unsafe.Pointer, context unsafe.Pointer) corefoundation.CFComparisonResult
+var _cTFontManagerCompareFontFamilyNamesSymbol uintptr
 var _cTFontManagerCompareFontFamilyNamesErr error
 
 // TryCTFontManagerCompareFontFamilyNames is like [CTFontManagerCompareFontFamilyNames] but returns an error
 // instead of panicking if CTFontManagerCompareFontFamilyNames is unavailable at run time.
 func TryCTFontManagerCompareFontFamilyNames(family1 unsafe.Pointer, family2 unsafe.Pointer, context unsafe.Pointer) (corefoundation.CFComparisonResult, error) {
-	if _cTFontManagerCompareFontFamilyNames == nil {
+	if _cTFontManagerCompareFontFamilyNamesSymbol == 0 {
 		return *new(corefoundation.CFComparisonResult), symbolCallError("CTFontManagerCompareFontFamilyNames", "10.6", _cTFontManagerCompareFontFamilyNamesErr)
 	}
-	return _cTFontManagerCompareFontFamilyNames(family1, family2, context), nil
+	_r1 := appleffi.Call3(_cTFontManagerCompareFontFamilyNamesSymbol, uintptr(family1), uintptr(family2), uintptr(context))
+	return corefoundation.CFComparisonResult(_r1), nil
 }
 
 // CTFontManagerCompareFontFamilyNames a comparator function to compare font family names and sort them according to Apple guidelines.
@@ -3153,17 +3049,16 @@ func CTFontManagerCreateFontDescriptorsFromURL(fileURL corefoundation.CFURLRef) 
 	return result
 }
 
-var _cTFontManagerCreateFontRequestRunLoopSourceSymbol uintptr
+var _cTFontManagerCreateFontRequestRunLoopSource func(sourceOrder int, createMatchesCallback func(corefoundation.CFDictionaryRef, int32) corefoundation.CFArrayRef) corefoundation.CFRunLoopSourceRef
 var _cTFontManagerCreateFontRequestRunLoopSourceErr error
 
 // TryCTFontManagerCreateFontRequestRunLoopSource is like [CTFontManagerCreateFontRequestRunLoopSource] but returns an error
 // instead of panicking if CTFontManagerCreateFontRequestRunLoopSource is unavailable at run time.
-func TryCTFontManagerCreateFontRequestRunLoopSource(sourceOrder int, createMatchesCallback corefoundation.CFArrayRef) (corefoundation.CFRunLoopSourceRef, error) {
-	if _cTFontManagerCreateFontRequestRunLoopSourceSymbol == 0 {
+func TryCTFontManagerCreateFontRequestRunLoopSource(sourceOrder int, createMatchesCallback func(corefoundation.CFDictionaryRef, int32) corefoundation.CFArrayRef) (corefoundation.CFRunLoopSourceRef, error) {
+	if _cTFontManagerCreateFontRequestRunLoopSource == nil {
 		return *new(corefoundation.CFRunLoopSourceRef), symbolCallError("CTFontManagerCreateFontRequestRunLoopSource", "10.6", _cTFontManagerCreateFontRequestRunLoopSourceErr)
 	}
-	_r1 := appleffi.Call2(_cTFontManagerCreateFontRequestRunLoopSourceSymbol, uintptr(sourceOrder), uintptr(createMatchesCallback))
-	return corefoundation.CFRunLoopSourceRef(_r1), nil
+	return _cTFontManagerCreateFontRequestRunLoopSource(sourceOrder, createMatchesCallback), nil
 }
 
 // CTFontManagerCreateFontRequestRunLoopSource creates a reference to a run loop source used to convey font requests from the Font Manager.
@@ -3176,7 +3071,7 @@ func TryCTFontManagerCreateFontRequestRunLoopSource(sourceOrder int, createMatch
 // Deprecated: Deprecated since macOS 11.0. This functionality will be removed in a future release
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerCreateFontRequestRunLoopSource(_:_:)
-func CTFontManagerCreateFontRequestRunLoopSource(sourceOrder int, createMatchesCallback corefoundation.CFArrayRef) corefoundation.CFRunLoopSourceRef {
+func CTFontManagerCreateFontRequestRunLoopSource(sourceOrder int, createMatchesCallback func(corefoundation.CFDictionaryRef, int32) corefoundation.CFArrayRef) corefoundation.CFRunLoopSourceRef {
 	result, callErr := TryCTFontManagerCreateFontRequestRunLoopSource(sourceOrder, createMatchesCallback)
 	if callErr != nil {
 		panic(callErr)
@@ -3298,16 +3193,16 @@ func CTFontManagerIsSupportedFont(fontURL corefoundation.CFURLRef) bool {
 	return result
 }
 
-var _cTFontManagerRegisterFontDescriptorsSymbol uintptr
+var _cTFontManagerRegisterFontDescriptors func(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler func(corefoundation.CFArrayRef, bool) bool)
 var _cTFontManagerRegisterFontDescriptorsErr error
 
 // TryCTFontManagerRegisterFontDescriptors is like [CTFontManagerRegisterFontDescriptors] but returns an error
 // instead of panicking if CTFontManagerRegisterFontDescriptors is unavailable at run time.
-func TryCTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) error {
-	if _cTFontManagerRegisterFontDescriptorsSymbol == 0 {
+func TryCTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler func(corefoundation.CFArrayRef, bool) bool) error {
+	if _cTFontManagerRegisterFontDescriptors == nil {
 		return symbolCallError("CTFontManagerRegisterFontDescriptors", "10.15", _cTFontManagerRegisterFontDescriptorsErr)
 	}
-	appleffi.Call4(_cTFontManagerRegisterFontDescriptorsSymbol, uintptr(fontDescriptors), uintptr(scope), ffiBoolToUintptr(enabled), ffiBoolToUintptr(registrationHandler))
+	_cTFontManagerRegisterFontDescriptors(fontDescriptors, scope, enabled, registrationHandler)
 	return nil
 }
 
@@ -3319,22 +3214,22 @@ func TryCTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFAr
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerRegisterFontDescriptors(_:_:_:_:)
-func CTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) {
+func CTFontManagerRegisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler func(corefoundation.CFArrayRef, bool) bool) {
 	if callErr := TryCTFontManagerRegisterFontDescriptors(fontDescriptors, scope, enabled, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _cTFontManagerRegisterFontURLsSymbol uintptr
+var _cTFontManagerRegisterFontURLs func(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler func(corefoundation.CFArrayRef, bool) bool)
 var _cTFontManagerRegisterFontURLsErr error
 
 // TryCTFontManagerRegisterFontURLs is like [CTFontManagerRegisterFontURLs] but returns an error
 // instead of panicking if CTFontManagerRegisterFontURLs is unavailable at run time.
-func TryCTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) error {
-	if _cTFontManagerRegisterFontURLsSymbol == 0 {
+func TryCTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler func(corefoundation.CFArrayRef, bool) bool) error {
+	if _cTFontManagerRegisterFontURLs == nil {
 		return symbolCallError("CTFontManagerRegisterFontURLs", "10.15", _cTFontManagerRegisterFontURLsErr)
 	}
-	appleffi.Call4(_cTFontManagerRegisterFontURLsSymbol, uintptr(fontURLs), uintptr(scope), ffiBoolToUintptr(enabled), ffiBoolToUintptr(registrationHandler))
+	_cTFontManagerRegisterFontURLs(fontURLs, scope, enabled, registrationHandler)
 	return nil
 }
 
@@ -3346,7 +3241,7 @@ func TryCTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope 
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerRegisterFontURLs(_:_:_:_:)
-func CTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler bool) {
+func CTFontManagerRegisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, enabled bool, registrationHandler func(corefoundation.CFArrayRef, bool) bool) {
 	if callErr := TryCTFontManagerRegisterFontURLs(fontURLs, scope, enabled, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
@@ -3470,16 +3365,16 @@ func CTFontManagerSetAutoActivationSetting(bundleIdentifier corefoundation.CFStr
 	}
 }
 
-var _cTFontManagerUnregisterFontDescriptorsSymbol uintptr
+var _cTFontManagerUnregisterFontDescriptors func(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler func(corefoundation.CFArrayRef, bool) bool)
 var _cTFontManagerUnregisterFontDescriptorsErr error
 
 // TryCTFontManagerUnregisterFontDescriptors is like [CTFontManagerUnregisterFontDescriptors] but returns an error
 // instead of panicking if CTFontManagerUnregisterFontDescriptors is unavailable at run time.
-func TryCTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) error {
-	if _cTFontManagerUnregisterFontDescriptorsSymbol == 0 {
+func TryCTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler func(corefoundation.CFArrayRef, bool) bool) error {
+	if _cTFontManagerUnregisterFontDescriptors == nil {
 		return symbolCallError("CTFontManagerUnregisterFontDescriptors", "10.15", _cTFontManagerUnregisterFontDescriptorsErr)
 	}
-	appleffi.Call3(_cTFontManagerUnregisterFontDescriptorsSymbol, uintptr(fontDescriptors), uintptr(scope), ffiBoolToUintptr(registrationHandler))
+	_cTFontManagerUnregisterFontDescriptors(fontDescriptors, scope, registrationHandler)
 	return nil
 }
 
@@ -3491,22 +3386,22 @@ func TryCTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CF
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerUnregisterFontDescriptors(_:_:_:)
-func CTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) {
+func CTFontManagerUnregisterFontDescriptors(fontDescriptors corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler func(corefoundation.CFArrayRef, bool) bool) {
 	if callErr := TryCTFontManagerUnregisterFontDescriptors(fontDescriptors, scope, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _cTFontManagerUnregisterFontURLsSymbol uintptr
+var _cTFontManagerUnregisterFontURLs func(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler func(corefoundation.CFArrayRef, bool) bool)
 var _cTFontManagerUnregisterFontURLsErr error
 
 // TryCTFontManagerUnregisterFontURLs is like [CTFontManagerUnregisterFontURLs] but returns an error
 // instead of panicking if CTFontManagerUnregisterFontURLs is unavailable at run time.
-func TryCTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) error {
-	if _cTFontManagerUnregisterFontURLsSymbol == 0 {
+func TryCTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler func(corefoundation.CFArrayRef, bool) bool) error {
+	if _cTFontManagerUnregisterFontURLs == nil {
 		return symbolCallError("CTFontManagerUnregisterFontURLs", "10.15", _cTFontManagerUnregisterFontURLsErr)
 	}
-	appleffi.Call3(_cTFontManagerUnregisterFontURLsSymbol, uintptr(fontURLs), uintptr(scope), ffiBoolToUintptr(registrationHandler))
+	_cTFontManagerUnregisterFontURLs(fontURLs, scope, registrationHandler)
 	return nil
 }
 
@@ -3518,7 +3413,7 @@ func TryCTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scop
 // Introduced in macOS 10.15.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTFontManagerUnregisterFontURLs(_:_:_:)
-func CTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler bool) {
+func CTFontManagerUnregisterFontURLs(fontURLs corefoundation.CFArrayRef, scope CTFontManagerScope, registrationHandler func(corefoundation.CFArrayRef, bool) bool) {
 	if callErr := TryCTFontManagerUnregisterFontURLs(fontURLs, scope, registrationHandler); callErr != nil {
 		panic(callErr)
 	}
@@ -4399,16 +4294,16 @@ func CTLineDraw(line CTLineRef, context coregraphics.CGContextRef) {
 	}
 }
 
-var _cTLineEnumerateCaretOffsetsSymbol uintptr
+var _cTLineEnumerateCaretOffsets func(line CTLineRef, block func(float64, int, bool, *bool))
 var _cTLineEnumerateCaretOffsetsErr error
 
 // TryCTLineEnumerateCaretOffsets is like [CTLineEnumerateCaretOffsets] but returns an error
 // instead of panicking if CTLineEnumerateCaretOffsets is unavailable at run time.
-func TryCTLineEnumerateCaretOffsets(line CTLineRef) error {
-	if _cTLineEnumerateCaretOffsetsSymbol == 0 {
+func TryCTLineEnumerateCaretOffsets(line CTLineRef, block func(float64, int, bool, *bool)) error {
+	if _cTLineEnumerateCaretOffsets == nil {
 		return symbolCallError("CTLineEnumerateCaretOffsets", "10.11", _cTLineEnumerateCaretOffsetsErr)
 	}
-	appleffi.Call1(_cTLineEnumerateCaretOffsetsSymbol, uintptr(line))
+	_cTLineEnumerateCaretOffsets(line, block)
 	return nil
 }
 
@@ -4420,38 +4315,10 @@ func TryCTLineEnumerateCaretOffsets(line CTLineRef) error {
 // Introduced in macOS 10.11.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTLineEnumerateCaretOffsets(_:_:)
-func CTLineEnumerateCaretOffsets(line CTLineRef) {
-	if callErr := TryCTLineEnumerateCaretOffsets(line); callErr != nil {
+func CTLineEnumerateCaretOffsets(line CTLineRef, block func(float64, int, bool, *bool)) {
+	if callErr := TryCTLineEnumerateCaretOffsets(line, block); callErr != nil {
 		panic(callErr)
 	}
-}
-
-var _cTLineGetBoundsWithOptions func(line CTLineRef, options CTLineBoundsOptions) corefoundation.CGRect
-var _cTLineGetBoundsWithOptionsErr error
-
-// TryCTLineGetBoundsWithOptions is like [CTLineGetBoundsWithOptions] but returns an error
-// instead of panicking if CTLineGetBoundsWithOptions is unavailable at run time.
-func TryCTLineGetBoundsWithOptions(line CTLineRef, options CTLineBoundsOptions) (corefoundation.CGRect, error) {
-	if _cTLineGetBoundsWithOptions == nil {
-		return corefoundation.CGRect{}, symbolCallError("CTLineGetBoundsWithOptions", "10.8", _cTLineGetBoundsWithOptionsErr)
-	}
-	return _cTLineGetBoundsWithOptions(line, options), nil
-}
-
-// CTLineGetBoundsWithOptions calculates the bounds for a line.
-//
-// It panics if CTLineGetBoundsWithOptions is unavailable at run time;
-// use [TryCTLineGetBoundsWithOptions] to get an error instead.
-//
-// Introduced in macOS 10.8.
-//
-// See: https://developer.apple.com/documentation/CoreText/CTLineGetBoundsWithOptions(_:_:)
-func CTLineGetBoundsWithOptions(line CTLineRef, options CTLineBoundsOptions) corefoundation.CGRect {
-	result, callErr := TryCTLineGetBoundsWithOptions(line, options)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
 }
 
 var _cTLineGetGlyphCountSymbol uintptr
@@ -4506,34 +4373,6 @@ func TryCTLineGetGlyphRuns(line CTLineRef) (corefoundation.CFArrayRef, error) {
 // See: https://developer.apple.com/documentation/CoreText/CTLineGetGlyphRuns(_:)
 func CTLineGetGlyphRuns(line CTLineRef) corefoundation.CFArrayRef {
 	result, callErr := TryCTLineGetGlyphRuns(line)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
-var _cTLineGetImageBounds func(line CTLineRef, context coregraphics.CGContextRef) corefoundation.CGRect
-var _cTLineGetImageBoundsErr error
-
-// TryCTLineGetImageBounds is like [CTLineGetImageBounds] but returns an error
-// instead of panicking if CTLineGetImageBounds is unavailable at run time.
-func TryCTLineGetImageBounds(line CTLineRef, context coregraphics.CGContextRef) (corefoundation.CGRect, error) {
-	if _cTLineGetImageBounds == nil {
-		return corefoundation.CGRect{}, symbolCallError("CTLineGetImageBounds", "10.5", _cTLineGetImageBoundsErr)
-	}
-	return _cTLineGetImageBounds(line, context), nil
-}
-
-// CTLineGetImageBounds calculates the image bounds for a line.
-//
-// It panics if CTLineGetImageBounds is unavailable at run time;
-// use [TryCTLineGetImageBounds] to get an error instead.
-//
-// Introduced in macOS 10.5.
-//
-// See: https://developer.apple.com/documentation/CoreText/CTLineGetImageBounds(_:_:)
-func CTLineGetImageBounds(line CTLineRef, context coregraphics.CGContextRef) corefoundation.CGRect {
-	result, callErr := TryCTLineGetImageBounds(line, context)
 	if callErr != nil {
 		panic(callErr)
 	}
@@ -4611,16 +4450,22 @@ func CTLineGetPenOffsetForFlush(line CTLineRef, flushFactor float64, flushWidth 
 	return result
 }
 
-var _cTLineGetStringIndexForPosition func(line CTLineRef, position corefoundation.CGPoint) int
+var _cTLineGetStringIndexForPositionSymbol uintptr
 var _cTLineGetStringIndexForPositionErr error
 
 // TryCTLineGetStringIndexForPosition is like [CTLineGetStringIndexForPosition] but returns an error
 // instead of panicking if CTLineGetStringIndexForPosition is unavailable at run time.
 func TryCTLineGetStringIndexForPosition(line CTLineRef, position corefoundation.CGPoint) (int, error) {
-	if _cTLineGetStringIndexForPosition == nil {
+	if _cTLineGetStringIndexForPositionSymbol == 0 {
 		return 0, symbolCallError("CTLineGetStringIndexForPosition", "10.5", _cTLineGetStringIndexForPositionErr)
 	}
-	return _cTLineGetStringIndexForPosition(line, position), nil
+	var _args [appleffi.MaxArgs]uintptr
+	_args[0] = uintptr(line)
+	_hfa1 := *(*[2]float64)(unsafe.Pointer(&position))
+	_args[1] = uintptr(math.Float64bits(_hfa1[0]))
+	_args[2] = uintptr(math.Float64bits(_hfa1[1]))
+	_r1, _, _ := appleffi.Call(_cTLineGetStringIndexForPositionSymbol, 3, &_args, 0x6)
+	return int(_r1), nil
 }
 
 // CTLineGetStringIndexForPosition performs hit testing.
@@ -4888,27 +4733,16 @@ func CTParagraphStyleGetValueForSpecifier(paragraphStyle CTParagraphStyleRef, sp
 	return result
 }
 
-var _cTRubyAnnotationCreateSymbol uintptr
+var _cTRubyAnnotationCreate func(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text *[4]corefoundation.CFStringRef) CTRubyAnnotationRef
 var _cTRubyAnnotationCreateErr error
 
 // TryCTRubyAnnotationCreate is like [CTRubyAnnotationCreate] but returns an error
 // instead of panicking if CTRubyAnnotationCreate is unavailable at run time.
-func TryCTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text *corefoundation.CFStringRef) (CTRubyAnnotationRef, error) {
-	if _cTRubyAnnotationCreateSymbol == 0 {
+func TryCTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text *[4]corefoundation.CFStringRef) (CTRubyAnnotationRef, error) {
+	if _cTRubyAnnotationCreate == nil {
 		return *new(CTRubyAnnotationRef), symbolCallError("CTRubyAnnotationCreate", "10.10", _cTRubyAnnotationCreateErr)
 	}
-	var _args [appleffi.MaxArgs]uintptr
-	var _pinner runtime.Pinner
-	defer _pinner.Unpin()
-	if text != nil {
-		_pinner.Pin(text)
-	}
-	_args[0] = uintptr(alignment)
-	_args[1] = uintptr(overhang)
-	_args[2] = uintptr(math.Float64bits(sizeFactor))
-	_args[3] = uintptr(unsafe.Pointer(text))
-	_r1, _, _ := appleffi.Call(_cTRubyAnnotationCreateSymbol, 4, &_args, 0x4)
-	return CTRubyAnnotationRef(_r1), nil
+	return _cTRubyAnnotationCreate(alignment, overhang, sizeFactor, text), nil
 }
 
 // CTRubyAnnotationCreate creates an immutable ruby annotation object.
@@ -4919,7 +4753,7 @@ func TryCTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhan
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/CoreText/CTRubyAnnotationCreate(_:_:_:_:)
-func CTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text *corefoundation.CFStringRef) CTRubyAnnotationRef {
+func CTRubyAnnotationCreate(alignment CTRubyAlignment, overhang CTRubyOverhang, sizeFactor float64, text *[4]corefoundation.CFStringRef) CTRubyAnnotationRef {
 	result, callErr := TryCTRubyAnnotationCreate(alignment, overhang, sizeFactor, text)
 	if callErr != nil {
 		panic(callErr)
@@ -6221,11 +6055,9 @@ func init() {
 	registerSymbol(&_cTFontDescriptorGetTypeIDSymbol, &_cTFontDescriptorGetTypeIDErr, frameworkHandle, "CTFontDescriptorGetTypeID", "10.5")
 	registerFunc(&_cTFontDescriptorMatchFontDescriptorsWithProgressHandler, &_cTFontDescriptorMatchFontDescriptorsWithProgressHandlerErr, frameworkHandle, "CTFontDescriptorMatchFontDescriptorsWithProgressHandler", "10.9")
 	registerSymbol(&_cTFontDrawGlyphsSymbol, &_cTFontDrawGlyphsErr, frameworkHandle, "CTFontDrawGlyphs", "10.7")
-	registerFunc(&_cTFontDrawImageFromAdaptiveImageProviderAtPoint, &_cTFontDrawImageFromAdaptiveImageProviderAtPointErr, frameworkHandle, "CTFontDrawImageFromAdaptiveImageProviderAtPoint", "15.0")
+	registerSymbol(&_cTFontDrawImageFromAdaptiveImageProviderAtPointSymbol, &_cTFontDrawImageFromAdaptiveImageProviderAtPointErr, frameworkHandle, "CTFontDrawImageFromAdaptiveImageProviderAtPoint", "15.0")
 	registerSymbol(&_cTFontGetAdvancesForGlyphsSymbol, &_cTFontGetAdvancesForGlyphsErr, frameworkHandle, "CTFontGetAdvancesForGlyphs", "10.5")
 	registerSymbol(&_cTFontGetAscentSymbol, &_cTFontGetAscentErr, frameworkHandle, "CTFontGetAscent", "10.5")
-	registerFunc(&_cTFontGetBoundingBox, &_cTFontGetBoundingBoxErr, frameworkHandle, "CTFontGetBoundingBox", "10.5")
-	registerFunc(&_cTFontGetBoundingRectsForGlyphs, &_cTFontGetBoundingRectsForGlyphsErr, frameworkHandle, "CTFontGetBoundingRectsForGlyphs", "10.5")
 	registerSymbol(&_cTFontGetCapHeightSymbol, &_cTFontGetCapHeightErr, frameworkHandle, "CTFontGetCapHeight", "10.5")
 	registerSymbol(&_cTFontGetDescentSymbol, &_cTFontGetDescentErr, frameworkHandle, "CTFontGetDescent", "10.5")
 	registerSymbol(&_cTFontGetGlyphCountSymbol, &_cTFontGetGlyphCountErr, frameworkHandle, "CTFontGetGlyphCount", "10.5")
@@ -6234,14 +6066,12 @@ func init() {
 	registerSymbol(&_cTFontGetLeadingSymbol, &_cTFontGetLeadingErr, frameworkHandle, "CTFontGetLeading", "10.5")
 	registerSymbol(&_cTFontGetLigatureCaretPositionsSymbol, &_cTFontGetLigatureCaretPositionsErr, frameworkHandle, "CTFontGetLigatureCaretPositions", "10.5")
 	registerFunc(&_cTFontGetMatrix, &_cTFontGetMatrixErr, frameworkHandle, "CTFontGetMatrix", "10.5")
-	registerFunc(&_cTFontGetOpticalBoundsForGlyphs, &_cTFontGetOpticalBoundsForGlyphsErr, frameworkHandle, "CTFontGetOpticalBoundsForGlyphs", "10.8")
 	registerSymbol(&_cTFontGetPlatformFontSymbol, &_cTFontGetPlatformFontErr, frameworkHandle, "CTFontGetPlatformFont", "10.5")
 	registerSymbol(&_cTFontGetSizeSymbol, &_cTFontGetSizeErr, frameworkHandle, "CTFontGetSize", "10.5")
 	registerSymbol(&_cTFontGetSlantAngleSymbol, &_cTFontGetSlantAngleErr, frameworkHandle, "CTFontGetSlantAngle", "10.5")
 	registerSymbol(&_cTFontGetStringEncodingSymbol, &_cTFontGetStringEncodingErr, frameworkHandle, "CTFontGetStringEncoding", "10.5")
 	registerSymbol(&_cTFontGetSymbolicTraitsSymbol, &_cTFontGetSymbolicTraitsErr, frameworkHandle, "CTFontGetSymbolicTraits", "10.5")
 	registerSymbol(&_cTFontGetTypeIDSymbol, &_cTFontGetTypeIDErr, frameworkHandle, "CTFontGetTypeID", "10.5")
-	registerFunc(&_cTFontGetTypographicBoundsForAdaptiveImageProvider, &_cTFontGetTypographicBoundsForAdaptiveImageProviderErr, frameworkHandle, "CTFontGetTypographicBoundsForAdaptiveImageProvider", "15.0")
 	registerSymbol(&_cTFontGetUIFontTypeSymbol, &_cTFontGetUIFontTypeErr, frameworkHandle, "CTFontGetUIFontType", "10.15")
 	registerSymbol(&_cTFontGetUnderlinePositionSymbol, &_cTFontGetUnderlinePositionErr, frameworkHandle, "CTFontGetUnderlinePosition", "10.5")
 	registerSymbol(&_cTFontGetUnderlineThicknessSymbol, &_cTFontGetUnderlineThicknessErr, frameworkHandle, "CTFontGetUnderlineThickness", "10.5")
@@ -6249,26 +6079,26 @@ func init() {
 	registerSymbol(&_cTFontGetVerticalTranslationsForGlyphsSymbol, &_cTFontGetVerticalTranslationsForGlyphsErr, frameworkHandle, "CTFontGetVerticalTranslationsForGlyphs", "10.5")
 	registerSymbol(&_cTFontGetXHeightSymbol, &_cTFontGetXHeightErr, frameworkHandle, "CTFontGetXHeight", "10.5")
 	registerSymbol(&_cTFontHasTableSymbol, &_cTFontHasTableErr, frameworkHandle, "CTFontHasTable", "10.15")
-	registerFunc(&_cTFontManagerCompareFontFamilyNames, &_cTFontManagerCompareFontFamilyNamesErr, frameworkHandle, "CTFontManagerCompareFontFamilyNames", "10.6")
+	registerSymbol(&_cTFontManagerCompareFontFamilyNamesSymbol, &_cTFontManagerCompareFontFamilyNamesErr, frameworkHandle, "CTFontManagerCompareFontFamilyNames", "10.6")
 	registerSymbol(&_cTFontManagerCopyAvailableFontFamilyNamesSymbol, &_cTFontManagerCopyAvailableFontFamilyNamesErr, frameworkHandle, "CTFontManagerCopyAvailableFontFamilyNames", "10.6")
 	registerSymbol(&_cTFontManagerCopyAvailableFontURLsSymbol, &_cTFontManagerCopyAvailableFontURLsErr, frameworkHandle, "CTFontManagerCopyAvailableFontURLs", "10.6")
 	registerSymbol(&_cTFontManagerCopyAvailablePostScriptNamesSymbol, &_cTFontManagerCopyAvailablePostScriptNamesErr, frameworkHandle, "CTFontManagerCopyAvailablePostScriptNames", "10.6")
 	registerSymbol(&_cTFontManagerCreateFontDescriptorFromDataSymbol, &_cTFontManagerCreateFontDescriptorFromDataErr, frameworkHandle, "CTFontManagerCreateFontDescriptorFromData", "10.7")
 	registerSymbol(&_cTFontManagerCreateFontDescriptorsFromDataSymbol, &_cTFontManagerCreateFontDescriptorsFromDataErr, frameworkHandle, "CTFontManagerCreateFontDescriptorsFromData", "10.13")
 	registerSymbol(&_cTFontManagerCreateFontDescriptorsFromURLSymbol, &_cTFontManagerCreateFontDescriptorsFromURLErr, frameworkHandle, "CTFontManagerCreateFontDescriptorsFromURL", "10.6")
-	registerSymbol(&_cTFontManagerCreateFontRequestRunLoopSourceSymbol, &_cTFontManagerCreateFontRequestRunLoopSourceErr, frameworkHandle, "CTFontManagerCreateFontRequestRunLoopSource", "10.6")
+	registerFunc(&_cTFontManagerCreateFontRequestRunLoopSource, &_cTFontManagerCreateFontRequestRunLoopSourceErr, frameworkHandle, "CTFontManagerCreateFontRequestRunLoopSource", "10.6")
 	registerSymbol(&_cTFontManagerEnableFontDescriptorsSymbol, &_cTFontManagerEnableFontDescriptorsErr, frameworkHandle, "CTFontManagerEnableFontDescriptors", "10.6")
 	registerSymbol(&_cTFontManagerGetAutoActivationSettingSymbol, &_cTFontManagerGetAutoActivationSettingErr, frameworkHandle, "CTFontManagerGetAutoActivationSetting", "10.6")
 	registerSymbol(&_cTFontManagerGetScopeForURLSymbol, &_cTFontManagerGetScopeForURLErr, frameworkHandle, "CTFontManagerGetScopeForURL", "10.6")
 	registerSymbol(&_cTFontManagerIsSupportedFontSymbol, &_cTFontManagerIsSupportedFontErr, frameworkHandle, "CTFontManagerIsSupportedFont", "10.6")
-	registerSymbol(&_cTFontManagerRegisterFontDescriptorsSymbol, &_cTFontManagerRegisterFontDescriptorsErr, frameworkHandle, "CTFontManagerRegisterFontDescriptors", "10.15")
-	registerSymbol(&_cTFontManagerRegisterFontURLsSymbol, &_cTFontManagerRegisterFontURLsErr, frameworkHandle, "CTFontManagerRegisterFontURLs", "10.15")
+	registerFunc(&_cTFontManagerRegisterFontDescriptors, &_cTFontManagerRegisterFontDescriptorsErr, frameworkHandle, "CTFontManagerRegisterFontDescriptors", "10.15")
+	registerFunc(&_cTFontManagerRegisterFontURLs, &_cTFontManagerRegisterFontURLsErr, frameworkHandle, "CTFontManagerRegisterFontURLs", "10.15")
 	registerSymbol(&_cTFontManagerRegisterFontsForURLSymbol, &_cTFontManagerRegisterFontsForURLErr, frameworkHandle, "CTFontManagerRegisterFontsForURL", "10.6")
 	registerSymbol(&_cTFontManagerRegisterFontsForURLsSymbol, &_cTFontManagerRegisterFontsForURLsErr, frameworkHandle, "CTFontManagerRegisterFontsForURLs", "10.6")
 	registerSymbol(&_cTFontManagerRegisterGraphicsFontSymbol, &_cTFontManagerRegisterGraphicsFontErr, frameworkHandle, "CTFontManagerRegisterGraphicsFont", "10.8")
 	registerSymbol(&_cTFontManagerSetAutoActivationSettingSymbol, &_cTFontManagerSetAutoActivationSettingErr, frameworkHandle, "CTFontManagerSetAutoActivationSetting", "10.6")
-	registerSymbol(&_cTFontManagerUnregisterFontDescriptorsSymbol, &_cTFontManagerUnregisterFontDescriptorsErr, frameworkHandle, "CTFontManagerUnregisterFontDescriptors", "10.15")
-	registerSymbol(&_cTFontManagerUnregisterFontURLsSymbol, &_cTFontManagerUnregisterFontURLsErr, frameworkHandle, "CTFontManagerUnregisterFontURLs", "10.15")
+	registerFunc(&_cTFontManagerUnregisterFontDescriptors, &_cTFontManagerUnregisterFontDescriptorsErr, frameworkHandle, "CTFontManagerUnregisterFontDescriptors", "10.15")
+	registerFunc(&_cTFontManagerUnregisterFontURLs, &_cTFontManagerUnregisterFontURLsErr, frameworkHandle, "CTFontManagerUnregisterFontURLs", "10.15")
 	registerSymbol(&_cTFontManagerUnregisterFontsForURLSymbol, &_cTFontManagerUnregisterFontsForURLErr, frameworkHandle, "CTFontManagerUnregisterFontsForURL", "10.6")
 	registerSymbol(&_cTFontManagerUnregisterFontsForURLsSymbol, &_cTFontManagerUnregisterFontsForURLsErr, frameworkHandle, "CTFontManagerUnregisterFontsForURLs", "10.6")
 	registerSymbol(&_cTFontManagerUnregisterGraphicsFontSymbol, &_cTFontManagerUnregisterGraphicsFontErr, frameworkHandle, "CTFontManagerUnregisterGraphicsFont", "10.8")
@@ -6299,14 +6129,12 @@ func init() {
 	registerSymbol(&_cTLineCreateTruncatedLineSymbol, &_cTLineCreateTruncatedLineErr, frameworkHandle, "CTLineCreateTruncatedLine", "10.5")
 	registerSymbol(&_cTLineCreateWithAttributedStringSymbol, &_cTLineCreateWithAttributedStringErr, frameworkHandle, "CTLineCreateWithAttributedString", "10.5")
 	registerSymbol(&_cTLineDrawSymbol, &_cTLineDrawErr, frameworkHandle, "CTLineDraw", "10.5")
-	registerSymbol(&_cTLineEnumerateCaretOffsetsSymbol, &_cTLineEnumerateCaretOffsetsErr, frameworkHandle, "CTLineEnumerateCaretOffsets", "10.11")
-	registerFunc(&_cTLineGetBoundsWithOptions, &_cTLineGetBoundsWithOptionsErr, frameworkHandle, "CTLineGetBoundsWithOptions", "10.8")
+	registerFunc(&_cTLineEnumerateCaretOffsets, &_cTLineEnumerateCaretOffsetsErr, frameworkHandle, "CTLineEnumerateCaretOffsets", "10.11")
 	registerSymbol(&_cTLineGetGlyphCountSymbol, &_cTLineGetGlyphCountErr, frameworkHandle, "CTLineGetGlyphCount", "10.5")
 	registerSymbol(&_cTLineGetGlyphRunsSymbol, &_cTLineGetGlyphRunsErr, frameworkHandle, "CTLineGetGlyphRuns", "10.5")
-	registerFunc(&_cTLineGetImageBounds, &_cTLineGetImageBoundsErr, frameworkHandle, "CTLineGetImageBounds", "10.5")
 	registerSymbol(&_cTLineGetOffsetForStringIndexSymbol, &_cTLineGetOffsetForStringIndexErr, frameworkHandle, "CTLineGetOffsetForStringIndex", "10.5")
 	registerSymbol(&_cTLineGetPenOffsetForFlushSymbol, &_cTLineGetPenOffsetForFlushErr, frameworkHandle, "CTLineGetPenOffsetForFlush", "10.5")
-	registerFunc(&_cTLineGetStringIndexForPosition, &_cTLineGetStringIndexForPositionErr, frameworkHandle, "CTLineGetStringIndexForPosition", "10.5")
+	registerSymbol(&_cTLineGetStringIndexForPositionSymbol, &_cTLineGetStringIndexForPositionErr, frameworkHandle, "CTLineGetStringIndexForPosition", "10.5")
 	registerFunc(&_cTLineGetStringRange, &_cTLineGetStringRangeErr, frameworkHandle, "CTLineGetStringRange", "10.5")
 	registerSymbol(&_cTLineGetTrailingWhitespaceWidthSymbol, &_cTLineGetTrailingWhitespaceWidthErr, frameworkHandle, "CTLineGetTrailingWhitespaceWidth", "10.5")
 	registerSymbol(&_cTLineGetTypeIDSymbol, &_cTLineGetTypeIDErr, frameworkHandle, "CTLineGetTypeID", "10.5")
@@ -6315,7 +6143,7 @@ func init() {
 	registerSymbol(&_cTParagraphStyleCreateCopySymbol, &_cTParagraphStyleCreateCopyErr, frameworkHandle, "CTParagraphStyleCreateCopy", "10.5")
 	registerSymbol(&_cTParagraphStyleGetTypeIDSymbol, &_cTParagraphStyleGetTypeIDErr, frameworkHandle, "CTParagraphStyleGetTypeID", "10.5")
 	registerSymbol(&_cTParagraphStyleGetValueForSpecifierSymbol, &_cTParagraphStyleGetValueForSpecifierErr, frameworkHandle, "CTParagraphStyleGetValueForSpecifier", "10.5")
-	registerSymbol(&_cTRubyAnnotationCreateSymbol, &_cTRubyAnnotationCreateErr, frameworkHandle, "CTRubyAnnotationCreate", "10.10")
+	registerFunc(&_cTRubyAnnotationCreate, &_cTRubyAnnotationCreateErr, frameworkHandle, "CTRubyAnnotationCreate", "10.10")
 	registerSymbol(&_cTRubyAnnotationCreateCopySymbol, &_cTRubyAnnotationCreateCopyErr, frameworkHandle, "CTRubyAnnotationCreateCopy", "10.10")
 	registerSymbol(&_cTRubyAnnotationCreateWithAttributesSymbol, &_cTRubyAnnotationCreateWithAttributesErr, frameworkHandle, "CTRubyAnnotationCreateWithAttributes", "10.12")
 	registerSymbol(&_cTRubyAnnotationGetAlignmentSymbol, &_cTRubyAnnotationGetAlignmentErr, frameworkHandle, "CTRubyAnnotationGetAlignment", "10.10")

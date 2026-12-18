@@ -185,8 +185,12 @@ func NewNSLevelIndicatorCell() NSLevelIndicatorCell {
 	return rv
 }
 
-// Deprecated: use NewNSLevelIndicatorCell instead.
-var NewLevelIndicatorCell = NewNSLevelIndicatorCell
+// Deprecated: Use [NewNSLevelIndicatorCell] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCell() NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -210,8 +214,12 @@ func NewNSLevelIndicatorCellImageCell(image INSImage) NSLevelIndicatorCell {
 	return NSLevelIndicatorCellFromID(rv)
 }
 
-// Deprecated: use NewNSLevelIndicatorCellImageCell instead.
-var NewLevelIndicatorCellImageCell = NewNSLevelIndicatorCellImageCell
+// Deprecated: Use [NewNSLevelIndicatorCellImageCell] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellImageCell(image INSImage) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellImageCell(image)
+}
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -238,8 +246,12 @@ func NewNSLevelIndicatorCellTextCell(string_ string) NSLevelIndicatorCell {
 	return NSLevelIndicatorCellFromID(rv)
 }
 
-// Deprecated: use NewNSLevelIndicatorCellTextCell instead.
-var NewLevelIndicatorCellTextCell = NewNSLevelIndicatorCellTextCell
+// Deprecated: Use [NewNSLevelIndicatorCellTextCell] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellTextCell(string_ string) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSLevelIndicatorCellWithCoder(coder foundation.INSCoder) NSLevelIndicatorCell {
@@ -248,8 +260,12 @@ func NewNSLevelIndicatorCellWithCoder(coder foundation.INSCoder) NSLevelIndicato
 	return NSLevelIndicatorCellFromID(rv)
 }
 
-// Deprecated: use NewNSLevelIndicatorCellWithCoder instead.
-var NewLevelIndicatorCellWithCoder = NewNSLevelIndicatorCellWithCoder
+// Deprecated: Use [NewNSLevelIndicatorCellWithCoder] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellWithCoder(coder foundation.INSCoder) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellWithCoder(coder)
+}
 
 // Initializes the receiver with the style specified by `levelIndicatorStyle`.
 //
@@ -267,8 +283,12 @@ func NewNSLevelIndicatorCellWithLevelIndicatorStyle(levelIndicatorStyle NSLevelI
 	return NSLevelIndicatorCellFromID(rv)
 }
 
-// Deprecated: use NewNSLevelIndicatorCellWithLevelIndicatorStyle instead.
-var NewLevelIndicatorCellWithLevelIndicatorStyle = NewNSLevelIndicatorCellWithLevelIndicatorStyle
+// Deprecated: Use [NewNSLevelIndicatorCellWithLevelIndicatorStyle] instead.
+//
+//go:fix inline
+func NewLevelIndicatorCellWithLevelIndicatorStyle(levelIndicatorStyle NSLevelIndicatorStyle) NSLevelIndicatorCell {
+	return NewNSLevelIndicatorCellWithLevelIndicatorStyle(levelIndicatorStyle)
+}
 
 // Initializes the receiver with the style specified by `levelIndicatorStyle`.
 //

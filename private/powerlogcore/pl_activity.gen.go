@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -208,7 +209,8 @@ func (p PLActivity) Enable() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enable"))
 }
 func (p PLActivity) EnumerateCriteriaWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateCriteriaWithBlock:"), _block0)
 }
 func (p PLActivity) InterruptActivity() {
@@ -232,22 +234,26 @@ func (p PLActivity) RunActivity() {
 var _plactivity_setactivityblock_p0_key byte
 
 func (p PLActivity) SetActivityBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setActivityBlock:"), _block0)
 }
 
 var _plactivity_setinterruptblock_p0_key byte
 
 func (p PLActivity) SetInterruptBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setInterruptBlock:"), _block0)
 }
 func (p PLActivity) SyncWithDB() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("syncWithDB"))
 }
 func (p PLActivity) InitWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler, block2 VoidHandler) PLActivity {
-	_block4, _ := NewVoidBlock(block)
-	_block5, _ := NewVoidBlock(block2)
+	_block4, _cleanup4 := NewVoidBlock(block)
+	defer _cleanup4()
+	_block5, _cleanup5 := NewVoidBlock(block2)
+	defer _cleanup5()
 	rv := objc.SendIfResponds[PLActivity](p.ID, objc.Sel("initWithIdentifier:withCriteria:withMustRunCriterion:withQueue:withInterruptBlock:withActivityBlock:"), identifier, criteria, criterion, queue, _block4, _block5)
 	return rv
 }
@@ -338,59 +344,32 @@ func (p PLActivity) Superclass() objc.Class {
 // EnumerateCriteriaWithBlockSync is a synchronous wrapper around [PLActivity.EnumerateCriteriaWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLActivity) EnumerateCriteriaWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.EnumerateCriteriaWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetActivityBlockSync is a synchronous wrapper around [PLActivity.SetActivityBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLActivity) SetActivityBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetActivityBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetInterruptBlockSync is a synchronous wrapper around [PLActivity.SetInterruptBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLActivity) SetInterruptBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetInterruptBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlockSync is a synchronous wrapper around [PLActivity.InitWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLActivity) InitWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlockSync(ctx context.Context, identifier objectivec.IObject, criteria objectivec.IObject, criterion objectivec.IObject, queue objectivec.IObject, block VoidHandler) error {
-	done := make(chan struct{}, 1)
-	p.InitWithIdentifierWithCriteriaWithMustRunCriterionWithQueueWithInterruptBlockWithActivityBlock(identifier, criteria, criterion, queue, block, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

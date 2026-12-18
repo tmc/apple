@@ -7,27 +7,6 @@ import (
 	"github.com/tmc/apple/objc"
 )
 
-// BoolHandler handles completion with a primitive value.
-//
-// Used by:
-//   - [GCDAsyncSocketDelegate.SocketDidReceiveTrustCompletionHandler]
-type BoolHandler = func(bool)
-
-// NewBoolBlock wraps a Go [BoolHandler] as an Objective-C block.
-// The caller must defer the returned cleanup function.
-//
-// Used by:
-//   - [GCDAsyncSocketDelegate.SocketDidReceiveTrustCompletionHandler]
-func NewBoolBlock(handler BoolHandler) (objc.ID, func()) {
-	if handler == nil {
-		return 0, func() {}
-	}
-	block := objc.NewBlock(func(b objc.Block, primitiveVal bool) {
-		handler(primitiveVal)
-	})
-	return objc.ID(block), func() { block.Release() }
-}
-
 // DTTapMemoBoolHandler is the signature for a completion handler block.
 //
 // Used by:
@@ -92,7 +71,8 @@ func NewStringUint64Uint64Uint32Uint32Block(handler StringUint64Uint64Uint32Uint
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive string, extra0 uint64, extra1 uint64, extra2 uint32, extra3 uint32) {
+	block := objc.NewBlock(func(b objc.Block, primitivePtr *byte, extra0 uint64, extra1 uint64, extra2 uint32, extra3 uint32) {
+		primitive := objc.GoString(primitivePtr)
 		handler(primitive, extra0, extra1, extra2, extra3)
 	})
 	return objc.ID(block), func() { block.Release() }
@@ -129,13 +109,13 @@ func NewUint64Uint64Uint64Uint64Uint32Uint32Block(handler Uint64Uint64Uint64Uint
 //   - [DTAllocationsRecorder.SetBufferHandler]
 //   - [DTAllocationsRecorder.SetEventHandler]
 //   - [DTAllocationsRecorder.StartAttachingToTaskRecordedEventsMaskErrorHandler]
-//   - [DTAssetHTTPRequestHandler.SetCompletion]
 //   - [DTAssetProviderService.AssetProviderWithConnectionWorkingDirectoryCompletion]
-//   - [DTAssetProviderService.BeginProvidingAssetsForApplicationOnChannelCompletion]
 //   - [DTAssetProviderService.BeginProvidingAssetsForLocalApplicationConnectionCompletion]
 //   - [DTAssetProviderService.BeginProvidingAssetsForRemoteApplicationWorkingDirectoryConnectionCompletion]
+//   - [DTAssetProviderService.BeginProvidingBackgroundAssetsForApplicationAssetsPathConnectionCompletion]
 //   - [DTAssetProviderService.StartServerOnDeviceWithCompletion]
 //   - [DTAssetProviderService.StartServingAssetsForAppWithPathWithCompletion]
+//   - [DTAssetResponseBroker.RegisterHandlerForIdentifier]
 //   - [DTCPRemoteCache.AccessFileKindDeviceFileTypeBlock]
 //   - [DTConditionInducerService._requestAvailableConditionInducersWithCompletion]
 //   - [DTConditionInducerService._requestDisableActiveConditionInducerWithCompletion]
@@ -193,7 +173,6 @@ func NewUint64Uint64Uint64Uint64Uint32Uint32Block(handler Uint64Uint64Uint64Uint
 //   - [DVTSecureSocketProxy.SetReceiveDataFromConnection]
 //   - [DVTSecureSocketProxy.SetSendDataToConnection]
 //   - [DVTStreamManager.CommitBufferSizeErrorDestructor]
-//   - [DtGCDAsyncSocket.PerformBlock]
 //   - [GCFGameServicesClient.SetDebugModeBundleIDReply]
 //   - [RemoteBundleLoader.ScheduleLibraryLoadCallingArgumentsCallback]
 //   - [XRExpiredPidCacheServiceProtected._performOnCache]
@@ -211,13 +190,13 @@ type VoidHandler = func()
 //   - [DTAllocationsRecorder.SetBufferHandler]
 //   - [DTAllocationsRecorder.SetEventHandler]
 //   - [DTAllocationsRecorder.StartAttachingToTaskRecordedEventsMaskErrorHandler]
-//   - [DTAssetHTTPRequestHandler.SetCompletion]
 //   - [DTAssetProviderService.AssetProviderWithConnectionWorkingDirectoryCompletion]
-//   - [DTAssetProviderService.BeginProvidingAssetsForApplicationOnChannelCompletion]
 //   - [DTAssetProviderService.BeginProvidingAssetsForLocalApplicationConnectionCompletion]
 //   - [DTAssetProviderService.BeginProvidingAssetsForRemoteApplicationWorkingDirectoryConnectionCompletion]
+//   - [DTAssetProviderService.BeginProvidingBackgroundAssetsForApplicationAssetsPathConnectionCompletion]
 //   - [DTAssetProviderService.StartServerOnDeviceWithCompletion]
 //   - [DTAssetProviderService.StartServingAssetsForAppWithPathWithCompletion]
+//   - [DTAssetResponseBroker.RegisterHandlerForIdentifier]
 //   - [DTCPRemoteCache.AccessFileKindDeviceFileTypeBlock]
 //   - [DTConditionInducerService._requestAvailableConditionInducersWithCompletion]
 //   - [DTConditionInducerService._requestDisableActiveConditionInducerWithCompletion]
@@ -275,7 +254,6 @@ type VoidHandler = func()
 //   - [DVTSecureSocketProxy.SetReceiveDataFromConnection]
 //   - [DVTSecureSocketProxy.SetSendDataToConnection]
 //   - [DVTStreamManager.CommitBufferSizeErrorDestructor]
-//   - [DtGCDAsyncSocket.PerformBlock]
 //   - [GCFGameServicesClient.SetDebugModeBundleIDReply]
 //   - [RemoteBundleLoader.ScheduleLibraryLoadCallingArgumentsCallback]
 //   - [XRExpiredPidCacheServiceProtected._performOnCache]

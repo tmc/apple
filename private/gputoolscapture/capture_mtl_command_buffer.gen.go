@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -129,10 +130,6 @@ func (cc CaptureMTLCommandBufferClass) Alloc() CaptureMTLCommandBuffer {
 //   - [CaptureMTLCommandBuffer.ResourceStateCommandEncoderWithDescriptor]
 //   - [CaptureMTLCommandBuffer.RetainedObjects]
 //   - [CaptureMTLCommandBuffer.RetainedReferences]
-//   - [CaptureMTLCommandBuffer.SampledComputeCommandEncoderWithDescriptorProgramInfoBufferCapacity]
-//   - [CaptureMTLCommandBuffer.SampledComputeCommandEncoderWithDispatchTypeProgramInfoBufferCapacity]
-//   - [CaptureMTLCommandBuffer.SampledComputeCommandEncoderWithProgramInfoBufferCapacity]
-//   - [CaptureMTLCommandBuffer.SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity]
 //   - [CaptureMTLCommandBuffer.SetResourceGroupsCount]
 //   - [CaptureMTLCommandBuffer.SetResponsibleTaskIDsCount]
 //   - [CaptureMTLCommandBuffer.SharedIndirectionTable]
@@ -256,10 +253,6 @@ var _ ICaptureMTLCommandBuffer = CaptureMTLCommandBuffer{}
 //   - [ICaptureMTLCommandBuffer.ResourceStateCommandEncoderWithDescriptor]
 //   - [ICaptureMTLCommandBuffer.RetainedObjects]
 //   - [ICaptureMTLCommandBuffer.RetainedReferences]
-//   - [ICaptureMTLCommandBuffer.SampledComputeCommandEncoderWithDescriptorProgramInfoBufferCapacity]
-//   - [ICaptureMTLCommandBuffer.SampledComputeCommandEncoderWithDispatchTypeProgramInfoBufferCapacity]
-//   - [ICaptureMTLCommandBuffer.SampledComputeCommandEncoderWithProgramInfoBufferCapacity]
-//   - [ICaptureMTLCommandBuffer.SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity]
 //   - [ICaptureMTLCommandBuffer.SetResourceGroupsCount]
 //   - [ICaptureMTLCommandBuffer.SetResponsibleTaskIDsCount]
 //   - [ICaptureMTLCommandBuffer.SharedIndirectionTable]
@@ -372,10 +365,6 @@ type ICaptureMTLCommandBuffer interface {
 	ResourceStateCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	RetainedObjects() foundation.INSSet
 	RetainedReferences() bool
-	SampledComputeCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-	SampledComputeCommandEncoderWithDispatchTypeProgramInfoBufferCapacity(type_ uint64, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-	SampledComputeCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject
-	SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
 	SetResourceGroupsCount(groups []objectivec.IObject, count uint64)
 	SetResponsibleTaskIDsCount(iDs []uint32, count uint32)
 	SharedIndirectionTable() bool
@@ -433,7 +422,8 @@ func NewCaptureMTLCommandBufferWithBaseObjectCaptureCommandQueueFuncRef(object o
 }
 
 func (c CaptureMTLCommandBuffer) __waitUntilCompletedAsync(async VoidHandler) {
-	_block0, _ := NewVoidBlock(async)
+	_block0, _cleanup0 := NewVoidBlock(async)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("__waitUntilCompletedAsync:"), _block0)
 }
 
@@ -452,7 +442,8 @@ func (c CaptureMTLCommandBuffer) CanWaitUntilCompletedAsync() bool {
 	return objc.RespondsToSelector(c.ID, objc.Sel("__waitUntilCompletedAsync:"))
 }
 func (c CaptureMTLCommandBuffer) __waitUntilScheduledAsync(async VoidHandler) {
-	_block0, _ := NewVoidBlock(async)
+	_block0, _cleanup0 := NewVoidBlock(async)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("__waitUntilScheduledAsync:"), _block0)
 }
 
@@ -519,7 +510,8 @@ func (c CaptureMTLCommandBuffer) AccelerationStructureCommandEncoderWithDescript
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) AddCompletedHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addCompletedHandler:"), _block0)
 }
 func (c CaptureMTLCommandBuffer) AddPurgedHeap(heap objectivec.IObject) {
@@ -532,7 +524,8 @@ func (c CaptureMTLCommandBuffer) AddRequestsToDownloadQueueWithIndex(queue objec
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addRequestsToDownloadQueue:withIndex:"), queue, index)
 }
 func (c CaptureMTLCommandBuffer) AddScheduledHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addScheduledHandler:"), _block0)
 }
 func (c CaptureMTLCommandBuffer) BlitCommandEncoder() objectivec.IObject {
@@ -673,22 +666,6 @@ func (c CaptureMTLCommandBuffer) ResourceStateCommandEncoder() objectivec.IObjec
 }
 func (c CaptureMTLCommandBuffer) ResourceStateCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("resourceStateCommandEncoderWithDescriptor:"), descriptor)
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLCommandBuffer) SampledComputeCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledComputeCommandEncoderWithDescriptor:programInfoBuffer:capacity:"), descriptor, buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLCommandBuffer) SampledComputeCommandEncoderWithDispatchTypeProgramInfoBufferCapacity(type_ uint64, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledComputeCommandEncoderWithDispatchType:programInfoBuffer:capacity:"), type_, buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLCommandBuffer) SampledComputeCommandEncoderWithProgramInfoBufferCapacity(buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledComputeCommandEncoderWithProgramInfoBuffer:capacity:"), buffer, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTLCommandBuffer) SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledRenderCommandEncoderWithDescriptor:programInfoBuffer:capacity:"), descriptor, buffer, capacity)
 	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTLCommandBuffer) SetResourceGroupsCount(groups []objectivec.IObject, count uint64) {
@@ -896,59 +873,43 @@ func (c CaptureMTLCommandBuffer) UserDictionary() foundation.INSDictionary {
 // __waitUntilCompletedAsyncSync is a synchronous wrapper around [CaptureMTLCommandBuffer.__waitUntilCompletedAsync].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLCommandBuffer) __waitUntilCompletedAsyncSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.__waitUntilCompletedAsync(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // __waitUntilScheduledAsyncSync is a synchronous wrapper around [CaptureMTLCommandBuffer.__waitUntilScheduledAsync].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLCommandBuffer) __waitUntilScheduledAsyncSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.__waitUntilScheduledAsync(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // AddCompletedHandlerSync is a synchronous wrapper around [CaptureMTLCommandBuffer.AddCompletedHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLCommandBuffer) AddCompletedHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.AddCompletedHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // AddScheduledHandlerSync is a synchronous wrapper around [CaptureMTLCommandBuffer.AddScheduledHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTLCommandBuffer) AddScheduledHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.AddScheduledHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

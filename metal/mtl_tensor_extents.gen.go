@@ -109,8 +109,12 @@ func NewMTLTensorExtents() MTLTensorExtents {
 	return rv
 }
 
-// Deprecated: use NewMTLTensorExtents instead.
-var NewTensorExtents = NewMTLTensorExtents
+// Deprecated: Use [NewMTLTensorExtents] instead.
+//
+//go:fix inline
+func NewTensorExtents() MTLTensorExtents {
+	return NewMTLTensorExtents()
+}
 
 // Creates an extents object with the rank and values you provide.
 //
@@ -139,8 +143,12 @@ func NewMTLTensorExtentsWithRankValues(rank uint, values *int) MTLTensorExtents 
 	return MTLTensorExtentsFromID(rv)
 }
 
-// Deprecated: use NewMTLTensorExtentsWithRankValues instead.
-var NewTensorExtentsWithRankValues = NewMTLTensorExtentsWithRankValues
+// Deprecated: Use [NewMTLTensorExtentsWithRankValues] instead.
+//
+//go:fix inline
+func NewTensorExtentsWithRankValues(rank uint, values *int) MTLTensorExtents {
+	return NewMTLTensorExtentsWithRankValues(rank, values)
+}
 
 // Returns the value at the specified dimension index.
 //

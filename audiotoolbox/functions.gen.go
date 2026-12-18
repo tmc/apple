@@ -227,7 +227,7 @@ func TryAUEventListenerCreateWithDispatchQueue(outListener *AUEventListenerRef, 
 		inBlock(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _aUEventListenerCreateWithDispatchQueue(outListener, inNotificationInterval, inValueChangeGranularity, uintptr(inDispatchQueue.Handle()), _block0), nil
 }
 
@@ -1487,7 +1487,7 @@ func TryAUListenerCreateWithDispatchQueue(outListener *AUParameterListenerRef, i
 		inBlock(blockArg0, blockArg1, blockArg2)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _aUListenerCreateWithDispatchQueue(outListener, inNotificationInterval, uintptr(inDispatchQueue.Handle()), _block0), nil
 }
 
@@ -5696,7 +5696,7 @@ func TryAudioQueueNewInputWithDispatchQueue(outAQ *AudioQueueRef, inFormat *core
 		inCallbackBlock(blockArg0, blockArg1, (*coreaudiotypes.AudioTimeStamp)(blockArg2), blockArg3, (*coreaudiotypes.AudioStreamPacketDescription)(blockArg4))
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _audioQueueNewInputWithDispatchQueue(outAQ, inFormat, inFlags, uintptr(inCallbackDispatchQueue.Handle()), _block0), nil
 }
 
@@ -5757,7 +5757,7 @@ func TryAudioQueueNewOutputWithDispatchQueue(outAQ *AudioQueueRef, inFormat *cor
 		inCallbackBlock(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _audioQueueNewOutputWithDispatchQueue(outAQ, inFormat, inFlags, uintptr(inCallbackDispatchQueue.Handle()), _block0), nil
 }
 

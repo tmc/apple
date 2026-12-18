@@ -54,7 +54,6 @@ func (_NSFileProviderManagerClass NSFileProviderManagerClass) WritePlaceholderAt
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSFileProviderManagerClass.class), objc.Sel("writePlaceholderAtURL:withMetadata:error:"), placeholderURL, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

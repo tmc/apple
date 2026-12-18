@@ -197,7 +197,6 @@ func NewSNClassifySoundRequestWithClassifierIdentifierError(classifierIdentifier
 	instance := getSNClassifySoundRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithClassifierIdentifier:error:"), objc.String(string(classifierIdentifier)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SNClassifySoundRequest{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -232,7 +231,6 @@ func NewSNClassifySoundRequestWithMLModelError(mlModel *coreml.MLModel) (SNClass
 	instance := getSNClassifySoundRequestClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMLModel:error:"), mlModel.ID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SNClassifySoundRequest{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -266,7 +264,6 @@ func (c SNClassifySoundRequest) InitWithMLModelError(mlModel *coreml.MLModel) (S
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("initWithMLModel:error:"), mlModel.ID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SNClassifySoundRequest{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SNClassifySoundRequestFromID(rv), nil
@@ -285,7 +282,6 @@ func (c SNClassifySoundRequest) InitWithClassifierIdentifierError(classifierIden
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("initWithClassifierIdentifier:error:"), objc.String(string(classifierIdentifier)), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return SNClassifySoundRequest{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return SNClassifySoundRequestFromID(rv), nil

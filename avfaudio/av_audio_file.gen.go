@@ -222,7 +222,6 @@ func NewAVAudioFileForReadingCommonFormatInterleavedError(fileURL foundation.NSU
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReading:commonFormat:interleaved:error:"), fileURL, format, interleaved, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -253,7 +252,6 @@ func NewAVAudioFileForReadingError(fileURL foundation.NSURL) (AVAudioFile, error
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForReading:error:"), fileURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -298,7 +296,6 @@ func NewAVAudioFileForWritingSettingsCommonFormatInterleavedError(fileURL founda
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForWriting:settings:commonFormat:interleaved:error:"), fileURL, settings, format, interleaved, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -340,7 +337,6 @@ func NewAVAudioFileForWritingSettingsError(fileURL foundation.NSURL, settings fo
 	instance := getAVAudioFileClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initForWriting:settings:error:"), fileURL, settings, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -370,7 +366,6 @@ func (a AVAudioFile) InitForReadingError(fileURL foundation.NSURL) (AVAudioFile,
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initForReading:error:"), fileURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioFileFromID(rv), nil
@@ -403,7 +398,6 @@ func (a AVAudioFile) InitForReadingCommonFormatInterleavedError(fileURL foundati
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initForReading:commonFormat:interleaved:error:"), fileURL, format, interleaved, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioFileFromID(rv), nil
@@ -435,7 +429,6 @@ func (a AVAudioFile) InitForWritingSettingsError(fileURL foundation.NSURL, setti
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initForWriting:settings:error:"), fileURL, settings, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioFileFromID(rv), nil
@@ -470,7 +463,6 @@ func (a AVAudioFile) InitForWritingSettingsCommonFormatInterleavedError(fileURL 
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("initForWriting:settings:commonFormat:interleaved:error:"), fileURL, settings, format, interleaved, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVAudioFileFromID(rv), nil
@@ -494,7 +486,6 @@ func (a AVAudioFile) ReadIntoBufferError(buffer IAVAudioPCMBuffer) (bool, error)
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("readIntoBuffer:error:"), buffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -521,7 +512,6 @@ func (a AVAudioFile) ReadIntoBufferFrameCountError(buffer IAVAudioPCMBuffer, fra
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("readIntoBuffer:frameCount:error:"), buffer, frames, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -546,7 +536,6 @@ func (a AVAudioFile) WriteFromBufferError(buffer IAVAudioPCMBuffer) (bool, error
 	var errorPtr objc.ID
 	rv := objc.Send[bool](a.ID, objc.Sel("writeFromBuffer:error:"), buffer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

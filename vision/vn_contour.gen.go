@@ -168,7 +168,6 @@ func (c VNContour) PolygonApproximationWithEpsilonError(epsilon float32) (IVNCon
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("polygonApproximationWithEpsilon:error:"), epsilon, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNContour{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNContourFromID(rv), nil
@@ -188,7 +187,6 @@ func (c VNContour) ChildContourAtIndexError(childContourIndex uint) (IVNContour,
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("childContourAtIndex:error:"), childContourIndex, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNContour{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNContourFromID(rv), nil

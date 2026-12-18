@@ -358,11 +358,21 @@ func NewNSAttributedStringCompletionHandlerBlock(handler NSAttributedStringCompl
 	if handler == nil {
 		return 0, func() {}
 	}
-	block := objc.NewBlock(func(b objc.Block, primitive foundation.NSAttributedString, extra0ID objc.ID, extra1 foundation.NSError) {
+	block := objc.NewBlock(func(b objc.Block, primitiveID objc.ID, extra0ID objc.ID, extra1ID objc.ID) {
+		var primitive foundation.NSAttributedString
+		if primitiveID != 0 {
+			objc.Send[objc.ID](primitiveID, objc.Sel("retain"))
+			primitive = foundation.NSAttributedStringFromID(primitiveID)
+		}
 		var extra0 foundation.INSDictionary
 		if extra0ID != 0 {
 			objc.Send[objc.ID](extra0ID, objc.Sel("retain"))
 			extra0 = foundation.NSDictionaryFromID(extra0ID)
+		}
+		var extra1 foundation.NSError
+		if extra1ID != 0 {
+			objc.Send[objc.ID](extra1ID, objc.Sel("retain"))
+			extra1 = foundation.NSErrorFromID(extra1ID)
 		}
 		handler(primitive, extra0, extra1)
 	})

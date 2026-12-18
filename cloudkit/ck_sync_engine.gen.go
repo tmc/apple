@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -453,74 +454,90 @@ func (c CKSyncEngine) State() ICKSyncEngineState {
 // FetchChanges is a synchronous wrapper around [CKSyncEngine.FetchChangesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CKSyncEngine) FetchChanges(ctx context.Context) error {
-	done := make(chan error, 1)
-	c.FetchChangesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.FetchChangesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // FetchChangesWithOptions is a synchronous wrapper around [CKSyncEngine.FetchChangesWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CKSyncEngine) FetchChangesWithOptions(ctx context.Context, options ICKSyncEngineFetchChangesOptions) error {
-	done := make(chan error, 1)
-	c.FetchChangesWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.FetchChangesWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SendChanges is a synchronous wrapper around [CKSyncEngine.SendChangesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CKSyncEngine) SendChanges(ctx context.Context) error {
-	done := make(chan error, 1)
-	c.SendChangesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.SendChangesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SendChangesWithOptions is a synchronous wrapper around [CKSyncEngine.SendChangesWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CKSyncEngine) SendChangesWithOptions(ctx context.Context, options ICKSyncEngineSendChangesOptions) error {
-	done := make(chan error, 1)
-	c.SendChangesWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.SendChangesWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // CancelOperations is a synchronous wrapper around [CKSyncEngine.CancelOperationsWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CKSyncEngine) CancelOperations(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.CancelOperationsWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

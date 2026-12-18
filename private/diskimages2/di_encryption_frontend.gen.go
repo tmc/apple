@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/security"
 )
 
 // The class instance for the [DIEncryptionFrontend] class.
@@ -160,7 +159,7 @@ type IDIEncryptionFrontend interface {
 	AskPermissionWithRememberPasswordError() (bool, error)
 	CheckAuthEntriesWithHasPassphraseEntryHasPublicKeyEntryError() (bool, bool, error)
 	CheckWithHasIcloudKeychainError() (bool, error)
-	CheckWithItemRefIsSystemKeychainError(ref security.SecKeychainItemRef) (bool, error)
+	CheckWithItemRefIsSystemKeychainError(ref uintptr) (bool, error)
 	ConsoleAskForPassphraseWithUseStdinUsageError(stdin bool, usage int64) (bool, error)
 	DiParams() IDIBaseParams
 	EncodeWithCoder(coder foundation.INSCoder)
@@ -228,7 +227,6 @@ func (d DIEncryptionFrontend) GUIAskForPassphraseWithPassphraseUsageError(usage 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("GUIAskForPassphraseWithPassphraseUsage:error:"), usage, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -241,7 +239,6 @@ func (d DIEncryptionFrontend) AddPassphraseEntryWithXpcHandlerFlagsUsageError(ha
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("addPassphraseEntryWithXpcHandler:flags:usage:error:"), handler, flags, usage, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -255,7 +252,6 @@ func (d DIEncryptionFrontend) AskPermissionWithRememberPasswordError() (bool, er
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("askPermissionWithRememberPassword:error:"), unsafe.Pointer(&password), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -269,7 +265,6 @@ func (d DIEncryptionFrontend) CheckAuthEntriesWithHasPassphraseEntryHasPublicKey
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("checkAuthEntriesWithHasPassphraseEntry:hasPublicKeyEntry:error:"), unsafe.Pointer(&entry), unsafe.Pointer(&entry2), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -282,7 +277,6 @@ func (d DIEncryptionFrontend) CheckWithHasIcloudKeychainError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("checkWithHasIcloudKeychain:error:"), unsafe.Pointer(&keychain), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -290,12 +284,11 @@ func (d DIEncryptionFrontend) CheckWithHasIcloudKeychainError() (bool, error) {
 	}
 	return keychain, nil
 }
-func (d DIEncryptionFrontend) CheckWithItemRefIsSystemKeychainError(ref security.SecKeychainItemRef) (bool, error) {
+func (d DIEncryptionFrontend) CheckWithItemRefIsSystemKeychainError(ref uintptr) (bool, error) {
 	var keychain bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("checkWithItemRef:isSystemKeychain:error:"), ref, unsafe.Pointer(&keychain), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -307,7 +300,6 @@ func (d DIEncryptionFrontend) ConsoleAskForPassphraseWithUseStdinUsageError(stdi
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("consoleAskForPassphraseWithUseStdin:usage:error:"), stdin, usage, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -323,7 +315,6 @@ func (d DIEncryptionFrontend) GenerateAuthTableWithError() (unsafe.Pointer, erro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[unsafe.Pointer](d.ID, objc.Sel("generateAuthTableWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -333,7 +324,6 @@ func (d DIEncryptionFrontend) GetCertificateWithCertificatePathError(path object
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getCertificateWithCertificatePath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -343,7 +333,6 @@ func (d DIEncryptionFrontend) GetCertificateWithPublicKeyError(key objectivec.IO
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("getCertificateWithPublicKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -353,7 +342,6 @@ func (d DIEncryptionFrontend) KeychainUnlockWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("keychainUnlockWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -366,7 +354,6 @@ func (d DIEncryptionFrontend) KeychainUnlockWithIsSystemKeychainError(keychain b
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("keychainUnlockWithIsSystemKeychain:error:"), keychain, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -379,7 +366,6 @@ func (d DIEncryptionFrontend) LookupLegacyKeychainWithXpcHandlerError(handler ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("lookupLegacyKeychainWithXpcHandler:error:"), handler, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -392,7 +378,6 @@ func (d DIEncryptionFrontend) SetPassphraseError(passphrase string) (bool, error
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setPassphrase:error:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -405,7 +390,6 @@ func (d DIEncryptionFrontend) StoreInKeychainWithPassphraseForceSystemKeychainEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("storeInKeychainWithPassphrase:forceSystemKeychain:error:"), passphrase, keychain, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -418,7 +402,6 @@ func (d DIEncryptionFrontend) UnlockUsingPublicKeyWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("unlockUsingPublicKeyWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -431,7 +414,6 @@ func (d DIEncryptionFrontend) UnlockUsingSaksWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("unlockUsingSaksWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -444,7 +426,6 @@ func (d DIEncryptionFrontend) UnlockUsingSymmetricKeyWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("unlockUsingSymmetricKeyWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -457,7 +438,6 @@ func (d DIEncryptionFrontend) UnlockWithPassphraseError(passphrase string) (bool
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("unlockWithPassphrase:error:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -470,7 +450,6 @@ func (d DIEncryptionFrontend) UnlockWithXpcHandlerError(handler objectivec.IObje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("unlockWithXpcHandler:error:"), handler, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -483,7 +462,6 @@ func (d DIEncryptionFrontend) UpdateDiskImageParamsWithFrontendError(frontend ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("updateDiskImageParamsWithFrontend:error:"), frontend, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -496,7 +474,6 @@ func (d DIEncryptionFrontend) ValidateDeserializationWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("validateDeserializationWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -526,7 +503,6 @@ func (_DIEncryptionFrontendClass DIEncryptionFrontendClass) UpdateSystemKeychain
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DIEncryptionFrontendClass.class), objc.Sel("updateSystemKeychainAttrWithDict:isStoring:error:"), dict, storing, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

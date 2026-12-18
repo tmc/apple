@@ -47,6 +47,7 @@ func (gc GTMTLReplayServiceXPCProxyClass) Alloc() GTMTLReplayServiceXPCProxy {
 
 // # Methods
 //
+//   - [GTMTLReplayServiceXPCProxy.BulkDataProxy]
 //   - [GTMTLReplayServiceXPCProxy.Cancel]
 //   - [GTMTLReplayServiceXPCProxy.Decode]
 //   - [GTMTLReplayServiceXPCProxy.DeregisterObserver]
@@ -85,6 +86,7 @@ var _ IGTMTLReplayServiceXPCProxy = GTMTLReplayServiceXPCProxy{}
 //
 // # Methods
 //
+//   - [IGTMTLReplayServiceXPCProxy.BulkDataProxy]
 //   - [IGTMTLReplayServiceXPCProxy.Cancel]
 //   - [IGTMTLReplayServiceXPCProxy.Decode]
 //   - [IGTMTLReplayServiceXPCProxy.DeregisterObserver]
@@ -112,6 +114,7 @@ type IGTMTLReplayServiceXPCProxy interface {
 
 	// Topic: Methods
 
+	BulkDataProxy() objectivec.IObject
 	Cancel(cancel uint64) bool
 	Decode(decode objectivec.IObject) objectivec.IObject
 	DeregisterObserver(observer uint64)
@@ -165,6 +168,10 @@ func NewGTMTLReplayServiceXPCProxyWithConnectionServiceInfo(connection objective
 	return GTMTLReplayServiceXPCProxyFromID(rv)
 }
 
+func (g GTMTLReplayServiceXPCProxy) BulkDataProxy() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](g.ID, objc.Sel("bulkDataProxy"))
+	return objectivec.Object{ID: rv}
+}
 func (g GTMTLReplayServiceXPCProxy) Cancel(cancel uint64) bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("cancel:"), cancel)
 	return rv
@@ -195,7 +202,6 @@ func (g GTMTLReplayServiceXPCProxy) LoadError(load objectivec.IObject) (bool, er
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("load:error:"), load, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

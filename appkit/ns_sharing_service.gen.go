@@ -3,7 +3,6 @@
 package appkit
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/foundation"
@@ -239,8 +238,12 @@ func NewNSSharingService() NSSharingService {
 	return rv
 }
 
-// Deprecated: use NewNSSharingService instead.
-var NewSharingService = NewNSSharingService
+// Deprecated: Use [NewNSSharingService] instead.
+//
+//go:fix inline
+func NewSharingService() NSSharingService {
+	return NewNSSharingService()
+}
 
 // Returns a sharing service instance representing the specified service name.
 //
@@ -257,8 +260,12 @@ func NewNSSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService
 	return NSSharingServiceFromID(rv)
 }
 
-// Deprecated: use NewNSSharingServiceNamed instead.
-var NewSharingServiceNamed = NewNSSharingServiceNamed
+// Deprecated: Use [NewNSSharingServiceNamed] instead.
+//
+//go:fix inline
+func NewSharingServiceNamed(serviceName NSSharingServiceName) NSSharingService {
+	return NewNSSharingServiceNamed(serviceName)
+}
 
 // Creates a custom sharing service object.
 //
@@ -281,11 +288,12 @@ var NewSharingServiceNamed = NewNSSharingServiceNamed
 // delegate method.
 //
 // When implementing this method, consider subclassing [NSSharingService] so
-// the [NSSharingService.CanPerformWithItems] and
-// [NSSharingServiceClass.SharingServicesForItems] can provide accurate
-// results.
+// the [NSSharingService.CanPerformWithItems] and [sharingServices(forItems:)]
+// can provide accurate results.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSSharingService/init(title:image:alternateImage:handler:)
+//
+// [sharingServices(forItems:)]: https://developer.apple.com/documentation/AppKit/NSSharingService/sharingServices(forItems:)
 func (s NSSharingService) InitWithTitleImageAlternateImageHandler(title string, image INSImage, alternateImage INSImage, block VoidHandler) NSSharingService {
 	_block3, _cleanup3 := NewVoidBlock(block)
 	defer _cleanup3()
@@ -445,19 +453,4 @@ func (s NSSharingService) MessageBody() string {
 func (s NSSharingService) PermanentLink() foundation.NSURL {
 	rv := objc.Send[objc.ID](s.ID, objc.Sel("permanentLink"))
 	return foundation.NSURLFromID(objc.ID(rv))
-}
-
-// InitWithTitleImageAlternateImageHandlerSync is a synchronous wrapper around [NSSharingService.InitWithTitleImageAlternateImageHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (s NSSharingService) InitWithTitleImageAlternateImageHandlerSync(ctx context.Context, title string, image INSImage, alternateImage INSImage) error {
-	done := make(chan struct{}, 1)
-	s.InitWithTitleImageAlternateImageHandler(title, image, alternateImage, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

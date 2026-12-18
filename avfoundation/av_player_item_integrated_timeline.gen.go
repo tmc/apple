@@ -9,6 +9,7 @@ import (
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -149,8 +150,12 @@ func NewAVPlayerItemIntegratedTimeline() AVPlayerItemIntegratedTimeline {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemIntegratedTimeline instead.
-var NewPlayerItemIntegratedTimeline = NewAVPlayerItemIntegratedTimeline
+// Deprecated: Use [NewAVPlayerItemIntegratedTimeline] instead.
+//
+//go:fix inline
+func NewPlayerItemIntegratedTimeline() AVPlayerItemIntegratedTimeline {
+	return NewAVPlayerItemIntegratedTimeline()
+}
 
 // Seeks to a particular time in the integrated time domain.
 //
@@ -244,44 +249,53 @@ func (p AVPlayerItemIntegratedTimeline) CurrentDate() foundation.NSDate {
 // SeekToTimeToleranceBeforeToleranceAfter is a synchronous wrapper around [AVPlayerItemIntegratedTimeline.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayerItemIntegratedTimeline) SeekToTimeToleranceBeforeToleranceAfter(ctx context.Context, time coremedia.CMTime, toleranceBefore coremedia.CMTime, toleranceAfter coremedia.CMTime) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToTimeToleranceBeforeToleranceAfterCompletionHandler(time, toleranceBefore, toleranceAfter, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // SeekToDate is a synchronous wrapper around [AVPlayerItemIntegratedTimeline.SeekToDateCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayerItemIntegratedTimeline) SeekToDate(ctx context.Context, date foundation.NSDate) (bool, error) {
-	done := make(chan bool, 1)
-	p.SeekToDateCompletionHandler(date, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.SeekToDateCompletionHandler(date, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }
 
 // AddBoundaryTimeObserverForSegmentOffsetsIntoSegmentQueueUsingBlockSync is a synchronous wrapper around [AVPlayerItemIntegratedTimeline.AddBoundaryTimeObserverForSegmentOffsetsIntoSegmentQueueUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p AVPlayerItemIntegratedTimeline) AddBoundaryTimeObserverForSegmentOffsetsIntoSegmentQueueUsingBlockSync(ctx context.Context, segment IAVPlayerItemSegment, offsetsIntoSegment foundation.INSArray, queue dispatch.Queue) (bool, error) {
-	done := make(chan bool, 1)
-	p.AddBoundaryTimeObserverForSegmentOffsetsIntoSegmentQueueUsingBlock(segment, offsetsIntoSegment, queue, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	p.AddBoundaryTimeObserverForSegmentOffsetsIntoSegmentQueueUsingBlock(segment, offsetsIntoSegment, queue, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

@@ -84,5 +84,9 @@ func NewNSNibOutletConnector() NSNibOutletConnector {
 	return rv
 }
 
-// Deprecated: use NewNSNibOutletConnector instead.
-var NewNibOutletConnector = NewNSNibOutletConnector
+// Deprecated: Use [NewNSNibOutletConnector] instead.
+//
+//go:fix inline
+func NewNibOutletConnector() NSNibOutletConnector {
+	return NewNSNibOutletConnector()
+}

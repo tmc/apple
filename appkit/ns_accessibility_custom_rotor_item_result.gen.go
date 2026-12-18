@@ -134,8 +134,12 @@ func NewNSAccessibilityCustomRotorItemResult() NSAccessibilityCustomRotorItemRes
 	return rv
 }
 
-// Deprecated: use NewNSAccessibilityCustomRotorItemResult instead.
-var NewAccessibilityCustomRotorItemResult = NewNSAccessibilityCustomRotorItemResult
+// Deprecated: Use [NewNSAccessibilityCustomRotorItemResult] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorItemResult() NSAccessibilityCustomRotorItemResult {
+	return NewNSAccessibilityCustomRotorItemResult()
+}
 
 // Creates an item result with the specified item load token and custom label.
 //
@@ -146,8 +150,12 @@ func NewNSAccessibilityCustomRotorItemResultWithItemLoadingTokenCustomLabel(item
 	return NSAccessibilityCustomRotorItemResultFromID(rv)
 }
 
-// Deprecated: use NewNSAccessibilityCustomRotorItemResultWithItemLoadingTokenCustomLabel instead.
-var NewAccessibilityCustomRotorItemResultWithItemLoadingTokenCustomLabel = NewNSAccessibilityCustomRotorItemResultWithItemLoadingTokenCustomLabel
+// Deprecated: Use [NewNSAccessibilityCustomRotorItemResultWithItemLoadingTokenCustomLabel] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorItemResultWithItemLoadingTokenCustomLabel(itemLoadingToken NSAccessibilityLoadingToken, customLabel string) NSAccessibilityCustomRotorItemResult {
+	return NewNSAccessibilityCustomRotorItemResultWithItemLoadingTokenCustomLabel(itemLoadingToken, customLabel)
+}
 
 // Creates an item result with the specified target element.
 //
@@ -158,8 +166,12 @@ func NewNSAccessibilityCustomRotorItemResultWithTargetElement(targetElement INSA
 	return NSAccessibilityCustomRotorItemResultFromID(rv)
 }
 
-// Deprecated: use NewNSAccessibilityCustomRotorItemResultWithTargetElement instead.
-var NewAccessibilityCustomRotorItemResultWithTargetElement = NewNSAccessibilityCustomRotorItemResultWithTargetElement
+// Deprecated: Use [NewNSAccessibilityCustomRotorItemResultWithTargetElement] instead.
+//
+//go:fix inline
+func NewAccessibilityCustomRotorItemResultWithTargetElement(targetElement INSAccessibilityElement) NSAccessibilityCustomRotorItemResult {
+	return NewNSAccessibilityCustomRotorItemResultWithTargetElement(targetElement)
+}
 
 // Creates an item result with the specified target element.
 //

@@ -88,8 +88,12 @@ func NewAVFragmentedMovie() AVFragmentedMovie {
 	return rv
 }
 
-// Deprecated: use NewAVFragmentedMovie instead.
-var NewFragmentedMovie = NewAVFragmentedMovie
+// Deprecated: Use [NewAVFragmentedMovie] instead.
+//
+//go:fix inline
+func NewFragmentedMovie() AVFragmentedMovie {
+	return NewAVFragmentedMovie()
+}
 
 // Creates an asset that models the media at the specified URL.
 //
@@ -101,8 +105,12 @@ func NewAVFragmentedMovieAssetWithURL(URL foundation.NSURL) AVFragmentedMovie {
 	return AVFragmentedMovieFromID(rv)
 }
 
-// Deprecated: use NewAVFragmentedMovieAssetWithURL instead.
-var NewFragmentedMovieAssetWithURL = NewAVFragmentedMovieAssetWithURL
+// Deprecated: Use [NewAVFragmentedMovieAssetWithURL] instead.
+//
+//go:fix inline
+func NewFragmentedMovieAssetWithURL(URL foundation.NSURL) AVFragmentedMovie {
+	return NewAVFragmentedMovieAssetWithURL(URL)
+}
 
 // Creates a movie object from a movie file’s data.
 //
@@ -122,8 +130,12 @@ func NewAVFragmentedMovieWithDataOptions(data foundation.NSData, options foundat
 	return AVFragmentedMovieFromID(rv)
 }
 
-// Deprecated: use NewAVFragmentedMovieWithDataOptions instead.
-var NewFragmentedMovieWithDataOptions = NewAVFragmentedMovieWithDataOptions
+// Deprecated: Use [NewAVFragmentedMovieWithDataOptions] instead.
+//
+//go:fix inline
+func NewFragmentedMovieWithDataOptions(data foundation.NSData, options foundation.INSDictionary) AVFragmentedMovie {
+	return NewAVFragmentedMovieWithDataOptions(data, options)
+}
 
 // Creates a movie object from a movie header stored in a QuickTime movie file
 // of ISO base media file.
@@ -144,8 +156,12 @@ func NewAVFragmentedMovieWithURLOptions(URL foundation.NSURL, options foundation
 	return AVFragmentedMovieFromID(rv)
 }
 
-// Deprecated: use NewAVFragmentedMovieWithURLOptions instead.
-var NewFragmentedMovieWithURLOptions = NewAVFragmentedMovieWithURLOptions
+// Deprecated: Use [NewAVFragmentedMovieWithURLOptions] instead.
+//
+//go:fix inline
+func NewFragmentedMovieWithURLOptions(URL foundation.NSURL, options foundation.INSDictionary) AVFragmentedMovie {
+	return NewAVFragmentedMovieWithURLOptions(URL, options)
+}
 
 // A Boolean value that indicates whether an asset that supports fragment
 // minding is currently associated with a fragment minder.

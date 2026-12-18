@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -178,7 +179,8 @@ func NewDNSSettingsManager() NEDNSSettingsManager {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (d NEDNSSettingsManager) LoadFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("loadFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -199,7 +201,8 @@ func (d NEDNSSettingsManager) LoadFromPreferencesWithCompletionHandler(completio
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (d NEDNSSettingsManager) SaveToPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("saveToPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -222,7 +225,8 @@ func (d NEDNSSettingsManager) SaveToPreferencesWithCompletionHandler(completionH
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (d NEDNSSettingsManager) RemoveFromPreferencesWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("removeFromPreferencesWithCompletionHandler:"), _block0)
 }
 
@@ -314,44 +318,59 @@ func (d NEDNSSettingsManager) SetOnDemandRules(value []NEOnDemandRule) {
 // LoadFromPreferences is a synchronous wrapper around [NEDNSSettingsManager.LoadFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NEDNSSettingsManager) LoadFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.LoadFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.LoadFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SaveToPreferences is a synchronous wrapper around [NEDNSSettingsManager.SaveToPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NEDNSSettingsManager) SaveToPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.SaveToPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.SaveToPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RemoveFromPreferences is a synchronous wrapper around [NEDNSSettingsManager.RemoveFromPreferencesWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d NEDNSSettingsManager) RemoveFromPreferences(ctx context.Context) error {
-	done := make(chan error, 1)
-	d.RemoveFromPreferencesWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	d.RemoveFromPreferencesWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

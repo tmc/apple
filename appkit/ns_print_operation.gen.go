@@ -288,8 +288,12 @@ func NewNSPrintOperation() NSPrintOperation {
 	return rv
 }
 
-// Deprecated: use NewNSPrintOperation instead.
-var NewPrintOperation = NewNSPrintOperation
+// Deprecated: Use [NewNSPrintOperation] instead.
+//
+//go:fix inline
+func NewPrintOperation() NSPrintOperation {
+	return NewNSPrintOperation()
+}
 
 // Creates and returns an print operation object ready to control the printing
 // of the specified view.
@@ -315,8 +319,12 @@ func NewNSPrintOperationWithView(view INSView) NSPrintOperation {
 	return NSPrintOperationFromID(rv)
 }
 
-// Deprecated: use NewNSPrintOperationWithView instead.
-var NewPrintOperationWithView = NewNSPrintOperationWithView
+// Deprecated: Use [NewNSPrintOperationWithView] instead.
+//
+//go:fix inline
+func NewPrintOperationWithView(view INSView) NSPrintOperation {
+	return NewNSPrintOperationWithView(view)
+}
 
 // Creates and returns an print operation object ready to control the printing
 // of the specified view using custom print settings.
@@ -342,8 +350,12 @@ func NewNSPrintOperationWithViewPrintInfo(view INSView, printInfo INSPrintInfo) 
 	return NSPrintOperationFromID(rv)
 }
 
-// Deprecated: use NewNSPrintOperationWithViewPrintInfo instead.
-var NewPrintOperationWithViewPrintInfo = NewNSPrintOperationWithViewPrintInfo
+// Deprecated: Use [NewNSPrintOperationWithViewPrintInfo] instead.
+//
+//go:fix inline
+func NewPrintOperationWithViewPrintInfo(view INSView, printInfo INSPrintInfo) NSPrintOperation {
+	return NewNSPrintOperationWithViewPrintInfo(view, printInfo)
+}
 
 // Runs the print operation on the current thread.
 //

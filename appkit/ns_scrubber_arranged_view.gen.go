@@ -122,8 +122,12 @@ func NewNSScrubberArrangedView() NSScrubberArrangedView {
 	return rv
 }
 
-// Deprecated: use NewNSScrubberArrangedView instead.
-var NewScrubberArrangedView = NewNSScrubberArrangedView
+// Deprecated: Use [NewNSScrubberArrangedView] instead.
+//
+//go:fix inline
+func NewScrubberArrangedView() NSScrubberArrangedView {
+	return NewNSScrubberArrangedView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -140,8 +144,12 @@ func NewNSScrubberArrangedViewWithCoder(coder foundation.INSCoder) NSScrubberArr
 	return NSScrubberArrangedViewFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberArrangedViewWithCoder instead.
-var NewScrubberArrangedViewWithCoder = NewNSScrubberArrangedViewWithCoder
+// Deprecated: Use [NewNSScrubberArrangedViewWithCoder] instead.
+//
+//go:fix inline
+func NewScrubberArrangedViewWithCoder(coder foundation.INSCoder) NSScrubberArrangedView {
+	return NewNSScrubberArrangedViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -165,8 +173,12 @@ func NewNSScrubberArrangedViewWithFrame(frameRect corefoundation.CGRect) NSScrub
 	return NSScrubberArrangedViewFromID(rv)
 }
 
-// Deprecated: use NewNSScrubberArrangedViewWithFrame instead.
-var NewScrubberArrangedViewWithFrame = NewNSScrubberArrangedViewWithFrame
+// Deprecated: Use [NewNSScrubberArrangedViewWithFrame] instead.
+//
+//go:fix inline
+func NewScrubberArrangedViewWithFrame(frameRect corefoundation.CGRect) NSScrubberArrangedView {
+	return NewNSScrubberArrangedViewWithFrame(frameRect)
+}
 
 // Updates the layout of the arranged view to respect the provided layout
 // attributes.

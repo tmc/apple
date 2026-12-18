@@ -714,7 +714,7 @@ func TryCMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler(a
 	if makeDataReadyHandler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) int32 { return makeDataReadyHandler(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _cMAudioSampleBufferCreateWithPacketDescriptionsAndMakeDataReadyHandler(allocator, dataBuffer, dataReady, formatDescription, numSamples, presentationTimeStamp, packetDescriptions, sampleBufferOut, _block0), nil
 }
@@ -1859,7 +1859,7 @@ func TryCMBufferQueueInstallTriggerHandler(queue CMBufferQueueRef, condition CMB
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) { handler(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _cMBufferQueueInstallTriggerHandler(queue, condition, time, triggerTokenOut, _block0), nil
 }
@@ -1893,7 +1893,7 @@ func TryCMBufferQueueInstallTriggerHandlerWithIntegerThreshold(queue CMBufferQue
 	if handler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) { handler(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _cMBufferQueueInstallTriggerHandlerWithIntegerThreshold(queue, condition, threshold, triggerTokenOut, _block0), nil
 }
@@ -2156,7 +2156,7 @@ func TryCMBufferQueueSetValidationHandler(queue CMBufferQueueRef, handler CMBuff
 		return handler(blockArg0, blockArg1)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _cMBufferQueueSetValidationHandler(queue, _block0), nil
 }
 
@@ -4035,7 +4035,7 @@ func TryCMSampleBufferCreateForImageBufferWithMakeDataReadyHandler(allocator cor
 	if makeDataReadyHandler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) int32 { return makeDataReadyHandler(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _cMSampleBufferCreateForImageBufferWithMakeDataReadyHandler(allocator, imageBuffer, dataReady, formatDescription, sampleTiming, sampleBufferOut, _block0), nil
 }
@@ -4175,7 +4175,7 @@ func TryCMSampleBufferCreateWithMakeDataReadyHandler(allocator corefoundation.CF
 	if makeDataReadyHandler != nil {
 		_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) int32 { return makeDataReadyHandler(blockArg0) })
 		defer _block0Value.Release()
-		_block0 = unsafe.Pointer(_block0Value)
+		_block0 = *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	}
 	return _cMSampleBufferCreateWithMakeDataReadyHandler(allocator, dataBuffer, dataReady, formatDescription, numSamples, numSampleTimingEntries, sampleTimingArray, numSampleSizeEntries, sampleSizeArray, sampleBufferOut, _block0), nil
 }
@@ -5127,7 +5127,7 @@ func TryCMSampleBufferSetInvalidateHandler(sbuf CMSampleBufferRef, invalidateHan
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer) { invalidateHandler(blockArg0) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _cMSampleBufferSetInvalidateHandler(sbuf, _block0), nil
 }
 

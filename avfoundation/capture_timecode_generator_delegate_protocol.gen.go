@@ -110,9 +110,12 @@ type AVCaptureTimecodeGeneratorDelegateConfig struct {
 
 // NewAVCaptureTimecodeGeneratorDelegate creates an Objective-C object implementing the [AVCaptureTimecodeGeneratorDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [AVCaptureTimecodeGeneratorDelegateObject] satisfies the [AVCaptureTimecodeGeneratorDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -121,72 +124,68 @@ type AVCaptureTimecodeGeneratorDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/avfoundation/avcapturetimecodegeneratordelegate
 func NewAVCaptureTimecodeGeneratorDelegate(config AVCaptureTimecodeGeneratorDelegateConfig) AVCaptureTimecodeGeneratorDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoAVCaptureTimecodeGeneratorDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.TimecodeGeneratorDidReceiveUpdateFromSource != nil {
-		fn := config.TimecodeGeneratorDidReceiveUpdateFromSource
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("timecodeGenerator:didReceiveUpdate:fromSource:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, generatorID objc.ID, timecode AVCaptureTimecode, sourceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureTimecodeGeneratorDelegate", "timecodeGenerator:didReceiveUpdate:fromSource:")
-					}
-				}()
-				generator := AVCaptureTimecodeGeneratorFromID(generatorID)
-				source := AVCaptureTimecodeSourceFromID(sourceID)
-				fn(generator, timecode, source)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.TimecodeGeneratorTransitionedToSynchronizationStatusForSource != nil {
-		fn := config.TimecodeGeneratorTransitionedToSynchronizationStatusForSource
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("timecodeGenerator:transitionedToSynchronizationStatus:forSource:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, generatorID objc.ID, synchronizationStatus AVCaptureTimecodeGeneratorSynchronizationStatus, sourceID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("AVCaptureTimecodeGeneratorDelegate", "timecodeGenerator:transitionedToSynchronizationStatus:forSource:")
-					}
-				}()
-				generator := AVCaptureTimecodeGeneratorFromID(generatorID)
-				source := AVCaptureTimecodeSourceFromID(sourceID)
-				fn(generator, synchronizationStatus, source)
-				_delegateDone = true
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("AVCaptureTimecodeGeneratorDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassAVCaptureTimecodeGeneratorDelegate.New(&config, []bool{
+		config.TimecodeGeneratorDidReceiveUpdateFromSource != nil,
+		config.TimecodeGeneratorTransitionedToSynchronizationStatusForSource != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewAVCaptureTimecodeGeneratorDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewAVCaptureTimecodeGeneratorDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return AVCaptureTimecodeGeneratorDelegateObjectFromID(instance)
 }
+
+// delegateClassAVCaptureTimecodeGeneratorDelegate holds the Objective-C classes behind
+// [NewAVCaptureTimecodeGeneratorDelegate]. Its methods are shared by every object and find the
+// object's [AVCaptureTimecodeGeneratorDelegateConfig] with [objc.DelegateConfig].
+var delegateClassAVCaptureTimecodeGeneratorDelegate = objc.NewDelegateClass("AVCaptureTimecodeGeneratorDelegate",
+	objc.DelegateMethod{
+		Selector: "timecodeGenerator:didReceiveUpdate:fromSource:",
+		Fn: func(self objc.ID, _cmd objc.SEL, generatorID objc.ID, timecode AVCaptureTimecode, sourceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureTimecodeGeneratorDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TimecodeGeneratorDidReceiveUpdateFromSource == nil {
+				return
+			}
+			fn := _delegateConfig.TimecodeGeneratorDidReceiveUpdateFromSource
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureTimecodeGeneratorDelegate", "timecodeGenerator:didReceiveUpdate:fromSource:")
+				}
+			}()
+			generator := AVCaptureTimecodeGeneratorFromID(generatorID)
+			source := AVCaptureTimecodeSourceFromID(sourceID)
+			fn(generator, timecode, source)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "timecodeGenerator:transitionedToSynchronizationStatus:forSource:",
+		Fn: func(self objc.ID, _cmd objc.SEL, generatorID objc.ID, synchronizationStatus AVCaptureTimecodeGeneratorSynchronizationStatus, sourceID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*AVCaptureTimecodeGeneratorDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.TimecodeGeneratorTransitionedToSynchronizationStatusForSource == nil {
+				return
+			}
+			fn := _delegateConfig.TimecodeGeneratorTransitionedToSynchronizationStatusForSource
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("AVCaptureTimecodeGeneratorDelegate", "timecodeGenerator:transitionedToSynchronizationStatus:forSource:")
+				}
+			}()
+			generator := AVCaptureTimecodeGeneratorFromID(generatorID)
+			source := AVCaptureTimecodeSourceFromID(sourceID)
+			fn(generator, synchronizationStatus, source)
+			_delegateDone = true
+		},
+	},
+)

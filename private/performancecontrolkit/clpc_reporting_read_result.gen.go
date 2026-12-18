@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -99,14 +100,14 @@ func NewCLPCReportingReadResult() CLPCReportingReadResult {
 }
 
 func (c CLPCReportingReadResult) Enumerate(enumerate VoidHandler) {
-	_block0, _ := NewVoidBlock(enumerate)
+	_block0, _cleanup0 := NewVoidBlock(enumerate)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("enumerate:"), _block0)
 }
 func (c CLPCReportingReadResult) HasRowsForSchemaIDError(id uint64) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("hasRowsForSchemaID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -116,7 +117,6 @@ func (c CLPCReportingReadResult) RowsForSchemaIDError(id uint64) (objectivec.IOb
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("rowsForSchemaID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -126,14 +126,10 @@ func (c CLPCReportingReadResult) RowsForSchemaIDError(id uint64) (objectivec.IOb
 // EnumerateSync is a synchronous wrapper around [CLPCReportingReadResult.Enumerate].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CLPCReportingReadResult) EnumerateSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	c.Enumerate(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

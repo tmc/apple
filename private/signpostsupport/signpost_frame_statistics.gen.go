@@ -47,9 +47,11 @@ func (sc SignpostFrameStatisticsClass) Alloc() SignpostFrameStatistics {
 //
 //   - [SignpostFrameStatistics.DictionaryRepresentation]
 //   - [SignpostFrameStatistics.GpuTime]
+//   - [SignpostFrameStatistics.InstructionsRetired]
 //   - [SignpostFrameStatistics.JsonDescription]
 //   - [SignpostFrameStatistics.OffscreenPassCount]
 //   - [SignpostFrameStatistics.RenderAndGPUTime]
+//   - [SignpostFrameStatistics.RenderCostEstimate]
 //   - [SignpostFrameStatistics.RenderTime]
 //   - [SignpostFrameStatistics.UpdateTime]
 //   - [SignpostFrameStatistics.DebugDescription]
@@ -74,9 +76,11 @@ var _ ISignpostFrameStatistics = SignpostFrameStatistics{}
 //
 //   - [ISignpostFrameStatistics.DictionaryRepresentation]
 //   - [ISignpostFrameStatistics.GpuTime]
+//   - [ISignpostFrameStatistics.InstructionsRetired]
 //   - [ISignpostFrameStatistics.JsonDescription]
 //   - [ISignpostFrameStatistics.OffscreenPassCount]
 //   - [ISignpostFrameStatistics.RenderAndGPUTime]
+//   - [ISignpostFrameStatistics.RenderCostEstimate]
 //   - [ISignpostFrameStatistics.RenderTime]
 //   - [ISignpostFrameStatistics.UpdateTime]
 //   - [ISignpostFrameStatistics.DebugDescription]
@@ -90,9 +94,11 @@ type ISignpostFrameStatistics interface {
 
 	DictionaryRepresentation() objectivec.IObject
 	GpuTime() ISignpostSupportValueStats
+	InstructionsRetired() ISignpostSupportValueStats
 	JsonDescription(description uint64) objectivec.IObject
 	OffscreenPassCount() ISignpostSupportValueStats
 	RenderAndGPUTime() ISignpostSupportValueStats
+	RenderCostEstimate() ISignpostSupportValueStats
 	RenderTime() ISignpostSupportValueStats
 	UpdateTime() ISignpostSupportValueStats
 	DebugDescription() string
@@ -145,12 +151,20 @@ func (s SignpostFrameStatistics) Hash() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("hash"))
 	return rv
 }
+func (s SignpostFrameStatistics) InstructionsRetired() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("instructionsRetired"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
 func (s SignpostFrameStatistics) OffscreenPassCount() ISignpostSupportValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("offscreenPassCount"))
 	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
 func (s SignpostFrameStatistics) RenderAndGPUTime() ISignpostSupportValueStats {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderAndGPUTime"))
+	return SignpostSupportValueStatsFromID(objc.ID(rv))
+}
+func (s SignpostFrameStatistics) RenderCostEstimate() ISignpostSupportValueStats {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("renderCostEstimate"))
 	return SignpostSupportValueStatsFromID(objc.ID(rv))
 }
 func (s SignpostFrameStatistics) RenderTime() ISignpostSupportValueStats {

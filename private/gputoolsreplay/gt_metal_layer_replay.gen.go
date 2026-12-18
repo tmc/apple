@@ -10,7 +10,6 @@ import (
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/quartzcore"
 )
 
 // The class instance for the [GTMetalLayerReplay] class.
@@ -128,8 +127,8 @@ type IGTMetalLayerReplay interface {
 	NextDrawable(drawable *GTNextDrawableConfig) objectivec.IObject
 	PixelFormat() uint64
 	SetPixelFormat(value uint64)
-	Transform() quartzcore.CATransform3D
-	SetTransform(value quartzcore.CATransform3D)
+	Transform() CATransform3D
+	SetTransform(value CATransform3D)
 	WantsExtendedDynamicRangeContent() bool
 	SetWantsExtendedDynamicRangeContent(value bool)
 }
@@ -214,11 +213,11 @@ func (g GTMetalLayerReplay) PixelFormat() uint64 {
 func (g GTMetalLayerReplay) SetPixelFormat(value uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPixelFormat:"), value)
 }
-func (g GTMetalLayerReplay) Transform() quartzcore.CATransform3D {
-	rv := objc.SendIfResponds[quartzcore.CATransform3D](g.ID, objc.Sel("transform"))
-	return quartzcore.CATransform3D(rv)
+func (g GTMetalLayerReplay) Transform() CATransform3D {
+	rv := objc.SendIfResponds[CATransform3D](g.ID, objc.Sel("transform"))
+	return CATransform3D(rv)
 }
-func (g GTMetalLayerReplay) SetTransform(value quartzcore.CATransform3D) {
+func (g GTMetalLayerReplay) SetTransform(value CATransform3D) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setTransform:"), value)
 }
 func (g GTMetalLayerReplay) WantsExtendedDynamicRangeContent() bool {

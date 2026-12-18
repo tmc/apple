@@ -28,11 +28,11 @@ type GTMTLReplayDataSourceRef uintptr
 
 type GTMTLReplayDeviceInfoRef uintptr
 
-type GTMTLSMContextRef uintptr
-
-type GTMTLSMObjectRef uintptr
-
 type GTMTLVertexAmplificationViewMappingRef uintptr
+
+type GTSMMTLContextRef uintptr
+
+type GTSMMTLObjectRef uintptr
 
 type GTTraceContextRef uintptr
 

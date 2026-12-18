@@ -127,8 +127,12 @@ func NewAVCoordinatedPlaybackSuspension() AVCoordinatedPlaybackSuspension {
 	return rv
 }
 
-// Deprecated: use NewAVCoordinatedPlaybackSuspension instead.
-var NewCoordinatedPlaybackSuspension = NewAVCoordinatedPlaybackSuspension
+// Deprecated: Use [NewAVCoordinatedPlaybackSuspension] instead.
+//
+//go:fix inline
+func NewCoordinatedPlaybackSuspension() AVCoordinatedPlaybackSuspension {
+	return NewAVCoordinatedPlaybackSuspension()
+}
 
 // Ends a suspension.
 //

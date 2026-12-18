@@ -106,8 +106,12 @@ func NewAVZoomRange() AVZoomRange {
 	return rv
 }
 
-// Deprecated: use NewAVZoomRange instead.
-var NewZoomRange = NewAVZoomRange
+// Deprecated: Use [NewAVZoomRange] instead.
+//
+//go:fix inline
+func NewZoomRange() AVZoomRange {
+	return NewAVZoomRange()
+}
 
 // Returns a Boolean value that indicates whether the specified zoom factor
 // exists in the range.

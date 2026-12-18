@@ -192,9 +192,9 @@ type IAVAudioNode interface {
 	// An audio unit object that wraps or underlies the implementation’s audio unit.
 	AUAudioUnit() audiotoolbox.AUAudioUnit
 	// The processing latency of the node, in seconds.
-	Latency() foundation.NSTimeInterval
+	Latency() foundation.TimeInterval
 	// The maximum render pipeline latency downstream of the node, in seconds.
-	OutputPresentationLatency() foundation.NSTimeInterval
+	OutputPresentationLatency() foundation.TimeInterval
 
 	// Topic: Resetting the Audio Node
 
@@ -398,9 +398,9 @@ func (a AVAudioNode) AUAudioUnit() audiotoolbox.AUAudioUnit {
 // indicates either no latency or an unknown latency.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioNode/latency
-func (a AVAudioNode) Latency() foundation.NSTimeInterval {
+func (a AVAudioNode) Latency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("latency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // The maximum render pipeline latency downstream of the node, in seconds.
@@ -411,7 +411,7 @@ func (a AVAudioNode) Latency() foundation.NSTimeInterval {
 // the output of a node.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVAudioNode/outputPresentationLatency
-func (a AVAudioNode) OutputPresentationLatency() foundation.NSTimeInterval {
+func (a AVAudioNode) OutputPresentationLatency() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](a.ID, objc.Sel("outputPresentationLatency"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }

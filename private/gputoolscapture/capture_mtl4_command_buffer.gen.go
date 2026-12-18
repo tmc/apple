@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -51,6 +52,7 @@ func (cc CaptureMTL4CommandBufferClass) Alloc() CaptureMTL4CommandBuffer {
 //   - [CaptureMTL4CommandBuffer._beginCommandBufferWithAllocatorPostamble]
 //   - [CaptureMTL4CommandBuffer._beginCommandBufferWithAllocatorPreamble]
 //   - [CaptureMTL4CommandBuffer.AccelerationStructureCommandEncodingPreamble]
+//   - [CaptureMTL4CommandBuffer.AccelerationStructureDescriptorDownloaderResidencySet]
 //   - [CaptureMTL4CommandBuffer.AccelerationStructureDescriptorProcessEvent]
 //   - [CaptureMTL4CommandBuffer.SetAccelerationStructureDescriptorProcessEvent]
 //   - [CaptureMTL4CommandBuffer.AccelerationStructureDescriptorProcessEventValue]
@@ -71,12 +73,11 @@ func (cc CaptureMTL4CommandBufferClass) Alloc() CaptureMTL4CommandBuffer {
 //   - [CaptureMTL4CommandBuffer.PopCompletionHandlers]
 //   - [CaptureMTL4CommandBuffer.PopDebugGroup]
 //   - [CaptureMTL4CommandBuffer.PushDebugGroup]
+//   - [CaptureMTL4CommandBuffer.ReleaseRetainedCommandEncoders]
 //   - [CaptureMTL4CommandBuffer.RenderCommandEncoderWithDescriptor]
 //   - [CaptureMTL4CommandBuffer.RenderCommandEncoderWithDescriptorOptions]
 //   - [CaptureMTL4CommandBuffer.ResolveCounterHeapWithRangeIntoBufferWaitFenceUpdateFence]
 //   - [CaptureMTL4CommandBuffer.RetainedObjects]
-//   - [CaptureMTL4CommandBuffer.SampledComputeCommandEncoderCapacity]
-//   - [CaptureMTL4CommandBuffer.SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity]
 //   - [CaptureMTL4CommandBuffer.StreamReference]
 //   - [CaptureMTL4CommandBuffer.Touch]
 //   - [CaptureMTL4CommandBuffer.TraceContext]
@@ -107,6 +108,7 @@ var _ ICaptureMTL4CommandBuffer = CaptureMTL4CommandBuffer{}
 //   - [ICaptureMTL4CommandBuffer._beginCommandBufferWithAllocatorPostamble]
 //   - [ICaptureMTL4CommandBuffer._beginCommandBufferWithAllocatorPreamble]
 //   - [ICaptureMTL4CommandBuffer.AccelerationStructureCommandEncodingPreamble]
+//   - [ICaptureMTL4CommandBuffer.AccelerationStructureDescriptorDownloaderResidencySet]
 //   - [ICaptureMTL4CommandBuffer.AccelerationStructureDescriptorProcessEvent]
 //   - [ICaptureMTL4CommandBuffer.SetAccelerationStructureDescriptorProcessEvent]
 //   - [ICaptureMTL4CommandBuffer.AccelerationStructureDescriptorProcessEventValue]
@@ -127,12 +129,11 @@ var _ ICaptureMTL4CommandBuffer = CaptureMTL4CommandBuffer{}
 //   - [ICaptureMTL4CommandBuffer.PopCompletionHandlers]
 //   - [ICaptureMTL4CommandBuffer.PopDebugGroup]
 //   - [ICaptureMTL4CommandBuffer.PushDebugGroup]
+//   - [ICaptureMTL4CommandBuffer.ReleaseRetainedCommandEncoders]
 //   - [ICaptureMTL4CommandBuffer.RenderCommandEncoderWithDescriptor]
 //   - [ICaptureMTL4CommandBuffer.RenderCommandEncoderWithDescriptorOptions]
 //   - [ICaptureMTL4CommandBuffer.ResolveCounterHeapWithRangeIntoBufferWaitFenceUpdateFence]
 //   - [ICaptureMTL4CommandBuffer.RetainedObjects]
-//   - [ICaptureMTL4CommandBuffer.SampledComputeCommandEncoderCapacity]
-//   - [ICaptureMTL4CommandBuffer.SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity]
 //   - [ICaptureMTL4CommandBuffer.StreamReference]
 //   - [ICaptureMTL4CommandBuffer.Touch]
 //   - [ICaptureMTL4CommandBuffer.TraceContext]
@@ -152,6 +153,7 @@ type ICaptureMTL4CommandBuffer interface {
 	_beginCommandBufferWithAllocatorPostamble(postamble *GTTraceEncoder)
 	_beginCommandBufferWithAllocatorPreamble(preamble objectivec.IObject) GTTraceEncoder
 	AccelerationStructureCommandEncodingPreamble() uint64
+	AccelerationStructureDescriptorDownloaderResidencySet() unsafe.Pointer
 	AccelerationStructureDescriptorProcessEvent() unsafe.Pointer
 	SetAccelerationStructureDescriptorProcessEvent(value unsafe.Pointer)
 	AccelerationStructureDescriptorProcessEventValue() uint64
@@ -172,12 +174,11 @@ type ICaptureMTL4CommandBuffer interface {
 	PopCompletionHandlers() objectivec.IObject
 	PopDebugGroup()
 	PushDebugGroup(group objectivec.IObject)
+	ReleaseRetainedCommandEncoders()
 	RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	RenderCommandEncoderWithDescriptorOptions(descriptor objectivec.IObject, options uint64) objectivec.IObject
 	ResolveCounterHeapWithRangeIntoBufferWaitFenceUpdateFence(heap objectivec.IObject, range_ foundation.NSRange, buffer metal.MTL4BufferRange, fence objectivec.IObject, fence2 objectivec.IObject)
 	RetainedObjects() foundation.INSSet
-	SampledComputeCommandEncoderCapacity(encoder unsafe.Pointer, capacity uint64) objectivec.IObject
-	SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject
 	StreamReference() uint64
 	Touch()
 	TraceContext() GTTraceContextRef
@@ -261,7 +262,8 @@ func (c CaptureMTL4CommandBuffer) AccelerationStructureCommandEncodingPreamble()
 	return rv
 }
 func (c CaptureMTL4CommandBuffer) AddCompletionHandler(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("addCompletionHandler:"), _block0)
 }
 func (c CaptureMTL4CommandBuffer) BeginCommandBufferWithAllocator(allocator objectivec.IObject) {
@@ -299,6 +301,9 @@ func (c CaptureMTL4CommandBuffer) PopDebugGroup() {
 func (c CaptureMTL4CommandBuffer) PushDebugGroup(group objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("pushDebugGroup:"), group)
 }
+func (c CaptureMTL4CommandBuffer) ReleaseRetainedCommandEncoders() {
+	objc.SendIfResponds[struct{}](c.ID, objc.Sel("releaseRetainedCommandEncoders"))
+}
 func (c CaptureMTL4CommandBuffer) RenderCommandEncoderWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("renderCommandEncoderWithDescriptor:"), descriptor)
 	return objectivec.Object{ID: rv}
@@ -309,14 +314,6 @@ func (c CaptureMTL4CommandBuffer) RenderCommandEncoderWithDescriptorOptions(desc
 }
 func (c CaptureMTL4CommandBuffer) ResolveCounterHeapWithRangeIntoBufferWaitFenceUpdateFence(heap objectivec.IObject, range_ foundation.NSRange, buffer metal.MTL4BufferRange, fence objectivec.IObject, fence2 objectivec.IObject) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("resolveCounterHeap:withRange:intoBuffer:waitFence:updateFence:"), heap, range_, buffer, fence, fence2)
-}
-func (c CaptureMTL4CommandBuffer) SampledComputeCommandEncoderCapacity(encoder unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledComputeCommandEncoder:capacity:"), encoder, capacity)
-	return objectivec.Object{ID: rv}
-}
-func (c CaptureMTL4CommandBuffer) SampledRenderCommandEncoderWithDescriptorProgramInfoBufferCapacity(descriptor objectivec.IObject, buffer unsafe.Pointer, capacity uint64) objectivec.IObject {
-	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("sampledRenderCommandEncoderWithDescriptor:programInfoBuffer:capacity:"), descriptor, buffer, capacity)
-	return objectivec.Object{ID: rv}
 }
 func (c CaptureMTL4CommandBuffer) Touch() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("touch"))
@@ -332,6 +329,10 @@ func (c CaptureMTL4CommandBuffer) InitWithBaseObjectCaptureDeviceFuncRef(object 
 	return rv
 }
 
+func (c CaptureMTL4CommandBuffer) AccelerationStructureDescriptorDownloaderResidencySet() unsafe.Pointer {
+	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("accelerationStructureDescriptorDownloaderResidencySet"))
+	return rv
+}
 func (c CaptureMTL4CommandBuffer) AccelerationStructureDescriptorProcessEvent() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("accelerationStructureDescriptorProcessEvent"))
 	return rv
@@ -402,14 +403,19 @@ func (c CaptureMTL4CommandBuffer) TraceStream() GTTraceStreamRef {
 // Add is a synchronous wrapper around [CaptureMTL4CommandBuffer.AddCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c CaptureMTL4CommandBuffer) Add(ctx context.Context) error {
-	done := make(chan error, 1)
-	c.AddCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.AddCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

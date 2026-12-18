@@ -152,8 +152,12 @@ func NewAVCaptureBroadcastVideoOutput() AVCaptureBroadcastVideoOutput {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureBroadcastVideoOutput instead.
-var NewCaptureBroadcastVideoOutput = NewAVCaptureBroadcastVideoOutput
+// Deprecated: Use [NewAVCaptureBroadcastVideoOutput] instead.
+//
+//go:fix inline
+func NewCaptureBroadcastVideoOutput() AVCaptureBroadcastVideoOutput {
+	return NewAVCaptureBroadcastVideoOutput()
+}
 
 // Sets the receiver’s delegate and the dispatch queue on which the delegate
 // will be called.

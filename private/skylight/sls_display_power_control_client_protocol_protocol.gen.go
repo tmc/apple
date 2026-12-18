@@ -38,6 +38,9 @@ func SLSDisplayPowerControlClientProtocolObjectFromID(id objc.ID) SLSDisplayPowe
 }
 
 func (o SLSDisplayPowerControlClientProtocolObject) RequestStateChangeError(change objectivec.IObject) (uint64, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("requestStateChange:error:")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "requestStateChange:error:"}
+	}
 	rv, err := objc.SendWithError[uint64](o.ID, objc.Sel("requestStateChange:error:"), change)
 	if err != nil {
 		return 0, err

@@ -129,8 +129,12 @@ func NewAVAssetTrackPlan() AVAssetTrackPlan {
 	return rv
 }
 
-// Deprecated: use NewAVAssetTrackPlan instead.
-var NewAssetTrackPlan = NewAVAssetTrackPlan
+// Deprecated: Use [NewAVAssetTrackPlan] instead.
+//
+//go:fix inline
+func NewAssetTrackPlan() AVAssetTrackPlan {
+	return NewAVAssetTrackPlan()
+}
 
 // Returns an instance of AVAssetTrackPlan
 //
@@ -154,8 +158,12 @@ func NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaT
 	return AVAssetTrackPlanFromID(rv)
 }
 
-// Deprecated: use NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID instead.
-var NewAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID = NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID
+// Deprecated: Use [NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID] instead.
+//
+//go:fix inline
+func NewAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType AVMediaType, segmentConfigurations []AVPlannedSegmentConfiguration, trackID coremedia.CMPersistentTrackID) AVAssetTrackPlan {
+	return NewAVAssetTrackPlanWithMediaTypeSegmentConfigurationsAssemblyTrackID(mediaType, segmentConfigurations, trackID)
+}
 
 // Returns an instance of AVAssetTrackPlan
 //

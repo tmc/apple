@@ -124,7 +124,6 @@ func (f FastFolderCopierWrapper) CopyWithDstFolderProgressError(folder objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](f.ID, objc.Sel("copyWithDstFolder:progress:error:"), folder, progress, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -137,7 +136,6 @@ func (f FastFolderCopierWrapper) TraverseSrcFolderWithProgressError(progress obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](f.ID, objc.Sel("traverseSrcFolderWithProgress:error:"), progress, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

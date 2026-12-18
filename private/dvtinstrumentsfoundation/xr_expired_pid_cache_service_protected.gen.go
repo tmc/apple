@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -91,7 +92,8 @@ func NewXRExpiredPidCacheServiceProtected() XRExpiredPidCacheServiceProtected {
 }
 
 func (x XRExpiredPidCacheServiceProtected) _performOnCache(cache VoidHandler) {
-	_block0, _ := NewVoidBlock(cache)
+	_block0, _cleanup0 := NewVoidBlock(cache)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](x.ID, objc.Sel("_performOnCache:"), _block0)
 }
 
@@ -113,14 +115,10 @@ func (x XRExpiredPidCacheServiceProtected) CanPerformOnCache() bool {
 // _performOnCacheSync is a synchronous wrapper around [XRExpiredPidCacheServiceProtected._performOnCache].
 // It blocks until the completion handler fires or the context is cancelled.
 func (x XRExpiredPidCacheServiceProtected) _performOnCacheSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	x._performOnCache(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

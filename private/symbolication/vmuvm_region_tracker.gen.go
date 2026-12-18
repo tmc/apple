@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -151,7 +152,8 @@ func (v VMUVMRegionTracker) CanRegionIndexForAddress() bool {
 	return objc.RespondsToSelector(v.ID, objc.Sel("_regionIndexForAddress:"))
 }
 func (v VMUVMRegionTracker) ConvertStackIDs(iDs VoidHandler) {
-	_block0, _ := NewVoidBlock(iDs)
+	_block0, _cleanup0 := NewVoidBlock(iDs)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](v.ID, objc.Sel("convertStackIDs:"), _block0)
 }
 func (v VMUVMRegionTracker) EncodeWithCoder(coder foundation.INSCoder) {
@@ -187,14 +189,10 @@ func (v VMUVMRegionTracker) RegionCount() int64 {
 // ConvertStackIDsSync is a synchronous wrapper around [VMUVMRegionTracker.ConvertStackIDs].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VMUVMRegionTracker) ConvertStackIDsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	v.ConvertStackIDs(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

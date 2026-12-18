@@ -36,6 +36,9 @@ func GTSimulatorDeviceBrowserObjectFromID(id objc.ID) GTSimulatorDeviceBrowserOb
 }
 
 func (o GTSimulatorDeviceBrowserObject) DevicePropertiesError(properties objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("deviceProperties:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "deviceProperties:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("deviceProperties:error:"), properties)
 	if err != nil {
 		return nil, err

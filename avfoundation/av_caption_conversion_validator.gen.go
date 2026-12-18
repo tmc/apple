@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -152,8 +153,12 @@ func NewAVCaptionConversionValidator() AVCaptionConversionValidator {
 	return rv
 }
 
-// Deprecated: use NewAVCaptionConversionValidator instead.
-var NewCaptionConversionValidator = NewAVCaptionConversionValidator
+// Deprecated: Use [NewAVCaptionConversionValidator] instead.
+//
+//go:fix inline
+func NewCaptionConversionValidator() AVCaptionConversionValidator {
+	return NewAVCaptionConversionValidator()
+}
 
 // Creates an object that validates captions for a conversion operation.
 //
@@ -170,8 +175,12 @@ func NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(capt
 	return AVCaptionConversionValidatorFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings instead.
-var NewCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings = NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings
+// Deprecated: Use [NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings] instead.
+//
+//go:fix inline
+func NewCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions []AVCaption, timeRange coremedia.CMTimeRange, conversionSettings foundation.INSDictionary) AVCaptionConversionValidator {
+	return NewAVCaptionConversionValidatorWithCaptionsTimeRangeConversionSettings(captions, timeRange, conversionSettings)
+}
 
 // Creates an object that validates captions for a conversion operation.
 //
@@ -296,14 +305,13 @@ func (c AVCaptionConversionValidator) Status() AVCaptionConversionValidatorStatu
 // ValidateCaptionConversionWithWarningHandlerSync is a synchronous wrapper around [AVCaptionConversionValidator.ValidateCaptionConversionWithWarningHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c AVCaptionConversionValidator) ValidateCaptionConversionWithWarningHandlerSync(ctx context.Context) (*AVCaptionConversionWarning, error) {
-	done := make(chan *AVCaptionConversionWarning, 1)
-	c.ValidateCaptionConversionWithWarningHandler(func(val *AVCaptionConversionWarning) {
-		done <- val
+	done := objcresult.New(func(val *AVCaptionConversionWarning) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	c.ValidateCaptionConversionWithWarningHandler(func(val *AVCaptionConversionWarning) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

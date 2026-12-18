@@ -85,5 +85,9 @@ func NewAVPlayerItemMediaDataCollector() AVPlayerItemMediaDataCollector {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerItemMediaDataCollector instead.
-var NewPlayerItemMediaDataCollector = NewAVPlayerItemMediaDataCollector
+// Deprecated: Use [NewAVPlayerItemMediaDataCollector] instead.
+//
+//go:fix inline
+func NewPlayerItemMediaDataCollector() AVPlayerItemMediaDataCollector {
+	return NewAVPlayerItemMediaDataCollector()
+}

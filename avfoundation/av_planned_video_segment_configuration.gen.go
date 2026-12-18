@@ -123,8 +123,12 @@ func NewAVPlannedVideoSegmentConfiguration() AVPlannedVideoSegmentConfiguration 
 	return rv
 }
 
-// Deprecated: use NewAVPlannedVideoSegmentConfiguration instead.
-var NewPlannedVideoSegmentConfiguration = NewAVPlannedVideoSegmentConfiguration
+// Deprecated: Use [NewAVPlannedVideoSegmentConfiguration] instead.
+//
+//go:fix inline
+func NewPlannedVideoSegmentConfiguration() AVPlannedVideoSegmentConfiguration {
+	return NewAVPlannedVideoSegmentConfiguration()
+}
 
 // Creates an instance of AVPlannedSegmentConfiguration specifying the
 // duration of the planned segment.
@@ -150,8 +154,12 @@ func NewAVPlannedVideoSegmentConfigurationWithDuration(duration coremedia.CMTime
 	return AVPlannedVideoSegmentConfigurationFromID(rv)
 }
 
-// Deprecated: use NewAVPlannedVideoSegmentConfigurationWithDuration instead.
-var NewPlannedVideoSegmentConfigurationWithDuration = NewAVPlannedVideoSegmentConfigurationWithDuration
+// Deprecated: Use [NewAVPlannedVideoSegmentConfigurationWithDuration] instead.
+//
+//go:fix inline
+func NewPlannedVideoSegmentConfigurationWithDuration(duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+	return NewAVPlannedVideoSegmentConfigurationWithDuration(duration)
+}
 
 // Creates an instance of AVPlannedVideoSegmentConfiguration specifying the
 // number of frames in and total duration of the segment.
@@ -179,8 +187,12 @@ func NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount 
 	return AVPlannedVideoSegmentConfigurationFromID(rv)
 }
 
-// Deprecated: use NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration instead.
-var NewPlannedVideoSegmentConfigurationWithNumberOfFramesDuration = NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration
+// Deprecated: Use [NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration] instead.
+//
+//go:fix inline
+func NewPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount int, duration coremedia.CMTime) AVPlannedVideoSegmentConfiguration {
+	return NewAVPlannedVideoSegmentConfigurationWithNumberOfFramesDuration(frameCount, duration)
+}
 
 // Creates an instance of AVPlannedVideoSegmentConfiguration specifying the
 // number of frames in and total duration of the segment.

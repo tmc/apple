@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -102,12 +103,17 @@ func NewDvtVMUScanOverlay() DvtVMUScanOverlay {
 
 func NewDvtVMUScanOverlayWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay {
 	instance := getDvtVMUScanOverlayClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithScanner:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUScanOverlay{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScanner:"), scanner)
 	return DvtVMUScanOverlayFromID(rv)
 }
 
 func (d DvtVMUScanOverlay) AddMetadataRefinementRule(rule VoidHandler) {
-	_block0, _ := NewVoidBlock(rule)
+	_block0, _cleanup0 := NewVoidBlock(rule)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("addMetadataRefinementRule:"), _block0)
 }
 func (d DvtVMUScanOverlay) InitWithScanner(scanner objectivec.IObject) DvtVMUScanOverlay {
@@ -123,6 +129,10 @@ func (_DvtVMUScanOverlayClass DvtVMUScanOverlayClass) DefaultOverlayWithScanner(
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DvtVMUScanOverlayClass.class), objc.Sel("defaultOverlayWithScanner:"), scanner)
 	return objectivec.Object{ID: rv}
 }
+func (_DvtVMUScanOverlayClass DvtVMUScanOverlayClass) IsClassWithSpecificNameRequiringRefinement(refinement objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DvtVMUScanOverlayClass.class), objc.Sel("isClassWithSpecificNameRequiringRefinement:"), refinement)
+	return rv
+}
 
 func (d DvtVMUScanOverlay) RefinementRules() foundation.INSArray {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("refinementRules"))
@@ -132,14 +142,10 @@ func (d DvtVMUScanOverlay) RefinementRules() foundation.INSArray {
 // AddMetadataRefinementRuleSync is a synchronous wrapper around [DvtVMUScanOverlay.AddMetadataRefinementRule].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUScanOverlay) AddMetadataRefinementRuleSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.AddMetadataRefinementRule(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

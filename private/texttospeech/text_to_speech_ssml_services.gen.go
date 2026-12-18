@@ -102,7 +102,6 @@ func (t TextToSpeechSSMLServices) ParseSSMLToPlainTextError(text objectivec.IObj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](t.ID, objc.Sel("parseSSMLToPlainText:error:"), text, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

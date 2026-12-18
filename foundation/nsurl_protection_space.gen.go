@@ -174,8 +174,12 @@ func NewNSURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
 	return URLProtectionSpaceFromID(rv)
 }
 
-// Deprecated: use NewNSURLProtectionSpaceWithCoder instead.
-var NewURLProtectionSpaceWithCoder = NewNSURLProtectionSpaceWithCoder
+// Deprecated: Use [NewNSURLProtectionSpaceWithCoder] instead.
+//
+//go:fix inline
+func NewURLProtectionSpaceWithCoder(coder INSCoder) URLProtectionSpace {
+	return NewNSURLProtectionSpaceWithCoder(coder)
+}
 
 // Creates a protection space object from the given host, port, protocol,
 // realm, and authentication method.
@@ -213,8 +217,12 @@ func NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host s
 	return URLProtectionSpaceFromID(rv)
 }
 
-// Deprecated: use NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod instead.
-var NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod = NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod
+// Deprecated: Use [NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod] instead.
+//
+//go:fix inline
+func NewURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host string, port int, protocol_ string, realm string, authenticationMethod string) URLProtectionSpace {
+	return NewNSURLProtectionSpaceWithHostPortProtocolRealmAuthenticationMethod(host, port, protocol_, realm, authenticationMethod)
+}
 
 // Creates a protection space object representing a proxy server.
 //
@@ -251,8 +259,12 @@ func NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host 
 	return URLProtectionSpaceFromID(rv)
 }
 
-// Deprecated: use NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod instead.
-var NewURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod = NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod
+// Deprecated: Use [NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod] instead.
+//
+//go:fix inline
+func NewURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host string, port int, type_ string, realm string, authenticationMethod string) URLProtectionSpace {
+	return NewNSURLProtectionSpaceWithProxyHostPortTypeRealmAuthenticationMethod(host, port, type_, realm, authenticationMethod)
+}
 
 // Creates a protection space object from the given host, port, protocol,
 // realm, and authentication method.

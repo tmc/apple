@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -46,10 +47,19 @@ func (pc PLStorageCacheClass) Alloc() PLStorageCache {
 
 // # Methods
 //
+//   - [PLStorageCache.AddToBGSQLStagingCache]
 //   - [PLStorageCache.AddToLastEntryCache]
 //   - [PLStorageCache.AddToLastEntryCacheSubKey]
 //   - [PLStorageCache.AddToStagingAggregateEntryCache]
 //   - [PLStorageCache.AddToStagingEntryCache]
+//   - [PLStorageCache.BgsqlDedicatedCacheEnabled]
+//   - [PLStorageCache.BgsqlFlushCountThisWindow]
+//   - [PLStorageCache.SetBgsqlFlushCountThisWindow]
+//   - [PLStorageCache.BgsqlFlushWindowStart]
+//   - [PLStorageCache.SetBgsqlFlushWindowStart]
+//   - [PLStorageCache.BgsqlStagingCache]
+//   - [PLStorageCache.SetBgsqlStagingCache]
+//   - [PLStorageCache.BgsqlStagingCacheSize]
 //   - [PLStorageCache.CacheContent]
 //   - [PLStorageCache.SetCacheContent]
 //   - [PLStorageCache.CachedEntryForEntryKeyWithEntryID]
@@ -66,6 +76,7 @@ func (pc PLStorageCacheClass) Alloc() PLStorageCache {
 //   - [PLStorageCache.EnumerateEntryCacheWithBlock]
 //   - [PLStorageCache.EnumerateStagingEntryCacheForEntryKeyWithBlock]
 //   - [PLStorageCache.EnumerateStagingEntryCacheWithBlock]
+//   - [PLStorageCache.FlushBGSQLStagingCacheToDatabase]
 //   - [PLStorageCache.FlushStagingAggregateEntryCacheToDatabase]
 //   - [PLStorageCache.FlushStagingEntryCacheToDatabase]
 //   - [PLStorageCache.GetEntryFromDBForEntryKeyWithMatchingKeyToValue]
@@ -81,6 +92,7 @@ func (pc PLStorageCacheClass) Alloc() PLStorageCache {
 //   - [PLStorageCache.LastEntryCacheSize]
 //   - [PLStorageCache.SetLastEntryCacheSize]
 //   - [PLStorageCache.LimitOfTypeForEntryKey]
+//   - [PLStorageCache.LogBGSQLCacheSizeWithInsertCountUpdateCountFlushDate]
 //   - [PLStorageCache.LogFullLastEntryCacheForEntryKey]
 //   - [PLStorageCache.LogSizeOfEntryCache]
 //   - [PLStorageCache.LogSizeOfLastEntryCache]
@@ -100,6 +112,7 @@ func (pc PLStorageCacheClass) Alloc() PLStorageCache {
 //   - [PLStorageCache.StagingEntryCacheSize]
 //   - [PLStorageCache.SetStagingEntryCacheSize]
 //   - [PLStorageCache.StagingEntryCacheSizeForEntryKey]
+//   - [PLStorageCache.TrackBGSQLFlushFrequencyWithDate]
 //   - [PLStorageCache.UpdateStagingEntryCacheWithEntryWithBlock]
 type PLStorageCache struct {
 	objectivec.Object
@@ -117,10 +130,19 @@ var _ IPLStorageCache = PLStorageCache{}
 //
 // # Methods
 //
+//   - [IPLStorageCache.AddToBGSQLStagingCache]
 //   - [IPLStorageCache.AddToLastEntryCache]
 //   - [IPLStorageCache.AddToLastEntryCacheSubKey]
 //   - [IPLStorageCache.AddToStagingAggregateEntryCache]
 //   - [IPLStorageCache.AddToStagingEntryCache]
+//   - [IPLStorageCache.BgsqlDedicatedCacheEnabled]
+//   - [IPLStorageCache.BgsqlFlushCountThisWindow]
+//   - [IPLStorageCache.SetBgsqlFlushCountThisWindow]
+//   - [IPLStorageCache.BgsqlFlushWindowStart]
+//   - [IPLStorageCache.SetBgsqlFlushWindowStart]
+//   - [IPLStorageCache.BgsqlStagingCache]
+//   - [IPLStorageCache.SetBgsqlStagingCache]
+//   - [IPLStorageCache.BgsqlStagingCacheSize]
 //   - [IPLStorageCache.CacheContent]
 //   - [IPLStorageCache.SetCacheContent]
 //   - [IPLStorageCache.CachedEntryForEntryKeyWithEntryID]
@@ -137,6 +159,7 @@ var _ IPLStorageCache = PLStorageCache{}
 //   - [IPLStorageCache.EnumerateEntryCacheWithBlock]
 //   - [IPLStorageCache.EnumerateStagingEntryCacheForEntryKeyWithBlock]
 //   - [IPLStorageCache.EnumerateStagingEntryCacheWithBlock]
+//   - [IPLStorageCache.FlushBGSQLStagingCacheToDatabase]
 //   - [IPLStorageCache.FlushStagingAggregateEntryCacheToDatabase]
 //   - [IPLStorageCache.FlushStagingEntryCacheToDatabase]
 //   - [IPLStorageCache.GetEntryFromDBForEntryKeyWithMatchingKeyToValue]
@@ -152,6 +175,7 @@ var _ IPLStorageCache = PLStorageCache{}
 //   - [IPLStorageCache.LastEntryCacheSize]
 //   - [IPLStorageCache.SetLastEntryCacheSize]
 //   - [IPLStorageCache.LimitOfTypeForEntryKey]
+//   - [IPLStorageCache.LogBGSQLCacheSizeWithInsertCountUpdateCountFlushDate]
 //   - [IPLStorageCache.LogFullLastEntryCacheForEntryKey]
 //   - [IPLStorageCache.LogSizeOfEntryCache]
 //   - [IPLStorageCache.LogSizeOfLastEntryCache]
@@ -171,16 +195,26 @@ var _ IPLStorageCache = PLStorageCache{}
 //   - [IPLStorageCache.StagingEntryCacheSize]
 //   - [IPLStorageCache.SetStagingEntryCacheSize]
 //   - [IPLStorageCache.StagingEntryCacheSizeForEntryKey]
+//   - [IPLStorageCache.TrackBGSQLFlushFrequencyWithDate]
 //   - [IPLStorageCache.UpdateStagingEntryCacheWithEntryWithBlock]
 type IPLStorageCache interface {
 	objectivec.IObject
 
 	// Topic: Methods
 
+	AddToBGSQLStagingCache(cache objectivec.IObject) int64
 	AddToLastEntryCache(cache objectivec.IObject)
 	AddToLastEntryCacheSubKey(key objectivec.IObject)
 	AddToStagingAggregateEntryCache(cache objectivec.IObject)
 	AddToStagingEntryCache(cache objectivec.IObject) int64
+	BgsqlDedicatedCacheEnabled() bool
+	BgsqlFlushCountThisWindow() uint64
+	SetBgsqlFlushCountThisWindow(value uint64)
+	BgsqlFlushWindowStart() foundation.NSDate
+	SetBgsqlFlushWindowStart(value foundation.NSDate)
+	BgsqlStagingCache() foundation.INSDictionary
+	SetBgsqlStagingCache(value foundation.INSDictionary)
+	BgsqlStagingCacheSize() uint64
 	CacheContent() foundation.INSDictionary
 	SetCacheContent(value foundation.INSDictionary)
 	CachedEntryForEntryKeyWithEntryID(key objectivec.IObject, id int64) objectivec.IObject
@@ -197,6 +231,7 @@ type IPLStorageCache interface {
 	EnumerateEntryCacheWithBlock(cache objectivec.IObject, block VoidHandler)
 	EnumerateStagingEntryCacheForEntryKeyWithBlock(key objectivec.IObject, block VoidHandler)
 	EnumerateStagingEntryCacheWithBlock(block VoidHandler)
+	FlushBGSQLStagingCacheToDatabase()
 	FlushStagingAggregateEntryCacheToDatabase()
 	FlushStagingEntryCacheToDatabase()
 	GetEntryFromDBForEntryKeyWithMatchingKeyToValue(key objectivec.IObject, value objectivec.IObject) objectivec.IObject
@@ -212,6 +247,7 @@ type IPLStorageCache interface {
 	LastEntryCacheSize() int64
 	SetLastEntryCacheSize(value int64)
 	LimitOfTypeForEntryKey(type_ objectivec.IObject, key objectivec.IObject) int32
+	LogBGSQLCacheSizeWithInsertCountUpdateCountFlushDate(count uint64, count2 uint64, date objectivec.IObject)
 	LogFullLastEntryCacheForEntryKey(key objectivec.IObject)
 	LogSizeOfEntryCache(cache objectivec.IObject)
 	LogSizeOfLastEntryCache()
@@ -231,6 +267,7 @@ type IPLStorageCache interface {
 	StagingEntryCacheSize() int64
 	SetStagingEntryCacheSize(value int64)
 	StagingEntryCacheSizeForEntryKey(key objectivec.IObject) int64
+	TrackBGSQLFlushFrequencyWithDate(date objectivec.IObject)
 	UpdateStagingEntryCacheWithEntryWithBlock(entry objectivec.IObject, block VoidHandler)
 }
 
@@ -253,6 +290,10 @@ func NewPLStorageCache() PLStorageCache {
 	return rv
 }
 
+func (p PLStorageCache) AddToBGSQLStagingCache(cache objectivec.IObject) int64 {
+	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("addToBGSQLStagingCache:"), cache)
+	return rv
+}
 func (p PLStorageCache) AddToLastEntryCache(cache objectivec.IObject) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("addToLastEntryCache:"), cache)
 }
@@ -264,6 +305,10 @@ func (p PLStorageCache) AddToStagingAggregateEntryCache(cache objectivec.IObject
 }
 func (p PLStorageCache) AddToStagingEntryCache(cache objectivec.IObject) int64 {
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("addToStagingEntryCache:"), cache)
+	return rv
+}
+func (p PLStorageCache) BgsqlStagingCacheSize() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("bgsqlStagingCacheSize"))
 	return rv
 }
 func (p PLStorageCache) CachedEntryForEntryKeyWithEntryID(key objectivec.IObject, id int64) objectivec.IObject {
@@ -291,16 +336,22 @@ func (p PLStorageCache) EntryIDForNewEntry(entry objectivec.IObject) int64 {
 	return rv
 }
 func (p PLStorageCache) EnumerateEntryCacheWithBlock(cache objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateEntryCache:withBlock:"), cache, _block1)
 }
 func (p PLStorageCache) EnumerateStagingEntryCacheForEntryKeyWithBlock(key objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateStagingEntryCacheForEntryKey:withBlock:"), key, _block1)
 }
 func (p PLStorageCache) EnumerateStagingEntryCacheWithBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("enumerateStagingEntryCacheWithBlock:"), _block0)
+}
+func (p PLStorageCache) FlushBGSQLStagingCacheToDatabase() {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("flushBGSQLStagingCacheToDatabase"))
 }
 func (p PLStorageCache) FlushStagingAggregateEntryCacheToDatabase() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("flushStagingAggregateEntryCacheToDatabase"))
@@ -333,6 +384,9 @@ func (p PLStorageCache) LastEntryCachePruneToDate(date objectivec.IObject) {
 func (p PLStorageCache) LimitOfTypeForEntryKey(type_ objectivec.IObject, key objectivec.IObject) int32 {
 	rv := objc.SendIfResponds[int32](p.ID, objc.Sel("limitOfType:forEntryKey:"), type_, key)
 	return rv
+}
+func (p PLStorageCache) LogBGSQLCacheSizeWithInsertCountUpdateCountFlushDate(count uint64, count2 uint64, date objectivec.IObject) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logBGSQLCacheSizeWithInsertCount:updateCount:flushDate:"), count, count2, date)
 }
 func (p PLStorageCache) LogFullLastEntryCacheForEntryKey(key objectivec.IObject) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logFullLastEntryCacheForEntryKey:"), key)
@@ -380,20 +434,58 @@ func (p PLStorageCache) StagingEntryCacheSizeForEntryKey(key objectivec.IObject)
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("stagingEntryCacheSizeForEntryKey:"), key)
 	return rv
 }
+func (p PLStorageCache) TrackBGSQLFlushFrequencyWithDate(date objectivec.IObject) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("trackBGSQLFlushFrequencyWithDate:"), date)
+}
 func (p PLStorageCache) UpdateStagingEntryCacheWithEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateStagingEntryCacheWithEntry:withBlock:"), entry, _block1)
 }
 
+func (_PLStorageCacheClass PLStorageCacheClass) BgsqlCacheLimit() uint64 {
+	rv := objc.SendIfResponds[uint64](objc.ID(_PLStorageCacheClass.class), objc.Sel("bgsqlCacheLimit"))
+	return rv
+}
+func (_PLStorageCacheClass PLStorageCacheClass) IsBGSQLEntryKey(key objectivec.IObject) bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_PLStorageCacheClass.class), objc.Sel("isBGSQLEntryKey:"), key)
+	return rv
+}
 func (_PLStorageCacheClass PLStorageCacheClass) SharedStorageCache() PLStorageCache {
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_PLStorageCacheClass.class), objc.Sel("sharedStorageCache"))
 	return PLStorageCacheFromID(rv)
 }
 func (_PLStorageCacheClass PLStorageCacheClass) SyncAndDispatchForEntryCacheForEntryKeyWithBlock(cache objectivec.IObject, key objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](objc.ID(_PLStorageCacheClass.class), objc.Sel("syncAndDispatchForEntryCache:forEntryKey:withBlock:"), cache, key, _block2)
 }
 
+func (p PLStorageCache) BgsqlDedicatedCacheEnabled() bool {
+	rv := objc.SendIfResponds[bool](p.ID, objc.Sel("bgsqlDedicatedCacheEnabled"))
+	return rv
+}
+func (p PLStorageCache) BgsqlFlushCountThisWindow() uint64 {
+	rv := objc.SendIfResponds[uint64](p.ID, objc.Sel("bgsqlFlushCountThisWindow"))
+	return rv
+}
+func (p PLStorageCache) SetBgsqlFlushCountThisWindow(value uint64) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBgsqlFlushCountThisWindow:"), value)
+}
+func (p PLStorageCache) BgsqlFlushWindowStart() foundation.NSDate {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("bgsqlFlushWindowStart"))
+	return foundation.NSDateFromID(objc.ID(rv))
+}
+func (p PLStorageCache) SetBgsqlFlushWindowStart(value foundation.NSDate) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBgsqlFlushWindowStart:"), value)
+}
+func (p PLStorageCache) BgsqlStagingCache() foundation.INSDictionary {
+	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("bgsqlStagingCache"))
+	return foundation.NSDictionaryFromID(objc.ID(rv))
+}
+func (p PLStorageCache) SetBgsqlStagingCache(value foundation.INSDictionary) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setBgsqlStagingCache:"), value)
+}
 func (p PLStorageCache) CacheContent() foundation.INSDictionary {
 	rv := objc.SendIfResponds[objc.ID](p.ID, objc.Sel("cacheContent"))
 	return foundation.NSDictionaryFromID(objc.ID(rv))
@@ -461,74 +553,54 @@ func (p PLStorageCache) SetStagingEntryCacheSize(value int64) {
 // EnumerateEntryCacheWithBlockSync is a synchronous wrapper around [PLStorageCache.EnumerateEntryCacheWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLStorageCache) EnumerateEntryCacheWithBlockSync(ctx context.Context, cache objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.EnumerateEntryCacheWithBlock(cache, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateStagingEntryCacheForEntryKeyWithBlockSync is a synchronous wrapper around [PLStorageCache.EnumerateStagingEntryCacheForEntryKeyWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLStorageCache) EnumerateStagingEntryCacheForEntryKeyWithBlockSync(ctx context.Context, key objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.EnumerateStagingEntryCacheForEntryKeyWithBlock(key, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateStagingEntryCacheWithBlockSync is a synchronous wrapper around [PLStorageCache.EnumerateStagingEntryCacheWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLStorageCache) EnumerateStagingEntryCacheWithBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.EnumerateStagingEntryCacheWithBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // UpdateStagingEntryCacheWithEntryWithBlockSync is a synchronous wrapper around [PLStorageCache.UpdateStagingEntryCacheWithEntryWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLStorageCache) UpdateStagingEntryCacheWithEntryWithBlockSync(ctx context.Context, entry objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.UpdateStagingEntryCacheWithEntryWithBlock(entry, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SyncAndDispatchForEntryCacheForEntryKeyWithBlockSync is a synchronous wrapper around [PLStorageCache.SyncAndDispatchForEntryCacheForEntryKeyWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (pc PLStorageCacheClass) SyncAndDispatchForEntryCacheForEntryKeyWithBlockSync(ctx context.Context, cache objectivec.IObject, key objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	pc.SyncAndDispatchForEntryCacheForEntryKeyWithBlock(cache, key, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

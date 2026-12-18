@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -97,61 +98,54 @@ func NewEspressoDataFrameStorageExecutor() EspressoDataFrameStorageExecutor {
 }
 
 func (e EspressoDataFrameStorageExecutor) ExecuteDataFrameStorageWithNetworkBlock(storage objectivec.IObject, network EspressoNetworkCStruct, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("executeDataFrameStorage:withNetwork:block:"), storage, network, _block2)
 }
 func (e EspressoDataFrameStorageExecutor) ExecuteDataFrameStorageWithNetworkBlockBlockPrepareForIndex(storage objectivec.IObject, network EspressoNetworkCStruct, block VoidHandler, index VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
-	_block3, _ := NewVoidBlock(index)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
+	_block3, _cleanup3 := NewVoidBlock(index)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("executeDataFrameStorage:withNetwork:block:blockPrepareForIndex:"), storage, network, _block2, _block3)
 }
 func (e EspressoDataFrameStorageExecutor) ExecuteDataFrameStorageWithNetworkReferenceNetworkBlockBlockPrepareForIndex(storage objectivec.IObject, network EspressoNetworkCStruct, network2 EspressoNetworkCStruct, block VoidHandler, index VoidHandler) {
-	_block3, _ := NewVoidBlock(block)
-	_block4, _ := NewVoidBlock(index)
+	_block3, _cleanup3 := NewVoidBlock(block)
+	defer _cleanup3()
+	_block4, _cleanup4 := NewVoidBlock(index)
+	defer _cleanup4()
 	objc.SendIfResponds[struct{}](e.ID, objc.Sel("executeDataFrameStorage:withNetwork:referenceNetwork:block:blockPrepareForIndex:"), storage, network, network2, _block3, _block4)
 }
 
 // ExecuteDataFrameStorageWithNetworkBlockSync is a synchronous wrapper around [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e EspressoDataFrameStorageExecutor) ExecuteDataFrameStorageWithNetworkBlockSync(ctx context.Context, storage objectivec.IObject, network EspressoNetworkCStruct) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.ExecuteDataFrameStorageWithNetworkBlock(storage, network, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ExecuteDataFrameStorageWithNetworkBlockBlockPrepareForIndexSync is a synchronous wrapper around [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkBlockBlockPrepareForIndex].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e EspressoDataFrameStorageExecutor) ExecuteDataFrameStorageWithNetworkBlockBlockPrepareForIndexSync(ctx context.Context, storage objectivec.IObject, network EspressoNetworkCStruct, block VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.ExecuteDataFrameStorageWithNetworkBlockBlockPrepareForIndex(storage, network, block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ExecuteDataFrameStorageWithNetworkReferenceNetworkBlockBlockPrepareForIndexSync is a synchronous wrapper around [EspressoDataFrameStorageExecutor.ExecuteDataFrameStorageWithNetworkReferenceNetworkBlockBlockPrepareForIndex].
 // It blocks until the completion handler fires or the context is cancelled.
 func (e EspressoDataFrameStorageExecutor) ExecuteDataFrameStorageWithNetworkReferenceNetworkBlockBlockPrepareForIndexSync(ctx context.Context, storage objectivec.IObject, network EspressoNetworkCStruct, network2 EspressoNetworkCStruct, block VoidHandler) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	e.ExecuteDataFrameStorageWithNetworkReferenceNetworkBlockBlockPrepareForIndex(storage, network, network2, block, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

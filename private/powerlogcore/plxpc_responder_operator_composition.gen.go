@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -123,16 +124,19 @@ func (p PLXPCResponderOperatorComposition) RespondToRequestForClientIDWithProces
 var _plxpcresponderoperatorcomposition_setoperatorblock_p0_key byte
 
 func (p PLXPCResponderOperatorComposition) SetOperatorBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setOperatorBlock:"), _block0)
 }
 func (p PLXPCResponderOperatorComposition) InitWithOperatorWithRegistrationWithBlock(operator objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCResponderOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLXPCResponderOperatorComposition](p.ID, objc.Sel("initWithOperator:withRegistration:withBlock:"), operator, registration, _block2)
 	return rv
 }
 func (p PLXPCResponderOperatorComposition) InitWithWorkQueueWithRegistrationWithBlock(queue objectivec.IObject, registration objectivec.IObject, block VoidHandler) PLXPCResponderOperatorComposition {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLXPCResponderOperatorComposition](p.ID, objc.Sel("initWithWorkQueue:withRegistration:withBlock:"), queue, registration, _block2)
 	return rv
 }
@@ -159,44 +163,10 @@ func (p PLXPCResponderOperatorComposition) SetWorkQueue(value objectivec.Object)
 // SetOperatorBlockSync is a synchronous wrapper around [PLXPCResponderOperatorComposition.SetOperatorBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLXPCResponderOperatorComposition) SetOperatorBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetOperatorBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithOperatorWithRegistrationWithBlockSync is a synchronous wrapper around [PLXPCResponderOperatorComposition.InitWithOperatorWithRegistrationWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLXPCResponderOperatorComposition) InitWithOperatorWithRegistrationWithBlockSync(ctx context.Context, operator objectivec.IObject, registration objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithOperatorWithRegistrationWithBlock(operator, registration, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithWorkQueueWithRegistrationWithBlockSync is a synchronous wrapper around [PLXPCResponderOperatorComposition.InitWithWorkQueueWithRegistrationWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLXPCResponderOperatorComposition) InitWithWorkQueueWithRegistrationWithBlockSync(ctx context.Context, queue objectivec.IObject, registration objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithWorkQueueWithRegistrationWithBlock(queue, registration, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

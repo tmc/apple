@@ -55,12 +55,12 @@ type MTLCommandBufferHandler = func(commandBuffer MTLCommandBuffer)
 // MTLCommonCounter is the name of a specific counter that can appear in a GPU device’s counter sets.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLCommonCounter
-type MTLCommonCounter = string
+type MTLCommonCounter = *foundation.NSString
 
 // MTLCommonCounterSet is the name of a specific counter set that a GPU device can support.
 //
 // See: https://developer.apple.com/documentation/Metal/MTLCommonCounterSet
-type MTLCommonCounterSet = string
+type MTLCommonCounterSet = *foundation.NSString
 
 // MTLCoordinate2D is a coordinate in the viewport.
 //

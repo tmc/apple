@@ -185,6 +185,7 @@ func (nc NSMatrixClass) Alloc() NSMatrix {
 //
 // # Scrolling Cells in the Matrix
 //
+//   - [NSMatrix.SetAutoscroll]: A Boolean that indicates whether the receiver is automatically scrolled.
 //   - [NSMatrix.SetScrollable]: Specifies whether the cells in the matrix are scrollable.
 //   - [NSMatrix.ScrollCellToVisibleAtRowColumn]: Scrolls the receiver so the specified cell is visible.
 //
@@ -343,6 +344,7 @@ func NSMatrixFromID(id objc.ID) NSMatrix {
 //
 // # Scrolling Cells in the Matrix
 //
+//   - [INSMatrix.SetAutoscroll]: A Boolean that indicates whether the receiver is automatically scrolled.
 //   - [INSMatrix.SetScrollable]: Specifies whether the cells in the matrix are scrollable.
 //   - [INSMatrix.ScrollCellToVisibleAtRowColumn]: Scrolls the receiver so the specified cell is visible.
 //
@@ -548,6 +550,8 @@ type INSMatrix interface {
 
 	// Topic: Scrolling Cells in the Matrix
 
+	// A Boolean that indicates whether the receiver is automatically scrolled.
+	SetAutoscroll(value bool)
 	// Specifies whether the cells in the matrix are scrollable.
 	SetScrollable(flag bool)
 	// Scrolls the receiver so the specified cell is visible.
@@ -602,8 +606,12 @@ func NewNSMatrix() NSMatrix {
 	return rv
 }
 
-// Deprecated: use NewNSMatrix instead.
-var NewMatrix = NewNSMatrix
+// Deprecated: Use [NewNSMatrix] instead.
+//
+//go:fix inline
+func NewMatrix() NSMatrix {
+	return NewNSMatrix()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -614,8 +622,12 @@ func NewNSMatrixWithCoder(coder foundation.INSCoder) NSMatrix {
 	return NSMatrixFromID(rv)
 }
 
-// Deprecated: use NewNSMatrixWithCoder instead.
-var NewMatrixWithCoder = NewNSMatrixWithCoder
+// Deprecated: Use [NewNSMatrixWithCoder] instead.
+//
+//go:fix inline
+func NewMatrixWithCoder(coder foundation.INSCoder) NSMatrix {
+	return NewNSMatrixWithCoder(coder)
+}
 
 // Initializes a newly allocated matrix with the specified frame.
 //
@@ -638,8 +650,12 @@ func NewNSMatrixWithFrame(frameRect corefoundation.CGRect) NSMatrix {
 	return NSMatrixFromID(rv)
 }
 
-// Deprecated: use NewNSMatrixWithFrame instead.
-var NewMatrixWithFrame = NewNSMatrixWithFrame
+// Deprecated: Use [NewNSMatrixWithFrame] instead.
+//
+//go:fix inline
+func NewMatrixWithFrame(frameRect corefoundation.CGRect) NSMatrix {
+	return NewNSMatrixWithFrame(frameRect)
+}
 
 // Initializes and returns a newly allocated matrix of the specified size
 // using cells of the given class.
@@ -675,8 +691,12 @@ func NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect core
 	return NSMatrixFromID(rv)
 }
 
-// Deprecated: use NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns instead.
-var NewMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns = NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns
+// Deprecated: Use [NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns] instead.
+//
+//go:fix inline
+func NewMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, factoryId objc.Class, rowsHigh int, colsWide int) NSMatrix {
+	return NewNSMatrixWithFrameModeCellClassNumberOfRowsNumberOfColumns(frameRect, mode, factoryId, rowsHigh, colsWide)
+}
 
 // Initializes and returns a newly allocated matrix of the specified size
 // using the given cell as a prototype.
@@ -707,8 +727,12 @@ func NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect core
 	return NSMatrixFromID(rv)
 }
 
-// Deprecated: use NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns instead.
-var NewMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns = NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns
+// Deprecated: Use [NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns] instead.
+//
+//go:fix inline
+func NewMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect corefoundation.CGRect, mode NSMatrixMode, cell INSCell, rowsHigh int, colsWide int) NSMatrix {
+	return NewNSMatrixWithFrameModePrototypeNumberOfRowsNumberOfColumns(frameRect, mode, cell, rowsHigh, colsWide)
+}
 
 // Initializes and returns a newly allocated matrix of the specified size
 // using cells of the given class.
@@ -1504,10 +1528,12 @@ func (m NSMatrix) TextDidEndEditing(notification foundation.NSNotification) {
 // Specifies whether the receiver’s size information is validated.
 //
 // flag: true to assume that the size information in the receiver is correct. If
-// `flag` is false, the [NSControl] method [NSControl.CalcSize] will be
-// invoked before any further drawing is done.
+// `flag` is false, the [NSControl] method [calcSize()] will be invoked before
+// any further drawing is done.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSMatrix/setValidateSize(_:)
+//
+// [calcSize()]: https://developer.apple.com/documentation/AppKit/NSControl/calcSize()
 func (m NSMatrix) SetValidateSize(flag bool) {
 	objc.Send[struct{}](m.ID, objc.Sel("setValidateSize:"), flag)
 }
@@ -2020,6 +2046,13 @@ func (m NSMatrix) AutosizesCells() bool {
 }
 func (m NSMatrix) SetAutosizesCells(value bool) {
 	objc.Send[struct{}](m.ID, objc.Sel("setAutosizesCells:"), value)
+}
+
+// SetAutoscroll sets the autoscroll property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSMatrix/isAutoscroll
+func (m NSMatrix) SetAutoscroll(value bool) {
+	objc.Send[struct{}](m.ID, objc.Sel("setAutoscroll:"), value)
 }
 
 // The action sent to the target of the receiver when the user double-clicks a

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -147,8 +148,12 @@ func NewNSStoryboardSegue() NSStoryboardSegue {
 	return rv
 }
 
-// Deprecated: use NewNSStoryboardSegue instead.
-var NewStoryboardSegue = NewNSStoryboardSegue
+// Deprecated: Use [NewNSStoryboardSegue] instead.
+//
+//go:fix inline
+func NewStoryboardSegue() NSStoryboardSegue {
+	return NewNSStoryboardSegue()
+}
 
 // The designated initializer for a storyboard segue.
 //
@@ -181,8 +186,12 @@ func NewNSStoryboardSegueWithIdentifierSourceDestination(identifier NSStoryboard
 	return NSStoryboardSegueFromID(rv)
 }
 
-// Deprecated: use NewNSStoryboardSegueWithIdentifierSourceDestination instead.
-var NewStoryboardSegueWithIdentifierSourceDestination = NewNSStoryboardSegueWithIdentifierSourceDestination
+// Deprecated: Use [NewNSStoryboardSegueWithIdentifierSourceDestination] instead.
+//
+//go:fix inline
+func NewStoryboardSegueWithIdentifierSourceDestination(identifier NSStoryboardSegueIdentifier, sourceController objectivec.IObject, destinationController objectivec.IObject) NSStoryboardSegue {
+	return NewNSStoryboardSegueWithIdentifierSourceDestination(identifier, sourceController, destinationController)
+}
 
 // The designated initializer for a storyboard segue.
 //
@@ -315,14 +324,10 @@ func (s NSStoryboardSegue) Identifier() NSStoryboardSegueIdentifier {
 // SegueWithIdentifierSourceDestinationPerformHandlerSync is a synchronous wrapper around [NSStoryboardSegue.SegueWithIdentifierSourceDestinationPerformHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (sc NSStoryboardSegueClass) SegueWithIdentifierSourceDestinationPerformHandlerSync(ctx context.Context, identifier NSStoryboardSegueIdentifier, sourceController objectivec.IObject, destinationController objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	sc.SegueWithIdentifierSourceDestinationPerformHandler(identifier, sourceController, destinationController, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

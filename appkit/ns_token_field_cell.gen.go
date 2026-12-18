@@ -159,8 +159,12 @@ func NewNSTokenFieldCell() NSTokenFieldCell {
 	return rv
 }
 
-// Deprecated: use NewNSTokenFieldCell instead.
-var NewTokenFieldCell = NewNSTokenFieldCell
+// Deprecated: Use [NewNSTokenFieldCell] instead.
+//
+//go:fix inline
+func NewTokenFieldCell() NSTokenFieldCell {
+	return NewNSTokenFieldCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -184,8 +188,12 @@ func NewNSTokenFieldCellImageCell(image INSImage) NSTokenFieldCell {
 	return NSTokenFieldCellFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldCellImageCell instead.
-var NewTokenFieldCellImageCell = NewNSTokenFieldCellImageCell
+// Deprecated: Use [NewNSTokenFieldCellImageCell] instead.
+//
+//go:fix inline
+func NewTokenFieldCellImageCell(image INSImage) NSTokenFieldCell {
+	return NewNSTokenFieldCellImageCell(image)
+}
 
 // Initializes a text field cell that displays the specified string.
 //
@@ -202,8 +210,12 @@ func NewNSTokenFieldCellTextCell(string_ string) NSTokenFieldCell {
 	return NSTokenFieldCellFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldCellTextCell instead.
-var NewTokenFieldCellTextCell = NewNSTokenFieldCellTextCell
+// Deprecated: Use [NewNSTokenFieldCellTextCell] instead.
+//
+//go:fix inline
+func NewTokenFieldCellTextCell(string_ string) NSTokenFieldCell {
+	return NewNSTokenFieldCellTextCell(string_)
+}
 
 // Initializes a text field cell from data in the provided unarchiver.
 //
@@ -220,8 +232,12 @@ func NewNSTokenFieldCellWithCoder(coder foundation.INSCoder) NSTokenFieldCell {
 	return NSTokenFieldCellFromID(rv)
 }
 
-// Deprecated: use NewNSTokenFieldCellWithCoder instead.
-var NewTokenFieldCellWithCoder = NewNSTokenFieldCellWithCoder
+// Deprecated: Use [NewNSTokenFieldCellWithCoder] instead.
+//
+//go:fix inline
+func NewTokenFieldCellWithCoder(coder foundation.INSCoder) NSTokenFieldCell {
+	return NewNSTokenFieldCellWithCoder(coder)
+}
 
 // The token style of the receiver.
 //

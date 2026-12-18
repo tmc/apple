@@ -122,8 +122,12 @@ func NewAVCaptureReactionEffectState() AVCaptureReactionEffectState {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureReactionEffectState instead.
-var NewCaptureReactionEffectState = NewAVCaptureReactionEffectState
+// Deprecated: Use [NewAVCaptureReactionEffectState] instead.
+//
+//go:fix inline
+func NewCaptureReactionEffectState() AVCaptureReactionEffectState {
+	return NewAVCaptureReactionEffectState()
+}
 
 // The type of reaction.
 //

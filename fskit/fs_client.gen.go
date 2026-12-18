@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -133,25 +134,29 @@ func NewClient() FSClient {
 //
 // See: https://developer.apple.com/documentation/FSKit/FSClient/fetchInstalledExtensions(completionHandler:)
 func (c FSClient) FetchInstalledExtensionsWithCompletionHandler(completionHandler FSModuleIdentityArrayErrorHandler) {
-	_block0, _ := NewFSModuleIdentityArrayErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewFSModuleIdentityArrayErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("fetchInstalledExtensionsWithCompletionHandler:"), _block0)
 }
 
 // Fetches installed FSKit modules using the FSClient XPC method. [Full Topic]
 func (c FSClient) InstalledExtensions(handler FSModuleIdentityArrayErrorHandler) {
-	_block0, _ := NewFSModuleIdentityArrayErrorBlock(handler)
+	_block0, _cleanup0 := NewFSModuleIdentityArrayErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("installedExtensions:"), _block0)
 }
 
 // Fetches installed FSKit modules using the FSClient synchronous XPC method. [Full Topic]
 func (c FSClient) InstalledExtensionsSync(handler FSModuleIdentityArrayErrorHandler) {
-	_block0, _ := NewFSModuleIdentityArrayErrorBlock(handler)
+	_block0, _cleanup0 := NewFSModuleIdentityArrayErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("installedExtensionsSync:"), _block0)
 }
 
 // Sets the enabled state for an FSKit module. [Full Topic]
 func (c FSClient) SetEnabledStateForIdentifier(identifier string, enabled bool, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("setEnabledStateForIdentifier:newState:replyHandler:"), objc.String(identifier), enabled, _block2)
 }
 
@@ -170,33 +175,43 @@ func (c FSClient) FetchInstalledExtensions(ctx context.Context) ([]FSModuleIdent
 		val []FSModuleIdentity
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	c.FetchInstalledExtensionsWithCompletionHandler(func(val *[]FSModuleIdentity, err error) {
 		var out []FSModuleIdentity
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SetEnabledState is a synchronous wrapper around [FSClient.SetEnabledStateForIdentifier].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c FSClient) SetEnabledState(ctx context.Context, identifier string, enabled bool) error {
-	done := make(chan error, 1)
-	c.SetEnabledStateForIdentifier(identifier, enabled, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.SetEnabledStateForIdentifier(identifier, enabled, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

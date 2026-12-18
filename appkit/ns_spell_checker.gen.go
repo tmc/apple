@@ -323,8 +323,12 @@ func NewNSSpellChecker() NSSpellChecker {
 	return rv
 }
 
-// Deprecated: use NewNSSpellChecker instead.
-var NewSpellChecker = NewNSSpellChecker
+// Deprecated: Use [NewNSSpellChecker] instead.
+//
+//go:fix inline
+func NewSpellChecker() NSSpellChecker {
+	return NewNSSpellChecker()
+}
 
 // Returns the current language used in spell checking.
 //

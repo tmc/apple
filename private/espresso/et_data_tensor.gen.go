@@ -152,7 +152,6 @@ func NewETDataTensorWithCVPixelBufferImageParametersError(buffer corevideo.CVIma
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCVPixelBuffer:imageParameters:error:"), buffer, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETDataTensor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -175,7 +174,6 @@ func (e ETDataTensor) InitWithCVPixelBufferImageParametersError(buffer corevideo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithCVPixelBuffer:imageParameters:error:"), buffer, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETDataTensor{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ETDataTensorFromID(rv), nil

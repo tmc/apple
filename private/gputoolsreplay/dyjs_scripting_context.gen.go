@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/javascriptcore"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -215,7 +216,8 @@ func (d DYJSScriptingContext) GetValue(value objectivec.IObject) objectivec.IObj
 	return objectivec.Object{ID: rv}
 }
 func (d DYJSScriptingContext) SetExceptionHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setExceptionHandler:"), _block0)
 }
 func (d DYJSScriptingContext) SetGlobalDoubleValue(double string, value float64) {
@@ -256,14 +258,10 @@ func (d DYJSScriptingContext) VirtualMachine() javascriptcore.JSVirtualMachine {
 // SetExceptionHandlerSync is a synchronous wrapper around [DYJSScriptingContext.SetExceptionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DYJSScriptingContext) SetExceptionHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetExceptionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -296,8 +296,12 @@ func NewSKView() SKView {
 	return rv
 }
 
-// Deprecated: use NewSKView instead.
-var NewView = NewSKView
+// Deprecated: Use [NewSKView] instead.
+//
+//go:fix inline
+func NewView() SKView {
+	return NewSKView()
+}
 
 // Presents a scene.
 //

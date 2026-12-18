@@ -47,7 +47,9 @@ func (sc SignpostGPURenderIntervalClass) Alloc() SignpostGPURenderInterval {
 //   - [SignpostGPURenderInterval.FrameLifetime]
 //   - [SignpostGPURenderInterval.SetFrameLifetime]
 //   - [SignpostGPURenderInterval.FrameSeed]
+//   - [SignpostGPURenderInterval.RenderCostEstimate]
 //   - [SignpostGPURenderInterval.InitWithIntervalFrameSeed]
+//   - [SignpostGPURenderInterval.InitWithIntervalFrameSeedRenderCostEstimate]
 //   - [SignpostGPURenderInterval.IsPotentiallyLong]
 type SignpostGPURenderInterval struct {
 	SignpostAnimationSubInterval
@@ -68,7 +70,9 @@ var _ ISignpostGPURenderInterval = SignpostGPURenderInterval{}
 //   - [ISignpostGPURenderInterval.FrameLifetime]
 //   - [ISignpostGPURenderInterval.SetFrameLifetime]
 //   - [ISignpostGPURenderInterval.FrameSeed]
+//   - [ISignpostGPURenderInterval.RenderCostEstimate]
 //   - [ISignpostGPURenderInterval.InitWithIntervalFrameSeed]
+//   - [ISignpostGPURenderInterval.InitWithIntervalFrameSeedRenderCostEstimate]
 //   - [ISignpostGPURenderInterval.IsPotentiallyLong]
 type ISignpostGPURenderInterval interface {
 	ISignpostAnimationSubInterval
@@ -78,7 +82,9 @@ type ISignpostGPURenderInterval interface {
 	FrameLifetime() ISignpostFrameLifetimeInterval
 	SetFrameLifetime(value ISignpostFrameLifetimeInterval)
 	FrameSeed() uint32
+	RenderCostEstimate() uint32
 	InitWithIntervalFrameSeed(interval objectivec.IObject, seed uint32) SignpostGPURenderInterval
+	InitWithIntervalFrameSeedRenderCostEstimate(interval objectivec.IObject, seed uint32, estimate uint32) SignpostGPURenderInterval
 	IsPotentiallyLong() bool
 }
 
@@ -121,6 +127,16 @@ func NewSignpostGPURenderIntervalWithIntervalFrameSeed(interval objectivec.IObje
 	return SignpostGPURenderIntervalFromID(rv)
 }
 
+func NewSignpostGPURenderIntervalWithIntervalFrameSeedRenderCostEstimate(interval objectivec.IObject, seed uint32, estimate uint32) SignpostGPURenderInterval {
+	instance := getSignpostGPURenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:frameSeed:renderCostEstimate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostGPURenderInterval{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:frameSeed:renderCostEstimate:"), interval, seed, estimate)
+	return SignpostGPURenderIntervalFromID(rv)
+}
+
 func NewSignpostGPURenderIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostGPURenderInterval {
 	instance := getSignpostGPURenderIntervalClass().Alloc()
 	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
@@ -133,6 +149,10 @@ func NewSignpostGPURenderIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct
 
 func (s SignpostGPURenderInterval) InitWithIntervalFrameSeed(interval objectivec.IObject, seed uint32) SignpostGPURenderInterval {
 	rv := objc.SendIfResponds[SignpostGPURenderInterval](s.ID, objc.Sel("initWithInterval:frameSeed:"), interval, seed)
+	return rv
+}
+func (s SignpostGPURenderInterval) InitWithIntervalFrameSeedRenderCostEstimate(interval objectivec.IObject, seed uint32, estimate uint32) SignpostGPURenderInterval {
+	rv := objc.SendIfResponds[SignpostGPURenderInterval](s.ID, objc.Sel("initWithInterval:frameSeed:renderCostEstimate:"), interval, seed, estimate)
 	return rv
 }
 
@@ -149,5 +169,9 @@ func (s SignpostGPURenderInterval) FrameSeed() uint32 {
 }
 func (s SignpostGPURenderInterval) IsPotentiallyLong() bool {
 	rv := objc.SendIfResponds[bool](s.ID, objc.Sel("isPotentiallyLong"))
+	return rv
+}
+func (s SignpostGPURenderInterval) RenderCostEstimate() uint32 {
+	rv := objc.SendIfResponds[uint32](s.ID, objc.Sel("renderCostEstimate"))
 	return rv
 }

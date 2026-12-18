@@ -250,8 +250,12 @@ func NewNSSound() NSSound {
 	return rv
 }
 
-// Deprecated: use NewNSSound instead.
-var NewSound = NewNSSound
+// Deprecated: Use [NewNSSound] instead.
+//
+//go:fix inline
+func NewSound() NSSound {
+	return NewNSSound()
+}
 
 // Returns the [NSSound] instance associated with a given name.
 //
@@ -293,8 +297,12 @@ func NewNSSoundNamed(name NSSoundName) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: use NewNSSoundNamed instead.
-var NewSoundNamed = NewNSSoundNamed
+// Deprecated: Use [NewNSSoundNamed] instead.
+//
+//go:fix inline
+func NewSoundNamed(name NSSoundName) NSSound {
+	return NewNSSoundNamed(name)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(coder:)
 func NewNSSoundWithCoder(coder foundation.INSCoder) NSSound {
@@ -303,8 +311,12 @@ func NewNSSoundWithCoder(coder foundation.INSCoder) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: use NewNSSoundWithCoder instead.
-var NewSoundWithCoder = NewNSSoundWithCoder
+// Deprecated: Use [NewNSSoundWithCoder] instead.
+//
+//go:fix inline
+func NewSoundWithCoder(coder foundation.INSCoder) NSSound {
+	return NewNSSoundWithCoder(coder)
+}
 
 // Initializes the receiver with the audio data located at a given filepath.
 //
@@ -327,8 +339,12 @@ func NewNSSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: use NewNSSoundWithContentsOfFileByReference instead.
-var NewSoundWithContentsOfFileByReference = NewNSSoundWithContentsOfFileByReference
+// Deprecated: Use [NewNSSoundWithContentsOfFileByReference] instead.
+//
+//go:fix inline
+func NewSoundWithContentsOfFileByReference(path string, byRef bool) NSSound {
+	return NewNSSoundWithContentsOfFileByReference(path, byRef)
+}
 
 // Initializes the receiver with the audio data located at a given URL.
 //
@@ -351,8 +367,12 @@ func NewNSSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NS
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: use NewNSSoundWithContentsOfURLByReference instead.
-var NewSoundWithContentsOfURLByReference = NewNSSoundWithContentsOfURLByReference
+// Deprecated: Use [NewNSSoundWithContentsOfURLByReference] instead.
+//
+//go:fix inline
+func NewSoundWithContentsOfURLByReference(url foundation.NSURL, byRef bool) NSSound {
+	return NewNSSoundWithContentsOfURLByReference(url, byRef)
+}
 
 // Initializes the receiver with a given audio data.
 //
@@ -371,8 +391,12 @@ func NewNSSoundWithData(data foundation.NSData) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: use NewNSSoundWithData instead.
-var NewSoundWithData = NewNSSoundWithData
+// Deprecated: Use [NewNSSoundWithData] instead.
+//
+//go:fix inline
+func NewSoundWithData(data foundation.NSData) NSSound {
+	return NewNSSoundWithData(data)
+}
 
 // Initializes the receiver with data from a pasteboard. The pasteboard should
 // contain a type returned by [NSSound]. [NSSound] expects the data to have a
@@ -394,8 +418,12 @@ func NewNSSoundWithPasteboard(pasteboard INSPasteboard) NSSound {
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: use NewNSSoundWithPasteboard instead.
-var NewSoundWithPasteboard = NewNSSoundWithPasteboard
+// Deprecated: Use [NewNSSoundWithPasteboard] instead.
+//
+//go:fix inline
+func NewSoundWithPasteboard(pasteboard INSPasteboard) NSSound {
+	return NewNSSoundWithPasteboard(pasteboard)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSSound/init(pasteboardPropertyList:ofType:)
 func NewNSSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSSound {
@@ -404,8 +432,12 @@ func NewNSSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject,
 	return NSSoundFromID(rv)
 }
 
-// Deprecated: use NewNSSoundWithPasteboardPropertyListOfType instead.
-var NewSoundWithPasteboardPropertyListOfType = NewNSSoundWithPasteboardPropertyListOfType
+// Deprecated: Use [NewNSSoundWithPasteboardPropertyListOfType] instead.
+//
+//go:fix inline
+func NewSoundWithPasteboardPropertyListOfType(propertyList objectivec.IObject, type_ NSPasteboardType) NSSound {
+	return NewNSSoundWithPasteboardPropertyListOfType(propertyList, type_)
+}
 
 // Initializes the receiver with the audio data located at a given filepath.
 //

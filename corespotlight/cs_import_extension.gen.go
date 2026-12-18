@@ -143,7 +143,6 @@ func (c CSImportExtension) UpdateAttributesForFileAtURLError(attributes ICSSearc
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("updateAttributes:forFileAtURL:error:"), attributes, contentURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -115,7 +116,8 @@ func NewDVTStreamManagerWithStream(stream objectivec.IObject) DVTStreamManager {
 }
 
 func (d DVTStreamManager) CommitBufferSizeErrorDestructor(commit unsafe.Pointer, size uint64, error_ *objc.ID, destructor VoidHandler) int64 {
-	_block3, _ := NewVoidBlock(destructor)
+	_block3, _cleanup3 := NewVoidBlock(destructor)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("commit:bufferSize:error:destructor:"), commit, size, error_, _block3)
 	return rv
 }
@@ -123,7 +125,6 @@ func (d DVTStreamManager) CommitError(commit objectivec.IObject) (int64, error) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int64](d.ID, objc.Sel("commit:error:"), commit, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -146,14 +147,10 @@ func (d DVTStreamManager) CurrentStreamSize() uint64 {
 // CommitBufferSizeErrorDestructorSync is a synchronous wrapper around [DVTStreamManager.CommitBufferSizeErrorDestructor].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DVTStreamManager) CommitBufferSizeErrorDestructorSync(ctx context.Context, commit unsafe.Pointer, size uint64, error_ *objc.ID) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.CommitBufferSizeErrorDestructor(commit, size, error_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

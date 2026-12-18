@@ -103,8 +103,12 @@ func NewNSTextAttachmentCell() NSTextAttachmentCell {
 	return rv
 }
 
-// Deprecated: use NewNSTextAttachmentCell instead.
-var NewTextAttachmentCell = NewNSTextAttachmentCell
+// Deprecated: Use [NewNSTextAttachmentCell] instead.
+//
+//go:fix inline
+func NewTextAttachmentCell() NSTextAttachmentCell {
+	return NewNSTextAttachmentCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -128,8 +132,12 @@ func NewNSTextAttachmentCellImageCell(image INSImage) NSTextAttachmentCell {
 	return NSTextAttachmentCellFromID(rv)
 }
 
-// Deprecated: use NewNSTextAttachmentCellImageCell instead.
-var NewTextAttachmentCellImageCell = NewNSTextAttachmentCellImageCell
+// Deprecated: Use [NewNSTextAttachmentCellImageCell] instead.
+//
+//go:fix inline
+func NewTextAttachmentCellImageCell(image INSImage) NSTextAttachmentCell {
+	return NewNSTextAttachmentCellImageCell(image)
+}
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -156,8 +164,12 @@ func NewNSTextAttachmentCellTextCell(string_ string) NSTextAttachmentCell {
 	return NSTextAttachmentCellFromID(rv)
 }
 
-// Deprecated: use NewNSTextAttachmentCellTextCell instead.
-var NewTextAttachmentCellTextCell = NewNSTextAttachmentCellTextCell
+// Deprecated: Use [NewNSTextAttachmentCellTextCell] instead.
+//
+//go:fix inline
+func NewTextAttachmentCellTextCell(string_ string) NSTextAttachmentCell {
+	return NewNSTextAttachmentCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSTextAttachmentCellWithCoder(coder foundation.INSCoder) NSTextAttachmentCell {
@@ -166,8 +178,12 @@ func NewNSTextAttachmentCellWithCoder(coder foundation.INSCoder) NSTextAttachmen
 	return NSTextAttachmentCellFromID(rv)
 }
 
-// Deprecated: use NewNSTextAttachmentCellWithCoder instead.
-var NewTextAttachmentCellWithCoder = NewNSTextAttachmentCellWithCoder
+// Deprecated: Use [NewNSTextAttachmentCellWithCoder] instead.
+//
+//go:fix inline
+func NewTextAttachmentCellWithCoder(coder foundation.INSCoder) NSTextAttachmentCell {
+	return NewNSTextAttachmentCellWithCoder(coder)
+}
 
 // Returns the text attachment object that owns the cell.
 //

@@ -89,5 +89,9 @@ func NewAVMetadataCatHeadObject() AVMetadataCatHeadObject {
 	return rv
 }
 
-// Deprecated: use NewAVMetadataCatHeadObject instead.
-var NewMetadataCatHeadObject = NewAVMetadataCatHeadObject
+// Deprecated: Use [NewAVMetadataCatHeadObject] instead.
+//
+//go:fix inline
+func NewMetadataCatHeadObject() AVMetadataCatHeadObject {
+	return NewAVMetadataCatHeadObject()
+}

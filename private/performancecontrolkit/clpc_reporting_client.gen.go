@@ -130,7 +130,6 @@ func (c CLPCReportingClient) EnableStatsError(stats objectivec.IObject) (bool, e
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("enableStats:error:"), stats, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -155,7 +154,6 @@ func (c CLPCReportingClient) SchemaIDForStatIDError(id uint64) (uint64, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("schemaIDForStatID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -165,7 +163,6 @@ func (c CLPCReportingClient) SetNumberOfThreadGroupsError(groups objectivec.IObj
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setNumberOfThreadGroups:error:"), groups, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -175,7 +172,6 @@ func (c CLPCReportingClient) SetPreviousTimestampError(timestamp objectivec.IObj
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setPreviousTimestamp:error:"), timestamp, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -185,7 +181,6 @@ func (c CLPCReportingClient) SetTGSortingMetricError(metric uint64) (bool, error
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("setTGSortingMetric:error:"), metric, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

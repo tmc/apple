@@ -89,5 +89,9 @@ func NewAVMetadataHumanFullBodyObject() AVMetadataHumanFullBodyObject {
 	return rv
 }
 
-// Deprecated: use NewAVMetadataHumanFullBodyObject instead.
-var NewMetadataHumanFullBodyObject = NewAVMetadataHumanFullBodyObject
+// Deprecated: Use [NewAVMetadataHumanFullBodyObject] instead.
+//
+//go:fix inline
+func NewMetadataHumanFullBodyObject() AVMetadataHumanFullBodyObject {
+	return NewAVMetadataHumanFullBodyObject()
+}

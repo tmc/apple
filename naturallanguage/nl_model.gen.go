@@ -162,7 +162,6 @@ func NewNLModelWithContentsOfURLError(url foundation.NSURL) (NLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNLModelClass().class), objc.Sel("modelWithContentsOfURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -189,7 +188,6 @@ func NewNLModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(getNLModelClass().class), objc.Sel("modelWithMLModel:error:"), mlModel.ID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

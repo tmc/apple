@@ -83,6 +83,10 @@ func (nc NSPickerTouchBarItemClass) Alloc() NSPickerTouchBarItem {
 //   - [NSPickerTouchBarItem.Target]
 //   - [NSPickerTouchBarItem.SetTarget]
 //
+// # Configuring bar customization
+//
+//   - [NSPickerTouchBarItem.SetCustomizationLabel]: The localized string labeling this item during user customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem
 type NSPickerTouchBarItem struct {
 	NSTouchBarItem
@@ -138,6 +142,10 @@ func NSPickerTouchBarItemFromID(id objc.ID) NSPickerTouchBarItem {
 //   - [INSPickerTouchBarItem.Target]
 //   - [INSPickerTouchBarItem.SetTarget]
 //
+// # Configuring bar customization
+//
+//   - [INSPickerTouchBarItem.SetCustomizationLabel]: The localized string labeling this item during user customization.
+//
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem
 type INSPickerTouchBarItem interface {
 	INSTouchBarItem
@@ -179,6 +187,11 @@ type INSPickerTouchBarItem interface {
 	SetAction(value objc.SEL)
 	Target() objectivec.IObject
 	SetTarget(value objectivec.IObject)
+
+	// Topic: Configuring bar customization
+
+	// The localized string labeling this item during user customization.
+	SetCustomizationLabel(value string)
 }
 
 // Init initializes the instance.
@@ -200,8 +213,12 @@ func NewNSPickerTouchBarItem() NSPickerTouchBarItem {
 	return rv
 }
 
-// Deprecated: use NewNSPickerTouchBarItem instead.
-var NewPickerTouchBarItem = NewNSPickerTouchBarItem
+// Deprecated: Use [NewNSPickerTouchBarItem] instead.
+//
+//go:fix inline
+func NewPickerTouchBarItem() NSPickerTouchBarItem {
+	return NewNSPickerTouchBarItem()
+}
 
 // Initializes and returns a new item from a storyboard or nib file.
 //
@@ -212,8 +229,12 @@ func NewNSPickerTouchBarItemWithCoder(coder foundation.INSCoder) NSPickerTouchBa
 	return NSPickerTouchBarItemFromID(rv)
 }
 
-// Deprecated: use NewNSPickerTouchBarItemWithCoder instead.
-var NewPickerTouchBarItemWithCoder = NewNSPickerTouchBarItemWithCoder
+// Deprecated: Use [NewNSPickerTouchBarItemWithCoder] instead.
+//
+//go:fix inline
+func NewPickerTouchBarItemWithCoder(coder foundation.INSCoder) NSPickerTouchBarItem {
+	return NewNSPickerTouchBarItemWithCoder(coder)
+}
 
 // Creates a new item with the specified identifier.
 //
@@ -229,8 +250,12 @@ func NewNSPickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) 
 	return NSPickerTouchBarItemFromID(rv)
 }
 
-// Deprecated: use NewNSPickerTouchBarItemWithIdentifier instead.
-var NewPickerTouchBarItemWithIdentifier = NewNSPickerTouchBarItemWithIdentifier
+// Deprecated: Use [NewNSPickerTouchBarItemWithIdentifier] instead.
+//
+//go:fix inline
+func NewPickerTouchBarItemWithIdentifier(identifier NSTouchBarItemIdentifier) NSPickerTouchBarItem {
+	return NewNSPickerTouchBarItemWithIdentifier(identifier)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/init(identifier:images:selectionMode:target:action:)
 func NewNSPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction(identifier NSTouchBarItemIdentifier, images []NSImage, selectionMode NSPickerTouchBarItemSelectionMode, target objectivec.IObject, action objc.SEL) NSPickerTouchBarItem {
@@ -238,8 +263,12 @@ func NewNSPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction(identi
 	return NSPickerTouchBarItemFromID(rv)
 }
 
-// Deprecated: use NewNSPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction instead.
-var NewPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction = NewNSPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction
+// Deprecated: Use [NewNSPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction] instead.
+//
+//go:fix inline
+func NewPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction(identifier NSTouchBarItemIdentifier, images []NSImage, selectionMode NSPickerTouchBarItemSelectionMode, target objectivec.IObject, action objc.SEL) NSPickerTouchBarItem {
+	return NewNSPickerTouchBarItemWithIdentifierImagesSelectionModeTargetAction(identifier, images, selectionMode, target, action)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/init(identifier:labels:selectionMode:target:action:)
 func NewNSPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction(identifier NSTouchBarItemIdentifier, labels []string, selectionMode NSPickerTouchBarItemSelectionMode, target objectivec.IObject, action objc.SEL) NSPickerTouchBarItem {
@@ -247,8 +276,12 @@ func NewNSPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction(identi
 	return NSPickerTouchBarItemFromID(rv)
 }
 
-// Deprecated: use NewNSPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction instead.
-var NewPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction = NewNSPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction
+// Deprecated: Use [NewNSPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction] instead.
+//
+//go:fix inline
+func NewPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction(identifier NSTouchBarItemIdentifier, labels []string, selectionMode NSPickerTouchBarItemSelectionMode, target objectivec.IObject, action objc.SEL) NSPickerTouchBarItem {
+	return NewNSPickerTouchBarItemWithIdentifierLabelsSelectionModeTargetAction(identifier, labels, selectionMode, target, action)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/setLabel(_:at:)
 func (p NSPickerTouchBarItem) SetLabelAtIndex(label string, index int) {
@@ -371,4 +404,11 @@ func (p NSPickerTouchBarItem) Target() objectivec.IObject {
 }
 func (p NSPickerTouchBarItem) SetTarget(value objectivec.IObject) {
 	objc.Send[struct{}](p.ID, objc.Sel("setTarget:"), value)
+}
+
+// SetCustomizationLabel sets the customizationLabel property. The superclass provides its getter.
+//
+// See: https://developer.apple.com/documentation/AppKit/NSPickerTouchBarItem/customizationLabel
+func (p NSPickerTouchBarItem) SetCustomizationLabel(value string) {
+	objc.Send[struct{}](p.ID, objc.Sel("setCustomizationLabel:"), objc.String(value))
 }

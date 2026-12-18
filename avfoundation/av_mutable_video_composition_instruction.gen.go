@@ -131,8 +131,12 @@ func NewAVMutableVideoCompositionInstruction() AVMutableVideoCompositionInstruct
 	return rv
 }
 
-// Deprecated: use NewAVMutableVideoCompositionInstruction instead.
-var NewMutableVideoCompositionInstruction = NewAVMutableVideoCompositionInstruction
+// Deprecated: Use [NewAVMutableVideoCompositionInstruction] instead.
+//
+//go:fix inline
+func NewMutableVideoCompositionInstruction() AVMutableVideoCompositionInstruction {
+	return NewAVMutableVideoCompositionInstruction()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositionInstruction-swift.class/init(coder:)
 func NewAVMutableVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVMutableVideoCompositionInstruction {
@@ -141,8 +145,12 @@ func NewAVMutableVideoCompositionInstructionWithCoder(coder foundation.INSCoder)
 	return AVMutableVideoCompositionInstructionFromID(rv)
 }
 
-// Deprecated: use NewAVMutableVideoCompositionInstructionWithCoder instead.
-var NewMutableVideoCompositionInstructionWithCoder = NewAVMutableVideoCompositionInstructionWithCoder
+// Deprecated: Use [NewAVMutableVideoCompositionInstructionWithCoder] instead.
+//
+//go:fix inline
+func NewMutableVideoCompositionInstructionWithCoder(coder foundation.INSCoder) AVMutableVideoCompositionInstruction {
+	return NewAVMutableVideoCompositionInstructionWithCoder(coder)
+}
 
 // Returns a new mutable video composition instruction.
 //

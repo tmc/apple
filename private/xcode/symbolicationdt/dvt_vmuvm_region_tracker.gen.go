@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -119,12 +120,20 @@ func NewDvtVMUVMRegionTracker() DvtVMUVMRegionTracker {
 
 func NewDvtVMUVMRegionTrackerWithCoder(coder objectivec.IObject) DvtVMUVMRegionTracker {
 	instance := getDvtVMUVMRegionTrackerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUVMRegionTracker{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUVMRegionTrackerFromID(rv)
 }
 
 func NewDvtVMUVMRegionTrackerWithStackLogReader(reader objectivec.IObject) DvtVMUVMRegionTracker {
 	instance := getDvtVMUVMRegionTrackerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUVMRegionTracker{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStackLogReader:"), reader)
 	return DvtVMUVMRegionTrackerFromID(rv)
 }
@@ -148,7 +157,8 @@ func (d DvtVMUVMRegionTracker) CanRegionIndexForAddress() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_regionIndexForAddress:"))
 }
 func (d DvtVMUVMRegionTracker) ConvertStackIDs(iDs VoidHandler) {
-	_block0, _ := NewVoidBlock(iDs)
+	_block0, _cleanup0 := NewVoidBlock(iDs)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("convertStackIDs:"), _block0)
 }
 func (d DvtVMUVMRegionTracker) EncodeWithCoder(coder foundation.INSCoder) {
@@ -184,14 +194,10 @@ func (d DvtVMUVMRegionTracker) RegionCount() int64 {
 // ConvertStackIDsSync is a synchronous wrapper around [DvtVMUVMRegionTracker.ConvertStackIDs].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUVMRegionTracker) ConvertStackIDsSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.ConvertStackIDs(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

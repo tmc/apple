@@ -177,8 +177,12 @@ func NewNSXPCListener() NSXPCListener {
 	return rv
 }
 
-// Deprecated: use NewNSXPCListener instead.
-var NewXPCListener = NewNSXPCListener
+// Deprecated: Use [NewNSXPCListener] instead.
+//
+//go:fix inline
+func NewXPCListener() NSXPCListener {
+	return NewNSXPCListener()
+}
 
 // Initializes a listener in a LaunchAgent or LaunchDaemon which has a name
 // advertised in a `launchd.Plist()` file.
@@ -197,8 +201,12 @@ func NewNSXPCListenerWithMachServiceName(name string) NSXPCListener {
 	return NSXPCListenerFromID(rv)
 }
 
-// Deprecated: use NewNSXPCListenerWithMachServiceName instead.
-var NewXPCListenerWithMachServiceName = NewNSXPCListenerWithMachServiceName
+// Deprecated: Use [NewNSXPCListenerWithMachServiceName] instead.
+//
+//go:fix inline
+func NewXPCListenerWithMachServiceName(name string) NSXPCListener {
+	return NewNSXPCListenerWithMachServiceName(name)
+}
 
 // Initializes a listener in a LaunchAgent or LaunchDaemon which has a name
 // advertised in a `launchd.Plist()` file.

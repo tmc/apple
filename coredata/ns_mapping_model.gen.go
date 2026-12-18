@@ -226,7 +226,6 @@ func (_NSMappingModelClass NSMappingModelClass) InferredMappingModelForSourceMod
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSMappingModelClass.class), objc.Sel("inferredMappingModelForSourceModel:destinationModel:error:"), sourceModel, destinationModel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMappingModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSMappingModelFromID(rv), nil

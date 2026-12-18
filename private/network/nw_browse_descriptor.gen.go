@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -263,14 +264,19 @@ func (n NWBrowseDescriptor) PrivateDescription() string {
 // Browse is a synchronous wrapper around [NWBrowseDescriptor.BrowseWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (n NWBrowseDescriptor) Browse(ctx context.Context) error {
-	done := make(chan error, 1)
-	n.BrowseWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	n.BrowseWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

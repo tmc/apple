@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -241,15 +242,18 @@ func (g GTTransportSourceCapture) Resume() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("resume"))
 }
 func (g GTTransportSourceCapture) SetCancellationHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setCancellationHandler:"), _block0)
 }
 func (g GTTransportSourceCapture) SetMessageHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMessageHandler:"), _block0)
 }
 func (g GTTransportSourceCapture) SetRegistrationHandler(handler VoidHandler) {
-	_block0, _ := NewVoidBlock(handler)
+	_block0, _cleanup0 := NewVoidBlock(handler)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setRegistrationHandler:"), _block0)
 }
 func (g GTTransportSourceCapture) Suspend() {
@@ -259,44 +263,32 @@ func (g GTTransportSourceCapture) Suspend() {
 // SetCancellationHandlerSync is a synchronous wrapper around [GTTransportSourceCapture.SetCancellationHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportSourceCapture) SetCancellationHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetCancellationHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetMessageHandlerSync is a synchronous wrapper around [GTTransportSourceCapture.SetMessageHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportSourceCapture) SetMessageHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetMessageHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetRegistrationHandlerSync is a synchronous wrapper around [GTTransportSourceCapture.SetRegistrationHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTTransportSourceCapture) SetRegistrationHandlerSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetRegistrationHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

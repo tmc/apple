@@ -145,12 +145,20 @@ func NewDvtVMUSymbolStore() DvtVMUSymbolStore {
 
 func NewDvtVMUSymbolStoreWithCoder(coder objectivec.IObject) DvtVMUSymbolStore {
 	instance := getDvtVMUSymbolStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSymbolStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DvtVMUSymbolStoreFromID(rv)
 }
 
 func NewDvtVMUSymbolStoreWithSymbolicatorDebugTimer(symbolicator CSTypeRef, timer objectivec.IObject) DvtVMUSymbolStore {
 	instance := getDvtVMUSymbolStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSymbolicator:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUSymbolStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:debugTimer:"), symbolicator, timer)
 	return DvtVMUSymbolStoreFromID(rv)
 }
@@ -267,7 +275,6 @@ func (d DvtVMUSymbolStore) _readContentsOfDsymFileError(file objectivec.IObject)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("_readContentsOfDsymFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -321,7 +328,6 @@ func (d DvtVMUSymbolStore) ResymbolicateWithDsymPathLibraryNamesAllProgressShowD
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resymbolicateWithDsymPath:libraryNames:all:progress:showDebugInfo:error:"), path, names, all, progress, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

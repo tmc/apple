@@ -124,8 +124,12 @@ func NewAVMetricMediaResourceRequestEvent() AVMetricMediaResourceRequestEvent {
 	return rv
 }
 
-// Deprecated: use NewAVMetricMediaResourceRequestEvent instead.
-var NewMetricMediaResourceRequestEvent = NewAVMetricMediaResourceRequestEvent
+// Deprecated: Use [NewAVMetricMediaResourceRequestEvent] instead.
+//
+//go:fix inline
+func NewMetricMediaResourceRequestEvent() AVMetricMediaResourceRequestEvent {
+	return NewAVMetricMediaResourceRequestEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AVMetricMediaResourceRequestEvent {
@@ -134,8 +138,12 @@ func NewAVMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AV
 	return AVMetricMediaResourceRequestEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricMediaResourceRequestEventWithCoder instead.
-var NewMetricMediaResourceRequestEventWithCoder = NewAVMetricMediaResourceRequestEventWithCoder
+// Deprecated: Use [NewAVMetricMediaResourceRequestEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricMediaResourceRequestEventWithCoder(coder foundation.INSCoder) AVMetricMediaResourceRequestEvent {
+	return NewAVMetricMediaResourceRequestEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricMediaResourceRequestEvent/byteRange
 func (m AVMetricMediaResourceRequestEvent) ByteRange() foundation.Range {

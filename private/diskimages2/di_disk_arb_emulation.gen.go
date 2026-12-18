@@ -88,7 +88,6 @@ func NewDIDiskArbEmulationWithError() (DIDiskArbEmulation, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIDiskArbEmulation{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {

@@ -369,8 +369,12 @@ func NewNSPersonNameComponents() NSPersonNameComponents {
 	return rv
 }
 
-// Deprecated: use NewNSPersonNameComponents instead.
-var NewPersonNameComponents = NewNSPersonNameComponents
+// Deprecated: Use [NewNSPersonNameComponents] instead.
+//
+//go:fix inline
+func NewPersonNameComponents() NSPersonNameComponents {
+	return NewNSPersonNameComponents()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSPersonNameComponents/init(coder:)
 func NewNSPersonNameComponentsWithCoder(coder INSCoder) NSPersonNameComponents {
@@ -379,8 +383,12 @@ func NewNSPersonNameComponentsWithCoder(coder INSCoder) NSPersonNameComponents {
 	return NSPersonNameComponentsFromID(rv)
 }
 
-// Deprecated: use NewNSPersonNameComponentsWithCoder instead.
-var NewPersonNameComponentsWithCoder = NewNSPersonNameComponentsWithCoder
+// Deprecated: Use [NewNSPersonNameComponentsWithCoder] instead.
+//
+//go:fix inline
+func NewPersonNameComponentsWithCoder(coder INSCoder) NSPersonNameComponents {
+	return NewNSPersonNameComponentsWithCoder(coder)
+}
 
 // Encodes the receiver using a given archiver.
 //

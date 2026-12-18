@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -80,7 +81,8 @@ func NewDVTDeviceGlobalStatusIndicatorFactory() DVTDeviceGlobalStatusIndicatorFa
 }
 
 func (_DVTDeviceGlobalStatusIndicatorFactoryClass DVTDeviceGlobalStatusIndicatorFactoryClass) DeviceStatusIndicatorWithConfigurationStoppedByUserBlock(configuration objectivec.IObject, block VoidHandler) objectivec.IObject {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DVTDeviceGlobalStatusIndicatorFactoryClass.class), objc.Sel("deviceStatusIndicatorWithConfiguration:stoppedByUserBlock:"), configuration, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -88,14 +90,10 @@ func (_DVTDeviceGlobalStatusIndicatorFactoryClass DVTDeviceGlobalStatusIndicator
 // DeviceStatusIndicatorWithConfigurationStoppedByUserBlockSync is a synchronous wrapper around [DVTDeviceGlobalStatusIndicatorFactory.DeviceStatusIndicatorWithConfigurationStoppedByUserBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (dc DVTDeviceGlobalStatusIndicatorFactoryClass) DeviceStatusIndicatorWithConfigurationStoppedByUserBlockSync(ctx context.Context, configuration objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	dc.DeviceStatusIndicatorWithConfigurationStoppedByUserBlock(configuration, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

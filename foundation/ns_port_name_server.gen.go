@@ -52,15 +52,17 @@ func (nc NSPortNameServerClass) Alloc() NSPortNameServer {
 // directly with an [NSPortNameServer].
 //
 // You get an [NSPortNameServer] object by using the
-// [NSPortNameServerClass.SystemDefaultPortNameServer] class method—never
-// allocate and initialize an instance directly. With the default server
-// object you can register an [NSPort] object under a given name, making it
-// available on the network, and also unregister it so that it can’t be
-// looked up (although other applications that have already looked up the
-// [NSPort] object can still use it until it becomes invalid). See the
-// [NSPort] class specification for more information.
+// [systemDefaultPortNameServer] class method—never allocate and initialize
+// an instance directly. With the default server object you can register an
+// [NSPort] object under a given name, making it available on the network, and
+// also unregister it so that it can’t be looked up (although other
+// applications that have already looked up the [NSPort] object can still use
+// it until it becomes invalid). See the [NSPort] class specification for more
+// information.
 //
 // See: https://developer.apple.com/documentation/Foundation/NSPortNameServer
+//
+// [systemDefaultPortNameServer]: https://developer.apple.com/documentation/Foundation/NSPortNameServer/systemDefaultPortNameServer
 type NSPortNameServer struct {
 	objectivec.Object
 }
@@ -102,5 +104,9 @@ func NewNSPortNameServer() NSPortNameServer {
 	return rv
 }
 
-// Deprecated: use NewNSPortNameServer instead.
-var NewPortNameServer = NewNSPortNameServer
+// Deprecated: Use [NewNSPortNameServer] instead.
+//
+//go:fix inline
+func NewPortNameServer() NSPortNameServer {
+	return NewNSPortNameServer()
+}

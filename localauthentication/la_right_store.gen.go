@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -176,7 +177,8 @@ func NewRightStore() LARightStore {
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/right(forIdentifier:completion:)
 func (r LARightStore) RightForIdentifierCompletion(identifier string, handler LAPersistedRightErrorHandler) {
-	_block1, _ := NewLAPersistedRightErrorBlock(handler)
+	_block1, _cleanup1 := NewLAPersistedRightErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](r.ID, objc.Sel("rightForIdentifier:completion:"), objc.String(identifier), _block1)
 }
 
@@ -196,7 +198,8 @@ func (r LARightStore) RightForIdentifierCompletion(identifier string, handler LA
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/saveRight(_:identifier:completion:)
 func (r LARightStore) SaveRightIdentifierCompletion(right ILARight, identifier string, handler LAPersistedRightErrorHandler) {
-	_block2, _ := NewLAPersistedRightErrorBlock(handler)
+	_block2, _cleanup2 := NewLAPersistedRightErrorBlock(handler)
+	defer _cleanup2()
 	objc.Send[struct{}](r.ID, objc.Sel("saveRight:identifier:completion:"), right, objc.String(identifier), _block2)
 }
 
@@ -218,7 +221,8 @@ func (r LARightStore) SaveRightIdentifierCompletion(right ILARight, identifier s
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/saveRight(_:identifier:secret:completion:)
 func (r LARightStore) SaveRightIdentifierSecretCompletion(right ILARight, identifier string, secret foundation.NSData, handler LAPersistedRightErrorHandler) {
-	_block3, _ := NewLAPersistedRightErrorBlock(handler)
+	_block3, _cleanup3 := NewLAPersistedRightErrorBlock(handler)
+	defer _cleanup3()
 	objc.Send[struct{}](r.ID, objc.Sel("saveRight:identifier:secret:completion:"), right, objc.String(identifier), secret, _block3)
 }
 
@@ -238,7 +242,8 @@ func (r LARightStore) SaveRightIdentifierSecretCompletion(right ILARight, identi
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/removeRight(_:completion:)
 func (r LARightStore) RemoveRightCompletion(right ILAPersistedRight, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](r.ID, objc.Sel("removeRight:completion:"), right, _block1)
 }
 
@@ -258,7 +263,8 @@ func (r LARightStore) RemoveRightCompletion(right ILAPersistedRight, handler Err
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/removeRight(forIdentifier:completion:)
 func (r LARightStore) RemoveRightForIdentifierCompletion(identifier string, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.Send[struct{}](r.ID, objc.Sel("removeRightForIdentifier:completion:"), objc.String(identifier), _block1)
 }
 
@@ -276,7 +282,8 @@ func (r LARightStore) RemoveRightForIdentifierCompletion(identifier string, hand
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARightStore/removeAllRights(completion:)
 func (r LARightStore) RemoveAllRightsWithCompletion(handler ErrorHandler) {
-	_block0, _ := NewErrorBlock(handler)
+	_block0, _cleanup0 := NewErrorBlock(handler)
+	defer _cleanup0()
 	objc.Send[struct{}](r.ID, objc.Sel("removeAllRightsWithCompletion:"), _block0)
 }
 
@@ -295,16 +302,26 @@ func (r LARightStore) RightForIdentifierCompletionSync(ctx context.Context, iden
 		val *LAPersistedRight
 		err error
 	}
-	done := make(chan result, 1)
-	r.RightForIdentifierCompletion(identifier, func(val *LAPersistedRight, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	r.RightForIdentifierCompletion(identifier, func(val *LAPersistedRight, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SaveRightIdentifierCompletionSync is a synchronous wrapper around [LARightStore.SaveRightIdentifierCompletion].
@@ -314,16 +331,26 @@ func (r LARightStore) SaveRightIdentifierCompletionSync(ctx context.Context, rig
 		val *LAPersistedRight
 		err error
 	}
-	done := make(chan result, 1)
-	r.SaveRightIdentifierCompletion(right, identifier, func(val *LAPersistedRight, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	r.SaveRightIdentifierCompletion(right, identifier, func(val *LAPersistedRight, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // SaveRightIdentifierSecretCompletionSync is a synchronous wrapper around [LARightStore.SaveRightIdentifierSecretCompletion].
@@ -333,59 +360,84 @@ func (r LARightStore) SaveRightIdentifierSecretCompletionSync(ctx context.Contex
 		val *LAPersistedRight
 		err error
 	}
-	done := make(chan result, 1)
-	r.SaveRightIdentifierSecretCompletion(right, identifier, secret, func(val *LAPersistedRight, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	r.SaveRightIdentifierSecretCompletion(right, identifier, secret, func(val *LAPersistedRight, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RemoveRightCompletionSync is a synchronous wrapper around [LARightStore.RemoveRightCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r LARightStore) RemoveRightCompletionSync(ctx context.Context, right ILAPersistedRight) error {
-	done := make(chan error, 1)
-	r.RemoveRightCompletion(right, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.RemoveRightCompletion(right, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RemoveRightForIdentifierCompletionSync is a synchronous wrapper around [LARightStore.RemoveRightForIdentifierCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r LARightStore) RemoveRightForIdentifierCompletionSync(ctx context.Context, identifier string) error {
-	done := make(chan error, 1)
-	r.RemoveRightForIdentifierCompletion(identifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.RemoveRightForIdentifierCompletion(identifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RemoveAllRights is a synchronous wrapper around [LARightStore.RemoveAllRightsWithCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (r LARightStore) RemoveAllRights(ctx context.Context) error {
-	done := make(chan error, 1)
-	r.RemoveAllRightsWithCompletion(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	r.RemoveAllRightsWithCompletion(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

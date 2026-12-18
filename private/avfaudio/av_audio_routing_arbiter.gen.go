@@ -9,6 +9,7 @@ import (
 
 	publicapi "github.com/tmc/apple/avfaudio"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -49,7 +50,6 @@ func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptio
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](a.ID, objc.Sel("beginArbitrationWithAudioSessionCategory:mode:options:error:"), category, mode, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -87,16 +87,21 @@ func (a AVAudioRoutingArbiter) SetDispatchQueue(value objectivec.Object) {
 // BeginArbitrationWithAudioSessionCategoryModeOptions is a synchronous wrapper around [AVAudioRoutingArbiter.BeginArbitrationWithAudioSessionCategoryModeOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptions(ctx context.Context, category objectivec.IObject, mode objectivec.IObject, options uint64) error {
-	done := make(chan error, 1)
-	a.BeginArbitrationWithAudioSessionCategoryModeOptionsCompletionHandler(category, mode, options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	a.BeginArbitrationWithAudioSessionCategoryModeOptionsCompletionHandler(category, mode, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -104,14 +109,19 @@ func (a AVAudioRoutingArbiter) BeginArbitrationWithAudioSessionCategoryModeOptio
 // BeginArbitrationWithBTSessionCategoryModeFlags is a synchronous wrapper around [AVAudioRoutingArbiter.BeginArbitrationWithBTSessionCategoryModeFlagsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVAudioRoutingArbiter) BeginArbitrationWithBTSessionCategoryModeFlags(ctx context.Context, category int32, mode int32, flags uint32) error {
-	done := make(chan error, 1)
-	a.BeginArbitrationWithBTSessionCategoryModeFlagsCompletionHandler(category, mode, flags, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	a.BeginArbitrationWithBTSessionCategoryModeFlagsCompletionHandler(category, mode, flags, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

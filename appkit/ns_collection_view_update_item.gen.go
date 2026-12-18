@@ -114,8 +114,12 @@ func NewNSCollectionViewUpdateItem() NSCollectionViewUpdateItem {
 	return rv
 }
 
-// Deprecated: use NewNSCollectionViewUpdateItem instead.
-var NewCollectionViewUpdateItem = NewNSCollectionViewUpdateItem
+// Deprecated: Use [NewNSCollectionViewUpdateItem] instead.
+//
+//go:fix inline
+func NewCollectionViewUpdateItem() NSCollectionViewUpdateItem {
+	return NewNSCollectionViewUpdateItem()
+}
 
 // The index path of the item before the update.
 //

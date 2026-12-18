@@ -193,8 +193,12 @@ func NewNSCollectionViewLayoutInvalidationContext() NSCollectionViewLayoutInvali
 	return rv
 }
 
-// Deprecated: use NewNSCollectionViewLayoutInvalidationContext instead.
-var NewCollectionViewLayoutInvalidationContext = NewNSCollectionViewLayoutInvalidationContext
+// Deprecated: Use [NewNSCollectionViewLayoutInvalidationContext] instead.
+//
+//go:fix inline
+func NewCollectionViewLayoutInvalidationContext() NSCollectionViewLayoutInvalidationContext {
+	return NewNSCollectionViewLayoutInvalidationContext()
+}
 
 // Marks the specified items as invalid so that their layout information can
 // be updated.

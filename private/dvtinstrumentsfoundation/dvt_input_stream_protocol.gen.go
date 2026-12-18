@@ -46,6 +46,9 @@ func (o DVTInputStreamObject) HasData() bool {
 	return rv
 }
 func (o DVTInputStreamObject) PeekError(peek uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("peek:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "peek:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("peek:error:"), peek)
 	if err != nil {
 		return nil, err
@@ -53,6 +56,9 @@ func (o DVTInputStreamObject) PeekError(peek uint64) (objectivec.IObject, error)
 	return objectivec.Object{ID: rv}, nil
 }
 func (o DVTInputStreamObject) ReadError(read uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("read:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "read:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("read:error:"), read)
 	if err != nil {
 		return nil, err

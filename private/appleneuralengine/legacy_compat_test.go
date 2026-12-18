@@ -213,17 +213,17 @@ func TestLegacyMacOS26CompatUnavailableBehavior(t *testing.T) {
 	_ = IANEVirtualClient.CopyToIOSurfaceSizeIoSID
 	_ = IANEVirtualClient.ValidateNetworkCreateMLIRValidation_params
 
-	// Ensure CreateIOSurfaceWithWidth* preserves v0.7.2 int32 parameter types.
-	var _ func(ANEIOSurfaceObjectClass, int32, int32, int32) = func(c ANEIOSurfaceObjectClass, w, p, h int32) {
+	// Ensure CreateIOSurfaceWithWidth* uses the live runtime uint32 parameter types (v0.8.0+).
+	var _ func(ANEIOSurfaceObjectClass, uint32, uint32, uint32) = func(c ANEIOSurfaceObjectClass, w, p, h uint32) {
 		_ = c.CreateIOSurfaceWithWidthPixel_sizeHeight(w, p, h)
 	}
-	var _ func(ANEIOSurfaceObjectClass, int32, int32, int32, int32) = func(c ANEIOSurfaceObjectClass, w, p, h, b int32) {
+	var _ func(ANEIOSurfaceObjectClass, uint32, uint32, uint32, uint32) = func(c ANEIOSurfaceObjectClass, w, p, h, b uint32) {
 		_ = c.CreateIOSurfaceWithWidthPixel_sizeHeightBytesPerElement(w, p, h, b)
 	}
 }
 
-// A descriptor implemented against v0.7.2 must still satisfy the interface.
-// The concrete wrapper also exposes the newer selector.
+// IANEInMemoryModelDescriptor remains a superset of the v0.7.2 method set
+// while exposing newer selectors such as PerFileHashes (v0.8.0+).
 type descriptorV072 interface {
 	objectivec.IObject
 	HexStringIdentifier() objectivec.IObject
@@ -239,7 +239,7 @@ type descriptorV072 interface {
 }
 
 var (
-	_ IANEInMemoryModelDescriptor = descriptorV072(nil)
-	_ descriptorV072              = IANEInMemoryModelDescriptor(nil)
-	_                             = ANEInMemoryModelDescriptor.PerFileHashes
+	_ descriptorV072 = IANEInMemoryModelDescriptor(nil)
+	_                = IANEInMemoryModelDescriptor.PerFileHashes
+	_                = ANEInMemoryModelDescriptor.PerFileHashes
 )

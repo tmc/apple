@@ -138,12 +138,16 @@ func (_PipeClass PipeClass) Pipe() NSPipe {
 //
 // You use the returned file handle to read from the pipe using
 // [NSFileHandle]’s read methods—[NSFileHandle.AvailableData],
-// [NSFileHandle.ReadDataToEndOfFile], and [NSFileHandle.ReadDataOfLength].
+// [readDataToEndOfFile()], and [readData(ofLength:)].
 //
-// You don’t need to send [NSFileHandle.CloseFile] to this object or
-// explicitly release the object after you have finished using it.
+// You don’t need to send [closeFile()] to this object or explicitly release
+// the object after you have finished using it.
 //
 // See: https://developer.apple.com/documentation/Foundation/Pipe/fileHandleForReading
+//
+// [closeFile()]: https://developer.apple.com/documentation/Foundation/FileHandle/closeFile()
+// [readData(ofLength:)]: https://developer.apple.com/documentation/Foundation/FileHandle/readData(ofLength:)
+// [readDataToEndOfFile()]: https://developer.apple.com/documentation/Foundation/FileHandle/readDataToEndOfFile()
 func (p Pipe) FileHandleForReading() INSFileHandle {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("fileHandleForReading"))
 	return NSFileHandleFromID(objc.ID(rv))
@@ -156,12 +160,15 @@ func (p Pipe) FileHandleForReading() INSFileHandle {
 // This object is automatically deallocated when the receiver is deallocated.
 //
 // You use the returned file handle to write to the pipe using
-// [NSFileHandle]’s [NSFileHandle.WriteData] method. When you are finished
-// writing data to this object, send it a [NSFileHandle.CloseFile] message to
-// delete the descriptor. Deleting the descriptor causes the reading process
-// to receive an end-of-data signal (an empty [NSData] object).
+// [NSFileHandle]’s [write(_:)] method. When you are finished writing data
+// to this object, send it a [closeFile()] message to delete the descriptor.
+// Deleting the descriptor causes the reading process to receive an
+// end-of-data signal (an empty [NSData] object).
 //
 // See: https://developer.apple.com/documentation/Foundation/Pipe/fileHandleForWriting
+//
+// [closeFile()]: https://developer.apple.com/documentation/Foundation/FileHandle/closeFile()
+// [write(_:)]: https://developer.apple.com/documentation/Foundation/FileHandle/write(_:)
 func (p Pipe) FileHandleForWriting() INSFileHandle {
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("fileHandleForWriting"))
 	return NSFileHandleFromID(objc.ID(rv))

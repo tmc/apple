@@ -350,8 +350,12 @@ func NewNSPrintInfo() NSPrintInfo {
 	return rv
 }
 
-// Deprecated: use NewNSPrintInfo instead.
-var NewPrintInfo = NewNSPrintInfo
+// Deprecated: Use [NewNSPrintInfo] instead.
+//
+//go:fix inline
+func NewPrintInfo() NSPrintInfo {
+	return NewNSPrintInfo()
+}
 
 // Creates a printing information object from data in an unarchiver.
 //
@@ -362,8 +366,12 @@ func NewNSPrintInfoWithCoder(coder foundation.INSCoder) NSPrintInfo {
 	return NSPrintInfoFromID(rv)
 }
 
-// Deprecated: use NewNSPrintInfoWithCoder instead.
-var NewPrintInfoWithCoder = NewNSPrintInfoWithCoder
+// Deprecated: Use [NewNSPrintInfoWithCoder] instead.
+//
+//go:fix inline
+func NewPrintInfoWithCoder(coder foundation.INSCoder) NSPrintInfo {
+	return NewNSPrintInfoWithCoder(coder)
+}
 
 // Returns a printing information object initialized with the parameters in
 // the specified dictionary.
@@ -392,8 +400,12 @@ func NewNSPrintInfoWithDictionary(attributes foundation.INSDictionary) NSPrintIn
 	return NSPrintInfoFromID(rv)
 }
 
-// Deprecated: use NewNSPrintInfoWithDictionary instead.
-var NewPrintInfoWithDictionary = NewNSPrintInfoWithDictionary
+// Deprecated: Use [NewNSPrintInfoWithDictionary] instead.
+//
+//go:fix inline
+func NewPrintInfoWithDictionary(attributes foundation.INSDictionary) NSPrintInfo {
+	return NewNSPrintInfoWithDictionary(attributes)
+}
 
 // Returns a printing information object initialized with the parameters in
 // the specified dictionary.

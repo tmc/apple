@@ -55,6 +55,9 @@ type GTMioTraceDataProtocol interface {
 	// DrawCount protocol.
 	DrawCount() uint64
 
+	// DrawIndexFromFunctionIndexSubCommandIndex protocol.
+	DrawIndexFromFunctionIndexSubCommandIndex(index uint64, index2 int32) uint64
+
 	// DrawTraceCount protocol.
 	DrawTraceCount() uint64
 
@@ -328,6 +331,10 @@ func (o GTMioTraceDataProtocolObject) DatabaseInternal() uint64 {
 }
 func (o GTMioTraceDataProtocolObject) DrawCount() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("drawCount"))
+	return rv
+}
+func (o GTMioTraceDataProtocolObject) DrawIndexFromFunctionIndexSubCommandIndex(index uint64, index2 int32) uint64 {
+	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("drawIndexFromFunctionIndex:subCommandIndex:"), index, index2)
 	return rv
 }
 func (o GTMioTraceDataProtocolObject) DrawTraceCount() uint64 {

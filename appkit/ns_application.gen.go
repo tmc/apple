@@ -9,6 +9,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -1289,8 +1290,12 @@ func NewNSApplication() NSApplication {
 	return rv
 }
 
-// Deprecated: use NewNSApplication instead.
-var NewApplication = NewNSApplication
+// Deprecated: Use [NewNSApplication] instead.
+//
+//go:fix inline
+func NewApplication() NSApplication {
+	return NewNSApplication()
+}
 
 // Creates a new responder object with data in an unarchiver.
 //
@@ -1303,8 +1308,12 @@ func NewNSApplicationWithCoder(coder foundation.INSCoder) NSApplication {
 	return NSApplicationFromID(rv)
 }
 
-// Deprecated: use NewNSApplicationWithCoder instead.
-var NewApplicationWithCoder = NewNSApplicationWithCoder
+// Deprecated: Use [NewNSApplicationWithCoder] instead.
+//
+//go:fix inline
+func NewApplicationWithCoder(coder foundation.INSCoder) NSApplication {
+	return NewNSApplicationWithCoder(coder)
+}
 
 // Returns the next event matching a given mask, or `nil` if no such event is
 // found before a specified expiration date.
@@ -5754,14 +5763,24 @@ func (a NSApplication) RestoreWindowWithIdentifierState(ctx context.Context, ide
 		val *NSWindow
 		err error
 	}
-	done := make(chan result, 1)
-	a.RestoreWindowWithIdentifierStateCompletionHandler(identifier, state, func(val *NSWindow, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	a.RestoreWindowWithIdentifierStateCompletionHandler(identifier, state, func(val *NSWindow, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -257,9 +257,12 @@ type NSToolbarDelegateConfig struct {
 
 // NewNSToolbarDelegate creates an Objective-C object implementing the [NSToolbarDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSToolbarDelegateObject] satisfies the [NSToolbarDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -268,144 +271,146 @@ type NSToolbarDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nstoolbardelegate
 func NewNSToolbarDelegate(config NSToolbarDelegateConfig) NSToolbarDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSToolbarDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.ItemForItemIdentifierWillBeInsertedIntoToolbar != nil {
-		fn := config.ItemForItemIdentifierWillBeInsertedIntoToolbar
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, toolbarID objc.ID, itemIdentifierID objc.ID, flag bool) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSToolbarDelegate", "toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:")
-					}
-				}()
-				toolbar := NSToolbarFromID(toolbarID)
-				itemIdentifier := NSToolbarItemIdentifier(objc.GoString(objc.Send[*byte](itemIdentifierID, objc.Sel("UTF8String"))))
-				_delegateResult := fn(toolbar, itemIdentifier, flag).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillAddItem != nil {
-		fn := config.WillAddItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("toolbarWillAddItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSToolbarDelegate", "toolbarWillAddItem:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidRemoveItem != nil {
-		fn := config.DidRemoveItem
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("toolbarDidRemoveItem:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSToolbarDelegate", "toolbarDidRemoveItem:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ImmovableItemIdentifiers != nil {
-		fn := config.ImmovableItemIdentifiers
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("toolbarImmovableItemIdentifiers:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, toolbarID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSToolbarDelegate", "toolbarImmovableItemIdentifiers:")
-					}
-				}()
-				toolbar := NSToolbarFromID(toolbarID)
-				_delegateResult := fn(toolbar).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ItemIdentifierCanBeInsertedAtIndex != nil {
-		fn := config.ItemIdentifierCanBeInsertedAtIndex
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("toolbar:itemIdentifier:canBeInsertedAtIndex:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, toolbarID objc.ID, itemIdentifierID objc.ID, index int) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSToolbarDelegate", "toolbar:itemIdentifier:canBeInsertedAtIndex:")
-					}
-				}()
-				toolbar := NSToolbarFromID(toolbarID)
-				itemIdentifier := NSToolbarItemIdentifier(objc.GoString(objc.Send[*byte](itemIdentifierID, objc.Sel("UTF8String"))))
-				_delegateResult := fn(toolbar, itemIdentifier, index)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSToolbarDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSToolbarDelegate.New(&config, []bool{
+		config.ItemForItemIdentifierWillBeInsertedIntoToolbar != nil,
+		config.WillAddItem != nil,
+		config.DidRemoveItem != nil,
+		config.ImmovableItemIdentifiers != nil,
+		config.ItemIdentifierCanBeInsertedAtIndex != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSToolbarDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSToolbarDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSToolbarDelegateObjectFromID(instance)
 }
+
+// delegateClassNSToolbarDelegate holds the Objective-C classes behind
+// [NewNSToolbarDelegate]. Its methods are shared by every object and find the
+// object's [NSToolbarDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSToolbarDelegate = objc.NewDelegateClass("NSToolbarDelegate",
+	objc.DelegateMethod{
+		Selector: "toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:",
+		Fn: func(self objc.ID, _cmd objc.SEL, toolbarID objc.ID, itemIdentifierID objc.ID, flag bool) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSToolbarDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ItemForItemIdentifierWillBeInsertedIntoToolbar == nil {
+				return
+			}
+			fn := _delegateConfig.ItemForItemIdentifierWillBeInsertedIntoToolbar
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSToolbarDelegate", "toolbar:itemForItemIdentifier:willBeInsertedIntoToolbar:")
+				}
+			}()
+			toolbar := NSToolbarFromID(toolbarID)
+			itemIdentifier := NSToolbarItemIdentifier(objc.GoString(objc.Send[*byte](itemIdentifierID, objc.Sel("UTF8String"))))
+			_delegateResult = fn(toolbar, itemIdentifier, flag).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "toolbarWillAddItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSToolbarDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillAddItem == nil {
+				return
+			}
+			fn := _delegateConfig.WillAddItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSToolbarDelegate", "toolbarWillAddItem:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "toolbarDidRemoveItem:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSToolbarDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidRemoveItem == nil {
+				return
+			}
+			fn := _delegateConfig.DidRemoveItem
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSToolbarDelegate", "toolbarDidRemoveItem:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "toolbarImmovableItemIdentifiers:",
+		Fn: func(self objc.ID, _cmd objc.SEL, toolbarID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSToolbarDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ImmovableItemIdentifiers == nil {
+				return
+			}
+			fn := _delegateConfig.ImmovableItemIdentifiers
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSToolbarDelegate", "toolbarImmovableItemIdentifiers:")
+				}
+			}()
+			toolbar := NSToolbarFromID(toolbarID)
+			_delegateResult = fn(toolbar).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "toolbar:itemIdentifier:canBeInsertedAtIndex:",
+		Fn: func(self objc.ID, _cmd objc.SEL, toolbarID objc.ID, itemIdentifierID objc.ID, index int) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSToolbarDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ItemIdentifierCanBeInsertedAtIndex == nil {
+				return
+			}
+			fn := _delegateConfig.ItemIdentifierCanBeInsertedAtIndex
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSToolbarDelegate", "toolbar:itemIdentifier:canBeInsertedAtIndex:")
+				}
+			}()
+			toolbar := NSToolbarFromID(toolbarID)
+			itemIdentifier := NSToolbarItemIdentifier(objc.GoString(objc.Send[*byte](itemIdentifierID, objc.Sel("UTF8String"))))
+			_delegateResult = fn(toolbar, itemIdentifier, index)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

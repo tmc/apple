@@ -9,7 +9,6 @@ import (
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/kernel"
-	"github.com/tmc/apple/objc"
 )
 
 type unavailableSymbolError struct {
@@ -142,7 +141,7 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _oSActivityApply func(activity OSActivity, block unsafe.Pointer)
+var _oSActivityApply func(activity OSActivity, block OSBlock)
 var _oSActivityApplyErr error
 
 // TryOSActivityApply is like [OSActivityApply] but returns an error
@@ -151,10 +150,7 @@ func TryOSActivityApply(activity OSActivity, block OSBlock) error {
 	if _oSActivityApply == nil {
 		return symbolCallError("os_activity_apply", "10.12", _oSActivityApplyErr)
 	}
-	_block0Value := objc.NewBlock(func(_ objc.Block) { block() })
-	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
-	_oSActivityApply(activity, _block0)
+	_oSActivityApply(activity, block)
 	return nil
 }
 

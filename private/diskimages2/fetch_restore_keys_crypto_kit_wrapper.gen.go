@@ -9,7 +9,6 @@ import (
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
-	"github.com/tmc/apple/security"
 )
 
 // The class instance for the [FetchRestoreKeysCryptoKitWrapper] class.
@@ -85,7 +84,6 @@ func (_FetchRestoreKeysCryptoKitWrapperClass FetchRestoreKeysCryptoKitWrapperCla
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_FetchRestoreKeysCryptoKitWrapperClass.class), objc.Sel("convertPrivateKeyToPEMWithX963PrivateKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -95,7 +93,6 @@ func (_FetchRestoreKeysCryptoKitWrapperClass FetchRestoreKeysCryptoKitWrapperCla
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_FetchRestoreKeysCryptoKitWrapperClass.class), objc.Sel("convertPrivateKeyTox963WithPemPrivateKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -105,17 +102,15 @@ func (_FetchRestoreKeysCryptoKitWrapperClass FetchRestoreKeysCryptoKitWrapperCla
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_FetchRestoreKeysCryptoKitWrapperClass.class), objc.Sel("unwrapEncryptionKeyWithWrappedKey:encapsulatedKey:privateKey:error:"), key, key2, key3, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
-func (_FetchRestoreKeysCryptoKitWrapperClass FetchRestoreKeysCryptoKitWrapperClass) WrappedDataDictionaryWithCertWithPlainTextCertificateError(text objectivec.IObject, certificate security.SecCertificateRef) (objectivec.IObject, error) {
+func (_FetchRestoreKeysCryptoKitWrapperClass FetchRestoreKeysCryptoKitWrapperClass) WrappedDataDictionaryWithCertWithPlainTextCertificateError(text objectivec.IObject, certificate uintptr) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_FetchRestoreKeysCryptoKitWrapperClass.class), objc.Sel("wrappedDataDictionaryWithCertWithPlainText:certificate:error:"), text, certificate, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil

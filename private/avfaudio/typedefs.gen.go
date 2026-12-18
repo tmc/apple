@@ -18,9 +18,6 @@ type AudioStreamPacketDescriptionRef uintptr
 type AveragerRef uintptr
 
 // SPI: undocumented; may change or disappear between OS releases.
-type OpaqueAUGraphRef uintptr
-
-// SPI: undocumented; may change or disappear between OS releases.
 type OpaqueAudioComponentRef uintptr
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -34,9 +31,6 @@ type OpaqueExtAudioFileRef uintptr
 
 // SPI: undocumented; may change or disappear between OS releases.
 type OpaqueMusicEventIteratorRef uintptr
-
-// SPI: undocumented; may change or disappear between OS releases.
-type OpaqueMusicPlayerRef uintptr
 
 // SPI: undocumented; may change or disappear between OS releases.
 type OpaqueMusicSequenceRef uintptr

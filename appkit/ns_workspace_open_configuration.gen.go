@@ -221,8 +221,12 @@ func NewNSWorkspaceOpenConfiguration() NSWorkspaceOpenConfiguration {
 	return rv
 }
 
-// Deprecated: use NewNSWorkspaceOpenConfiguration instead.
-var NewWorkspaceOpenConfiguration = NewNSWorkspaceOpenConfiguration
+// Deprecated: Use [NewNSWorkspaceOpenConfiguration] instead.
+//
+//go:fix inline
+func NewWorkspaceOpenConfiguration() NSWorkspaceOpenConfiguration {
+	return NewNSWorkspaceOpenConfiguration()
+}
 
 // Creates and returns a new workspace configuration object containing default
 // values.

@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -140,11 +141,13 @@ func NewPLKQueue() PLKQueue {
 var _plkqueue_setkqueueblock_p0_key byte
 
 func (p PLKQueue) SetKQueueBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("setKQueueBlock:"), _block0)
 }
 func (p PLKQueue) InitWithPathWithDispatchQueueWithBlock(path objectivec.IObject, queue objectivec.IObject, block VoidHandler) PLKQueue {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[PLKQueue](p.ID, objc.Sel("initWithPath:withDispatchQueue:withBlock:"), path, queue, _block2)
 	return rv
 }
@@ -202,29 +205,10 @@ func (p PLKQueue) SetPath(value string) {
 // SetKQueueBlockSync is a synchronous wrapper around [PLKQueue.SetKQueueBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLKQueue) SetKQueueBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.SetKQueueBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithPathWithDispatchQueueWithBlockSync is a synchronous wrapper around [PLKQueue.InitWithPathWithDispatchQueueWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (p PLKQueue) InitWithPathWithDispatchQueueWithBlockSync(ctx context.Context, path objectivec.IObject, queue objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	p.InitWithPathWithDispatchQueueWithBlock(path, queue, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

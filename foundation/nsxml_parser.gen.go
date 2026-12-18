@@ -248,8 +248,12 @@ func NewNSXMLParserWithContentsOfURL(url INSURL) XMLParser {
 	return XMLParserFromID(rv)
 }
 
-// Deprecated: use NewNSXMLParserWithContentsOfURL instead.
-var NewXMLParserWithContentsOfURL = NewNSXMLParserWithContentsOfURL
+// Deprecated: Use [NewNSXMLParserWithContentsOfURL] instead.
+//
+//go:fix inline
+func NewXMLParserWithContentsOfURL(url INSURL) XMLParser {
+	return NewNSXMLParserWithContentsOfURL(url)
+}
 
 // Initializes a parser with the XML contents encapsulated in a given data
 // object.
@@ -271,8 +275,12 @@ func NewNSXMLParserWithData(data INSData) XMLParser {
 	return XMLParserFromID(rv)
 }
 
-// Deprecated: use NewNSXMLParserWithData instead.
-var NewXMLParserWithData = NewNSXMLParserWithData
+// Deprecated: Use [NewNSXMLParserWithData] instead.
+//
+//go:fix inline
+func NewXMLParserWithData(data INSData) XMLParser {
+	return NewNSXMLParserWithData(data)
+}
 
 // Initializes a parser with the XML contents from the specified stream and
 // parses it.
@@ -292,8 +300,12 @@ func NewNSXMLParserWithStream(stream INSInputStream) XMLParser {
 	return XMLParserFromID(rv)
 }
 
-// Deprecated: use NewNSXMLParserWithStream instead.
-var NewXMLParserWithStream = NewNSXMLParserWithStream
+// Deprecated: Use [NewNSXMLParserWithStream] instead.
+//
+//go:fix inline
+func NewXMLParserWithStream(stream INSInputStream) XMLParser {
+	return NewNSXMLParserWithStream(stream)
+}
 
 // Initializes a parser with the XML content referenced by the given URL.
 //

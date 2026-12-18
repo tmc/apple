@@ -130,8 +130,12 @@ func NewNSSpecifierTest() NSSpecifierTest {
 	return rv
 }
 
-// Deprecated: use NewNSSpecifierTest instead.
-var NewSpecifierTest = NewNSSpecifierTest
+// Deprecated: Use [NewNSSpecifierTest] instead.
+//
+//go:fix inline
+func NewSpecifierTest() NSSpecifierTest {
+	return NewNSSpecifierTest()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSSpecifierTest/init(coder:)
 func NewNSSpecifierTestWithCoder(inCoder INSCoder) NSSpecifierTest {
@@ -140,8 +144,12 @@ func NewNSSpecifierTestWithCoder(inCoder INSCoder) NSSpecifierTest {
 	return NSSpecifierTestFromID(rv)
 }
 
-// Deprecated: use NewNSSpecifierTestWithCoder instead.
-var NewSpecifierTestWithCoder = NewNSSpecifierTestWithCoder
+// Deprecated: Use [NewNSSpecifierTestWithCoder] instead.
+//
+//go:fix inline
+func NewSpecifierTestWithCoder(inCoder INSCoder) NSSpecifierTest {
+	return NewNSSpecifierTestWithCoder(inCoder)
+}
 
 // Returns a specifier test initialized to evaluate a test object against an
 // object specified by an object specifier using a given comparison operation.
@@ -164,8 +172,12 @@ func NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject(obj1 INSS
 	return NSSpecifierTestFromID(rv)
 }
 
-// Deprecated: use NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject instead.
-var NewSpecifierTestWithObjectSpecifierComparisonOperatorTestObject = NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject
+// Deprecated: Use [NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject] instead.
+//
+//go:fix inline
+func NewSpecifierTestWithObjectSpecifierComparisonOperatorTestObject(obj1 INSScriptObjectSpecifier, compOp NSTestComparisonOperation, obj2 objectivec.IObject) NSSpecifierTest {
+	return NewNSSpecifierTestWithObjectSpecifierComparisonOperatorTestObject(obj1, compOp, obj2)
+}
 
 // Returns a specifier test initialized to evaluate a test object against an
 // object specified by an object specifier using a given comparison operation.

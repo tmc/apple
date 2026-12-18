@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -446,7 +447,8 @@ func NewPLCoreStorage() PLCoreStorage {
 }
 
 func (p PLCoreStorage) _updateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("_updateEntry:withBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) AddAggdModeKeys() {
@@ -472,11 +474,13 @@ func (p PLCoreStorage) BlockingFlushQueuesWithTimeout(queues objectivec.IObject,
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("blockingFlushQueues:withTimeout:"), queues, timeout)
 }
 func (p PLCoreStorage) BlockingUpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("blockingUpdateEntry:withBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) BlockingWriteEntryWithCompletionBlock(entry objectivec.IObject, block VoidHandler) int64 {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[int64](p.ID, objc.Sel("blockingWriteEntry:withCompletionBlock:"), entry, _block1)
 	return rv
 }
@@ -518,11 +522,13 @@ func (p PLCoreStorage) DeleteEntryForKeyWithRowID(key objectivec.IObject, id int
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("deleteEntryForKey:WithRowID:"), key, id)
 }
 func (p PLCoreStorage) DispatchAsyncForEntryKeyWithBlock(key objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dispatchAsyncForEntryKey:withBlock:"), key, _block1)
 }
 func (p PLCoreStorage) DispatchSyncForEntryKeyWithBlock(key objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("dispatchSyncForEntryKey:withBlock:"), key, _block1)
 }
 func (p PLCoreStorage) EntriesForKey(key objectivec.IObject) objectivec.IObject {
@@ -610,7 +616,8 @@ func (p PLCoreStorage) LogPreUnlockState(state bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logPreUnlockState:"), state)
 }
 func (p PLCoreStorage) ProcessEntriesForKeyWithPropertiesWithBlock(key objectivec.IObject, properties objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("processEntriesForKey:withProperties:withBlock:"), key, properties, _block2)
 }
 func (p PLCoreStorage) ProcessIDEntryForPid(pid int32) objectivec.IObject {
@@ -668,7 +675,8 @@ func (p PLCoreStorage) StopStorage() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("stopStorage"))
 }
 func (p PLCoreStorage) UpdateEntryWithBlock(entry objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateEntry:withBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) VerifySchemaVersionOfTableMatchesExpectedVersion(table objectivec.IObject, version float64) int16 {
@@ -682,7 +690,8 @@ func (p PLCoreStorage) WriteAggregateEntry(entry objectivec.IObject) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeAggregateEntry:"), entry)
 }
 func (p PLCoreStorage) WriteEntriesWithCompletionBlock(entries objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeEntries:withCompletionBlock:"), entries, _block1)
 }
 func (p PLCoreStorage) WriteEntry(entry objectivec.IObject) int64 {
@@ -690,7 +699,8 @@ func (p PLCoreStorage) WriteEntry(entry objectivec.IObject) int64 {
 	return rv
 }
 func (p PLCoreStorage) WriteEntryWithCompletionBlock(entry objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("writeEntry:withCompletionBlock:"), entry, _block1)
 }
 func (p PLCoreStorage) WriteProportionateAggregateEntryWithStartDateWithEndDate(entry objectivec.IObject, date objectivec.IObject, date2 objectivec.IObject) {
@@ -885,134 +895,98 @@ func (p PLCoreStorage) SetUuid(value string) {
 // _updateEntryWithBlockSync is a synchronous wrapper around [PLCoreStorage._updateEntryWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) _updateEntryWithBlockSync(ctx context.Context, entry objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p._updateEntryWithBlock(entry, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // BlockingUpdateEntryWithBlockSync is a synchronous wrapper around [PLCoreStorage.BlockingUpdateEntryWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) BlockingUpdateEntryWithBlockSync(ctx context.Context, entry objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.BlockingUpdateEntryWithBlock(entry, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // BlockingWriteEntryWithCompletionBlockSync is a synchronous wrapper around [PLCoreStorage.BlockingWriteEntryWithCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) BlockingWriteEntryWithCompletionBlockSync(ctx context.Context, entry objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.BlockingWriteEntryWithCompletionBlock(entry, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // DispatchAsyncForEntryKeyWithBlockSync is a synchronous wrapper around [PLCoreStorage.DispatchAsyncForEntryKeyWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) DispatchAsyncForEntryKeyWithBlockSync(ctx context.Context, key objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.DispatchAsyncForEntryKeyWithBlock(key, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // DispatchSyncForEntryKeyWithBlockSync is a synchronous wrapper around [PLCoreStorage.DispatchSyncForEntryKeyWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) DispatchSyncForEntryKeyWithBlockSync(ctx context.Context, key objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.DispatchSyncForEntryKeyWithBlock(key, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // ProcessEntriesForKeyWithPropertiesWithBlockSync is a synchronous wrapper around [PLCoreStorage.ProcessEntriesForKeyWithPropertiesWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) ProcessEntriesForKeyWithPropertiesWithBlockSync(ctx context.Context, key objectivec.IObject, properties objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.ProcessEntriesForKeyWithPropertiesWithBlock(key, properties, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // UpdateEntryWithBlockSync is a synchronous wrapper around [PLCoreStorage.UpdateEntryWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) UpdateEntryWithBlockSync(ctx context.Context, entry objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.UpdateEntryWithBlock(entry, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WriteEntriesWithCompletionBlockSync is a synchronous wrapper around [PLCoreStorage.WriteEntriesWithCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) WriteEntriesWithCompletionBlockSync(ctx context.Context, entries objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.WriteEntriesWithCompletionBlock(entries, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // WriteEntryWithCompletionBlockSync is a synchronous wrapper around [PLCoreStorage.WriteEntryWithCompletionBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLCoreStorage) WriteEntryWithCompletionBlockSync(ctx context.Context, entry objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.WriteEntryWithCompletionBlock(entry, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

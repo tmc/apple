@@ -230,8 +230,12 @@ func NewNSDatePickerCell() NSDatePickerCell {
 	return rv
 }
 
-// Deprecated: use NewNSDatePickerCell instead.
-var NewDatePickerCell = NewNSDatePickerCell
+// Deprecated: Use [NewNSDatePickerCell] instead.
+//
+//go:fix inline
+func NewDatePickerCell() NSDatePickerCell {
+	return NewNSDatePickerCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -255,8 +259,12 @@ func NewNSDatePickerCellImageCell(image INSImage) NSDatePickerCell {
 	return NSDatePickerCellFromID(rv)
 }
 
-// Deprecated: use NewNSDatePickerCellImageCell instead.
-var NewDatePickerCellImageCell = NewNSDatePickerCellImageCell
+// Deprecated: Use [NewNSDatePickerCellImageCell] instead.
+//
+//go:fix inline
+func NewDatePickerCellImageCell(image INSImage) NSDatePickerCell {
+	return NewNSDatePickerCellImageCell(image)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/init(textCell:)
 func NewNSDatePickerCellTextCell(string_ string) NSDatePickerCell {
@@ -265,8 +273,12 @@ func NewNSDatePickerCellTextCell(string_ string) NSDatePickerCell {
 	return NSDatePickerCellFromID(rv)
 }
 
-// Deprecated: use NewNSDatePickerCellTextCell instead.
-var NewDatePickerCellTextCell = NewNSDatePickerCellTextCell
+// Deprecated: Use [NewNSDatePickerCellTextCell] instead.
+//
+//go:fix inline
+func NewDatePickerCellTextCell(string_ string) NSDatePickerCell {
+	return NewNSDatePickerCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSDatePickerCell/init(coder:)
 func NewNSDatePickerCellWithCoder(coder foundation.INSCoder) NSDatePickerCell {
@@ -275,8 +287,12 @@ func NewNSDatePickerCellWithCoder(coder foundation.INSCoder) NSDatePickerCell {
 	return NSDatePickerCellFromID(rv)
 }
 
-// Deprecated: use NewNSDatePickerCellWithCoder instead.
-var NewDatePickerCellWithCoder = NewNSDatePickerCellWithCoder
+// Deprecated: Use [NewNSDatePickerCellWithCoder] instead.
+//
+//go:fix inline
+func NewDatePickerCellWithCoder(coder foundation.INSCoder) NSDatePickerCell {
+	return NewNSDatePickerCellWithCoder(coder)
+}
 
 // The cell’s background color.
 //

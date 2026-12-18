@@ -305,8 +305,12 @@ func NewNSMutableAttributedString() NSMutableAttributedString {
 	return rv
 }
 
-// Deprecated: use NewNSMutableAttributedString instead.
-var NewMutableAttributedString = NewNSMutableAttributedString
+// Deprecated: Use [NewNSMutableAttributedString] instead.
+//
+//go:fix inline
+func NewMutableAttributedString() NSMutableAttributedString {
+	return NewNSMutableAttributedString()
+}
 
 // Creates an attributed string with an adaptive image glyph and applies the
 // specified attributes to it.
@@ -327,8 +331,12 @@ func NewNSMutableAttributedStringWithAdaptiveImageGlyphAttributes(adaptiveImageG
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithAdaptiveImageGlyphAttributes instead.
-var NewMutableAttributedStringWithAdaptiveImageGlyphAttributes = NewNSMutableAttributedStringWithAdaptiveImageGlyphAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithAdaptiveImageGlyphAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithAdaptiveImageGlyphAttributes(adaptiveImageGlyph objectivec.IObject, attributes INSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithAdaptiveImageGlyphAttributes(adaptiveImageGlyph, attributes)
+}
 
 // Creates an attributed string with an attachment and applies the specified
 // attributes to it.
@@ -348,8 +356,12 @@ func NewNSMutableAttributedStringWithAttachmentAttributes(attachment objectivec.
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithAttachmentAttributes instead.
-var NewMutableAttributedStringWithAttachmentAttributes = NewNSMutableAttributedStringWithAttachmentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithAttachmentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithAttachmentAttributes(attachment objectivec.IObject, attributes INSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithAttachmentAttributes(attachment, attributes)
+}
 
 // Creates a new attributed string from the contents of another attributed
 // string.
@@ -368,8 +380,12 @@ func NewNSMutableAttributedStringWithAttributedString(attrStr INSAttributedStrin
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithAttributedString instead.
-var NewMutableAttributedStringWithAttributedString = NewNSMutableAttributedStringWithAttributedString
+// Deprecated: Use [NewNSMutableAttributedStringWithAttributedString] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithAttributedString(attrStr INSAttributedString) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithAttributedString(attrStr)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSAttributedString/init(coder:)
 func NewNSMutableAttributedStringWithCoder(coder INSCoder) NSMutableAttributedString {
@@ -378,8 +394,12 @@ func NewNSMutableAttributedStringWithCoder(coder INSCoder) NSMutableAttributedSt
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithCoder instead.
-var NewMutableAttributedStringWithCoder = NewNSMutableAttributedStringWithCoder
+// Deprecated: Use [NewNSMutableAttributedStringWithCoder] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithCoder(coder INSCoder) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithCoder(coder)
+}
 
 // Creates an attributed string from the contents of a specified URL that
 // contains Markdown-formatted data using the provided options.
@@ -408,7 +428,6 @@ func NewNSMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLEr
 	instance := getNSMutableAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfMarkdownFileAtURL:options:baseURL:error:"), markdownFile, options, baseURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableAttributedString{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -417,8 +436,12 @@ func NewNSMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLEr
 	return NSMutableAttributedStringFromID(rv), nil
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError instead.
-var NewMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError = NewNSMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError
+// Deprecated: Use [NewNSMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError(markdownFile INSURL, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSMutableAttributedString, error) {
+	return NewNSMutableAttributedStringWithContentsOfMarkdownFileAtURLOptionsBaseURLError(markdownFile, options, baseURL)
+}
 
 // Creates an attributed string from the contents of the specified data
 // object.
@@ -468,7 +491,6 @@ func NewNSMutableAttributedStringWithDataOptionsDocumentAttributesError(data INS
 	instance := getNSMutableAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:options:documentAttributes:error:"), data, options, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableAttributedString{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -477,8 +499,12 @@ func NewNSMutableAttributedStringWithDataOptionsDocumentAttributesError(data INS
 	return NSMutableAttributedStringFromID(rv), nil
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithDataOptionsDocumentAttributesError instead.
-var NewMutableAttributedStringWithDataOptionsDocumentAttributesError = NewNSMutableAttributedStringWithDataOptionsDocumentAttributesError
+// Deprecated: Use [NewNSMutableAttributedStringWithDataOptionsDocumentAttributesError] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithDataOptionsDocumentAttributesError(data INSData, options INSDictionary, dict *NSDictionary) (NSMutableAttributedString, error) {
+	return NewNSMutableAttributedStringWithDataOptionsDocumentAttributesError(data, options, dict)
+}
 
 // Creates an attributed string from Microsoft Word format data in the
 // specified data object.
@@ -501,8 +527,12 @@ func NewNSMutableAttributedStringWithDocFormatDocumentAttributes(data INSData, d
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithDocFormatDocumentAttributes instead.
-var NewMutableAttributedStringWithDocFormatDocumentAttributes = NewNSMutableAttributedStringWithDocFormatDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithDocFormatDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithDocFormatDocumentAttributes(data INSData, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithDocFormatDocumentAttributes(data, dict)
+}
 
 // Initializes a new attributed string object from the data at the specified
 // URL.
@@ -545,7 +575,6 @@ func NewNSMutableAttributedStringWithFileURLOptionsDocumentAttributesError(url I
 	instance := getNSMutableAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithFileURL:options:documentAttributes:error:"), url, options, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableAttributedString{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -554,8 +583,12 @@ func NewNSMutableAttributedStringWithFileURLOptionsDocumentAttributesError(url I
 	return NSMutableAttributedStringFromID(rv), nil
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithFileURLOptionsDocumentAttributesError instead.
-var NewMutableAttributedStringWithFileURLOptionsDocumentAttributesError = NewNSMutableAttributedStringWithFileURLOptionsDocumentAttributesError
+// Deprecated: Use [NewNSMutableAttributedStringWithFileURLOptionsDocumentAttributesError] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithFileURLOptionsDocumentAttributesError(url INSURL, options INSDictionary, dict *NSDictionary) (NSMutableAttributedString, error) {
+	return NewNSMutableAttributedStringWithFileURLOptionsDocumentAttributesError(url, options, dict)
+}
 
 // Initializes an attributed string by substituting arguments into a specially
 // formatted string.
@@ -587,8 +620,12 @@ func NewNSMutableAttributedStringWithFormatOptionsLocale(format INSAttributedStr
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithFormatOptionsLocale instead.
-var NewMutableAttributedStringWithFormatOptionsLocale = NewNSMutableAttributedStringWithFormatOptionsLocale
+// Deprecated: Use [NewNSMutableAttributedStringWithFormatOptionsLocale] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithFormatOptionsLocale(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithFormatOptionsLocale(format, options, locale)
+}
 
 // Initializes an attributed string by substituting a list of function
 // arguments into a specially formatted string.
@@ -617,8 +654,12 @@ func NewNSMutableAttributedStringWithFormatOptionsLocaleArguments(format INSAttr
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithFormatOptionsLocaleArguments instead.
-var NewMutableAttributedStringWithFormatOptionsLocaleArguments = NewNSMutableAttributedStringWithFormatOptionsLocaleArguments
+// Deprecated: Use [NewNSMutableAttributedStringWithFormatOptionsLocaleArguments] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithFormatOptionsLocaleArguments(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, arguments kernel.VaList) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithFormatOptionsLocaleArguments(format, options, locale, arguments)
+}
 
 // Initializes an attributed string by substituting arguments into a specially
 // formatted string and applying additional contextual information.
@@ -652,8 +693,12 @@ func NewNSMutableAttributedStringWithFormatOptionsLocaleContext(format INSAttrib
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithFormatOptionsLocaleContext instead.
-var NewMutableAttributedStringWithFormatOptionsLocaleContext = NewNSMutableAttributedStringWithFormatOptionsLocaleContext
+// Deprecated: Use [NewNSMutableAttributedStringWithFormatOptionsLocaleContext] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithFormatOptionsLocaleContext(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, context INSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithFormatOptionsLocaleContext(format, options, locale, context)
+}
 
 // Initializes an attributed string by substituting a list of function
 // arguments into a specially formatted string and applying additional
@@ -685,8 +730,12 @@ func NewNSMutableAttributedStringWithFormatOptionsLocaleContextArguments(format 
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithFormatOptionsLocaleContextArguments instead.
-var NewMutableAttributedStringWithFormatOptionsLocaleContextArguments = NewNSMutableAttributedStringWithFormatOptionsLocaleContextArguments
+// Deprecated: Use [NewNSMutableAttributedStringWithFormatOptionsLocaleContextArguments] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithFormatOptionsLocaleContextArguments(format INSAttributedString, options NSAttributedStringFormattingOptions, locale INSLocale, context INSDictionary, arguments kernel.VaList) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithFormatOptionsLocaleContextArguments(format, options, locale, context, arguments)
+}
 
 // Creates an attributed string from the HTML in the specified data object and
 // base URL.
@@ -711,8 +760,12 @@ func NewNSMutableAttributedStringWithHTMLBaseURLDocumentAttributes(data INSData,
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithHTMLBaseURLDocumentAttributes instead.
-var NewMutableAttributedStringWithHTMLBaseURLDocumentAttributes = NewNSMutableAttributedStringWithHTMLBaseURLDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithHTMLBaseURLDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithHTMLBaseURLDocumentAttributes(data INSData, base INSURL, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithHTMLBaseURLDocumentAttributes(data, base, dict)
+}
 
 // Creates an attributed string from the HTML in the specified data object.
 //
@@ -734,8 +787,12 @@ func NewNSMutableAttributedStringWithHTMLDocumentAttributes(data INSData, dict *
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithHTMLDocumentAttributes instead.
-var NewMutableAttributedStringWithHTMLDocumentAttributes = NewNSMutableAttributedStringWithHTMLDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithHTMLDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithHTMLDocumentAttributes(data INSData, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithHTMLDocumentAttributes(data, dict)
+}
 
 // Creates an attributed string from the HTML in the specified data object.
 //
@@ -762,8 +819,12 @@ func NewNSMutableAttributedStringWithHTMLOptionsDocumentAttributes(data INSData,
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithHTMLOptionsDocumentAttributes instead.
-var NewMutableAttributedStringWithHTMLOptionsDocumentAttributes = NewNSMutableAttributedStringWithHTMLOptionsDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithHTMLOptionsDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithHTMLOptionsDocumentAttributes(data INSData, options INSDictionary, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithHTMLOptionsDocumentAttributes(data, options, dict)
+}
 
 // Creates an attributed string from Markdown-formatted data using the
 // provided options.
@@ -792,7 +853,6 @@ func NewNSMutableAttributedStringWithMarkdownOptionsBaseURLError(markdown INSDat
 	instance := getNSMutableAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMarkdown:options:baseURL:error:"), markdown, options, baseURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableAttributedString{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -801,8 +861,12 @@ func NewNSMutableAttributedStringWithMarkdownOptionsBaseURLError(markdown INSDat
 	return NSMutableAttributedStringFromID(rv), nil
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithMarkdownOptionsBaseURLError instead.
-var NewMutableAttributedStringWithMarkdownOptionsBaseURLError = NewNSMutableAttributedStringWithMarkdownOptionsBaseURLError
+// Deprecated: Use [NewNSMutableAttributedStringWithMarkdownOptionsBaseURLError] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithMarkdownOptionsBaseURLError(markdown INSData, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSMutableAttributedString, error) {
+	return NewNSMutableAttributedStringWithMarkdownOptionsBaseURLError(markdown, options, baseURL)
+}
 
 // Creates an attributed string from a Markdown-formatted string using the
 // provided options.
@@ -831,7 +895,6 @@ func NewNSMutableAttributedStringWithMarkdownStringOptionsBaseURLError(markdownS
 	instance := getNSMutableAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithMarkdownString:options:baseURL:error:"), objc.String(markdownString), options, baseURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableAttributedString{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -840,8 +903,12 @@ func NewNSMutableAttributedStringWithMarkdownStringOptionsBaseURLError(markdownS
 	return NSMutableAttributedStringFromID(rv), nil
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithMarkdownStringOptionsBaseURLError instead.
-var NewMutableAttributedStringWithMarkdownStringOptionsBaseURLError = NewNSMutableAttributedStringWithMarkdownStringOptionsBaseURLError
+// Deprecated: Use [NewNSMutableAttributedStringWithMarkdownStringOptionsBaseURLError] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithMarkdownStringOptionsBaseURLError(markdownString string, options INSAttributedStringMarkdownParsingOptions, baseURL INSURL) (NSMutableAttributedString, error) {
+	return NewNSMutableAttributedStringWithMarkdownStringOptionsBaseURLError(markdownString, options, baseURL)
+}
 
 // Initializes a new attribute string object from RTF or RTFD data in the file
 // at the specified path.
@@ -873,8 +940,12 @@ func NewNSMutableAttributedStringWithPathDocumentAttributes(path string, dict *N
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithPathDocumentAttributes instead.
-var NewMutableAttributedStringWithPathDocumentAttributes = NewNSMutableAttributedStringWithPathDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithPathDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithPathDocumentAttributes(path string, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithPathDocumentAttributes(path, dict)
+}
 
 // Creates an attributed string by decoding the stream of RTFD commands and
 // data in the specified data object.
@@ -897,8 +968,12 @@ func NewNSMutableAttributedStringWithRTFDDocumentAttributes(data INSData, dict *
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithRTFDDocumentAttributes instead.
-var NewMutableAttributedStringWithRTFDDocumentAttributes = NewNSMutableAttributedStringWithRTFDDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithRTFDDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithRTFDDocumentAttributes(data INSData, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithRTFDDocumentAttributes(data, dict)
+}
 
 // Creates an attributed string from the specified file wrapper that contains
 // an RTFD document.
@@ -931,8 +1006,12 @@ func NewNSMutableAttributedStringWithRTFDFileWrapperDocumentAttributes(wrapper I
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithRTFDFileWrapperDocumentAttributes instead.
-var NewMutableAttributedStringWithRTFDFileWrapperDocumentAttributes = NewNSMutableAttributedStringWithRTFDFileWrapperDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithRTFDFileWrapperDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithRTFDFileWrapperDocumentAttributes(wrapper INSFileWrapper, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithRTFDFileWrapperDocumentAttributes(wrapper, dict)
+}
 
 // Creates an attributed string by decoding the stream of RTF commands and
 // data in the specified data object.
@@ -964,8 +1043,12 @@ func NewNSMutableAttributedStringWithRTFDocumentAttributes(data INSData, dict *N
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithRTFDocumentAttributes instead.
-var NewMutableAttributedStringWithRTFDocumentAttributes = NewNSMutableAttributedStringWithRTFDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithRTFDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithRTFDocumentAttributes(data INSData, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithRTFDocumentAttributes(data, dict)
+}
 
 // Creates an attributed string with the specified text and no attribute
 // information.
@@ -984,8 +1067,12 @@ func NewNSMutableAttributedStringWithString(str string) NSMutableAttributedStrin
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithString instead.
-var NewMutableAttributedStringWithString = NewNSMutableAttributedStringWithString
+// Deprecated: Use [NewNSMutableAttributedStringWithString] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithString(str string) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithString(str)
+}
 
 // Creates an attributed string with the specified text and attributes.
 //
@@ -1007,8 +1094,12 @@ func NewNSMutableAttributedStringWithStringAttributes(str string, attrs INSDicti
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithStringAttributes instead.
-var NewMutableAttributedStringWithStringAttributes = NewNSMutableAttributedStringWithStringAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithStringAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithStringAttributes(str string, attrs INSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithStringAttributes(str, attrs)
+}
 
 // Initializes a new attributed string object from the data at the specified
 // URL.
@@ -1040,8 +1131,12 @@ func NewNSMutableAttributedStringWithURLDocumentAttributes(url INSURL, dict *NSD
 	return NSMutableAttributedStringFromID(rv)
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithURLDocumentAttributes instead.
-var NewMutableAttributedStringWithURLDocumentAttributes = NewNSMutableAttributedStringWithURLDocumentAttributes
+// Deprecated: Use [NewNSMutableAttributedStringWithURLDocumentAttributes] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithURLDocumentAttributes(url INSURL, dict *NSDictionary) NSMutableAttributedString {
+	return NewNSMutableAttributedStringWithURLDocumentAttributes(url, dict)
+}
 
 // Creates an attributed string from the contents of the specified URL.
 //
@@ -1096,7 +1191,6 @@ func NewNSMutableAttributedStringWithURLOptionsDocumentAttributesError(url INSUR
 	instance := getNSMutableAttributedStringClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:options:documentAttributes:error:"), url, options, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSMutableAttributedString{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -1105,8 +1199,12 @@ func NewNSMutableAttributedStringWithURLOptionsDocumentAttributesError(url INSUR
 	return NSMutableAttributedStringFromID(rv), nil
 }
 
-// Deprecated: use NewNSMutableAttributedStringWithURLOptionsDocumentAttributesError instead.
-var NewMutableAttributedStringWithURLOptionsDocumentAttributesError = NewNSMutableAttributedStringWithURLOptionsDocumentAttributesError
+// Deprecated: Use [NewNSMutableAttributedStringWithURLOptionsDocumentAttributesError] instead.
+//
+//go:fix inline
+func NewMutableAttributedStringWithURLOptionsDocumentAttributesError(url INSURL, options INSDictionary, dict *NSDictionary) (NSMutableAttributedString, error) {
+	return NewNSMutableAttributedStringWithURLOptionsDocumentAttributesError(url, options, dict)
+}
 
 // Replaces the characters in the given range with the characters of the given
 // string.
@@ -1600,7 +1698,6 @@ func (m NSMutableAttributedString) ReadFromDataOptionsDocumentAttributesError(da
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("readFromData:options:documentAttributes:error:"), data, opts, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1640,7 +1737,6 @@ func (m NSMutableAttributedString) ReadFromURLOptionsDocumentAttributesError(url
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("readFromURL:options:documentAttributes:error:"), url, opts, unsafe.Pointer(dict), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {

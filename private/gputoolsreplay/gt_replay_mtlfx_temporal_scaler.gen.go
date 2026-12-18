@@ -47,12 +47,20 @@ func (gc GTReplayMTLFXTemporalScalerClass) Alloc() GTReplayMTLFXTemporalScaler {
 
 // # Methods
 //
+//   - [GTReplayMTLFXTemporalScaler.ColorContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.SetColorContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.ColorContentOffsetY]
+//   - [GTReplayMTLFXTemporalScaler.SetColorContentOffsetY]
 //   - [GTReplayMTLFXTemporalScaler.ColorTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetColorTexture]
 //   - [GTReplayMTLFXTemporalScaler.ColorTextureFormat]
 //   - [GTReplayMTLFXTemporalScaler.ColorTextureUsage]
 //   - [GTReplayMTLFXTemporalScaler.DebugTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetDebugTexture]
+//   - [GTReplayMTLFXTemporalScaler.DepthContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.SetDepthContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.DepthContentOffsetY]
+//   - [GTReplayMTLFXTemporalScaler.SetDepthContentOffsetY]
 //   - [GTReplayMTLFXTemporalScaler.DepthTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetDepthTexture]
 //   - [GTReplayMTLFXTemporalScaler.DepthTextureFormat]
@@ -76,6 +84,10 @@ func (gc GTReplayMTLFXTemporalScalerClass) Alloc() GTReplayMTLFXTemporalScaler {
 //   - [GTReplayMTLFXTemporalScaler.SetJitterOffsetX]
 //   - [GTReplayMTLFXTemporalScaler.JitterOffsetY]
 //   - [GTReplayMTLFXTemporalScaler.SetJitterOffsetY]
+//   - [GTReplayMTLFXTemporalScaler.MotionContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.SetMotionContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.MotionContentOffsetY]
+//   - [GTReplayMTLFXTemporalScaler.SetMotionContentOffsetY]
 //   - [GTReplayMTLFXTemporalScaler.MotionTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetMotionTexture]
 //   - [GTReplayMTLFXTemporalScaler.MotionTextureFormat]
@@ -85,6 +97,10 @@ func (gc GTReplayMTLFXTemporalScalerClass) Alloc() GTReplayMTLFXTemporalScaler {
 //   - [GTReplayMTLFXTemporalScaler.MotionVectorScaleY]
 //   - [GTReplayMTLFXTemporalScaler.SetMotionVectorScaleY]
 //   - [GTReplayMTLFXTemporalScaler.OutputHeight]
+//   - [GTReplayMTLFXTemporalScaler.OutputOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.SetOutputOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.OutputOffsetY]
+//   - [GTReplayMTLFXTemporalScaler.SetOutputOffsetY]
 //   - [GTReplayMTLFXTemporalScaler.OutputTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetOutputTexture]
 //   - [GTReplayMTLFXTemporalScaler.OutputTextureFormat]
@@ -94,9 +110,14 @@ func (gc GTReplayMTLFXTemporalScalerClass) Alloc() GTReplayMTLFXTemporalScaler {
 //   - [GTReplayMTLFXTemporalScaler.SetPreExposure]
 //   - [GTReplayMTLFXTemporalScaler.PreviousJitterOffset]
 //   - [GTReplayMTLFXTemporalScaler.SetPreviousJitterOffset]
+//   - [GTReplayMTLFXTemporalScaler.ReactiveMaskContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.SetReactiveMaskContentOffsetX]
+//   - [GTReplayMTLFXTemporalScaler.ReactiveMaskContentOffsetY]
+//   - [GTReplayMTLFXTemporalScaler.SetReactiveMaskContentOffsetY]
 //   - [GTReplayMTLFXTemporalScaler.ReactiveMaskTexture]
 //   - [GTReplayMTLFXTemporalScaler.SetReactiveMaskTexture]
 //   - [GTReplayMTLFXTemporalScaler.ReactiveMaskTextureFormat]
+//   - [GTReplayMTLFXTemporalScaler.ReactiveMaskTextureUsage]
 //   - [GTReplayMTLFXTemporalScaler.ReactiveTextureUsage]
 //   - [GTReplayMTLFXTemporalScaler.Reset]
 //   - [GTReplayMTLFXTemporalScaler.SetReset]
@@ -123,12 +144,20 @@ var _ IGTReplayMTLFXTemporalScaler = GTReplayMTLFXTemporalScaler{}
 //
 // # Methods
 //
+//   - [IGTReplayMTLFXTemporalScaler.ColorContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.SetColorContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.ColorContentOffsetY]
+//   - [IGTReplayMTLFXTemporalScaler.SetColorContentOffsetY]
 //   - [IGTReplayMTLFXTemporalScaler.ColorTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetColorTexture]
 //   - [IGTReplayMTLFXTemporalScaler.ColorTextureFormat]
 //   - [IGTReplayMTLFXTemporalScaler.ColorTextureUsage]
 //   - [IGTReplayMTLFXTemporalScaler.DebugTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetDebugTexture]
+//   - [IGTReplayMTLFXTemporalScaler.DepthContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.SetDepthContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.DepthContentOffsetY]
+//   - [IGTReplayMTLFXTemporalScaler.SetDepthContentOffsetY]
 //   - [IGTReplayMTLFXTemporalScaler.DepthTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetDepthTexture]
 //   - [IGTReplayMTLFXTemporalScaler.DepthTextureFormat]
@@ -152,6 +181,10 @@ var _ IGTReplayMTLFXTemporalScaler = GTReplayMTLFXTemporalScaler{}
 //   - [IGTReplayMTLFXTemporalScaler.SetJitterOffsetX]
 //   - [IGTReplayMTLFXTemporalScaler.JitterOffsetY]
 //   - [IGTReplayMTLFXTemporalScaler.SetJitterOffsetY]
+//   - [IGTReplayMTLFXTemporalScaler.MotionContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.SetMotionContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.MotionContentOffsetY]
+//   - [IGTReplayMTLFXTemporalScaler.SetMotionContentOffsetY]
 //   - [IGTReplayMTLFXTemporalScaler.MotionTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetMotionTexture]
 //   - [IGTReplayMTLFXTemporalScaler.MotionTextureFormat]
@@ -161,6 +194,10 @@ var _ IGTReplayMTLFXTemporalScaler = GTReplayMTLFXTemporalScaler{}
 //   - [IGTReplayMTLFXTemporalScaler.MotionVectorScaleY]
 //   - [IGTReplayMTLFXTemporalScaler.SetMotionVectorScaleY]
 //   - [IGTReplayMTLFXTemporalScaler.OutputHeight]
+//   - [IGTReplayMTLFXTemporalScaler.OutputOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.SetOutputOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.OutputOffsetY]
+//   - [IGTReplayMTLFXTemporalScaler.SetOutputOffsetY]
 //   - [IGTReplayMTLFXTemporalScaler.OutputTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetOutputTexture]
 //   - [IGTReplayMTLFXTemporalScaler.OutputTextureFormat]
@@ -170,9 +207,14 @@ var _ IGTReplayMTLFXTemporalScaler = GTReplayMTLFXTemporalScaler{}
 //   - [IGTReplayMTLFXTemporalScaler.SetPreExposure]
 //   - [IGTReplayMTLFXTemporalScaler.PreviousJitterOffset]
 //   - [IGTReplayMTLFXTemporalScaler.SetPreviousJitterOffset]
+//   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.SetReactiveMaskContentOffsetX]
+//   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskContentOffsetY]
+//   - [IGTReplayMTLFXTemporalScaler.SetReactiveMaskContentOffsetY]
 //   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskTexture]
 //   - [IGTReplayMTLFXTemporalScaler.SetReactiveMaskTexture]
 //   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskTextureFormat]
+//   - [IGTReplayMTLFXTemporalScaler.ReactiveMaskTextureUsage]
 //   - [IGTReplayMTLFXTemporalScaler.ReactiveTextureUsage]
 //   - [IGTReplayMTLFXTemporalScaler.Reset]
 //   - [IGTReplayMTLFXTemporalScaler.SetReset]
@@ -188,12 +230,20 @@ type IGTReplayMTLFXTemporalScaler interface {
 
 	// Topic: Methods
 
+	ColorContentOffsetX() uint64
+	SetColorContentOffsetX(value uint64)
+	ColorContentOffsetY() uint64
+	SetColorContentOffsetY(value uint64)
 	ColorTexture() unsafe.Pointer
 	SetColorTexture(value unsafe.Pointer)
 	ColorTextureFormat() uint64
 	ColorTextureUsage() uint64
 	DebugTexture() unsafe.Pointer
 	SetDebugTexture(value unsafe.Pointer)
+	DepthContentOffsetX() uint64
+	SetDepthContentOffsetX(value uint64)
+	DepthContentOffsetY() uint64
+	SetDepthContentOffsetY(value uint64)
 	DepthTexture() unsafe.Pointer
 	SetDepthTexture(value unsafe.Pointer)
 	DepthTextureFormat() uint64
@@ -217,6 +267,10 @@ type IGTReplayMTLFXTemporalScaler interface {
 	SetJitterOffsetX(value float32)
 	JitterOffsetY() float32
 	SetJitterOffsetY(value float32)
+	MotionContentOffsetX() uint64
+	SetMotionContentOffsetX(value uint64)
+	MotionContentOffsetY() uint64
+	SetMotionContentOffsetY(value uint64)
 	MotionTexture() unsafe.Pointer
 	SetMotionTexture(value unsafe.Pointer)
 	MotionTextureFormat() uint64
@@ -226,6 +280,10 @@ type IGTReplayMTLFXTemporalScaler interface {
 	MotionVectorScaleY() float32
 	SetMotionVectorScaleY(value float32)
 	OutputHeight() uint64
+	OutputOffsetX() uint64
+	SetOutputOffsetX(value uint64)
+	OutputOffsetY() uint64
+	SetOutputOffsetY(value uint64)
 	OutputTexture() unsafe.Pointer
 	SetOutputTexture(value unsafe.Pointer)
 	OutputTextureFormat() uint64
@@ -235,9 +293,14 @@ type IGTReplayMTLFXTemporalScaler interface {
 	SetPreExposure(value float32)
 	PreviousJitterOffset() corefoundation.CGPoint
 	SetPreviousJitterOffset(value corefoundation.CGPoint)
+	ReactiveMaskContentOffsetX() uint64
+	SetReactiveMaskContentOffsetX(value uint64)
+	ReactiveMaskContentOffsetY() uint64
+	SetReactiveMaskContentOffsetY(value uint64)
 	ReactiveMaskTexture() unsafe.Pointer
 	SetReactiveMaskTexture(value unsafe.Pointer)
 	ReactiveMaskTextureFormat() uint64
+	ReactiveMaskTextureUsage() uint64
 	ReactiveTextureUsage() uint64
 	Reset() bool
 	SetReset(value bool)
@@ -295,6 +358,20 @@ func (_GTReplayMTLFXTemporalScalerClass GTReplayMTLFXTemporalScalerClass) Wrappe
 	return objectivec.Object{ID: rv}
 }
 
+func (g GTReplayMTLFXTemporalScaler) ColorContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("colorContentOffsetX"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetColorContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColorContentOffsetX:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) ColorContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("colorContentOffsetY"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetColorContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setColorContentOffsetY:"), value)
+}
 func (g GTReplayMTLFXTemporalScaler) ColorTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("colorTexture"))
 	return rv
@@ -320,6 +397,20 @@ func (g GTReplayMTLFXTemporalScaler) DebugTexture() unsafe.Pointer {
 }
 func (g GTReplayMTLFXTemporalScaler) SetDebugTexture(value unsafe.Pointer) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDebugTexture:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) DepthContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("depthContentOffsetX"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetDepthContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthContentOffsetX:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) DepthContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("depthContentOffsetY"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetDepthContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDepthContentOffsetY:"), value)
 }
 func (g GTReplayMTLFXTemporalScaler) IsDepthReversed() bool {
 	rv := objc.SendIfResponds[bool](g.ID, objc.Sel("isDepthReversed"))
@@ -413,6 +504,20 @@ func (g GTReplayMTLFXTemporalScaler) JitterOffsetY() float32 {
 func (g GTReplayMTLFXTemporalScaler) SetJitterOffsetY(value float32) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setJitterOffsetY:"), value)
 }
+func (g GTReplayMTLFXTemporalScaler) MotionContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("motionContentOffsetX"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetMotionContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMotionContentOffsetX:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) MotionContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("motionContentOffsetY"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetMotionContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setMotionContentOffsetY:"), value)
+}
 func (g GTReplayMTLFXTemporalScaler) MotionTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("motionTexture"))
 	return rv
@@ -445,6 +550,20 @@ func (g GTReplayMTLFXTemporalScaler) SetMotionVectorScaleY(value float32) {
 func (g GTReplayMTLFXTemporalScaler) OutputHeight() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputHeight"))
 	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) OutputOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputOffsetX"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetOutputOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOutputOffsetX:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) OutputOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("outputOffsetY"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetOutputOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setOutputOffsetY:"), value)
 }
 func (g GTReplayMTLFXTemporalScaler) OutputTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("outputTexture"))
@@ -479,6 +598,20 @@ func (g GTReplayMTLFXTemporalScaler) PreviousJitterOffset() corefoundation.CGPoi
 func (g GTReplayMTLFXTemporalScaler) SetPreviousJitterOffset(value corefoundation.CGPoint) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPreviousJitterOffset:"), value)
 }
+func (g GTReplayMTLFXTemporalScaler) ReactiveMaskContentOffsetX() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskContentOffsetX"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetReactiveMaskContentOffsetX(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReactiveMaskContentOffsetX:"), value)
+}
+func (g GTReplayMTLFXTemporalScaler) ReactiveMaskContentOffsetY() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskContentOffsetY"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) SetReactiveMaskContentOffsetY(value uint64) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setReactiveMaskContentOffsetY:"), value)
+}
 func (g GTReplayMTLFXTemporalScaler) ReactiveMaskTexture() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](g.ID, objc.Sel("reactiveMaskTexture"))
 	return rv
@@ -488,6 +621,10 @@ func (g GTReplayMTLFXTemporalScaler) SetReactiveMaskTexture(value unsafe.Pointer
 }
 func (g GTReplayMTLFXTemporalScaler) ReactiveMaskTextureFormat() uint64 {
 	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskTextureFormat"))
+	return rv
+}
+func (g GTReplayMTLFXTemporalScaler) ReactiveMaskTextureUsage() uint64 {
+	rv := objc.SendIfResponds[uint64](g.ID, objc.Sel("reactiveMaskTextureUsage"))
 	return rv
 }
 func (g GTReplayMTLFXTemporalScaler) ReactiveTextureUsage() uint64 {

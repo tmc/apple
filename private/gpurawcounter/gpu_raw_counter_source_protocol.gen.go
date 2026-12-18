@@ -139,6 +139,9 @@ func (o GPURawCounterSourceProtocolObject) DrainRingBufferAtIndexDataSize(index 
 	return rv
 }
 func (o GPURawCounterSourceProtocolObject) DrainRingBufferAtIndexDataSizeError(index uint32, size uint32) (uint32, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("drainRingBufferAtIndex:dataSize:error:")) {
+		return 0, &objc.UnrecognizedSelectorError{Selector: "drainRingBufferAtIndex:dataSize:error:"}
+	}
 	rv, err := objc.SendWithError[uint32](o.ID, objc.Sel("drainRingBufferAtIndex:dataSize:error:"), index, size)
 	if err != nil {
 		return 0, err
@@ -171,7 +174,11 @@ func (o GPURawCounterSourceProtocolObject) PollCountersAtBufferIndexWithBlock(in
 	return rv
 }
 func (o GPURawCounterSourceProtocolObject) PollCountersAtBufferIndexWithBlockError(index uint32, block func(*uint64, uint64, uint64)) (bool, error) {
-	_block1, _ := NewUint64Uint64Uint64Block(block)
+	_block1, _cleanup1 := NewUint64Uint64Uint64Block(block)
+	defer _cleanup1()
+	if !objc.RespondsToSelector(o.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "pollCountersAtBufferIndex:withBlock:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("pollCountersAtBufferIndex:withBlock:error:"), index, _block1)
 	if err != nil {
 		return false, err
@@ -190,7 +197,6 @@ func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferIndex
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferIndex:source:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), index, source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -210,7 +216,6 @@ func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithRingBufferSourc
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithRingBufferSource:sourceSize:sourceRead:sourceWrite:output:outputSize:outputRead:outputWrite:isLast:error:"), source, size, unsafe.Pointer(&read), write, output, size2, read2, unsafe.Pointer(&write2), last, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -230,7 +235,6 @@ func (o GPURawCounterSourceProtocolObject) PostProcessRawDataWithSourceSourceSiz
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("postProcessRawDataWithSource:sourceSize:sourceRead:output:outputSize:outputWritten:isLast:error:"), source, size, unsafe.Pointer(&read), output, size2, unsafe.Pointer(&written), last, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -248,7 +252,6 @@ func (o GPURawCounterSourceProtocolObject) RequestCountersFirstErrorIndexError(c
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestCounters:firstErrorIndex:error:"), counters, unsafe.Pointer(&index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -266,7 +269,6 @@ func (o GPURawCounterSourceProtocolObject) RequestTriggersFirstErrorIndexError(t
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("requestTriggers:firstErrorIndex:error:"), triggers, unsafe.Pointer(&index), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -282,6 +284,9 @@ func (o GPURawCounterSourceProtocolObject) RingBufferInfoAtIndexBaseSizeDataOffs
 	return rv
 }
 func (o GPURawCounterSourceProtocolObject) RingBufferInfoAtIndexBaseSizeDataOffsetDataSizeError(index uint32, base *int8, size *uint32, offset *uint32, size2 *uint32) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("ringBufferInfoAtIndex:base:size:dataOffset:dataSize:error:"), index, base, unsafe.Pointer(size), unsafe.Pointer(offset), unsafe.Pointer(size2))
 	if err != nil {
 		return false, err
@@ -305,6 +310,9 @@ func (o GPURawCounterSourceProtocolObject) SetEnabled(enabled bool) bool {
 	return rv
 }
 func (o GPURawCounterSourceProtocolObject) SetEnabledError(enabled bool) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("setEnabled:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "setEnabled:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("setEnabled:error:"), enabled)
 	if err != nil {
 		return false, err

@@ -177,7 +177,7 @@ func (d DTKPCPUCounterAllocatorRecord) SetIsPMI(value bool) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setIsPMI:"), value)
 }
 func (d DTKPCPUCounterAllocatorRecord) KpepEvent() KpepEventRef {
-	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("kpepEvent"))
+	rv := objc.SendIfResponds[KpepEventRef](d.ID, objc.Sel("kpepEvent"))
 	return KpepEventRef(rv)
 }
 func (d DTKPCPUCounterAllocatorRecord) SetKpepEvent(value KpepEventRef) {

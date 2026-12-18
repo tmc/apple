@@ -118,8 +118,12 @@ func NewAVMetricPlayerItemVariantSwitchEvent() AVMetricPlayerItemVariantSwitchEv
 	return rv
 }
 
-// Deprecated: use NewAVMetricPlayerItemVariantSwitchEvent instead.
-var NewMetricPlayerItemVariantSwitchEvent = NewAVMetricPlayerItemVariantSwitchEvent
+// Deprecated: Use [NewAVMetricPlayerItemVariantSwitchEvent] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemVariantSwitchEvent() AVMetricPlayerItemVariantSwitchEvent {
+	return NewAVMetricPlayerItemVariantSwitchEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricPlayerItemVariantSwitchEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemVariantSwitchEvent {
@@ -128,8 +132,12 @@ func NewAVMetricPlayerItemVariantSwitchEventWithCoder(coder foundation.INSCoder)
 	return AVMetricPlayerItemVariantSwitchEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricPlayerItemVariantSwitchEventWithCoder instead.
-var NewMetricPlayerItemVariantSwitchEventWithCoder = NewAVMetricPlayerItemVariantSwitchEventWithCoder
+// Deprecated: Use [NewAVMetricPlayerItemVariantSwitchEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricPlayerItemVariantSwitchEventWithCoder(coder foundation.INSCoder) AVMetricPlayerItemVariantSwitchEvent {
+	return NewAVMetricPlayerItemVariantSwitchEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricPlayerItemVariantSwitchEvent/didSucceed
 func (m AVMetricPlayerItemVariantSwitchEvent) DidSucceed() bool {

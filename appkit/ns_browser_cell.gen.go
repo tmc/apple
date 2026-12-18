@@ -142,8 +142,12 @@ func NewNSBrowserCell() NSBrowserCell {
 	return rv
 }
 
-// Deprecated: use NewNSBrowserCell instead.
-var NewBrowserCell = NewNSBrowserCell
+// Deprecated: Use [NewNSBrowserCell] instead.
+//
+//go:fix inline
+func NewBrowserCell() NSBrowserCell {
+	return NewNSBrowserCell()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/init(imageCell:)
 func NewNSBrowserCellImageCell(image INSImage) NSBrowserCell {
@@ -152,8 +156,12 @@ func NewNSBrowserCellImageCell(image INSImage) NSBrowserCell {
 	return NSBrowserCellFromID(rv)
 }
 
-// Deprecated: use NewNSBrowserCellImageCell instead.
-var NewBrowserCellImageCell = NewNSBrowserCellImageCell
+// Deprecated: Use [NewNSBrowserCellImageCell] instead.
+//
+//go:fix inline
+func NewBrowserCellImageCell(image INSImage) NSBrowserCell {
+	return NewNSBrowserCellImageCell(image)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/init(textCell:)
 func NewNSBrowserCellTextCell(string_ string) NSBrowserCell {
@@ -162,8 +170,12 @@ func NewNSBrowserCellTextCell(string_ string) NSBrowserCell {
 	return NSBrowserCellFromID(rv)
 }
 
-// Deprecated: use NewNSBrowserCellTextCell instead.
-var NewBrowserCellTextCell = NewNSBrowserCellTextCell
+// Deprecated: Use [NewNSBrowserCellTextCell] instead.
+//
+//go:fix inline
+func NewBrowserCellTextCell(string_ string) NSBrowserCell {
+	return NewNSBrowserCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSBrowserCell/init(coder:)
 func NewNSBrowserCellWithCoder(coder foundation.INSCoder) NSBrowserCell {
@@ -172,8 +184,12 @@ func NewNSBrowserCellWithCoder(coder foundation.INSCoder) NSBrowserCell {
 	return NSBrowserCellFromID(rv)
 }
 
-// Deprecated: use NewNSBrowserCellWithCoder instead.
-var NewBrowserCellWithCoder = NewNSBrowserCellWithCoder
+// Deprecated: Use [NewNSBrowserCellWithCoder] instead.
+//
+//go:fix inline
+func NewBrowserCellWithCoder(coder foundation.INSCoder) NSBrowserCell {
+	return NewNSBrowserCellWithCoder(coder)
+}
 
 // Unhighlights the receiver and unsets its state.
 //

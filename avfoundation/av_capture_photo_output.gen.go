@@ -362,8 +362,12 @@ func NewAVCapturePhotoOutput() AVCapturePhotoOutput {
 	return rv
 }
 
-// Deprecated: use NewAVCapturePhotoOutput instead.
-var NewCapturePhotoOutput = NewAVCapturePhotoOutput
+// Deprecated: Use [NewAVCapturePhotoOutput] instead.
+//
+//go:fix inline
+func NewCapturePhotoOutput() AVCapturePhotoOutput {
+	return NewAVCapturePhotoOutput()
+}
 
 // Initiates a photo capture using the specified settings.
 //

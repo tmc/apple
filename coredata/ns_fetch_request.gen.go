@@ -410,7 +410,6 @@ func (f NSFetchRequest) Execute() ([]objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](f.ID, objc.Sel("execute:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {

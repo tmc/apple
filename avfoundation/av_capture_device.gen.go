@@ -11,6 +11,7 @@ import (
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -497,8 +498,12 @@ func NewAVCaptureDevice() AVCaptureDevice {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureDevice instead.
-var NewCaptureDevice = NewAVCaptureDevice
+// Deprecated: Use [NewAVCaptureDevice] instead.
+//
+//go:fix inline
+func NewCaptureDevice() AVCaptureDevice {
+	return NewAVCaptureDevice()
+}
 
 // Creates an object that represents a device with the specified identifier.
 //
@@ -520,8 +525,12 @@ func NewAVCaptureDeviceWithUniqueID(deviceUniqueID string) AVCaptureDevice {
 	return AVCaptureDeviceFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureDeviceWithUniqueID instead.
-var NewCaptureDeviceWithUniqueID = NewAVCaptureDeviceWithUniqueID
+// Deprecated: Use [NewAVCaptureDeviceWithUniqueID] instead.
+//
+//go:fix inline
+func NewCaptureDeviceWithUniqueID(deviceUniqueID string) AVCaptureDevice {
+	return NewAVCaptureDeviceWithUniqueID(deviceUniqueID)
+}
 
 // Returns a Boolean value that indicates whether the device captures media of
 // a particular type.
@@ -573,7 +582,6 @@ func (c AVCaptureDevice) LockForConfiguration() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("lockForConfiguration:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -846,7 +854,6 @@ func (c AVCaptureDevice) SetTorchModeOnWithLevelError(torchLevel float32) (bool,
 	var errorPtr objc.ID
 	rv := objc.Send[bool](c.ID, objc.Sel("setTorchModeOnWithLevel:error:"), torchLevel, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -2676,14 +2683,17 @@ func (_AVCaptureDeviceClass AVCaptureDeviceClass) IsStudioLightEnabled() bool {
 // RequestAccessForMediaType is a synchronous wrapper around [AVCaptureDevice.RequestAccessForMediaTypeCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (cc AVCaptureDeviceClass) RequestAccessForMediaType(ctx context.Context, mediaType AVMediaType) (bool, error) {
-	done := make(chan bool, 1)
-	cc.RequestAccessForMediaTypeCompletionHandler(mediaType, func(val bool) {
-		done <- val
+	done := objcresult.New(func(r *bool) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return false, ctx.Err()
+	cc.RequestAccessForMediaTypeCompletionHandler(mediaType, func(val bool) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return false, _err
 	}
+	return *_res, nil
 }

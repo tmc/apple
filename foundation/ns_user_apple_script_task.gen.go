@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -115,8 +116,12 @@ func NewNSUserAppleScriptTask() NSUserAppleScriptTask {
 	return rv
 }
 
-// Deprecated: use NewNSUserAppleScriptTask instead.
-var NewUserAppleScriptTask = NewNSUserAppleScriptTask
+// Deprecated: Use [NewNSUserAppleScriptTask] instead.
+//
+//go:fix inline
+func NewUserAppleScriptTask() NSUserAppleScriptTask {
+	return NewNSUserAppleScriptTask()
+}
 
 // Return a user script task instance given a URL for a script file.
 //
@@ -141,7 +146,6 @@ func NewNSUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, er
 	instance := getNSUserAppleScriptTaskClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSUserAppleScriptTask{}, NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -150,8 +154,12 @@ func NewNSUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, er
 	return NSUserAppleScriptTaskFromID(rv), nil
 }
 
-// Deprecated: use NewNSUserAppleScriptTaskWithURLError instead.
-var NewUserAppleScriptTaskWithURLError = NewNSUserAppleScriptTaskWithURLError
+// Deprecated: Use [NewNSUserAppleScriptTaskWithURLError] instead.
+//
+//go:fix inline
+func NewUserAppleScriptTaskWithURLError(url INSURL) (NSUserAppleScriptTask, error) {
+	return NewNSUserAppleScriptTaskWithURLError(url)
+}
 
 // Execute the AppleScript script by sending it the specified Apple event.
 //
@@ -184,14 +192,24 @@ func (u NSUserAppleScriptTask) ExecuteWithAppleEvent(ctx context.Context, event 
 		val *NSAppleEventDescriptor
 		err error
 	}
-	done := make(chan result, 1)
-	u.ExecuteWithAppleEventCompletionHandler(event, func(val *NSAppleEventDescriptor, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	u.ExecuteWithAppleEventCompletionHandler(event, func(val *NSAppleEventDescriptor, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

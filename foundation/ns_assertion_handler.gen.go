@@ -110,8 +110,12 @@ func NewNSAssertionHandler() NSAssertionHandler {
 	return rv
 }
 
-// Deprecated: use NewNSAssertionHandler instead.
-var NewAssertionHandler = NewNSAssertionHandler
+// Deprecated: Use [NewNSAssertionHandler] instead.
+//
+//go:fix inline
+func NewAssertionHandler() NSAssertionHandler {
+	return NewNSAssertionHandler()
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSAssertionHandler/handleFailureInFunction:file:lineNumber:description:
 func (a NSAssertionHandler) HandleFailureInFunctionFileLineNumberDescription(functionName string, fileName string, line int, format string) {

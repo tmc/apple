@@ -91,7 +91,7 @@ func (o AVVideoCompositingObject) RenderContextChanged(newRenderContext IAVVideo
 //
 // The custom compositor is expected to invoke, either subsequently or
 // immediately, the `asyncVideoCompositionRequest` object’s
-// [AVAsynchronousVideoCompositionRequest.FinishWithComposedVideoFrame] or
+// [finish(withComposedVideoFrame:)] or
 // [AVAsynchronousVideoCompositionRequest.FinishWithError] methods.
 //
 // If you intend to finish rendering the frame after handling of this message
@@ -111,6 +111,7 @@ func (o AVVideoCompositingObject) RenderContextChanged(newRenderContext IAVVideo
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositing/startRequest(_:)
 //
 // [CFRetain]: https://developer.apple.com/documentation/CoreFoundation/CFRetain
+// [finish(withComposedVideoFrame:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousVideoCompositionRequest/finish(withComposedVideoFrame:)
 func (o AVVideoCompositingObject) StartVideoCompositionRequest(asyncVideoCompositionRequest IAVAsynchronousVideoCompositionRequest) {
 	objc.Send[struct{}](o.ID, objc.Sel("startVideoCompositionRequest:"), asyncVideoCompositionRequest)
 }
@@ -185,10 +186,11 @@ func (o AVVideoCompositingObject) PrerollForRenderingUsingHint(renderHint IAVVid
 // [AVAsynchronousVideoCompositionRequest.FinishCancelledRequest] method for
 // each of them. If cancellation is not possible, the method must block until
 // it has finished processing of all the frames and called the
-// [AVAsynchronousVideoCompositionRequest.FinishWithComposedVideoFrame] method
-// for each of them.
+// [finish(withComposedVideoFrame:)] method for each of them.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVVideoCompositing/cancelAllPendingVideoCompositionRequests()
+//
+// [finish(withComposedVideoFrame:)]: https://developer.apple.com/documentation/AVFoundation/AVAsynchronousVideoCompositionRequest/finish(withComposedVideoFrame:)
 func (o AVVideoCompositingObject) CancelAllPendingVideoCompositionRequests() {
 	objc.Send[struct{}](o.ID, objc.Sel("cancelAllPendingVideoCompositionRequests"))
 }

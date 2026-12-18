@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -200,7 +201,8 @@ func NewContentRuleListStoreWithURL(url foundation.NSURL) WKContentRuleListStore
 //
 // [Creating a content blocker]: https://developer.apple.com/documentation/SafariServices/creating-a-content-blocker
 func (c WKContentRuleListStore) CompileContentRuleListForIdentifierEncodedContentRuleListCompletionHandler(identifier string, encodedContentRuleList string, completionHandler WKContentRuleListErrorHandler) {
-	_block2, _ := NewWKContentRuleListErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewWKContentRuleListErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("compileContentRuleListForIdentifier:encodedContentRuleList:completionHandler:"), objc.String(identifier), objc.String(encodedContentRuleList), _block2)
 }
 
@@ -220,7 +222,8 @@ func (c WKContentRuleListStore) CompileContentRuleListForIdentifierEncodedConten
 //
 // See: https://developer.apple.com/documentation/WebKit/WKContentRuleListStore/removeContentRuleList(forIdentifier:completionHandler:)
 func (c WKContentRuleListStore) RemoveContentRuleListForIdentifierCompletionHandler(identifier string, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("removeContentRuleListForIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 
@@ -236,7 +239,8 @@ func (c WKContentRuleListStore) RemoveContentRuleListForIdentifierCompletionHand
 //
 // See: https://developer.apple.com/documentation/WebKit/WKContentRuleListStore/getAvailableContentRuleListIdentifiers(_:)
 func (c WKContentRuleListStore) GetAvailableContentRuleListIdentifiers(completionHandler stringArrayHandler) {
-	_block0, _ := NewstringArrayBlock(completionHandler)
+	_block0, _cleanup0 := NewstringArrayBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("getAvailableContentRuleListIdentifiers:"), _block0)
 }
 
@@ -253,7 +257,8 @@ func (c WKContentRuleListStore) GetAvailableContentRuleListIdentifiers(completio
 //
 // See: https://developer.apple.com/documentation/WebKit/WKContentRuleListStore/lookUpContentRuleList(forIdentifier:completionHandler:)
 func (c WKContentRuleListStore) LookUpContentRuleListForIdentifierCompletionHandler(identifier string, completionHandler WKContentRuleListErrorHandler) {
-	_block1, _ := NewWKContentRuleListErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewWKContentRuleListErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("lookUpContentRuleListForIdentifier:completionHandler:"), objc.String(identifier), _block1)
 }
 
@@ -281,50 +286,64 @@ func (c WKContentRuleListStore) CompileContentRuleListForIdentifierEncodedConten
 		val *WKContentRuleList
 		err error
 	}
-	done := make(chan result, 1)
-	c.CompileContentRuleListForIdentifierEncodedContentRuleListCompletionHandler(identifier, encodedContentRuleList, func(val *WKContentRuleList, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.CompileContentRuleListForIdentifierEncodedContentRuleListCompletionHandler(identifier, encodedContentRuleList, func(val *WKContentRuleList, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // RemoveContentRuleListForIdentifier is a synchronous wrapper around [WKContentRuleListStore.RemoveContentRuleListForIdentifierCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c WKContentRuleListStore) RemoveContentRuleListForIdentifier(ctx context.Context, identifier string) error {
-	done := make(chan error, 1)
-	c.RemoveContentRuleListForIdentifierCompletionHandler(identifier, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	c.RemoveContentRuleListForIdentifierCompletionHandler(identifier, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // GetAvailableContentRuleListIdentifiersSync is a synchronous wrapper around [WKContentRuleListStore.GetAvailableContentRuleListIdentifiers].
 // It blocks until the completion handler fires or the context is cancelled.
 func (c WKContentRuleListStore) GetAvailableContentRuleListIdentifiersSync(ctx context.Context) ([]string, error) {
-	done := make(chan []string, 1)
+	done := objcresult.New(func(*[]string) {})
 	c.GetAvailableContentRuleListIdentifiers(func(val *[]string) {
 		var out []string
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- out
+		done.Deliver(&out)
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return *_res, nil
 }
 
 // LookUpContentRuleListForIdentifier is a synchronous wrapper around [WKContentRuleListStore.LookUpContentRuleListForIdentifierCompletionHandler].
@@ -334,14 +353,24 @@ func (c WKContentRuleListStore) LookUpContentRuleListForIdentifier(ctx context.C
 		val *WKContentRuleList
 		err error
 	}
-	done := make(chan result, 1)
-	c.LookUpContentRuleListForIdentifierCompletionHandler(identifier, func(val *WKContentRuleList, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.LookUpContentRuleListForIdentifierCompletionHandler(identifier, func(val *WKContentRuleList, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -830,7 +830,6 @@ func (i VNImageRequestHandler) PerformRequestsError(requests []VNRequest) (bool,
 	var errorPtr objc.ID
 	rv := objc.Send[bool](i.ID, objc.Sel("performRequests:error:"), objectivec.IObjectSliceToNSArray(requests), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

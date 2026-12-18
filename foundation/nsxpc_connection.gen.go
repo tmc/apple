@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -673,14 +674,10 @@ func (x NSXPCConnection) EffectiveUserIdentifier() uint32 {
 // ScheduleSendBarrierBlockSync is a synchronous wrapper around [NSXPCConnection.ScheduleSendBarrierBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (x NSXPCConnection) ScheduleSendBarrierBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	x.ScheduleSendBarrierBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

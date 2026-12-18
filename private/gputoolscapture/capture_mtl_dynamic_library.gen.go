@@ -51,6 +51,8 @@ func (cc CaptureMTLDynamicLibraryClass) Alloc() CaptureMTLDynamicLibrary {
 //   - [CaptureMTLDynamicLibrary.BinaryData]
 //   - [CaptureMTLDynamicLibrary.Device]
 //   - [CaptureMTLDynamicLibrary.FormattedDescription]
+//   - [CaptureMTLDynamicLibrary.GlobalConstantsBase]
+//   - [CaptureMTLDynamicLibrary.GlobalConstantsSize]
 //   - [CaptureMTLDynamicLibrary.Label]
 //   - [CaptureMTLDynamicLibrary.SetLabel]
 //   - [CaptureMTLDynamicLibrary.LibraryPath]
@@ -92,6 +94,8 @@ var _ ICaptureMTLDynamicLibrary = CaptureMTLDynamicLibrary{}
 //   - [ICaptureMTLDynamicLibrary.BinaryData]
 //   - [ICaptureMTLDynamicLibrary.Device]
 //   - [ICaptureMTLDynamicLibrary.FormattedDescription]
+//   - [ICaptureMTLDynamicLibrary.GlobalConstantsBase]
+//   - [ICaptureMTLDynamicLibrary.GlobalConstantsSize]
 //   - [ICaptureMTLDynamicLibrary.Label]
 //   - [ICaptureMTLDynamicLibrary.SetLabel]
 //   - [ICaptureMTLDynamicLibrary.LibraryPath]
@@ -122,6 +126,8 @@ type ICaptureMTLDynamicLibrary interface {
 	BinaryData() objectivec.Object
 	Device() unsafe.Pointer
 	FormattedDescription(description uint64) objectivec.IObject
+	GlobalConstantsBase() uint64
+	GlobalConstantsSize() uint64
 	Label() string
 	SetLabel(value string)
 	LibraryPath() string
@@ -216,7 +222,6 @@ func (c CaptureMTLDynamicLibrary) SerializeToURLError(url foundation.NSURL) (boo
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("serializeToURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -229,7 +234,6 @@ func (c CaptureMTLDynamicLibrary) SerializeToURLOptionsError(url foundation.NSUR
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](c.ID, objc.Sel("serializeToURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -276,6 +280,14 @@ func (c CaptureMTLDynamicLibrary) Description() string {
 }
 func (c CaptureMTLDynamicLibrary) Device() unsafe.Pointer {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("device"))
+	return rv
+}
+func (c CaptureMTLDynamicLibrary) GlobalConstantsBase() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("globalConstantsBase"))
+	return rv
+}
+func (c CaptureMTLDynamicLibrary) GlobalConstantsSize() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("globalConstantsSize"))
 	return rv
 }
 func (c CaptureMTLDynamicLibrary) Hash() uint64 {

@@ -284,8 +284,12 @@ func NewNSAnimation() NSAnimation {
 	return rv
 }
 
-// Deprecated: use NewNSAnimation instead.
-var NewAnimation = NewNSAnimation
+// Deprecated: Use [NewNSAnimation] instead.
+//
+//go:fix inline
+func NewAnimation() NSAnimation {
+	return NewNSAnimation()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSAnimation/init(coder:)
 func NewNSAnimationWithCoder(coder foundation.INSCoder) NSAnimation {
@@ -294,8 +298,12 @@ func NewNSAnimationWithCoder(coder foundation.INSCoder) NSAnimation {
 	return NSAnimationFromID(rv)
 }
 
-// Deprecated: use NewNSAnimationWithCoder instead.
-var NewAnimationWithCoder = NewNSAnimationWithCoder
+// Deprecated: Use [NewNSAnimationWithCoder] instead.
+//
+//go:fix inline
+func NewAnimationWithCoder(coder foundation.INSCoder) NSAnimation {
+	return NewNSAnimationWithCoder(coder)
+}
 
 // Returns an [NSAnimation] object initialized with the specified duration and
 // animation-curve values.
@@ -326,8 +334,12 @@ func NewNSAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval
 	return NSAnimationFromID(rv)
 }
 
-// Deprecated: use NewNSAnimationWithDurationAnimationCurve instead.
-var NewAnimationWithDurationAnimationCurve = NewNSAnimationWithDurationAnimationCurve
+// Deprecated: Use [NewNSAnimationWithDurationAnimationCurve] instead.
+//
+//go:fix inline
+func NewAnimationWithDurationAnimationCurve(duration foundation.NSTimeInterval, animationCurve NSAnimationCurve) NSAnimation {
+	return NewNSAnimationWithDurationAnimationCurve(duration, animationCurve)
+}
 
 // Returns an [NSAnimation] object initialized with the specified duration and
 // animation-curve values.

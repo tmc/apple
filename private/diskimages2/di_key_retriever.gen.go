@@ -85,7 +85,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) KKMSKeyWithURLDestKeyDestKeySize
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("KKMSKeyWithURL:destKey:destKeySize:error:"), url, unsafe.Pointer(unsafe.StringData(key+"\x00")), size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -98,7 +97,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) WKMSKeyWithAuthDataDestKeyDestKe
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("WKMSKeyWithAuthData:destKey:destKeySize:error:"), unsafe.Pointer(data), unsafe.Pointer(unsafe.StringData(key+"\x00")), size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -111,7 +109,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) WKMSShippingKeyWithURLMetadataEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("WKMSShippingKeyWithURL:metadata:error:"), url, metadata, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -121,7 +118,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) DecryptKeyWithDataDestKeyDestKey
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("decryptKeyWithData:destKey:destKeySize:error:"), data, unsafe.Pointer(unsafe.StringData(key+"\x00")), size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -134,7 +130,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) EnsureDeviceIdentityWithError() 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("ensureDeviceIdentityWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -143,11 +138,31 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) EnsureDeviceIdentityWithError() 
 	return rv, nil
 
 }
+func (_DIKeyRetrieverClass DIKeyRetrieverClass) GetKnoxDecryptionComponentsWithURLPayloadURIDestKeyKeySizeError(url foundation.NSURL, uri *objc.ID, key string) (uint64, error) {
+	var size uint64
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[bool](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("getKnoxDecryptionComponentsWithURL:payloadURI:destKey:keySize:error:"), url, unsafe.Pointer(uri), key, unsafe.Pointer(&size), unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return 0, foundation.NSErrorFrom(errorPtr)
+	}
+	if !rv {
+		return 0, errors.New("getKnoxDecryptionComponentsWithURL:payloadURI:destKey:keySize:error: returned NO with nil NSError")
+	}
+	return size, nil
+}
+func (_DIKeyRetrieverClass DIKeyRetrieverClass) GetOIDCClientIDForHostError(host objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("getOIDCClientIDForHost:error:"), host, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
 func (_DIKeyRetrieverClass DIKeyRetrieverClass) GetRequestWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("getRequestWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -161,7 +176,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) JsonResponseWithRequestSessionEr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("jsonResponseWithRequest:session:error:"), request, session, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -171,7 +185,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) NewACEndpointWithEnvironmentErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("newACEndpointWithEnvironment:error:"), environment, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -181,7 +194,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) NewDawTokenWithError() (objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("newDawTokenWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -191,7 +203,15 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) NewEnvWithDictionaryError(dictio
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("newEnvWithDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
+		return nil, foundation.NSErrorFrom(errorPtr)
+	}
+	return objectivec.Object{ID: rv}, nil
+
+}
+func (_DIKeyRetrieverClass DIKeyRetrieverClass) NewOIDCSessionForHostError(host objectivec.IObject) (objectivec.IObject, error) {
+	var errorPtr objc.ID
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("newOIDCSessionForHost:error:"), host, unsafe.Pointer(&errorPtr))
+	if errorPtr != 0 {
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -201,7 +221,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) NewOIDCTokenForHostError(host ob
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("newOIDCTokenForHost:error:"), host, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -211,7 +230,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) NewSessionWithError() (objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("newSessionWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -225,7 +243,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) PostRequestWithURLSessionDataErr
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("postRequestWithURL:session:data:error:"), url, session, data, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -235,7 +252,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) RequestSynchronousDataWithReques
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("requestSynchronousDataWithRequest:session:error:"), request, session, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -245,7 +261,6 @@ func (_DIKeyRetrieverClass DIKeyRetrieverClass) WriteHexKeyToBufferHexKeyError(b
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DIKeyRetrieverClass.class), objc.Sel("writeHexKeyToBuffer:hexKey:error:"), unsafe.Pointer(unsafe.StringData(buffer+"\x00")), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

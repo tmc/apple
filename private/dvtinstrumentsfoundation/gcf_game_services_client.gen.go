@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -156,7 +157,8 @@ func (g GCFGameServicesClient) DisconnectServiceConnection() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("disconnectServiceConnection"))
 }
 func (g GCFGameServicesClient) GameServicesRemoteCallCompletionHandler(call objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("gameServicesRemoteCall:completionHandler:"), call, _block1)
 }
 func (g GCFGameServicesClient) RefreshContentsForDataTypeUserInfo(type_ uint32, info objectivec.IObject) {
@@ -166,7 +168,8 @@ func (g GCFGameServicesClient) RefreshServiceConnection() {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("refreshServiceConnection"))
 }
 func (g GCFGameServicesClient) SetDebugModeBundleIDReply(mode bool, id objectivec.IObject, reply VoidHandler) {
-	_block2, _ := NewVoidBlock(reply)
+	_block2, _cleanup2 := NewVoidBlock(reply)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setDebugMode:bundleID:reply:"), mode, id, _block2)
 }
 
@@ -237,29 +240,30 @@ func (g GCFGameServicesClient) Superclass() objc.Class {
 // GameServicesRemoteCall is a synchronous wrapper around [GCFGameServicesClient.GameServicesRemoteCallCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GCFGameServicesClient) GameServicesRemoteCall(ctx context.Context, call objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.GameServicesRemoteCallCompletionHandler(call, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.GameServicesRemoteCallCompletionHandler(call, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SetDebugModeBundleIDReplySync is a synchronous wrapper around [GCFGameServicesClient.SetDebugModeBundleIDReply].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GCFGameServicesClient) SetDebugModeBundleIDReplySync(ctx context.Context, mode bool, id objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.SetDebugModeBundleIDReply(mode, id, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -6,14 +6,14 @@
 //
 //   - [CaptureMTLDevice]
 //   - [CaptureMTLRenderCommandEncoder]
-//   - [CaptureMTLCommandBuffer]
 //   - [CaptureMTLRenderPipelineState]
+//   - [CaptureMTLCommandBuffer]
+//   - [CaptureMTL4FXFrameInterpolator]
 //   - [CaptureMTL4FXTemporalDenoisedScaler]
 //   - [CaptureMTLTexture]
 //   - [CaptureMTLFXTemporalDenoisedScaler]
-//   - [CaptureMTLComputeCommandEncoder]
-//   - [CaptureMTL4ComputeCommandEncoder]
-//   - [CaptureMTLCommandQueue]
+//   - [CaptureMTLFXFrameInterpolator]
+//   - [CaptureMTL4FXTemporalScaler]
 package gputoolscapture
 
 import (

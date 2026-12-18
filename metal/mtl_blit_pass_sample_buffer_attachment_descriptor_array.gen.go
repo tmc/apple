@@ -110,8 +110,12 @@ func NewMTLBlitPassSampleBufferAttachmentDescriptorArray() MTLBlitPassSampleBuff
 	return rv
 }
 
-// Deprecated: use NewMTLBlitPassSampleBufferAttachmentDescriptorArray instead.
-var NewBlitPassSampleBufferAttachmentDescriptorArray = NewMTLBlitPassSampleBufferAttachmentDescriptorArray
+// Deprecated: Use [NewMTLBlitPassSampleBufferAttachmentDescriptorArray] instead.
+//
+//go:fix inline
+func NewBlitPassSampleBufferAttachmentDescriptorArray() MTLBlitPassSampleBufferAttachmentDescriptorArray {
+	return NewMTLBlitPassSampleBufferAttachmentDescriptorArray()
+}
 
 // Accesses one of the array’s blit pass sample buffer attachment descriptor
 // instances.

@@ -137,8 +137,12 @@ func NewAVSpatialVideoConfiguration() AVSpatialVideoConfiguration {
 	return rv
 }
 
-// Deprecated: use NewAVSpatialVideoConfiguration instead.
-var NewSpatialVideoConfiguration = NewAVSpatialVideoConfiguration
+// Deprecated: Use [NewAVSpatialVideoConfiguration] instead.
+//
+//go:fix inline
+func NewSpatialVideoConfiguration() AVSpatialVideoConfiguration {
+	return NewAVSpatialVideoConfiguration()
+}
 
 // Initializes an AVSpatialVideoConfiguration with a format description.
 //
@@ -159,8 +163,12 @@ func NewAVSpatialVideoConfigurationWithFormatDescription(formatDescription corem
 	return AVSpatialVideoConfigurationFromID(rv)
 }
 
-// Deprecated: use NewAVSpatialVideoConfigurationWithFormatDescription instead.
-var NewSpatialVideoConfigurationWithFormatDescription = NewAVSpatialVideoConfigurationWithFormatDescription
+// Deprecated: Use [NewAVSpatialVideoConfigurationWithFormatDescription] instead.
+//
+//go:fix inline
+func NewSpatialVideoConfigurationWithFormatDescription(formatDescription coremedia.CMFormatDescriptionRef) AVSpatialVideoConfiguration {
+	return NewAVSpatialVideoConfigurationWithFormatDescription(formatDescription)
+}
 
 // Initializes an AVSpatialVideoConfiguration with a format description.
 //

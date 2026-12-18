@@ -6,14 +6,14 @@
 //
 //   - [GTDeviceProperties]
 //   - [GTReplayConfiguration]
-//   - [DYGTDeviceInfo]
-//   - [DYGTMTLCommandQueueInfo]
 //   - [GTDiagnosticsIssue]
+//   - [GTDebugSessionStatus]
+//   - [DYGTDeviceInfo]
 //   - [GTCaptureDescriptor]
+//   - [DYGTMTLCommandQueueInfo]
 //   - [GTMTLReplayServiceXPCProxy]
+//   - [GTDebugServiceXPCProxy]
 //   - [GTDisplayShowTextureRequest]
-//   - [GTServiceConnection]
-//   - [GTReplayFetchTexture]
 package gputoolstransport
 
 import (

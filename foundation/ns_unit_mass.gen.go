@@ -111,8 +111,12 @@ func NewNSUnitMassWithCoder(coder INSCoder) UnitMass {
 	return UnitMassFromID(rv)
 }
 
-// Deprecated: use NewNSUnitMassWithCoder instead.
-var NewUnitMassWithCoder = NewNSUnitMassWithCoder
+// Deprecated: Use [NewNSUnitMassWithCoder] instead.
+//
+//go:fix inline
+func NewUnitMassWithCoder(coder INSCoder) UnitMass {
+	return NewNSUnitMassWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -129,8 +133,12 @@ func NewNSUnitMassWithSymbol(symbol string) UnitMass {
 	return UnitMassFromID(rv)
 }
 
-// Deprecated: use NewNSUnitMassWithSymbol instead.
-var NewUnitMassWithSymbol = NewNSUnitMassWithSymbol
+// Deprecated: Use [NewNSUnitMassWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitMassWithSymbol(symbol string) UnitMass {
+	return NewNSUnitMassWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -155,8 +163,12 @@ func NewNSUnitMassWithSymbolConverter(symbol string, converter INSUnitConverter)
 	return UnitMassFromID(rv)
 }
 
-// Deprecated: use NewNSUnitMassWithSymbolConverter instead.
-var NewUnitMassWithSymbolConverter = NewNSUnitMassWithSymbolConverter
+// Deprecated: Use [NewNSUnitMassWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitMassWithSymbolConverter(symbol string, converter INSUnitConverter) UnitMass {
+	return NewNSUnitMassWithSymbolConverter(symbol, converter)
+}
 
 // The kilograms unit of mass.
 //

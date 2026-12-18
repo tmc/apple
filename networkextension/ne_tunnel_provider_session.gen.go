@@ -153,7 +153,6 @@ func (t NETunnelProviderSession) StartTunnelWithOptionsAndReturnError(options fo
 	var errorPtr objc.ID
 	rv := objc.Send[bool](t.ID, objc.Sel("startTunnelWithOptions:andReturnError:"), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

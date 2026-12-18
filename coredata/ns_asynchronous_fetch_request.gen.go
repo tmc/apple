@@ -3,7 +3,6 @@
 package coredata
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -156,19 +155,4 @@ func (a NSAsynchronousFetchRequest) SetEstimatedResultCount(value int) {
 func (a NSAsynchronousFetchRequest) FetchRequest() INSFetchRequest {
 	rv := objc.Send[objc.ID](a.ID, objc.Sel("fetchRequest"))
 	return NSFetchRequestFromID(objc.ID(rv))
-}
-
-// InitWithFetchRequestCompletionBlockSync is a synchronous wrapper around [NSAsynchronousFetchRequest.InitWithFetchRequestCompletionBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (a NSAsynchronousFetchRequest) InitWithFetchRequestCompletionBlockSync(ctx context.Context, request INSFetchRequest) (*NSAsynchronousFetchResult, error) {
-	done := make(chan *NSAsynchronousFetchResult, 1)
-	a.InitWithFetchRequestCompletionBlock(request, func(val *NSAsynchronousFetchResult) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

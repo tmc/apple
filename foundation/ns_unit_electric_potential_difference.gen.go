@@ -119,8 +119,12 @@ func NewNSUnitElectricPotentialDifferenceWithCoder(coder INSCoder) UnitElectricP
 	return UnitElectricPotentialDifferenceFromID(rv)
 }
 
-// Deprecated: use NewNSUnitElectricPotentialDifferenceWithCoder instead.
-var NewUnitElectricPotentialDifferenceWithCoder = NewNSUnitElectricPotentialDifferenceWithCoder
+// Deprecated: Use [NewNSUnitElectricPotentialDifferenceWithCoder] instead.
+//
+//go:fix inline
+func NewUnitElectricPotentialDifferenceWithCoder(coder INSCoder) UnitElectricPotentialDifference {
+	return NewNSUnitElectricPotentialDifferenceWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -137,8 +141,12 @@ func NewNSUnitElectricPotentialDifferenceWithSymbol(symbol string) UnitElectricP
 	return UnitElectricPotentialDifferenceFromID(rv)
 }
 
-// Deprecated: use NewNSUnitElectricPotentialDifferenceWithSymbol instead.
-var NewUnitElectricPotentialDifferenceWithSymbol = NewNSUnitElectricPotentialDifferenceWithSymbol
+// Deprecated: Use [NewNSUnitElectricPotentialDifferenceWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitElectricPotentialDifferenceWithSymbol(symbol string) UnitElectricPotentialDifference {
+	return NewNSUnitElectricPotentialDifferenceWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -163,8 +171,12 @@ func NewNSUnitElectricPotentialDifferenceWithSymbolConverter(symbol string, conv
 	return UnitElectricPotentialDifferenceFromID(rv)
 }
 
-// Deprecated: use NewNSUnitElectricPotentialDifferenceWithSymbolConverter instead.
-var NewUnitElectricPotentialDifferenceWithSymbolConverter = NewNSUnitElectricPotentialDifferenceWithSymbolConverter
+// Deprecated: Use [NewNSUnitElectricPotentialDifferenceWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitElectricPotentialDifferenceWithSymbolConverter(symbol string, converter INSUnitConverter) UnitElectricPotentialDifference {
+	return NewNSUnitElectricPotentialDifferenceWithSymbolConverter(symbol, converter)
+}
 
 // The megavolts unit of electric potential difference.
 //

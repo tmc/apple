@@ -10,6 +10,7 @@ import (
 	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/metal"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -305,7 +306,6 @@ func (t MTKTextureLoader) NewTextureWithContentsOfURLOptionsError(URL foundation
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithContentsOfURL:options:error:"), URL, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return metal.MTLTextureObjectFromID(rv), nil
@@ -326,7 +326,8 @@ func (t MTKTextureLoader) NewTextureWithContentsOfURLOptionsError(URL foundation
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/newTexture(URL:options:completionHandler:)
 func (t MTKTextureLoader) NewTextureWithContentsOfURLOptionsCompletionHandler(URL foundation.NSURL, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
-	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLTextureErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithContentsOfURL:options:completionHandler:"), URL, options, _block2)
 }
 
@@ -357,7 +358,6 @@ func (t MTKTextureLoader) NewTexturesWithContentsOfURLsOptionsError(URLs []found
 	var errorPtr objc.ID
 	rv := objc.Send[[]objc.ID](t.ID, objc.Sel("newTexturesWithContentsOfURLs:options:error:"), objectivec.IObjectSliceToNSArray(URLs), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objc.ConvertSlice(rv, func(id objc.ID) objectivec.IObject {
@@ -382,7 +382,8 @@ func (t MTKTextureLoader) NewTexturesWithContentsOfURLsOptionsError(URLs []found
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/newTextures(URLs:options:completionHandler:)
 func (t MTKTextureLoader) NewTexturesWithContentsOfURLsOptionsCompletionHandler(URLs []foundation.NSURL, options foundation.INSDictionary, completionHandler ErrorHandler) {
-	_block2, _ := NewErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](t.ID, objc.Sel("newTexturesWithContentsOfURLs:options:completionHandler:"), URLs, options, _block2)
 }
 
@@ -425,7 +426,6 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptionsError(name s
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithName:scaleFactor:bundle:options:error:"), objc.String(name), scaleFactor, bundle, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return metal.MTLTextureObjectFromID(rv), nil
@@ -466,7 +466,8 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptionsError(name s
 // [generateMipmaps]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/generateMipmaps
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptionsCompletionHandler(name string, scaleFactor float64, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
-	_block4, _ := NewMTLTextureErrorBlock(completionHandler)
+	_block4, _cleanup4 := NewMTLTextureErrorBlock(completionHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithName:scaleFactor:bundle:options:completionHandler:"), objc.String(name), scaleFactor, bundle, options, _block4)
 }
 
@@ -506,7 +507,8 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptionsCompletionHa
 // [generateMipmaps]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/generateMipmaps
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTexturesWithNamesScaleFactorBundleOptionsCompletionHandler(names []string, scaleFactor float64, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler ErrorHandler) {
-	_block4, _ := NewErrorBlock(completionHandler)
+	_block4, _cleanup4 := NewErrorBlock(completionHandler)
+	defer _cleanup4()
 	objc.Send[struct{}](t.ID, objc.Sel("newTexturesWithNames:scaleFactor:bundle:options:completionHandler:"), names, scaleFactor, bundle, options, _block4)
 }
 
@@ -554,7 +556,6 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptions
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithName:scaleFactor:displayGamut:bundle:options:error:"), objc.String(name), scaleFactor, displayGamut, bundle, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return metal.MTLTextureObjectFromID(rv), nil
@@ -601,7 +602,8 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptions
 // [generateMipmaps]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/generateMipmaps
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptionsCompletionHandler(name string, scaleFactor float64, displayGamut appkit.NSDisplayGamut, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
-	_block5, _ := NewMTLTextureErrorBlock(completionHandler)
+	_block5, _cleanup5 := NewMTLTextureErrorBlock(completionHandler)
+	defer _cleanup5()
 	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithName:scaleFactor:displayGamut:bundle:options:completionHandler:"), objc.String(name), scaleFactor, displayGamut, bundle, options, _block5)
 }
 
@@ -647,7 +649,8 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptions
 // [generateMipmaps]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/generateMipmaps
 // [origin]: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/Option/origin
 func (t MTKTextureLoader) NewTexturesWithNamesScaleFactorDisplayGamutBundleOptionsCompletionHandler(names []string, scaleFactor float64, displayGamut appkit.NSDisplayGamut, bundle foundation.NSBundle, options foundation.INSDictionary, completionHandler ErrorHandler) {
-	_block5, _ := NewErrorBlock(completionHandler)
+	_block5, _cleanup5 := NewErrorBlock(completionHandler)
+	defer _cleanup5()
 	objc.Send[struct{}](t.ID, objc.Sel("newTexturesWithNames:scaleFactor:displayGamut:bundle:options:completionHandler:"), names, scaleFactor, displayGamut, bundle, options, _block5)
 }
 
@@ -671,7 +674,6 @@ func (t MTKTextureLoader) NewTextureWithCGImageOptionsError(cgImage coregraphics
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithCGImage:options:error:"), cgImage, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return metal.MTLTextureObjectFromID(rv), nil
@@ -694,7 +696,8 @@ func (t MTKTextureLoader) NewTextureWithCGImageOptionsError(cgImage coregraphics
 //
 // [CGImage]: https://developer.apple.com/documentation/CoreGraphics/CGImage
 func (t MTKTextureLoader) NewTextureWithCGImageOptionsCompletionHandler(cgImage coregraphics.CGImageRef, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
-	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLTextureErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithCGImage:options:completionHandler:"), cgImage, options, _block2)
 }
 
@@ -718,7 +721,6 @@ func (t MTKTextureLoader) NewTextureWithDataOptionsError(data foundation.NSData,
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithData:options:error:"), data, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return metal.MTLTextureObjectFromID(rv), nil
@@ -741,7 +743,8 @@ func (t MTKTextureLoader) NewTextureWithDataOptionsError(data foundation.NSData,
 //
 // [NSData]: https://developer.apple.com/documentation/Foundation/NSData
 func (t MTKTextureLoader) NewTextureWithDataOptionsCompletionHandler(data foundation.NSData, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
-	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLTextureErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithData:options:completionHandler:"), data, options, _block2)
 }
 
@@ -764,7 +767,6 @@ func (t MTKTextureLoader) NewTextureWithMDLTextureOptionsError(texture objective
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](t.ID, objc.Sel("newTextureWithMDLTexture:options:error:"), texture, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return metal.MTLTextureObjectFromID(rv), nil
@@ -786,7 +788,8 @@ func (t MTKTextureLoader) NewTextureWithMDLTextureOptionsError(texture objective
 //
 // See: https://developer.apple.com/documentation/MetalKit/MTKTextureLoader/newTexture(texture:options:completionHandler:)
 func (t MTKTextureLoader) NewTextureWithMDLTextureOptionsCompletionHandler(texture objectivec.IObject, options foundation.INSDictionary, completionHandler MTLTextureErrorHandler) {
-	_block2, _ := NewMTLTextureErrorBlock(completionHandler)
+	_block2, _cleanup2 := NewMTLTextureErrorBlock(completionHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](t.ID, objc.Sel("newTextureWithMDLTexture:options:completionHandler:"), texture, options, _block2)
 }
 
@@ -805,16 +808,26 @@ func (t MTKTextureLoader) NewTextureWithContentsOfURLOptions(ctx context.Context
 		val metal.MTLTexture
 		err error
 	}
-	done := make(chan result, 1)
-	t.NewTextureWithContentsOfURLOptionsCompletionHandler(URL, options, func(val metal.MTLTexture, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	t.NewTextureWithContentsOfURLOptionsCompletionHandler(URL, options, func(val metal.MTLTexture, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // NewTextureWithNameScaleFactorBundleOptions is a synchronous wrapper around [MTKTextureLoader.NewTextureWithNameScaleFactorBundleOptionsCompletionHandler].
@@ -824,16 +837,26 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorBundleOptions(ctx context
 		val metal.MTLTexture
 		err error
 	}
-	done := make(chan result, 1)
-	t.NewTextureWithNameScaleFactorBundleOptionsCompletionHandler(name, scaleFactor, bundle, options, func(val metal.MTLTexture, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	t.NewTextureWithNameScaleFactorBundleOptionsCompletionHandler(name, scaleFactor, bundle, options, func(val metal.MTLTexture, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // NewTextureWithNameScaleFactorDisplayGamutBundleOptions is a synchronous wrapper around [MTKTextureLoader.NewTextureWithNameScaleFactorDisplayGamutBundleOptionsCompletionHandler].
@@ -843,16 +866,26 @@ func (t MTKTextureLoader) NewTextureWithNameScaleFactorDisplayGamutBundleOptions
 		val metal.MTLTexture
 		err error
 	}
-	done := make(chan result, 1)
-	t.NewTextureWithNameScaleFactorDisplayGamutBundleOptionsCompletionHandler(name, scaleFactor, displayGamut, bundle, options, func(val metal.MTLTexture, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	t.NewTextureWithNameScaleFactorDisplayGamutBundleOptionsCompletionHandler(name, scaleFactor, displayGamut, bundle, options, func(val metal.MTLTexture, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // NewTextureWithCGImageOptions is a synchronous wrapper around [MTKTextureLoader.NewTextureWithCGImageOptionsCompletionHandler].
@@ -862,16 +895,26 @@ func (t MTKTextureLoader) NewTextureWithCGImageOptions(ctx context.Context, cgIm
 		val metal.MTLTexture
 		err error
 	}
-	done := make(chan result, 1)
-	t.NewTextureWithCGImageOptionsCompletionHandler(cgImage, options, func(val metal.MTLTexture, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	t.NewTextureWithCGImageOptionsCompletionHandler(cgImage, options, func(val metal.MTLTexture, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // NewTextureWithDataOptions is a synchronous wrapper around [MTKTextureLoader.NewTextureWithDataOptionsCompletionHandler].
@@ -881,16 +924,26 @@ func (t MTKTextureLoader) NewTextureWithDataOptions(ctx context.Context, data fo
 		val metal.MTLTexture
 		err error
 	}
-	done := make(chan result, 1)
-	t.NewTextureWithDataOptionsCompletionHandler(data, options, func(val metal.MTLTexture, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	t.NewTextureWithDataOptionsCompletionHandler(data, options, func(val metal.MTLTexture, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // NewTextureWithMDLTextureOptions is a synchronous wrapper around [MTKTextureLoader.NewTextureWithMDLTextureOptionsCompletionHandler].
@@ -900,14 +953,24 @@ func (t MTKTextureLoader) NewTextureWithMDLTextureOptions(ctx context.Context, t
 		val metal.MTLTexture
 		err error
 	}
-	done := make(chan result, 1)
-	t.NewTextureWithMDLTextureOptionsCompletionHandler(texture, options, func(val metal.MTLTexture, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	t.NewTextureWithMDLTextureOptionsCompletionHandler(texture, options, func(val metal.MTLTexture, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

@@ -158,8 +158,12 @@ func NewNSURLDownload() NSURLDownload {
 	return rv
 }
 
-// Deprecated: use NewNSURLDownload instead.
-var NewURLDownload = NewNSURLDownload
+// Deprecated: Use [NewNSURLDownload] instead.
+//
+//go:fix inline
+func NewURLDownload() NSURLDownload {
+	return NewNSURLDownload()
+}
 
 // Returns an initialized URL download for a URL request and begins to
 // download the data for the request.
@@ -187,8 +191,12 @@ func NewNSURLDownloadWithRequestDelegate(request INSURLRequest, delegate NSURLDo
 	return NSURLDownloadFromID(rv)
 }
 
-// Deprecated: use NewNSURLDownloadWithRequestDelegate instead.
-var NewURLDownloadWithRequestDelegate = NewNSURLDownloadWithRequestDelegate
+// Deprecated: Use [NewNSURLDownloadWithRequestDelegate] instead.
+//
+//go:fix inline
+func NewURLDownloadWithRequestDelegate(request INSURLRequest, delegate NSURLDownloadDelegate) NSURLDownload {
+	return NewNSURLDownloadWithRequestDelegate(request, delegate)
+}
 
 // Returns an initialized NSURLDownload object that will resume downloading
 // the specified data to the specified file and begins the download.
@@ -241,8 +249,12 @@ func NewNSURLDownloadWithResumeDataDelegatePath(resumeData INSData, delegate NSU
 	return NSURLDownloadFromID(rv)
 }
 
-// Deprecated: use NewNSURLDownloadWithResumeDataDelegatePath instead.
-var NewURLDownloadWithResumeDataDelegatePath = NewNSURLDownloadWithResumeDataDelegatePath
+// Deprecated: Use [NewNSURLDownloadWithResumeDataDelegatePath] instead.
+//
+//go:fix inline
+func NewURLDownloadWithResumeDataDelegatePath(resumeData INSData, delegate NSURLDownloadDelegate, path string) NSURLDownload {
+	return NewNSURLDownloadWithResumeDataDelegatePath(resumeData, delegate, path)
+}
 
 // Sets the destination path of the downloaded file.
 //

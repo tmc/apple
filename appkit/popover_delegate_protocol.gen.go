@@ -237,9 +237,12 @@ type NSPopoverDelegateConfig struct {
 
 // NewNSPopoverDelegate creates an Objective-C object implementing the [NSPopoverDelegate] protocol.
 //
-// Each call registers a unique Objective-C class containing only the methods
-// set in config. This means [NSObject.RespondsToSelector] works correctly
-// for optional delegate methods — only non-nil callbacks are registered.
+// The object implements only the methods set in config, so
+// [NSObject.RespondsToSelector] reports optional delegate methods
+// accurately. Objects with the same set of methods share one Objective-C
+// class, registered on first use, so creating many of them costs no
+// class or callback registration. The caller owns the returned object;
+// config is dropped when it deallocates.
 //
 // The returned [NSPopoverDelegateObject] satisfies the [NSPopoverDelegate] interface
 // and can be passed directly to SetDelegate and similar methods.
@@ -248,211 +251,219 @@ type NSPopoverDelegateConfig struct {
 //
 // [Apple Documentation]: https://developer.apple.com/documentation/appkit/nspopoverdelegate
 func NewNSPopoverDelegate(config NSPopoverDelegateConfig) NSPopoverDelegateObject {
-	n := delegateClassCounter.Add(1)
-	className := fmt.Sprintf("GoNSPopoverDelegate_%d", n)
-
-	var methods []objc.MethodDef
-
-	if config.DetachableWindowForPopover != nil {
-		fn := config.DetachableWindowForPopover
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("detachableWindowForPopover:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) objc.ID {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "detachableWindowForPopover:")
-					}
-				}()
-				popover := NSPopoverFromID(popoverID)
-				_delegateResult := fn(popover).GetID()
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.ShouldClose != nil {
-		fn := config.ShouldClose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("popoverShouldClose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "popoverShouldClose:")
-					}
-				}()
-				popover := NSPopoverFromID(popoverID)
-				_delegateResult := fn(popover)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	if config.WillShow != nil {
-		fn := config.WillShow
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("popoverWillShow:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "popoverWillShow:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidShow != nil {
-		fn := config.DidShow
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("popoverDidShow:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "popoverDidShow:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.WillClose != nil {
-		fn := config.WillClose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("popoverWillClose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "popoverWillClose:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidClose != nil {
-		fn := config.DidClose
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("popoverDidClose:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "popoverDidClose:")
-					}
-				}()
-				notification := foundation.NSNotificationFromID(notificationID)
-				fn(notification)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.DidDetach != nil {
-		fn := config.DidDetach
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("popoverDidDetach:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "popoverDidDetach:")
-					}
-				}()
-				popover := NSPopoverFromID(popoverID)
-				fn(popover)
-				_delegateDone = true
-			},
-		})
-	}
-
-	if config.ShouldDetach != nil {
-		fn := config.ShouldDetach
-		methods = append(methods, objc.MethodDef{
-			Cmd: objc.RegisterName("popoverShouldDetach:"),
-			Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) bool {
-				// Names which delegate was running if a panic unwinds out of
-				// it. The frames between here and the Objective-C caller are
-				// runtime and purego dispatch, so without this the traceback
-				// never says which selector dispatched. Deliberately no
-				// recover: see [objc.NoteDelegatePanic].
-				_delegateDone := false
-				defer func() {
-					if !_delegateDone {
-						objc.NoteDelegatePanic("NSPopoverDelegate", "popoverShouldDetach:")
-					}
-				}()
-				popover := NSPopoverFromID(popoverID)
-				_delegateResult := fn(popover)
-				_delegateDone = true
-				return _delegateResult
-			},
-		})
-	}
-
-	nsObjectClass := objc.GetClass("NSObject")
-	proto := objc.GetProtocol("NSPopoverDelegate")
-
-	var protocols []*objc.Protocol
-	if proto != nil {
-		protocols = append(protocols, proto)
-	}
-
-	cls, err := objc.RegisterClass(className, nsObjectClass, protocols, nil, methods)
+	instance, err := delegateClassNSPopoverDelegate.New(&config, []bool{
+		config.DetachableWindowForPopover != nil,
+		config.ShouldClose != nil,
+		config.WillShow != nil,
+		config.DidShow != nil,
+		config.WillClose != nil,
+		config.DidClose != nil,
+		config.DidDetach != nil,
+		config.ShouldDetach != nil,
+	})
 	if err != nil {
-		panic(fmt.Sprintf("NewNSPopoverDelegate: RegisterClass %s: %v", className, err))
+		panic(fmt.Sprintf("NewNSPopoverDelegate: %v", err))
 	}
-
-	instance := objc.ID(cls).Send(objc.RegisterName("alloc")).Send(objc.RegisterName("init"))
 	return NSPopoverDelegateObjectFromID(instance)
 }
+
+// delegateClassNSPopoverDelegate holds the Objective-C classes behind
+// [NewNSPopoverDelegate]. Its methods are shared by every object and find the
+// object's [NSPopoverDelegateConfig] with [objc.DelegateConfig].
+var delegateClassNSPopoverDelegate = objc.NewDelegateClass("NSPopoverDelegate",
+	objc.DelegateMethod{
+		Selector: "detachableWindowForPopover:",
+		Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) (_delegateResult objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DetachableWindowForPopover == nil {
+				return
+			}
+			fn := _delegateConfig.DetachableWindowForPopover
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "detachableWindowForPopover:")
+				}
+			}()
+			popover := NSPopoverFromID(popoverID)
+			_delegateResult = fn(popover).GetID()
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "popoverShouldClose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldClose == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldClose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "popoverShouldClose:")
+				}
+			}()
+			popover := NSPopoverFromID(popoverID)
+			_delegateResult = fn(popover)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "popoverWillShow:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillShow == nil {
+				return
+			}
+			fn := _delegateConfig.WillShow
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "popoverWillShow:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "popoverDidShow:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidShow == nil {
+				return
+			}
+			fn := _delegateConfig.DidShow
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "popoverDidShow:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "popoverWillClose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.WillClose == nil {
+				return
+			}
+			fn := _delegateConfig.WillClose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "popoverWillClose:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "popoverDidClose:",
+		Fn: func(self objc.ID, _cmd objc.SEL, notificationID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidClose == nil {
+				return
+			}
+			fn := _delegateConfig.DidClose
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "popoverDidClose:")
+				}
+			}()
+			notification := foundation.NSNotificationFromID(notificationID)
+			fn(notification)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "popoverDidDetach:",
+		Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.DidDetach == nil {
+				return
+			}
+			fn := _delegateConfig.DidDetach
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "popoverDidDetach:")
+				}
+			}()
+			popover := NSPopoverFromID(popoverID)
+			fn(popover)
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "popoverShouldDetach:",
+		Fn: func(self objc.ID, _cmd objc.SEL, popoverID objc.ID) (_delegateResult bool) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*NSPopoverDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.ShouldDetach == nil {
+				return
+			}
+			fn := _delegateConfig.ShouldDetach
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("NSPopoverDelegate", "popoverShouldDetach:")
+				}
+			}()
+			popover := NSPopoverFromID(popoverID)
+			_delegateResult = fn(popover)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+)

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -125,21 +126,25 @@ func NewURLFilter() NEURLFilter {
 //
 // [NEURLFilter.Verdict]: https://developer.apple.com/documentation/NetworkExtension/NEURLFilter/Verdict
 func (_NEURLFilterClass NEURLFilterClass) VerdictForURLCompletionHandler(url foundation.NSURL, completionHandler NEURLFilterVerdictHandler) {
-	_block1, _ := NewNEURLFilterVerdictBlock(completionHandler)
+	_block1, _cleanup1 := NewNEURLFilterVerdictBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_NEURLFilterClass.class), objc.Sel("verdictForURL:completionHandler:"), url, _block1)
 }
 
 // VerdictForURL is a synchronous wrapper around [NEURLFilter.VerdictForURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (uc NEURLFilterClass) VerdictForURL(ctx context.Context, url foundation.NSURL) (NEURLFilterVerdict, error) {
-	done := make(chan NEURLFilterVerdict, 1)
-	uc.VerdictForURLCompletionHandler(url, func(val NEURLFilterVerdict) {
-		done <- val
+	done := objcresult.New(func(r *NEURLFilterVerdict) {
+		if rel, ok := any(*r).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return *new(NEURLFilterVerdict), ctx.Err()
+	uc.VerdictForURLCompletionHandler(url, func(val NEURLFilterVerdict) {
+		done.Deliver(&val)
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(NEURLFilterVerdict), _err
 	}
+	return *_res, nil
 }

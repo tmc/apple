@@ -111,8 +111,12 @@ func NewNSUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
 	return UnitDispersionFromID(rv)
 }
 
-// Deprecated: use NewNSUnitDispersionWithCoder instead.
-var NewUnitDispersionWithCoder = NewNSUnitDispersionWithCoder
+// Deprecated: Use [NewNSUnitDispersionWithCoder] instead.
+//
+//go:fix inline
+func NewUnitDispersionWithCoder(coder INSCoder) UnitDispersion {
+	return NewNSUnitDispersionWithCoder(coder)
+}
 
 // Initializes a new unit with the specified symbol.
 //
@@ -129,8 +133,12 @@ func NewNSUnitDispersionWithSymbol(symbol string) UnitDispersion {
 	return UnitDispersionFromID(rv)
 }
 
-// Deprecated: use NewNSUnitDispersionWithSymbol instead.
-var NewUnitDispersionWithSymbol = NewNSUnitDispersionWithSymbol
+// Deprecated: Use [NewNSUnitDispersionWithSymbol] instead.
+//
+//go:fix inline
+func NewUnitDispersionWithSymbol(symbol string) UnitDispersion {
+	return NewNSUnitDispersionWithSymbol(symbol)
+}
 
 // Initializes a dimensional unit with the symbol and unit converter you
 // specify.
@@ -155,8 +163,12 @@ func NewNSUnitDispersionWithSymbolConverter(symbol string, converter INSUnitConv
 	return UnitDispersionFromID(rv)
 }
 
-// Deprecated: use NewNSUnitDispersionWithSymbolConverter instead.
-var NewUnitDispersionWithSymbolConverter = NewNSUnitDispersionWithSymbolConverter
+// Deprecated: Use [NewNSUnitDispersionWithSymbolConverter] instead.
+//
+//go:fix inline
+func NewUnitDispersionWithSymbolConverter(symbol string, converter INSUnitConverter) UnitDispersion {
+	return NewNSUnitDispersionWithSymbolConverter(symbol, converter)
+}
 
 // The parts per million unit.
 //

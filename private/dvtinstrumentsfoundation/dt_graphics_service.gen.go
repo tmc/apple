@@ -68,17 +68,16 @@ func (dc DTGraphicsServiceClass) Alloc() DTGraphicsService {
 //   - [DTGraphicsService.Hash]
 //   - [DTGraphicsService.Superclass]
 type DTGraphicsService struct {
-	objectivec.Object
+	DTXService
 }
 
 // DTGraphicsServiceFromID constructs a [DTGraphicsService] from an objc.ID.
 func DTGraphicsServiceFromID(id objc.ID) DTGraphicsService {
-	return DTGraphicsService{objectivec.Object{ID: id}}
+	return DTGraphicsService{DTXService: DTXServiceFromID(id)}
 }
 
-// NOTE: DTGraphicsService embeds objectivec.Object because the parent type is
-// unavailable, but IDTGraphicsService embeds IDTXService, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTGraphicsService implements IDTGraphicsService.
+var _ IDTGraphicsService = DTGraphicsService{}
 
 // An interface definition for the [DTGraphicsService] class.
 //

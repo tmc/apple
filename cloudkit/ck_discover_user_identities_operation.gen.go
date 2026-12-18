@@ -51,10 +51,9 @@ func (cc CKDiscoverUserIdentitiesOperationClass) Alloc() CKDiscoverUserIdentitie
 // information you provide, such as email addresses and phone numbers.
 //
 // Before CloudKit can return a user’s identity, you must ask for their
-// permission by calling
-// [CKContainer.RequestApplicationPermissionCompletionHandler]. Do this as
-// part of any onboarding where you can highlight the benefits of being
-// discoverable within the context of your app.
+// permission by calling [requestApplicationPermission(_:completionHandler:)].
+// Do this as part of any onboarding where you can highlight the benefits of
+// being discoverable within the context of your app.
 //
 // The operation executes the handlers you provide on an internal queue it
 // manages. You must provide handlers capable of executing on a background
@@ -90,6 +89,7 @@ func (cc CKDiscoverUserIdentitiesOperationClass) Alloc() CKDiscoverUserIdentitie
 //
 // [QualityOfService.default]: https://developer.apple.com/documentation/Foundation/QualityOfService/default
 // [qualityOfService]: https://developer.apple.com/documentation/Foundation/Operation/qualityOfService
+// [requestApplicationPermission(_:completionHandler:)]: https://developer.apple.com/documentation/CloudKit/CKContainer/requestApplicationPermission(_:completionHandler:)
 type CKDiscoverUserIdentitiesOperation struct {
 	CKOperation
 }

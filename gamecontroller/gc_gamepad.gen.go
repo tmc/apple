@@ -58,8 +58,7 @@ func (gc GCGamepadClass) Alloc() GCGamepad {
 //
 // # Determining When Any Element in the Profile Changes
 //
-//   - [GCGamepad.ValueChangedHandler]: A block called when any element in the profile changes.
-//   - [GCGamepad.SetValueChangedHandler]
+//   - [GCGamepad.SetValueChangedHandler]: A block called when any element in the profile changes.
 //
 // # Reading Shoulder Button Inputs
 //
@@ -100,8 +99,7 @@ func GCGamepadFromID(id objc.ID) GCGamepad {
 //
 // # Determining When Any Element in the Profile Changes
 //
-//   - [IGCGamepad.ValueChangedHandler]: A block called when any element in the profile changes.
-//   - [IGCGamepad.SetValueChangedHandler]
+//   - [IGCGamepad.SetValueChangedHandler]: A block called when any element in the profile changes.
 //
 // # Reading Shoulder Button Inputs
 //
@@ -131,7 +129,6 @@ type IGCGamepad interface {
 	// Topic: Determining When Any Element in the Profile Changes
 
 	// A block called when any element in the profile changes.
-	ValueChangedHandler() GCGamepadGCControllerElementHandler
 	SetValueChangedHandler(value GCGamepadGCControllerElementHandler)
 
 	// Topic: Reading Shoulder Button Inputs
@@ -188,11 +185,6 @@ func (g GCGamepad) Controller() IGCController {
 // A block called when any element in the profile changes.
 //
 // See: https://developer.apple.com/documentation/GameController/GCGamepad/valueChangedHandler
-func (g GCGamepad) ValueChangedHandler() GCGamepadGCControllerElementHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("valueChangedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCGamepad) SetValueChangedHandler(value GCGamepadGCControllerElementHandler) {
 	block, cleanup := NewGCGamepadGCControllerElementBlock(value)
 	defer cleanup()

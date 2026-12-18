@@ -67,6 +67,7 @@ func (gc GTMutableShaderProfilerStreamDataClass) Alloc() GTMutableShaderProfiler
 //   - [GTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [GTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [GTMutableShaderProfilerStreamData.SetNumBlitCalls]
+//   - [GTMutableShaderProfilerStreamData.SetPerDrawRawCounterData]
 type GTMutableShaderProfilerStreamData struct {
 	GTShaderProfilerStreamData
 }
@@ -104,6 +105,7 @@ var _ IGTMutableShaderProfilerStreamData = GTMutableShaderProfilerStreamData{}
 //   - [IGTMutableShaderProfilerStreamData.SetBatchIdFilterableCounters]
 //   - [IGTMutableShaderProfilerStreamData.SetDataSourceHasUnusedResourcesCaptureRange]
 //   - [IGTMutableShaderProfilerStreamData.SetNumBlitCalls]
+//   - [IGTMutableShaderProfilerStreamData.SetPerDrawRawCounterData]
 type IGTMutableShaderProfilerStreamData interface {
 	IGTShaderProfilerStreamData
 
@@ -130,6 +132,7 @@ type IGTMutableShaderProfilerStreamData interface {
 	SetBatchIdFilterableCounters(counters objectivec.IObject)
 	SetDataSourceHasUnusedResourcesCaptureRange(resources bool, range_ foundation.NSRange)
 	SetNumBlitCalls(calls uint64)
+	SetPerDrawRawCounterData(data objectivec.IObject)
 }
 
 // Init initializes the instance.
@@ -280,4 +283,7 @@ func (g GTMutableShaderProfilerStreamData) SetDataSourceHasUnusedResourcesCaptur
 }
 func (g GTMutableShaderProfilerStreamData) SetNumBlitCalls(calls uint64) {
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setNumBlitCalls:"), calls)
+}
+func (g GTMutableShaderProfilerStreamData) SetPerDrawRawCounterData(data objectivec.IObject) {
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("setPerDrawRawCounterData:"), data)
 }

@@ -159,6 +159,16 @@ func NewPLMultiKeyEntryWithEntryKeyWithDate(key objectivec.IObject, date objecti
 	return PLMultiKeyEntryFromID(rv)
 }
 
+func NewPLMultiKeyEntryWithEntryKeyWithDateCapacity(key objectivec.IObject, date objectivec.IObject, capacity uint64) PLMultiKeyEntry {
+	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withDate:capacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
+	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withDate:capacity:"), key, date, capacity)
+	return PLMultiKeyEntryFromID(rv)
+}
+
 func NewPLMultiKeyEntryWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
 	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withRawData:")) {

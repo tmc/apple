@@ -4,9 +4,11 @@ package servicemanagement
 
 import (
 	"fmt"
+	"unsafe"
 
 	"github.com/ebitengine/purego"
 	"github.com/tmc/apple/corefoundation"
+	"github.com/tmc/apple/internal/appleffi"
 	"github.com/tmc/apple/security"
 )
 
@@ -100,6 +102,20 @@ func SymbolAddress(name string) (uintptr, error) {
 	return sym, nil
 }
 
+// SymbolAvailable reports whether the ServiceManagement C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SymbolError returns the error from resolving the ServiceManagement C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
 // BindFunc binds the ServiceManagement symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -126,22 +142,32 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-var _sMCopyAllJobDictionaries func(domain corefoundation.CFStringRef) corefoundation.CFArrayRef
+func ffiBoolToUintptr(b bool) uintptr {
+	if b {
+		return 1
+	}
+	return 0
+}
+
+var _sMCopyAllJobDictionariesSymbol uintptr
 var _sMCopyAllJobDictionariesErr error
 
 // TrySMCopyAllJobDictionaries is like [SMCopyAllJobDictionaries] but returns an error
 // instead of panicking if SMCopyAllJobDictionaries is unavailable at run time.
 func TrySMCopyAllJobDictionaries(domain corefoundation.CFStringRef) (corefoundation.CFArrayRef, error) {
-	if _sMCopyAllJobDictionaries == nil {
+	if _sMCopyAllJobDictionariesSymbol == 0 {
 		return *new(corefoundation.CFArrayRef), symbolCallError("SMCopyAllJobDictionaries", "10.6", _sMCopyAllJobDictionariesErr)
 	}
-	return _sMCopyAllJobDictionaries(domain), nil
+	_r1 := appleffi.Call1(_sMCopyAllJobDictionariesSymbol, uintptr(domain))
+	return corefoundation.CFArrayRef(_r1), nil
 }
 
 // SMCopyAllJobDictionaries copies the job description dictionaries for all jobs in the specified domain.
 //
 // It panics if SMCopyAllJobDictionaries is unavailable at run time;
 // use [TrySMCopyAllJobDictionaries] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -154,22 +180,25 @@ func SMCopyAllJobDictionaries(domain corefoundation.CFStringRef) corefoundation.
 	return result
 }
 
-var _sMJobBless func(domain corefoundation.CFStringRef, executableLabel corefoundation.CFStringRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) bool
+var _sMJobBlessSymbol uintptr
 var _sMJobBlessErr error
 
 // TrySMJobBless is like [SMJobBless] but returns an error
 // instead of panicking if SMJobBless is unavailable at run time.
 func TrySMJobBless(domain corefoundation.CFStringRef, executableLabel corefoundation.CFStringRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) (bool, error) {
-	if _sMJobBless == nil {
+	if _sMJobBlessSymbol == 0 {
 		return false, symbolCallError("SMJobBless", "10.6", _sMJobBlessErr)
 	}
-	return _sMJobBless(domain, executableLabel, auth, outError), nil
+	_r1 := appleffi.Call4(_sMJobBlessSymbol, uintptr(domain), uintptr(executableLabel), uintptr(auth), uintptr(unsafe.Pointer(outError)))
+	return byte(_r1) != 0, nil
 }
 
 // SMJobBless submits the executable for the given label as a job to `launchd`.
 //
 // It panics if SMJobBless is unavailable at run time;
 // use [TrySMJobBless] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 13.0. Please use SMAppService instead
 //
@@ -182,22 +211,25 @@ func SMJobBless(domain corefoundation.CFStringRef, executableLabel corefoundatio
 	return result
 }
 
-var _sMJobCopyDictionary func(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef) corefoundation.CFDictionaryRef
+var _sMJobCopyDictionarySymbol uintptr
 var _sMJobCopyDictionaryErr error
 
 // TrySMJobCopyDictionary is like [SMJobCopyDictionary] but returns an error
 // instead of panicking if SMJobCopyDictionary is unavailable at run time.
 func TrySMJobCopyDictionary(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef) (corefoundation.CFDictionaryRef, error) {
-	if _sMJobCopyDictionary == nil {
+	if _sMJobCopyDictionarySymbol == 0 {
 		return *new(corefoundation.CFDictionaryRef), symbolCallError("SMJobCopyDictionary", "10.6", _sMJobCopyDictionaryErr)
 	}
-	return _sMJobCopyDictionary(domain, jobLabel), nil
+	_r1 := appleffi.Call2(_sMJobCopyDictionarySymbol, uintptr(domain), uintptr(jobLabel))
+	return corefoundation.CFDictionaryRef(_r1), nil
 }
 
 // SMJobCopyDictionary copies the job description dictionary for the specified job label.
 //
 // It panics if SMJobCopyDictionary is unavailable at run time;
 // use [TrySMJobCopyDictionary] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -210,22 +242,25 @@ func SMJobCopyDictionary(domain corefoundation.CFStringRef, jobLabel corefoundat
 	return result
 }
 
-var _sMJobRemove func(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef, auth security.AuthorizationRef, wait bool, outError *corefoundation.CFErrorRef) bool
+var _sMJobRemoveSymbol uintptr
 var _sMJobRemoveErr error
 
 // TrySMJobRemove is like [SMJobRemove] but returns an error
 // instead of panicking if SMJobRemove is unavailable at run time.
 func TrySMJobRemove(domain corefoundation.CFStringRef, jobLabel corefoundation.CFStringRef, auth security.AuthorizationRef, wait bool, outError *corefoundation.CFErrorRef) (bool, error) {
-	if _sMJobRemove == nil {
+	if _sMJobRemoveSymbol == 0 {
 		return false, symbolCallError("SMJobRemove", "10.6", _sMJobRemoveErr)
 	}
-	return _sMJobRemove(domain, jobLabel, auth, wait, outError), nil
+	_r1 := appleffi.Call5(_sMJobRemoveSymbol, uintptr(domain), uintptr(jobLabel), uintptr(auth), ffiBoolToUintptr(wait), uintptr(unsafe.Pointer(outError)))
+	return byte(_r1) != 0, nil
 }
 
 // SMJobRemove removes the job with the specified label from the specified domain.
 //
 // It panics if SMJobRemove is unavailable at run time;
 // use [TrySMJobRemove] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -238,22 +273,25 @@ func SMJobRemove(domain corefoundation.CFStringRef, jobLabel corefoundation.CFSt
 	return result
 }
 
-var _sMJobSubmit func(domain corefoundation.CFStringRef, job corefoundation.CFDictionaryRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) bool
+var _sMJobSubmitSymbol uintptr
 var _sMJobSubmitErr error
 
 // TrySMJobSubmit is like [SMJobSubmit] but returns an error
 // instead of panicking if SMJobSubmit is unavailable at run time.
 func TrySMJobSubmit(domain corefoundation.CFStringRef, job corefoundation.CFDictionaryRef, auth security.AuthorizationRef, outError *corefoundation.CFErrorRef) (bool, error) {
-	if _sMJobSubmit == nil {
+	if _sMJobSubmitSymbol == 0 {
 		return false, symbolCallError("SMJobSubmit", "10.6", _sMJobSubmitErr)
 	}
-	return _sMJobSubmit(domain, job, auth, outError), nil
+	_r1 := appleffi.Call4(_sMJobSubmitSymbol, uintptr(domain), uintptr(job), uintptr(auth), uintptr(unsafe.Pointer(outError)))
+	return byte(_r1) != 0, nil
 }
 
 // SMJobSubmit submits the specified job to the specified domain.
 //
 // It panics if SMJobSubmit is unavailable at run time;
 // use [TrySMJobSubmit] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 10.10.
 //
@@ -266,22 +304,25 @@ func SMJobSubmit(domain corefoundation.CFStringRef, job corefoundation.CFDiction
 	return result
 }
 
-var _sMLoginItemSetEnabled func(identifier corefoundation.CFStringRef, enabled bool) bool
+var _sMLoginItemSetEnabledSymbol uintptr
 var _sMLoginItemSetEnabledErr error
 
 // TrySMLoginItemSetEnabled is like [SMLoginItemSetEnabled] but returns an error
 // instead of panicking if SMLoginItemSetEnabled is unavailable at run time.
 func TrySMLoginItemSetEnabled(identifier corefoundation.CFStringRef, enabled bool) (bool, error) {
-	if _sMLoginItemSetEnabled == nil {
+	if _sMLoginItemSetEnabledSymbol == 0 {
 		return false, symbolCallError("SMLoginItemSetEnabled", "10.6", _sMLoginItemSetEnabledErr)
 	}
-	return _sMLoginItemSetEnabled(identifier, enabled), nil
+	_r1 := appleffi.Call2(_sMLoginItemSetEnabledSymbol, uintptr(identifier), ffiBoolToUintptr(enabled))
+	return byte(_r1) != 0, nil
 }
 
 // SMLoginItemSetEnabled enables a helper executable in the main app-bundle directory.
 //
 // It panics if SMLoginItemSetEnabled is unavailable at run time;
 // use [TrySMLoginItemSetEnabled] to get an error instead.
+//
+// Introduced in macOS 10.6.
 //
 // Deprecated: Deprecated since macOS 13.0. Please use SMAppService instead
 //
@@ -298,10 +339,10 @@ func init() {
 	if frameworkHandle == 0 {
 		return
 	}
-	registerFunc(&_sMCopyAllJobDictionaries, &_sMCopyAllJobDictionariesErr, frameworkHandle, "SMCopyAllJobDictionaries", "10.6")
-	registerFunc(&_sMJobBless, &_sMJobBlessErr, frameworkHandle, "SMJobBless", "10.6")
-	registerFunc(&_sMJobCopyDictionary, &_sMJobCopyDictionaryErr, frameworkHandle, "SMJobCopyDictionary", "10.6")
-	registerFunc(&_sMJobRemove, &_sMJobRemoveErr, frameworkHandle, "SMJobRemove", "10.6")
-	registerFunc(&_sMJobSubmit, &_sMJobSubmitErr, frameworkHandle, "SMJobSubmit", "10.6")
-	registerFunc(&_sMLoginItemSetEnabled, &_sMLoginItemSetEnabledErr, frameworkHandle, "SMLoginItemSetEnabled", "10.6")
+	registerSymbol(&_sMCopyAllJobDictionariesSymbol, &_sMCopyAllJobDictionariesErr, frameworkHandle, "SMCopyAllJobDictionaries", "10.6")
+	registerSymbol(&_sMJobBlessSymbol, &_sMJobBlessErr, frameworkHandle, "SMJobBless", "10.6")
+	registerSymbol(&_sMJobCopyDictionarySymbol, &_sMJobCopyDictionaryErr, frameworkHandle, "SMJobCopyDictionary", "10.6")
+	registerSymbol(&_sMJobRemoveSymbol, &_sMJobRemoveErr, frameworkHandle, "SMJobRemove", "10.6")
+	registerSymbol(&_sMJobSubmitSymbol, &_sMJobSubmitErr, frameworkHandle, "SMJobSubmit", "10.6")
+	registerSymbol(&_sMLoginItemSetEnabledSymbol, &_sMLoginItemSetEnabledErr, frameworkHandle, "SMLoginItemSetEnabled", "10.6")
 }

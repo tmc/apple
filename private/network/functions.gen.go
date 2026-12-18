@@ -4,7 +4,6 @@ package network
 
 import (
 	"fmt"
-	"sync"
 	"unsafe"
 
 	"github.com/ebitengine/purego"
@@ -107,6 +106,24 @@ func SymbolAddress(name string) (uintptr, error) {
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
+// SymbolAvailable reports whether the Network C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SymbolError returns the error from resolving the Network C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // BindFunc binds the Network symbol name into fptr, which must be a
 // pointer to a func variable.
 //
@@ -133,56 +150,18 @@ func BindFunc(fptr any, name string) (err error) {
 	return nil
 }
 
-type networkAsyncBlockKey struct {
-	owner  objc.ID
-	setter string
-}
-
 var (
-	networkAsyncBlockMu sync.Mutex
-	networkAsyncBlocks  = make(map[networkAsyncBlockKey]objc.Block)
-
 	_nw_parameters_configure_protocol_default_configurationSymbol uintptr
 	_nw_parameters_configure_protocol_default_configurationErr    error
 	_nw_parameters_configure_protocol_disableSymbol               uintptr
 	_nw_parameters_configure_protocol_disableErr                  error
 )
 
-func retainNetworkAsyncBlock(owner objc.ID, setter string, block objc.Block) {
-	if owner == 0 || block == 0 {
-		return
-	}
-	key := networkAsyncBlockKey{owner: owner, setter: setter}
-	var old objc.Block
-	networkAsyncBlockMu.Lock()
-	old = networkAsyncBlocks[key]
-	networkAsyncBlocks[key] = block
-	networkAsyncBlockMu.Unlock()
-	if old != 0 {
-		old.Release()
-	}
-}
-
-func clearNetworkAsyncBlock(owner objc.ID, setter string) {
-	if owner == 0 {
-		return
-	}
-	key := networkAsyncBlockKey{owner: owner, setter: setter}
-	var old objc.Block
-	networkAsyncBlockMu.Lock()
-	old = networkAsyncBlocks[key]
-	delete(networkAsyncBlocks, key)
-	networkAsyncBlockMu.Unlock()
-	if old != 0 {
-		old.Release()
-	}
-}
-
 func networkProtocolBlockValue(sym uintptr) unsafe.Pointer {
 	if sym == 0 {
 		return nil
 	}
-	return *(*unsafe.Pointer)(unsafe.Pointer(sym))
+	return *(*unsafe.Pointer)(*(*unsafe.Pointer)(unsafe.Pointer(&sym)))
 }
 
 var networkCreateSecureTCPForPlain func(configure_tls unsafe.Pointer, configure_tcp unsafe.Pointer) NWParameters
@@ -204,7 +183,7 @@ func tryNWParametersCreatePlainTCP(configureTCP NWParametersConfigureProtocolBlo
 	} else {
 		_block1Value := objc.NewBlock(func(_ objc.Block, blockArg0 NWProtocolOptions) { configureTCP(blockArg0) })
 		defer _block1Value.Release()
-		_block1 = unsafe.Pointer(_block1Value)
+		_block1 = *(*unsafe.Pointer)(unsafe.Pointer(&_block1Value))
 	}
 	return networkCreateSecureTCPForPlain(networkProtocolBlockValue(_nw_parameters_configure_protocol_disableSymbol), _block1), nil
 }

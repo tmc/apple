@@ -40,6 +40,7 @@ func NSFileProviderExternalVolumeHandlingObjectFromID(id objc.ID) NSFileProvider
 //
 // See: https://developer.apple.com/documentation/FileProvider/NSFileProviderExternalVolumeHandling/shouldConnectExternalDomain(completionHandler:)
 func (o NSFileProviderExternalVolumeHandlingObject) ShouldConnectExternalDomainWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](o.ID, objc.Sel("shouldConnectExternalDomainWithCompletionHandler:"), _block0)
 }

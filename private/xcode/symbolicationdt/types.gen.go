@@ -16,6 +16,12 @@ type CSArchitecture struct {
 	Field2 int32
 }
 
+// CSRange
+type CSRange struct {
+	Field1 uint64
+	Field2 uint64
+}
+
 // CSTypeRef
 type CSTypeRef struct {
 	Field1 uint64
@@ -125,6 +131,7 @@ type VMUVMRegionAttributeStatusData struct {
 	Field2 objectivec.Object
 	Field3 objectivec.Object
 	Field4 objectivec.Object
+	Field5 objectivec.Object
 }
 
 // VMUVMRegionData
@@ -152,16 +159,13 @@ type VMUVMRegionData struct {
 	Field21 objectivec.Object
 	Field22 objectivec.Object
 	Field23 objectivec.Object
-	Field24 objectivec.Object
-	Field25 objectivec.Object
-	Field26 objectivec.Object
+	Field24 uint64
+	Field25 uint64
+	Field26 uint64
 	Field27 uint64
 	Field28 uint64
 	Field29 uint64
 	Field30 uint64
-	Field31 uint64
-	Field32 uint64
-	Field33 uint64
 }
 
 // VMUVMRegionDataExtra
@@ -352,6 +356,9 @@ type VmRegionSubmapInfo64 struct {
 	Field18 uint16
 	Field19 uint32
 	Field20 uint64
+	Field21 uint32
+	Field22 uint16
+	Field23 uint16
 }
 
 // Vm_region_submap_info_64 is a type alias for VmRegionSubmapInfo64 for use in objc.Send[T] calls.

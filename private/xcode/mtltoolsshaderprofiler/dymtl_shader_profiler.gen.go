@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -86,12 +87,17 @@ func (dc DYMTLShaderProfilerClass) Alloc() DYMTLShaderProfiler {
 //   - [DYMTLShaderProfiler._updateDrawCallTimingCountersForShaderProfilerResultWithDrawCallDataWithBottleNeckAnalysisDrawCallsDataWithCounterIndices]
 //   - [DYMTLShaderProfiler._updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer]
 //   - [DYMTLShaderProfiler._visitAllShaderInfosInResultUsingBlock]
+//   - [DYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResult]
 //   - [DYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResultGT]
 //   - [DYMTLShaderProfiler.ComputeFromFrameInfoResultForFuture]
 //   - [DYMTLShaderProfiler.ComputeFromShaderInfoResultForPayloadForFuture]
 //   - [DYMTLShaderProfiler.EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock]
 //   - [DYMTLShaderProfiler.HandleCaptureSessionTearDown]
+//   - [DYMTLShaderProfiler.InitializeShaderAnalyzer]
 //   - [DYMTLShaderProfiler.MergeLegacyAndNewShadersInShaderInfoDictionary]
+//   - [DYMTLShaderProfiler.ProfileFrameAtConsistentState]
+//   - [DYMTLShaderProfiler.ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled]
+//   - [DYMTLShaderProfiler.InitWithDelegate]
 type DYMTLShaderProfiler struct {
 	objectivec.Object
 }
@@ -101,8 +107,9 @@ func DYMTLShaderProfilerFromID(id objc.ID) DYMTLShaderProfiler {
 	return DYMTLShaderProfiler{objectivec.Object{ID: id}}
 }
 
-// Ensure DYMTLShaderProfiler implements IDYMTLShaderProfiler.
-var _ IDYMTLShaderProfiler = DYMTLShaderProfiler{}
+// NOTE: DYMTLShaderProfiler embeds objectivec.Object because the parent type is
+// unavailable, but IDYMTLShaderProfiler embeds IDYShaderProfiler, which that fallback
+// cannot satisfy; skip compile-time assertion.
 
 // An interface definition for the [DYMTLShaderProfiler] class.
 //
@@ -148,14 +155,19 @@ var _ IDYMTLShaderProfiler = DYMTLShaderProfiler{}
 //   - [IDYMTLShaderProfiler._updateDrawCallTimingCountersForShaderProfilerResultWithDrawCallDataWithBottleNeckAnalysisDrawCallsDataWithCounterIndices]
 //   - [IDYMTLShaderProfiler._updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer]
 //   - [IDYMTLShaderProfiler._visitAllShaderInfosInResultUsingBlock]
+//   - [IDYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResult]
 //   - [IDYMTLShaderProfiler.CollectBatchFilteredDataForShaderProfilerResultGT]
 //   - [IDYMTLShaderProfiler.ComputeFromFrameInfoResultForFuture]
 //   - [IDYMTLShaderProfiler.ComputeFromShaderInfoResultForPayloadForFuture]
 //   - [IDYMTLShaderProfiler.EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock]
 //   - [IDYMTLShaderProfiler.HandleCaptureSessionTearDown]
+//   - [IDYMTLShaderProfiler.InitializeShaderAnalyzer]
 //   - [IDYMTLShaderProfiler.MergeLegacyAndNewShadersInShaderInfoDictionary]
+//   - [IDYMTLShaderProfiler.ProfileFrameAtConsistentState]
+//   - [IDYMTLShaderProfiler.ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled]
+//   - [IDYMTLShaderProfiler.InitWithDelegate]
 type IDYMTLShaderProfiler interface {
-	objectivec.IObject
+	IDYShaderProfiler
 
 	// Topic: Methods
 
@@ -199,12 +211,17 @@ type IDYMTLShaderProfiler interface {
 	_updateDrawCallTimingCountersForShaderProfilerResultWithDrawCallDataWithBottleNeckAnalysisDrawCallsDataWithCounterIndices(counters uint32, result objectivec.IObject, data objectivec.IObject, data2 objectivec.IObject, indices *CounterIndexInfo) objectivec.IObject
 	_updateShaderTimelineInfoWithShaderTimelineDataExForGPUTimelineInfoWithEncoderGlobalTraceIdToStateMirrorIdMappingForRingBuffer(info objectivec.IObject, ex objectivec.IObject, info2 objectivec.IObject, mapping unsafe.Pointer, buffer uint32)
 	_visitAllShaderInfosInResultUsingBlock(result objectivec.IObject, block VoidHandler)
+	CollectBatchFilteredDataForShaderProfilerResult(result objectivec.IObject)
 	CollectBatchFilteredDataForShaderProfilerResultGT(gt objectivec.IObject)
 	ComputeFromFrameInfoResultForFuture(result objectivec.IObject, future objectivec.IObject) objectivec.IObject
 	ComputeFromShaderInfoResultForPayloadForFuture(result objectivec.IObject, payload objectivec.IObject, future objectivec.IObject) objectivec.IObject
 	EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock(result objectivec.IObject, dictionary objectivec.IObject, block VoidHandler)
 	HandleCaptureSessionTearDown()
+	InitializeShaderAnalyzer()
 	MergeLegacyAndNewShadersInShaderInfoDictionary(dictionary objectivec.IObject) objectivec.IObject
+	ProfileFrameAtConsistentState(state uint32) objectivec.IObject
+	ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled(shader objectivec.IObject, gather objectivec.IObject, state uint32, enabled bool) objectivec.IObject
+	InitWithDelegate(delegate objectivec.IObject) DYMTLShaderProfiler
 }
 
 // Init initializes the instance.
@@ -228,6 +245,10 @@ func NewDYMTLShaderProfiler() DYMTLShaderProfiler {
 
 func NewDYMTLShaderProfilerWithDelegate(delegate objectivec.IObject) DYMTLShaderProfiler {
 	instance := getDYMTLShaderProfilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDelegate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DYMTLShaderProfiler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDelegate:"), delegate)
 	return DYMTLShaderProfilerFromID(rv)
 }
@@ -935,7 +956,8 @@ func (d DYMTLShaderProfiler) CanUpdateShaderTimelineInfoWithShaderTimelineDataEx
 	return objc.RespondsToSelector(d.ID, objc.Sel("_updateShaderTimelineInfo:withShaderTimelineDataEx:forGPUTimelineInfo:withEncoderGlobalTraceIdToStateMirrorIdMapping:forRingBuffer:"))
 }
 func (d DYMTLShaderProfiler) _visitAllShaderInfosInResultUsingBlock(result objectivec.IObject, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("_visitAllShaderInfosInResult:usingBlock:"), result, _block1)
 }
 
@@ -953,6 +975,9 @@ func (d DYMTLShaderProfiler) VisitAllShaderInfosInResultUsingBlock(result object
 func (d DYMTLShaderProfiler) CanVisitAllShaderInfosInResultUsingBlock() bool {
 	return objc.RespondsToSelector(d.ID, objc.Sel("_visitAllShaderInfosInResult:usingBlock:"))
 }
+func (d DYMTLShaderProfiler) CollectBatchFilteredDataForShaderProfilerResult(result objectivec.IObject) {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResult:"), result)
+}
 func (d DYMTLShaderProfiler) CollectBatchFilteredDataForShaderProfilerResultGT(gt objectivec.IObject) {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("collectBatchFilteredDataForShaderProfilerResultGT:"), gt)
 }
@@ -965,43 +990,60 @@ func (d DYMTLShaderProfiler) ComputeFromShaderInfoResultForPayloadForFuture(resu
 	return objectivec.Object{ID: rv}
 }
 func (d DYMTLShaderProfiler) EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock(result objectivec.IObject, dictionary objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateFragmentShadersForResult:andShaderInfoDictionary:usingBlock:"), result, dictionary, _block2)
 }
 func (d DYMTLShaderProfiler) HandleCaptureSessionTearDown() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("handleCaptureSessionTearDown"))
 }
+func (d DYMTLShaderProfiler) InitializeShaderAnalyzer() {
+	objc.SendIfResponds[struct{}](d.ID, objc.Sel("initializeShaderAnalyzer"))
+}
 func (d DYMTLShaderProfiler) MergeLegacyAndNewShadersInShaderInfoDictionary(dictionary objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("mergeLegacyAndNewShadersInShaderInfoDictionary:"), dictionary)
+	return objectivec.Object{ID: rv}
+}
+func (d DYMTLShaderProfiler) ProfileFrameAtConsistentState(state uint32) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profileFrameAtConsistentState:"), state)
+	return objectivec.Object{ID: rv}
+}
+func (d DYMTLShaderProfiler) ProfileShaderAfterGPUTimelineGatherAtConsistentStateWithOverlappingEnabled(shader objectivec.IObject, gather objectivec.IObject, state uint32, enabled bool) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("profileShader:afterGPUTimelineGather:atConsistentState:withOverlappingEnabled:"), shader, gather, state, enabled)
+	return objectivec.Object{ID: rv}
+}
+func (d DYMTLShaderProfiler) InitWithDelegate(delegate objectivec.IObject) DYMTLShaderProfiler {
+	rv := objc.SendIfResponds[DYMTLShaderProfiler](d.ID, objc.Sel("initWithDelegate:"), delegate)
+	return rv
+}
+
+func (_DYMTLShaderProfilerClass DYMTLShaderProfilerClass) IsDisassemblerAvailable() bool {
+	rv := objc.SendIfResponds[bool](objc.ID(_DYMTLShaderProfilerClass.class), objc.Sel("isDisassemblerAvailable"))
+	return rv
+}
+func (_DYMTLShaderProfilerClass DYMTLShaderProfilerClass) NewShaderProfilerWithDelegate(delegate objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](objc.ID(_DYMTLShaderProfilerClass.class), objc.Sel("newShaderProfilerWithDelegate:"), delegate)
 	return objectivec.Object{ID: rv}
 }
 
 // _visitAllShaderInfosInResultUsingBlockSync is a synchronous wrapper around [DYMTLShaderProfiler._visitAllShaderInfosInResultUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DYMTLShaderProfiler) _visitAllShaderInfosInResultUsingBlockSync(ctx context.Context, result objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d._visitAllShaderInfosInResultUsingBlock(result, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlockSync is a synchronous wrapper around [DYMTLShaderProfiler.EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DYMTLShaderProfiler) EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlockSync(ctx context.Context, result objectivec.IObject, dictionary objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateFragmentShadersForResultAndShaderInfoDictionaryUsingBlock(result, dictionary, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

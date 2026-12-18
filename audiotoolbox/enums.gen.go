@@ -2516,17 +2516,19 @@ func (e K3DMixerParam) String() string {
 	}
 }
 
-type KA uint
+type KA uint32
 
 const (
-	KAUCarbonViewSubType_Generic      KA = 0
-	KAudioUnitCarbonViewComponentType KA = 0
+	KAUCarbonViewSubType_Generic      KA = 'g'<<24 | 'n'<<16 | 'r'<<8 | 'c' // 'gnrc'
+	KAudioUnitCarbonViewComponentType KA = 'a'<<24 | 'u'<<16 | 'v'<<8 | 'w' // 'auvw'
 )
 
 func (e KA) String() string {
 	switch e {
 	case KAUCarbonViewSubType_Generic:
 		return "KAUCarbonViewSubType_Generic"
+	case KAudioUnitCarbonViewComponentType:
+		return "KAudioUnitCarbonViewComponentType"
 	default:
 		return fmt.Sprintf("KA(%d)", e)
 	}
@@ -4070,18 +4072,22 @@ func (e KAudioUnit) String() string {
 	}
 }
 
-type KAudioUnitCarbonView uint
+type KAudioUnitCarbonView uint32
 
 const (
-	KAudioUnitCarbonViewCreateSelect           KAudioUnitCarbonView = 0
-	KAudioUnitCarbonViewRange                  KAudioUnitCarbonView = 0
-	KAudioUnitCarbonViewSetEventListenerSelect KAudioUnitCarbonView = 0
+	KAudioUnitCarbonViewCreateSelect           KAudioUnitCarbonView = 769
+	KAudioUnitCarbonViewRange                  KAudioUnitCarbonView = 768
+	KAudioUnitCarbonViewSetEventListenerSelect KAudioUnitCarbonView = 770
 )
 
 func (e KAudioUnitCarbonView) String() string {
 	switch e {
 	case KAudioUnitCarbonViewCreateSelect:
 		return "KAudioUnitCarbonViewCreateSelect"
+	case KAudioUnitCarbonViewRange:
+		return "KAudioUnitCarbonViewRange"
+	case KAudioUnitCarbonViewSetEventListenerSelect:
+		return "KAudioUnitCarbonViewSetEventListenerSelect"
 	default:
 		return fmt.Sprintf("KAudioUnitCarbonView(%d)", e)
 	}
@@ -5068,17 +5074,19 @@ func (e KaudiosessionsetactiveflagNotifyothersondeactivation) String() string {
 	}
 }
 
-type KaudiounitcarbonvieweventMouse uint
+type KaudiounitcarbonvieweventMouse uint32
 
 const (
 	KAudioUnitCarbonViewEvent_MouseDownInControl KaudiounitcarbonvieweventMouse = 0
-	KAudioUnitCarbonViewEvent_MouseUpInControl   KaudiounitcarbonvieweventMouse = 0
+	KAudioUnitCarbonViewEvent_MouseUpInControl   KaudiounitcarbonvieweventMouse = 1
 )
 
 func (e KaudiounitcarbonvieweventMouse) String() string {
 	switch e {
 	case KAudioUnitCarbonViewEvent_MouseDownInControl:
 		return "KAudioUnitCarbonViewEvent_MouseDownInControl"
+	case KAudioUnitCarbonViewEvent_MouseUpInControl:
+		return "KAudioUnitCarbonViewEvent_MouseUpInControl"
 	default:
 		return fmt.Sprintf("KaudiounitcarbonvieweventMouse(%d)", e)
 	}
@@ -5491,11 +5499,7 @@ func (e KaudiounitsubtypePeaklimiter) String() string {
 
 type KaudiounitsubtypeSampler uint32
 
-const ()
-
 type KaudiounitsubtypeScheduledsoundplayer uint32
-
-const ()
 
 type KaudiounitsubtypeSphericalheadpanner uint32
 

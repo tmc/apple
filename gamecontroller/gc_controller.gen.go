@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/iokit"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -123,8 +124,7 @@ func (gc GCControllerClass) Alloc() GCController {
 //
 // # Responding to a paused controller or controller event
 //
-//   - [GCController.ControllerPausedHandler]: The block that the framework calls when the user presses the pause button on the controller.
-//   - [GCController.SetControllerPausedHandler]
+//   - [GCController.SetControllerPausedHandler]: The block that the framework calls when the user presses the pause button on the controller.
 //
 // See: https://developer.apple.com/documentation/GameController/GCController
 type GCController struct {
@@ -177,8 +177,7 @@ func GCControllerFromID(id objc.ID) GCController {
 //
 // # Responding to a paused controller or controller event
 //
-//   - [IGCController.ControllerPausedHandler]: The block that the framework calls when the user presses the pause button on the controller.
-//   - [IGCController.SetControllerPausedHandler]
+//   - [IGCController.SetControllerPausedHandler]: The block that the framework calls when the user presses the pause button on the controller.
 //
 // See: https://developer.apple.com/documentation/GameController/GCController
 type IGCController interface {
@@ -230,7 +229,6 @@ type IGCController interface {
 	// Topic: Responding to a paused controller or controller event
 
 	// The block that the framework calls when the user presses the pause button on the controller.
-	ControllerPausedHandler() GCControllerHandler
 	SetControllerPausedHandler(value GCControllerHandler)
 
 	// The dispatch queue that the framework uses to call element value change handlers.
@@ -364,7 +362,8 @@ func (_GCControllerClass GCControllerClass) Controllers() []GCController {
 // [GCControllerDidConnectNotification]: https://developer.apple.com/documentation/GameController/GCControllerDidConnectNotification
 // [GCControllerDidConnect]: https://developer.apple.com/documentation/Foundation/NSNotification/Name-swift.struct/GCControllerDidConnect
 func (_GCControllerClass GCControllerClass) StartWirelessControllerDiscoveryWithCompletionHandler(completionHandler VoidHandler) {
-	_block0, _ := NewVoidBlock(completionHandler)
+	_block0, _cleanup0 := NewVoidBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_GCControllerClass.class), objc.Sel("startWirelessControllerDiscoveryWithCompletionHandler:"), _block0)
 }
 
@@ -634,11 +633,6 @@ func (g GCController) IsSnapshot() bool {
 // possible.
 //
 // See: https://developer.apple.com/documentation/GameController/GCController/controllerPausedHandler
-func (g GCController) ControllerPausedHandler() GCControllerHandler {
-	rv := objc.Send[objc.ID](g.ID, objc.Sel("controllerPausedHandler"))
-	_ = rv
-	return nil
-}
 func (g GCController) SetControllerPausedHandler(value GCControllerHandler) {
 	block, cleanup := NewGCControllerBlock(value)
 	defer cleanup()
@@ -697,14 +691,10 @@ func (o GCController) SetHandlerQueue(value dispatch.Queue) {
 // StartWirelessControllerDiscovery is a synchronous wrapper around [GCController.StartWirelessControllerDiscoveryWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (gc GCControllerClass) StartWirelessControllerDiscovery(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	gc.StartWirelessControllerDiscoveryWithCompletionHandler(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

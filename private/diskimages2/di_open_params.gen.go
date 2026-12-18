@@ -116,7 +116,6 @@ func NewDIOpenParamsWithURLError(url foundation.NSURL) (DIOpenParams, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIOpenParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -134,7 +133,6 @@ func NewDIOpenParamsWithURLOpenModeError(url foundation.NSURL, mode int64) (DIOp
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:openMode:error:"), url, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIOpenParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -147,7 +145,6 @@ func (d DIOpenParams) OpenWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("openWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -157,7 +154,6 @@ func (d DIOpenParams) InitWithURLOpenModeError(url foundation.NSURL, mode int64)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:openMode:error:"), url, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DIOpenParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DIOpenParamsFromID(rv), nil

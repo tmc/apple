@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/network"
 	"github.com/tmc/apple/objc"
 )
@@ -228,7 +229,8 @@ func NewAppProxyProvider() NEAppProxyProvider {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (a NEAppProxyProvider) StartProxyWithOptionsCompletionHandler(options foundation.INSDictionary, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("startProxyWithOptions:completionHandler:"), options, _block1)
 }
 
@@ -250,7 +252,8 @@ func (a NEAppProxyProvider) StartProxyWithOptionsCompletionHandler(options found
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NEAppProxyProvider/stopProxy(with:completionHandler:)
 func (a NEAppProxyProvider) StopProxyWithReasonCompletionHandler(reason NEProviderStopReason, completionHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(completionHandler)
+	_block1, _cleanup1 := NewVoidBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](a.ID, objc.Sel("stopProxyWithReason:completionHandler:"), reason, _block1)
 }
 
@@ -309,29 +312,30 @@ func (a NEAppProxyProvider) HandleNewUDPFlowInitialRemoteFlowEndpoint(flow INEAp
 // StartProxyWithOptions is a synchronous wrapper around [NEAppProxyProvider.StartProxyWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a NEAppProxyProvider) StartProxyWithOptions(ctx context.Context, options foundation.INSDictionary) error {
-	done := make(chan error, 1)
-	a.StartProxyWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	a.StartProxyWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // StopProxyWithReason is a synchronous wrapper around [NEAppProxyProvider.StopProxyWithReasonCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a NEAppProxyProvider) StopProxyWithReason(ctx context.Context, reason NEProviderStopReason) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.StopProxyWithReasonCompletionHandler(reason, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -65,17 +65,16 @@ func (dc DTOSLogLoaderClass) Alloc() DTOSLogLoader {
 //   - [DTOSLogLoader.TicketToStartStream]
 //   - [DTOSLogLoader.TicketToStopStream]
 type DTOSLogLoader struct {
-	objectivec.Object
+	XRMobileAgentQueueStop
 }
 
 // DTOSLogLoaderFromID constructs a [DTOSLogLoader] from an objc.ID.
 func DTOSLogLoaderFromID(id objc.ID) DTOSLogLoader {
-	return DTOSLogLoader{objectivec.Object{ID: id}}
+	return DTOSLogLoader{XRMobileAgentQueueStop: XRMobileAgentQueueStopFromID(id)}
 }
 
-// NOTE: DTOSLogLoader embeds objectivec.Object because the parent type is
-// unavailable, but IDTOSLogLoader embeds IXRMobileAgentQueueStop, which that fallback
-// cannot satisfy; skip compile-time assertion.
+// Ensure DTOSLogLoader implements IDTOSLogLoader.
+var _ IDTOSLogLoader = DTOSLogLoader{}
 
 // An interface definition for the [DTOSLogLoader] class.
 //

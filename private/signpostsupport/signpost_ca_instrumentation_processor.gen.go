@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -497,77 +498,88 @@ func (s SignpostCAInstrumentationProcessor) NewConfiguredExtractor() objectivec.
 var _signpostcainstrumentationprocessor_setclientdrawableintervalblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetClientDrawableIntervalBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setClientDrawableIntervalBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setcommitintervalblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetCommitIntervalBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setCommitIntervalBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setcontextinfoblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetContextInfoBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setContextInfoBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setframelatencyblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetFrameLatencyBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLatencyBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setframelifetimeblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetFrameLifetimeBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setFrameLifetimeBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setgpublock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetGpuBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setGpuBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_sethidlatencyblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetHidLatencyBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setHidLatencyBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setimagequeuesampleeventblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetImageQueueSampleEventBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setImageQueueSampleEventBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setrenderblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetRenderBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setRenderBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_settransactionlifetimeblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetTransactionLifetimeBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setTransactionLifetimeBlock:"), _block0)
 }
 
 var _signpostcainstrumentationprocessor_setupdateintervalblock_p0_key byte
 
 func (s SignpostCAInstrumentationProcessor) SetUpdateIntervalBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](s.ID, objc.Sel("setUpdateIntervalBlock:"), _block0)
 }
 
@@ -677,164 +689,120 @@ func (s SignpostCAInstrumentationProcessor) QueueUpdateIntervals() foundation.IN
 // SetClientDrawableIntervalBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetClientDrawableIntervalBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetClientDrawableIntervalBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetClientDrawableIntervalBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetCommitIntervalBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetCommitIntervalBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetCommitIntervalBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetCommitIntervalBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetContextInfoBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetContextInfoBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetContextInfoBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetContextInfoBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetFrameLatencyBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetFrameLatencyBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetFrameLatencyBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetFrameLatencyBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetFrameLifetimeBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetFrameLifetimeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetFrameLifetimeBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetFrameLifetimeBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetGpuBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetGpuBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetGpuBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetGpuBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetHidLatencyBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetHidLatencyBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetHidLatencyBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetHidLatencyBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetImageQueueSampleEventBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetImageQueueSampleEventBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetImageQueueSampleEventBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetImageQueueSampleEventBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetRenderBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetRenderBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetRenderBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetRenderBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetTransactionLifetimeBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetTransactionLifetimeBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetTransactionLifetimeBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetTransactionLifetimeBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SetUpdateIntervalBlockSync is a synchronous wrapper around [SignpostCAInstrumentationProcessor.SetUpdateIntervalBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SignpostCAInstrumentationProcessor) SetUpdateIntervalBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	s.SetUpdateIntervalBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

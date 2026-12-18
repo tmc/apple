@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -133,7 +134,6 @@ func NewAVVCAudioDeviceManagerWithActivationContextWithError(context objectivec.
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithActivationContext:withError:"), context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVCAudioDeviceManager{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -152,7 +152,6 @@ func NewAVVCAudioDeviceManagerWithError() (AVVCAudioDeviceManager, error) {
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVCAudioDeviceManager{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -171,7 +170,6 @@ func (a AVVCAudioDeviceManager) InitWithActivationContextWithError(context objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initWithActivationContext:withError:"), context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVCAudioDeviceManager{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVVCAudioDeviceManagerFromID(rv), nil
@@ -183,7 +181,6 @@ func (a AVVCAudioDeviceManager) InitWithError() (AVVCAudioDeviceManager, error) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVVCAudioDeviceManager{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVVCAudioDeviceManagerFromID(rv), nil
@@ -473,14 +470,10 @@ func (a AVVCAudioDeviceManager) OutputDeviceID() uint32 {
 // IterateOverProcessObjectListSync is a synchronous wrapper around [AVVCAudioDeviceManager.IterateOverProcessObjectList].
 // It blocks until the completion handler fires or the context is cancelled.
 func (ac AVVCAudioDeviceManagerClass) IterateOverProcessObjectListSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	ac.IterateOverProcessObjectList(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

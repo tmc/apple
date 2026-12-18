@@ -85,8 +85,12 @@ func NewNSScrollEdgeEffectStyle() NSScrollEdgeEffectStyle {
 	return rv
 }
 
-// Deprecated: use NewNSScrollEdgeEffectStyle instead.
-var NewScrollEdgeEffectStyle = NewNSScrollEdgeEffectStyle
+// Deprecated: Use [NewNSScrollEdgeEffectStyle] instead.
+//
+//go:fix inline
+func NewScrollEdgeEffectStyle() NSScrollEdgeEffectStyle {
+	return NewNSScrollEdgeEffectStyle()
+}
 
 // The automatic scroll edge effect style.
 //

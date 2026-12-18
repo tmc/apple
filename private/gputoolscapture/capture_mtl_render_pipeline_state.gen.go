@@ -82,6 +82,8 @@ func (cc CaptureMTLRenderPipelineStateClass) Alloc() CaptureMTLRenderPipelineSta
 //   - [CaptureMTLRenderPipelineState.SetEmulationVertexShaderIntermediateBufferSlot]
 //   - [CaptureMTLRenderPipelineState.ExplicitVisibilityGroupID]
 //   - [CaptureMTLRenderPipelineState.FragmentFunctionHandleWithFunction]
+//   - [CaptureMTLRenderPipelineState.FragmentGlobalConstantsBase]
+//   - [CaptureMTLRenderPipelineState.FragmentGlobalConstantsSize]
 //   - [CaptureMTLRenderPipelineState.FunctionHandleMap]
 //   - [CaptureMTLRenderPipelineState.FunctionHandleWithBinaryFunctionStage]
 //   - [CaptureMTLRenderPipelineState.FunctionHandleWithFunctionStage]
@@ -101,6 +103,8 @@ func (cc CaptureMTLRenderPipelineStateClass) Alloc() CaptureMTLRenderPipelineSta
 //   - [CaptureMTLRenderPipelineState.MeshDescriptor]
 //   - [CaptureMTLRenderPipelineState.SetMeshDescriptor]
 //   - [CaptureMTLRenderPipelineState.MeshFunctionHandleWithFunction]
+//   - [CaptureMTLRenderPipelineState.MeshGlobalConstantsBase]
+//   - [CaptureMTLRenderPipelineState.MeshGlobalConstantsSize]
 //   - [CaptureMTLRenderPipelineState.MeshThreadExecutionWidth]
 //   - [CaptureMTLRenderPipelineState.NewFragmentIntersectionFunctionTableWithDescriptor]
 //   - [CaptureMTLRenderPipelineState.NewFragmentShaderDebugInfo]
@@ -123,6 +127,8 @@ func (cc CaptureMTLRenderPipelineStateClass) Alloc() CaptureMTLRenderPipelineSta
 //   - [CaptureMTLRenderPipelineState.NewVisibleFunctionTableFromVertexStageWithDescriptor]
 //   - [CaptureMTLRenderPipelineState.NewVisibleFunctionTableWithDescriptorStage]
 //   - [CaptureMTLRenderPipelineState.ObjectFunctionHandleWithFunction]
+//   - [CaptureMTLRenderPipelineState.ObjectGlobalConstantsBase]
+//   - [CaptureMTLRenderPipelineState.ObjectGlobalConstantsSize]
 //   - [CaptureMTLRenderPipelineState.ObjectThreadExecutionWidth]
 //   - [CaptureMTLRenderPipelineState.OriginalObject]
 //   - [CaptureMTLRenderPipelineState.Reflection]
@@ -138,6 +144,8 @@ func (cc CaptureMTLRenderPipelineStateClass) Alloc() CaptureMTLRenderPipelineSta
 //   - [CaptureMTLRenderPipelineState.TileDescriptor]
 //   - [CaptureMTLRenderPipelineState.SetTileDescriptor]
 //   - [CaptureMTLRenderPipelineState.TileFunctionHandleWithFunction]
+//   - [CaptureMTLRenderPipelineState.TileGlobalConstantsBase]
+//   - [CaptureMTLRenderPipelineState.TileGlobalConstantsSize]
 //   - [CaptureMTLRenderPipelineState.Touch]
 //   - [CaptureMTLRenderPipelineState.TraceContext]
 //   - [CaptureMTLRenderPipelineState.TraceStream]
@@ -145,6 +153,8 @@ func (cc CaptureMTLRenderPipelineStateClass) Alloc() CaptureMTLRenderPipelineSta
 //   - [CaptureMTLRenderPipelineState.UsesMeshShaderEmulation]
 //   - [CaptureMTLRenderPipelineState.SetUsesMeshShaderEmulation]
 //   - [CaptureMTLRenderPipelineState.VertexFunctionHandleWithFunction]
+//   - [CaptureMTLRenderPipelineState.VertexGlobalConstantsBase]
+//   - [CaptureMTLRenderPipelineState.VertexGlobalConstantsSize]
 //   - [CaptureMTLRenderPipelineState.InitWithBaseObjectCaptureDevice]
 //   - [CaptureMTLRenderPipelineState.InitWithBaseObjectCapturePipelineLibrary]
 //   - [CaptureMTLRenderPipelineState.InitWithBaseObjectCaptureRenderPipelineStateAdditionalBinaryFunctions]
@@ -207,6 +217,8 @@ var _ ICaptureMTLRenderPipelineState = CaptureMTLRenderPipelineState{}
 //   - [ICaptureMTLRenderPipelineState.SetEmulationVertexShaderIntermediateBufferSlot]
 //   - [ICaptureMTLRenderPipelineState.ExplicitVisibilityGroupID]
 //   - [ICaptureMTLRenderPipelineState.FragmentFunctionHandleWithFunction]
+//   - [ICaptureMTLRenderPipelineState.FragmentGlobalConstantsBase]
+//   - [ICaptureMTLRenderPipelineState.FragmentGlobalConstantsSize]
 //   - [ICaptureMTLRenderPipelineState.FunctionHandleMap]
 //   - [ICaptureMTLRenderPipelineState.FunctionHandleWithBinaryFunctionStage]
 //   - [ICaptureMTLRenderPipelineState.FunctionHandleWithFunctionStage]
@@ -226,6 +238,8 @@ var _ ICaptureMTLRenderPipelineState = CaptureMTLRenderPipelineState{}
 //   - [ICaptureMTLRenderPipelineState.MeshDescriptor]
 //   - [ICaptureMTLRenderPipelineState.SetMeshDescriptor]
 //   - [ICaptureMTLRenderPipelineState.MeshFunctionHandleWithFunction]
+//   - [ICaptureMTLRenderPipelineState.MeshGlobalConstantsBase]
+//   - [ICaptureMTLRenderPipelineState.MeshGlobalConstantsSize]
 //   - [ICaptureMTLRenderPipelineState.MeshThreadExecutionWidth]
 //   - [ICaptureMTLRenderPipelineState.NewFragmentIntersectionFunctionTableWithDescriptor]
 //   - [ICaptureMTLRenderPipelineState.NewFragmentShaderDebugInfo]
@@ -248,6 +262,8 @@ var _ ICaptureMTLRenderPipelineState = CaptureMTLRenderPipelineState{}
 //   - [ICaptureMTLRenderPipelineState.NewVisibleFunctionTableFromVertexStageWithDescriptor]
 //   - [ICaptureMTLRenderPipelineState.NewVisibleFunctionTableWithDescriptorStage]
 //   - [ICaptureMTLRenderPipelineState.ObjectFunctionHandleWithFunction]
+//   - [ICaptureMTLRenderPipelineState.ObjectGlobalConstantsBase]
+//   - [ICaptureMTLRenderPipelineState.ObjectGlobalConstantsSize]
 //   - [ICaptureMTLRenderPipelineState.ObjectThreadExecutionWidth]
 //   - [ICaptureMTLRenderPipelineState.OriginalObject]
 //   - [ICaptureMTLRenderPipelineState.Reflection]
@@ -263,6 +279,8 @@ var _ ICaptureMTLRenderPipelineState = CaptureMTLRenderPipelineState{}
 //   - [ICaptureMTLRenderPipelineState.TileDescriptor]
 //   - [ICaptureMTLRenderPipelineState.SetTileDescriptor]
 //   - [ICaptureMTLRenderPipelineState.TileFunctionHandleWithFunction]
+//   - [ICaptureMTLRenderPipelineState.TileGlobalConstantsBase]
+//   - [ICaptureMTLRenderPipelineState.TileGlobalConstantsSize]
 //   - [ICaptureMTLRenderPipelineState.Touch]
 //   - [ICaptureMTLRenderPipelineState.TraceContext]
 //   - [ICaptureMTLRenderPipelineState.TraceStream]
@@ -270,6 +288,8 @@ var _ ICaptureMTLRenderPipelineState = CaptureMTLRenderPipelineState{}
 //   - [ICaptureMTLRenderPipelineState.UsesMeshShaderEmulation]
 //   - [ICaptureMTLRenderPipelineState.SetUsesMeshShaderEmulation]
 //   - [ICaptureMTLRenderPipelineState.VertexFunctionHandleWithFunction]
+//   - [ICaptureMTLRenderPipelineState.VertexGlobalConstantsBase]
+//   - [ICaptureMTLRenderPipelineState.VertexGlobalConstantsSize]
 //   - [ICaptureMTLRenderPipelineState.InitWithBaseObjectCaptureDevice]
 //   - [ICaptureMTLRenderPipelineState.InitWithBaseObjectCapturePipelineLibrary]
 //   - [ICaptureMTLRenderPipelineState.InitWithBaseObjectCaptureRenderPipelineStateAdditionalBinaryFunctions]
@@ -321,6 +341,8 @@ type ICaptureMTLRenderPipelineState interface {
 	SetEmulationVertexShaderIntermediateBufferSlot(value uint64)
 	ExplicitVisibilityGroupID() uint32
 	FragmentFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject
+	FragmentGlobalConstantsBase() uint64
+	FragmentGlobalConstantsSize() uint64
 	FunctionHandleMap() objectivec.IObject
 	FunctionHandleWithBinaryFunctionStage(function objectivec.IObject, stage uint64) objectivec.IObject
 	FunctionHandleWithFunctionStage(function objectivec.IObject, stage uint64) objectivec.IObject
@@ -340,6 +362,8 @@ type ICaptureMTLRenderPipelineState interface {
 	MeshDescriptor() metal.MTLMeshRenderPipelineDescriptor
 	SetMeshDescriptor(value metal.MTLMeshRenderPipelineDescriptor)
 	MeshFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject
+	MeshGlobalConstantsBase() uint64
+	MeshGlobalConstantsSize() uint64
 	MeshThreadExecutionWidth() uint64
 	NewFragmentIntersectionFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	NewFragmentShaderDebugInfo() objectivec.IObject
@@ -362,6 +386,8 @@ type ICaptureMTLRenderPipelineState interface {
 	NewVisibleFunctionTableFromVertexStageWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
 	NewVisibleFunctionTableWithDescriptorStage(descriptor objectivec.IObject, stage uint64) objectivec.IObject
 	ObjectFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject
+	ObjectGlobalConstantsBase() uint64
+	ObjectGlobalConstantsSize() uint64
 	ObjectThreadExecutionWidth() uint64
 	OriginalObject() objectivec.IObject
 	Reflection() metal.MTLRenderPipelineReflection
@@ -377,6 +403,8 @@ type ICaptureMTLRenderPipelineState interface {
 	TileDescriptor() metal.MTLTileRenderPipelineDescriptor
 	SetTileDescriptor(value metal.MTLTileRenderPipelineDescriptor)
 	TileFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject
+	TileGlobalConstantsBase() uint64
+	TileGlobalConstantsSize() uint64
 	Touch()
 	TraceContext() *GTTraceContext
 	TraceStream() *GTTraceStream
@@ -384,6 +412,8 @@ type ICaptureMTLRenderPipelineState interface {
 	UsesMeshShaderEmulation() bool
 	SetUsesMeshShaderEmulation(value bool)
 	VertexFunctionHandleWithFunction(function objectivec.IObject) objectivec.IObject
+	VertexGlobalConstantsBase() uint64
+	VertexGlobalConstantsSize() uint64
 	InitWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLRenderPipelineState
 	InitWithBaseObjectCapturePipelineLibrary(object objectivec.IObject, library objectivec.IObject) CaptureMTLRenderPipelineState
 	InitWithBaseObjectCaptureRenderPipelineStateAdditionalBinaryFunctions(object objectivec.IObject, state objectivec.IObject, functions objectivec.IObject) CaptureMTLRenderPipelineState
@@ -557,7 +587,6 @@ func (c CaptureMTLRenderPipelineState) NewRenderPipelineStateWithAdditionalBinar
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithAdditionalBinaryFunctions:error:"), functions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -567,7 +596,6 @@ func (c CaptureMTLRenderPipelineState) NewRenderPipelineStateWithAdditionalBinar
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithAdditionalBinaryFunctions:fragmentAdditionalBinaryFunctions:error:"), functions, functions2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -577,7 +605,6 @@ func (c CaptureMTLRenderPipelineState) NewRenderPipelineStateWithBinaryFunctions
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithBinaryFunctions:error:"), functions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -591,7 +618,6 @@ func (c CaptureMTLRenderPipelineState) NewTileRenderPipelineStateWithAdditionalB
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newTileRenderPipelineStateWithAdditionalBinaryFunctions:error:"), functions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -812,6 +838,14 @@ func (c CaptureMTLRenderPipelineState) ExplicitVisibilityGroupID() uint32 {
 	rv := objc.SendIfResponds[uint32](c.ID, objc.Sel("explicitVisibilityGroupID"))
 	return rv
 }
+func (c CaptureMTLRenderPipelineState) FragmentGlobalConstantsBase() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("fragmentGlobalConstantsBase"))
+	return rv
+}
+func (c CaptureMTLRenderPipelineState) FragmentGlobalConstantsSize() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("fragmentGlobalConstantsSize"))
+	return rv
+}
 func (c CaptureMTLRenderPipelineState) GpuAddress() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("gpuAddress"))
 	return rv
@@ -859,8 +893,24 @@ func (c CaptureMTLRenderPipelineState) MeshDescriptor() metal.MTLMeshRenderPipel
 func (c CaptureMTLRenderPipelineState) SetMeshDescriptor(value metal.MTLMeshRenderPipelineDescriptor) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setMeshDescriptor:"), value)
 }
+func (c CaptureMTLRenderPipelineState) MeshGlobalConstantsBase() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("meshGlobalConstantsBase"))
+	return rv
+}
+func (c CaptureMTLRenderPipelineState) MeshGlobalConstantsSize() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("meshGlobalConstantsSize"))
+	return rv
+}
 func (c CaptureMTLRenderPipelineState) MeshThreadExecutionWidth() uint64 {
 	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("meshThreadExecutionWidth"))
+	return rv
+}
+func (c CaptureMTLRenderPipelineState) ObjectGlobalConstantsBase() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("objectGlobalConstantsBase"))
+	return rv
+}
+func (c CaptureMTLRenderPipelineState) ObjectGlobalConstantsSize() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("objectGlobalConstantsSize"))
 	return rv
 }
 func (c CaptureMTLRenderPipelineState) ObjectThreadExecutionWidth() uint64 {
@@ -910,6 +960,14 @@ func (c CaptureMTLRenderPipelineState) TileDescriptor() metal.MTLTileRenderPipel
 func (c CaptureMTLRenderPipelineState) SetTileDescriptor(value metal.MTLTileRenderPipelineDescriptor) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setTileDescriptor:"), value)
 }
+func (c CaptureMTLRenderPipelineState) TileGlobalConstantsBase() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("tileGlobalConstantsBase"))
+	return rv
+}
+func (c CaptureMTLRenderPipelineState) TileGlobalConstantsSize() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("tileGlobalConstantsSize"))
+	return rv
+}
 func (c CaptureMTLRenderPipelineState) TraceContext() *GTTraceContext {
 	rv := objc.SendIfResponds[unsafe.Pointer](c.ID, objc.Sel("traceContext"))
 	return (*GTTraceContext)(rv)
@@ -928,4 +986,12 @@ func (c CaptureMTLRenderPipelineState) UsesMeshShaderEmulation() bool {
 }
 func (c CaptureMTLRenderPipelineState) SetUsesMeshShaderEmulation(value bool) {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("setUsesMeshShaderEmulation:"), value)
+}
+func (c CaptureMTLRenderPipelineState) VertexGlobalConstantsBase() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("vertexGlobalConstantsBase"))
+	return rv
+}
+func (c CaptureMTLRenderPipelineState) VertexGlobalConstantsSize() uint64 {
+	rv := objc.SendIfResponds[uint64](c.ID, objc.Sel("vertexGlobalConstantsSize"))
+	return rv
 }

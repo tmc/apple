@@ -143,8 +143,12 @@ func NewMTLFunctionStitchingFunctionNode() MTLFunctionStitchingFunctionNode {
 	return rv
 }
 
-// Deprecated: use NewMTLFunctionStitchingFunctionNode instead.
-var NewFunctionStitchingFunctionNode = NewMTLFunctionStitchingFunctionNode
+// Deprecated: Use [NewMTLFunctionStitchingFunctionNode] instead.
+//
+//go:fix inline
+func NewFunctionStitchingFunctionNode() MTLFunctionStitchingFunctionNode {
+	return NewMTLFunctionStitchingFunctionNode()
+}
 
 // Creates a new function node.
 //
@@ -161,8 +165,12 @@ func NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies(nam
 	return MTLFunctionStitchingFunctionNodeFromID(rv)
 }
 
-// Deprecated: use NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies instead.
-var NewFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies = NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies
+// Deprecated: Use [NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies] instead.
+//
+//go:fix inline
+func NewFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies(name string, arguments []objectivec.IObject, controlDependencies []MTLFunctionStitchingFunctionNode) MTLFunctionStitchingFunctionNode {
+	return NewMTLFunctionStitchingFunctionNodeWithNameArgumentsControlDependencies(name, arguments, controlDependencies)
+}
 
 // Creates a new function node.
 //

@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -169,7 +170,6 @@ func (a AVVCSessionFactory) _wqCreatePrimarySessionManagerIfNeededClientTypeErro
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("_wqCreatePrimarySessionManagerIfNeeded:clientType:error:"), needed, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -197,7 +197,6 @@ func (a AVVCSessionFactory) _wqSessionAndManagerForContextClientTypeSessionManag
 	var errorPtr objc.ID
 	objc.SendIfResponds[struct{}](a.ID, objc.Sel("_wqSessionAndManagerForContext:clientType:session:manager:error:"), context, type_, unsafe.Pointer(session), unsafe.Pointer(manager), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return foundation.NSErrorFrom(errorPtr)
 	}
 	return nil
@@ -250,7 +249,6 @@ func (a AVVCSessionFactory) SessionForContextClientTypeError(context objectivec.
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionForContext:clientType:error:"), context, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -269,7 +267,6 @@ func (a AVVCSessionFactory) SessionForContextError(context objectivec.IObject) (
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionForContext:error:"), context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -288,7 +285,6 @@ func (a AVVCSessionFactory) SessionManagerForContextClientTypeError(context obje
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("sessionManagerForContext:clientType:error:"), context, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -357,16 +353,12 @@ func (a AVVCSessionFactory) SetWorkQueue(value objectivec.Object) {
 // SessionForContextClientTypeCompletionSync is a synchronous wrapper around [AVVCSessionFactory.SessionForContextClientTypeCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVCSessionFactory) SessionForContextClientTypeCompletionSync(ctx context.Context, context objectivec.IObject, type_ int64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SessionForContextClientTypeCompletion(context, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -374,16 +366,12 @@ func (a AVVCSessionFactory) SessionForContextClientTypeCompletionSync(ctx contex
 // SessionForContextCompletionSync is a synchronous wrapper around [AVVCSessionFactory.SessionForContextCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVCSessionFactory) SessionForContextCompletionSync(ctx context.Context, context objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SessionForContextCompletion(context, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -391,16 +379,12 @@ func (a AVVCSessionFactory) SessionForContextCompletionSync(ctx context.Context,
 // SessionManagerForContextClientTypeCompletionSync is a synchronous wrapper around [AVVCSessionFactory.SessionManagerForContextClientTypeCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVCSessionFactory) SessionManagerForContextClientTypeCompletionSync(ctx context.Context, context objectivec.IObject, type_ int64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SessionManagerForContextClientTypeCompletion(context, type_, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -408,16 +392,12 @@ func (a AVVCSessionFactory) SessionManagerForContextClientTypeCompletionSync(ctx
 // SetSessionWasCreatedBlockSync is a synchronous wrapper around [AVVCSessionFactory.SetSessionWasCreatedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVCSessionFactory) SetSessionWasCreatedBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SetSessionWasCreatedBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // SPI: undocumented; may change or disappear between OS releases.
@@ -425,14 +405,10 @@ func (a AVVCSessionFactory) SetSessionWasCreatedBlockSync(ctx context.Context) e
 // SetSessionWillBeDestroyedBlockSync is a synchronous wrapper around [AVVCSessionFactory.SetSessionWillBeDestroyedBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (a AVVCSessionFactory) SetSessionWillBeDestroyedBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	a.SetSessionWillBeDestroyedBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

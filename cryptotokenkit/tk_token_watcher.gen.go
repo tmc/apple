@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -157,7 +158,8 @@ func NewTKTokenWatcher() TKTokenWatcher {
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenWatcher/addRemovalHandler(_:forTokenID:)
 func (t TKTokenWatcher) AddRemovalHandlerForTokenID(removalHandler StringHandler, tokenID string) {
-	_block0, _ := NewStringBlock(removalHandler)
+	_block0, _cleanup0 := NewStringBlock(removalHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](t.ID, objc.Sel("addRemovalHandler:forTokenID:"), _block0, objc.String(tokenID))
 }
 
@@ -169,7 +171,8 @@ func (t TKTokenWatcher) AddRemovalHandlerForTokenID(removalHandler StringHandler
 //
 // See: https://developer.apple.com/documentation/CryptoTokenKit/TKTokenWatcher/setInsertionHandler(_:)
 func (t TKTokenWatcher) SetInsertionHandler(insertionHandler StringHandler) {
-	_block0, _ := NewStringBlock(insertionHandler)
+	_block0, _cleanup0 := NewStringBlock(insertionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](t.ID, objc.Sel("setInsertionHandler:"), _block0)
 }
 
@@ -201,14 +204,13 @@ func (t TKTokenWatcher) TokenIDs() []string {
 // SetInsertionHandlerSync is a synchronous wrapper around [TKTokenWatcher.SetInsertionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t TKTokenWatcher) SetInsertionHandlerSync(ctx context.Context) (*string, error) {
-	done := make(chan *string, 1)
-	t.SetInsertionHandler(func(val *string) {
-		done <- val
+	done := objcresult.New(func(val *string) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	t.SetInsertionHandler(func(val *string) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

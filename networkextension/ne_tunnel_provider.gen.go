@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -211,7 +212,8 @@ func NewTunnelProvider() NETunnelProvider {
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (t NETunnelProvider) SetTunnelNetworkSettingsCompletionHandler(tunnelNetworkSettings INETunnelNetworkSettings, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](t.ID, objc.Sel("setTunnelNetworkSettings:completionHandler:"), tunnelNetworkSettings, _block1)
 }
 
@@ -231,7 +233,8 @@ func (t NETunnelProvider) SetTunnelNetworkSettingsCompletionHandler(tunnelNetwor
 //
 // See: https://developer.apple.com/documentation/NetworkExtension/NETunnelProvider/handleAppMessage(_:completionHandler:)
 func (t NETunnelProvider) HandleAppMessageCompletionHandler(messageData foundation.NSData, completionHandler DataHandler) {
-	_block1, _ := NewDataBlock(completionHandler)
+	_block1, _cleanup1 := NewDataBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](t.ID, objc.Sel("handleAppMessage:completionHandler:"), messageData, _block1)
 }
 
@@ -309,29 +312,33 @@ func (t NETunnelProvider) SetReasserting(value bool) {
 // SetTunnelNetworkSettings is a synchronous wrapper around [NETunnelProvider.SetTunnelNetworkSettingsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t NETunnelProvider) SetTunnelNetworkSettings(ctx context.Context, tunnelNetworkSettings INETunnelNetworkSettings) error {
-	done := make(chan error, 1)
-	t.SetTunnelNetworkSettingsCompletionHandler(tunnelNetworkSettings, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	t.SetTunnelNetworkSettingsCompletionHandler(tunnelNetworkSettings, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // HandleAppMessage is a synchronous wrapper around [NETunnelProvider.HandleAppMessageCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (t NETunnelProvider) HandleAppMessage(ctx context.Context, messageData foundation.NSData) (*foundation.NSData, error) {
-	done := make(chan *foundation.NSData, 1)
-	t.HandleAppMessageCompletionHandler(messageData, func(val *foundation.NSData) {
-		done <- val
+	done := objcresult.New(func(val *foundation.NSData) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	t.HandleAppMessageCompletionHandler(messageData, func(val *foundation.NSData) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

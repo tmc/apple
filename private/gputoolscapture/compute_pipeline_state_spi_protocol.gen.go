@@ -52,12 +52,6 @@ type MTLComputePipelineStateSPI interface {
 	// ResourceIndex protocol.
 	ResourceIndex() uint64
 
-	// SetGlobalConstantsBase protocol.
-	SetGlobalConstantsBase(base uint64)
-
-	// SetGlobalConstantsSize protocol.
-	SetGlobalConstantsSize(size uint64)
-
 	// ShaderValidationState protocol.
 	ShaderValidationState() int64
 
@@ -129,6 +123,9 @@ func (o MTLComputePipelineStateSPIObject) GpuHandle() uint64 {
 	return rv
 }
 func (o MTLComputePipelineStateSPIObject) NewComputePipelineStateWithAdditionalBinaryFunctionsResourceIndicesError(functions objectivec.IObject, indices *uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithAdditionalBinaryFunctions:resourceIndices:error:"), functions, unsafe.Pointer(indices))
 	if err != nil {
 		return nil, err
@@ -142,12 +139,6 @@ func (o MTLComputePipelineStateSPIObject) Reflection() objectivec.IObject {
 func (o MTLComputePipelineStateSPIObject) ResourceIndex() uint64 {
 	rv := objc.SendIfResponds[uint64](o.ID, objc.Sel("resourceIndex"))
 	return rv
-}
-func (o MTLComputePipelineStateSPIObject) SetGlobalConstantsBase(base uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setGlobalConstantsBase:"), base)
-}
-func (o MTLComputePipelineStateSPIObject) SetGlobalConstantsSize(size uint64) {
-	objc.SendIfResponds[struct{}](o.ID, objc.Sel("setGlobalConstantsSize:"), size)
 }
 func (o MTLComputePipelineStateSPIObject) ShaderValidationState() int64 {
 	rv := objc.SendIfResponds[int64](o.ID, objc.Sel("shaderValidationState"))

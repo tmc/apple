@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -184,7 +185,6 @@ func (d DTKPKperfAggregator) _flushDataFromKernelMoreError(kernel uint32, more *
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[int32](d.ID, objc.Sel("_flushDataFromKernel:more:error:"), kernel, more, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -208,7 +208,6 @@ func (d DTKPKperfAggregator) _getKernelBufferLockedError(locked *bool) (objectiv
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_getKernelBufferLocked:error:"), locked, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -232,7 +231,6 @@ func (d DTKPKperfAggregator) _getKperfKernelBufferLockedError(locked *bool) (obj
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_getKperfKernelBufferLocked:error:"), locked, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -256,7 +254,6 @@ func (d DTKPKperfAggregator) _kdebugReadWithMoreLockedError(locked *bool) (objec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("_kdebugReadWithMoreLocked:error:"), locked, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -504,7 +501,8 @@ func (d DTKPKperfAggregator) Resume() objectivec.IObject {
 var _dtkpkperfaggregator_setcallback_p0_key byte
 
 func (d DTKPKperfAggregator) SetCallback(callback VoidHandler) {
-	_block0, _ := NewVoidBlock(callback)
+	_block0, _cleanup0 := NewVoidBlock(callback)
+	defer _cleanup0()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("setCallback:"), _block0)
 }
 func (d DTKPKperfAggregator) Start() objectivec.IObject {
@@ -544,14 +542,10 @@ func (d DTKPKperfAggregator) Superclass() objc.Class {
 // SetCallbackSync is a synchronous wrapper around [DTKPKperfAggregator.SetCallback].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DTKPKperfAggregator) SetCallbackSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.SetCallback(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

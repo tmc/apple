@@ -170,8 +170,12 @@ func NewNSTouch() NSTouch {
 	return rv
 }
 
-// Deprecated: use NewNSTouch instead.
-var NewTouch = NewNSTouch
+// Deprecated: Use [NewNSTouch] instead.
+//
+//go:fix inline
+func NewTouch() NSTouch {
+	return NewNSTouch()
+}
 
 // Indicates the location of the touch in the view’s coordinates.
 //

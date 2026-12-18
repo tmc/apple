@@ -108,7 +108,6 @@ func (_VNGeometryUtilsClass VNGeometryUtilsClass) BoundingCircleForContourError(
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_VNGeometryUtilsClass.class), objc.Sel("boundingCircleForContour:error:"), contour, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNCircle{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNCircleFromID(rv), nil
@@ -128,7 +127,6 @@ func (_VNGeometryUtilsClass VNGeometryUtilsClass) BoundingCircleForPointsError(p
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_VNGeometryUtilsClass.class), objc.Sel("boundingCircleForPoints:error:"), objectivec.IObjectSliceToNSArray(points), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNCircle{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNCircleFromID(rv), nil
@@ -150,7 +148,6 @@ func (_VNGeometryUtilsClass VNGeometryUtilsClass) BoundingCircleForSIMDPointsPoi
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_VNGeometryUtilsClass.class), objc.Sel("boundingCircleForSIMDPoints:pointCount:error:"), points, pointCount, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNCircle{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNCircleFromID(rv), nil
@@ -179,7 +176,6 @@ func (_VNGeometryUtilsClass VNGeometryUtilsClass) CalculateAreaForContourOriente
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_VNGeometryUtilsClass.class), objc.Sel("calculateArea:forContour:orientedArea:error:"), unsafe.Pointer(&area), contour, orientedArea, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -200,7 +196,6 @@ func (_VNGeometryUtilsClass VNGeometryUtilsClass) CalculatePerimeterForContourEr
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_VNGeometryUtilsClass.class), objc.Sel("calculatePerimeter:forContour:error:"), unsafe.Pointer(&perimeter), contour, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0.0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

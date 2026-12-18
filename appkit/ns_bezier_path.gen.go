@@ -405,8 +405,12 @@ func NewNSBezierPath() NSBezierPath {
 	return rv
 }
 
-// Deprecated: use NewNSBezierPath instead.
-var NewBezierPath = NewNSBezierPath
+// Deprecated: Use [NewNSBezierPath] instead.
+//
+//go:fix inline
+func NewBezierPath() NSBezierPath {
+	return NewNSBezierPath()
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(CGPath:)-4nao7
 func NewNSBezierPathWithCGPath(cgPath coregraphics.CGPathRef) NSBezierPath {
@@ -414,8 +418,12 @@ func NewNSBezierPathWithCGPath(cgPath coregraphics.CGPathRef) NSBezierPath {
 	return NSBezierPathFromID(rv)
 }
 
-// Deprecated: use NewNSBezierPathWithCGPath instead.
-var NewBezierPathWithCGPath = NewNSBezierPathWithCGPath
+// Deprecated: Use [NewNSBezierPathWithCGPath] instead.
+//
+//go:fix inline
+func NewBezierPathWithCGPath(cgPath coregraphics.CGPathRef) NSBezierPath {
+	return NewNSBezierPathWithCGPath(cgPath)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/init(coder:)
 func NewNSBezierPathWithCoder(coder foundation.INSCoder) NSBezierPath {
@@ -424,8 +432,12 @@ func NewNSBezierPathWithCoder(coder foundation.INSCoder) NSBezierPath {
 	return NSBezierPathFromID(rv)
 }
 
-// Deprecated: use NewNSBezierPathWithCoder instead.
-var NewBezierPathWithCoder = NewNSBezierPathWithCoder
+// Deprecated: Use [NewNSBezierPathWithCoder] instead.
+//
+//go:fix inline
+func NewBezierPathWithCoder(coder foundation.INSCoder) NSBezierPath {
+	return NewNSBezierPathWithCoder(coder)
+}
 
 // Creates and returns a new Bézier path object initialized with an oval path
 // inscribed in the specified rectangle.
@@ -449,8 +461,12 @@ func NewNSBezierPathWithOvalInRect(rect corefoundation.CGRect) NSBezierPath {
 	return NSBezierPathFromID(rv)
 }
 
-// Deprecated: use NewNSBezierPathWithOvalInRect instead.
-var NewBezierPathWithOvalInRect = NewNSBezierPathWithOvalInRect
+// Deprecated: Use [NewNSBezierPathWithOvalInRect] instead.
+//
+//go:fix inline
+func NewBezierPathWithOvalInRect(rect corefoundation.CGRect) NSBezierPath {
+	return NewNSBezierPathWithOvalInRect(rect)
+}
 
 // Creates and returns a new Bézier path object initialized with a
 // rectangular path.
@@ -472,8 +488,12 @@ func NewNSBezierPathWithRect(rect corefoundation.CGRect) NSBezierPath {
 	return NSBezierPathFromID(rv)
 }
 
-// Deprecated: use NewNSBezierPathWithRect instead.
-var NewBezierPathWithRect = NewNSBezierPathWithRect
+// Deprecated: Use [NewNSBezierPathWithRect] instead.
+//
+//go:fix inline
+func NewBezierPathWithRect(rect corefoundation.CGRect) NSBezierPath {
+	return NewNSBezierPathWithRect(rect)
+}
 
 // Creates and returns a new Bézier path object initialized with a rounded
 // rectangular path.
@@ -503,8 +523,12 @@ func NewNSBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xR
 	return NSBezierPathFromID(rv)
 }
 
-// Deprecated: use NewNSBezierPathWithRoundedRectXRadiusYRadius instead.
-var NewBezierPathWithRoundedRectXRadiusYRadius = NewNSBezierPathWithRoundedRectXRadiusYRadius
+// Deprecated: Use [NewNSBezierPathWithRoundedRectXRadiusYRadius] instead.
+//
+//go:fix inline
+func NewBezierPathWithRoundedRectXRadiusYRadius(rect corefoundation.CGRect, xRadius float64, yRadius float64) NSBezierPath {
+	return NewNSBezierPathWithRoundedRectXRadiusYRadius(rect, xRadius, yRadius)
+}
 
 // Moves the path’s current point to the specified location.
 //
@@ -1209,11 +1233,13 @@ func (_NSBezierPathClass NSBezierPathClass) StrokeLineFromPointToPoint(point1 co
 // This method draws the glyphs immediately.
 //
 // You should avoid using this method directly. Instead, use the
-// [NSBezierPath.AppendBezierPathWithGlyphInFont] and
-// [NSBezierPath.AppendBezierPathWithGlyphsCountInFont] methods to create a
+// [appendGlyph(_:in:)] and [appendGlyphs(_:count:in:)] methods to create a
 // path with one or more glyphs.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSBezierPath/drawPackedGlyphs(_:at:)
+//
+// [appendGlyph(_:in:)]: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendGlyph(_:in:)
+// [appendGlyphs(_:count:in:)]: https://developer.apple.com/documentation/AppKit/NSBezierPath/appendGlyphs(_:count:in:)
 func (_NSBezierPathClass NSBezierPathClass) DrawPackedGlyphsAtPoint(packedGlyphs string, point corefoundation.CGPoint) {
 	objc.Send[struct{}](objc.ID(_NSBezierPathClass.class), objc.Sel("drawPackedGlyphs:atPoint:"), unsafe.Pointer(unsafe.StringData(packedGlyphs+"\x00")), point)
 }

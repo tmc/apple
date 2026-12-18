@@ -14,6 +14,12 @@ type GTLaunchService interface {
 	// ForegroundServiceError protocol.
 	ForegroundServiceError(service uint64) (bool, error)
 
+	// LaunchDebugServiceError protocol.
+	LaunchDebugServiceError(service objectivec.IObject) (bool, error)
+
+	// LaunchMLReplayServiceError protocol.
+	LaunchMLReplayServiceError(service objectivec.IObject) (bool, error)
+
 	// LaunchReplayServiceError protocol.
 	LaunchReplayServiceError(service objectivec.IObject) (bool, error)
 
@@ -45,13 +51,39 @@ func GTLaunchServiceObjectFromID(id objc.ID) GTLaunchServiceObject {
 }
 
 func (o GTLaunchServiceObject) ForegroundServiceError(service uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("foregroundService:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "foregroundService:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("foregroundService:error:"), service)
 	if err != nil {
 		return false, err
 	}
 	return rv, nil
 }
+func (o GTLaunchServiceObject) LaunchDebugServiceError(service objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("launchDebugService:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "launchDebugService:error:"}
+	}
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("launchDebugService:error:"), service)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
+func (o GTLaunchServiceObject) LaunchMLReplayServiceError(service objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("launchMLReplayService:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "launchMLReplayService:error:"}
+	}
+	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("launchMLReplayService:error:"), service)
+	if err != nil {
+		return false, err
+	}
+	return rv, nil
+}
 func (o GTLaunchServiceObject) LaunchReplayServiceError(service objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("launchReplayService:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "launchReplayService:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("launchReplayService:error:"), service)
 	if err != nil {
 		return false, err
@@ -59,10 +91,14 @@ func (o GTLaunchServiceObject) LaunchReplayServiceError(service objectivec.IObje
 	return rv, nil
 }
 func (o GTLaunchServiceObject) ProcessStateForServiceCompletionHandler(service uint64, handler GTProcessStateErrorHandler) {
-	_block1, _ := NewGTProcessStateErrorBlock(handler)
+	_block1, _cleanup1 := NewGTProcessStateErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("processStateForService:completionHandler:"), service, _block1)
 }
 func (o GTLaunchServiceObject) ResumeServiceError(service uint64) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("resumeService:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "resumeService:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("resumeService:error:"), service)
 	if err != nil {
 		return false, err
@@ -70,6 +106,7 @@ func (o GTLaunchServiceObject) ResumeServiceError(service uint64) (bool, error) 
 	return rv, nil
 }
 func (o GTLaunchServiceObject) SymbolicatorForServiceCompletionHandler(service uint64, handler DataHandler) {
-	_block1, _ := NewDataBlock(handler)
+	_block1, _cleanup1 := NewDataBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("symbolicatorForService:completionHandler:"), service, _block1)
 }

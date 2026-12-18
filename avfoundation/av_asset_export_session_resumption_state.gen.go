@@ -113,8 +113,12 @@ func NewAVAssetExportSessionResumptionState() AVAssetExportSessionResumptionStat
 	return rv
 }
 
-// Deprecated: use NewAVAssetExportSessionResumptionState instead.
-var NewAssetExportSessionResumptionState = NewAVAssetExportSessionResumptionState
+// Deprecated: Use [NewAVAssetExportSessionResumptionState] instead.
+//
+//go:fix inline
+func NewAssetExportSessionResumptionState() AVAssetExportSessionResumptionState {
+	return NewAVAssetExportSessionResumptionState()
+}
 
 // A Boolean value that indicates whether the export session is configured as
 // resumable.
@@ -123,10 +127,11 @@ var NewAssetExportSessionResumptionState = NewAVAssetExportSessionResumptionStat
 //
 // If `true`, the export session is configured as resumable. If `false`, the
 // export session will remain as non-resumable (default). You can still call
-// [AVAssetExportSession.ExportAsynchronouslyWithCompletionHandler] when this
-// property is `false`.
+// [exportAsynchronously(completionHandler:)] when this property is `false`.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSessionResumptionState/resumptionConfigured
+//
+// [exportAsynchronously(completionHandler:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetExportSession/exportAsynchronously(completionHandler:)
 func (a AVAssetExportSessionResumptionState) IsResumptionConfigured() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("isResumptionConfigured"))
 	return rv

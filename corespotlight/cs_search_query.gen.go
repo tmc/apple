@@ -90,10 +90,8 @@ func (cc CSSearchQueryClass) Alloc() CSSearchQuery {
 //   - [CSSearchQuery.Cancel]: Cancels the current query operation.
 //   - [CSSearchQuery.IsCancelled]: A Boolean value that indicates whether the current query is no longer running.
 //   - [CSSearchQuery.FoundItemCount]: The number of matching items found for the given query string.
-//   - [CSSearchQuery.FoundItemsHandler]: The block to execute when the query delivers a new batch of matching items.
-//   - [CSSearchQuery.SetFoundItemsHandler]
-//   - [CSSearchQuery.CompletionHandler]: The block to execute when the query finishes delivering all results.
-//   - [CSSearchQuery.SetCompletionHandler]
+//   - [CSSearchQuery.SetFoundItemsHandler]: The block to execute when the query delivers a new batch of matching items.
+//   - [CSSearchQuery.SetCompletionHandler]: The block to execute when the query finishes delivering all results.
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchQuery
 //
@@ -134,10 +132,8 @@ func CSSearchQueryFromID(id objc.ID) CSSearchQuery {
 //   - [ICSSearchQuery.Cancel]: Cancels the current query operation.
 //   - [ICSSearchQuery.IsCancelled]: A Boolean value that indicates whether the current query is no longer running.
 //   - [ICSSearchQuery.FoundItemCount]: The number of matching items found for the given query string.
-//   - [ICSSearchQuery.FoundItemsHandler]: The block to execute when the query delivers a new batch of matching items.
-//   - [ICSSearchQuery.SetFoundItemsHandler]
-//   - [ICSSearchQuery.CompletionHandler]: The block to execute when the query finishes delivering all results.
-//   - [ICSSearchQuery.SetCompletionHandler]
+//   - [ICSSearchQuery.SetFoundItemsHandler]: The block to execute when the query delivers a new batch of matching items.
+//   - [ICSSearchQuery.SetCompletionHandler]: The block to execute when the query finishes delivering all results.
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchQuery
 type ICSSearchQuery interface {
@@ -171,10 +167,8 @@ type ICSSearchQuery interface {
 	// The number of matching items found for the given query string.
 	FoundItemCount() uint
 	// The block to execute when the query delivers a new batch of matching items.
-	FoundItemsHandler() CSSearchableItemArrayHandler
 	SetFoundItemsHandler(value CSSearchableItemArrayHandler)
 	// The block to execute when the query finishes delivering all results.
-	CompletionHandler() ErrorHandler
 	SetCompletionHandler(value ErrorHandler)
 }
 
@@ -428,11 +422,6 @@ func (c CSSearchQuery) FoundItemCount() uint {
 // property.
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchQuery/foundItemsHandler
-func (c CSSearchQuery) FoundItemsHandler() CSSearchableItemArrayHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("foundItemsHandler"))
-	_ = rv
-	return nil
-}
 func (c CSSearchQuery) SetFoundItemsHandler(value CSSearchableItemArrayHandler) {
 	block, cleanup := NewCSSearchableItemArrayBlock(value)
 	defer cleanup()
@@ -457,11 +446,6 @@ func (c CSSearchQuery) SetFoundItemsHandler(value CSSearchableItemArrayHandler) 
 // the query object doesn’t execute the block in this property.
 //
 // See: https://developer.apple.com/documentation/CoreSpotlight/CSSearchQuery/completionHandler
-func (c CSSearchQuery) CompletionHandler() ErrorHandler {
-	rv := objc.Send[objc.ID](c.ID, objc.Sel("completionHandler"))
-	_ = rv
-	return nil
-}
 func (c CSSearchQuery) SetCompletionHandler(value ErrorHandler) {
 	block, cleanup := NewErrorBlock(value)
 	defer cleanup()

@@ -228,8 +228,12 @@ func NewNSImageView() NSImageView {
 	return rv
 }
 
-// Deprecated: use NewNSImageView instead.
-var NewImageView = NewNSImageView
+// Deprecated: Use [NewNSImageView] instead.
+//
+//go:fix inline
+func NewImageView() NSImageView {
+	return NewNSImageView()
+}
 
 // Initializes a control with data in an unarchiver.
 //
@@ -240,8 +244,12 @@ func NewNSImageViewWithCoder(coder foundation.INSCoder) NSImageView {
 	return NSImageViewFromID(rv)
 }
 
-// Deprecated: use NewNSImageViewWithCoder instead.
-var NewImageViewWithCoder = NewNSImageViewWithCoder
+// Deprecated: Use [NewNSImageViewWithCoder] instead.
+//
+//go:fix inline
+func NewImageViewWithCoder(coder foundation.INSCoder) NSImageView {
+	return NewNSImageViewWithCoder(coder)
+}
 
 // Initializes a control with the specified frame rectangle.
 //
@@ -269,8 +277,12 @@ func NewNSImageViewWithFrame(frameRect corefoundation.CGRect) NSImageView {
 	return NSImageViewFromID(rv)
 }
 
-// Deprecated: use NewNSImageViewWithFrame instead.
-var NewImageViewWithFrame = NewNSImageViewWithFrame
+// Deprecated: Use [NewNSImageViewWithFrame] instead.
+//
+//go:fix inline
+func NewImageViewWithFrame(frameRect corefoundation.CGRect) NSImageView {
+	return NewNSImageViewWithFrame(frameRect)
+}
 
 // Creates a non-editable image view containing the provided image. The image
 // is scaled proportionally down to fit the view, and is centered within the
@@ -288,8 +300,12 @@ func NewNSImageViewWithImage(image INSImage) NSImageView {
 	return NSImageViewFromID(rv)
 }
 
-// Deprecated: use NewNSImageViewWithImage instead.
-var NewImageViewWithImage = NewNSImageViewWithImage
+// Deprecated: Use [NewNSImageViewWithImage] instead.
+//
+//go:fix inline
+func NewImageViewWithImage(image INSImage) NSImageView {
+	return NewNSImageViewWithImage(image)
+}
 
 // Adds a symbol effect to the image view with default options and animation.
 //

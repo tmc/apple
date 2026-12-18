@@ -104,6 +104,24 @@ func SymbolAddress(name string) (uintptr, error) {
 
 // SPI: undocumented; may change or disappear between OS releases.
 //
+// SymbolAvailable reports whether the AVFAudio C symbol name was resolved
+// in the loaded framework at startup.
+func SymbolAvailable(name string) bool {
+	_, err := SymbolAddress(name)
+	return err == nil
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
+// SymbolError returns the error from resolving the AVFAudio C symbol name,
+// or nil if the symbol is available.
+func SymbolError(name string) error {
+	_, err := SymbolAddress(name)
+	return err
+}
+
+// SPI: undocumented; may change or disappear between OS releases.
+//
 // BindFunc binds the AVFAudio symbol name into fptr, which must be a
 // pointer to a func variable.
 //

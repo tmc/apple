@@ -95,6 +95,7 @@ type DTTapLocalDelegateConfig struct {
 	// Other Methods
 	CanFetchWhileArchiving func() bool
 	Pause                  func()
+	SetTap                 func(tap objectivec.IObject)
 	Start                  func()
 	Stop                   func()
 	Unpause                func()
@@ -115,6 +116,7 @@ func NewDTTapLocalDelegate(config DTTapLocalDelegateConfig) DTTapLocalDelegateOb
 	instance, err := delegateClassDTTapLocalDelegate.New(&config, []bool{
 		config.CanFetchWhileArchiving != nil,
 		config.Pause != nil,
+		config.SetTap != nil,
 		config.Start != nil,
 		config.Stop != nil,
 		config.Unpause != nil,
@@ -173,6 +175,30 @@ var delegateClassDTTapLocalDelegate = objc.NewDelegateClass("DTTapLocalDelegate"
 				}
 			}()
 			fn()
+			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "setTap:",
+		Fn: func(self objc.ID, _cmd objc.SEL, tapID objc.ID) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*DTTapLocalDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.SetTap == nil {
+				return
+			}
+			fn := _delegateConfig.SetTap
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("DTTapLocalDelegate", "setTap:")
+				}
+			}()
+			tap := objectivec.ObjectFromID(tapID)
+			fn(tap)
 			_delegateDone = true
 		},
 	},

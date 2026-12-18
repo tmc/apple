@@ -11,6 +11,7 @@ import (
 	"github.com/tmc/apple/coremedia"
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -243,7 +244,8 @@ func (s SCStream) InitWithFilterConfigurationDelegate(contentFilter ISCContentFi
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/updateConfiguration(_:completionHandler:)
 func (s SCStream) UpdateConfigurationCompletionHandler(streamConfig ISCStreamConfiguration, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](s.ID, objc.Sel("updateConfiguration:completionHandler:"), streamConfig, _block1)
 }
 
@@ -256,7 +258,8 @@ func (s SCStream) UpdateConfigurationCompletionHandler(streamConfig ISCStreamCon
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/updateContentFilter(_:completionHandler:)
 func (s SCStream) UpdateContentFilterCompletionHandler(contentFilter ISCContentFilter, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](s.ID, objc.Sel("updateContentFilter:completionHandler:"), contentFilter, _block1)
 }
 
@@ -281,7 +284,6 @@ func (s SCStream) AddStreamOutputTypeSampleHandlerQueueError(output SCStreamOutp
 	var errorPtr objc.ID
 	rv := objc.Send[bool](s.ID, objc.Sel("addStreamOutput:type:sampleHandlerQueue:error:"), output, type_, uintptr(sampleHandlerQueue.Handle()), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -302,7 +304,6 @@ func (s SCStream) RemoveStreamOutputTypeError(output SCStreamOutput, type_ SCStr
 	var errorPtr objc.ID
 	rv := objc.Send[bool](s.ID, objc.Sel("removeStreamOutput:type:error:"), output, type_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -317,7 +318,6 @@ func (s SCStream) AddRecordingOutputError(recordingOutput ISCRecordingOutput) (b
 	var errorPtr objc.ID
 	rv := objc.Send[bool](s.ID, objc.Sel("addRecordingOutput:error:"), recordingOutput, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -332,7 +332,6 @@ func (s SCStream) RemoveRecordingOutputError(recordingOutput ISCRecordingOutput)
 	var errorPtr objc.ID
 	rv := objc.Send[bool](s.ID, objc.Sel("removeRecordingOutput:error:"), recordingOutput, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -349,7 +348,8 @@ func (s SCStream) RemoveRecordingOutputError(recordingOutput ISCRecordingOutput)
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/startCapture(completionHandler:)
 func (s SCStream) StartCaptureWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](s.ID, objc.Sel("startCaptureWithCompletionHandler:"), _block0)
 }
 
@@ -359,7 +359,8 @@ func (s SCStream) StartCaptureWithCompletionHandler(completionHandler ErrorHandl
 //
 // See: https://developer.apple.com/documentation/ScreenCaptureKit/SCStream/stopCapture(completionHandler:)
 func (s SCStream) StopCaptureWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](s.ID, objc.Sel("stopCaptureWithCompletionHandler:"), _block0)
 }
 
@@ -383,59 +384,79 @@ func (s SCStream) SynchronizationClock() coremedia.CMClockRef {
 // UpdateConfiguration is a synchronous wrapper around [SCStream.UpdateConfigurationCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SCStream) UpdateConfiguration(ctx context.Context, streamConfig ISCStreamConfiguration) error {
-	done := make(chan error, 1)
-	s.UpdateConfigurationCompletionHandler(streamConfig, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	s.UpdateConfigurationCompletionHandler(streamConfig, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // UpdateContentFilter is a synchronous wrapper around [SCStream.UpdateContentFilterCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SCStream) UpdateContentFilter(ctx context.Context, contentFilter ISCContentFilter) error {
-	done := make(chan error, 1)
-	s.UpdateContentFilterCompletionHandler(contentFilter, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	s.UpdateContentFilterCompletionHandler(contentFilter, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // StartCapture is a synchronous wrapper around [SCStream.StartCaptureWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SCStream) StartCapture(ctx context.Context) error {
-	done := make(chan error, 1)
-	s.StartCaptureWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	s.StartCaptureWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // StopCapture is a synchronous wrapper around [SCStream.StopCaptureWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (s SCStream) StopCapture(ctx context.Context) error {
-	done := make(chan error, 1)
-	s.StopCaptureWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	s.StopCaptureWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

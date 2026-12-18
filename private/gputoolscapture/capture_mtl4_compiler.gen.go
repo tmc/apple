@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -205,7 +206,8 @@ func (c CaptureMTL4Compiler) Cancel() {
 	objc.SendIfResponds[struct{}](c.ID, objc.Sel("cancel"))
 }
 func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor objectivec.IObject, options objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:compilerTaskOptions:completionHandler:"), descriptor, options, _block2)
 	return objectivec.Object{ID: rv}
 }
@@ -213,14 +215,14 @@ func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorCompilerTaskOp
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:compilerTaskOptions:error:"), descriptor, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:completionHandler:"), descriptor, descriptor2, options, _block3)
 	return objectivec.Object{ID: rv}
 }
@@ -228,14 +230,14 @@ func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorDynamicLinking
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newComputePipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:"), descriptor, descriptor2, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewDynamicLibraryCompletionHandler(library objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newDynamicLibrary:completionHandler:"), library, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -243,14 +245,14 @@ func (c CaptureMTL4Compiler) NewDynamicLibraryError(library objectivec.IObject) 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newDynamicLibrary:error:"), library, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewDynamicLibraryWithURLCompletionHandler(url foundation.NSURL, handler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newDynamicLibraryWithURL:completionHandler:"), url, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -258,14 +260,14 @@ func (c CaptureMTL4Compiler) NewDynamicLibraryWithURLError(url foundation.NSURL)
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newDynamicLibraryWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewLibraryWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newLibraryWithDescriptor:completionHandler:"), descriptor, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -273,14 +275,14 @@ func (c CaptureMTL4Compiler) NewLibraryWithDescriptorError(descriptor objectivec
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newLibraryWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewMachineLearningPipelineStateWithDescriptorCompletionHandler(descriptor objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newMachineLearningPipelineStateWithDescriptor:completionHandler:"), descriptor, _block1)
 	return objectivec.Object{ID: rv}
 }
@@ -288,14 +290,14 @@ func (c CaptureMTL4Compiler) NewMachineLearningPipelineStateWithDescriptorError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newMachineLearningPipelineStateWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewRenderPipelineStateBySpecializationWithDescriptorPipelineCompletionHandler(descriptor objectivec.IObject, pipeline objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateBySpecializationWithDescriptor:pipeline:completionHandler:"), descriptor, pipeline, _block2)
 	return objectivec.Object{ID: rv}
 }
@@ -303,14 +305,14 @@ func (c CaptureMTL4Compiler) NewRenderPipelineStateBySpecializationWithDescripto
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateBySpecializationWithDescriptor:pipeline:error:"), descriptor, pipeline, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor objectivec.IObject, options objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:compilerTaskOptions:completionHandler:"), descriptor, options, _block2)
 	return objectivec.Object{ID: rv}
 }
@@ -318,14 +320,14 @@ func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorCompilerTaskOpt
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:compilerTaskOptions:error:"), descriptor, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
 
 }
 func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject, handler ErrorHandler) objectivec.IObject {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:completionHandler:"), descriptor, descriptor2, options, _block3)
 	return objectivec.Object{ID: rv}
 }
@@ -333,7 +335,6 @@ func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorDynamicLinkingD
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](c.ID, objc.Sel("newRenderPipelineStateWithDescriptor:dynamicLinkingDescriptor:compilerTaskOptions:error:"), descriptor, descriptor2, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -402,135 +403,180 @@ func (c CaptureMTL4Compiler) TraceStream() GTTraceStreamRef {
 
 // NewComputePipelineStateWithDescriptorCompilerTaskOptions is a synchronous wrapper around [CaptureMTL4Compiler.NewComputePipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewComputePipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor, options, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewComputePipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptions is a synchronous wrapper around [CaptureMTL4Compiler.NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor, descriptor2, options, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewComputePipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor, descriptor2, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewDynamicLibrary is a synchronous wrapper around [CaptureMTL4Compiler.NewDynamicLibraryCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewDynamicLibrary(ctx context.Context, library objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewDynamicLibraryCompletionHandler(library, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewDynamicLibrary(ctx context.Context, library objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewDynamicLibraryCompletionHandler(library, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewDynamicLibraryWithURL is a synchronous wrapper around [CaptureMTL4Compiler.NewDynamicLibraryWithURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewDynamicLibraryWithURL(ctx context.Context, url foundation.NSURL) error {
-	done := make(chan error, 1)
-	c.NewDynamicLibraryWithURLCompletionHandler(url, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewDynamicLibraryWithURL(ctx context.Context, url foundation.NSURL) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewDynamicLibraryWithURLCompletionHandler(url, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewLibraryWithDescriptor is a synchronous wrapper around [CaptureMTL4Compiler.NewLibraryWithDescriptorCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewLibraryWithDescriptor(ctx context.Context, descriptor objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewLibraryWithDescriptorCompletionHandler(descriptor, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewLibraryWithDescriptor(ctx context.Context, descriptor objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewLibraryWithDescriptorCompletionHandler(descriptor, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewMachineLearningPipelineStateWithDescriptor is a synchronous wrapper around [CaptureMTL4Compiler.NewMachineLearningPipelineStateWithDescriptorCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewMachineLearningPipelineStateWithDescriptor(ctx context.Context, descriptor objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewMachineLearningPipelineStateWithDescriptorCompletionHandler(descriptor, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewMachineLearningPipelineStateWithDescriptor(ctx context.Context, descriptor objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewMachineLearningPipelineStateWithDescriptorCompletionHandler(descriptor, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewRenderPipelineStateBySpecializationWithDescriptorPipeline is a synchronous wrapper around [CaptureMTL4Compiler.NewRenderPipelineStateBySpecializationWithDescriptorPipelineCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewRenderPipelineStateBySpecializationWithDescriptorPipeline(ctx context.Context, descriptor objectivec.IObject, pipeline objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewRenderPipelineStateBySpecializationWithDescriptorPipelineCompletionHandler(descriptor, pipeline, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewRenderPipelineStateBySpecializationWithDescriptorPipeline(ctx context.Context, descriptor objectivec.IObject, pipeline objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewRenderPipelineStateBySpecializationWithDescriptorPipelineCompletionHandler(descriptor, pipeline, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewRenderPipelineStateWithDescriptorCompilerTaskOptions is a synchronous wrapper around [CaptureMTL4Compiler.NewRenderPipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewRenderPipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor, options, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewRenderPipelineStateWithDescriptorCompilerTaskOptionsCompletionHandler(descriptor, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }
 
 // NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptions is a synchronous wrapper around [CaptureMTL4Compiler.NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
-func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject) error {
-	done := make(chan error, 1)
-	c.NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor, descriptor2, options, func(err error) {
-		done <- err
+func (c CaptureMTL4Compiler) NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptions(ctx context.Context, descriptor objectivec.IObject, descriptor2 objectivec.IObject, options objectivec.IObject) (objectivec.IObject, error) {
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	rv := c.NewRenderPipelineStateWithDescriptorDynamicLinkingDescriptorCompilerTaskOptionsCompletionHandler(descriptor, descriptor2, options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return rv, _err
 	}
+	return rv, *_errp
 }

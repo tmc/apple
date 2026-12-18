@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -152,7 +153,8 @@ func NewDCDevice() DCDevice {
 //
 // See: https://developer.apple.com/documentation/DeviceCheck/DCDevice/generateToken(completionHandler:)
 func (d DCDevice) GenerateTokenWithCompletionHandler(completion DataErrorHandler) {
-	_block0, _ := NewDataErrorBlock(completion)
+	_block0, _cleanup0 := NewDataErrorBlock(completion)
+	defer _cleanup0()
 	objc.Send[struct{}](d.ID, objc.Sel("generateTokenWithCompletionHandler:"), _block0)
 }
 
@@ -181,14 +183,24 @@ func (d DCDevice) GenerateToken(ctx context.Context) (*foundation.NSData, error)
 		val *foundation.NSData
 		err error
 	}
-	done := make(chan result, 1)
-	d.GenerateTokenWithCompletionHandler(func(val *foundation.NSData, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	d.GenerateTokenWithCompletionHandler(func(val *foundation.NSData, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

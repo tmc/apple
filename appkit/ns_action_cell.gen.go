@@ -76,14 +76,15 @@ func (nc NSActionCellClass) Alloc() NSActionCell {
 //
 // # Configuring an NSActionCell Object
 //
-// The [NSActionCell] implementation of
-// [NSCell.SetFloatingPointFormatLeftRight] supplements the [NSCell]
-// implementation by marking the receiver as needing redisplay after
-// discarding any editing changes that were being made to cell text.
+// The [NSActionCell] implementation of [setFloatingPointFormat:left:right:]
+// supplements the [NSCell] implementation by marking the receiver as needing
+// redisplay after discarding any editing changes that were being made to cell
+// text.
 //
 // See: https://developer.apple.com/documentation/AppKit/NSActionCell
 //
 // [NSString]: https://developer.apple.com/documentation/Foundation/NSString
+// [setFloatingPointFormat:left:right:]: https://developer.apple.com/documentation/AppKit/NSCell/setFloatingPointFormat:left:right:
 type NSActionCell struct {
 	NSCell
 }
@@ -124,8 +125,12 @@ func NewNSActionCell() NSActionCell {
 	return rv
 }
 
-// Deprecated: use NewNSActionCell instead.
-var NewActionCell = NewNSActionCell
+// Deprecated: Use [NewNSActionCell] instead.
+//
+//go:fix inline
+func NewActionCell() NSActionCell {
+	return NewNSActionCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -149,8 +154,12 @@ func NewNSActionCellImageCell(image INSImage) NSActionCell {
 	return NSActionCellFromID(rv)
 }
 
-// Deprecated: use NewNSActionCellImageCell instead.
-var NewActionCellImageCell = NewNSActionCellImageCell
+// Deprecated: Use [NewNSActionCellImageCell] instead.
+//
+//go:fix inline
+func NewActionCellImageCell(image INSImage) NSActionCell {
+	return NewNSActionCellImageCell(image)
+}
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -177,8 +186,12 @@ func NewNSActionCellTextCell(string_ string) NSActionCell {
 	return NSActionCellFromID(rv)
 }
 
-// Deprecated: use NewNSActionCellTextCell instead.
-var NewActionCellTextCell = NewNSActionCellTextCell
+// Deprecated: Use [NewNSActionCellTextCell] instead.
+//
+//go:fix inline
+func NewActionCellTextCell(string_ string) NSActionCell {
+	return NewNSActionCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSActionCellWithCoder(coder foundation.INSCoder) NSActionCell {
@@ -187,5 +200,9 @@ func NewNSActionCellWithCoder(coder foundation.INSCoder) NSActionCell {
 	return NSActionCellFromID(rv)
 }
 
-// Deprecated: use NewNSActionCellWithCoder instead.
-var NewActionCellWithCoder = NewNSActionCellWithCoder
+// Deprecated: Use [NewNSActionCellWithCoder] instead.
+//
+//go:fix inline
+func NewActionCellWithCoder(coder foundation.INSCoder) NSActionCell {
+	return NewNSActionCellWithCoder(coder)
+}

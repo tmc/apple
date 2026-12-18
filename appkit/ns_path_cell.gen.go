@@ -329,8 +329,12 @@ func NewNSPathCell() NSPathCell {
 	return rv
 }
 
-// Deprecated: use NewNSPathCell instead.
-var NewPathCell = NewNSPathCell
+// Deprecated: Use [NewNSPathCell] instead.
+//
+//go:fix inline
+func NewPathCell() NSPathCell {
+	return NewNSPathCell()
+}
 
 // Returns an [NSCell] object initialized with the specified image and set to
 // have the cell’s default menu.
@@ -354,8 +358,12 @@ func NewNSPathCellImageCell(image INSImage) NSPathCell {
 	return NSPathCellFromID(rv)
 }
 
-// Deprecated: use NewNSPathCellImageCell instead.
-var NewPathCellImageCell = NewNSPathCellImageCell
+// Deprecated: Use [NewNSPathCellImageCell] instead.
+//
+//go:fix inline
+func NewPathCellImageCell(image INSImage) NSPathCell {
+	return NewNSPathCellImageCell(image)
+}
 
 // Returns an NSCell object initialized with the specified string and set to
 // have the cell’s default menu.
@@ -382,8 +390,12 @@ func NewNSPathCellTextCell(string_ string) NSPathCell {
 	return NSPathCellFromID(rv)
 }
 
-// Deprecated: use NewNSPathCellTextCell instead.
-var NewPathCellTextCell = NewNSPathCellTextCell
+// Deprecated: Use [NewNSPathCellTextCell] instead.
+//
+//go:fix inline
+func NewPathCellTextCell(string_ string) NSPathCell {
+	return NewNSPathCellTextCell(string_)
+}
 
 // See: https://developer.apple.com/documentation/AppKit/NSCell/init(coder:)
 func NewNSPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
@@ -392,8 +404,12 @@ func NewNSPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
 	return NSPathCellFromID(rv)
 }
 
-// Deprecated: use NewNSPathCellWithCoder instead.
-var NewPathCellWithCoder = NewNSPathCellWithCoder
+// Deprecated: Use [NewNSPathCellWithCoder] instead.
+//
+//go:fix inline
+func NewPathCellWithCoder(coder foundation.INSCoder) NSPathCell {
+	return NewNSPathCellWithCoder(coder)
+}
 
 // Displays the cell component over which the mouse is hovering.
 //
@@ -592,7 +608,6 @@ func (p NSPathCell) PanelValidateURLError(sender objectivec.IObject, url foundat
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("panel:validateURL:error:"), sender, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

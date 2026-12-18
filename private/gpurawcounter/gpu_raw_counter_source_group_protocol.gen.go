@@ -97,6 +97,9 @@ func (o GPURawCounterSourceGroupProtocolObject) StartSampling() bool {
 	return rv
 }
 func (o GPURawCounterSourceGroupProtocolObject) StartSamplingWithError() (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("startSamplingWithError:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "startSamplingWithError:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("startSamplingWithError:"))
 	if err != nil {
 		return false, err
@@ -108,6 +111,9 @@ func (o GPURawCounterSourceGroupProtocolObject) StopSampling() bool {
 	return rv
 }
 func (o GPURawCounterSourceGroupProtocolObject) StopSamplingWithError() (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("stopSamplingWithError:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "stopSamplingWithError:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("stopSamplingWithError:"))
 	if err != nil {
 		return false, err

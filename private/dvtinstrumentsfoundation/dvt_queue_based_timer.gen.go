@@ -3,7 +3,6 @@
 package dvtinstrumentsfoundation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -148,12 +147,14 @@ func (d DVTQueueBasedTimer) Stop() {
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("stop"))
 }
 func (d DVTQueueBasedTimer) InitWithIntervalBlock(interval float64, block VoidHandler) DVTQueueBasedTimer {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[DVTQueueBasedTimer](d.ID, objc.Sel("initWithInterval:block:"), interval, _block1)
 	return rv
 }
 func (d DVTQueueBasedTimer) InitWithIntervalQosBlock(interval float64, qos uint32, block VoidHandler) DVTQueueBasedTimer {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	rv := objc.SendIfResponds[DVTQueueBasedTimer](d.ID, objc.Sel("initWithInterval:qos:block:"), interval, qos, _block2)
 	return rv
 }
@@ -169,34 +170,4 @@ func (d DVTQueueBasedTimer) Running() bool {
 func (d DVTQueueBasedTimer) State() uint32 {
 	rv := objc.SendIfResponds[uint32](d.ID, objc.Sel("state"))
 	return rv
-}
-
-// InitWithIntervalBlockSync is a synchronous wrapper around [DVTQueueBasedTimer.InitWithIntervalBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (d DVTQueueBasedTimer) InitWithIntervalBlockSync(ctx context.Context, interval float64) error {
-	done := make(chan struct{}, 1)
-	d.InitWithIntervalBlock(interval, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithIntervalQosBlockSync is a synchronous wrapper around [DVTQueueBasedTimer.InitWithIntervalQosBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (d DVTQueueBasedTimer) InitWithIntervalQosBlockSync(ctx context.Context, interval float64, qos uint32) error {
-	done := make(chan struct{}, 1)
-	d.InitWithIntervalQosBlock(interval, qos, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

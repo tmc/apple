@@ -3,7 +3,6 @@
 package avfoundation
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -116,8 +115,12 @@ func NewAVCaptureSystemExposureBiasSlider() AVCaptureSystemExposureBiasSlider {
 	return rv
 }
 
-// Deprecated: use NewAVCaptureSystemExposureBiasSlider instead.
-var NewCaptureSystemExposureBiasSlider = NewAVCaptureSystemExposureBiasSlider
+// Deprecated: Use [NewAVCaptureSystemExposureBiasSlider] instead.
+//
+//go:fix inline
+func NewCaptureSystemExposureBiasSlider() AVCaptureSystemExposureBiasSlider {
+	return NewAVCaptureSystemExposureBiasSlider()
+}
 
 // Creates a slider to control the exposure bias of the specified capture
 // device.
@@ -136,8 +139,12 @@ func NewAVCaptureSystemExposureBiasSliderWithDevice(device IAVCaptureDevice) AVC
 	return AVCaptureSystemExposureBiasSliderFromID(rv)
 }
 
-// Deprecated: use NewAVCaptureSystemExposureBiasSliderWithDevice instead.
-var NewCaptureSystemExposureBiasSliderWithDevice = NewAVCaptureSystemExposureBiasSliderWithDevice
+// Deprecated: Use [NewAVCaptureSystemExposureBiasSliderWithDevice] instead.
+//
+//go:fix inline
+func NewCaptureSystemExposureBiasSliderWithDevice(device IAVCaptureDevice) AVCaptureSystemExposureBiasSlider {
+	return NewAVCaptureSystemExposureBiasSliderWithDevice(device)
+}
 
 // Creates a slider to control the exposure bias of the specified capture
 // device.
@@ -176,19 +183,4 @@ func (c AVCaptureSystemExposureBiasSlider) InitWithDeviceAction(device IAVCaptur
 	defer _cleanup1()
 	rv := objc.Send[AVCaptureSystemExposureBiasSlider](c.ID, objc.Sel("initWithDevice:action:"), device, _block1)
 	return rv
-}
-
-// InitWithDeviceActionSync is a synchronous wrapper around [AVCaptureSystemExposureBiasSlider.InitWithDeviceAction].
-// It blocks until the completion handler fires or the context is cancelled.
-func (c AVCaptureSystemExposureBiasSlider) InitWithDeviceActionSync(ctx context.Context, device IAVCaptureDevice) (float32, error) {
-	done := make(chan float32, 1)
-	c.InitWithDeviceAction(device, func(val float32) {
-		done <- val
-	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return 0.0, ctx.Err()
-	}
 }

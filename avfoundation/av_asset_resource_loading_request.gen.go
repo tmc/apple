@@ -161,8 +161,12 @@ func NewAVAssetResourceLoadingRequest() AVAssetResourceLoadingRequest {
 	return rv
 }
 
-// Deprecated: use NewAVAssetResourceLoadingRequest instead.
-var NewAssetResourceLoadingRequest = NewAVAssetResourceLoadingRequest
+// Deprecated: Use [NewAVAssetResourceLoadingRequest] instead.
+//
+//go:fix inline
+func NewAssetResourceLoadingRequest() AVAssetResourceLoadingRequest {
+	return NewAVAssetResourceLoadingRequest()
+}
 
 // Causes the receiver to treat the processing of the request as complete.
 //
@@ -308,10 +312,12 @@ func (a AVAssetResourceLoadingRequest) IsCancelled() bool {
 //
 // The value of this property is false initially. The value changes to true
 // when the delegate object handling the request calls the
-// [AVAssetResourceLoadingRequest.FinishLoadingWithResponseDataRedirect] or
+// [finishLoading(with:data:redirect:)] or
 // [AVAssetResourceLoadingRequest.FinishLoadingWithError] method.
 //
 // See: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingRequest/isFinished
+//
+// [finishLoading(with:data:redirect:)]: https://developer.apple.com/documentation/AVFoundation/AVAssetResourceLoadingRequest/finishLoading(with:data:redirect:)
 func (a AVAssetResourceLoadingRequest) IsFinished() bool {
 	rv := objc.Send[bool](a.ID, objc.Sel("isFinished"))
 	return rv

@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -592,7 +593,6 @@ func (m NSManagedObjectContext) CountForFetchRequestError(request INSFetchReques
 	var errorPtr objc.ID
 	rv := objc.Send[uint](m.ID, objc.Sel("countForFetchRequest:error:"), request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, foundation.NSErrorFrom(errorPtr)
 	}
 	return rv, nil
@@ -675,7 +675,6 @@ func (m NSManagedObjectContext) ExistingObjectWithIDError(objectID INSManagedObj
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("existingObjectWithID:error:"), objectID, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSManagedObject{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSManagedObjectFromID(rv), nil
@@ -690,7 +689,6 @@ func (m NSManagedObjectContext) ExecuteRequestError(request INSPersistentStoreRe
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("executeRequest:error:"), request, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPersistentStoreResult{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSPersistentStoreResultFromID(rv), nil
@@ -808,7 +806,6 @@ func (m NSManagedObjectContext) ObtainPermanentIDsForObjectsError(objects []NSMa
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("obtainPermanentIDsForObjects:error:"), objectivec.IObjectSliceToNSArray(objects), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -921,7 +918,6 @@ func (m NSManagedObjectContext) SetQueryGenerationFromTokenError(generation INSQ
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("setQueryGenerationFromToken:error:"), generation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -954,7 +950,6 @@ func (m NSManagedObjectContext) Save() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](m.ID, objc.Sel("save:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -1451,29 +1446,21 @@ func (m NSManagedObjectContext) SetStalenessInterval(value foundation.TimeInterv
 // PerformBlockSync is a synchronous wrapper around [NSManagedObjectContext.PerformBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m NSManagedObjectContext) PerformBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.PerformBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // PerformBlockAndWaitSync is a synchronous wrapper around [NSManagedObjectContext.PerformBlockAndWait].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m NSManagedObjectContext) PerformBlockAndWaitSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.PerformBlockAndWait(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

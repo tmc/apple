@@ -7,6 +7,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -125,6 +126,10 @@ func NewDvtVMUGraphEnumerator() DvtVMUGraphEnumerator {
 
 func NewDvtVMUGraphEnumeratorWithGraph(graph objectivec.IObject) DvtVMUGraphEnumerator {
 	instance := getDvtVMUGraphEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DvtVMUGraphEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return DvtVMUGraphEnumeratorFromID(rv)
 }
@@ -142,19 +147,23 @@ func (d DvtVMUGraphEnumerator) DestinationsOfNodes(nodes unsafe.Pointer) unsafe.
 	return rv
 }
 func (d DvtVMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlock(group objectivec.IObject, by objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateDestinationsOfGroup:groupedBy:withBlock:"), group, by, _block2)
 }
 func (d DvtVMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlock(node uint32, by objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateDestinationsOfNode:groupedBy:withBlock:"), node, by, _block2)
 }
 func (d DvtVMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlock(nodes unsafe.Pointer, by objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateDestinationsOfNodes:groupedBy:withBlock:"), nodes, by, _block2)
 }
 func (d DvtVMUGraphEnumerator) EnumerateEdgesOfNodeWithBlock(node uint32, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](d.ID, objc.Sel("enumerateEdgesOfNode:withBlock:"), node, _block1)
 }
 func (d DvtVMUGraphEnumerator) StatusDisplayDescription() objectivec.IObject {
@@ -174,59 +183,43 @@ func (d DvtVMUGraphEnumerator) Graph() IDvtVMUProcessObjectGraph {
 // EnumerateDestinationsOfGroupGroupedByWithBlockSync is a synchronous wrapper around [DvtVMUGraphEnumerator.EnumerateDestinationsOfGroupGroupedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUGraphEnumerator) EnumerateDestinationsOfGroupGroupedByWithBlockSync(ctx context.Context, group objectivec.IObject, by objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateDestinationsOfGroupGroupedByWithBlock(group, by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDestinationsOfNodeGroupedByWithBlockSync is a synchronous wrapper around [DvtVMUGraphEnumerator.EnumerateDestinationsOfNodeGroupedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUGraphEnumerator) EnumerateDestinationsOfNodeGroupedByWithBlockSync(ctx context.Context, node uint32, by objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateDestinationsOfNodeGroupedByWithBlock(node, by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateDestinationsOfNodesGroupedByWithBlockSync is a synchronous wrapper around [DvtVMUGraphEnumerator.EnumerateDestinationsOfNodesGroupedByWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUGraphEnumerator) EnumerateDestinationsOfNodesGroupedByWithBlockSync(ctx context.Context, nodes unsafe.Pointer, by objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateDestinationsOfNodesGroupedByWithBlock(nodes, by, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateEdgesOfNodeWithBlockSync is a synchronous wrapper around [DvtVMUGraphEnumerator.EnumerateEdgesOfNodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (d DvtVMUGraphEnumerator) EnumerateEdgesOfNodeWithBlockSync(ctx context.Context, node uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	d.EnumerateEdgesOfNodeWithBlock(node, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

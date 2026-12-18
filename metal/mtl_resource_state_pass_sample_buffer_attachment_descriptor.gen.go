@@ -117,8 +117,12 @@ func NewMTLResourceStatePassSampleBufferAttachmentDescriptor() MTLResourceStateP
 	return rv
 }
 
-// Deprecated: use NewMTLResourceStatePassSampleBufferAttachmentDescriptor instead.
-var NewResourceStatePassSampleBufferAttachmentDescriptor = NewMTLResourceStatePassSampleBufferAttachmentDescriptor
+// Deprecated: Use [NewMTLResourceStatePassSampleBufferAttachmentDescriptor] instead.
+//
+//go:fix inline
+func NewResourceStatePassSampleBufferAttachmentDescriptor() MTLResourceStatePassSampleBufferAttachmentDescriptor {
+	return NewMTLResourceStatePassSampleBufferAttachmentDescriptor()
+}
 
 // A specialized memory buffer that the GPU uses to store its counter data
 // during the resource state pass.

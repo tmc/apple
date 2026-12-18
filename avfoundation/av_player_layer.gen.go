@@ -176,8 +176,12 @@ func NewAVPlayerLayer() AVPlayerLayer {
 	return rv
 }
 
-// Deprecated: use NewAVPlayerLayer instead.
-var NewPlayerLayer = NewAVPlayerLayer
+// Deprecated: Use [NewAVPlayerLayer] instead.
+//
+//go:fix inline
+func NewPlayerLayer() AVPlayerLayer {
+	return NewAVPlayerLayer()
+}
 
 // Creates a layer object to present the visual contents of a player’s
 // current item.
@@ -198,8 +202,12 @@ func NewAVPlayerLayerWithPlayer(player IAVPlayer) AVPlayerLayer {
 	return AVPlayerLayerFromID(rv)
 }
 
-// Deprecated: use NewAVPlayerLayerWithPlayer instead.
-var NewPlayerLayerWithPlayer = NewAVPlayerLayerWithPlayer
+// Deprecated: Use [NewAVPlayerLayerWithPlayer] instead.
+//
+//go:fix inline
+func NewPlayerLayerWithPlayer(player IAVPlayer) AVPlayerLayer {
+	return NewAVPlayerLayerWithPlayer(player)
+}
 
 // Starts displaying a caption preview with the specified accessibility
 // profile.

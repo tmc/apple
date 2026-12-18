@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -172,14 +173,13 @@ func (u URLSessionDownloadTask) CancelByProducingResumeData(completionHandler Da
 // CancelByProducingResumeDataSync is a synchronous wrapper around [URLSessionDownloadTask.CancelByProducingResumeData].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u URLSessionDownloadTask) CancelByProducingResumeDataSync(ctx context.Context) (*NSData, error) {
-	done := make(chan *NSData, 1)
-	u.CancelByProducingResumeData(func(val *NSData) {
-		done <- val
+	done := objcresult.New(func(val *NSData) {
+		if rel, ok := any(val).(interface{ Release() }); ok {
+			rel.Release()
+		}
 	})
-	select {
-	case r := <-done:
-		return r, nil
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
+	u.CancelByProducingResumeData(func(val *NSData) {
+		done.Deliver(val)
+	})
+	return done.Wait(ctx, nil)
 }

@@ -313,8 +313,12 @@ func NewNSLocale() NSLocale {
 	return rv
 }
 
-// Deprecated: use NewNSLocale instead.
-var NewLocale = NewNSLocale
+// Deprecated: Use [NewNSLocale] instead.
+//
+//go:fix inline
+func NewLocale() NSLocale {
+	return NewNSLocale()
+}
 
 // Returns a locale initialized from data in the given unarchiver.
 //
@@ -331,8 +335,12 @@ func NewNSLocaleWithCoder(coder INSCoder) NSLocale {
 	return NSLocaleFromID(rv)
 }
 
-// Deprecated: use NewNSLocaleWithCoder instead.
-var NewLocaleWithCoder = NewNSLocaleWithCoder
+// Deprecated: Use [NewNSLocaleWithCoder] instead.
+//
+//go:fix inline
+func NewLocaleWithCoder(coder INSCoder) NSLocale {
+	return NewNSLocaleWithCoder(coder)
+}
 
 // Initializes a locale using a given locale identifier.
 //
@@ -353,8 +361,12 @@ func NewNSLocaleWithLocaleIdentifier(string_ string) NSLocale {
 	return NSLocaleFromID(rv)
 }
 
-// Deprecated: use NewNSLocaleWithLocaleIdentifier instead.
-var NewLocaleWithLocaleIdentifier = NewNSLocaleWithLocaleIdentifier
+// Deprecated: Use [NewNSLocaleWithLocaleIdentifier] instead.
+//
+//go:fix inline
+func NewLocaleWithLocaleIdentifier(string_ string) NSLocale {
+	return NewNSLocaleWithLocaleIdentifier(string_)
+}
 
 // Initializes a locale using a given locale identifier.
 //

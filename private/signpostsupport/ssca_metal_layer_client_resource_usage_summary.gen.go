@@ -45,8 +45,12 @@ func (sc SSCAMetalLayerClientResourceUsageSummaryClass) Alloc() SSCAMetalLayerCl
 
 // # Methods
 //
+//   - [SSCAMetalLayerClientResourceUsageSummary._optionalTimePercent]
 //   - [SSCAMetalLayerClientResourceUsageSummary.AverageMemoryLimitHeadroomMiB]
+//   - [SSCAMetalLayerClientResourceUsageSummary.AverageMetalDeviceAllocatedSizeMiB]
 //   - [SSCAMetalLayerClientResourceUsageSummary.AveragePhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageSummary.Cycles]
+//   - [SSCAMetalLayerClientResourceUsageSummary.CyclesPerSec]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DictionaryRepresentation]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiB]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiBPerSec]
@@ -57,10 +61,20 @@ func (sc SSCAMetalLayerClientResourceUsageSummaryClass) Alloc() SSCAMetalLayerCl
 //   - [SSCAMetalLayerClientResourceUsageSummary.InstructionCount]
 //   - [SSCAMetalLayerClientResourceUsageSummary.InstructionCountPerSec]
 //   - [SSCAMetalLayerClientResourceUsageSummary.JsonDescription]
+//   - [SSCAMetalLayerClientResourceUsageSummary.PCoreCycles]
+//   - [SSCAMetalLayerClientResourceUsageSummary.PCoreCyclesPerSec]
 //   - [SSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCount]
 //   - [SSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCountPerSec]
+//   - [SSCAMetalLayerClientResourceUsageSummary.PCoreSysTimePercent]
+//   - [SSCAMetalLayerClientResourceUsageSummary.PCoreSysTimeSeconds]
+//   - [SSCAMetalLayerClientResourceUsageSummary.PCoreUserTimePercent]
+//   - [SSCAMetalLayerClientResourceUsageSummary.PCoreUserTimeSeconds]
 //   - [SSCAMetalLayerClientResourceUsageSummary.PeakPhysicalFootprintMiB]
+//   - [SSCAMetalLayerClientResourceUsageSummary.SysTimePercent]
+//   - [SSCAMetalLayerClientResourceUsageSummary.SysTimeSeconds]
 //   - [SSCAMetalLayerClientResourceUsageSummary.TotalDurationSeconds]
+//   - [SSCAMetalLayerClientResourceUsageSummary.UserTimePercent]
+//   - [SSCAMetalLayerClientResourceUsageSummary.UserTimeSeconds]
 //   - [SSCAMetalLayerClientResourceUsageSummary.InitWithIntervals]
 //   - [SSCAMetalLayerClientResourceUsageSummary.DebugDescription]
 //   - [SSCAMetalLayerClientResourceUsageSummary.Description]
@@ -82,8 +96,12 @@ var _ ISSCAMetalLayerClientResourceUsageSummary = SSCAMetalLayerClientResourceUs
 //
 // # Methods
 //
+//   - [ISSCAMetalLayerClientResourceUsageSummary._optionalTimePercent]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.AverageMemoryLimitHeadroomMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.AverageMetalDeviceAllocatedSizeMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.AveragePhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.Cycles]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.CyclesPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DictionaryRepresentation]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiB]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DiskLogicalWritesMiBPerSec]
@@ -94,10 +112,20 @@ var _ ISSCAMetalLayerClientResourceUsageSummary = SSCAMetalLayerClientResourceUs
 //   - [ISSCAMetalLayerClientResourceUsageSummary.InstructionCount]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.InstructionCountPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.JsonDescription]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreCycles]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreCyclesPerSec]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCount]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreInstructionCountPerSec]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreSysTimePercent]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreSysTimeSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreUserTimePercent]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.PCoreUserTimeSeconds]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.PeakPhysicalFootprintMiB]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.SysTimePercent]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.SysTimeSeconds]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.TotalDurationSeconds]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.UserTimePercent]
+//   - [ISSCAMetalLayerClientResourceUsageSummary.UserTimeSeconds]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.InitWithIntervals]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.DebugDescription]
 //   - [ISSCAMetalLayerClientResourceUsageSummary.Description]
@@ -108,8 +136,12 @@ type ISSCAMetalLayerClientResourceUsageSummary interface {
 
 	// Topic: Methods
 
+	_optionalTimePercent(percent objectivec.IObject) objectivec.IObject
 	AverageMemoryLimitHeadroomMiB() foundation.NSNumber
+	AverageMetalDeviceAllocatedSizeMiB() foundation.NSNumber
 	AveragePhysicalFootprintMiB() float64
+	Cycles() foundation.NSNumber
+	CyclesPerSec() foundation.NSNumber
 	DictionaryRepresentation() objectivec.IObject
 	DiskLogicalWritesMiB() float64
 	DiskLogicalWritesMiBPerSec() float64
@@ -120,10 +152,20 @@ type ISSCAMetalLayerClientResourceUsageSummary interface {
 	InstructionCount() uint64
 	InstructionCountPerSec() float64
 	JsonDescription(description uint64) objectivec.IObject
+	PCoreCycles() foundation.NSNumber
+	PCoreCyclesPerSec() foundation.NSNumber
 	PCoreInstructionCount() uint64
 	PCoreInstructionCountPerSec() float64
+	PCoreSysTimePercent() foundation.NSNumber
+	PCoreSysTimeSeconds() foundation.NSNumber
+	PCoreUserTimePercent() foundation.NSNumber
+	PCoreUserTimeSeconds() foundation.NSNumber
 	PeakPhysicalFootprintMiB() float64
+	SysTimePercent() foundation.NSNumber
+	SysTimeSeconds() foundation.NSNumber
 	TotalDurationSeconds() float64
+	UserTimePercent() foundation.NSNumber
+	UserTimeSeconds() foundation.NSNumber
 	InitWithIntervals(intervals objectivec.IObject) SSCAMetalLayerClientResourceUsageSummary
 	DebugDescription() string
 	Description() string
@@ -160,6 +202,24 @@ func NewSSCAMetalLayerClientResourceUsageSummaryWithIntervals(intervals objectiv
 	return SSCAMetalLayerClientResourceUsageSummaryFromID(rv)
 }
 
+func (s SSCAMetalLayerClientResourceUsageSummary) _optionalTimePercent(percent objectivec.IObject) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("_optionalTimePercent:"), percent)
+	return objectivec.Object{ID: rv}
+}
+
+// OptionalTimePercent is an exported wrapper for the private method _optionalTimePercent.
+func (s SSCAMetalLayerClientResourceUsageSummary) OptionalTimePercent(percent objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(s.ID, objc.Sel("_optionalTimePercent:")) {
+		err := &objc.UnrecognizedSelectorError{Selector: "_optionalTimePercent:"}
+		return nil, err
+	}
+	return s._optionalTimePercent(percent), nil
+}
+
+// CanOptionalTimePercent reports whether the receiver responds to the private selector _optionalTimePercent:.
+func (s SSCAMetalLayerClientResourceUsageSummary) CanOptionalTimePercent() bool {
+	return objc.RespondsToSelector(s.ID, objc.Sel("_optionalTimePercent:"))
+}
 func (s SSCAMetalLayerClientResourceUsageSummary) DictionaryRepresentation() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("dictionaryRepresentation"))
 	return objectivec.Object{ID: rv}
@@ -177,9 +237,21 @@ func (s SSCAMetalLayerClientResourceUsageSummary) AverageMemoryLimitHeadroomMiB(
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("averageMemoryLimitHeadroomMiB"))
 	return foundation.NSNumberFromID(objc.ID(rv))
 }
+func (s SSCAMetalLayerClientResourceUsageSummary) AverageMetalDeviceAllocatedSizeMiB() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("averageMetalDeviceAllocatedSizeMiB"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerClientResourceUsageSummary) AveragePhysicalFootprintMiB() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("averagePhysicalFootprintMiB"))
 	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) Cycles() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cycles"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) CyclesPerSec() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("cyclesPerSec"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerClientResourceUsageSummary) DebugDescription() string {
 	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("debugDescription"))
@@ -225,6 +297,14 @@ func (s SSCAMetalLayerClientResourceUsageSummary) InstructionCountPerSec() float
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("instructionCountPerSec"))
 	return rv
 }
+func (s SSCAMetalLayerClientResourceUsageSummary) PCoreCycles() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pCoreCycles"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) PCoreCyclesPerSec() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pCoreCyclesPerSec"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerClientResourceUsageSummary) PCoreInstructionCount() uint64 {
 	rv := objc.SendIfResponds[uint64](s.ID, objc.Sel("pCoreInstructionCount"))
 	return rv
@@ -232,6 +312,22 @@ func (s SSCAMetalLayerClientResourceUsageSummary) PCoreInstructionCount() uint64
 func (s SSCAMetalLayerClientResourceUsageSummary) PCoreInstructionCountPerSec() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("pCoreInstructionCountPerSec"))
 	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) PCoreSysTimePercent() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pCoreSysTimePercent"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) PCoreSysTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pCoreSysTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) PCoreUserTimePercent() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pCoreUserTimePercent"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) PCoreUserTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("pCoreUserTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }
 func (s SSCAMetalLayerClientResourceUsageSummary) PeakPhysicalFootprintMiB() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("peakPhysicalFootprintMiB"))
@@ -241,7 +337,23 @@ func (s SSCAMetalLayerClientResourceUsageSummary) Superclass() objc.Class {
 	rv := objc.SendIfResponds[objc.Class](s.ID, objc.Sel("superclass"))
 	return rv
 }
+func (s SSCAMetalLayerClientResourceUsageSummary) SysTimePercent() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sysTimePercent"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) SysTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("sysTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
 func (s SSCAMetalLayerClientResourceUsageSummary) TotalDurationSeconds() float64 {
 	rv := objc.SendIfResponds[float64](s.ID, objc.Sel("totalDurationSeconds"))
 	return rv
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) UserTimePercent() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("userTimePercent"))
+	return foundation.NSNumberFromID(objc.ID(rv))
+}
+func (s SSCAMetalLayerClientResourceUsageSummary) UserTimeSeconds() foundation.NSNumber {
+	rv := objc.SendIfResponds[objc.ID](s.ID, objc.Sel("userTimeSeconds"))
+	return foundation.NSNumberFromID(objc.ID(rv))
 }

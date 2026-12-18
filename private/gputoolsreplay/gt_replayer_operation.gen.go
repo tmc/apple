@@ -3,7 +3,6 @@
 package gputoolsreplay
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/foundation"
@@ -95,42 +94,14 @@ func NewGTReplayerOperation() GTReplayerOperation {
 }
 
 func (g GTReplayerOperation) InitWithBatchWithBlock(batch objectivec.IObject, block VoidHandler) GTReplayerOperation {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[GTReplayerOperation](g.ID, objc.Sel("initWithBatch:withBlock:"), batch, _block1)
 	return rv
 }
 func (g GTReplayerOperation) InitWithRequestIDWithBlock(id uint64, block VoidHandler) GTReplayerOperation {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	rv := objc.SendIfResponds[GTReplayerOperation](g.ID, objc.Sel("initWithRequestID:withBlock:"), id, _block1)
 	return rv
-}
-
-// InitWithBatchWithBlockSync is a synchronous wrapper around [GTReplayerOperation.InitWithBatchWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (g GTReplayerOperation) InitWithBatchWithBlockSync(ctx context.Context, batch objectivec.IObject) error {
-	done := make(chan struct{}, 1)
-	g.InitWithBatchWithBlock(batch, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
-}
-
-// InitWithRequestIDWithBlockSync is a synchronous wrapper around [GTReplayerOperation.InitWithRequestIDWithBlock].
-// It blocks until the completion handler fires or the context is cancelled.
-func (g GTReplayerOperation) InitWithRequestIDWithBlockSync(ctx context.Context, id uint64) error {
-	done := make(chan struct{}, 1)
-	g.InitWithRequestIDWithBlock(id, func() {
-		done <- struct{}{}
-	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
 }

@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -103,7 +104,8 @@ func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) EmojiRangeFromStringWithSe
 	return foundation.NSRange(rv)
 }
 func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) EnumerateEmojiCharactersInStringLanguageCodeWithBlock(string_ objectivec.IObject, code objectivec.IObject, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](objc.ID(_TTSEmojiUtilitiesClass.class), objc.Sel("enumerateEmojiCharactersInString:languageCode:withBlock:"), string_, code, _block2)
 }
 func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) StringByRemovingEmojiCharacters(characters objectivec.IObject) objectivec.IObject {
@@ -118,14 +120,10 @@ func (_TTSEmojiUtilitiesClass TTSEmojiUtilitiesClass) StringByReplacingEmojiChar
 // EnumerateEmojiCharactersInStringLanguageCodeWithBlockSync is a synchronous wrapper around [TTSEmojiUtilities.EnumerateEmojiCharactersInStringLanguageCodeWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (tc TTSEmojiUtilitiesClass) EnumerateEmojiCharactersInStringLanguageCodeWithBlockSync(ctx context.Context, string_ objectivec.IObject, code objectivec.IObject) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	tc.EnumerateEmojiCharactersInStringLanguageCodeWithBlock(string_, code, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

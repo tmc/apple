@@ -197,8 +197,12 @@ func NewMTLFunctionStitchingGraph() MTLFunctionStitchingGraph {
 	return rv
 }
 
-// Deprecated: use NewMTLFunctionStitchingGraph instead.
-var NewFunctionStitchingGraph = NewMTLFunctionStitchingGraph
+// Deprecated: Use [NewMTLFunctionStitchingGraph] instead.
+//
+//go:fix inline
+func NewFunctionStitchingGraph() MTLFunctionStitchingGraph {
+	return NewMTLFunctionStitchingGraph()
+}
 
 // Creates a description of a new function call graph.
 //
@@ -217,8 +221,12 @@ func NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes(funct
 	return MTLFunctionStitchingGraphFromID(rv)
 }
 
-// Deprecated: use NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes instead.
-var NewFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes = NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes
+// Deprecated: Use [NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes] instead.
+//
+//go:fix inline
+func NewFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes(functionName string, nodes []MTLFunctionStitchingFunctionNode, outputNode IMTLFunctionStitchingFunctionNode, attributes []objectivec.IObject) MTLFunctionStitchingGraph {
+	return NewMTLFunctionStitchingGraphWithFunctionNameNodesOutputNodeAttributes(functionName, nodes, outputNode, attributes)
+}
 
 // Creates a description of a new function call graph.
 //

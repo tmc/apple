@@ -35,7 +35,6 @@ func (a AVAudioFile) InitForReadingFromExtAudioFileCommonFormatInterleavedError(
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initForReadingFromExtAudioFile:commonFormat:interleaved:error:"), file, format, interleaved, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.AVAudioFileFromID(rv), nil
@@ -47,7 +46,6 @@ func (a AVAudioFile) InitForReadingFromExtAudioFileError(file OpaqueExtAudioFile
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initForReadingFromExtAudioFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.AVAudioFileFromID(rv), nil
@@ -59,7 +57,6 @@ func (a AVAudioFile) InitSecondaryReaderFormatError(reader objectivec.IObject, f
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](a.ID, objc.Sel("initSecondaryReader:format:error:"), reader, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return publicapi.AVAudioFile{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return publicapi.AVAudioFileFromID(rv), nil

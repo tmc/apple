@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -207,7 +208,8 @@ func (p PLTimeManager) LogTimeEntry() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("logTimeEntry"))
 }
 func (p PLTimeManager) RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier objectivec.IObject, reference int64, block VoidHandler) {
-	_block2, _ := NewVoidBlock(block)
+	_block2, _cleanup2 := NewVoidBlock(block)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("registerForTimeChangedCallbackWithIdentifier:forTimeReference:usingBlock:"), identifier, reference, _block2)
 }
 func (p PLTimeManager) StorageQueue() objectivec.IObject {
@@ -279,14 +281,10 @@ func (p PLTimeManager) SetTimeReferences(value foundation.INSDictionary) {
 // RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlockSync is a synchronous wrapper around [PLTimeManager.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p PLTimeManager) RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlockSync(ctx context.Context, identifier objectivec.IObject, reference int64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.RegisterForTimeChangedCallbackWithIdentifierForTimeReferenceUsingBlock(identifier, reference, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

@@ -172,8 +172,12 @@ func NewNSTextLineFragment() NSTextLineFragment {
 	return rv
 }
 
-// Deprecated: use NewNSTextLineFragment instead.
-var NewTextLineFragment = NewNSTextLineFragment
+// Deprecated: Use [NewNSTextLineFragment] instead.
+//
+//go:fix inline
+func NewTextLineFragment() NSTextLineFragment {
+	return NewNSTextLineFragment()
+}
 
 // Creates a new line fragment from the attributed string for the range of
 // characters you specify.
@@ -191,8 +195,12 @@ func NewNSTextLineFragmentWithAttributedStringRange(attributedString foundation.
 	return NSTextLineFragmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextLineFragmentWithAttributedStringRange instead.
-var NewTextLineFragmentWithAttributedStringRange = NewNSTextLineFragmentWithAttributedStringRange
+// Deprecated: Use [NewNSTextLineFragmentWithAttributedStringRange] instead.
+//
+//go:fix inline
+func NewTextLineFragmentWithAttributedStringRange(attributedString foundation.NSAttributedString, range_ foundation.NSRange) NSTextLineFragment {
+	return NewNSTextLineFragmentWithAttributedStringRange(attributedString, range_)
+}
 
 // Creates a new line fragment with from data in an unarchiver.
 //
@@ -207,8 +215,12 @@ func NewNSTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFrag
 	return NSTextLineFragmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextLineFragmentWithCoder instead.
-var NewTextLineFragmentWithCoder = NewNSTextLineFragmentWithCoder
+// Deprecated: Use [NewNSTextLineFragmentWithCoder] instead.
+//
+//go:fix inline
+func NewTextLineFragmentWithCoder(aDecoder foundation.INSCoder) NSTextLineFragment {
+	return NewNSTextLineFragmentWithCoder(aDecoder)
+}
 
 // Creates a new line fragment using the string, attributes, and range you
 // provide.
@@ -226,8 +238,12 @@ func NewNSTextLineFragmentWithStringAttributesRange(string_ string, attributes f
 	return NSTextLineFragmentFromID(rv)
 }
 
-// Deprecated: use NewNSTextLineFragmentWithStringAttributesRange instead.
-var NewTextLineFragmentWithStringAttributesRange = NewNSTextLineFragmentWithStringAttributesRange
+// Deprecated: Use [NewNSTextLineFragmentWithStringAttributesRange] instead.
+//
+//go:fix inline
+func NewTextLineFragmentWithStringAttributesRange(string_ string, attributes foundation.INSDictionary, range_ foundation.NSRange) NSTextLineFragment {
+	return NewNSTextLineFragmentWithStringAttributesRange(string_, attributes, range_)
+}
 
 // Creates a new line fragment from the attributed string for the range of
 // characters you specify.

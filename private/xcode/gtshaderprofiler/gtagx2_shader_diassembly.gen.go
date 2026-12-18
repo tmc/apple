@@ -147,12 +147,20 @@ func NewGTAGX2ShaderDiassembly() GTAGX2ShaderDiassembly {
 
 func NewGTAGX2ShaderDiassemblyWithCoder(coder objectivec.IObject) GTAGX2ShaderDiassembly {
 	instance := getGTAGX2ShaderDiassemblyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderDiassembly{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTAGX2ShaderDiassemblyFromID(rv)
 }
 
 func NewGTAGX2ShaderDiassemblyWithOpcodeOpcodeTypeOpcodeMaskAddressDiassemblyBinary(opcode uint32, type_ uint32, mask uint32, address uint32, diassembly objectivec.IObject, binary objectivec.IObject) GTAGX2ShaderDiassembly {
 	instance := getGTAGX2ShaderDiassemblyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOpcode:opcodeType:opcodeMask:address:diassembly:binary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTAGX2ShaderDiassembly{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOpcode:opcodeType:opcodeMask:address:diassembly:binary:"), opcode, type_, mask, address, diassembly, binary)
 	return GTAGX2ShaderDiassemblyFromID(rv)
 }

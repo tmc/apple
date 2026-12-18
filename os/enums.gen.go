@@ -172,7 +172,6 @@ func (e OSLogType) String() string {
 	}
 }
 
-// Deprecated: Use [OSSignposter](<https://developer.apple.com/documentation/os/OSSignposter>) instead.
 // See: https://developer.apple.com/documentation/os/OSSignpostType
 type OSSignpostType uint8
 

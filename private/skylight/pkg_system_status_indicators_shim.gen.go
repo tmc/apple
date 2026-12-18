@@ -50,11 +50,11 @@ func (pc PKGSystemStatusIndicatorsShimClass) Alloc() PKGSystemStatusIndicatorsSh
 //   - [PKGSystemStatusIndicatorsShim.HasIndicatorWindows]
 //   - [PKGSystemStatusIndicatorsShim.OverrideIndicatorSize]
 //   - [PKGSystemStatusIndicatorsShim.RebuildDisplays]
+//   - [PKGSystemStatusIndicatorsShim.RebuildIndicators]
 //   - [PKGSystemStatusIndicatorsShim.RebuildLayers]
 //   - [PKGSystemStatusIndicatorsShim.RebuildOcclusionMetadata]
 //   - [PKGSystemStatusIndicatorsShim.SuspendUpdates]
 //   - [PKGSystemStatusIndicatorsShim.SetSuspendUpdates]
-//   - [PKGSystemStatusIndicatorsShim.UpdateForIndicators]
 //   - [PKGSystemStatusIndicatorsShim.InitWithWindowSize]
 type PKGSystemStatusIndicatorsShim struct {
 	objectivec.Object
@@ -77,11 +77,11 @@ var _ IPKGSystemStatusIndicatorsShim = PKGSystemStatusIndicatorsShim{}
 //   - [IPKGSystemStatusIndicatorsShim.HasIndicatorWindows]
 //   - [IPKGSystemStatusIndicatorsShim.OverrideIndicatorSize]
 //   - [IPKGSystemStatusIndicatorsShim.RebuildDisplays]
+//   - [IPKGSystemStatusIndicatorsShim.RebuildIndicators]
 //   - [IPKGSystemStatusIndicatorsShim.RebuildLayers]
 //   - [IPKGSystemStatusIndicatorsShim.RebuildOcclusionMetadata]
 //   - [IPKGSystemStatusIndicatorsShim.SuspendUpdates]
 //   - [IPKGSystemStatusIndicatorsShim.SetSuspendUpdates]
-//   - [IPKGSystemStatusIndicatorsShim.UpdateForIndicators]
 //   - [IPKGSystemStatusIndicatorsShim.InitWithWindowSize]
 type IPKGSystemStatusIndicatorsShim interface {
 	objectivec.IObject
@@ -93,11 +93,11 @@ type IPKGSystemStatusIndicatorsShim interface {
 	HasIndicatorWindows() bool
 	OverrideIndicatorSize(size float32)
 	RebuildDisplays(displays bool)
+	RebuildIndicators(indicators objectivec.IObject)
 	RebuildLayers()
 	RebuildOcclusionMetadata() uint32
 	SuspendUpdates() bool
 	SetSuspendUpdates(value bool)
-	UpdateForIndicators(indicators uint32)
 	InitWithWindowSize(size corefoundation.CGSize) PKGSystemStatusIndicatorsShim
 }
 
@@ -140,15 +140,15 @@ func (p PKGSystemStatusIndicatorsShim) OverrideIndicatorSize(size float32) {
 func (p PKGSystemStatusIndicatorsShim) RebuildDisplays(displays bool) {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("rebuildDisplays:"), displays)
 }
+func (p PKGSystemStatusIndicatorsShim) RebuildIndicators(indicators objectivec.IObject) {
+	objc.SendIfResponds[struct{}](p.ID, objc.Sel("rebuildIndicators:"), indicators)
+}
 func (p PKGSystemStatusIndicatorsShim) RebuildLayers() {
 	objc.SendIfResponds[struct{}](p.ID, objc.Sel("rebuildLayers"))
 }
 func (p PKGSystemStatusIndicatorsShim) RebuildOcclusionMetadata() uint32 {
 	rv := objc.SendIfResponds[uint32](p.ID, objc.Sel("rebuildOcclusionMetadata"))
 	return rv
-}
-func (p PKGSystemStatusIndicatorsShim) UpdateForIndicators(indicators uint32) {
-	objc.SendIfResponds[struct{}](p.ID, objc.Sel("updateForIndicators:"), indicators)
 }
 func (p PKGSystemStatusIndicatorsShim) InitWithWindowSize(size corefoundation.CGSize) PKGSystemStatusIndicatorsShim {
 	rv := objc.SendIfResponds[PKGSystemStatusIndicatorsShim](p.ID, objc.Sel("initWithWindowSize:"), size)

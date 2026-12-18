@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -67,6 +68,7 @@ func (gc GTMioUSCTraceDataClass) Alloc() GTMioUSCTraceData {
 //   - [GTMioUSCTraceData.EnumerateKickCliquesAtFunctionIndexDataMasterEnumerator]
 //   - [GTMioUSCTraceData.EnumerateKickTilesEnumerator]
 //   - [GTMioUSCTraceData.EnumerateKickTilesAtFunctionIndexDataMasterEnumerator]
+//   - [GTMioUSCTraceData.EnumerateKicksForEncoderCallback]
 //   - [GTMioUSCTraceData.EnumerateTileCliquesEnumerator]
 //   - [GTMioUSCTraceData.FirstBinaryAddressForCliqueAtIndex]
 //   - [GTMioUSCTraceData.FirstBinaryIndexForCliqueAtIndex]
@@ -135,6 +137,7 @@ var _ IGTMioUSCTraceData = GTMioUSCTraceData{}
 //   - [IGTMioUSCTraceData.EnumerateKickCliquesAtFunctionIndexDataMasterEnumerator]
 //   - [IGTMioUSCTraceData.EnumerateKickTilesEnumerator]
 //   - [IGTMioUSCTraceData.EnumerateKickTilesAtFunctionIndexDataMasterEnumerator]
+//   - [IGTMioUSCTraceData.EnumerateKicksForEncoderCallback]
 //   - [IGTMioUSCTraceData.EnumerateTileCliquesEnumerator]
 //   - [IGTMioUSCTraceData.FirstBinaryAddressForCliqueAtIndex]
 //   - [IGTMioUSCTraceData.FirstBinaryIndexForCliqueAtIndex]
@@ -192,6 +195,7 @@ type IGTMioUSCTraceData interface {
 	EnumerateKickCliquesAtFunctionIndexDataMasterEnumerator(index uint32, master uint16, enumerator VoidHandler)
 	EnumerateKickTilesEnumerator(tiles *GTMioUSCKickMetadata, enumerator VoidHandler)
 	EnumerateKickTilesAtFunctionIndexDataMasterEnumerator(index uint32, master uint16, enumerator VoidHandler)
+	EnumerateKicksForEncoderCallback(encoder uint32, callback VoidHandler)
 	EnumerateTileCliquesEnumerator(cliques *GTMioUSCTileMetadata, enumerator VoidHandler)
 	FirstBinaryAddressForCliqueAtIndex(index uint32) uint64
 	FirstBinaryIndexForCliqueAtIndex(index uint32) uint32
@@ -247,6 +251,10 @@ func NewGTMioUSCTraceData() GTMioUSCTraceData {
 
 func NewGTMioUSCTraceDataWithUSCDataMGPUIndexParent(uSCData unsafe.Pointer, gPUIndex uint64, parent objectivec.IObject) GTMioUSCTraceData {
 	instance := getGTMioUSCTraceDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithUSCData:mGPUIndex:parent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioUSCTraceData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithUSCData:mGPUIndex:parent:"), uSCData, gPUIndex, parent)
 	return GTMioUSCTraceDataFromID(rv)
 }
@@ -260,35 +268,48 @@ func (g GTMioUSCTraceData) CostForScopeScopeIdentifierCost(scope uint16, identif
 	return rv
 }
 func (g GTMioUSCTraceData) EnumerateCliquesForTimeRangeBeginEndEnumerator(begin uint64, end uint64, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateCliquesForTimeRangeBegin:end:enumerator:"), begin, end, _block2)
 }
 func (g GTMioUSCTraceData) EnumerateInstructionTracesForCliqueRequiresTimestampsEnumerator(clique *GTMioUSCCliqueMetadata, timestamps bool, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateInstructionTracesForClique:requiresTimestamps:enumerator:"), clique, timestamps, _block2)
 }
 func (g GTMioUSCTraceData) EnumerateKickAtFunctionIndexEnumerator(index uint32, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickAtFunctionIndex:enumerator:"), index, _block1)
 }
 func (g GTMioUSCTraceData) EnumerateKickCliquesEnumerator(cliques *GTMioUSCKickMetadata, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickCliques:enumerator:"), cliques, _block1)
 }
 func (g GTMioUSCTraceData) EnumerateKickCliquesAtFunctionIndexDataMasterEnumerator(index uint32, master uint16, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickCliquesAtFunctionIndex:dataMaster:enumerator:"), index, master, _block2)
 }
 func (g GTMioUSCTraceData) EnumerateKickTilesEnumerator(tiles *GTMioUSCKickMetadata, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickTiles:enumerator:"), tiles, _block1)
 }
 func (g GTMioUSCTraceData) EnumerateKickTilesAtFunctionIndexDataMasterEnumerator(index uint32, master uint16, enumerator VoidHandler) {
-	_block2, _ := NewVoidBlock(enumerator)
+	_block2, _cleanup2 := NewVoidBlock(enumerator)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKickTilesAtFunctionIndex:dataMaster:enumerator:"), index, master, _block2)
 }
+func (g GTMioUSCTraceData) EnumerateKicksForEncoderCallback(encoder uint32, callback VoidHandler) {
+	_block1, _cleanup1 := NewVoidBlock(callback)
+	defer _cleanup1()
+	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateKicksForEncoder:callback:"), encoder, _block1)
+}
 func (g GTMioUSCTraceData) EnumerateTileCliquesEnumerator(cliques *GTMioUSCTileMetadata, enumerator VoidHandler) {
-	_block1, _ := NewVoidBlock(enumerator)
+	_block1, _cleanup1 := NewVoidBlock(enumerator)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("enumerateTileCliques:enumerator:"), cliques, _block1)
 }
 func (g GTMioUSCTraceData) FirstBinaryAddressForCliqueAtIndex(index uint32) uint64 {
@@ -464,119 +485,98 @@ func (g GTMioUSCTraceData) UscCost() *GTMioCostInfo {
 // EnumerateCliquesForTimeRangeBeginEndEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateCliquesForTimeRangeBeginEndEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateCliquesForTimeRangeBeginEndEnumeratorSync(ctx context.Context, begin uint64, end uint64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateCliquesForTimeRangeBeginEndEnumerator(begin, end, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateInstructionTracesForCliqueRequiresTimestampsEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateInstructionTracesForCliqueRequiresTimestampsEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateInstructionTracesForCliqueRequiresTimestampsEnumeratorSync(ctx context.Context, clique *GTMioUSCCliqueMetadata, timestamps bool) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateInstructionTracesForCliqueRequiresTimestampsEnumerator(clique, timestamps, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateKickAtFunctionIndexEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateKickAtFunctionIndexEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateKickAtFunctionIndexEnumeratorSync(ctx context.Context, index uint32) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKickAtFunctionIndexEnumerator(index, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateKickCliquesEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateKickCliquesEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateKickCliquesEnumeratorSync(ctx context.Context, cliques *GTMioUSCKickMetadata) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKickCliquesEnumerator(cliques, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateKickCliquesAtFunctionIndexDataMasterEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateKickCliquesAtFunctionIndexDataMasterEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateKickCliquesAtFunctionIndexDataMasterEnumeratorSync(ctx context.Context, index uint32, master uint16) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKickCliquesAtFunctionIndexDataMasterEnumerator(index, master, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateKickTilesEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateKickTilesEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateKickTilesEnumeratorSync(ctx context.Context, tiles *GTMioUSCKickMetadata) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKickTilesEnumerator(tiles, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateKickTilesAtFunctionIndexDataMasterEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateKickTilesAtFunctionIndexDataMasterEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateKickTilesAtFunctionIndexDataMasterEnumeratorSync(ctx context.Context, index uint32, master uint16) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateKickTilesAtFunctionIndexDataMasterEnumerator(index, master, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
+}
+
+// EnumerateKicksForEncoderCallbackSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateKicksForEncoderCallback].
+// It blocks until the completion handler fires or the context is cancelled.
+func (g GTMioUSCTraceData) EnumerateKicksForEncoderCallbackSync(ctx context.Context, encoder uint32) error {
+	done := objcresult.New(func(*struct{}) {})
+	g.EnumerateKicksForEncoderCallback(encoder, func() {
+		done.Deliver(&struct{}{})
+	})
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // EnumerateTileCliquesEnumeratorSync is a synchronous wrapper around [GTMioUSCTraceData.EnumerateTileCliquesEnumerator].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTMioUSCTraceData) EnumerateTileCliquesEnumeratorSync(ctx context.Context, cliques *GTMioUSCTileMetadata) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	g.EnumerateTileCliquesEnumerator(cliques, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

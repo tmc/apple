@@ -84,5 +84,9 @@ func NewOSObject() OSObject {
 	return rv
 }
 
-// Deprecated: use NewOSObject instead.
-var NewOS_object = NewOSObject
+// Deprecated: Use [NewOSObject] instead.
+//
+//go:fix inline
+func NewOS_object() OSObject {
+	return NewOSObject()
+}

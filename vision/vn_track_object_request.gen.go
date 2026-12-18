@@ -3,7 +3,6 @@
 package vision
 
 import (
-	"context"
 	"sync"
 
 	"github.com/tmc/apple/objc"
@@ -205,23 +204,4 @@ func (t VNTrackObjectRequest) InitWithDetectedObjectObservationCompletionHandler
 	defer _cleanup1()
 	rv := objc.Send[VNTrackObjectRequest](t.ID, objc.Sel("initWithDetectedObjectObservation:completionHandler:"), observation, _block1)
 	return rv
-}
-
-// InitWithDetectedObjectObservationSync is a synchronous wrapper around [VNTrackObjectRequest.InitWithDetectedObjectObservationCompletionHandler].
-// It blocks until the completion handler fires or the context is cancelled.
-func (t VNTrackObjectRequest) InitWithDetectedObjectObservationSync(ctx context.Context, observation IVNDetectedObjectObservation) (*VNRequest, error) {
-	type result struct {
-		val *VNRequest
-		err error
-	}
-	done := make(chan result, 1)
-	t.InitWithDetectedObjectObservationCompletionHandler(observation, func(val *VNRequest, err error) {
-		done <- result{val, err}
-	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
-	}
 }

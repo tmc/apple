@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -148,10 +149,10 @@ type IAVMIDIPlayer interface {
 	// Topic: Accessing player timing
 
 	// The current playback position, in seconds.
-	CurrentPosition() foundation.NSTimeInterval
-	SetCurrentPosition(value foundation.NSTimeInterval)
+	CurrentPosition() foundation.TimeInterval
+	SetCurrentPosition(value foundation.TimeInterval)
 	// The duration, in seconds, of the currently loaded file.
-	Duration() foundation.NSTimeInterval
+	Duration() foundation.TimeInterval
 }
 
 // Init initializes the instance.
@@ -198,7 +199,6 @@ func NewAVMIDIPlayerWithContentsOfURLSoundBankURLError(inURL foundation.NSURL, b
 	instance := getAVMIDIPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithContentsOfURL:soundBankURL:error:"), inURL, bankURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVMIDIPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -232,7 +232,6 @@ func NewAVMIDIPlayerWithDataSoundBankURLError(data foundation.NSData, bankURL fo
 	instance := getAVMIDIPlayerClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithData:soundBankURL:error:"), data, bankURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVMIDIPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -265,7 +264,6 @@ func (m AVMIDIPlayer) InitWithContentsOfURLSoundBankURLError(inURL foundation.NS
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithContentsOfURL:soundBankURL:error:"), inURL, bankURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVMIDIPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVMIDIPlayerFromID(rv), nil
@@ -289,7 +287,6 @@ func (m AVMIDIPlayer) InitWithDataSoundBankURLError(data foundation.NSData, bank
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](m.ID, objc.Sel("initWithData:soundBankURL:error:"), data, bankURL, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return AVMIDIPlayer{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return AVMIDIPlayerFromID(rv), nil
@@ -353,33 +350,29 @@ func (m AVMIDIPlayer) SetRate(value float32) {
 // The current playback position, in seconds.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/currentPosition
-func (m AVMIDIPlayer) CurrentPosition() foundation.NSTimeInterval {
+func (m AVMIDIPlayer) CurrentPosition() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("currentPosition"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
-func (m AVMIDIPlayer) SetCurrentPosition(value foundation.NSTimeInterval) {
+func (m AVMIDIPlayer) SetCurrentPosition(value foundation.TimeInterval) {
 	objc.Send[struct{}](m.ID, objc.Sel("setCurrentPosition:"), value)
 }
 
 // The duration, in seconds, of the currently loaded file.
 //
 // See: https://developer.apple.com/documentation/AVFAudio/AVMIDIPlayer/duration
-func (m AVMIDIPlayer) Duration() foundation.NSTimeInterval {
+func (m AVMIDIPlayer) Duration() foundation.TimeInterval {
 	rv := objc.Send[foundation.NSTimeInterval](m.ID, objc.Sel("duration"))
-	return foundation.NSTimeInterval(rv)
+	return foundation.TimeInterval(rv)
 }
 
 // PlaySync is a synchronous wrapper around [AVMIDIPlayer.Play].
 // It blocks until the completion handler fires or the context is cancelled.
 func (m AVMIDIPlayer) PlaySync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	m.Play(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

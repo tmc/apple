@@ -84,6 +84,9 @@ type DictionaryHandler = func(*foundation.INSDictionary)
 //   - [GTBulkDataServiceXPCProxy.UploadDataCompletionHandler]
 //   - [GTBulkDataServiceXPCProxy.UploadDataUsingTransferOptionsCompletionHandler]
 //   - [GTCaptureRequestBatch.SetCompletionHandler]
+//   - [GTDebugService.LoadTraceProgressHandlerCompletionHandler]
+//   - [GTDebugServiceXPCProxy.FetchCompletionHandler]
+//   - [GTDebugServiceXPCProxy.LoadTraceProgressHandlerCompletionHandler]
 //   - [GTDisplayServiceXPCProxy.ShowCompletionHandler]
 //   - [GTDisplayServiceXPCProxy.UpdateCompletionHandler]
 //   - [GTFileWriterService.BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler]
@@ -100,6 +103,16 @@ type DictionaryHandler = func(*foundation.INSDictionary)
 //   - [GTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler]
 //   - [GTLaunchServiceXPCProxy.SymbolicatorForServiceCompletionHandler]
 //   - [GTLoopbackServiceXPCProxy.EchoCompletionHandler]
+//   - [GTMLReplayFetchDeviceCapabilities.SetCompletionHandler]
+//   - [GTMLReplayFetchInputs.SetCompletionHandler]
+//   - [GTMLReplayFetchIntermediates.SetCompletionHandler]
+//   - [GTMLReplayFetchModelInfo.SetCompletionHandler]
+//   - [GTMLReplayFetchViewerGraph.SetCompletionHandler]
+//   - [GTMLReplayLoadCapture.SetCompletionHandler]
+//   - [GTMLReplayLoadInference.SetCompletionHandler]
+//   - [GTMLReplayLoadInputs.SetCompletionHandler]
+//   - [GTMLReplayLoadModel.SetCompletionHandler]
+//   - [GTMLReplayXPCMessage.InitWithRequestCompletionHandlerResponseServiceSelectorName]
 //   - [GTMTLCaptureServiceXPCProxy.StartWithDescriptorCompletionHandler]
 //   - [GTReplayRequestBatch.SetCompletionHandler]
 //   - [GTReplayShaderDebugRequest.SetCompletionHandler]
@@ -121,6 +134,9 @@ type ErrorHandler = func(error)
 //   - [GTBulkDataServiceXPCProxy.UploadDataCompletionHandler]
 //   - [GTBulkDataServiceXPCProxy.UploadDataUsingTransferOptionsCompletionHandler]
 //   - [GTCaptureRequestBatch.SetCompletionHandler]
+//   - [GTDebugService.LoadTraceProgressHandlerCompletionHandler]
+//   - [GTDebugServiceXPCProxy.FetchCompletionHandler]
+//   - [GTDebugServiceXPCProxy.LoadTraceProgressHandlerCompletionHandler]
 //   - [GTDisplayServiceXPCProxy.ShowCompletionHandler]
 //   - [GTDisplayServiceXPCProxy.UpdateCompletionHandler]
 //   - [GTFileWriterService.BeginTransferSessionWithFileEntriesBasePathToDeviceOptionsSessionIDCompletionHandler]
@@ -137,6 +153,16 @@ type ErrorHandler = func(error)
 //   - [GTLaunchServiceXPCProxy.ProcessStateForServiceCompletionHandler]
 //   - [GTLaunchServiceXPCProxy.SymbolicatorForServiceCompletionHandler]
 //   - [GTLoopbackServiceXPCProxy.EchoCompletionHandler]
+//   - [GTMLReplayFetchDeviceCapabilities.SetCompletionHandler]
+//   - [GTMLReplayFetchInputs.SetCompletionHandler]
+//   - [GTMLReplayFetchIntermediates.SetCompletionHandler]
+//   - [GTMLReplayFetchModelInfo.SetCompletionHandler]
+//   - [GTMLReplayFetchViewerGraph.SetCompletionHandler]
+//   - [GTMLReplayLoadCapture.SetCompletionHandler]
+//   - [GTMLReplayLoadInference.SetCompletionHandler]
+//   - [GTMLReplayLoadInputs.SetCompletionHandler]
+//   - [GTMLReplayLoadModel.SetCompletionHandler]
+//   - [GTMLReplayXPCMessage.InitWithRequestCompletionHandlerResponseServiceSelectorName]
 //   - [GTMTLCaptureServiceXPCProxy.StartWithDescriptorCompletionHandler]
 //   - [GTReplayRequestBatch.SetCompletionHandler]
 //   - [GTReplayShaderDebugRequest.SetCompletionHandler]
@@ -178,6 +204,33 @@ func NewGTCaptureCompletionStateBlock(handler GTCaptureCompletionStateHandler) (
 		if resultID != 0 {
 			objc.Send[objc.ID](resultID, objc.Sel("retain"))
 			v := GTCaptureCompletionStateFromID(resultID)
+			result = &v
+		}
+		handler(result)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
+// GTDebugFetchResponseHandler is the signature for a completion handler block.
+//
+// Used by:
+//   - [GTDebugService.FetchCompletionHandler]
+type GTDebugFetchResponseHandler = func(*GTDebugFetchResponse)
+
+// NewGTDebugFetchResponseBlock wraps a Go [GTDebugFetchResponseHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [GTDebugService.FetchCompletionHandler]
+func NewGTDebugFetchResponseBlock(handler GTDebugFetchResponseHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, resultID objc.ID) {
+		var result *GTDebugFetchResponse
+		if resultID != 0 {
+			objc.Send[objc.ID](resultID, objc.Sel("retain"))
+			v := GTDebugFetchResponseFromID(resultID)
 			result = &v
 		}
 		handler(result)
@@ -295,6 +348,33 @@ func NewOSXPCObjectObjectBlock(handler OSXPCObjectObjectHandler) (objc.ID, func(
 	return objc.ID(block), func() { block.Release() }
 }
 
+// ObjectHandler handles completion with a primitive value.
+//
+// Used by:
+//   - [GTDebugService.LoadTraceProgressHandlerCompletionHandler]
+type ObjectHandler = func(objectivec.IObject)
+
+// NewObjectBlock wraps a Go [ObjectHandler] as an Objective-C block.
+// The caller must defer the returned cleanup function.
+//
+// Used by:
+//   - [GTDebugService.LoadTraceProgressHandlerCompletionHandler]
+func NewObjectBlock(handler ObjectHandler) (objc.ID, func()) {
+	if handler == nil {
+		return 0, func() {}
+	}
+	block := objc.NewBlock(func(b objc.Block, valID objc.ID) {
+		var val objectivec.IObject
+		if valID != 0 {
+			objc.Send[objc.ID](valID, objc.Sel("retain"))
+			obj := objectivec.ObjectFromID(valID)
+			val = &obj
+		}
+		handler(val)
+	})
+	return objc.ID(block), func() { block.Release() }
+}
+
 // URLErrorHandler is the signature for a completion handler block.
 //
 // Used by:
@@ -368,6 +448,9 @@ func NewURLBlock(handler URLHandler) (objc.ID, func()) {
 //   - [GTLoopbackReplyStream.InitWithCallback]
 //   - [GTLoopbackServiceXPCProxy.EchoRepeatCallbackComplete]
 //   - [GTLoopbackServiceXPCProxy.EchoRepeatCallback]
+//   - [GTMLReplayFetchIntermediates.SetIntermediateHandler]
+//   - [GTMLReplayIntermediateStreamDispatcher.InitWithHandler]
+//   - [GTMLReplayXPCMessage.SendWithReplyStreamIdRawReplyHandler]
 //   - [GTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
 //   - [GTRelayedXPCConnection.SendMessageReplyHandler]
 //   - [GTReplayADSReplyStream.InitWithCallbackBulkDataProxyAndToken]
@@ -391,6 +474,9 @@ type VoidHandler = func()
 //   - [GTLoopbackReplyStream.InitWithCallback]
 //   - [GTLoopbackServiceXPCProxy.EchoRepeatCallbackComplete]
 //   - [GTLoopbackServiceXPCProxy.EchoRepeatCallback]
+//   - [GTMLReplayFetchIntermediates.SetIntermediateHandler]
+//   - [GTMLReplayIntermediateStreamDispatcher.InitWithHandler]
+//   - [GTMLReplayXPCMessage.SendWithReplyStreamIdRawReplyHandler]
 //   - [GTRelayedXPCConnection.ActivateWithMessageHandlerAndErrorHandler]
 //   - [GTRelayedXPCConnection.SendMessageReplyHandler]
 //   - [GTReplayADSReplyStream.InitWithCallbackBulkDataProxyAndToken]

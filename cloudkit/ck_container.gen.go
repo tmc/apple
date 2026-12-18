@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -626,16 +627,24 @@ func (c CKContainer) AccountStatus(ctx context.Context) (CKAccountStatus, error)
 		val CKAccountStatus
 		err error
 	}
-	done := make(chan result, 1)
-	c.AccountStatusWithCompletionHandler(func(val CKAccountStatus, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if rel, ok := any(r.val).(interface{ Release() }); ok {
+			rel.Release()
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return *new(CKAccountStatus), ctx.Err()
+	c.AccountStatusWithCompletionHandler(func(val CKAccountStatus, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return *new(CKAccountStatus), _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchShareParticipantWithEmailAddress is a synchronous wrapper around [CKContainer.FetchShareParticipantWithEmailAddressCompletionHandler].
@@ -645,16 +654,26 @@ func (c CKContainer) FetchShareParticipantWithEmailAddress(ctx context.Context, 
 		val *CKShareParticipant
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchShareParticipantWithEmailAddressCompletionHandler(emailAddress, func(val *CKShareParticipant, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchShareParticipantWithEmailAddressCompletionHandler(emailAddress, func(val *CKShareParticipant, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchShareParticipantWithPhoneNumber is a synchronous wrapper around [CKContainer.FetchShareParticipantWithPhoneNumberCompletionHandler].
@@ -664,16 +683,26 @@ func (c CKContainer) FetchShareParticipantWithPhoneNumber(ctx context.Context, p
 		val *CKShareParticipant
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchShareParticipantWithPhoneNumberCompletionHandler(phoneNumber, func(val *CKShareParticipant, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchShareParticipantWithPhoneNumberCompletionHandler(phoneNumber, func(val *CKShareParticipant, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchShareParticipantWithUserRecordID is a synchronous wrapper around [CKContainer.FetchShareParticipantWithUserRecordIDCompletionHandler].
@@ -683,16 +712,26 @@ func (c CKContainer) FetchShareParticipantWithUserRecordID(ctx context.Context, 
 		val *CKShareParticipant
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchShareParticipantWithUserRecordIDCompletionHandler(userRecordID, func(val *CKShareParticipant, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchShareParticipantWithUserRecordIDCompletionHandler(userRecordID, func(val *CKShareParticipant, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchUserRecordID is a synchronous wrapper around [CKContainer.FetchUserRecordIDWithCompletionHandler].
@@ -702,16 +741,26 @@ func (c CKContainer) FetchUserRecordID(ctx context.Context) (*CKRecordID, error)
 		val *CKRecordID
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchUserRecordIDWithCompletionHandler(func(val *CKRecordID, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchUserRecordIDWithCompletionHandler(func(val *CKRecordID, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // FetchShareMetadataWithURL is a synchronous wrapper around [CKContainer.FetchShareMetadataWithURLCompletionHandler].
@@ -721,16 +770,26 @@ func (c CKContainer) FetchShareMetadataWithURL(ctx context.Context, url foundati
 		val *CKShareMetadata
 		err error
 	}
-	done := make(chan result, 1)
-	c.FetchShareMetadataWithURLCompletionHandler(url, func(val *CKShareMetadata, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.FetchShareMetadataWithURLCompletionHandler(url, func(val *CKShareMetadata, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // AcceptShareMetadata is a synchronous wrapper around [CKContainer.AcceptShareMetadataCompletionHandler].
@@ -740,14 +799,24 @@ func (c CKContainer) AcceptShareMetadata(ctx context.Context, metadata ICKShareM
 		val *CKShare
 		err error
 	}
-	done := make(chan result, 1)
-	c.AcceptShareMetadataCompletionHandler(metadata, func(val *CKShare, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	c.AcceptShareMetadataCompletionHandler(metadata, func(val *CKShare, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

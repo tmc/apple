@@ -339,34 +339,6 @@ func AVCaptureTimecodeCreateMetadataSampleBufferForDuration(timecode AVCaptureTi
 	return result
 }
 
-var _aVMakeRectWithAspectRatioInsideRect func(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) corefoundation.CGRect
-var _aVMakeRectWithAspectRatioInsideRectErr error
-
-// TryAVMakeRectWithAspectRatioInsideRect is like [AVMakeRectWithAspectRatioInsideRect] but returns an error
-// instead of panicking if AVMakeRectWithAspectRatioInsideRect is unavailable at run time.
-func TryAVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) (corefoundation.CGRect, error) {
-	if _aVMakeRectWithAspectRatioInsideRect == nil {
-		return corefoundation.CGRect{}, symbolCallError("AVMakeRectWithAspectRatioInsideRect", "10.7", _aVMakeRectWithAspectRatioInsideRectErr)
-	}
-	return _aVMakeRectWithAspectRatioInsideRect(aspectRatio, boundingRect), nil
-}
-
-// AVMakeRectWithAspectRatioInsideRect returns a scaled rectangle that maintains the specified aspect ratio within a bounding rectangle.
-//
-// It panics if AVMakeRectWithAspectRatioInsideRect is unavailable at run time;
-// use [TryAVMakeRectWithAspectRatioInsideRect] to get an error instead.
-//
-// Introduced in macOS 10.7.
-//
-// See: https://developer.apple.com/documentation/AVFoundation/AVMakeRect(aspectRatio:insideRect:)
-func AVMakeRectWithAspectRatioInsideRect(aspectRatio corefoundation.CGSize, boundingRect corefoundation.CGRect) corefoundation.CGRect {
-	result, callErr := TryAVMakeRectWithAspectRatioInsideRect(aspectRatio, boundingRect)
-	if callErr != nil {
-		panic(callErr)
-	}
-	return result
-}
-
 var _aVSampleBufferAttachContentKey func(sbuf uintptr, contentKey AVContentKey, outError *foundation.NSError) bool
 var _aVSampleBufferAttachContentKeyErr error
 
@@ -437,7 +409,6 @@ func init() {
 	registerFunc(&_aVCaptureTimecodeAdvancedByFrames, &_aVCaptureTimecodeAdvancedByFramesErr, frameworkHandle, "AVCaptureTimecodeAdvancedByFrames", "26.0")
 	registerFunc(&_aVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp, &_aVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStampErr, frameworkHandle, "AVCaptureTimecodeCreateMetadataSampleBufferAssociatedWithPresentationTimeStamp", "26.0")
 	registerFunc(&_aVCaptureTimecodeCreateMetadataSampleBufferForDuration, &_aVCaptureTimecodeCreateMetadataSampleBufferForDurationErr, frameworkHandle, "AVCaptureTimecodeCreateMetadataSampleBufferForDuration", "26.0")
-	registerFunc(&_aVMakeRectWithAspectRatioInsideRect, &_aVMakeRectWithAspectRatioInsideRectErr, frameworkHandle, "AVMakeRectWithAspectRatioInsideRect", "10.7")
 	registerFunc(&_aVSampleBufferAttachContentKey, &_aVSampleBufferAttachContentKeyErr, frameworkHandle, "AVSampleBufferAttachContentKey", "10.10")
 	registerSymbol(&_cMTagCollectionCreateWithVideoOutputPresetSymbol, &_cMTagCollectionCreateWithVideoOutputPresetErr, frameworkHandle, "CMTagCollectionCreateWithVideoOutputPreset", "14.2")
 }

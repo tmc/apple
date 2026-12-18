@@ -94,8 +94,12 @@ func NewAVPlaybackCoordinationMedium() AVPlaybackCoordinationMedium {
 	return rv
 }
 
-// Deprecated: use NewAVPlaybackCoordinationMedium instead.
-var NewPlaybackCoordinationMedium = NewAVPlaybackCoordinationMedium
+// Deprecated: Use [NewAVPlaybackCoordinationMedium] instead.
+//
+//go:fix inline
+func NewPlaybackCoordinationMedium() AVPlaybackCoordinationMedium {
+	return NewAVPlaybackCoordinationMedium()
+}
 
 // All playback coordinators that are connected to the coordination medium.
 //

@@ -266,8 +266,12 @@ func NewNSDate() NSDate {
 	return rv
 }
 
-// Deprecated: use NewNSDate instead.
-var NewDate = NewNSDate
+// Deprecated: Use [NewNSDate] instead.
+//
+//go:fix inline
+func NewDate() NSDate {
+	return NewNSDate()
+}
 
 // Returns a date object initialized from data in the given unarchiver.
 //
@@ -278,8 +282,12 @@ func NewNSDateWithCoder(coder INSCoder) NSDate {
 	return NSDateFromID(rv)
 }
 
-// Deprecated: use NewNSDateWithCoder instead.
-var NewDateWithCoder = NewNSDateWithCoder
+// Deprecated: Use [NewNSDateWithCoder] instead.
+//
+//go:fix inline
+func NewDateWithCoder(coder INSCoder) NSDate {
+	return NewNSDateWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSDate/init(SRAbsoluteTime:)-886t8
 func NewNSDateWithSRAbsoluteTime(time corefoundation.CFTimeInterval) NSDate {
@@ -288,8 +296,12 @@ func NewNSDateWithSRAbsoluteTime(time corefoundation.CFTimeInterval) NSDate {
 	return NSDateFromID(rv)
 }
 
-// Deprecated: use NewNSDateWithSRAbsoluteTime instead.
-var NewDateWithSRAbsoluteTime = NewNSDateWithSRAbsoluteTime
+// Deprecated: Use [NewNSDateWithSRAbsoluteTime] instead.
+//
+//go:fix inline
+func NewDateWithSRAbsoluteTime(time corefoundation.CFTimeInterval) NSDate {
+	return NewNSDateWithSRAbsoluteTime(time)
+}
 
 // Returns a date object initialized with a date and time value specified by a
 // given string in the international string representation format.
@@ -314,8 +326,12 @@ func NewNSDateWithString(description string) NSDate {
 	return NSDateFromID(rv)
 }
 
-// Deprecated: use NewNSDateWithString instead.
-var NewDateWithString = NewNSDateWithString
+// Deprecated: Use [NewNSDateWithString] instead.
+//
+//go:fix inline
+func NewDateWithString(description string) NSDate {
+	return NewNSDateWithString(description)
+}
 
 // Returns a date object initialized relative to 00:00:00 UTC on 1 January
 // 1970 by a given number of seconds.
@@ -340,8 +356,12 @@ func NewNSDateWithTimeIntervalSince1970(secs float64) NSDate {
 	return NSDateFromID(rv)
 }
 
-// Deprecated: use NewNSDateWithTimeIntervalSince1970 instead.
-var NewDateWithTimeIntervalSince1970 = NewNSDateWithTimeIntervalSince1970
+// Deprecated: Use [NewNSDateWithTimeIntervalSince1970] instead.
+//
+//go:fix inline
+func NewDateWithTimeIntervalSince1970(secs float64) NSDate {
+	return NewNSDateWithTimeIntervalSince1970(secs)
+}
 
 // See: https://developer.apple.com/documentation/Foundation/NSDate/init(timeInterval:since:)
 func NewNSDateWithTimeIntervalSinceDate(secsToBeAdded float64, date INSDate) NSDate {
@@ -350,8 +370,12 @@ func NewNSDateWithTimeIntervalSinceDate(secsToBeAdded float64, date INSDate) NSD
 	return NSDateFromID(rv)
 }
 
-// Deprecated: use NewNSDateWithTimeIntervalSinceDate instead.
-var NewDateWithTimeIntervalSinceDate = NewNSDateWithTimeIntervalSinceDate
+// Deprecated: Use [NewNSDateWithTimeIntervalSinceDate] instead.
+//
+//go:fix inline
+func NewDateWithTimeIntervalSinceDate(secsToBeAdded float64, date INSDate) NSDate {
+	return NewNSDateWithTimeIntervalSinceDate(secsToBeAdded, date)
+}
 
 // Returns a date object initialized relative to the current date and time by
 // a given number of seconds.
@@ -372,8 +396,12 @@ func NewNSDateWithTimeIntervalSinceNow(secs float64) NSDate {
 	return NSDateFromID(rv)
 }
 
-// Deprecated: use NewNSDateWithTimeIntervalSinceNow instead.
-var NewDateWithTimeIntervalSinceNow = NewNSDateWithTimeIntervalSinceNow
+// Deprecated: Use [NewNSDateWithTimeIntervalSinceNow] instead.
+//
+//go:fix inline
+func NewDateWithTimeIntervalSinceNow(secs float64) NSDate {
+	return NewNSDateWithTimeIntervalSinceNow(secs)
+}
 
 // Returns a date object initialized relative to 00:00:00 UTC on 1 January
 // 2001 by a given number of seconds.
@@ -400,8 +428,12 @@ func NewNSDateWithTimeIntervalSinceReferenceDate(ti float64) NSDate {
 	return NSDateFromID(rv)
 }
 
-// Deprecated: use NewNSDateWithTimeIntervalSinceReferenceDate instead.
-var NewDateWithTimeIntervalSinceReferenceDate = NewNSDateWithTimeIntervalSinceReferenceDate
+// Deprecated: Use [NewNSDateWithTimeIntervalSinceReferenceDate] instead.
+//
+//go:fix inline
+func NewDateWithTimeIntervalSinceReferenceDate(ti float64) NSDate {
+	return NewNSDateWithTimeIntervalSinceReferenceDate(ti)
+}
 
 // Returns a date object initialized relative to the current date and time by
 // a given number of seconds.
@@ -767,12 +799,14 @@ func (d NSDate) TimeIntervalSince1970() float64 {
 // There are a number of options to acquire a formatted string for a date
 // including: date formatters (see [NSDateFormatter] and [Data Formatting
 // Guide]), and the [NSDate] methods [NSDate.DescriptionWithLocale],
-// [NSDate.DateWithCalendarFormatTimeZone], and
-// [NSDate.DescriptionWithCalendarFormatTimeZoneLocale]
+// [date(withCalendarFormat:timeZone:)], and
+// [description(withCalendarFormat:timeZone:locale:)]
 //
 // See: https://developer.apple.com/documentation/Foundation/NSDate/description
 //
 // [Data Formatting Guide]: https://developer.apple.com/library/archive/documentation/Cocoa/Conceptual/DataFormatting/DataFormatting.html#//apple_ref/doc/uid/10000029i
+// [date(withCalendarFormat:timeZone:)]: https://developer.apple.com/documentation/Foundation/NSDate/date(withCalendarFormat:timeZone:)
+// [description(withCalendarFormat:timeZone:locale:)]: https://developer.apple.com/documentation/Foundation/NSDate/description(withCalendarFormat:timeZone:locale:)
 func (d NSDate) Description() string {
 	rv := objc.Send[objc.ID](d.ID, objc.Sel("description"))
 	return NSStringFromID(rv).String()

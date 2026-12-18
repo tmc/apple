@@ -136,6 +136,9 @@ type MTLDeviceSPI interface {
 	// FunctionHandleWithFunctionResourceIndex protocol.
 	FunctionHandleWithFunctionResourceIndex(function objectivec.IObject, index uint64) objectivec.IObject
 
+	// GenericAddressSpaceDispatchInfo protocol.
+	GenericAddressSpaceDispatchInfo() objectivec.IObject
+
 	// GetBVHBuilderLock protocol.
 	GetBVHBuilderLock() *OSUnfairLockS
 
@@ -637,6 +640,9 @@ type MTLDeviceSPI interface {
 	// NewSharedEventWithOptions protocol.
 	NewSharedEventWithOptions(options int64) objectivec.IObject
 
+	// NewSharedTextureWithHandleWithResourceIndex protocol.
+	NewSharedTextureWithHandleWithResourceIndex(handle objectivec.IObject, index uint64) objectivec.IObject
+
 	// NewStructTypeWithSerializedData protocol.
 	NewStructTypeWithSerializedData(data objectivec.IObject) objectivec.IObject
 
@@ -666,6 +672,12 @@ type MTLDeviceSPI interface {
 
 	// NewVisibleFunctionTableWithDescriptor protocol.
 	NewVisibleFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject
+
+	// OriginalDefaultCompilerProcessesCount protocol.
+	OriginalDefaultCompilerProcessesCount() int32
+
+	// OriginalThreadsPerCompilerProcess protocol.
+	OriginalThreadsPerCompilerProcess() int32
 
 	// PluginData protocol.
 	PluginData() objectivec.IObject
@@ -1123,6 +1135,9 @@ type MTLDeviceSPI interface {
 	// SupportsMXU protocol.
 	SupportsMXU() bool
 
+	// SupportsMXUNarrowTileSizes protocol.
+	SupportsMXUNarrowTileSizes() bool
+
 	// SupportsMachineLearningCommandEncoders protocol.
 	SupportsMachineLearningCommandEncoders() bool
 
@@ -1146,6 +1161,9 @@ type MTLDeviceSPI interface {
 
 	// SupportsMirrorClampToEdgeSamplerMode protocol.
 	SupportsMirrorClampToEdgeSamplerMode() bool
+
+	// SupportsMultiPlaneTensors protocol.
+	SupportsMultiPlaneTensors() bool
 
 	// SupportsMutableTier1ArgumentBuffers protocol.
 	SupportsMutableTier1ArgumentBuffers() bool
@@ -1173,6 +1191,12 @@ type MTLDeviceSPI interface {
 
 	// SupportsOpenCLTextureWriteSwizzles protocol.
 	SupportsOpenCLTextureWriteSwizzles() bool
+
+	// SupportsPVRTC protocol.
+	SupportsPVRTC() bool
+
+	// SupportsPackUnpackSmallInteger protocol.
+	SupportsPackUnpackSmallInteger() bool
 
 	// SupportsPacked32TextureBufferWrites protocol.
 	SupportsPacked32TextureBufferWrites() bool
@@ -1230,6 +1254,9 @@ type MTLDeviceSPI interface {
 
 	// SupportsRGBA10A2Gamma protocol.
 	SupportsRGBA10A2Gamma() bool
+
+	// SupportsRGBTextureBuffers protocol.
+	SupportsRGBTextureBuffers() bool
 
 	// SupportsRTZRounding protocol.
 	SupportsRTZRounding() bool
@@ -1330,6 +1357,9 @@ type MTLDeviceSPI interface {
 	// SupportsSIMDGroupMatrix protocol.
 	SupportsSIMDGroupMatrix() bool
 
+	// SupportsSIMDGroupParallelForwardProgress protocol.
+	SupportsSIMDGroupParallelForwardProgress() bool
+
 	// SupportsSIMDReduction protocol.
 	SupportsSIMDReduction() bool
 
@@ -1423,11 +1453,17 @@ type MTLDeviceSPI interface {
 	// SupportsTextureCubeArray protocol.
 	SupportsTextureCubeArray() bool
 
+	// SupportsTextureMultifetch protocol.
+	SupportsTextureMultifetch() bool
+
 	// SupportsTextureOutOfBoundsReads protocol.
 	SupportsTextureOutOfBoundsReads() bool
 
 	// SupportsTextureSwizzle protocol.
 	SupportsTextureSwizzle() bool
+
+	// SupportsTextureViewMinLOD protocol.
+	SupportsTextureViewMinLOD() bool
 
 	// SupportsTextureWriteRoundingMode protocol.
 	SupportsTextureWriteRoundingMode(mode int64) bool
@@ -1571,13 +1607,20 @@ func (o MTLDeviceSPIObject) CommandQueueLimit() uint64 {
 	return rv
 }
 func (o MTLDeviceSPIObject) CompileVisibleFunctionWithDescriptorCompletionHandler(function objectivec.IObject, descriptor objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("compileVisibleFunction:withDescriptor:completionHandler:"), function, descriptor, _block2)
 }
 func (o MTLDeviceSPIObject) CompileVisibleFunctionWithDescriptorDestinationBinaryArchiveError(function objectivec.IObject, descriptor objectivec.IObject, archive objectivec.IObject) error {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("compileVisibleFunction:withDescriptor:destinationBinaryArchive:error:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "compileVisibleFunction:withDescriptor:destinationBinaryArchive:error:"}
+	}
 	return objc.CallWithError(o.ID, objc.Sel("compileVisibleFunction:withDescriptor:destinationBinaryArchive:error:"), function, descriptor, archive)
 }
 func (o MTLDeviceSPIObject) CompileVisibleFunctionWithDescriptorError(function objectivec.IObject, descriptor objectivec.IObject) error {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("compileVisibleFunction:withDescriptor:error:")) {
+		return &objc.UnrecognizedSelectorError{Selector: "compileVisibleFunction:withDescriptor:error:"}
+	}
 	return objc.CallWithError(o.ID, objc.Sel("compileVisibleFunction:withDescriptor:error:"), function, descriptor)
 }
 func (o MTLDeviceSPIObject) CompilerPropagatesThreadPriority(priority bool) {
@@ -1670,6 +1713,10 @@ func (o MTLDeviceSPIObject) FunctionHandleWithBinaryFunction(function objectivec
 }
 func (o MTLDeviceSPIObject) FunctionHandleWithFunctionResourceIndex(function objectivec.IObject, index uint64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("functionHandleWithFunction:resourceIndex:"), function, index)
+	return objectivec.Object{ID: rv}
+}
+func (o MTLDeviceSPIObject) GenericAddressSpaceDispatchInfo() objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("genericAddressSpaceDispatchInfo"))
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) GetBVHBuilderLock() *OSUnfairLockS {
@@ -1809,6 +1856,9 @@ func (o MTLDeviceSPIObject) LlvmVersion() int32 {
 	return rv
 }
 func (o MTLDeviceSPIObject) LoadDynamicLibrariesForComputeDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("loadDynamicLibrariesForComputeDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "loadDynamicLibrariesForComputeDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("loadDynamicLibrariesForComputeDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -1816,6 +1866,9 @@ func (o MTLDeviceSPIObject) LoadDynamicLibrariesForComputeDescriptorError(descri
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) LoadDynamicLibrariesForComputeDescriptorOptionsError(descriptor objectivec.IObject, options uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("loadDynamicLibrariesForComputeDescriptor:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "loadDynamicLibrariesForComputeDescriptor:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("loadDynamicLibrariesForComputeDescriptor:options:error:"), descriptor, options)
 	if err != nil {
 		return nil, err
@@ -1823,6 +1876,9 @@ func (o MTLDeviceSPIObject) LoadDynamicLibrariesForComputeDescriptorOptionsError
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) LoadDynamicLibrariesForFunctionInsertLibrariesError(function objectivec.IObject, libraries objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("loadDynamicLibrariesForFunction:insertLibraries:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "loadDynamicLibrariesForFunction:insertLibraries:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("loadDynamicLibrariesForFunction:insertLibraries:error:"), function, libraries)
 	if err != nil {
 		return nil, err
@@ -1830,6 +1886,9 @@ func (o MTLDeviceSPIObject) LoadDynamicLibrariesForFunctionInsertLibrariesError(
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) LoadDynamicLibrariesForFunctionInsertLibrariesOptionsError(function objectivec.IObject, libraries objectivec.IObject, options uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("loadDynamicLibrariesForFunction:insertLibraries:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "loadDynamicLibrariesForFunction:insertLibraries:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("loadDynamicLibrariesForFunction:insertLibraries:options:error:"), function, libraries, options)
 	if err != nil {
 		return nil, err
@@ -2129,6 +2188,9 @@ func (o MTLDeviceSPIObject) NewArgumentEncoderWithLayout(layout objectivec.IObje
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) NewBinaryArchiveWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newBinaryArchiveWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newBinaryArchiveWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newBinaryArchiveWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -2136,6 +2198,9 @@ func (o MTLDeviceSPIObject) NewBinaryArchiveWithDescriptorError(descriptor objec
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewBinaryLibraryWithOptionsUrlError(options uint64, url foundation.NSURL) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newBinaryLibraryWithOptions:url:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newBinaryLibraryWithOptions:url:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newBinaryLibraryWithOptions:url:error:"), options, url)
 	if err != nil {
 		return nil, err
@@ -2177,6 +2242,9 @@ func (o MTLDeviceSPIObject) NewComputePipelineDescriptorWithSerializedDataDeseri
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) NewComputePipelineStateWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -2184,6 +2252,9 @@ func (o MTLDeviceSPIObject) NewComputePipelineStateWithDescriptorError(descripto
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewComputePipelineStateWithImageFilterFunctionsSPIImageFilterFunctionInfoError(spi objectivec.IObject, info unsafe.Pointer) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newComputePipelineStateWithImageFilterFunctionsSPI:imageFilterFunctionInfo:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newComputePipelineStateWithImageFilterFunctionsSPI:imageFilterFunctionInfo:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newComputePipelineStateWithImageFilterFunctionsSPI:imageFilterFunctionInfo:error:"), spi, info)
 	if err != nil {
 		return nil, err
@@ -2195,6 +2266,9 @@ func (o MTLDeviceSPIObject) NewDagStringWithGraphs(graphs objectivec.IObject) ob
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) NewDynamicLibraryComputeDescriptorError(library objectivec.IObject, descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibrary:computeDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibrary:computeDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibrary:computeDescriptor:error:"), library, descriptor)
 	if err != nil {
 		return nil, err
@@ -2202,6 +2276,9 @@ func (o MTLDeviceSPIObject) NewDynamicLibraryComputeDescriptorError(library obje
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewDynamicLibraryError(library objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibrary:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibrary:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibrary:error:"), library)
 	if err != nil {
 		return nil, err
@@ -2209,6 +2286,9 @@ func (o MTLDeviceSPIObject) NewDynamicLibraryError(library objectivec.IObject) (
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewDynamicLibraryFromURLError(url foundation.NSURL) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibraryFromURL:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibraryFromURL:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibraryFromURL:error:"), url)
 	if err != nil {
 		return nil, err
@@ -2216,6 +2296,9 @@ func (o MTLDeviceSPIObject) NewDynamicLibraryFromURLError(url foundation.NSURL) 
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewDynamicLibraryWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibraryWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibraryWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibraryWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -2223,6 +2306,9 @@ func (o MTLDeviceSPIObject) NewDynamicLibraryWithDescriptorError(descriptor obje
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewDynamicLibraryWithURLError(url foundation.NSURL) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibraryWithURL:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibraryWithURL:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibraryWithURL:error:"), url)
 	if err != nil {
 		return nil, err
@@ -2230,6 +2316,9 @@ func (o MTLDeviceSPIObject) NewDynamicLibraryWithURLError(url foundation.NSURL) 
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewDynamicLibraryWithURLOptionsError(url foundation.NSURL, options uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newDynamicLibraryWithURL:options:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newDynamicLibraryWithURL:options:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newDynamicLibraryWithURL:options:error:"), url, options)
 	if err != nil {
 		return nil, err
@@ -2301,6 +2390,9 @@ func (o MTLDeviceSPIObject) NewLateEvalEvent() objectivec.IObject {
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) NewLibraryWithCIFiltersImageFilterFunctionInfoError(cIFilters objectivec.IObject, info unsafe.Pointer) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithCIFilters:imageFilterFunctionInfo:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithCIFilters:imageFilterFunctionInfo:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithCIFilters:imageFilterFunctionInfo:error:"), cIFilters, info)
 	if err != nil {
 		return nil, err
@@ -2308,6 +2400,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithCIFiltersImageFilterFunctionInfoError(
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithCIFiltersForComputePipelineImageFilterFunctionInfoError(pipeline objectivec.IObject, info unsafe.Pointer) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithCIFiltersForComputePipeline:imageFilterFunctionInfo:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithCIFiltersForComputePipeline:imageFilterFunctionInfo:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithCIFiltersForComputePipeline:imageFilterFunctionInfo:error:"), pipeline, info)
 	if err != nil {
 		return nil, err
@@ -2315,6 +2410,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithCIFiltersForComputePipelineImageFilter
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithDAGFunctionsError(dag objectivec.IObject, functions objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithDAG:functions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithDAG:functions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithDAG:functions:error:"), dag, functions)
 	if err != nil {
 		return nil, err
@@ -2322,6 +2420,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithDAGFunctionsError(dag objectivec.IObje
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -2329,6 +2430,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithDescriptorError(descriptor objectivec.
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithDescriptorSPIError(spi objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithDescriptorSPI:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithDescriptorSPI:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithDescriptorSPI:error:"), spi)
 	if err != nil {
 		return nil, err
@@ -2336,6 +2440,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithDescriptorSPIError(spi objectivec.IObj
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithGraphsFunctionsError(graphs objectivec.IObject, functions objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithGraphs:functions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithGraphs:functions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithGraphs:functions:error:"), graphs, functions)
 	if err != nil {
 		return nil, err
@@ -2343,6 +2450,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithGraphsFunctionsError(graphs objectivec
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithGraphsSPIFunctionsError(spi objectivec.IObject, functions objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithGraphsSPI:functions:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithGraphsSPI:functions:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithGraphsSPI:functions:error:"), spi, functions)
 	if err != nil {
 		return nil, err
@@ -2350,6 +2460,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithGraphsSPIFunctionsError(spi objectivec
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithImageFilterFunctionsSPIImageFilterFunctionInfoError(spi objectivec.IObject, info unsafe.Pointer) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithImageFilterFunctionsSPI:imageFilterFunctionInfo:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithImageFilterFunctionsSPI:imageFilterFunctionInfo:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithImageFilterFunctionsSPI:imageFilterFunctionInfo:error:"), spi, info)
 	if err != nil {
 		return nil, err
@@ -2357,6 +2470,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithImageFilterFunctionsSPIImageFilterFunc
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithMPSGraphPackageURLNameError(url foundation.NSURL, name objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithMPSGraphPackageURL:name:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithMPSGraphPackageURL:name:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithMPSGraphPackageURL:name:error:"), url, name)
 	if err != nil {
 		return nil, err
@@ -2364,6 +2480,9 @@ func (o MTLDeviceSPIObject) NewLibraryWithMPSGraphPackageURLNameError(url founda
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewLibraryWithStitchedDescriptorSPIError(spi objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newLibraryWithStitchedDescriptorSPI:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newLibraryWithStitchedDescriptorSPI:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newLibraryWithStitchedDescriptorSPI:error:"), spi)
 	if err != nil {
 		return nil, err
@@ -2375,6 +2494,9 @@ func (o MTLDeviceSPIObject) NewMotionEstimationPipelineWithDescriptor(descriptor
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) NewPerformanceStateAssertionError(assertion int64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newPerformanceStateAssertion:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newPerformanceStateAssertion:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newPerformanceStateAssertion:error:"), assertion)
 	if err != nil {
 		return nil, err
@@ -2382,6 +2504,9 @@ func (o MTLDeviceSPIObject) NewPerformanceStateAssertionError(assertion int64) (
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewPipelineLibraryWithFilePathError(path objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newPipelineLibraryWithFilePath:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newPipelineLibraryWithFilePath:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newPipelineLibraryWithFilePath:error:"), path)
 	if err != nil {
 		return nil, err
@@ -2401,6 +2526,9 @@ func (o MTLDeviceSPIObject) NewRenderPipelineDescriptorWithSerializedDataDeseria
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) NewRenderPipelineStateWithMeshDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithMeshDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -2408,6 +2536,9 @@ func (o MTLDeviceSPIObject) NewRenderPipelineStateWithMeshDescriptorError(descri
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewRenderPipelineStateWithMeshDescriptorOptionsReflectionError(descriptor objectivec.IObject, options uint64, reflection *objc.ID) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithMeshDescriptor:options:reflection:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithMeshDescriptor:options:reflection:error:"), descriptor, options, unsafe.Pointer(reflection))
 	if err != nil {
 		return nil, err
@@ -2415,6 +2546,9 @@ func (o MTLDeviceSPIObject) NewRenderPipelineStateWithMeshDescriptorOptionsRefle
 	return objectivec.Object{ID: rv}, nil
 }
 func (o MTLDeviceSPIObject) NewRenderPipelineStateWithTileDescriptorError(descriptor objectivec.IObject) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "newRenderPipelineStateWithTileDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("newRenderPipelineStateWithTileDescriptor:error:"), descriptor)
 	if err != nil {
 		return nil, err
@@ -2431,6 +2565,10 @@ func (o MTLDeviceSPIObject) NewSharedEventWithMachPort(port uint32) objectivec.I
 }
 func (o MTLDeviceSPIObject) NewSharedEventWithOptions(options int64) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newSharedEventWithOptions:"), options)
+	return objectivec.Object{ID: rv}
+}
+func (o MTLDeviceSPIObject) NewSharedTextureWithHandleWithResourceIndex(handle objectivec.IObject, index uint64) objectivec.IObject {
+	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newSharedTextureWithHandle:withResourceIndex:"), handle, index)
 	return objectivec.Object{ID: rv}
 }
 func (o MTLDeviceSPIObject) NewStructTypeWithSerializedData(data objectivec.IObject) objectivec.IObject {
@@ -2484,6 +2622,14 @@ func (o MTLDeviceSPIObject) NewTiledTextureWithBytesNoCopyLengthDescriptorOffset
 func (o MTLDeviceSPIObject) NewVisibleFunctionTableWithDescriptor(descriptor objectivec.IObject) objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("newVisibleFunctionTableWithDescriptor:"), descriptor)
 	return objectivec.Object{ID: rv}
+}
+func (o MTLDeviceSPIObject) OriginalDefaultCompilerProcessesCount() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("originalDefaultCompilerProcessesCount"))
+	return rv
+}
+func (o MTLDeviceSPIObject) OriginalThreadsPerCompilerProcess() int32 {
+	rv := objc.SendIfResponds[int32](o.ID, objc.Sel("originalThreadsPerCompilerProcess"))
+	return rv
 }
 func (o MTLDeviceSPIObject) PluginData() objectivec.IObject {
 	rv := objc.SendIfResponds[objc.ID](o.ID, objc.Sel("pluginData"))
@@ -3080,6 +3226,10 @@ func (o MTLDeviceSPIObject) SupportsMXU() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsMXU"))
 	return rv
 }
+func (o MTLDeviceSPIObject) SupportsMXUNarrowTileSizes() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsMXUNarrowTileSizes"))
+	return rv
+}
 func (o MTLDeviceSPIObject) SupportsMachineLearningCommandEncoders() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsMachineLearningCommandEncoders"))
 	return rv
@@ -3110,6 +3260,10 @@ func (o MTLDeviceSPIObject) SupportsMipLevelsSmallerThanBlockSize() bool {
 }
 func (o MTLDeviceSPIObject) SupportsMirrorClampToEdgeSamplerMode() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsMirrorClampToEdgeSamplerMode"))
+	return rv
+}
+func (o MTLDeviceSPIObject) SupportsMultiPlaneTensors() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsMultiPlaneTensors"))
 	return rv
 }
 func (o MTLDeviceSPIObject) SupportsMutableTier1ArgumentBuffers() bool {
@@ -3146,6 +3300,14 @@ func (o MTLDeviceSPIObject) SupportsNorm16BCubicFiltering() bool {
 }
 func (o MTLDeviceSPIObject) SupportsOpenCLTextureWriteSwizzles() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsOpenCLTextureWriteSwizzles"))
+	return rv
+}
+func (o MTLDeviceSPIObject) SupportsPVRTC() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsPVRTC"))
+	return rv
+}
+func (o MTLDeviceSPIObject) SupportsPackUnpackSmallInteger() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsPackUnpackSmallInteger"))
 	return rv
 }
 func (o MTLDeviceSPIObject) SupportsPacked32TextureBufferWrites() bool {
@@ -3222,6 +3384,10 @@ func (o MTLDeviceSPIObject) SupportsQueryTextureLOD() bool {
 }
 func (o MTLDeviceSPIObject) SupportsRGBA10A2Gamma() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsRGBA10A2Gamma"))
+	return rv
+}
+func (o MTLDeviceSPIObject) SupportsRGBTextureBuffers() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsRGBTextureBuffers"))
 	return rv
 }
 func (o MTLDeviceSPIObject) SupportsRTZRounding() bool {
@@ -3356,6 +3522,10 @@ func (o MTLDeviceSPIObject) SupportsSIMDGroupMatrix() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsSIMDGroupMatrix"))
 	return rv
 }
+func (o MTLDeviceSPIObject) SupportsSIMDGroupParallelForwardProgress() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsSIMDGroupParallelForwardProgress"))
+	return rv
+}
 func (o MTLDeviceSPIObject) SupportsSIMDReduction() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsSIMDReduction"))
 	return rv
@@ -3480,12 +3650,20 @@ func (o MTLDeviceSPIObject) SupportsTextureCubeArray() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsTextureCubeArray"))
 	return rv
 }
+func (o MTLDeviceSPIObject) SupportsTextureMultifetch() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsTextureMultifetch"))
+	return rv
+}
 func (o MTLDeviceSPIObject) SupportsTextureOutOfBoundsReads() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsTextureOutOfBoundsReads"))
 	return rv
 }
 func (o MTLDeviceSPIObject) SupportsTextureSwizzle() bool {
 	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsTextureSwizzle"))
+	return rv
+}
+func (o MTLDeviceSPIObject) SupportsTextureViewMinLOD() bool {
+	rv := objc.SendIfResponds[bool](o.ID, objc.Sel("supportsTextureViewMinLOD"))
 	return rv
 }
 func (o MTLDeviceSPIObject) SupportsTextureWriteRoundingMode(mode int64) bool {
@@ -3567,6 +3745,9 @@ func (o MTLDeviceSPIObject) UnmapShaderSampleBuffer() {
 	objc.SendIfResponds[struct{}](o.ID, objc.Sel("unmapShaderSampleBuffer"))
 }
 func (o MTLDeviceSPIObject) ValidateDynamicLibraryStateError(library objectivec.IObject, state bool) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("validateDynamicLibrary:state:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "validateDynamicLibrary:state:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("validateDynamicLibrary:state:error:"), library, state)
 	if err != nil {
 		return false, err
@@ -3574,6 +3755,9 @@ func (o MTLDeviceSPIObject) ValidateDynamicLibraryStateError(library objectivec.
 	return rv, nil
 }
 func (o MTLDeviceSPIObject) ValidateDynamicLibraryDescriptorError(descriptor objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("validateDynamicLibraryDescriptor:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "validateDynamicLibraryDescriptor:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("validateDynamicLibraryDescriptor:error:"), descriptor)
 	if err != nil {
 		return false, err
@@ -3581,6 +3765,9 @@ func (o MTLDeviceSPIObject) ValidateDynamicLibraryDescriptorError(descriptor obj
 	return rv, nil
 }
 func (o MTLDeviceSPIObject) ValidateDynamicLibraryURLError(url foundation.NSURL) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("validateDynamicLibraryURL:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "validateDynamicLibraryURL:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("validateDynamicLibraryURL:error:"), url)
 	if err != nil {
 		return false, err

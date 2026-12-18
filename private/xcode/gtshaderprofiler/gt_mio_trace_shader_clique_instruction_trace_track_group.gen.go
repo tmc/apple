@@ -118,12 +118,20 @@ func NewGTMioTraceShaderCliqueInstructionTraceTrackGroup() GTMioTraceShaderCliqu
 
 func NewGTMioTraceShaderCliqueInstructionTraceTrackGroupWithIdScopeScopeIdentifierLevelLevelIdentifier(id int32, scope uint16, identifier uint64, level uint16, identifier2 uint32) GTMioTraceShaderCliqueInstructionTraceTrackGroup {
 	instance := getGTMioTraceShaderCliqueInstructionTraceTrackGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithId:scope:scopeIdentifier:level:levelIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceShaderCliqueInstructionTraceTrackGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithId:scope:scopeIdentifier:level:levelIdentifier:"), id, scope, identifier, level, identifier2)
 	return GTMioTraceShaderCliqueInstructionTraceTrackGroupFromID(rv)
 }
 
 func NewGTMioTraceShaderCliqueInstructionTraceTrackGroupWithTracesRecordsPipelineStateIdProgramTypeEarliestTimestampLatestTimestampMaxCliqueId(traces unsafe.Pointer, records unsafe.Pointer, id uint64, type_ uint16, timestamp uint64, timestamp2 uint64, id2 uint32) GTMioTraceShaderCliqueInstructionTraceTrackGroup {
 	instance := getGTMioTraceShaderCliqueInstructionTraceTrackGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTraces:records:pipelineStateId:programType:earliestTimestamp:latestTimestamp:maxCliqueId:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMioTraceShaderCliqueInstructionTraceTrackGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTraces:records:pipelineStateId:programType:earliestTimestamp:latestTimestamp:maxCliqueId:"), traces, records, id, type_, timestamp, timestamp2, id2)
 	return GTMioTraceShaderCliqueInstructionTraceTrackGroupFromID(rv)
 }

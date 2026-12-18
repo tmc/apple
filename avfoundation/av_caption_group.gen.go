@@ -120,8 +120,12 @@ func NewAVCaptionGroup() AVCaptionGroup {
 	return rv
 }
 
-// Deprecated: use NewAVCaptionGroup instead.
-var NewCaptionGroup = NewAVCaptionGroup
+// Deprecated: Use [NewAVCaptionGroup] instead.
+//
+//go:fix inline
+func NewCaptionGroup() AVCaptionGroup {
+	return NewAVCaptionGroup()
+}
 
 // Creates a caption group with captions and a time range.
 //
@@ -136,8 +140,12 @@ func NewAVCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange core
 	return AVCaptionGroupFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionGroupWithCaptionsTimeRange instead.
-var NewCaptionGroupWithCaptionsTimeRange = NewAVCaptionGroupWithCaptionsTimeRange
+// Deprecated: Use [NewAVCaptionGroupWithCaptionsTimeRange] instead.
+//
+//go:fix inline
+func NewCaptionGroupWithCaptionsTimeRange(captions []AVCaption, timeRange coremedia.CMTimeRange) AVCaptionGroup {
+	return NewAVCaptionGroupWithCaptionsTimeRange(captions, timeRange)
+}
 
 // Creates a caption group with a time range.
 //
@@ -150,8 +158,12 @@ func NewAVCaptionGroupWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGr
 	return AVCaptionGroupFromID(rv)
 }
 
-// Deprecated: use NewAVCaptionGroupWithTimeRange instead.
-var NewCaptionGroupWithTimeRange = NewAVCaptionGroupWithTimeRange
+// Deprecated: Use [NewAVCaptionGroupWithTimeRange] instead.
+//
+//go:fix inline
+func NewCaptionGroupWithTimeRange(timeRange coremedia.CMTimeRange) AVCaptionGroup {
+	return NewAVCaptionGroupWithTimeRange(timeRange)
+}
 
 // Creates a caption group with a time range.
 //

@@ -2518,16 +2518,16 @@ func IOHIDDeviceGetProperty(device IOHIDDeviceRef, key corefoundation.CFStringRe
 	return result
 }
 
-var _iOHIDDeviceGetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int) kernel.IOReturn
+var _iOHIDDeviceGetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, pReportLength *int) kernel.IOReturn
 var _iOHIDDeviceGetReportErr error
 
 // TryIOHIDDeviceGetReport is like [IOHIDDeviceGetReport] but returns an error
 // instead of panicking if IOHIDDeviceGetReport is unavailable at run time.
-func TryIOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int) (kernel.IOReturn, error) {
+func TryIOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int) (kernel.IOReturn, error) {
 	if _iOHIDDeviceGetReport == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceGetReport", "10.5", _iOHIDDeviceGetReportErr)
 	}
-	return _iOHIDDeviceGetReport(device, reportType, reportID, report, pReportLength), nil
+	return _iOHIDDeviceGetReport(device, reportType, reportID, unsafe.SliceData(report), pReportLength), nil
 }
 
 // IOHIDDeviceGetReport obtains a report from the device.
@@ -2538,7 +2538,7 @@ func TryIOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, 
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588659-iohiddevicegetreport
-func IOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int) kernel.IOReturn {
+func IOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceGetReport(device, reportType, reportID, report, pReportLength)
 	if callErr != nil {
 		panic(callErr)
@@ -2546,16 +2546,16 @@ func IOHIDDeviceGetReport(device IOHIDDeviceRef, reportType IOHIDReportType, rep
 	return result
 }
 
-var _iOHIDDeviceGetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
+var _iOHIDDeviceGetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
 var _iOHIDDeviceGetReportWithCallbackErr error
 
 // TryIOHIDDeviceGetReportWithCallback is like [IOHIDDeviceGetReportWithCallback] but returns an error
 // instead of panicking if IOHIDDeviceGetReportWithCallback is unavailable at run time.
-func TryIOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
+func TryIOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
 	if _iOHIDDeviceGetReportWithCallback == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceGetReportWithCallback", "10.5", _iOHIDDeviceGetReportWithCallbackErr)
 	}
-	return _iOHIDDeviceGetReportWithCallback(device, reportType, reportID, report, pReportLength, timeout, callback, context), nil
+	return _iOHIDDeviceGetReportWithCallback(device, reportType, reportID, unsafe.SliceData(report), pReportLength, timeout, callback, context), nil
 }
 
 // IOHIDDeviceGetReportWithCallback obtains a report from the device.
@@ -2566,7 +2566,7 @@ func TryIOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHID
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588662-iohiddevicegetreportwithcallback
-func IOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
+func IOHIDDeviceGetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, pReportLength *int, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceGetReportWithCallback(device, reportType, reportID, report, pReportLength, timeout, callback, context)
 	if callErr != nil {
 		panic(callErr)
@@ -2743,16 +2743,16 @@ func IOHIDDeviceOpen(device IOHIDDeviceRef, options uint32) kernel.IOReturn {
 	return result
 }
 
-var _iOHIDDeviceRegisterInputReportCallback func(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
+var _iOHIDDeviceRegisterInputReportCallback func(device IOHIDDeviceRef, report *byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
 var _iOHIDDeviceRegisterInputReportCallbackErr error
 
 // TryIOHIDDeviceRegisterInputReportCallback is like [IOHIDDeviceRegisterInputReportCallback] but returns an error
 // instead of panicking if IOHIDDeviceRegisterInputReportCallback is unavailable at run time.
-func TryIOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
+func TryIOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
 	if _iOHIDDeviceRegisterInputReportCallback == nil {
 		return symbolCallError("IOHIDDeviceRegisterInputReportCallback", "10.5", _iOHIDDeviceRegisterInputReportCallbackErr)
 	}
-	_iOHIDDeviceRegisterInputReportCallback(device, report, reportLength, callback, context)
+	_iOHIDDeviceRegisterInputReportCallback(device, unsafe.SliceData(report), reportLength, callback, context)
 	return nil
 }
 
@@ -2764,22 +2764,22 @@ func TryIOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report *ui
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588666-iohiddeviceregisterinputreportca
-func IOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
+func IOHIDDeviceRegisterInputReportCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
 	if callErr := TryIOHIDDeviceRegisterInputReportCallback(device, report, reportLength, callback, context); callErr != nil {
 		panic(callErr)
 	}
 }
 
-var _iOHIDDeviceRegisterInputReportWithTimeStampCallback func(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
+var _iOHIDDeviceRegisterInputReportWithTimeStampCallback func(device IOHIDDeviceRef, report *byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer)
 var _iOHIDDeviceRegisterInputReportWithTimeStampCallbackErr error
 
 // TryIOHIDDeviceRegisterInputReportWithTimeStampCallback is like [IOHIDDeviceRegisterInputReportWithTimeStampCallback] but returns an error
 // instead of panicking if IOHIDDeviceRegisterInputReportWithTimeStampCallback is unavailable at run time.
-func TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
+func TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) error {
 	if _iOHIDDeviceRegisterInputReportWithTimeStampCallback == nil {
 		return symbolCallError("IOHIDDeviceRegisterInputReportWithTimeStampCallback", "10.10", _iOHIDDeviceRegisterInputReportWithTimeStampCallbackErr)
 	}
-	_iOHIDDeviceRegisterInputReportWithTimeStampCallback(device, report, reportLength, callback, context)
+	_iOHIDDeviceRegisterInputReportWithTimeStampCallback(device, unsafe.SliceData(report), reportLength, callback, context)
 	return nil
 }
 
@@ -2791,7 +2791,7 @@ func TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRe
 // Introduced in macOS 10.10.
 //
 // See: https://developer.apple.com/documentation/iokit/1588649-iohiddeviceregisterinputreportwi
-func IOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report *uint8, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
+func IOHIDDeviceRegisterInputReportWithTimeStampCallback(device IOHIDDeviceRef, report []byte, reportLength corefoundation.CFIndex, callback unsafe.Pointer, context unsafe.Pointer) {
 	if callErr := TryIOHIDDeviceRegisterInputReportWithTimeStampCallback(device, report, reportLength, callback, context); callErr != nil {
 		panic(callErr)
 	}
@@ -3014,16 +3014,16 @@ func IOHIDDeviceSetProperty(device IOHIDDeviceRef, key corefoundation.CFStringRe
 	return result
 }
 
-var _iOHIDDeviceSetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex) kernel.IOReturn
+var _iOHIDDeviceSetReport func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, reportLength corefoundation.CFIndex) kernel.IOReturn
 var _iOHIDDeviceSetReportErr error
 
 // TryIOHIDDeviceSetReport is like [IOHIDDeviceSetReport] but returns an error
 // instead of panicking if IOHIDDeviceSetReport is unavailable at run time.
-func TryIOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex) (kernel.IOReturn, error) {
+func TryIOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex) (kernel.IOReturn, error) {
 	if _iOHIDDeviceSetReport == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceSetReport", "10.5", _iOHIDDeviceSetReportErr)
 	}
-	return _iOHIDDeviceSetReport(device, reportType, reportID, report, reportLength), nil
+	return _iOHIDDeviceSetReport(device, reportType, reportID, unsafe.SliceData(report), reportLength), nil
 }
 
 // IOHIDDeviceSetReport sends a report to the device.
@@ -3034,7 +3034,7 @@ func TryIOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, 
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588656-iohiddevicesetreport
-func IOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex) kernel.IOReturn {
+func IOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceSetReport(device, reportType, reportID, report, reportLength)
 	if callErr != nil {
 		panic(callErr)
@@ -3042,16 +3042,16 @@ func IOHIDDeviceSetReport(device IOHIDDeviceRef, reportType IOHIDReportType, rep
 	return result
 }
 
-var _iOHIDDeviceSetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
+var _iOHIDDeviceSetReportWithCallback func(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *byte, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn
 var _iOHIDDeviceSetReportWithCallbackErr error
 
 // TryIOHIDDeviceSetReportWithCallback is like [IOHIDDeviceSetReportWithCallback] but returns an error
 // instead of panicking if IOHIDDeviceSetReportWithCallback is unavailable at run time.
-func TryIOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
+func TryIOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) (kernel.IOReturn, error) {
 	if _iOHIDDeviceSetReportWithCallback == nil {
 		return *new(kernel.IOReturn), symbolCallError("IOHIDDeviceSetReportWithCallback", "10.5", _iOHIDDeviceSetReportWithCallbackErr)
 	}
-	return _iOHIDDeviceSetReportWithCallback(device, reportType, reportID, report, reportLength, timeout, callback, context), nil
+	return _iOHIDDeviceSetReportWithCallback(device, reportType, reportID, unsafe.SliceData(report), reportLength, timeout, callback, context), nil
 }
 
 // IOHIDDeviceSetReportWithCallback sends a report to the device.
@@ -3062,7 +3062,7 @@ func TryIOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHID
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1588661-iohiddevicesetreportwithcallback
-func IOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report *uint8, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
+func IOHIDDeviceSetReportWithCallback(device IOHIDDeviceRef, reportType IOHIDReportType, reportID corefoundation.CFIndex, report []byte, reportLength corefoundation.CFIndex, timeout corefoundation.CFTimeInterval, callback unsafe.Pointer, context unsafe.Pointer) kernel.IOReturn {
 	result, callErr := TryIOHIDDeviceSetReportWithCallback(device, reportType, reportID, report, reportLength, timeout, callback, context)
 	if callErr != nil {
 		panic(callErr)
@@ -6896,7 +6896,7 @@ func TryIOHIDUserDeviceRegisterGetReportBlock(device IOHIDUserDeviceRef, block I
 		return block(blockArg0, blockArg1, blockArg2, (*corefoundation.CFIndex)(blockArg3))
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_iOHIDUserDeviceRegisterGetReportBlock(device, _block0)
 	return nil
 }
@@ -6928,7 +6928,7 @@ func TryIOHIDUserDeviceRegisterSetReportBlock(device IOHIDUserDeviceRef, block I
 		return block(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	_iOHIDUserDeviceRegisterSetReportBlock(device, _block0)
 	return nil
 }
@@ -7029,16 +7029,16 @@ func IOHIDUserDeviceSetProperty(device IOHIDUserDeviceRef, key corefoundation.CF
 	return result
 }
 
-var _iOHIDValueCreateWithBytes func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef
+var _iOHIDValueCreateWithBytes func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *byte, length corefoundation.CFIndex) IOHIDValueRef
 var _iOHIDValueCreateWithBytesErr error
 
 // TryIOHIDValueCreateWithBytes is like [IOHIDValueCreateWithBytes] but returns an error
 // instead of panicking if IOHIDValueCreateWithBytes is unavailable at run time.
-func TryIOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) (IOHIDValueRef, error) {
+func TryIOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) (IOHIDValueRef, error) {
 	if _iOHIDValueCreateWithBytes == nil {
 		return *new(IOHIDValueRef), symbolCallError("IOHIDValueCreateWithBytes", "10.5", _iOHIDValueCreateWithBytesErr)
 	}
-	return _iOHIDValueCreateWithBytes(allocator, element, timeStamp, bytes, length), nil
+	return _iOHIDValueCreateWithBytes(allocator, element, timeStamp, unsafe.SliceData(bytes), length), nil
 }
 
 // IOHIDValueCreateWithBytes creates a new element value using byte data.
@@ -7049,7 +7049,7 @@ func TryIOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, eleme
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1433290-iohidvaluecreatewithbytes
-func IOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef {
+func IOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) IOHIDValueRef {
 	result, callErr := TryIOHIDValueCreateWithBytes(allocator, element, timeStamp, bytes, length)
 	if callErr != nil {
 		panic(callErr)
@@ -7057,16 +7057,16 @@ func IOHIDValueCreateWithBytes(allocator corefoundation.CFAllocatorRef, element 
 	return result
 }
 
-var _iOHIDValueCreateWithBytesNoCopy func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef
+var _iOHIDValueCreateWithBytesNoCopy func(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *byte, length corefoundation.CFIndex) IOHIDValueRef
 var _iOHIDValueCreateWithBytesNoCopyErr error
 
 // TryIOHIDValueCreateWithBytesNoCopy is like [IOHIDValueCreateWithBytesNoCopy] but returns an error
 // instead of panicking if IOHIDValueCreateWithBytesNoCopy is unavailable at run time.
-func TryIOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) (IOHIDValueRef, error) {
+func TryIOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) (IOHIDValueRef, error) {
 	if _iOHIDValueCreateWithBytesNoCopy == nil {
 		return *new(IOHIDValueRef), symbolCallError("IOHIDValueCreateWithBytesNoCopy", "10.5", _iOHIDValueCreateWithBytesNoCopyErr)
 	}
-	return _iOHIDValueCreateWithBytesNoCopy(allocator, element, timeStamp, bytes, length), nil
+	return _iOHIDValueCreateWithBytesNoCopy(allocator, element, timeStamp, unsafe.SliceData(bytes), length), nil
 }
 
 // IOHIDValueCreateWithBytesNoCopy creates a new element value using byte data without performing a copy.
@@ -7077,7 +7077,7 @@ func TryIOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef,
 // Introduced in macOS 10.5.
 //
 // See: https://developer.apple.com/documentation/iokit/1433287-iohidvaluecreatewithbytesnocopy
-func IOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes *uint8, length corefoundation.CFIndex) IOHIDValueRef {
+func IOHIDValueCreateWithBytesNoCopy(allocator corefoundation.CFAllocatorRef, element IOHIDElementRef, timeStamp uint64, bytes []byte, length corefoundation.CFIndex) IOHIDValueRef {
 	result, callErr := TryIOHIDValueCreateWithBytesNoCopy(allocator, element, timeStamp, bytes, length)
 	if callErr != nil {
 		panic(callErr)
@@ -9308,7 +9308,7 @@ func TryIORegisterApp(refcon uintptr, theDriver uint32, thePortRef *IONotificati
 		callback(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _iORegisterApp(refcon, theDriver, thePortRef, _block0, notifier), nil
 }
 
@@ -9343,7 +9343,7 @@ func TryIORegisterForSystemPower(refcon uintptr, thePortRef *IONotificationPortR
 		callback(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _iORegisterForSystemPower(refcon, thePortRef, _block0, notifier), nil
 }
 
@@ -10083,7 +10083,7 @@ func TryIOServiceAddInterestNotification(notifyPort IONotificationPortRef, servi
 		callback(blockArg0, blockArg1, blockArg2, blockArg3)
 	})
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _iOServiceAddInterestNotification(notifyPort, service, interestType, _block0, refCon, notification), nil
 }
 
@@ -10114,7 +10114,7 @@ func TryIOServiceAddMatchingNotification(notifyPort IONotificationPortRef, notif
 	}
 	_block0Value := objc.NewBlock(func(_ objc.Block, blockArg0 unsafe.Pointer, blockArg1 uint32) { callback(blockArg0, blockArg1) })
 	defer _block0Value.Release()
-	_block0 := unsafe.Pointer(_block0Value)
+	_block0 := *(*unsafe.Pointer)(unsafe.Pointer(&_block0Value))
 	return _iOServiceAddMatchingNotification(notifyPort, notificationType, matching, _block0, refCon, notification), nil
 }
 

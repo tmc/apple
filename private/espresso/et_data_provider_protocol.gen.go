@@ -39,6 +39,9 @@ func ETDataProviderObjectFromID(id objc.ID) ETDataProviderObject {
 }
 
 func (o ETDataProviderObject) DataPointAtIndexError(index uint64) (objectivec.IObject, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("dataPointAtIndex:error:")) {
+		return nil, &objc.UnrecognizedSelectorError{Selector: "dataPointAtIndex:error:"}
+	}
 	rv, err := objc.SendWithError[objc.ID](o.ID, objc.Sel("dataPointAtIndex:error:"), index)
 	if err != nil {
 		return nil, err

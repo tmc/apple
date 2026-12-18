@@ -66,7 +66,7 @@ func (dc DICreateParamsClass) Alloc() DICreateParams {
 //   - [DICreateParams.SetPassphrase]
 //   - [DICreateParams.PublicKey]
 //   - [DICreateParams.SetPublicKey]
-//   - [DICreateParams.ResizeWithDiskImageNumberOfBlocksError]
+//   - [DICreateParams.ResizeWithDiskImageBlockCountError]
 //   - [DICreateParams.ResizeWithNumBlocksError]
 //   - [DICreateParams.RootCopierWithDstFolderURLSrcFolderURLProgressError]
 //   - [DICreateParams.SetPassphraseEncryptionMethodError]
@@ -111,7 +111,7 @@ var _ IDICreateParams = DICreateParams{}
 //   - [IDICreateParams.SetPassphrase]
 //   - [IDICreateParams.PublicKey]
 //   - [IDICreateParams.SetPublicKey]
-//   - [IDICreateParams.ResizeWithDiskImageNumberOfBlocksError]
+//   - [IDICreateParams.ResizeWithDiskImageBlockCountError]
 //   - [IDICreateParams.ResizeWithNumBlocksError]
 //   - [IDICreateParams.RootCopierWithDstFolderURLSrcFolderURLProgressError]
 //   - [IDICreateParams.SetPassphraseEncryptionMethodError]
@@ -145,7 +145,7 @@ type IDICreateParams interface {
 	SetPassphrase(value bool)
 	PublicKey() string
 	SetPublicKey(value string)
-	ResizeWithDiskImageNumberOfBlocksError(image unsafe.Pointer, blocks uint64) (bool, error)
+	ResizeWithDiskImageBlockCountError(image unsafe.Pointer, count uint64) (bool, error)
 	ResizeWithNumBlocksError(blocks uint64) (bool, error)
 	RootCopierWithDstFolderURLSrcFolderURLProgressError(url foundation.NSURL, url2 foundation.NSURL, progress objectivec.IObject) (bool, error)
 	SetPassphraseEncryptionMethodError(passphrase string, method uint64) (bool, error)
@@ -195,7 +195,6 @@ func NewDICreateParamsWithURLError(url foundation.NSURL) (DICreateParams, error)
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -213,7 +212,6 @@ func NewDICreateParamsWithURLNumBlocksError(url foundation.NSURL, blocks uint64)
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:numBlocks:error:"), url, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -226,7 +224,6 @@ func (d DICreateParams) CreateDiskImageParamsWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createDiskImageParamsWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -242,7 +239,6 @@ func (d DICreateParams) CreateEncryptionWithXPCHandlerError(xPCHandler objective
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("createEncryptionWithXPCHandler:error:"), xPCHandler, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -255,7 +251,6 @@ func (d DICreateParams) CreateWithError() (objectivec.IObject, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("createWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -265,15 +260,14 @@ func (d DICreateParams) OnErrorCleanup() bool {
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("onErrorCleanup"))
 	return rv
 }
-func (d DICreateParams) ResizeWithDiskImageNumberOfBlocksError(image unsafe.Pointer, blocks uint64) (bool, error) {
+func (d DICreateParams) ResizeWithDiskImageBlockCountError(image unsafe.Pointer, count uint64) (bool, error) {
 	var errorPtr objc.ID
-	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeWithDiskImage:numberOfBlocks:error:"), image, blocks, unsafe.Pointer(&errorPtr))
+	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeWithDiskImage:blockCount:error:"), image, count, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
-		return false, errors.New("resizeWithDiskImage:numberOfBlocks:error: returned NO with nil NSError")
+		return false, errors.New("resizeWithDiskImage:blockCount:error: returned NO with nil NSError")
 	}
 	return rv, nil
 
@@ -282,7 +276,6 @@ func (d DICreateParams) ResizeWithNumBlocksError(blocks uint64) (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("resizeWithNumBlocks:error:"), blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -295,7 +288,6 @@ func (d DICreateParams) RootCopierWithDstFolderURLSrcFolderURLProgressError(url 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("rootCopierWithDstFolderURL:srcFolderURL:progress:error:"), url, url2, progress, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -308,7 +300,6 @@ func (d DICreateParams) SetPassphraseEncryptionMethodError(passphrase string, me
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("setPassphrase:encryptionMethod:error:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")), method, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -323,7 +314,6 @@ func (d DICreateParams) TraverseSrcFolderAsRootWithURLParallelModeProgressFolder
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](d.ID, objc.Sel("traverseSrcFolderAsRootWithURL:parallelMode:progress:folderSize:numFiles:error:"), url, mode, progress, unsafe.Pointer(&size), unsafe.Pointer(&files), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return 0, 0, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -339,7 +329,6 @@ func (d DICreateParams) InitWithURLNumBlocksError(url foundation.NSURL, blocks u
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](d.ID, objc.Sel("initWithURL:numBlocks:error:"), url, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return DICreateParams{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return DICreateParamsFromID(rv), nil
@@ -350,7 +339,6 @@ func (_DICreateParamsClass DICreateParamsClass) CheckExistingFileWithURLIsDirect
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DICreateParamsClass.class), objc.Sel("checkExistingFileWithURL:isDirectory:error:"), url, directory, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -363,7 +351,6 @@ func (_DICreateParamsClass DICreateParamsClass) EraseIfExistingWithURLError(url 
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DICreateParamsClass.class), objc.Sel("eraseIfExistingWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -376,7 +363,6 @@ func (_DICreateParamsClass DICreateParamsClass) ToHeaderEncryptionModeHeaderEncM
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[bool](objc.ID(_DICreateParamsClass.class), objc.Sel("toHeaderEncryptionMode:headerEncMode:error:"), mode, mode2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {

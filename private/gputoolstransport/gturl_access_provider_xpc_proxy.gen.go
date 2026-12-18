@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -120,11 +121,13 @@ func NewGTURLAccessProviderXPCProxyWithConnectionRemoteProperties(connection obj
 }
 
 func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("copyIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceDirectoryCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject, handler ErrorHandler) {
-	_block3, _ := NewErrorBlock(handler)
+	_block3, _cleanup3 := NewErrorBlock(handler)
+	defer _cleanup3()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("copyIdentifier:toDevice:directory:completionHandler:"), identifier, device, directory, _block3)
 }
 func (g GTURLAccessProviderXPCProxy) MakeURL(url foundation.NSURL) objectivec.IObject {
@@ -132,11 +135,13 @@ func (g GTURLAccessProviderXPCProxy) MakeURL(url foundation.NSURL) objectivec.IO
 	return objectivec.Object{ID: rv}
 }
 func (g GTURLAccessProviderXPCProxy) SecurityScopedURLFromSandboxIDCompletionHandler(id objectivec.IObject, handler ErrorHandler) {
-	_block1, _ := NewErrorBlock(handler)
+	_block1, _cleanup1 := NewErrorBlock(handler)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("securityScopedURLFromSandboxID:completionHandler:"), id, _block1)
 }
 func (g GTURLAccessProviderXPCProxy) TransferIdentifierToDeviceCompletionHandler(identifier objectivec.IObject, device objectivec.IObject, handler ErrorHandler) {
-	_block2, _ := NewErrorBlock(handler)
+	_block2, _cleanup2 := NewErrorBlock(handler)
+	defer _cleanup2()
 	objc.SendIfResponds[struct{}](g.ID, objc.Sel("transferIdentifier:toDevice:completionHandler:"), identifier, device, _block2)
 }
 func (g GTURLAccessProviderXPCProxy) UrlForPath(path objectivec.IObject) objectivec.IObject {
@@ -151,59 +156,79 @@ func (g GTURLAccessProviderXPCProxy) InitWithConnectionRemoteProperties(connecti
 // CopyIdentifierToDevice is a synchronous wrapper around [GTURLAccessProviderXPCProxy.CopyIdentifierToDeviceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDevice(ctx context.Context, identifier objectivec.IObject, device objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.CopyIdentifierToDeviceCompletionHandler(identifier, device, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.CopyIdentifierToDeviceCompletionHandler(identifier, device, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // CopyIdentifierToDeviceDirectory is a synchronous wrapper around [GTURLAccessProviderXPCProxy.CopyIdentifierToDeviceDirectoryCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTURLAccessProviderXPCProxy) CopyIdentifierToDeviceDirectory(ctx context.Context, identifier objectivec.IObject, device objectivec.IObject, directory objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.CopyIdentifierToDeviceDirectoryCompletionHandler(identifier, device, directory, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.CopyIdentifierToDeviceDirectoryCompletionHandler(identifier, device, directory, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SecurityScopedURLFromSandboxID is a synchronous wrapper around [GTURLAccessProviderXPCProxy.SecurityScopedURLFromSandboxIDCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTURLAccessProviderXPCProxy) SecurityScopedURLFromSandboxID(ctx context.Context, id objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.SecurityScopedURLFromSandboxIDCompletionHandler(id, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.SecurityScopedURLFromSandboxIDCompletionHandler(id, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // TransferIdentifierToDevice is a synchronous wrapper around [GTURLAccessProviderXPCProxy.TransferIdentifierToDeviceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (g GTURLAccessProviderXPCProxy) TransferIdentifierToDevice(ctx context.Context, identifier objectivec.IObject, device objectivec.IObject) error {
-	done := make(chan error, 1)
-	g.TransferIdentifierToDeviceCompletionHandler(identifier, device, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	g.TransferIdentifierToDeviceCompletionHandler(identifier, device, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

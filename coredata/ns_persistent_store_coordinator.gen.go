@@ -9,6 +9,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -362,7 +363,6 @@ func (p NSPersistentStoreCoordinator) AddPersistentStoreWithTypeConfigurationURL
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("addPersistentStoreWithType:configuration:URL:options:error:"), objc.String(storeType), objc.String(configuration), storeURL, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPersistentStore{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSPersistentStoreFromID(rv), nil
@@ -391,7 +391,6 @@ func (p NSPersistentStoreCoordinator) RemovePersistentStoreError(store INSPersis
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("removePersistentStore:error:"), store, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -418,7 +417,6 @@ func (p NSPersistentStoreCoordinator) DestroyPersistentStoreAtURLWithTypeOptions
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("destroyPersistentStoreAtURL:withType:options:error:"), url, objc.String(storeType), options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -463,7 +461,6 @@ func (p NSPersistentStoreCoordinator) MigratePersistentStoreToURLOptionsWithType
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("migratePersistentStore:toURL:options:withType:error:"), store, URL, options, objc.String(storeType), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSPersistentStore{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSPersistentStoreFromID(rv), nil
@@ -497,7 +494,6 @@ func (p NSPersistentStoreCoordinator) ReplacePersistentStoreAtURLDestinationOpti
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("replacePersistentStoreAtURL:destinationOptions:withPersistentStoreFromURL:sourceOptions:storeType:error:"), destinationURL, destinationOptions, sourceURL, sourceOptions, objc.String(storeType), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -600,7 +596,6 @@ func (p NSPersistentStoreCoordinator) FinishDeferredLightweightMigrationTask() (
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("finishDeferredLightweightMigrationTask:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -619,7 +614,6 @@ func (p NSPersistentStoreCoordinator) FinishDeferredLightweightMigration() (bool
 	var errorPtr objc.ID
 	rv := objc.Send[bool](p.ID, objc.Sel("finishDeferredLightweightMigration:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -675,7 +669,6 @@ func (p NSPersistentStoreCoordinator) ExecuteRequestWithContextError(request INS
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](p.ID, objc.Sel("executeRequest:withContext:error:"), request, context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return objectivec.Object{ID: rv}, nil
@@ -757,7 +750,6 @@ func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) SetM
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("setMetadata:forPersistentStoreOfType:URL:options:error:"), metadata, objc.String(storeType), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -790,7 +782,6 @@ func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) Meta
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("metadataForPersistentStoreOfType:URL:options:error:"), objc.String(storeType), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return nil, foundation.NSErrorFrom(errorPtr)
 	}
 	return foundation.NSDictionaryFromID(rv), nil
@@ -802,21 +793,10 @@ func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) Cach
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("cachedModelForPersistentStoreAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSManagedObjectModel{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return NSManagedObjectModelFromID(rv), nil
 
-}
-
-// CachedModelForPersistentStoreAtURLOptionsErrorChecked calls CachedModelForPersistentStoreAtURLOptionsError if the receiver responds to cachedModelForPersistentStoreAtURL:options:error:.
-// It returns an error matching objc.ErrUnrecognizedSelector when unavailable.
-func (_NSPersistentStoreCoordinatorClass NSPersistentStoreCoordinatorClass) CachedModelForPersistentStoreAtURLOptionsErrorChecked(url foundation.NSURL, options foundation.INSDictionary) (NSManagedObjectModel, error) {
-	if !objc.RespondsToSelector(objc.ID(_NSPersistentStoreCoordinatorClass.class), objc.Sel("cachedModelForPersistentStoreAtURL:options:error:")) {
-		err := &objc.UnrecognizedSelectorError{Selector: "cachedModelForPersistentStoreAtURL:options:error:"}
-		return NSManagedObjectModel{}, err
-	}
-	return _NSPersistentStoreCoordinatorClass.CachedModelForPersistentStoreAtURLOptionsError(url, options)
 }
 
 // The coordinator’s name.
@@ -868,44 +848,46 @@ func (p NSPersistentStoreCoordinator) AddPersistentStoreWithDescription(ctx cont
 		val *NSPersistentStoreDescription
 		err error
 	}
-	done := make(chan result, 1)
-	p.AddPersistentStoreWithDescriptionCompletionHandler(storeDescription, func(val *NSPersistentStoreDescription, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	p.AddPersistentStoreWithDescriptionCompletionHandler(storeDescription, func(val *NSPersistentStoreDescription, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // PerformBlockSync is a synchronous wrapper around [NSPersistentStoreCoordinator.PerformBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NSPersistentStoreCoordinator) PerformBlockSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.PerformBlock(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // PerformBlockAndWaitSync is a synchronous wrapper around [NSPersistentStoreCoordinator.PerformBlockAndWait].
 // It blocks until the completion handler fires or the context is cancelled.
 func (p NSPersistentStoreCoordinator) PerformBlockAndWaitSync(ctx context.Context) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	p.PerformBlockAndWait(func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

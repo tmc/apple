@@ -258,8 +258,12 @@ func NewNSStatusItem() NSStatusItem {
 	return rv
 }
 
-// Deprecated: use NewNSStatusItem instead.
-var NewStatusItem = NewNSStatusItem
+// Deprecated: Use [NewNSStatusItem] instead.
+//
+//go:fix inline
+func NewStatusItem() NSStatusItem {
+	return NewNSStatusItem()
+}
 
 // The status bar that displays the status item.
 //

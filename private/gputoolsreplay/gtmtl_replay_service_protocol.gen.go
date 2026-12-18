@@ -91,6 +91,9 @@ func (o GTMTLReplayServiceObject) FetchInto(into objectivec.IObject) objectivec.
 	return objectivec.Object{ID: rv}
 }
 func (o GTMTLReplayServiceObject) LoadError(load objectivec.IObject) (bool, error) {
+	if !objc.RespondsToSelector(o.ID, objc.Sel("load:error:")) {
+		return false, &objc.UnrecognizedSelectorError{Selector: "load:error:"}
+	}
 	rv, err := objc.SendWithError[bool](o.ID, objc.Sel("load:error:"), load)
 	if err != nil {
 		return false, err

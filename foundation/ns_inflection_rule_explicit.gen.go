@@ -112,8 +112,12 @@ func NewNSInflectionRuleExplicit() NSInflectionRuleExplicit {
 	return rv
 }
 
-// Deprecated: use NewNSInflectionRuleExplicit instead.
-var NewInflectionRuleExplicit = NewNSInflectionRuleExplicit
+// Deprecated: Use [NewNSInflectionRuleExplicit] instead.
+//
+//go:fix inline
+func NewInflectionRuleExplicit() NSInflectionRuleExplicit {
+	return NewNSInflectionRuleExplicit()
+}
 
 // Creates an inflection rule with the given morphology.
 //
@@ -130,8 +134,12 @@ func NewNSInflectionRuleExplicitWithMorphology(morphology INSMorphology) NSInfle
 	return NSInflectionRuleExplicitFromID(rv)
 }
 
-// Deprecated: use NewNSInflectionRuleExplicitWithMorphology instead.
-var NewInflectionRuleExplicitWithMorphology = NewNSInflectionRuleExplicitWithMorphology
+// Deprecated: Use [NewNSInflectionRuleExplicitWithMorphology] instead.
+//
+//go:fix inline
+func NewInflectionRuleExplicitWithMorphology(morphology INSMorphology) NSInflectionRuleExplicit {
+	return NewNSInflectionRuleExplicitWithMorphology(morphology)
+}
 
 // Creates an inflection rule with the given morphology.
 //

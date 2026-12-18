@@ -127,8 +127,12 @@ func NewMTLCommandBufferDescriptor() MTLCommandBufferDescriptor {
 	return rv
 }
 
-// Deprecated: use NewMTLCommandBufferDescriptor instead.
-var NewCommandBufferDescriptor = NewMTLCommandBufferDescriptor
+// Deprecated: Use [NewMTLCommandBufferDescriptor] instead.
+//
+//go:fix inline
+func NewCommandBufferDescriptor() MTLCommandBufferDescriptor {
+	return NewMTLCommandBufferDescriptor()
+}
 
 // The shader logging configuration that the command buffer uses.
 //

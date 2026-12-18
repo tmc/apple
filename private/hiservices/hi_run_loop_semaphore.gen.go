@@ -8,6 +8,7 @@ import (
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -127,7 +128,8 @@ func NewHIRunLoopSemaphoreWithMode(mode corefoundation.CFStringRef) HIRunLoopSem
 }
 
 func (h HIRunLoopSemaphore) InvokeLoopInModeForDurationWithBlock(duration float64, block VoidHandler) {
-	_block1, _ := NewVoidBlock(block)
+	_block1, _cleanup1 := NewVoidBlock(block)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](h.ID, objc.Sel("invokeLoopInModeForDuration:withBlock:"), duration, _block1)
 }
 func (h HIRunLoopSemaphore) SetLegacyWake() {
@@ -167,7 +169,8 @@ func (_HIRunLoopSemaphoreClass HIRunLoopSemaphoreClass) CanInvocations() bool {
 	return objc.RespondsToSelector(objc.ID(_HIRunLoopSemaphoreClass.class), objc.Sel("_invocations"))
 }
 func (_HIRunLoopSemaphoreClass HIRunLoopSemaphoreClass) _observeWhilePerforming(_observe corefoundation.CFStringRef, performing VoidHandler) {
-	_block1, _ := NewVoidBlock(performing)
+	_block1, _cleanup1 := NewVoidBlock(performing)
+	defer _cleanup1()
 	objc.SendIfResponds[struct{}](objc.ID(_HIRunLoopSemaphoreClass.class), objc.Sel("_observe:whilePerforming:"), _observe, _block1)
 }
 
@@ -201,29 +204,21 @@ func (h HIRunLoopSemaphore) Mode() corefoundation.CFStringRef {
 // InvokeLoopInModeForDurationWithBlockSync is a synchronous wrapper around [HIRunLoopSemaphore.InvokeLoopInModeForDurationWithBlock].
 // It blocks until the completion handler fires or the context is cancelled.
 func (h HIRunLoopSemaphore) InvokeLoopInModeForDurationWithBlockSync(ctx context.Context, duration float64) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	h.InvokeLoopInModeForDurationWithBlock(duration, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }
 
 // _observeWhilePerformingSync is a synchronous wrapper around [HIRunLoopSemaphore._observeWhilePerforming].
 // It blocks until the completion handler fires or the context is cancelled.
 func (hc HIRunLoopSemaphoreClass) _observeWhilePerformingSync(ctx context.Context, _observe corefoundation.CFStringRef) error {
-	done := make(chan struct{}, 1)
+	done := objcresult.New(func(*struct{}) {})
 	hc._observeWhilePerforming(_observe, func() {
-		done <- struct{}{}
+		done.Deliver(&struct{}{})
 	})
-	select {
-	case <-done:
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	_, _err := done.Wait(ctx, nil)
+	return _err
 }

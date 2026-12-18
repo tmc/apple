@@ -171,8 +171,12 @@ func NewNSDataAsset() NSDataAsset {
 	return rv
 }
 
-// Deprecated: use NewNSDataAsset instead.
-var NewDataAsset = NewNSDataAsset
+// Deprecated: Use [NewNSDataAsset] instead.
+//
+//go:fix inline
+func NewDataAsset() NSDataAsset {
+	return NewNSDataAsset()
+}
 
 // Initializes and returns an object with a reference to the named data asset
 // in an asset catalog.
@@ -200,8 +204,12 @@ func NewNSDataAssetWithName(name NSDataAssetName) NSDataAsset {
 	return NSDataAssetFromID(rv)
 }
 
-// Deprecated: use NewNSDataAssetWithName instead.
-var NewDataAssetWithName = NewNSDataAssetWithName
+// Deprecated: Use [NewNSDataAssetWithName] instead.
+//
+//go:fix inline
+func NewDataAssetWithName(name NSDataAssetName) NSDataAsset {
+	return NewNSDataAssetWithName(name)
+}
 
 // Initializes and returns an object with a reference to the named data asset
 // that’s in an asset catalog in the specified bundle.
@@ -232,8 +240,12 @@ func NewNSDataAssetWithNameBundle(name NSDataAssetName, bundle foundation.NSBund
 	return NSDataAssetFromID(rv)
 }
 
-// Deprecated: use NewNSDataAssetWithNameBundle instead.
-var NewDataAssetWithNameBundle = NewNSDataAssetWithNameBundle
+// Deprecated: Use [NewNSDataAssetWithNameBundle] instead.
+//
+//go:fix inline
+func NewDataAssetWithNameBundle(name NSDataAssetName, bundle foundation.NSBundle) NSDataAsset {
+	return NewNSDataAssetWithNameBundle(name, bundle)
+}
 
 // Initializes and returns an object with a reference to the named data asset
 // in an asset catalog.

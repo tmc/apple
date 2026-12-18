@@ -116,8 +116,12 @@ func NewAVMetricHLSMediaSegmentRequestEvent() AVMetricHLSMediaSegmentRequestEven
 	return rv
 }
 
-// Deprecated: use NewAVMetricHLSMediaSegmentRequestEvent instead.
-var NewMetricHLSMediaSegmentRequestEvent = NewAVMetricHLSMediaSegmentRequestEvent
+// Deprecated: Use [NewAVMetricHLSMediaSegmentRequestEvent] instead.
+//
+//go:fix inline
+func NewMetricHLSMediaSegmentRequestEvent() AVMetricHLSMediaSegmentRequestEvent {
+	return NewAVMetricHLSMediaSegmentRequestEvent()
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricEvent/init(coder:)
 func NewAVMetricHLSMediaSegmentRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSMediaSegmentRequestEvent {
@@ -126,8 +130,12 @@ func NewAVMetricHLSMediaSegmentRequestEventWithCoder(coder foundation.INSCoder) 
 	return AVMetricHLSMediaSegmentRequestEventFromID(rv)
 }
 
-// Deprecated: use NewAVMetricHLSMediaSegmentRequestEventWithCoder instead.
-var NewMetricHLSMediaSegmentRequestEventWithCoder = NewAVMetricHLSMediaSegmentRequestEventWithCoder
+// Deprecated: Use [NewAVMetricHLSMediaSegmentRequestEventWithCoder] instead.
+//
+//go:fix inline
+func NewMetricHLSMediaSegmentRequestEventWithCoder(coder foundation.INSCoder) AVMetricHLSMediaSegmentRequestEvent {
+	return NewAVMetricHLSMediaSegmentRequestEventWithCoder(coder)
+}
 
 // See: https://developer.apple.com/documentation/AVFoundation/AVMetricHLSMediaSegmentRequestEvent/byteRange
 func (m AVMetricHLSMediaSegmentRequestEvent) ByteRange() foundation.Range {

@@ -116,8 +116,12 @@ func NewNSBackgroundExtensionView() NSBackgroundExtensionView {
 	return rv
 }
 
-// Deprecated: use NewNSBackgroundExtensionView instead.
-var NewBackgroundExtensionView = NewNSBackgroundExtensionView
+// Deprecated: Use [NewNSBackgroundExtensionView] instead.
+//
+//go:fix inline
+func NewBackgroundExtensionView() NSBackgroundExtensionView {
+	return NewNSBackgroundExtensionView()
+}
 
 // Initializes a view using from data in the specified coder object.
 //
@@ -134,8 +138,12 @@ func NewNSBackgroundExtensionViewWithCoder(coder foundation.INSCoder) NSBackgrou
 	return NSBackgroundExtensionViewFromID(rv)
 }
 
-// Deprecated: use NewNSBackgroundExtensionViewWithCoder instead.
-var NewBackgroundExtensionViewWithCoder = NewNSBackgroundExtensionViewWithCoder
+// Deprecated: Use [NewNSBackgroundExtensionViewWithCoder] instead.
+//
+//go:fix inline
+func NewBackgroundExtensionViewWithCoder(coder foundation.INSCoder) NSBackgroundExtensionView {
+	return NewNSBackgroundExtensionViewWithCoder(coder)
+}
 
 // Initializes and returns a newly allocated [NSView] object with a specified
 // frame rectangle.
@@ -159,8 +167,12 @@ func NewNSBackgroundExtensionViewWithFrame(frameRect corefoundation.CGRect) NSBa
 	return NSBackgroundExtensionViewFromID(rv)
 }
 
-// Deprecated: use NewNSBackgroundExtensionViewWithFrame instead.
-var NewBackgroundExtensionViewWithFrame = NewNSBackgroundExtensionViewWithFrame
+// Deprecated: Use [NewNSBackgroundExtensionViewWithFrame] instead.
+//
+//go:fix inline
+func NewBackgroundExtensionViewWithFrame(frameRect corefoundation.CGRect) NSBackgroundExtensionView {
+	return NewNSBackgroundExtensionViewWithFrame(frameRect)
+}
 
 // Controls the automatic safe area placement of the `contentView` within the
 // container.

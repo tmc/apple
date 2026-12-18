@@ -8,6 +8,7 @@ import (
 	"sync"
 	"unsafe"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -205,8 +206,12 @@ func NewNSFileVersion() NSFileVersion {
 	return rv
 }
 
-// Deprecated: use NewNSFileVersion instead.
-var NewFileVersion = NewNSFileVersion
+// Deprecated: Use [NewNSFileVersion] instead.
+//
+//go:fix inline
+func NewFileVersion() NSFileVersion {
+	return NewNSFileVersion()
+}
 
 // Replace the contents of the specified file with the contents of the current
 // version’s file.
@@ -239,7 +244,6 @@ func (f NSFileVersion) ReplaceItemAtURLOptionsError(url INSURL, options NSFileVe
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](f.ID, objc.Sel("replaceItemAtURL:options:error:"), url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSURL{}, NSErrorFrom(errorPtr)
 	}
 	return NSURLFromID(rv), nil
@@ -271,7 +275,6 @@ func (f NSFileVersion) RemoveAndReturnError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](f.ID, objc.Sel("removeAndReturnError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -401,7 +404,6 @@ func (_NSFileVersionClass NSFileVersionClass) AddVersionOfItemAtURLWithContentsO
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](objc.ID(_NSFileVersionClass.class), objc.Sel("addVersionOfItemAtURL:withContentsOfURL:options:error:"), url, contentsURL, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return NSFileVersion{}, NSErrorFrom(errorPtr)
 	}
 	return NSFileVersionFromID(rv), nil
@@ -452,7 +454,6 @@ func (_NSFileVersionClass NSFileVersionClass) RemoveOtherVersionsOfItemAtURLErro
 	var errorPtr objc.ID
 	rv := objc.Send[bool](objc.ID(_NSFileVersionClass.class), objc.Sel("removeOtherVersionsOfItemAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -641,18 +642,23 @@ func (fc NSFileVersionClass) GetNonlocalVersionsOfItemAtURL(ctx context.Context,
 		val []NSFileVersion
 		err error
 	}
-	done := make(chan result, 1)
+	done := objcresult.New(func(r *result) {
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+	})
 	fc.GetNonlocalVersionsOfItemAtURLCompletionHandler(url, func(val *[]NSFileVersion, err error) {
 		var out []NSFileVersion
 		if val != nil {
 			out = append(out, (*val)...)
 		}
-		done <- result{out, err}
+		done.Deliver(&result{out, err})
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

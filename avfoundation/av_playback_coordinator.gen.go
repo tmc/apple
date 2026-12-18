@@ -176,8 +176,12 @@ func NewAVPlaybackCoordinator() AVPlaybackCoordinator {
 	return rv
 }
 
-// Deprecated: use NewAVPlaybackCoordinator instead.
-var NewPlaybackCoordinator = NewAVPlaybackCoordinator
+// Deprecated: Use [NewAVPlaybackCoordinator] instead.
+//
+//go:fix inline
+func NewPlaybackCoordinator() AVPlaybackCoordinator {
+	return NewAVPlaybackCoordinator()
+}
 
 // Returns the limit on the number of partipants that a group may contain
 // before the coordinator stops waiting on suspensions that occur for a

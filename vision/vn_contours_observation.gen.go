@@ -156,7 +156,6 @@ func (c VNContoursObservation) ContourAtIndexError(contourIndex int) (IVNContour
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("contourAtIndex:error:"), contourIndex, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNContour{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNContourFromID(rv), nil
@@ -176,7 +175,6 @@ func (c VNContoursObservation) ContourAtIndexPathError(indexPath foundation.NSIn
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](c.ID, objc.Sel("contourAtIndexPath:error:"), indexPath, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VNContour{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VNContourFromID(rv), nil

@@ -103,7 +103,6 @@ func NewETLayerInitializationParametersWithModeParametersError(mode uint64, para
 	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:parameters:error:"), mode, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETLayerInitializationParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -116,7 +115,6 @@ func (e ETLayerInitializationParameters) InitWithModeParametersError(mode uint64
 	var errorPtr objc.ID
 	rv := objc.SendIfResponds[objc.ID](e.ID, objc.Sel("initWithMode:parameters:error:"), mode, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return ETLayerInitializationParameters{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return ETLayerInitializationParametersFromID(rv), nil

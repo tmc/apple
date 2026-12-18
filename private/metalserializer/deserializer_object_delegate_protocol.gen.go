@@ -314,20 +314,33 @@ func (o MTLDeserializerObjectDelegateObject) RegisterTextureForReferenceTexture(
 type MTLDeserializerObjectDelegateConfig struct {
 
 	// Other Methods
-	DeleteArgumentBufferLayoutForReference func(reference uint32)
-	DeleteArgumentEncoderForReference      func(reference uint32)
-	DeleteBufferForReference               func(reference uint32)
-	DeleteCommandQueueForReference         func(reference uint32)
-	DeleteComputePipelineStateForReference func(reference uint32)
-	DeleteDepthStencilStateForReference    func(reference uint32)
-	DeleteEventForReference                func(reference uint32)
-	DeleteFenceForReference                func(reference uint32)
-	DeleteFunctionForReference             func(reference uint32)
-	DeleteHeapForReference                 func(reference uint32)
-	DeleteRenderPipelineStateForReference  func(reference uint32)
-	DeleteResourceForReference             func(reference uint32)
-	DeleteSamplerStateForReference         func(reference uint32)
-	DeleteTextureForReference              func(reference uint32)
+	DeleteArgumentBufferLayoutForReference                       func(reference uint32)
+	DeleteArgumentEncoderForReference                            func(reference uint32)
+	DeleteBufferForReference                                     func(reference uint32)
+	DeleteCommandQueueForReference                               func(reference uint32)
+	DeleteComputePipelineStateForReference                       func(reference uint32)
+	DeleteDepthStencilStateForReference                          func(reference uint32)
+	DeleteEventForReference                                      func(reference uint32)
+	DeleteFenceForReference                                      func(reference uint32)
+	DeleteFunctionForReference                                   func(reference uint32)
+	DeleteHeapForReference                                       func(reference uint32)
+	DeleteRenderPipelineStateForReference                        func(reference uint32)
+	DeleteResourceForReference                                   func(reference uint32)
+	DeleteSamplerStateForReference                               func(reference uint32)
+	DeleteTextureForReference                                    func(reference uint32)
+	RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout func(reference uint32, layout objectivec.IObject) uint32
+	RegisterArgumentEncoderForReferenceArgumentEncoder           func(reference uint32, encoder objectivec.IObject) uint32
+	RegisterBufferForReferenceBuffer                             func(reference uint32, buffer objectivec.IObject) uint32
+	RegisterCommandQueueForReferenceCommandQueue                 func(reference uint32, queue objectivec.IObject) uint32
+	RegisterComputePipelineStateForReferenceComputePipeline      func(reference uint32, pipeline objectivec.IObject) uint32
+	RegisterDepthStencilStateForReferenceDepthStencil            func(reference uint32, stencil objectivec.IObject) uint32
+	RegisterEventForReferenceEvent                               func(reference uint32, event objectivec.IObject) uint32
+	RegisterFenceForReferenceFence                               func(reference uint32, fence objectivec.IObject) uint32
+	RegisterFunctionForReferenceFunction                         func(reference uint32, function objectivec.IObject) uint32
+	RegisterHeapForReferenceHeap                                 func(reference uint32, heap objectivec.IObject) uint32
+	RegisterRenderPipelineStateForReferenceRenderPipeline        func(reference uint32, pipeline objectivec.IObject) uint32
+	RegisterSamplerStateForReferenceSampler                      func(reference uint32, sampler objectivec.IObject) uint32
+	RegisterTextureForReferenceTexture                           func(reference uint32, texture objectivec.IObject) uint32
 }
 
 // NewMTLDeserializerObjectDelegate creates an Objective-C object implementing the [MTLDeserializerObjectDelegate] protocol.
@@ -357,6 +370,19 @@ func NewMTLDeserializerObjectDelegate(config MTLDeserializerObjectDelegateConfig
 		config.DeleteResourceForReference != nil,
 		config.DeleteSamplerStateForReference != nil,
 		config.DeleteTextureForReference != nil,
+		config.RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout != nil,
+		config.RegisterArgumentEncoderForReferenceArgumentEncoder != nil,
+		config.RegisterBufferForReferenceBuffer != nil,
+		config.RegisterCommandQueueForReferenceCommandQueue != nil,
+		config.RegisterComputePipelineStateForReferenceComputePipeline != nil,
+		config.RegisterDepthStencilStateForReferenceDepthStencil != nil,
+		config.RegisterEventForReferenceEvent != nil,
+		config.RegisterFenceForReferenceFence != nil,
+		config.RegisterFunctionForReferenceFunction != nil,
+		config.RegisterHeapForReferenceHeap != nil,
+		config.RegisterRenderPipelineStateForReferenceRenderPipeline != nil,
+		config.RegisterSamplerStateForReferenceSampler != nil,
+		config.RegisterTextureForReferenceTexture != nil,
 	})
 	if err != nil {
 		panic(fmt.Sprintf("NewMTLDeserializerObjectDelegate: %v", err))
@@ -688,6 +714,331 @@ var delegateClassMTLDeserializerObjectDelegate = objc.NewDelegateClass("MTLDeser
 			}()
 			fn(reference)
 			_delegateDone = true
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerArgumentBufferLayoutForReference:argumentBufferLayout:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, layoutID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterArgumentBufferLayoutForReferenceArgumentBufferLayout
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerArgumentBufferLayoutForReference:argumentBufferLayout:")
+				}
+			}()
+			layout := objectivec.ObjectFromID(layoutID)
+			_delegateResult = fn(reference, layout)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerArgumentEncoderForReference:argumentEncoder:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, encoderID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterArgumentEncoderForReferenceArgumentEncoder == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterArgumentEncoderForReferenceArgumentEncoder
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerArgumentEncoderForReference:argumentEncoder:")
+				}
+			}()
+			encoder := objectivec.ObjectFromID(encoderID)
+			_delegateResult = fn(reference, encoder)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerBufferForReference:buffer:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, bufferID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterBufferForReferenceBuffer == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterBufferForReferenceBuffer
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerBufferForReference:buffer:")
+				}
+			}()
+			buffer := objectivec.ObjectFromID(bufferID)
+			_delegateResult = fn(reference, buffer)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerCommandQueueForReference:commandQueue:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, queueID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterCommandQueueForReferenceCommandQueue == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterCommandQueueForReferenceCommandQueue
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerCommandQueueForReference:commandQueue:")
+				}
+			}()
+			queue := objectivec.ObjectFromID(queueID)
+			_delegateResult = fn(reference, queue)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerComputePipelineStateForReference:computePipeline:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, pipelineID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterComputePipelineStateForReferenceComputePipeline == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterComputePipelineStateForReferenceComputePipeline
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerComputePipelineStateForReference:computePipeline:")
+				}
+			}()
+			pipeline := objectivec.ObjectFromID(pipelineID)
+			_delegateResult = fn(reference, pipeline)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerDepthStencilStateForReference:depthStencil:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, stencilID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterDepthStencilStateForReferenceDepthStencil == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterDepthStencilStateForReferenceDepthStencil
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerDepthStencilStateForReference:depthStencil:")
+				}
+			}()
+			stencil := objectivec.ObjectFromID(stencilID)
+			_delegateResult = fn(reference, stencil)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerEventForReference:event:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, eventID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterEventForReferenceEvent == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterEventForReferenceEvent
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerEventForReference:event:")
+				}
+			}()
+			event := objectivec.ObjectFromID(eventID)
+			_delegateResult = fn(reference, event)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerFenceForReference:fence:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, fenceID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterFenceForReferenceFence == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterFenceForReferenceFence
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerFenceForReference:fence:")
+				}
+			}()
+			fence := objectivec.ObjectFromID(fenceID)
+			_delegateResult = fn(reference, fence)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerFunctionForReference:function:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, functionID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterFunctionForReferenceFunction == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterFunctionForReferenceFunction
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerFunctionForReference:function:")
+				}
+			}()
+			function := objectivec.ObjectFromID(functionID)
+			_delegateResult = fn(reference, function)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerHeapForReference:heap:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, heapID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterHeapForReferenceHeap == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterHeapForReferenceHeap
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerHeapForReference:heap:")
+				}
+			}()
+			heap := objectivec.ObjectFromID(heapID)
+			_delegateResult = fn(reference, heap)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerRenderPipelineStateForReference:renderPipeline:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, pipelineID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterRenderPipelineStateForReferenceRenderPipeline == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterRenderPipelineStateForReferenceRenderPipeline
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerRenderPipelineStateForReference:renderPipeline:")
+				}
+			}()
+			pipeline := objectivec.ObjectFromID(pipelineID)
+			_delegateResult = fn(reference, pipeline)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerSamplerStateForReference:sampler:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, samplerID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterSamplerStateForReferenceSampler == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterSamplerStateForReferenceSampler
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerSamplerStateForReference:sampler:")
+				}
+			}()
+			sampler := objectivec.ObjectFromID(samplerID)
+			_delegateResult = fn(reference, sampler)
+			_delegateDone = true
+			return _delegateResult
+		},
+	},
+	objc.DelegateMethod{
+		Selector: "registerTextureForReference:texture:",
+		Fn: func(self objc.ID, _cmd objc.SEL, reference uint32, textureID objc.ID) (_delegateResult uint32) {
+			_delegateConfig, _ := objc.DelegateConfig(self).(*MTLDeserializerObjectDelegateConfig)
+			if _delegateConfig == nil || _delegateConfig.RegisterTextureForReferenceTexture == nil {
+				return
+			}
+			fn := _delegateConfig.RegisterTextureForReferenceTexture
+			// Names which delegate was running if a panic unwinds out of
+			// it. The frames between here and the Objective-C caller are
+			// runtime and purego dispatch, so without this the traceback
+			// never says which selector dispatched. Deliberately no
+			// recover: see [objc.NoteDelegatePanic].
+			_delegateDone := false
+			defer func() {
+				if !_delegateDone {
+					objc.NoteDelegatePanic("MTLDeserializerObjectDelegate", "registerTextureForReference:texture:")
+				}
+			}()
+			texture := objectivec.ObjectFromID(textureID)
+			_delegateResult = fn(reference, texture)
+			_delegateDone = true
+			return _delegateResult
 		},
 	},
 )
