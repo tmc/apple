@@ -5,6 +5,7 @@ package ane
 import (
 	"fmt"
 	"sync"
+	"time"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objectivec"
@@ -52,7 +53,13 @@ type MultiSurfaceEvalPlan struct {
 	inputs            []SurfaceBinding
 	outputs           []SurfaceBinding
 	unmap             func()
-	closeOnce         sync.Once
+	hasSharedEvents   bool
+
+	mu             sync.Mutex
+	closed         bool
+	pending        int
+	completionCond *sync.Cond
+	closeOnce      sync.Once
 }
 
 // NewMultiSurfaceEvalPlan creates a reusable mapped request for caller-owned surfaces.
@@ -87,6 +94,11 @@ func NewMultiSurfaceEvalPlan(model *Model, inputs, outputs []SurfaceBinding, cfg
 			return nil, fmt.Errorf("ane: signal output binding %d has invalid symbol index %d", cfg.SignalOutputBinding, outputs[cfg.SignalOutputBinding].SymbolIndex)
 		}
 	}
+
+	if err := model.beginEval(); err != nil {
+		return nil, err
+	}
+	defer model.endEval()
 
 	options := foundation.NewNSMutableDictionary()
 	var waitEvent *SharedEvent
@@ -189,37 +201,76 @@ func NewMultiSurfaceEvalPlan(model *Model, inputs, outputs []SurfaceBinding, cfg
 	if !request.Validate() {
 		return nil, fmt.Errorf("ane: request validation failed")
 	}
+	plan := &MultiSurfaceEvalPlan{
+		model:           model,
+		request:         request,
+		options:         options,
+		qos:             cfg.QoS,
+		preferDirect:    cfg.PreferDirect,
+		waitEvent:       waitEvent,
+		waitValue:       cfg.WaitValue,
+		signalEvent:     signalEvent,
+		signalValue:     cfg.SignalValue,
+		retained:        retained,
+		inputs:          append([]SurfaceBinding(nil), inputs...),
+		outputs:         append([]SurfaceBinding(nil), outputs...),
+		hasSharedEvents: sharedEvents != nil,
+	}
 	if sharedEvents != nil {
 		// On macOS 26.6.2+, _ANEProgramForEvaluation invokes completionHandler
 		// unconditionally when _ANESharedEvents is attached.
-		completionBinding = request.SetCompletionHandlerRetained(func(bool) {})
+		completionBinding = request.SetCompletionHandlerRetained(func(bool) {
+			plan.noteCompletion()
+		})
+		plan.completionBinding = completionBinding
 	}
 
 	unmap, err := model.mapRequest(request, !cfg.DisableCacheMapping)
 	if err != nil {
 		return nil, wrapErr("map", err)
 	}
-	model.mu.Lock()
-	model.sharedEventUsed = model.sharedEventUsed || waitEvent != nil || signalEvent != nil
-	model.mu.Unlock()
+	plan.unmap = unmap
+	if err := model.registerEvalPlan(plan); err != nil {
+		unmap()
+		return nil, err
+	}
 
 	succeeded = true
-	return &MultiSurfaceEvalPlan{
-		model:             model,
-		request:           request,
-		completionBinding: completionBinding,
-		options:           options,
-		qos:          cfg.QoS,
-		preferDirect: cfg.PreferDirect,
-		waitEvent:    waitEvent,
-		waitValue:    cfg.WaitValue,
-		signalEvent:  signalEvent,
-		signalValue:  cfg.SignalValue,
-		retained:     retained,
-		inputs:       append([]SurfaceBinding(nil), inputs...),
-		outputs:      append([]SurfaceBinding(nil), outputs...),
-		unmap:        unmap,
-	}, nil
+	return plan, nil
+}
+
+func (p *MultiSurfaceEvalPlan) noteCompletion() {
+	p.mu.Lock()
+	if p.pending > 0 {
+		p.pending--
+		if p.pending == 0 && p.completionCond != nil {
+			p.completionCond.Broadcast()
+		}
+	}
+	p.mu.Unlock()
+}
+
+func (p *MultiSurfaceEvalPlan) waitCompletions(timeout time.Duration) bool {
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	if p.pending <= 0 {
+		return true
+	}
+	if p.completionCond == nil {
+		p.completionCond = sync.NewCond(&p.mu)
+	}
+	timedOut := false
+	timer := time.AfterFunc(timeout, func() {
+		p.mu.Lock()
+		timedOut = true
+		p.completionCond.Broadcast()
+		p.mu.Unlock()
+	})
+	defer timer.Stop()
+	for p.pending > 0 && !timedOut {
+		p.completionCond.Wait()
+	}
+	return p.pending <= 0
 }
 
 // Eval evaluates the mapped request.
@@ -227,7 +278,26 @@ func (p *MultiSurfaceEvalPlan) Eval() error {
 	if p == nil {
 		return fmt.Errorf("ane: multi-surface eval plan is nil")
 	}
-	return wrapErr("eval", p.model.evaluateRequestWithQoS(p.request, p.options, p.qos, p.preferDirect))
+	if err := p.model.beginEval(); err != nil {
+		return err
+	}
+	defer p.model.endEval()
+
+	p.mu.Lock()
+	if p.closed {
+		p.mu.Unlock()
+		return &ANEError{Op: "eval", Err: fmt.Errorf("multi-surface eval plan is closed")}
+	}
+	if p.hasSharedEvents {
+		p.pending++
+	}
+	p.mu.Unlock()
+
+	err := p.model.evaluateRequestWithQoS(p.request, p.options, p.qos, p.preferDirect)
+	if err != nil && p.hasSharedEvents {
+		p.noteCompletion()
+	}
+	return wrapErr("eval", err)
 }
 
 // WaitEventPort returns the shared-event Mach port used for Metal->ANE wait sync.
@@ -286,16 +356,43 @@ func (p *MultiSurfaceEvalPlan) SignalEvent() *SharedEvent {
 	return ev
 }
 
-// Close unmaps the request and releases owned shared events.
+// Close waits for any in-flight shared-event completions, unmaps the request,
+// and releases owned shared events.
 func (p *MultiSurfaceEvalPlan) Close() error {
 	if p == nil {
 		return nil
 	}
 	var err error
 	p.closeOnce.Do(func() {
+		p.mu.Lock()
+		p.closed = true
+		hasSharedEvents := p.hasSharedEvents
+		p.mu.Unlock()
+
+		completed := true
+		if hasSharedEvents {
+			completed = p.waitCompletions(sharedEventCompletionTimeout)
+		}
+		if p.model != nil {
+			p.model.unregisterEvalPlan(p)
+		}
+		if !completed {
+			if p.model != nil {
+				p.model.markAbandonedEvent()
+			}
+			err = &ANEError{Op: "close", Err: fmt.Errorf("timed out waiting for shared-event eval plan completion")}
+			return
+		}
+
+		defer drainPool(newPool())
+
 		if p.unmap != nil {
 			p.unmap()
 			p.unmap = nil
+		}
+		if p.completionBinding != nil {
+			p.completionBinding.Release()
+			p.completionBinding = nil
 		}
 		if p.waitEvent != nil {
 			err = p.waitEvent.Close()
@@ -306,10 +403,6 @@ func (p *MultiSurfaceEvalPlan) Close() error {
 				err = closeErr
 			}
 			p.signalEvent = nil
-		}
-		if p.completionBinding != nil {
-			p.completionBinding.Release()
-			p.completionBinding = nil
 		}
 		if p.request.ID != 0 {
 			objectivec.ObjectFromID(p.request.ID).Release()

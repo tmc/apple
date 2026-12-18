@@ -107,9 +107,10 @@ const (
 	// Value 0 is the default completion signal event type (and the fallback used
 	// by _ANEProgramForEvaluation for out-of-range values). On macOS 27.2.1
 	// (26B131), type 5 no longer signals the IOSurfaceSharedEvent upon completion.
-	eventTypeSignal                     = int64(0)
-	defaultSharedEventCompletionTimeout = 5 * time.Second
+	eventTypeSignal = int64(0)
 )
+
+var sharedEventCompletionTimeout = 5 * time.Second
 
 // EvalWithSignal evaluates the kernel and signals the given shared event.
 func (m *Model) EvalWithSignal(signal *SharedEvent, signalValue uint64, cfg SharedEventEvalOptions) error {
@@ -130,13 +131,29 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	if m.modelType != ModelTypePackage {
 		return ErrSharedEventRequiresPackage
 	}
+	if signal != nil && signal.ev.ID == 0 {
+		return &ANEError{Op: "eval", Err: fmt.Errorf("signal shared event is closed")}
+	}
+	if wait != nil && wait.ev.ID == 0 {
+		return &ANEError{Op: "eval", Err: fmt.Errorf("wait shared event is closed")}
+	}
+	if err := m.beginEval(); err != nil {
+		return err
+	}
+	defer m.endEval()
 
-	m.mu.Lock()
-	m.sharedEventUsed = true
-	m.mu.Unlock()
+	// Drain autoreleased ObjC wrappers created for this shared-event request
+	// once the request has completed and been unmapped.
+	defer drainPool(newPool())
+
+	timedOut := false
 
 	signalArr := foundation.NewNSMutableArray()
-	defer signalArr.Release()
+	defer func() {
+		if !timedOut {
+			signalArr.Release()
+		}
+	}()
 	if signal != nil {
 		symbolIndex := 0
 		if len(m.outputLayouts) > 0 && m.outputLayouts[0].SymbolIndex >= 0 {
@@ -153,7 +170,11 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	}
 
 	waitArr := foundation.NewNSMutableArray()
-	defer waitArr.Release()
+	defer func() {
+		if !timedOut {
+			waitArr.Release()
+		}
+	}()
 	var waitEvtObj objectivec.IObject
 	if wait != nil {
 		waitEvtClass := appleneuralengine.GetANESharedWaitEventClass()
@@ -174,7 +195,14 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	if err != nil {
 		return err
 	}
+	// Retain req explicitly so its lifetime does not depend on the autorelease
+	// pool and remains valid if completion times out.
+	objectivec.ObjectFromID(req.ID).Retain()
 	defer func() {
+		if timedOut {
+			return
+		}
+		objectivec.ObjectFromID(req.ID).Release()
 		for _, obj := range reqObjects {
 			if obj != nil && obj.GetID() != 0 {
 				objectivec.ObjectFromID(obj.GetID()).Release()
@@ -198,7 +226,11 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	}()
 
 	opts := foundation.NewNSMutableDictionary()
-	defer opts.Release()
+	defer func() {
+		if !timedOut {
+			opts.Release()
+		}
+	}()
 	if cfg.DisableIOFencesUseSharedEvents {
 		opts.SetObjectForKey(
 			foundation.GetNSNumberClass().NumberWithBool(true),
@@ -225,25 +257,37 @@ func (m *Model) evalWithSharedEvents(wait *SharedEvent, waitValue uint64, signal
 	cbBinding := req.SetCompletionHandlerRetained(func(ok bool) {
 		doneOnce.Do(func() { doneCh <- ok })
 	})
-	defer cbBinding.Release()
+	defer func() {
+		if !timedOut {
+			cbBinding.Release()
+		}
+	}()
 
 	unmap, err := m.mapRequestWithFallback(req)
 	if err != nil {
 		return wrapErr("map", err)
 	}
-	defer unmap()
+	defer func() {
+		if !timedOut {
+			unmap()
+		}
+	}()
 
 	preferDirect := os.Getenv("ANE_SHARED_USE_DIRECT") != ""
 	if err := m.evaluateRequestWithOptions(req, opts, preferDirect); err != nil {
 		return wrapErr("eval", err)
 	}
 
+	timer := time.NewTimer(sharedEventCompletionTimeout)
+	defer timer.Stop()
 	select {
 	case cbOK := <-doneCh:
 		if !cbOK {
 			return &ANEError{Op: "eval", Err: fmt.Errorf("shared-event completion handler reported failure")}
 		}
-	case <-time.After(defaultSharedEventCompletionTimeout):
+	case <-timer.C:
+		timedOut = true
+		m.markAbandonedEvent()
 		return &ANEError{Op: "eval", Err: fmt.Errorf("timed out waiting for shared-event completion handler")}
 	}
 	return nil

@@ -39,12 +39,79 @@ type Model struct {
 	inputLayouts  []TensorLayout
 	outputLayouts []TensorLayout
 
-	procedures      map[string]*procedureState
-	mu              sync.Mutex
-	mapped          bool // IOSurfaces are mapped
-	closed          bool
-	sharedEventUsed bool
-	objsRetained    bool // retainObjects has claimed the ObjC objects below
+	procedures     map[string]*procedureState
+	mu             sync.Mutex
+	inFlightCond   *sync.Cond
+	inFlight       int
+	abandonedEvent bool
+	evalPlans      map[*MultiSurfaceEvalPlan]struct{}
+	mapped         bool // IOSurfaces are mapped
+	closed         bool
+	objsRetained   bool // retainObjects has claimed the ObjC objects below
+}
+
+// beginEval records an in-flight evaluation so Close waits for it to finish
+// before unmapping, unloading, and releasing resources.
+func (m *Model) beginEval() error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.closed {
+		return &ANEError{Op: "eval", Err: fmt.Errorf("model is closed")}
+	}
+	m.inFlight++
+	return nil
+}
+
+// endEval balances beginEval and wakes Close when no evaluations remain.
+func (m *Model) endEval() {
+	m.mu.Lock()
+	m.inFlight--
+	if m.inFlight == 0 && m.inFlightCond != nil {
+		m.inFlightCond.Broadcast()
+	}
+	m.mu.Unlock()
+}
+
+// markAbandonedEvent records that a shared-event request timed out without
+// completion, so Close must not unmap, unload, or release resources that the
+// hardware or driver may still reference.
+func (m *Model) markAbandonedEvent() {
+	m.mu.Lock()
+	m.abandonedEvent = true
+	m.mu.Unlock()
+}
+
+func (m *Model) registerEvalPlan(p *MultiSurfaceEvalPlan) error {
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	if m.closed {
+		return &ANEError{Op: "evalplan", Err: fmt.Errorf("model is closed")}
+	}
+	if m.evalPlans == nil {
+		m.evalPlans = make(map[*MultiSurfaceEvalPlan]struct{})
+	}
+	m.evalPlans[p] = struct{}{}
+	return nil
+}
+
+func (m *Model) unregisterEvalPlan(p *MultiSurfaceEvalPlan) {
+	m.mu.Lock()
+	delete(m.evalPlans, p)
+	m.mu.Unlock()
+}
+
+// waitInFlightLocked waits until all in-flight evaluations finish.
+// Caller must hold m.mu.
+func (m *Model) waitInFlightLocked() {
+	if m.inFlight == 0 {
+		return
+	}
+	if m.inFlightCond == nil {
+		m.inFlightCond = sync.NewCond(&m.mu)
+	}
+	for m.inFlight > 0 {
+		m.inFlightCond.Wait()
+	}
 }
 
 // retainObjects claims the ObjC objects the Model keeps. They arrive from
@@ -373,6 +440,11 @@ func (m *Model) ReadOutputFP16Channels(i, channel int, data []float32) error {
 
 // Eval executes the model on the ANE hardware.
 func (m *Model) Eval() error {
+	if err := m.beginEval(); err != nil {
+		return err
+	}
+	defer m.endEval()
+
 	if !m.request.Validate() {
 		return &ANEError{Op: "eval", Err: fmt.Errorf("request validation failed")}
 	}
@@ -389,6 +461,7 @@ func (m *Model) Eval() error {
 
 func (m *Model) evalMIL() error {
 	emptyOpts := foundation.NewNSMutableDictionary()
+	defer emptyOpts.Release()
 	return m.evaluateRequestWithOptions(m.request, emptyOpts, true)
 }
 
@@ -420,22 +493,54 @@ func (m *Model) unmapModelRequest(req appleneuralengine.ANERequest) {
 	case ModelTypeMIL:
 		m.inMemModel.UnmapIOSurfacesWithRequest(req)
 	case ModelTypePackage:
-		if !m.sharedEventUsed {
+		if !m.abandonedEvent {
 			m.aneClient.UnmapIOSurfacesWithModelRequest(m.aneModel, req)
 		}
 	}
 }
 
-// Close releases the model's resources. It reports a failed unload, but
-// releases the surfaces, staging directory and ObjC objects either way.
+// Close releases the model's resources after draining any active eval plans
+// and in-flight evaluations. It reports a failed unload, but releases the
+// surfaces, staging directory, and ObjC objects whenever no uncompleted
+// shared-event request remains in flight.
 func (m *Model) Close() error {
 	m.mu.Lock()
-	defer m.mu.Unlock()
 	if m.closed {
+		m.mu.Unlock()
 		return nil
 	}
 	m.closed = true
 	runtime.SetFinalizer(m, nil)
+
+	// Detach active MultiSurfaceEvalPlans so they finish waiting for in-flight
+	// shared-event completions and unmap before we unload the model.
+	var plans []*MultiSurfaceEvalPlan
+	if len(m.evalPlans) > 0 {
+		plans = make([]*MultiSurfaceEvalPlan, 0, len(m.evalPlans))
+		for p := range m.evalPlans {
+			plans = append(plans, p)
+		}
+		m.evalPlans = nil
+	}
+	m.mu.Unlock()
+
+	for _, p := range plans {
+		_ = p.Close()
+	}
+
+	m.mu.Lock()
+	defer m.mu.Unlock()
+	m.waitInFlightLocked()
+
+	if m.abandonedEvent {
+		if m.tmpDir != "" {
+			os.RemoveAll(m.tmpDir)
+			m.tmpDir = ""
+		}
+		return &ANEError{Op: "unload", Err: fmt.Errorf("shared-event evaluation did not complete before close")}
+	}
+
+	defer drainPool(newPool())
 
 	for _, procedure := range m.procedures {
 		procedure.release()
@@ -453,13 +558,8 @@ func (m *Model) Close() error {
 		ok, err := m.inMemModel.UnloadWithQoSError(m.qos)
 		unloadErr = boolNSError("unload failed", ok, err)
 	case ModelTypePackage:
-		if m.sharedEventUsed {
-			// Package-model unload after a shared-event eval still crashes inside
-			// AppleNeuralEngine on this host. Skip unload but still release IOSurfaces below.
-		} else {
-			ok, err := m.aneClient.UnloadModelOptionsQosError(m.aneModel, nil, m.qos)
-			unloadErr = boolNSError("unload failed", ok, err)
-		}
+		ok, err := m.aneClient.UnloadModelOptionsQosError(m.aneModel, nil, m.qos)
+		unloadErr = boolNSError("unload failed", ok, err)
 	}
 
 	// Release all IOSurface refs. IOSurfaceCreate returns +1; balance here.
@@ -473,11 +573,11 @@ func (m *Model) Close() error {
 		m.tmpDir = ""
 	}
 
-	// Balance retainObjects. Skipped after a shared-event eval for the same
-	// reason the unload above is: dealloc reaches the code that crashes.
-	if m.objsRetained && !m.sharedEventUsed {
-		for _, id := range m.objcRefs() {
-			objectivec.ObjectFromID(id).Release()
+	// Balance retainObjects in reverse order (request -> model -> client).
+	if m.objsRetained {
+		refs := m.objcRefs()
+		for i := len(refs) - 1; i >= 0; i-- {
+			objectivec.ObjectFromID(refs[i]).Release()
 		}
 	}
 	m.objsRetained = false
