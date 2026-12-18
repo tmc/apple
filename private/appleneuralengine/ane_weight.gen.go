@@ -129,6 +129,10 @@ func NewANEWeightWithCoder(coder objectivec.IObject) ANEWeight {
 
 func NewANEWeightWithWeightSymbol(symbol objectivec.IObject) ANEWeight {
 	instance := getANEWeightClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithWeightSymbol:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEWeight{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWeightSymbol:"), symbol)
 	return ANEWeightFromID(rv)
 }

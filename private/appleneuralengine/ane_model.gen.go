@@ -252,6 +252,10 @@ func NewANEModelWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifier
 
 func NewANEModelWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringIdMpsConstantsExternConstantsProgramHandleIntermediateBufferHandleQueueDepthPerfStatsMaskState(url foundation.NSURL, url2 foundation.NSURL, uid objectivec.IObject, key objectivec.IObject, source int64, uRLIdentifier objectivec.IObject, attributes objectivec.IObject, url3 bool, string_id uint64, id bool, constants objectivec.IObject, constants2 objectivec.IObject, handle uint64, handle2 uint64, depth int8, mask uint32, state uint64) ANEModel {
 	instance := getANEModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelAtURL:sourceURL:UUID:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:string_id:generateNewStringId:mpsConstants:externConstants:programHandle:intermediateBufferHandle:queueDepth:perfStatsMask:state:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelAtURL:sourceURL:UUID:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:string_id:generateNewStringId:mpsConstants:externConstants:programHandle:intermediateBufferHandle:queueDepth:perfStatsMask:state:"), url, url2, uid, key, source, uRLIdentifier, attributes, url3, string_id, id, constants, constants2, handle, handle2, depth, mask, state)
 	return ANEModelFromID(rv)
 }

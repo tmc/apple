@@ -148,11 +148,31 @@ func TestRuntimeGlobalVars(t *testing.T) {
 		{"KANEModelKeyNoSegmentsValue", KANEModelKeyNoSegmentsValue},
 	}
 
+	major := macOSMajorVersion(t)
+	baselineRequired := map[string]bool{
+		"KANEFDisableIOFencesUseSharedEventsKey": true,
+		"KANEFEnableFWToFWSignal":                true,
+		"KANEFInMemoryModelIdentifierKey":        true,
+		"KANEFModelDescriptionKey":               true,
+		"KANEFModelMILValue":                     true,
+		"KANEFModelPreCompiledValue":             true,
+		"KANEFModelTypeKey":                      true,
+		"KANEFPerformanceStatsMaskKey":           true,
+	}
+
+	resolved := 0
+	absentOnHost := 0
 	for _, g := range globals {
 		if g.obj.ID == 0 {
-			t.Errorf("global %s did not resolve (ID == 0)", g.name)
+			cSym := "k" + g.name[1:]
+			if major >= 26 || baselineRequired[g.name] || SymbolAvailable(cSym) {
+				t.Errorf("global %s did not resolve (ID == 0)", g.name)
+			} else {
+				absentOnHost++
+			}
 			continue
 		}
+		resolved++
 		if g.name == "KANEModelKeyNoSegmentsValue" {
 			// kANEModelKeyNoSegmentsValue is intentionally the empty NSString "".
 			continue
@@ -161,6 +181,7 @@ func TestRuntimeGlobalVars(t *testing.T) {
 			t.Errorf("global %s has empty description", g.name)
 		}
 	}
+	t.Logf("verified %d/%d global string vars (%d absent on macOS %d)", resolved, len(globals), absentOnHost, major)
 }
 
 // TestRuntimeCSymbols verifies all bound C functions resolve and safe ones
@@ -170,20 +191,35 @@ func TestRuntimeCSymbols(t *testing.T) {
 		t.Fatal("AppleNeuralEngine framework handle is 0")
 	}
 
-	symbols := []string{
+	major := macOSMajorVersion(t)
+
+	baselineSymbols := []string{
 		"ANEGetValidateNetworkSupportedVersion",
 		"ANEValidateNetworkCreate",
 		"ANEValidateNetworkCreateVMHost",
-		"ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier",
-		"ANECreateValidationResultForMILNetworkOnHost",
-		"ANECreateValidationResultForMLIRNetworkOnHost",
 		"_ANEDaemonInterface",
 		"_ANEDaemonInterfacePrivate",
 	}
-	for _, sym := range symbols {
+	for _, sym := range baselineSymbols {
 		addr, err := SymbolAddress(sym)
 		if err != nil || addr == 0 {
 			t.Errorf("SymbolAddress(%q) = (%#x, %v), want non-zero address and nil error", sym, addr, err)
+		}
+	}
+
+	macOS27Symbols := []string{
+		"ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier",
+		"ANECreateValidationResultForMILNetworkOnHost",
+		"ANECreateValidationResultForMLIRNetworkOnHost",
+	}
+	for _, sym := range macOS27Symbols {
+		addr, err := SymbolAddress(sym)
+		if major >= 27 {
+			if err != nil || addr == 0 {
+				t.Errorf("SymbolAddress(%q) = (%#x, %v), want non-zero address and nil error on macOS %d", sym, addr, err, major)
+			}
+		} else if err != nil {
+			t.Logf("macOS %d: newer C symbol %s absent (%v)", major, sym, err)
 		}
 	}
 
@@ -208,13 +244,15 @@ func TestRuntimeCSymbols(t *testing.T) {
 		t.Errorf("ANEDaemonInterfacePrivate() returned nil interface")
 	}
 
-	dict, err := ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier(objectivec.Object{ID: objc.String("conformance-test")})
-	if err != nil {
-		t.Errorf("ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier() error: %v", err)
-	} else if dict == 0 {
-		t.Errorf("ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier() returned 0")
-	} else {
-		objc.Send[struct{}](objc.ID(dict), objc.Sel("release"))
+	if major >= 27 || SymbolAvailable("ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier") {
+		dict, err := ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier(objectivec.Object{ID: objc.String("conformance-test")})
+		if err != nil {
+			t.Errorf("ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier() error: %v", err)
+		} else if dict == 0 {
+			t.Errorf("ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier() returned 0")
+		} else {
+			objc.Send[struct{}](objc.ID(dict), objc.Sel("release"))
+		}
 	}
 }
 
@@ -227,12 +265,17 @@ func TestRemovedMacOS26SymbolsAndSelectors(t *testing.T) {
 		t.Fatal("AppleNeuralEngine framework handle is 0")
 	}
 
+	major := macOSMajorVersion(t)
+
 	removedCSymbols := []string{
 		"ANEValidateNetworkCreateGenerateFailedGlobalIdentifier",
 		"ANEValidateMILNetworkOnHost",
 		"ANEValidateMLIRNetworkOnHost",
 	}
 	for _, sym := range removedCSymbols {
+		if major == 26 {
+			continue
+		}
 		addr, err := SymbolAddress(sym)
 		if err == nil || addr != 0 {
 			t.Errorf("SymbolAddress(%q) = (%#x, %v), want (0, unavailable error)", sym, addr, err)
@@ -251,7 +294,7 @@ func TestRemovedMacOS26SymbolsAndSelectors(t *testing.T) {
 	}
 
 	// Verify removed/renamed macOS 26.6.2 selectors are absent from the live
-	// runtime and no longer bound in generated files.
+	// runtime on macOS 27+ and no longer bound in generated files on any host.
 	removedSelectors := []struct {
 		className  string
 		isClassSel bool
@@ -271,6 +314,7 @@ func TestRemovedMacOS26SymbolsAndSelectors(t *testing.T) {
 	}
 
 	forbid := make(map[string]bool, len(removedSelectors))
+	presentOnOlderHost := 0
 	for _, s := range removedSelectors {
 		forbid[s.className+":"+s.selector] = true
 		cls := objc.GetClass(s.className)
@@ -286,8 +330,15 @@ func TestRemovedMacOS26SymbolsAndSelectors(t *testing.T) {
 			m = objectivec.Class_getInstanceMethod(cls, sel)
 		}
 		if m != 0 {
-			t.Errorf("expected removed macOS 26 selector [%s %s] to be absent on this host", s.className, s.selector)
+			if major >= 27 {
+				t.Errorf("expected removed macOS 26 selector [%s %s] to be absent on this host", s.className, s.selector)
+			} else {
+				presentOnOlderHost++
+			}
 		}
+	}
+	if presentOnOlderHost > 0 {
+		t.Logf("macOS %d: %d/%d legacy macOS 26 selectors are still present on host (expected prior to macOS 27)", major, presentOnOlderHost, len(removedSelectors))
 	}
 
 	wantBound := map[string]bool{
@@ -388,23 +439,43 @@ func TestRuntimeSafetyFixes(t *testing.T) {
 }
 
 type boundSendCall struct {
-	file       string
-	line       int
-	funcName   string
-	objcClass  string
-	isClassSel bool
-	selector   string
-	goRetType  string
-	goArgTypes []string
-	guarded    bool // guarded by objc.RespondsToSelector
+	file           string
+	line           int
+	funcName       string
+	objcClass      string
+	isClassSel     bool
+	selector       string
+	goRetType      string
+	goArgTypes     []string
+	guarded        bool // guarded by explicit objc.RespondsToSelector
+	sendIfResponds bool // dispatched via objc.SendIfResponds
 }
 
 // TestRuntimeObjCConformance parses every non-test Go file in this package and
 // verifies every bound ObjC class, selector, arity, return type, and argument
 // type encoding against the live AppleNeuralEngine.framework runtime.
+//
+// On older macOS hosts (e.g. macOS 15), classes and selectors introduced in
+// newer macOS releases that are dispatched via objc.SendIfResponds are counted
+// separately as guarded-absent rather than failing ABI conformance, while
+// direct objc.Send calls, core baseline classes, and all live type encodings
+// are enforced strictly on every host.
 func TestRuntimeObjCConformance(t *testing.T) {
 	if frameworkHandle == 0 {
 		t.Fatal("AppleNeuralEngine framework handle is 0")
+	}
+	major := macOSMajorVersion(t)
+
+	coreRequiredClasses := map[string]bool{
+		"_ANEClient":                   true,
+		"_ANEDeviceInfo":               true,
+		"_ANEInMemoryModel":            true,
+		"_ANEInMemoryModelDescriptor":  true,
+		"_ANEIOSurfaceObject":          true,
+		"_ANEModel":                    true,
+		"_ANERequest":                  true,
+		"_ANEStrings":                  true,
+		"_ANEVirtualClient":            true,
 	}
 
 	fset := token.NewFileSet()
@@ -415,6 +486,7 @@ func TestRuntimeObjCConformance(t *testing.T) {
 
 	// Map Go receiver type names (e.g. "ANEClient", "ANEClientClass") to ObjC class names (e.g. "_ANEClient").
 	goTypeToObjCClass := map[string]string{}
+	fileToObjCClass := map[string]string{}
 	parsedFiles := map[string]*ast.File{}
 
 	for _, e := range entries {
@@ -449,10 +521,7 @@ func TestRuntimeObjCConformance(t *testing.T) {
 			return true
 		})
 		if fileObjCClass != "" {
-			// Verify the live class resolves.
-			if cls := objc.GetClass(fileObjCClass); cls == 0 {
-				t.Errorf("%s: objc.GetClass(%q) == 0", name, fileObjCClass)
-			}
+			fileToObjCClass[name] = fileObjCClass
 			// Record struct types declared in this file.
 			for _, decl := range f.Decls {
 				gd, ok := decl.(*ast.GenDecl)
@@ -629,15 +698,16 @@ func TestRuntimeObjCConformance(t *testing.T) {
 
 				pos := fset.Position(call.Pos())
 				calls = append(calls, boundSendCall{
-					file:       name,
-					line:       pos.Line,
-					funcName:   fd.Name.Name,
-					objcClass:  recvObjCClass,
-					isClassSel: isClassSel,
-					selector:   selName,
-					goRetType:  exprString(fset, idx.Index),
-					goArgTypes: goArgTypes,
-					guarded:    guardedSels[selName],
+					file:           name,
+					line:           pos.Line,
+					funcName:       fd.Name.Name,
+					objcClass:      recvObjCClass,
+					isClassSel:     isClassSel,
+					selector:       selName,
+					goRetType:      exprString(fset, idx.Index),
+					goArgTypes:     goArgTypes,
+					guarded:        guardedSels[selName],
+					sendIfResponds: selExpr.Sel.Name == "SendIfResponds",
 				})
 				return true
 			})
@@ -648,10 +718,36 @@ func TestRuntimeObjCConformance(t *testing.T) {
 		t.Fatal("failed to discover any objc.Send/SendIfResponds calls")
 	}
 
+	// Track whether any direct (unguarded) objc.Send targets each class.
+	classHasDirectSend := map[string]bool{}
+	for _, c := range calls {
+		if !c.guarded && !c.sendIfResponds {
+			classHasDirectSend[c.objcClass] = true
+		}
+	}
+
+	guardedAbsentClasses := map[string]bool{}
+	for fname, clsName := range fileToObjCClass {
+		if objc.GetClass(clsName) == 0 {
+			if major >= 27 || coreRequiredClasses[clsName] || classHasDirectSend[clsName] {
+				t.Errorf("%s: objc.GetClass(%q) == 0", fname, clsName)
+			} else {
+				guardedAbsentClasses[clsName] = true
+			}
+		}
+	}
+
 	checked := 0
+	checkedDirect := 0
+	checkedGuarded := 0
+	guardedAbsentCalls := 0
 	for _, c := range calls {
 		cls := objc.GetClass(c.objcClass)
 		if cls == 0 {
+			if major < 27 && !coreRequiredClasses[c.objcClass] && (c.guarded || c.sendIfResponds) {
+				guardedAbsentCalls++
+				continue
+			}
 			t.Errorf("%s:%d (%s): class %s not found", c.file, c.line, c.funcName, c.objcClass)
 			continue
 		}
@@ -665,6 +761,11 @@ func TestRuntimeObjCConformance(t *testing.T) {
 		}
 		if method == 0 {
 			if c.guarded {
+				guardedAbsentCalls++
+				continue
+			}
+			if major < 27 && c.sendIfResponds {
+				guardedAbsentCalls++
 				continue
 			}
 			kind := "-"
@@ -710,9 +811,18 @@ func TestRuntimeObjCConformance(t *testing.T) {
 			}
 		}
 		checked++
+		if c.sendIfResponds {
+			checkedGuarded++
+		} else {
+			checkedDirect++
+		}
 	}
 
-	t.Logf("verified %d live objc.Send/SendIfResponds calls across %d bound Go types", checked, len(goTypeToObjCClass))
+	if checked < 700 {
+		t.Fatalf("verified only %d live calls, want >= 700", checked)
+	}
+	t.Logf("verified %d live calls (%d direct, %d SendIfResponds) across %d bound Go types; guarded-absent: %d classes, %d calls (macOS %d)",
+		checked, checkedDirect, checkedGuarded, len(goTypeToObjCClass), len(guardedAbsentClasses), guardedAbsentCalls, major)
 }
 
 func extractSelLit(expr ast.Expr) (string, bool) {

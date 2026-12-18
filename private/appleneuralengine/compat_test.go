@@ -4,13 +4,29 @@ package appleneuralengine
 
 import (
 	"errors"
+	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
+
+func macOSMajorVersion(t testing.TB) int {
+	t.Helper()
+	ver, err := syscall.Sysctl("kern.osproductversion")
+	if err != nil {
+		t.Fatalf("sysctl kern.osproductversion: %v", err)
+	}
+	majorStr, _, _ := strings.Cut(strings.TrimSpace(ver), ".")
+	major, err := strconv.Atoi(majorStr)
+	if err != nil {
+		t.Fatalf("parse macOS major version from %q: %v", ver, err)
+	}
+	return major
+}
 
 func TestModelWithMILTextWeightsOptionsPlistIsMILModelFallback(t *testing.T) {
 	if frameworkHandle == 0 {
@@ -103,14 +119,13 @@ func TestCSymbolAvailabilityAndSimulatedUnavailable(t *testing.T) {
 		t.Fatal("AppleNeuralEngine framework handle is 0")
 	}
 
-	// Available symbols across macOS 15/26/27 and macOS 27.2.1.
+	major := macOSMajorVersion(t)
+
+	// Baseline symbols required across macOS 15/26/27+.
 	for _, sym := range []string{
 		"ANEGetValidateNetworkSupportedVersion",
 		"_ANEDaemonInterface",
 		"_ANEDaemonInterfacePrivate",
-		"ANECreateValidationResultForMILNetworkOnHost",
-		"ANECreateValidationResultForMLIRNetworkOnHost",
-		"ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier",
 	} {
 		if !SymbolAvailable(sym) {
 			t.Errorf("SymbolAvailable(%q) = false, want true", sym)
@@ -120,22 +135,66 @@ func TestCSymbolAvailabilityAndSimulatedUnavailable(t *testing.T) {
 		}
 	}
 
-	// Unavailable macOS 26 renamed symbols and synthetic missing symbol.
+	// macOS 27+ validation C symbols: required on macOS 27+, capability-checked
+	// on older macOS releases such as macOS 15.
+	for _, sym := range []string{
+		"ANECreateValidationResultForMILNetworkOnHost",
+		"ANECreateValidationResultForMLIRNetworkOnHost",
+		"ANECreateValidationResultForNetworkCreateGenerateFailedGlobalIdentifier",
+	} {
+		avail := SymbolAvailable(sym)
+		err := SymbolError(sym)
+		if major >= 27 {
+			if !avail {
+				t.Errorf("SymbolAvailable(%q) = false, want true on macOS %d", sym, major)
+			}
+			if err != nil {
+				t.Errorf("SymbolError(%q) = %v, want nil on macOS %d", sym, err, major)
+			}
+			continue
+		}
+		if avail != (err == nil) {
+			t.Errorf("SymbolAvailable(%q) = %v inconsistent with SymbolError = %v", sym, avail, err)
+		}
+		if !avail && !strings.Contains(err.Error(), "unavailable on this system") {
+			t.Errorf("SymbolError(%q) = %q, want unavailable-on-this-system", sym, err.Error())
+		}
+		if !avail {
+			t.Logf("macOS %d: newer validation symbol %s absent as expected", major, sym)
+		}
+	}
+
+	// Renamed macOS 26 symbols: absent on macOS 15 and macOS 27+, capability-checked on macOS 26.
 	for _, sym := range []string{
 		"ANEValidateMILNetworkOnHost",
 		"ANEValidateMLIRNetworkOnHost",
 		"ANEValidateNetworkCreateGenerateFailedGlobalIdentifier",
-		"ANENonexistentSymbolForCompatTest",
 	} {
-		if SymbolAvailable(sym) {
-			t.Errorf("SymbolAvailable(%q) = true, want false", sym)
-		}
+		avail := SymbolAvailable(sym)
 		err := SymbolError(sym)
-		if err == nil {
-			t.Errorf("SymbolError(%q) = nil, want unavailable error", sym)
-		} else if !strings.Contains(err.Error(), "unavailable on this system") {
-			t.Errorf("SymbolError(%q) = %q, want unavailable-on-this-system", sym, err.Error())
+		if major != 26 {
+			if avail {
+				t.Errorf("SymbolAvailable(%q) = true, want false on macOS %d", sym, major)
+			}
+			if err == nil {
+				t.Errorf("SymbolError(%q) = nil, want unavailable error", sym)
+			} else if !strings.Contains(err.Error(), "unavailable on this system") {
+				t.Errorf("SymbolError(%q) = %q, want unavailable-on-this-system", sym, err.Error())
+			}
+		} else if avail != (err == nil) {
+			t.Errorf("SymbolAvailable(%q) = %v inconsistent with SymbolError = %v", sym, avail, err)
 		}
+	}
+
+	// Synthetic missing symbol must always be unavailable.
+	const missingSym = "ANENonexistentSymbolForCompatTest"
+	if SymbolAvailable(missingSym) {
+		t.Errorf("SymbolAvailable(%q) = true, want false", missingSym)
+	}
+	if err := SymbolError(missingSym); err == nil {
+		t.Errorf("SymbolError(%q) = nil, want unavailable error", missingSym)
+	} else if !strings.Contains(err.Error(), "unavailable on this system") {
+		t.Errorf("SymbolError(%q) = %q, want unavailable-on-this-system", missingSym, err.Error())
 	}
 
 	// Simulated unavailable macOS 27.2.1 symbol (e.g. running on macOS 15 or 26).

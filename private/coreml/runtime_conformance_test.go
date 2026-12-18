@@ -12,6 +12,7 @@ import (
 	"path/filepath"
 	"strconv"
 	"strings"
+	"syscall"
 	"testing"
 	"unsafe"
 
@@ -45,16 +46,31 @@ func exprString(fset *token.FileSet, expr ast.Expr) string {
 	return sb.String()
 }
 
+func macOSMajorVersion(t testing.TB) int {
+	t.Helper()
+	ver, err := syscall.Sysctl("kern.osproductversion")
+	if err != nil {
+		t.Fatalf("sysctl kern.osproductversion: %v", err)
+	}
+	majorStr, _, _ := strings.Cut(strings.TrimSpace(ver), ".")
+	major, err := strconv.Atoi(majorStr)
+	if err != nil {
+		t.Fatalf("parse macOS major version from %q: %v", ver, err)
+	}
+	return major
+}
+
 type boundSendCall struct {
-	file       string
-	line       int
-	funcName   string
-	objcClass  string
-	isClassSel bool
-	selector   string
-	goRetType  string
-	goArgTypes []string
-	guarded    bool
+	file           string
+	line           int
+	funcName       string
+	objcClass      string
+	isClassSel     bool
+	selector       string
+	goRetType      string
+	goArgTypes     []string
+	guarded        bool // guarded by explicit objc.RespondsToSelector
+	sendIfResponds bool // dispatched via objc.SendIfResponds
 }
 
 // TestRepairedSelectorsAndDroppedAbsences verifies that repaired property
@@ -130,9 +146,26 @@ func TestRepairedSelectorsAndDroppedAbsences(t *testing.T) {
 // TestRuntimeObjCConformance parses every non-test Go file in private/coreml
 // and verifies every bound ObjC class, selector, arity, return type, and
 // argument type encoding against the live CoreML.framework runtime.
+//
+// On older macOS hosts (e.g. macOS 15), classes and selectors introduced in
+// newer macOS releases that are dispatched via objc.SendIfResponds are counted
+// separately as guarded-absent rather than failing ABI conformance, while
+// direct objc.Send calls, core baseline classes, and all live type encodings
+// are enforced strictly on every host.
 func TestRuntimeObjCConformance(t *testing.T) {
 	if frameworkHandle == 0 {
 		t.Fatal("CoreML framework handle is 0")
+	}
+	major := macOSMajorVersion(t)
+
+	coreRequiredClasses := map[string]bool{
+		"MLFeatureDescription":         true,
+		"MLFeatureValue":               true,
+		"MLModelConfiguration":         true,
+		"MLMultiArray":                 true,
+		"MLPredictionOptions":          true,
+		"MLE5ExecutionStream":          true,
+		"MLE5ExecutionStreamOperation": true,
 	}
 
 	fset := token.NewFileSet()
@@ -142,6 +175,7 @@ func TestRuntimeObjCConformance(t *testing.T) {
 	}
 
 	goTypeToObjCClass := map[string]string{}
+	fileToObjCClass := map[string]string{}
 	localIntTypes := map[string]bool{}
 	parsedFiles := map[string]*ast.File{}
 
@@ -204,9 +238,7 @@ func TestRuntimeObjCConformance(t *testing.T) {
 		}
 
 		if fileObjCClass != "" {
-			if cls := objc.GetClass(fileObjCClass); cls == 0 {
-				t.Errorf("%s: objc.GetClass(%q) == 0", name, fileObjCClass)
-			}
+			fileToObjCClass[name] = fileObjCClass
 		}
 	}
 
@@ -363,15 +395,16 @@ func TestRuntimeObjCConformance(t *testing.T) {
 
 				pos := fset.Position(call.Pos())
 				calls = append(calls, boundSendCall{
-					file:       name,
-					line:       pos.Line,
-					funcName:   fd.Name.Name,
-					objcClass:  recvObjCClass,
-					isClassSel: isClassSel,
-					selector:   selName,
-					goRetType:  exprString(fset, idx.Index),
-					goArgTypes: goArgTypes,
-					guarded:    guardedSels[selName],
+					file:           name,
+					line:           pos.Line,
+					funcName:       fd.Name.Name,
+					objcClass:      recvObjCClass,
+					isClassSel:     isClassSel,
+					selector:       selName,
+					goRetType:      exprString(fset, idx.Index),
+					goArgTypes:     goArgTypes,
+					guarded:        guardedSels[selName],
+					sendIfResponds: selExpr.Sel.Name == "SendIfResponds",
 				})
 				return true
 			})
@@ -382,10 +415,36 @@ func TestRuntimeObjCConformance(t *testing.T) {
 		t.Fatal("failed to discover any objc.Send/SendIfResponds calls")
 	}
 
+	// Track whether any direct (unguarded) objc.Send targets each class.
+	classHasDirectSend := map[string]bool{}
+	for _, c := range calls {
+		if !c.guarded && !c.sendIfResponds {
+			classHasDirectSend[c.objcClass] = true
+		}
+	}
+
+	guardedAbsentClasses := map[string]bool{}
+	for fname, clsName := range fileToObjCClass {
+		if objc.GetClass(clsName) == 0 {
+			if major >= 27 || coreRequiredClasses[clsName] || classHasDirectSend[clsName] {
+				t.Errorf("%s: objc.GetClass(%q) == 0", fname, clsName)
+			} else {
+				guardedAbsentClasses[clsName] = true
+			}
+		}
+	}
+
 	checked := 0
+	checkedDirect := 0
+	checkedGuarded := 0
+	guardedAbsentCalls := 0
 	for _, c := range calls {
 		cls := objc.GetClass(c.objcClass)
 		if cls == 0 {
+			if major < 27 && !coreRequiredClasses[c.objcClass] && (c.guarded || c.sendIfResponds) {
+				guardedAbsentCalls++
+				continue
+			}
 			t.Errorf("%s:%d (%s): class %s not found", c.file, c.line, c.funcName, c.objcClass)
 			continue
 		}
@@ -399,6 +458,11 @@ func TestRuntimeObjCConformance(t *testing.T) {
 		}
 		if method == 0 {
 			if c.guarded {
+				guardedAbsentCalls++
+				continue
+			}
+			if major < 27 && c.sendIfResponds {
+				guardedAbsentCalls++
 				continue
 			}
 			// Swift root classes (CoreML.*, _TtC*) inherit from Swift._SwiftObject
@@ -456,12 +520,18 @@ func TestRuntimeObjCConformance(t *testing.T) {
 			}
 		}
 		checked++
+		if c.sendIfResponds {
+			checkedGuarded++
+		} else {
+			checkedDirect++
+		}
 	}
 
 	if checked < 3000 {
 		t.Fatalf("verified only %d live calls, want >= 3000", checked)
 	}
-	t.Logf("verified %d live objc.Send/SendIfResponds calls across %d bound Go types", checked, len(goTypeToObjCClass))
+	t.Logf("verified %d live calls (%d direct, %d SendIfResponds) across %d bound Go types; guarded-absent: %d classes, %d calls (macOS %d)",
+		checked, checkedDirect, checkedGuarded, len(goTypeToObjCClass), len(guardedAbsentClasses), guardedAbsentCalls, major)
 }
 
 // embeddedPublicClass returns X when f declares a companion type X that
