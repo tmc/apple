@@ -9,6 +9,7 @@ import (
 	"testing"
 	"time"
 
+	"github.com/tmc/apple/x/appletest"
 	"github.com/tmc/apple/x/axuiautomation"
 )
 
@@ -26,9 +27,11 @@ func TestIsProcessTrusted(t *testing.T) {
 	t.Logf("IsProcessTrusted: %v", trusted)
 }
 
-// skipIfNotTrusted skips the test if accessibility permissions are not granted
+// skipIfNotTrusted skips the test if there is no interactive GUI session or
+// accessibility permissions are not granted.
 func skipIfNotTrusted(t *testing.T) {
 	t.Helper()
+	appletest.RequireGUI(t)
 	if !axuiautomation.IsProcessTrusted() {
 		t.Skip("Skipping: accessibility permissions not granted")
 	}
@@ -344,6 +347,8 @@ func TestElement_IsEnabled(t *testing.T) {
 }
 
 func TestStringCache(t *testing.T) {
+	appletest.RequireGUI(t)
+
 	// This test doesn't require accessibility - just exercises the cache
 	// by creating and closing applications
 
@@ -371,6 +376,8 @@ func TestStringCache(t *testing.T) {
 }
 
 func TestApplication_Activate(t *testing.T) {
+	skipIfNotTrusted(t)
+
 	app, err := axuiautomation.NewApplication("com.apple.finder")
 	if err != nil {
 		t.Skipf("Could not connect to Finder: %v", err)
@@ -385,6 +392,8 @@ func TestApplication_Activate(t *testing.T) {
 }
 
 func TestKeyboardEvents(t *testing.T) {
+	skipIfNotTrusted(t)
+
 	// Just verify the keyboard functions don't panic
 	// We don't actually send keys in tests to avoid side effects
 
@@ -400,6 +409,7 @@ func TestKeyboardEvents(t *testing.T) {
 
 // Benchmark tests
 func BenchmarkElementQuery_BFS(b *testing.B) {
+	appletest.RequireGUI(b)
 	if !axuiautomation.IsProcessTrusted() {
 		b.Skip("Skipping: accessibility permissions not granted")
 	}
@@ -422,6 +432,7 @@ func BenchmarkElementQuery_BFS(b *testing.B) {
 }
 
 func BenchmarkElement_Role(b *testing.B) {
+	appletest.RequireGUI(b)
 	if !axuiautomation.IsProcessTrusted() {
 		b.Skip("Skipping: accessibility permissions not granted")
 	}

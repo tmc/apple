@@ -2,6 +2,7 @@ package network
 
 import (
 	"runtime"
+	"sync"
 	"testing"
 	"time"
 
@@ -79,9 +80,27 @@ func TestBrowserHandlerLifetime(t *testing.T) {
 func TestBrowserReleaseDropsHandler(t *testing.T) {
 	var done <-chan struct{}
 	t.Run("owner", func(t *testing.T) {
+		q := dispatch.QueueCreate("test.browser")
+		t.Cleanup(q.Release)
 		b := newTestBrowser(t)
-		done = installBrowserHandler(b)
+		NWBrowserSetQueue(b, q)
+		cancelled := make(chan struct{})
+		var once sync.Once
+		p, d := watchHandler()
+		done = d
+		NWBrowserSetStateChangedHandler(b, func(state NWBrowserState, _ NWError) {
+			runtime.KeepAlive(p)
+			if state == NWBrowserStateCancelled {
+				once.Do(func() { close(cancelled) })
+			}
+		})
+		NWBrowserStart(b)
 		NWBrowserCancel(b)
+		select {
+		case <-cancelled:
+		case <-time.After(5 * time.Second):
+			t.Fatal("missing browser cancellation callback")
+		}
 	})
 	waitForRelease(t, done)
 }

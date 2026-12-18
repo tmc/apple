@@ -9,6 +9,9 @@ import (
 	"os"
 	"os/exec"
 	"path/filepath"
+	"strings"
+	"sync"
+	"syscall"
 	"testing"
 
 	"github.com/tmc/apple/x/codesign"
@@ -18,6 +21,46 @@ const (
 	resignedEnv = "APPLETEST_RESIGNED"
 	noResignEnv = "APPLETEST_NO_RESIGN"
 )
+
+var (
+	macOSVersionOnce  sync.Once
+	macOSMajor        int
+	macOSMinor        int
+	macOSPatch        int
+	guiManagerOnce    sync.Once
+	guiManagerIsAqua  bool
+)
+
+// MacOSVersion returns the running macOS product version (major, minor, patch)
+// from the kern.osproductversion sysctl. The result is cached after the first
+// call. On failure it returns 0, 0, 0.
+func MacOSVersion() (major, minor, patch int) {
+	macOSVersionOnce.Do(func() {
+		v, err := syscall.Sysctl("kern.osproductversion")
+		if err != nil {
+			return
+		}
+		macOSMajor, macOSMinor, macOSPatch = parseOSVersion(v)
+	})
+	return macOSMajor, macOSMinor, macOSPatch
+}
+
+// HasGUISession reports whether the current process is attached to an
+// interactive macOS Aqua GUI session rather than a headless SSH or background
+// session.
+func HasGUISession() bool {
+	if os.Getenv("SSH_CONNECTION") != "" || os.Getenv("SSH_CLIENT") != "" || os.Getenv("SSH_TTY") != "" {
+		return false
+	}
+	guiManagerOnce.Do(func() {
+		out, err := exec.Command("launchctl", "managername").Output()
+		if err != nil {
+			return
+		}
+		guiManagerIsAqua = strings.TrimSpace(string(out)) == "Aqua"
+	})
+	return guiManagerIsAqua
+}
 
 // HasEntitlement reports whether the current executable is signed with key.
 func HasEntitlement(key string) bool {

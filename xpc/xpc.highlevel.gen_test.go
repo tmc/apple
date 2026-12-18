@@ -1139,14 +1139,13 @@ func TestSetPeerRequirementLifecycle(t *testing.T) {
 	// unavailable-symbol error instead and the assertion would fail without
 	// trapping.
 	req, err := NewEntitlementExistsRequirement("com.example.test")
-	if err != nil {
-		if strings.Contains(err.Error(), "unavailable") || strings.Contains(err.Error(), "framework") {
-			req = &PeerRequirement{raw: pointerFromHandle(0x5678)}
-		} else {
-			t.Fatalf("NewEntitlementExistsRequirement: %v", err)
-		}
+	if err == nil {
+		defer req.Close()
+	} else if strings.Contains(err.Error(), "unavailable") || strings.Contains(err.Error(), "framework") {
+		req = &PeerRequirement{raw: pointerFromHandle(0x5678)}
+	} else {
+		t.Fatalf("NewEntitlementExistsRequirement: %v", err)
 	}
-	defer req.Close()
 	restore := requireSymbol("xpc_session_set_peer_requirement")
 	defer restore()
 

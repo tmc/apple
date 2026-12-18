@@ -7,6 +7,16 @@ import (
 	"testing"
 )
 
+// MacOSVersion returns 0, 0, 0 on non-darwin platforms.
+func MacOSVersion() (major, minor, patch int) {
+	return 0, 0, 0
+}
+
+// HasGUISession returns false on non-darwin platforms.
+func HasGUISession() bool {
+	return false
+}
+
 // HasEntitlement reports whether the current executable is signed with key.
 // On non-darwin platforms it always returns false.
 func HasEntitlement(key string) bool {
