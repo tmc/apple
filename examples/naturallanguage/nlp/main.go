@@ -24,6 +24,7 @@ import (
 	"os"
 	"runtime"
 	"strconv"
+	"unicode/utf16"
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
@@ -232,18 +233,13 @@ type tagResult struct {
 	Len   int    `json:"length"`
 }
 
-// enumerateTags runs the NLTagger enumerateTagsInRange:unit:scheme:options:usingBlock:
-// method via raw objc.Send. The generated binding exists but its block signature
-// uses *string for NLTag and unsafe.Pointer for NSRange, which doesn't match the
-// ObjC ABI (NLTag is NSString*, NSRange is a struct flattened to two registers).
-// This manual version correctly flattens the block args.
+// enumerateTags preserves the UTF-16 offsets reported by NLTagger.
 func enumerateTags(text string, scheme string, unit naturallanguage.NLTokenUnit, opts int) []tagResult {
 	tagger := naturallanguage.NewTaggerWithTagSchemes([]string{scheme})
 	tagger.SetString(text)
 
 	var results []tagResult
-	runes := []rune(text)
-	textLen := len(runes)
+	units := utf16.Encode([]rune(text))
 
 	// Block signature: void(^)(NLTag tag, NSRange.location, NSRange.length, BOOL *stop)
 	block := objc.NewBlock(func(_ objc.Block, tagID objc.ID, location uintptr, length uintptr, _ unsafe.Pointer) {
@@ -251,26 +247,23 @@ func enumerateTags(text string, scheme string, unit naturallanguage.NLTokenUnit,
 		if tagID != 0 {
 			tag = foundation.NSStringFromID(tagID).String()
 		}
-		start := int(location)
-		ln := int(length)
-		end := min(start+ln, len(runes))
-		if start > len(runes) {
+		if location > uintptr(len(units)) || length > uintptr(len(units))-location {
 			return
 		}
-		substr := string(runes[start:end])
+		substr := string(utf16.Decode(units[location : location+length]))
 
 		results = append(results, tagResult{
 			Text:  substr,
 			Tag:   tag,
-			Start: start,
-			Len:   ln,
+			Start: int(location),
+			Len:   int(length),
 		})
 	})
 	defer block.Release()
 
 	// NSRange is passed as two register values on arm64 (location, length).
 	objc.Send[objc.ID](tagger.ID, objc.Sel("enumerateTagsInRange:unit:scheme:options:usingBlock:"),
-		uintptr(0), uintptr(textLen),
+		uintptr(0), uintptr(len(units)),
 		unit,
 		objc.String(scheme),
 		uintptr(opts),
