@@ -295,11 +295,12 @@ func compileKernel(w []float32, batch, inDim, outDim int, qos uint32) (*model.Ke
 	if err != nil {
 		return nil, fmt.Errorf("build weight blob: %w", err)
 	}
+	// Leave performance counters opt-in. Forcing mask 1 can prevent the
+	// driver from mapping the same program again after Close on macOS 27.
 	k, err := model.Compile(model.CompileOptions{
-		MILText:       mil.GenConv(inDim, outDim, batch),
-		WeightBlob:    blob,
-		QoS:           qos,
-		PerfStatsMask: 1,
+		MILText:    mil.GenConv(inDim, outDim, batch),
+		WeightBlob: blob,
+		QoS:        qos,
 	})
 	if err != nil {
 		return nil, fmt.Errorf("compile kernel: %w", err)

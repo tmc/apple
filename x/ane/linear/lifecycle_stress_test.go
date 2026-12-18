@@ -40,6 +40,24 @@ func isStagingDirName(name string) bool {
 	return true
 }
 
+func TestPrepareAfterClose(t *testing.T) {
+	requireANE(t)
+	t.Setenv("ANE_PERF_STATS_MASK", "0")
+	w := make([]float32, 35)
+	for i := range w {
+		w[i] = float32(i+1) / 35
+	}
+	// Keep the weights identical so all three compiles use the same program.
+	for i := range 3 {
+		e := New(Options{})
+		err := e.Prepare(w, 3, 5, 7)
+		e.Close()
+		if err != nil {
+			t.Fatalf("prepare %d: %v", i+1, err)
+		}
+	}
+}
+
 // TestLinearLifecycleContextCancellationAndStress verifies that pre-canceled
 // contexts fail fast without compiling or leaking kernels, concurrent mixed
 // live/canceled calls are race-free, and repeated executor create/eval/close
