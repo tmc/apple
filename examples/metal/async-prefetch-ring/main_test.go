@@ -89,7 +89,13 @@ func assertRingInvariants(t *testing.T, rep *ringReport) {
 		t.Fatalf("non-positive wall times: serial=%v overlap=%v",
 			rep.Serial.WallMedian, rep.Overlapped.WallMedian)
 	}
-	if rep.OverlapSpeedup <= 1.0 {
+	wantSpeedup := float64(rep.Serial.WallMedian) / float64(rep.Overlapped.WallMedian)
+	if rep.OverlapSpeedup != wantSpeedup {
+		t.Fatalf("reported speedup = %g, want %g", rep.OverlapSpeedup, wantSpeedup)
+	}
+	// The short suite runs alongside other GPU workloads. Keep the
+	// performance comparisons for full runs on an idle machine.
+	if !testing.Short() && rep.OverlapSpeedup <= 1.0 {
 		t.Fatalf("expected overlapped prefetch ring speedup > 1.0x, got %.2fx (serial=%v, overlap=%v)",
 			rep.OverlapSpeedup, rep.Serial.WallMedian, rep.Overlapped.WallMedian)
 	}
@@ -98,7 +104,7 @@ func assertRingInvariants(t *testing.T, rep *ringReport) {
 			t.Fatalf("expected positive GPU compute counter durations: serial=%v overlap=%v",
 				rep.Serial.GPUComputeMedian, rep.Overlapped.GPUComputeMedian)
 		}
-		if rep.Overlapped.GPUIdleGapMedian >= rep.Serial.GPUIdleGapMedian {
+		if !testing.Short() && rep.Overlapped.GPUIdleGapMedian >= rep.Serial.GPUIdleGapMedian {
 			t.Fatalf("expected overlapped GPU idle gap (%v) < serial GPU idle gap (%v)",
 				rep.Overlapped.GPUIdleGapMedian, rep.Serial.GPUIdleGapMedian)
 		}
