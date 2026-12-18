@@ -9880,3 +9880,6 @@ func (w NSWindow) RequestSharingOfWindowUsingPreviewTitle(ctx context.Context, i
 	}
 	return *_errp
 }
+
+// IsNSWindow marks NSWindow and its subclasses for cross-framework inputs.
+func (NSWindow) IsNSWindow() {}

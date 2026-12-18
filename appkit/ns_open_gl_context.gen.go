@@ -310,3 +310,6 @@ func (_NSOpenGLContextClass NSOpenGLContextClass) CurrentContext() NSOpenGLConte
 	rv := objc.Send[objc.ID](objc.ID(_NSOpenGLContextClass.class), objc.Sel("currentContext"))
 	return NSOpenGLContextFromID(objc.ID(rv))
 }
+
+// IsNSOpenGLContext marks NSOpenGLContext and its subclasses for cross-framework inputs.
+func (NSOpenGLContext) IsNSOpenGLContext() {}

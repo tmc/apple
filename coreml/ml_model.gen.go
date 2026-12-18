@@ -789,3 +789,6 @@ func (m MLModel) PredictionFromFeaturesUsingStateOptions(ctx context.Context, in
 	}
 	return _res.val, _res.err
 }
+
+// IsMLModel marks MLModel and its subclasses for cross-framework inputs.
+func (MLModel) IsMLModel() {}

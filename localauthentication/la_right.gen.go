@@ -6,7 +6,6 @@ import (
 	"context"
 	"sync"
 
-	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -120,7 +119,7 @@ type ILARight interface {
 	// Performs an authorization on the right.
 	AuthorizeWithLocalizedReasonCompletion(localizedReason string, handler ErrorHandler)
 	// Performs an authorization on the right with a window context you supply.
-	AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason string, presentationContext appkit.NSWindow, handler ErrorHandler)
+	AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason string, presentationContext NSWindowInput, handler ErrorHandler)
 
 	// Topic: Deauthorizing a right
 
@@ -208,10 +207,10 @@ func (r LARight) AuthorizeWithLocalizedReasonCompletion(localizedReason string, 
 // # Discussion
 //
 // See: https://developer.apple.com/documentation/LocalAuthentication/LARight/authorize(localizedReason:in:completion:)
-func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason string, presentationContext appkit.NSWindow, handler ErrorHandler) {
+func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletion(localizedReason string, presentationContext NSWindowInput, handler ErrorHandler) {
 	_block2, _cleanup2 := NewErrorBlock(handler)
 	defer _cleanup2()
-	objc.Send[struct{}](r.ID, objc.Sel("authorizeWithLocalizedReason:inPresentationContext:completion:"), objc.String(localizedReason), presentationContext, _block2)
+	objc.Send[struct{}](r.ID, objc.Sel("authorizeWithLocalizedReason:inPresentationContext:completion:"), objc.String(localizedReason), inputID(presentationContext), _block2)
 }
 
 // Invalidates a previously authorized right.
@@ -281,7 +280,7 @@ func (r LARight) AuthorizeWithLocalizedReasonCompletionSync(ctx context.Context,
 
 // AuthorizeWithLocalizedReasonInPresentationContextCompletionSync is a synchronous wrapper around [LARight.AuthorizeWithLocalizedReasonInPresentationContextCompletion].
 // It blocks until the completion handler fires or the context is cancelled.
-func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletionSync(ctx context.Context, localizedReason string, presentationContext appkit.NSWindow) error {
+func (r LARight) AuthorizeWithLocalizedReasonInPresentationContextCompletionSync(ctx context.Context, localizedReason string, presentationContext NSWindowInput) error {
 	done := objcresult.New(func(errp *error) {
 		if *errp != nil {
 			if rel, ok := (*errp).(interface{ Release() }); ok {

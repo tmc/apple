@@ -5,7 +5,6 @@ package glkit
 import (
 	"sync"
 
-	"github.com/tmc/apple/appkit"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -140,9 +139,9 @@ func NewGLKTextureLoader() GLKTextureLoader {
 // textures asynchronously.
 //
 // See: https://developer.apple.com/documentation/GLKit/GLKTextureLoader/init(share:)
-func NewGLKTextureLoaderWithShareContext(context appkit.NSOpenGLContext) GLKTextureLoader {
+func NewGLKTextureLoaderWithShareContext(context NSOpenGLContextInput) GLKTextureLoader {
 	instance := getGLKTextureLoaderClass().Alloc()
-	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShareContext:"), context)
+	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithShareContext:"), inputID(context))
 	return GLKTextureLoaderFromID(rv)
 }
 

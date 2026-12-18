@@ -6,7 +6,6 @@ import (
 	"sync"
 	"unsafe"
 
-	"github.com/tmc/apple/coreml"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
@@ -184,9 +183,9 @@ func NewModelWithContentsOfURLError(url foundation.NSURL) (NLModel, error) {
 // model.
 //
 // See: https://developer.apple.com/documentation/NaturalLanguage/NLModel/init(mlModel:)
-func NewNLModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
+func NewNLModelWithMLModelError(mlModel MLModelInput) (NLModel, error) {
 	var errorPtr objc.ID
-	rv := objc.Send[objc.ID](objc.ID(getNLModelClass().class), objc.Sel("modelWithMLModel:error:"), mlModel.ID, unsafe.Pointer(&errorPtr))
+	rv := objc.Send[objc.ID](objc.ID(getNLModelClass().class), objc.Sel("modelWithMLModel:error:"), inputID(mlModel), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return NLModel{}, foundation.NSErrorFrom(errorPtr)
 	}
@@ -199,7 +198,7 @@ func NewNLModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
 // Deprecated: Use [NewNLModelWithMLModelError] instead.
 //
 //go:fix inline
-func NewModelWithMLModelError(mlModel *coreml.MLModel) (NLModel, error) {
+func NewModelWithMLModelError(mlModel MLModelInput) (NLModel, error) {
 	return NewNLModelWithMLModelError(mlModel)
 }
 
