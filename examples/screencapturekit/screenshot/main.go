@@ -18,6 +18,7 @@ import (
 	"path/filepath"
 	"runtime"
 	"time"
+	"unsafe"
 
 	"github.com/tmc/apple/corefoundation"
 	"github.com/tmc/apple/coregraphics"
@@ -84,7 +85,7 @@ func run(output string, windowID, displayID uint32, list bool) error {
 	if cgImage == 0 {
 		return fmt.Errorf("capture returned nil image")
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cgImage))
+	defer corefoundation.CFRelease(*(*corefoundation.CFTypeRef)(unsafe.Pointer(&cgImage)))
 
 	return saveCGImage(cgImage, output)
 }

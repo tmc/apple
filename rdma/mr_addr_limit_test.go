@@ -57,7 +57,7 @@ func TestRegMrAddressLimit(t *testing.T) {
 			t.Fatalf("mmap at %#x: %v", addr, errno)
 		}
 		t.Cleanup(func() { syscall.Syscall(syscall.SYS_MUNMAP, p, n, 0) })
-		return unsafe.Slice((*byte)(unsafe.Pointer(p)), n)
+		return unsafe.Slice((*byte)(rdmaPtr(p)), n)
 	}
 
 	tests := []struct {

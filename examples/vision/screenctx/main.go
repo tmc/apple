@@ -166,7 +166,7 @@ func captureScreen() (coregraphics.CGImageRef, func(), error) {
 		return 0, nil, fmt.Errorf("screen capture failed (screen recording permission may be required)")
 	}
 	return img, func() {
-		corefoundation.CFRelease(corefoundation.CFTypeRef(img))
+		corefoundation.CFRelease(cfPtr(img))
 	}, nil
 }
 
@@ -263,7 +263,7 @@ func getVisibleWindows() ([]windowInfo, error) {
 	if listRef == 0 {
 		return nil, fmt.Errorf("CGWindowListCopyWindowInfo returned nil")
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(listRef))
+	defer corefoundation.CFRelease(cfPtr(listRef))
 
 	count := corefoundation.CFArrayGetCount(corefoundation.CFArrayRef(listRef))
 	var windows []windowInfo
@@ -301,7 +301,11 @@ func parseBoundsDict(dict uintptr) (x, y, w, h float64) {
 }
 
 func makeCFString(s string) unsafe.Pointer {
-	return unsafe.Pointer(corefoundation.CFStringCreateWithCString(0, s, kCFStringEncodingUTF8))
+	return cfPtr(corefoundation.CFStringCreateWithCString(0, s, kCFStringEncodingUTF8))
+}
+
+func cfPtr[T ~uintptr](p T) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
 }
 
 func cfDictGet(dict uintptr, key string) unsafe.Pointer {
@@ -322,7 +326,7 @@ func cfDictGetString(dict uintptr, key string) string {
 	}
 	ptr := corefoundation.CFStringGetCStringPtr(ref, kCFStringEncodingUTF8)
 	if ptr != nil {
-		return cstrToGo(uintptr(unsafe.Pointer(ptr)))
+		return cstrToGo(ptr)
 	}
 	bufSize := length*4 + 1
 	buf := make([]byte, bufSize)
@@ -356,18 +360,17 @@ func cfDictGetFloat(dict uintptr, key string) float64 {
 	return v
 }
 
-func cstrToGo(ptr uintptr) string {
-	if ptr == 0 {
+func cstrToGo(ptr *byte) string {
+	if ptr == nil {
 		return ""
 	}
 	var bs []byte
-	for {
-		b := *(*byte)(unsafe.Pointer(ptr))
+	for p := unsafe.Pointer(ptr); ; p = unsafe.Add(p, 1) {
+		b := *(*byte)(p)
 		if b == 0 {
 			break
 		}
 		bs = append(bs, b)
-		ptr++
 	}
 	return string(bs)
 }

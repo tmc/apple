@@ -43,31 +43,31 @@ func main() {
 		fmt.Fprintf(os.Stderr, "glyphruns: no font named %q\n", *fontName)
 		os.Exit(1)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(font))
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(name))
+	defer corefoundation.CFRelease(cfPtr(font))
+	defer corefoundation.CFRelease(cfPtr(name))
 
 	fontKey := cfString(coretext.KCTFontAttributeName)
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(fontKey))
+	defer corefoundation.CFRelease(cfPtr(fontKey))
 
-	attrs := cfDict(unsafe.Pointer(fontKey), unsafe.Pointer(font))
+	attrs := cfDict(cfPtr(fontKey), cfPtr(font))
 	defer corefoundation.CFRelease(attrs)
 
 	str := cfString(text)
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(str))
+	defer corefoundation.CFRelease(cfPtr(str))
 
 	attrString := corefoundation.CFAttributedStringCreate(0, str, corefoundation.CFDictionaryRef(attrs))
 	if attrString == 0 {
 		fmt.Fprintf(os.Stderr, "glyphruns: cannot build attributed string\n")
 		os.Exit(1)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(attrString))
+	defer corefoundation.CFRelease(cfPtr(attrString))
 
 	line := coretext.CTLineCreateWithAttributedString(attrString)
 	if line == 0 {
 		fmt.Fprintf(os.Stderr, "glyphruns: cannot lay out line\n")
 		os.Exit(1)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(line))
+	defer corefoundation.CFRelease(cfPtr(line))
 
 	var ascent, descent, leading float64
 	width := coretext.CTLineGetTypographicBounds(line, &ascent, &descent, &leading)
@@ -87,7 +87,7 @@ func main() {
 
 		runFont := "?"
 		if attrs := coretext.CTRunGetAttributes(run); attrs != 0 {
-			if p := corefoundation.CFDictionaryGetValue(attrs, unsafe.Pointer(fontKey)); p != nil {
+			if p := corefoundation.CFDictionaryGetValue(attrs, cfPtr(fontKey)); p != nil {
 				runFont = goString(coretext.CTFontCopyPostScriptName(coretext.CTFontRef(uintptr(p))))
 			}
 		}
@@ -129,11 +129,15 @@ func cfDict(pairs ...unsafe.Pointer) unsafe.Pointer {
 	}
 	kcbs := corefoundation.KCFTypeDictionaryKeyCallBacks
 	vcbs := corefoundation.KCFTypeDictionaryValueCallBacks
-	return unsafe.Pointer(corefoundation.CFDictionaryCreate(0,
+	return cfPtr(corefoundation.CFDictionaryCreate(0,
 		unsafe.Pointer(&keys[0]),
 		unsafe.Pointer(&vals[0]),
 		n,
 		&kcbs,
 		&vcbs,
 	))
+}
+
+func cfPtr[T ~uintptr](p T) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
 }

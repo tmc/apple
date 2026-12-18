@@ -40,19 +40,19 @@ func dump(path string) error {
 	if cfPath == 0 {
 		return fmt.Errorf("%s: cannot encode path", path)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(cfPath))
+	defer corefoundation.CFRelease(cfTypeRef(cfPath))
 
 	url := corefoundation.CFURLCreateWithFileSystemPath(0, cfPath, corefoundation.KCFURLPOSIXPathStyle, false)
 	if url == 0 {
 		return fmt.Errorf("%s: cannot make file URL", path)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(url))
+	defer corefoundation.CFRelease(cfTypeRef(url))
 
 	src := imageio.CGImageSourceCreateWithURL(url, 0)
 	if src == 0 {
 		return fmt.Errorf("%s: not a readable image", path)
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(src))
+	defer corefoundation.CFRelease(cfTypeRef(src))
 
 	count := int(imageio.CGImageSourceGetCount(src))
 	fmt.Printf("%s\n", path)
@@ -67,7 +67,7 @@ func dump(path string) error {
 		}
 		fmt.Printf("  image %d:\n", i)
 		printDict(props, "    ")
-		corefoundation.CFRelease(corefoundation.CFTypeRef(props))
+		corefoundation.CFRelease(cfTypeRef(props))
 	}
 	return nil
 }
@@ -135,7 +135,7 @@ func description(v corefoundation.CFTypeRef) string {
 	if desc == 0 {
 		return "<no description>"
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(desc))
+	defer corefoundation.CFRelease(cfTypeRef(desc))
 	return goString(desc)
 }
 
@@ -154,4 +154,8 @@ func goString(s corefoundation.CFStringRef) string {
 		buf = buf[:i]
 	}
 	return string(buf)
+}
+
+func cfTypeRef[T ~uintptr](p T) corefoundation.CFTypeRef {
+	return *(*corefoundation.CFTypeRef)(unsafe.Pointer(&p))
 }

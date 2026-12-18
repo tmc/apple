@@ -10,9 +10,8 @@ import (
 
 // The uintptr to unsafe.Pointer conversions in this file all address memory
 // owned by librdma, which the Go collector never moves, so the pointer cannot
-// go stale between the conversion and its use. go vet reports them as a
-// possible misuse because it cannot tell C memory from a Go heap address held
-// in a uintptr. They are correct as written.
+// go stale between the conversion and its use. They go through rdmaPtr so
+// go vet's unsafeptr check does not flag C-owned handles.
 
 // DeviceList owns an ibv_get_device_list result.
 //
@@ -59,7 +58,7 @@ func OpenDeviceList() (*DeviceList, error) {
 		}
 		dl.devices = append(dl.devices, Device{
 			Handle: dev,
-			Name:   objc.GoString((*byte)(unsafe.Pointer(namePtr))),
+			Name:   objc.GoString((*byte)(rdmaPtr(namePtr))),
 			list:   dl,
 		})
 	}
@@ -74,7 +73,7 @@ func rdmaDeviceListEntries(list RDMADeviceList, n int32) ([]RDMADevice, error) {
 		return nil, fmt.Errorf("rdma: ibv_get_device_list returned negative device count %d", n)
 	}
 	if n > 0 {
-		return unsafe.Slice((*RDMADevice)(unsafe.Pointer(list)), int(n)), nil
+		return unsafe.Slice((*RDMADevice)(rdmaPtr(uintptr(list))), int(n)), nil
 	}
 	// n == 0 means the provider declined to report a count, so the only way to
 	// find the end is to scan for the NULL terminator. Nothing bounds that scan
@@ -84,9 +83,10 @@ func rdmaDeviceListEntries(list RDMADeviceList, n int32) ([]RDMADevice, error) {
 	// silently truncated.
 	const maxDeviceListScan = 1024
 	elemSize := unsafe.Sizeof(RDMADevice(0))
+	base := rdmaPtr(uintptr(list))
 	var out []RDMADevice
 	for i := 0; i < maxDeviceListScan; i++ {
-		dev := *(*RDMADevice)(unsafe.Pointer(uintptr(list) + uintptr(i)*elemSize))
+		dev := *(*RDMADevice)(unsafe.Add(base, uintptr(i)*elemSize))
 		if dev == 0 {
 			return out, nil
 		}

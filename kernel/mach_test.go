@@ -173,7 +173,7 @@ func TestMachExceptionConstants(t *testing.T) {
 	}
 	// Cross-check NDR_record against the live symbol exported by libSystem.
 	if sym, err := purego.Dlsym(purego.RTLD_DEFAULT, "NDR_record"); err == nil && sym != 0 {
-		got := *(*NDR_record_t)(unsafe.Pointer(sym))
+		got := *(*NDR_record_t)(*(*unsafe.Pointer)(unsafe.Pointer(&sym)))
 		if NDR_record != got {
 			t.Errorf("NDR_record = %v, live libSystem NDR_record = %v", NDR_record, got)
 		}

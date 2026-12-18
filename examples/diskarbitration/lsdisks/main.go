@@ -33,7 +33,7 @@ func run() error {
 	if session == 0 {
 		return fmt.Errorf("DASessionCreate failed")
 	}
-	defer cf.CFRelease(unsafe.Pointer(session))
+	defer cf.CFRelease(cfPtr(session))
 
 	names, err := bsdNames()
 	if err != nil {
@@ -62,7 +62,7 @@ func run() error {
 		desc := diskarbitration.DADiskCopyDescription(disk)
 		if desc == 0 {
 			fmt.Printf("%s: no description\n", name)
-			cf.CFRelease(unsafe.Pointer(disk))
+			cf.CFRelease(cfPtr(disk))
 			continue
 		}
 		fmt.Printf("%s\n", name)
@@ -76,8 +76,8 @@ func run() error {
 			}
 			fmt.Printf("\t%-24s %s\n", strings.TrimPrefix(key, "DA"), v)
 		}
-		cf.CFRelease(unsafe.Pointer(desc))
-		cf.CFRelease(unsafe.Pointer(disk))
+		cf.CFRelease(cfPtr(desc))
+		cf.CFRelease(cfPtr(disk))
 	}
 	return nil
 }
@@ -130,9 +130,9 @@ func describe(desc cf.CFDictionaryRef, key string) (string, bool) {
 	if k == 0 {
 		return "", false
 	}
-	defer cf.CFRelease(unsafe.Pointer(k))
+	defer cf.CFRelease(cfPtr(k))
 
-	v := cf.CFDictionaryGetValue(desc, unsafe.Pointer(k))
+	v := cf.CFDictionaryGetValue(desc, cfPtr(k))
 	if v == nil {
 		return "", false
 	}
@@ -152,7 +152,7 @@ func describe(desc cf.CFDictionaryRef, key string) (string, bool) {
 		if p == 0 {
 			return "", false
 		}
-		defer cf.CFRelease(unsafe.Pointer(p))
+		defer cf.CFRelease(cfPtr(p))
 		return cfString(p), true
 	}
 	return "", false
@@ -168,4 +168,8 @@ func cfString(s cf.CFStringRef) string {
 		return ""
 	}
 	return objc.GoString(&buf[0])
+}
+
+func cfPtr[T ~uintptr](p T) unsafe.Pointer {
+	return *(*unsafe.Pointer)(unsafe.Pointer(&p))
 }

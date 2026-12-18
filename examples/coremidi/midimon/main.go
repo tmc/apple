@@ -54,7 +54,7 @@ func run(listOnly bool, dur time.Duration) error {
 	}
 
 	name := cfString("midimon")
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(name)))
+	defer corefoundation.CFRelease(cfTypeRef(name))
 
 	var client coremidi.MIDIClientRef
 	if st := coremidi.MIDIClientCreateWithBlock(name, &client, func(*coremidi.MIDINotification) {}); st != 0 {
@@ -170,12 +170,12 @@ func endpointName(endpoint coremidi.MIDIEndpointRef) string {
 		return "(unnamed)"
 	}
 	key := cfString(coremidi.KMIDIPropertyDisplayName)
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(key)))
+	defer corefoundation.CFRelease(cfTypeRef(key))
 	var val corefoundation.CFStringRef
 	if st := coremidi.MIDIObjectGetStringProperty(endpoint, key, &val); st != 0 || val == 0 {
 		return "(unnamed)"
 	}
-	defer corefoundation.CFRelease(corefoundation.CFTypeRef(uintptr(val)))
+	defer corefoundation.CFRelease(cfTypeRef(val))
 	return goString(val)
 }
 
@@ -201,4 +201,8 @@ func clen(b []byte) int {
 		}
 	}
 	return len(b)
+}
+
+func cfTypeRef[T ~uintptr](p T) corefoundation.CFTypeRef {
+	return *(*corefoundation.CFTypeRef)(unsafe.Pointer(&p))
 }

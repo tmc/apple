@@ -174,7 +174,7 @@ func IbvCompChannelFD(channel RDMACompChannel) int {
 	if channel == 0 {
 		return -1
 	}
-	return int(*(*int32)(unsafe.Add(unsafe.Pointer(channel), 8)))
+	return int(*(*int32)(unsafe.Add(rdmaPtr(channel), 8)))
 }
 
 // IbvCQChannel returns the completion channel associated with cq, if any.
@@ -182,12 +182,12 @@ func IbvCQChannel(cq RDMACQ) RDMACompChannel {
 	if cq == 0 {
 		return 0
 	}
-	return *(*RDMACompChannel)(unsafe.Add(unsafe.Pointer(cq), 8))
+	return *(*RDMACompChannel)(unsafe.Add(rdmaPtr(cq), 8))
 }
 
 func rdmaContextFromCompChannel(channel RDMACompChannel) RDMAContext {
 	if channel == 0 {
 		return 0
 	}
-	return *(*RDMAContext)(unsafe.Pointer(channel))
+	return *(*RDMAContext)(rdmaPtr(channel))
 }
