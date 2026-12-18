@@ -118,12 +118,20 @@ func NewGTReplayShaderDebugFragment() GTReplayShaderDebugFragment {
 
 func NewGTReplayShaderDebugFragmentNoRequestID() GTReplayShaderDebugFragment {
 	instance := getGTReplayShaderDebugFragmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayShaderDebugFragment{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayShaderDebugFragmentFromID(rv)
 }
 
 func NewGTReplayShaderDebugFragmentWithCoder(coder objectivec.IObject) GTReplayShaderDebugFragment {
 	instance := getGTReplayShaderDebugFragmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayShaderDebugFragment{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayShaderDebugFragmentFromID(rv)
 }

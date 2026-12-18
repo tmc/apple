@@ -127,6 +127,10 @@ func NewCaptureMTLLogState() CaptureMTLLogState {
 
 func NewCaptureMTLLogStateWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLLogState {
 	instance := getCaptureMTLLogStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLLogState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)
 	return CaptureMTLLogStateFromID(rv)
 }

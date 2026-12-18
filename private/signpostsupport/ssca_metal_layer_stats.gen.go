@@ -237,6 +237,10 @@ func NewSSCAMetalLayerStats() SSCAMetalLayerStats {
 
 func NewSSCAMetalLayerStatsWithInFlightStats(stats objectivec.IObject) SSCAMetalLayerStats {
 	instance := getSSCAMetalLayerStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInFlightStats:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInFlightStats:"), stats)
 	return SSCAMetalLayerStatsFromID(rv)
 }

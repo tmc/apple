@@ -124,6 +124,10 @@ func NewAVVCDuckFadeDuration() AVVCDuckFadeDuration {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVVCDuckFadeDurationWithFadeInFadeOut(in objectivec.IObject, out objectivec.IObject) AVVCDuckFadeDuration {
 	instance := getAVVCDuckFadeDurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFadeIn:fadeOut:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCDuckFadeDuration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFadeIn:fadeOut:"), in, out)
 	return AVVCDuckFadeDurationFromID(rv)
 }

@@ -97,12 +97,20 @@ func NewSLSBridgedSpaceSetAbsoluteLevelOperation() SLSBridgedSpaceSetAbsoluteLev
 
 func NewSLSBridgedSpaceSetAbsoluteLevelOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceSetAbsoluteLevelOperation {
 	instance := getSLSBridgedSpaceSetAbsoluteLevelOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceSetAbsoluteLevelOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceSetAbsoluteLevelOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceSetAbsoluteLevelOperationWithSpaceIDLevel(id uint64, level int32) SLSBridgedSpaceSetAbsoluteLevelOperation {
 	instance := getSLSBridgedSpaceSetAbsoluteLevelOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:level:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceSetAbsoluteLevelOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:level:"), id, level)
 	return SLSBridgedSpaceSetAbsoluteLevelOperationFromID(rv)
 }

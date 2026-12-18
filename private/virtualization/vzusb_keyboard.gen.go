@@ -111,6 +111,10 @@ func NewVZUSBKeyboard() VZUSBKeyboard {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZUSBKeyboardWithConfiguration(configuration objectivec.IObject) VZUSBKeyboard {
 	instance := getVZUSBKeyboardClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZUSBKeyboard{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return VZUSBKeyboardFromID(rv)
 }
@@ -118,6 +122,10 @@ func NewVZUSBKeyboardWithConfiguration(configuration objectivec.IObject) VZUSBKe
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZUSBKeyboardWithTypeVirtualMachineDeviceIdentifier(type_ int64, machine objectivec.IObject, identifier uint32) VZUSBKeyboard {
 	instance := getVZUSBKeyboardClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:virtualMachine:deviceIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZUSBKeyboard{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:virtualMachine:deviceIdentifier:"), type_, machine, identifier)
 	return VZUSBKeyboardFromID(rv)
 }

@@ -109,6 +109,10 @@ func NewPLActivityCriterionTime() PLActivityCriterionTime {
 
 func NewPLActivityCriterionTimeWithInterval(interval float64) PLActivityCriterionTime {
 	instance := getPLActivityCriterionTimeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLActivityCriterionTime{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return PLActivityCriterionTimeFromID(rv)
 }

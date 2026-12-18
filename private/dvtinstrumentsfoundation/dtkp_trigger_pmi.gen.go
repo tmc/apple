@@ -102,6 +102,10 @@ func NewDTKPTriggerPMI() DTKPTriggerPMI {
 
 func NewDTKPTriggerPMIWithCounterAllocatorProviderRecountConfiguration(provider objectivec.IObject, configuration objectivec.IObject) DTKPTriggerPMI {
 	instance := getDTKPTriggerPMIClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCounterAllocatorProvider:recountConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPTriggerPMI{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCounterAllocatorProvider:recountConfiguration:"), provider, configuration)
 	return DTKPTriggerPMIFromID(rv)
 }

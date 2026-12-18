@@ -107,12 +107,20 @@ func NewXRVMRegionAnnotation() XRVMRegionAnnotation {
 
 func NewXRVMRegionAnnotationSamplingRegionInTask(region objectivec.IObject, task uint32) XRVMRegionAnnotation {
 	instance := getXRVMRegionAnnotationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initSamplingRegion:inTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMRegionAnnotation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSamplingRegion:inTask:"), region, task)
 	return XRVMRegionAnnotationFromID(rv)
 }
 
 func NewXRVMRegionAnnotationWithCoder(coder objectivec.IObject) XRVMRegionAnnotation {
 	instance := getXRVMRegionAnnotationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMRegionAnnotation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return XRVMRegionAnnotationFromID(rv)
 }

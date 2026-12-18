@@ -153,18 +153,30 @@ func NewGTMutableShaderProfilerStreamData() GTMutableShaderProfilerStreamData {
 
 func NewGTMutableShaderProfilerStreamDataWithCoder(coder objectivec.IObject) GTMutableShaderProfilerStreamData {
 	instance := getGTMutableShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMutableShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }
 
 func NewGTMutableShaderProfilerStreamDataWithNewFileFormatV2Support(v2Support bool) GTMutableShaderProfilerStreamData {
 	instance := getGTMutableShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNewFileFormatV2Support:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMutableShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNewFileFormatV2Support:"), v2Support)
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }
 
 func NewGTMutableShaderProfilerStreamDataWithPreSiBundle(bundle objectivec.IObject) GTMutableShaderProfilerStreamData {
 	instance := getGTMutableShaderProfilerStreamDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPreSiBundle:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMutableShaderProfilerStreamData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPreSiBundle:"), bundle)
 	return GTMutableShaderProfilerStreamDataFromID(rv)
 }

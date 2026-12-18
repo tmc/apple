@@ -142,6 +142,10 @@ func NewGPURawCounterSourceGroup() GPURawCounterSourceGroup {
 
 func NewGPURawCounterSourceGroupWithAcceleratorPort(port uint32) GPURawCounterSourceGroup {
 	instance := getGPURawCounterSourceGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAcceleratorPort:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GPURawCounterSourceGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAcceleratorPort:"), port)
 	return GPURawCounterSourceGroupFromID(rv)
 }

@@ -137,18 +137,30 @@ func NewGTIntKeyedDictionaryReplayer() GTIntKeyedDictionaryReplayer {
 
 func NewGTIntKeyedDictionaryReplayerWithCapacity(capacity uint64) GTIntKeyedDictionaryReplayer {
 	instance := getGTIntKeyedDictionaryReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTIntKeyedDictionaryReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), capacity)
 	return GTIntKeyedDictionaryReplayerFromID(rv)
 }
 
 func NewGTIntKeyedDictionaryReplayerWithCoder(coder objectivec.IObject) GTIntKeyedDictionaryReplayer {
 	instance := getGTIntKeyedDictionaryReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTIntKeyedDictionaryReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTIntKeyedDictionaryReplayerFromID(rv)
 }
 
 func NewGTIntKeyedDictionaryReplayerWithIntKeyedDictionary(dictionary objectivec.IObject) GTIntKeyedDictionaryReplayer {
 	instance := getGTIntKeyedDictionaryReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIntKeyedDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTIntKeyedDictionaryReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIntKeyedDictionary:"), dictionary)
 	return GTIntKeyedDictionaryReplayerFromID(rv)
 }

@@ -178,6 +178,10 @@ func NewDICreateParams() DICreateParams {
 
 func NewDICreateParamsWithCoder(coder objectivec.IObject) DICreateParams {
 	instance := getDICreateParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DICreateParamsFromID(rv)
 }
@@ -185,6 +189,10 @@ func NewDICreateParamsWithCoder(coder objectivec.IObject) DICreateParams {
 func NewDICreateParamsWithURLError(url foundation.NSURL) (DICreateParams, error) {
 	var errorPtr objc.ID
 	instance := getDICreateParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -199,6 +207,10 @@ func NewDICreateParamsWithURLError(url foundation.NSURL) (DICreateParams, error)
 func NewDICreateParamsWithURLNumBlocksError(url foundation.NSURL, blocks uint64) (DICreateParams, error) {
 	var errorPtr objc.ID
 	instance := getDICreateParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:numBlocks:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:numBlocks:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:numBlocks:error:"), url, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

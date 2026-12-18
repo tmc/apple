@@ -124,6 +124,10 @@ func NewETModelDefinition() ETModelDefinition {
 func NewETModelDefinitionWithInferenceNetworkPathError(path objectivec.IObject) (ETModelDefinition, error) {
 	var errorPtr objc.ID
 	instance := getETModelDefinitionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInferenceNetworkPath:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETModelDefinition{}, &objc.UnrecognizedSelectorError{Selector: "initWithInferenceNetworkPath:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInferenceNetworkPath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -138,6 +142,10 @@ func NewETModelDefinitionWithInferenceNetworkPathError(path objectivec.IObject) 
 func NewETModelDefinitionWithInferenceNetworkPathInferenceInputsInferenceOutputsError(path objectivec.IObject, inputs objectivec.IObject, outputs objectivec.IObject) (ETModelDefinition, error) {
 	var errorPtr objc.ID
 	instance := getETModelDefinitionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInferenceNetworkPath:inferenceInputs:inferenceOutputs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETModelDefinition{}, &objc.UnrecognizedSelectorError{Selector: "initWithInferenceNetworkPath:inferenceInputs:inferenceOutputs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInferenceNetworkPath:inferenceInputs:inferenceOutputs:error:"), path, inputs, outputs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -152,6 +160,10 @@ func NewETModelDefinitionWithInferenceNetworkPathInferenceInputsInferenceOutputs
 func NewETModelDefinitionWithTrainingNetworkPathInferenceInputsInferenceOutputsTrainingInputsTrainingOutputsTrainingControlVariableNameWithInitializerError(path objectivec.IObject, inputs objectivec.IObject, outputs objectivec.IObject, inputs2 objectivec.IObject, outputs2 objectivec.IObject, name objectivec.IObject, initializer objectivec.IObject) (ETModelDefinition, error) {
 	var errorPtr objc.ID
 	instance := getETModelDefinitionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTrainingNetworkPath:inferenceInputs:inferenceOutputs:trainingInputs:trainingOutputs:trainingControlVariableName:withInitializer:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETModelDefinition{}, &objc.UnrecognizedSelectorError{Selector: "initWithTrainingNetworkPath:inferenceInputs:inferenceOutputs:trainingInputs:trainingOutputs:trainingControlVariableName:withInitializer:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTrainingNetworkPath:inferenceInputs:inferenceOutputs:trainingInputs:trainingOutputs:trainingControlVariableName:withInitializer:error:"), path, inputs, outputs, inputs2, outputs2, name, initializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

@@ -110,18 +110,30 @@ func NewGTFileEntry() GTFileEntry {
 
 func NewGTFileEntryWithCoder(coder objectivec.IObject) GTFileEntry {
 	instance := getGTFileEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTFileEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTFileEntryFromID(rv)
 }
 
 func NewGTFileEntryWithLinkDestination(link objectivec.IObject, destination objectivec.IObject) GTFileEntry {
 	instance := getGTFileEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLink:destination:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTFileEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLink:destination:"), link, destination)
 	return GTFileEntryFromID(rv)
 }
 
 func NewGTFileEntryWithPathFileSize(path objectivec.IObject, size uint64) GTFileEntry {
 	instance := getGTFileEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPath:fileSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTFileEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPath:fileSize:"), path, size)
 	return GTFileEntryFromID(rv)
 }

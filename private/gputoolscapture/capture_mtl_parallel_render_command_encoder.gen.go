@@ -183,6 +183,10 @@ func NewCaptureMTLParallelRenderCommandEncoder() CaptureMTLParallelRenderCommand
 
 func NewCaptureMTLParallelRenderCommandEncoderWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLParallelRenderCommandEncoder {
 	instance := getCaptureMTLParallelRenderCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLParallelRenderCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)
 	return CaptureMTLParallelRenderCommandEncoderFromID(rv)
 }

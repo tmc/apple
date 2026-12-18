@@ -130,6 +130,10 @@ func NewVMUSwiftRuntimeInfo() VMUSwiftRuntimeInfo {
 
 func NewVMUSwiftRuntimeInfoWithSwiftCoreTask(core CSTypeRef, task objectivec.IObject) VMUSwiftRuntimeInfo {
 	instance := getVMUSwiftRuntimeInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSwiftCore:task:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSwiftRuntimeInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSwiftCore:task:"), core, task)
 	return VMUSwiftRuntimeInfoFromID(rv)
 }

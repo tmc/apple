@@ -101,12 +101,20 @@ func NewSLSBridgedSpaceCreateTileOperation() SLSBridgedSpaceCreateTileOperation 
 
 func NewSLSBridgedSpaceCreateTileOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceCreateTileOperation {
 	instance := getSLSBridgedSpaceCreateTileOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceCreateTileOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceCreateTileOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceCreateTileOperationWithSpaceIDValues(id uint64, values objectivec.IObject) SLSBridgedSpaceCreateTileOperation {
 	instance := getSLSBridgedSpaceCreateTileOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:values:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceCreateTileOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:values:"), id, values)
 	return SLSBridgedSpaceCreateTileOperationFromID(rv)
 }

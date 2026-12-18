@@ -121,6 +121,10 @@ func NewVZWrappingKey() VZWrappingKey {
 func NewVZWrappingKeyWithAESKeyError(aESKey objectivec.IObject) (VZWrappingKey, error) {
 	var errorPtr objc.ID
 	instance := getVZWrappingKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAESKey:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZWrappingKey{}, &objc.UnrecognizedSelectorError{Selector: "initWithAESKey:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAESKey:error:"), aESKey, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZWrappingKey{}, foundation.NSErrorFrom(errorPtr)
@@ -135,6 +139,10 @@ func NewVZWrappingKeyWithAESKeyError(aESKey objectivec.IObject) (VZWrappingKey, 
 func NewVZWrappingKeyWithAsymmetricKeyError(key security.SecKeyRef) (VZWrappingKey, error) {
 	var errorPtr objc.ID
 	instance := getVZWrappingKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAsymmetricKey:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZWrappingKey{}, &objc.UnrecognizedSelectorError{Selector: "initWithAsymmetricKey:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAsymmetricKey:error:"), key, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZWrappingKey{}, foundation.NSErrorFrom(errorPtr)
@@ -149,6 +157,10 @@ func NewVZWrappingKeyWithAsymmetricKeyError(key security.SecKeyRef) (VZWrappingK
 func NewVZWrappingKeyWithPasswordError(password objectivec.IObject) (VZWrappingKey, error) {
 	var errorPtr objc.ID
 	instance := getVZWrappingKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPassword:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZWrappingKey{}, &objc.UnrecognizedSelectorError{Selector: "initWithPassword:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPassword:error:"), password, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZWrappingKey{}, foundation.NSErrorFrom(errorPtr)

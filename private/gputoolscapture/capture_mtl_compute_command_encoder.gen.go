@@ -330,6 +330,10 @@ func NewCaptureMTLComputeCommandEncoder() CaptureMTLComputeCommandEncoder {
 
 func NewCaptureMTLComputeCommandEncoderWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLComputeCommandEncoder {
 	instance := getCaptureMTLComputeCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputeCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)
 	return CaptureMTLComputeCommandEncoderFromID(rv)
 }

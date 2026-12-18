@@ -167,6 +167,10 @@ func NewPLQLDuetInMemoryCache() PLQLDuetInMemoryCache {
 
 func NewPLQLDuetInMemoryCacheWithStartTimeWithStartargs(time float64, startargs objectivec.IObject) PLQLDuetInMemoryCache {
 	instance := getPLQLDuetInMemoryCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartTime:withStartargs:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLQLDuetInMemoryCache{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartTime:withStartargs:"), time, startargs)
 	return PLQLDuetInMemoryCacheFromID(rv)
 }

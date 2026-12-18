@@ -114,12 +114,20 @@ func NewVMUVMRegionTracker() VMUVMRegionTracker {
 
 func NewVMUVMRegionTrackerWithCoder(coder objectivec.IObject) VMUVMRegionTracker {
 	instance := getVMUVMRegionTrackerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegionTracker{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VMUVMRegionTrackerFromID(rv)
 }
 
 func NewVMUVMRegionTrackerWithStackLogReader(reader objectivec.IObject) VMUVMRegionTracker {
 	instance := getVMUVMRegionTrackerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegionTracker{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStackLogReader:"), reader)
 	return VMUVMRegionTrackerFromID(rv)
 }

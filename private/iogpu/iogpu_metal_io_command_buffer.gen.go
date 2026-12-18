@@ -138,12 +138,20 @@ func NewIOGPUMetalIOCommandBuffer() IOGPUMetalIOCommandBuffer {
 
 func NewIOGPUMetalIOCommandBufferWithQueue(queue objectivec.IObject) IOGPUMetalIOCommandBuffer {
 	instance := getIOGPUMetalIOCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalIOCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:"), queue)
 	return IOGPUMetalIOCommandBufferFromID(rv)
 }
 
 func NewIOGPUMetalIOCommandBufferWithQueueResourceListRetained(queue objectivec.IObject, list objectivec.IObject, retained bool) IOGPUMetalIOCommandBuffer {
 	instance := getIOGPUMetalIOCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithQueue:resourceList:retained:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalIOCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:resourceList:retained:"), queue, list, retained)
 	return IOGPUMetalIOCommandBufferFromID(rv)
 }

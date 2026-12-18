@@ -100,6 +100,10 @@ func NewPLSubmissionFileBDC() PLSubmissionFileBDC {
 
 func NewPLSubmissionFileBDCWithConfig(config objectivec.IObject) PLSubmissionFileBDC {
 	instance := getPLSubmissionFileBDCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionFileBDC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return PLSubmissionFileBDCFromID(rv)
 }

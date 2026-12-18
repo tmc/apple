@@ -102,6 +102,10 @@ func NewVMUGroupBy() VMUGroupBy {
 
 func NewVMUGroupByWithGraph(graph objectivec.IObject) VMUGroupBy {
 	instance := getVMUGroupByClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUGroupBy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return VMUGroupByFromID(rv)
 }

@@ -80,12 +80,20 @@ func NewDTActivityTraceTapMessage() DTActivityTraceTapMessage {
 
 func NewDTActivityTraceTapMessageAsKind(kind int32) DTActivityTraceTapMessage {
 	instance := getDTActivityTraceTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initAsKind:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTActivityTraceTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initAsKind:"), kind)
 	return DTActivityTraceTapMessageFromID(rv)
 }
 
 func NewDTActivityTraceTapMessageWithCoder(coder objectivec.IObject) DTActivityTraceTapMessage {
 	instance := getDTActivityTraceTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTActivityTraceTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTActivityTraceTapMessageFromID(rv)
 }

@@ -108,6 +108,10 @@ func NewTTSStreamingZipReader() TTSStreamingZipReader {
 
 func NewTTSStreamingZipReaderWithPathAndPassword(path objectivec.IObject, password objectivec.IObject) TTSStreamingZipReader {
 	instance := getTTSStreamingZipReaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPath:andPassword:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSStreamingZipReader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPath:andPassword:"), path, password)
 	return TTSStreamingZipReaderFromID(rv)
 }

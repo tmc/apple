@@ -80,6 +80,10 @@ func NewVMUGroupType() VMUGroupType {
 
 func NewVMUGroupTypeWithGraph(graph objectivec.IObject) VMUGroupType {
 	instance := getVMUGroupTypeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUGroupType{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return VMUGroupTypeFromID(rv)
 }

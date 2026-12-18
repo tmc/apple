@@ -124,6 +124,10 @@ func NewIOGPUMetalGLDrawable() IOGPUMetalGLDrawable {
 
 func NewIOGPUMetalGLDrawableWithDevice(device objectivec.IObject) IOGPUMetalGLDrawable {
 	instance := getIOGPUMetalGLDrawableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalGLDrawable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMetalGLDrawableFromID(rv)
 }

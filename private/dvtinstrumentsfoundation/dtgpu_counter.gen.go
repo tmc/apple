@@ -143,6 +143,10 @@ func NewDTGPUCounter() DTGPUCounter {
 
 func NewDTGPUCounterWithNameMaxValue(name objectivec.IObject, value uint64) DTGPUCounter {
 	instance := getDTGPUCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:maxValue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:maxValue:"), name, value)
 	return DTGPUCounterFromID(rv)
 }

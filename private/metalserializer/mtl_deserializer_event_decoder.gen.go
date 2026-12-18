@@ -126,6 +126,10 @@ func NewMTLDeserializerEventDecoder() MTLDeserializerEventDecoder {
 
 func NewMTLDeserializerEventDecoderWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerEventDecoder {
 	instance := getMTLDeserializerEventDecoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeserializer:commandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLDeserializerEventDecoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeserializer:commandBuffer:"), deserializer, buffer)
 	return MTLDeserializerEventDecoderFromID(rv)
 }

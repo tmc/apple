@@ -98,6 +98,10 @@ func NewCPXNotificationCenter() CPXNotificationCenter {
 
 func NewCPXNotificationCenterWithSession(session *CGXSession) CPXNotificationCenter {
 	instance := getCPXNotificationCenterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXNotificationCenter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return CPXNotificationCenterFromID(rv)
 }

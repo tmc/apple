@@ -173,18 +173,30 @@ func NewSignpostObject() SignpostObject {
 
 func NewSignpostObjectWithDictionary(dictionary objectivec.IObject) SignpostObject {
 	instance := getSignpostObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return SignpostObjectFromID(rv)
 }
 
 func NewSignpostObjectWithSubsystemCategoryNameSignpostIdScopeTimebaseRatioAttributes(subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject, id uint64, scope uint64, ratio float64, attributes objectivec.IObject) SignpostObject {
 	instance := getSignpostObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSubsystem:category:name:signpostId:scope:timebaseRatio:attributes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:name:signpostId:scope:timebaseRatio:attributes:"), subsystem, category, name, id, scope, ratio, attributes)
 	return SignpostObjectFromID(rv)
 }
 
 func NewSignpostObjectWithSubsystemCategoryTimebaseRatio(subsystem objectivec.IObject, category objectivec.IObject, ratio float64) SignpostObject {
 	instance := getSignpostObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:"), subsystem, category, ratio)
 	return SignpostObjectFromID(rv)
 }

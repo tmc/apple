@@ -102,12 +102,20 @@ func NewVMUTaskStackLogReader() VMUTaskStackLogReader {
 
 func NewVMUTaskStackLogReaderWithTask(task uint32) VMUTaskStackLogReader {
 	instance := getVMUTaskStackLogReaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskStackLogReader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUTaskStackLogReaderFromID(rv)
 }
 
 func NewVMUTaskStackLogReaderWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) VMUTaskStackLogReader {
 	instance := getVMUTaskStackLogReaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:symbolicator:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskStackLogReader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:symbolicator:"), task, symbolicator)
 	return VMUTaskStackLogReaderFromID(rv)
 }

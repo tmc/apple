@@ -112,6 +112,10 @@ func NewVMUNodeGroup() VMUNodeGroup {
 
 func NewVMUNodeGroupWithNameGraph(name objectivec.IObject, graph objectivec.IObject) VMUNodeGroup {
 	instance := getVMUNodeGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:graph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUNodeGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:graph:"), name, graph)
 	return VMUNodeGroupFromID(rv)
 }

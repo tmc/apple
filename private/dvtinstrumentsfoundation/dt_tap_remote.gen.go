@@ -100,18 +100,30 @@ func NewDTTapRemote() DTTapRemote {
 
 func NewDTTapRemoteWithConfig(config objectivec.IObject) DTTapRemote {
 	instance := getDTTapRemoteClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapRemote{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTTapRemoteFromID(rv)
 }
 
 func NewDTTapRemoteWithConfigMemoHandler(config objectivec.IObject, handler objectivec.IObject) DTTapRemote {
 	instance := getDTTapRemoteClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:memoHandler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapRemote{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:memoHandler:"), config, handler)
 	return DTTapRemoteFromID(rv)
 }
 
 func NewDTTapRemoteWithConfigMemoHandlerMessageHandlerConnection(config objectivec.IObject, handler objectivec.IObject, handler2 objectivec.IObject, connection objectivec.IObject) DTTapRemote {
 	instance := getDTTapRemoteClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:memoHandler:messageHandler:connection:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapRemote{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:memoHandler:messageHandler:connection:"), config, handler, handler2, connection)
 	return DTTapRemoteFromID(rv)
 }

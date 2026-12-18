@@ -247,6 +247,10 @@ func NewAVVoiceTriggerClient() AVVoiceTriggerClient {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVVoiceTriggerClientWithValue(init_ int64) AVVoiceTriggerClient {
 	instance := getAVVoiceTriggerClientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("init:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVoiceTriggerClient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), init_)
 	return AVVoiceTriggerClientFromID(rv)
 }

@@ -100,18 +100,30 @@ func NewSignpostContextFrameLifetime() SignpostContextFrameLifetime {
 
 func NewSignpostContextFrameLifetimeWithFrameLifetimeContextInfo(lifetime objectivec.IObject, info objectivec.IObject) SignpostContextFrameLifetime {
 	instance := getSignpostContextFrameLifetimeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrameLifetime:contextInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostContextFrameLifetime{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLifetime:contextInfo:"), lifetime, info)
 	return SignpostContextFrameLifetimeFromID(rv)
 }
 
 func NewSignpostContextFrameLifetimeWithInterval(interval objectivec.IObject) SignpostContextFrameLifetime {
 	instance := getSignpostContextFrameLifetimeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostContextFrameLifetime{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostContextFrameLifetimeFromID(rv)
 }
 
 func NewSignpostContextFrameLifetimeWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostContextFrameLifetime {
 	instance := getSignpostContextFrameLifetimeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostContextFrameLifetime{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostContextFrameLifetimeFromID(rv)
 }

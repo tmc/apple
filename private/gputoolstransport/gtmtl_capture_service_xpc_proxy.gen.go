@@ -125,6 +125,10 @@ func NewGTMTLCaptureServiceXPCProxy() GTMTLCaptureServiceXPCProxy {
 
 func NewGTMTLCaptureServiceXPCProxyWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTMTLCaptureServiceXPCProxy {
 	instance := getGTMTLCaptureServiceXPCProxyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:remoteProperties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLCaptureServiceXPCProxy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return GTMTLCaptureServiceXPCProxyFromID(rv)
 }

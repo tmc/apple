@@ -101,12 +101,20 @@ func NewSLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperation() SLSBridgedMa
 
 func NewSLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperationWithCoder(coder objectivec.IObject) SLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperation {
 	instance := getSLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperationFromID(rv)
 }
 
 func NewSLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperationWithDisplayIdentifierWindowID(identifier objectivec.IObject, id uint32) SLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperation {
 	instance := getSLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplayIdentifier:windowID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplayIdentifier:windowID:"), identifier, id)
 	return SLSBridgedManagedDisplayCurrentSpaceAllowsWindowOperationFromID(rv)
 }

@@ -113,6 +113,10 @@ func NewAVAudioUnitSplitter() AVAudioUnitSplitter {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioUnitSplitterWithAudioComponentDescription(description audiotoolbox.AudioComponentDescription) AVAudioUnitSplitter {
 	instance := getAVAudioUnitSplitterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAudioComponentDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVAudioUnitSplitter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAudioComponentDescription:"), description)
 	return AVAudioUnitSplitterFromID(rv)
 }
@@ -120,6 +124,10 @@ func NewAVAudioUnitSplitterWithAudioComponentDescription(description audiotoolbo
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioUnitSplitterWithImpl(impl unsafe.Pointer) AVAudioUnitSplitter {
 	instance := getAVAudioUnitSplitterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithImpl:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVAudioUnitSplitter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), impl)
 	return AVAudioUnitSplitterFromID(rv)
 }

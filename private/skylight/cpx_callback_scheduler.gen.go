@@ -120,6 +120,10 @@ func NewCPXCallbackScheduler() CPXCallbackScheduler {
 
 func NewCPXCallbackSchedulerWithSession(session *CGXSession) CPXCallbackScheduler {
 	instance := getCPXCallbackSchedulerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXCallbackScheduler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return CPXCallbackSchedulerFromID(rv)
 }

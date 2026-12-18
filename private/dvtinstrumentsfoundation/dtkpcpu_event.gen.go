@@ -113,6 +113,10 @@ func NewDTKPCPUEvent() DTKPCPUEvent {
 
 func NewDTKPCPUEventWithNameAliasDefinitionKpepEvent(name objectivec.IObject, alias objectivec.IObject, definition objectivec.IObject, event KpepEventRef) DTKPCPUEvent {
 	instance := getDTKPCPUEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:alias:definition:kpepEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPCPUEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:alias:definition:kpepEvent:"), name, alias, definition, event)
 	return DTKPCPUEventFromID(rv)
 }

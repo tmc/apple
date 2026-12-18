@@ -113,6 +113,10 @@ func NewGTTelemetryQueueObject() GTTelemetryQueueObject {
 
 func NewGTTelemetryQueueObjectWithCoder(coder objectivec.IObject) GTTelemetryQueueObject {
 	instance := getGTTelemetryQueueObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTelemetryQueueObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTTelemetryQueueObjectFromID(rv)
 }

@@ -92,6 +92,10 @@ func NewETTaskState() ETTaskState {
 
 func NewETTaskStateWithBlobMap(map_ unsafe.Pointer) ETTaskState {
 	instance := getETTaskStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBlobMap:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETTaskState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlobMap:"), map_)
 	return ETTaskStateFromID(rv)
 }

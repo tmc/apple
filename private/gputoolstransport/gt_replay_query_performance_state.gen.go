@@ -80,12 +80,20 @@ func NewGTReplayQueryPerformanceState() GTReplayQueryPerformanceState {
 
 func NewGTReplayQueryPerformanceStateNoRequestID() GTReplayQueryPerformanceState {
 	instance := getGTReplayQueryPerformanceStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayQueryPerformanceState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayQueryPerformanceStateFromID(rv)
 }
 
 func NewGTReplayQueryPerformanceStateWithCoder(coder objectivec.IObject) GTReplayQueryPerformanceState {
 	instance := getGTReplayQueryPerformanceStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayQueryPerformanceState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayQueryPerformanceStateFromID(rv)
 }

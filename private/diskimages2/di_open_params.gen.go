@@ -99,6 +99,10 @@ func NewDIOpenParams() DIOpenParams {
 
 func NewDIOpenParamsWithCoder(coder objectivec.IObject) DIOpenParams {
 	instance := getDIOpenParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIOpenParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIOpenParamsFromID(rv)
 }
@@ -106,6 +110,10 @@ func NewDIOpenParamsWithCoder(coder objectivec.IObject) DIOpenParams {
 func NewDIOpenParamsWithURLError(url foundation.NSURL) (DIOpenParams, error) {
 	var errorPtr objc.ID
 	instance := getDIOpenParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIOpenParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -120,6 +128,10 @@ func NewDIOpenParamsWithURLError(url foundation.NSURL) (DIOpenParams, error) {
 func NewDIOpenParamsWithURLOpenModeError(url foundation.NSURL, mode int64) (DIOpenParams, error) {
 	var errorPtr objc.ID
 	instance := getDIOpenParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:openMode:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIOpenParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:openMode:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:openMode:error:"), url, mode, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

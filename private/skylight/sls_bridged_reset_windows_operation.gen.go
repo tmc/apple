@@ -95,12 +95,20 @@ func NewSLSBridgedResetWindowsOperation() SLSBridgedResetWindowsOperation {
 
 func NewSLSBridgedResetWindowsOperationWithCoder(coder objectivec.IObject) SLSBridgedResetWindowsOperation {
 	instance := getSLSBridgedResetWindowsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedResetWindowsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedResetWindowsOperationFromID(rv)
 }
 
 func NewSLSBridgedResetWindowsOperationWithWindows(windows objectivec.IObject) SLSBridgedResetWindowsOperation {
 	instance := getSLSBridgedResetWindowsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithWindows:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedResetWindowsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWindows:"), windows)
 	return SLSBridgedResetWindowsOperationFromID(rv)
 }

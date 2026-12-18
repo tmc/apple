@@ -137,6 +137,10 @@ func NewMLServer() MLServer {
 
 func NewMLServerWithOptions(options objectivec.IObject) MLServer {
 	instance := getMLServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOptions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return MLServerFromID(rv)
 }

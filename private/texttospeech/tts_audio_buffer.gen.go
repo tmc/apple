@@ -115,12 +115,20 @@ func NewTTSAudioBuffer() TTSAudioBuffer {
 
 func NewTTSAudioBufferWithAVBuffer(aVBuffer objectivec.IObject) TTSAudioBuffer {
 	instance := getTTSAudioBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAVBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSAudioBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAVBuffer:"), aVBuffer)
 	return TTSAudioBufferFromID(rv)
 }
 
 func NewTTSAudioBufferWithFormatFrameCapacity(format objectivec.IObject, capacity uint32) TTSAudioBuffer {
 	instance := getTTSAudioBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFormat:frameCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSAudioBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFormat:frameCapacity:"), format, capacity)
 	return TTSAudioBufferFromID(rv)
 }

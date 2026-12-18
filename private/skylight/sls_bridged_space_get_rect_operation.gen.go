@@ -98,12 +98,20 @@ func NewSLSBridgedSpaceGetRectOperation() SLSBridgedSpaceGetRectOperation {
 
 func NewSLSBridgedSpaceGetRectOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceGetRectOperation {
 	instance := getSLSBridgedSpaceGetRectOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceGetRectOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceGetRectOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceGetRectOperationWithSpaceID(id uint64) SLSBridgedSpaceGetRectOperation {
 	instance := getSLSBridgedSpaceGetRectOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceGetRectOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:"), id)
 	return SLSBridgedSpaceGetRectOperationFromID(rv)
 }

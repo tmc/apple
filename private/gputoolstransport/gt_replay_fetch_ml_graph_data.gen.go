@@ -107,12 +107,20 @@ func NewGTReplayFetchMLGraphData() GTReplayFetchMLGraphData {
 
 func NewGTReplayFetchMLGraphDataNoRequestID() GTReplayFetchMLGraphData {
 	instance := getGTReplayFetchMLGraphDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchMLGraphData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayFetchMLGraphDataFromID(rv)
 }
 
 func NewGTReplayFetchMLGraphDataWithCoder(coder objectivec.IObject) GTReplayFetchMLGraphData {
 	instance := getGTReplayFetchMLGraphDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchMLGraphData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayFetchMLGraphDataFromID(rv)
 }

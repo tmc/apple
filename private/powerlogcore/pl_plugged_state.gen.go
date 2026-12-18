@@ -80,6 +80,10 @@ func NewPLPluggedState() PLPluggedState {
 
 func NewPLPluggedStateWithStateIdEntryKeyCurrValue(id uint64, key objectivec.IObject, value objectivec.IObject) PLPluggedState {
 	instance := getPLPluggedStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStateId:entryKey:currValue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLPluggedState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStateId:entryKey:currValue:"), id, key, value)
 	return PLPluggedStateFromID(rv)
 }

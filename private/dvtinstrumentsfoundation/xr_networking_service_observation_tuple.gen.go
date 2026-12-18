@@ -108,12 +108,20 @@ func NewXRNetworkingServiceObservationTuple() XRNetworkingServiceObservationTupl
 
 func NewXRNetworkingServiceObservationTupleWithKindCount(kind int32, count byte) XRNetworkingServiceObservationTuple {
 	instance := getXRNetworkingServiceObservationTupleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:count:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRNetworkingServiceObservationTuple{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:count:"), kind, count)
 	return XRNetworkingServiceObservationTupleFromID(rv)
 }
 
 func NewXRNetworkingServiceObservationTupleWithKindCountSourceIndexToKeyMap(kind int32, count byte, source corefoundation.CFDictionaryRef, map_ *corefoundation.CFStringRef) XRNetworkingServiceObservationTuple {
 	instance := getXRNetworkingServiceObservationTupleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:count:source:indexToKeyMap:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRNetworkingServiceObservationTuple{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:count:source:indexToKeyMap:"), kind, count, source, unsafe.Pointer(map_))
 	return XRNetworkingServiceObservationTupleFromID(rv)
 }

@@ -114,12 +114,20 @@ func NewGTCaptureRequestBatch() GTCaptureRequestBatch {
 
 func NewGTCaptureRequestBatchWithCoder(coder objectivec.IObject) GTCaptureRequestBatch {
 	instance := getGTCaptureRequestBatchClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureRequestBatch{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureRequestBatchFromID(rv)
 }
 
 func NewGTCaptureRequestBatchWithRequestID(id uint64) GTCaptureRequestBatch {
 	instance := getGTCaptureRequestBatchClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureRequestBatch{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTCaptureRequestBatchFromID(rv)
 }

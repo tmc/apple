@@ -99,24 +99,40 @@ func NewFileLocalXPC() FileLocalXPC {
 
 func NewFileLocalXPCWithBackend(backend unsafe.Pointer) FileLocalXPC {
 	instance := getFileLocalXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackend:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return FileLocalXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackend:"), backend)
 	return FileLocalXPCFromID(rv)
 }
 
 func NewFileLocalXPCWithCoder(coder objectivec.IObject) FileLocalXPC {
 	instance := getFileLocalXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return FileLocalXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return FileLocalXPCFromID(rv)
 }
 
 func NewFileLocalXPCWithFileDescriptorWritableLocked(descriptor int32, writable bool, locked bool) FileLocalXPC {
 	instance := getFileLocalXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFileDescriptor:writable:locked:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return FileLocalXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:writable:locked:"), descriptor, writable, locked)
 	return FileLocalXPCFromID(rv)
 }
 
 func NewFileLocalXPCWithURLFileOpenFlags(url foundation.NSURL, flags int32) FileLocalXPC {
 	instance := getFileLocalXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:fileOpenFlags:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return FileLocalXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:fileOpenFlags:"), url, flags)
 	return FileLocalXPCFromID(rv)
 }

@@ -109,6 +109,10 @@ func NewETModelDefMLP() ETModelDefMLP {
 
 func NewETModelDefMLPWithNetwork(network objectivec.IObject) ETModelDefMLP {
 	instance := getETModelDefMLPClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetwork:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETModelDefMLP{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
 	return ETModelDefMLPFromID(rv)
 }

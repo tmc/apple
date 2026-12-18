@@ -100,12 +100,20 @@ func NewGTCaptureUpdateHighlight() GTCaptureUpdateHighlight {
 
 func NewGTCaptureUpdateHighlightWithCoder(coder objectivec.IObject) GTCaptureUpdateHighlight {
 	instance := getGTCaptureUpdateHighlightClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureUpdateHighlight{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureUpdateHighlightFromID(rv)
 }
 
 func NewGTCaptureUpdateHighlightWithRequestID(id uint64) GTCaptureUpdateHighlight {
 	instance := getGTCaptureUpdateHighlightClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureUpdateHighlight{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTCaptureUpdateHighlightFromID(rv)
 }

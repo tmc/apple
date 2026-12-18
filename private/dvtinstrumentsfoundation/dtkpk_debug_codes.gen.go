@@ -102,12 +102,20 @@ func NewDTKPKDebugCodes() DTKPKDebugCodes {
 
 func NewDTKPKDebugCodesWithCodeMapping(mapping objectivec.IObject) DTKPKDebugCodes {
 	instance := getDTKPKDebugCodesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCodeMapping:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPKDebugCodes{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCodeMapping:"), mapping)
 	return DTKPKDebugCodesFromID(rv)
 }
 
 func NewDTKPKDebugCodesWithCodes(codes objectivec.IObject) DTKPKDebugCodes {
 	instance := getDTKPKDebugCodesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCodes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPKDebugCodes{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCodes:"), codes)
 	return DTKPKDebugCodesFromID(rv)
 }

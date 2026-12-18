@@ -147,6 +147,10 @@ func NewGTResourceBindingProvider() GTResourceBindingProvider {
 
 func NewGTResourceBindingProviderWithDataSource(source *GTMTLReplayDataSource) GTResourceBindingProvider {
 	instance := getGTResourceBindingProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDataSource:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTResourceBindingProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataSource:"), unsafe.Pointer(source))
 	return GTResourceBindingProviderFromID(rv)
 }

@@ -95,6 +95,10 @@ func NewWSHIDEventDeliveryObserverService() WSHIDEventDeliveryObserverService {
 
 func NewWSHIDEventDeliveryObserverServiceWithServer(server objectivec.IObject) WSHIDEventDeliveryObserverService {
 	instance := getWSHIDEventDeliveryObserverServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithServer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSHIDEventDeliveryObserverService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithServer:"), server)
 	return WSHIDEventDeliveryObserverServiceFromID(rv)
 }

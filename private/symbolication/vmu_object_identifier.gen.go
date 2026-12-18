@@ -499,24 +499,40 @@ func NewVMUObjectIdentifier() VMUObjectIdentifier {
 
 func NewVMUObjectIdentifierWithTask(task uint32) VMUObjectIdentifier {
 	instance := getVMUObjectIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUObjectIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUObjectIdentifierFromID(rv)
 }
 
 func NewVMUObjectIdentifierWithTaskSymbolicator(task uint32, symbolicator CSTypeRef) VMUObjectIdentifier {
 	instance := getVMUObjectIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:symbolicator:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUObjectIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:symbolicator:"), task, symbolicator)
 	return VMUObjectIdentifierFromID(rv)
 }
 
 func NewVMUObjectIdentifierWithTaskSymbolicatorScanner(task uint32, symbolicator CSTypeRef, scanner objectivec.IObject) VMUObjectIdentifier {
 	instance := getVMUObjectIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:symbolicator:scanner:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUObjectIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:symbolicator:scanner:"), task, symbolicator, scanner)
 	return VMUObjectIdentifierFromID(rv)
 }
 
 func NewVMUObjectIdentifierWithVMUTaskSymbolicatorScanner(vMUTask objectivec.IObject, symbolicator CSTypeRef, scanner objectivec.IObject) VMUObjectIdentifier {
 	instance := getVMUObjectIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:symbolicator:scanner:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUObjectIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:symbolicator:scanner:"), vMUTask, symbolicator, scanner)
 	return VMUObjectIdentifierFromID(rv)
 }

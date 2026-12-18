@@ -94,12 +94,20 @@ func NewSLSBridgedWindowManagementOperationFloatResult() SLSBridgedWindowManagem
 
 func NewSLSBridgedWindowManagementOperationFloatResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationFloatResult {
 	instance := getSLSBridgedWindowManagementOperationFloatResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationFloatResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationFloatResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationFloatResultWithFloatValue(value float32) SLSBridgedWindowManagementOperationFloatResult {
 	instance := getSLSBridgedWindowManagementOperationFloatResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFloatValue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationFloatResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFloatValue:"), value)
 	return SLSBridgedWindowManagementOperationFloatResultFromID(rv)
 }

@@ -107,6 +107,10 @@ func NewResourceUsageLocation() ResourceUsageLocation {
 
 func NewResourceUsageLocationWithCoder(coder objectivec.IObject) ResourceUsageLocation {
 	instance := getResourceUsageLocationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ResourceUsageLocation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ResourceUsageLocationFromID(rv)
 }

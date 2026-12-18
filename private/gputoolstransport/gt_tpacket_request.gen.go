@@ -119,6 +119,10 @@ func NewGTTpacketRequest() GTTpacketRequest {
 
 func NewGTTpacketRequestWithCoder(coder objectivec.IObject) GTTpacketRequest {
 	instance := getGTTpacketRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTpacketRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTTpacketRequestFromID(rv)
 }

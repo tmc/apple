@@ -102,6 +102,10 @@ func NewIOGPUMetalIOHandleCompressed() IOGPUMetalIOHandleCompressed {
 
 func NewIOGPUMetalIOHandleCompressedWithDevicePathCompressionTypeErrorUncached(device objectivec.IObject, path string, type_ int64, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleCompressed {
 	instance := getIOGPUMetalIOHandleCompressedClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:path:compressionType:error:uncached:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalIOHandleCompressed{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:path:compressionType:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), type_, unsafe.Pointer(error_), uncached)
 	return IOGPUMetalIOHandleCompressedFromID(rv)
 }

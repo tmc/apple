@@ -135,6 +135,10 @@ func NewCaptureMTLCounterSampleBuffer() CaptureMTLCounterSampleBuffer {
 
 func NewCaptureMTLCounterSampleBufferWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLCounterSampleBuffer {
 	instance := getCaptureMTLCounterSampleBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLCounterSampleBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLCounterSampleBufferFromID(rv)
 }

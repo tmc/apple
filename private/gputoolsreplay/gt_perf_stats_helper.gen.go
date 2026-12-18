@@ -119,12 +119,20 @@ func NewGTPerfStatsHelper() GTPerfStatsHelper {
 
 func NewGTPerfStatsHelperWithConfigurationVariables(variables objectivec.IObject) GTPerfStatsHelper {
 	instance := getGTPerfStatsHelperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfigurationVariables:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTPerfStatsHelper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfigurationVariables:"), variables)
 	return GTPerfStatsHelperFromID(rv)
 }
 
 func NewGTPerfStatsHelperWithOutputPath(path objectivec.IObject) GTPerfStatsHelper {
 	instance := getGTPerfStatsHelperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOutputPath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTPerfStatsHelper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOutputPath:"), path)
 	return GTPerfStatsHelperFromID(rv)
 }

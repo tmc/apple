@@ -134,12 +134,20 @@ func NewPLProcessInfo() PLProcessInfo {
 
 func NewPLProcessInfoWithNameAndID(name objectivec.IObject, id int32) PLProcessInfo {
 	instance := getPLProcessInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:andID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLProcessInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:andID:"), name, id)
 	return PLProcessInfoFromID(rv)
 }
 
 func NewPLProcessInfoWithProcessInfo(info objectivec.IObject) PLProcessInfo {
 	instance := getPLProcessInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcessInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLProcessInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcessInfo:"), info)
 	return PLProcessInfoFromID(rv)
 }

@@ -140,6 +140,10 @@ func NewDTOSLogLoaderConfiguration() DTOSLogLoaderConfiguration {
 
 func NewDTOSLogLoaderConfigurationWithFilterPredicateSignpostConfigLoaderExclusionsColumnInclusionsModeEnableBacktraceReplacementMachTimebaseMachContinuousStartImportedFileURLImportForcedStartDateImportForcedEndDateTrackPidToExecNameMappingDynamicTracingEnabledSubsystemsLogSubsystemCategoryPairsToEnableSignpostSubsystemCategoryPairsToEnable(predicate objectivec.IObject, config uint64, exclusions uint64, inclusions uint64, mode uint64, replacement bool, timebase MachTimebaseInfo, start uint64, url foundation.NSURL, date objectivec.IObject, date2 objectivec.IObject, mapping bool, subsystems objectivec.IObject, enable objectivec.IObject, enable2 objectivec.IObject) DTOSLogLoaderConfiguration {
 	instance := getDTOSLogLoaderConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFilterPredicate:signpostConfig:loaderExclusions:columnInclusions:mode:enableBacktraceReplacement:machTimebase:machContinuousStart:importedFileURL:importForcedStartDate:importForcedEndDate:trackPidToExecNameMapping:dynamicTracingEnabledSubsystems:logSubsystemCategoryPairsToEnable:signpostSubsystemCategoryPairsToEnable:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTOSLogLoaderConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilterPredicate:signpostConfig:loaderExclusions:columnInclusions:mode:enableBacktraceReplacement:machTimebase:machContinuousStart:importedFileURL:importForcedStartDate:importForcedEndDate:trackPidToExecNameMapping:dynamicTracingEnabledSubsystems:logSubsystemCategoryPairsToEnable:signpostSubsystemCategoryPairsToEnable:"), predicate, config, exclusions, inclusions, mode, replacement, timebase, start, url, date, date2, mapping, subsystems, enable, enable2)
 	return DTOSLogLoaderConfigurationFromID(rv)
 }

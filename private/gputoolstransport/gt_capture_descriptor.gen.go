@@ -143,12 +143,20 @@ func NewGTCaptureDescriptor() GTCaptureDescriptor {
 
 func NewGTCaptureDescriptorWithCoder(coder objectivec.IObject) GTCaptureDescriptor {
 	instance := getGTCaptureDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureDescriptorFromID(rv)
 }
 
 func NewGTCaptureDescriptorWithRequestID(id uint64) GTCaptureDescriptor {
 	instance := getGTCaptureDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTCaptureDescriptorFromID(rv)
 }

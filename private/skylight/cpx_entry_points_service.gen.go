@@ -98,6 +98,10 @@ func NewCPXEntryPointsService() CPXEntryPointsService {
 
 func NewCPXEntryPointsServiceWithFocusControllerProcessManager(controller objectivec.IObject, manager objectivec.IObject) CPXEntryPointsService {
 	instance := getCPXEntryPointsServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFocusController:processManager:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXEntryPointsService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFocusController:processManager:"), controller, manager)
 	return CPXEntryPointsServiceFromID(rv)
 }

@@ -132,6 +132,10 @@ func NewVMURangeToStringMap() VMURangeToStringMap {
 
 func NewVMURangeToStringMapWithCoder(coder objectivec.IObject) VMURangeToStringMap {
 	instance := getVMURangeToStringMapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMURangeToStringMap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VMURangeToStringMapFromID(rv)
 }

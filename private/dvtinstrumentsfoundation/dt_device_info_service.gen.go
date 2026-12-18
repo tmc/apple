@@ -220,6 +220,10 @@ func NewDTDeviceInfoService() DTDeviceInfoService {
 
 func NewDTDeviceInfoServiceWithChannel(channel objectivec.IObject) DTDeviceInfoService {
 	instance := getDTDeviceInfoServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTDeviceInfoService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTDeviceInfoServiceFromID(rv)
 }

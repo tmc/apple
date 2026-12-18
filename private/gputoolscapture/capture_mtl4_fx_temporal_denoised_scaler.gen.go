@@ -375,6 +375,10 @@ func NewCaptureMTL4FXTemporalDenoisedScaler() CaptureMTL4FXTemporalDenoisedScale
 
 func NewCaptureMTL4FXTemporalDenoisedScalerWithBaseObjectCaptureDeviceCaptureCompiler(object objectivec.IObject, device objectivec.IObject, compiler objectivec.IObject) CaptureMTL4FXTemporalDenoisedScaler {
 	instance := getCaptureMTL4FXTemporalDenoisedScalerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4FXTemporalDenoisedScaler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureCompiler:"), object, device, compiler)
 	return CaptureMTL4FXTemporalDenoisedScalerFromID(rv)
 }

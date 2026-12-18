@@ -285,6 +285,10 @@ func NewCaptureMTLFXFrameInterpolator() CaptureMTLFXFrameInterpolator {
 
 func NewCaptureMTLFXFrameInterpolatorWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFXFrameInterpolator {
 	instance := getCaptureMTLFXFrameInterpolatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFXFrameInterpolator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLFXFrameInterpolatorFromID(rv)
 }

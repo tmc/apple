@@ -104,6 +104,10 @@ func NewSLSScreenTelemetryUpdate() SLSScreenTelemetryUpdate {
 
 func NewSLSScreenTelemetryUpdateWithActionConnectionErrorAndSnapshot(action uint32, connection objectivec.IObject, error_ objectivec.IObject, snapshot objectivec.IObject) SLSScreenTelemetryUpdate {
 	instance := getSLSScreenTelemetryUpdateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAction:connection:error:andSnapshot:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSScreenTelemetryUpdate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAction:connection:error:andSnapshot:"), action, connection, error_, snapshot)
 	return SLSScreenTelemetryUpdateFromID(rv)
 }

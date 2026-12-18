@@ -134,6 +134,10 @@ func NewDTLeaksService() DTLeaksService {
 
 func NewDTLeaksServiceWithChannel(channel objectivec.IObject) DTLeaksService {
 	instance := getDTLeaksServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTLeaksService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTLeaksServiceFromID(rv)
 }

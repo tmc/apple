@@ -103,6 +103,10 @@ func NewDIVerifyParams() DIVerifyParams {
 
 func NewDIVerifyParamsWithCoder(coder objectivec.IObject) DIVerifyParams {
 	instance := getDIVerifyParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIVerifyParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIVerifyParamsFromID(rv)
 }
@@ -110,6 +114,10 @@ func NewDIVerifyParamsWithCoder(coder objectivec.IObject) DIVerifyParams {
 func NewDIVerifyParamsWithURLError(url foundation.NSURL) (DIVerifyParams, error) {
 	var errorPtr objc.ID
 	instance := getDIVerifyParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIVerifyParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -124,6 +132,10 @@ func NewDIVerifyParamsWithURLError(url foundation.NSURL) (DIVerifyParams, error)
 func NewDIVerifyParamsWithURLShadowURLsError(url foundation.NSURL, uRLs objectivec.IObject) (DIVerifyParams, error) {
 	var errorPtr objc.ID
 	instance := getDIVerifyParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:shadowURLs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIVerifyParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:shadowURLs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:shadowURLs:error:"), url, uRLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

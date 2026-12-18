@@ -131,6 +131,10 @@ func NewVMUObjectIdentifierDriverKitSupport() VMUObjectIdentifierDriverKitSuppor
 
 func NewVMUObjectIdentifierDriverKitSupportWithObjectIdentifier(identifier objectivec.IObject) VMUObjectIdentifierDriverKitSupport {
 	instance := getVMUObjectIdentifierDriverKitSupportClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObjectIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUObjectIdentifierDriverKitSupport{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectIdentifier:"), identifier)
 	return VMUObjectIdentifierDriverKitSupportFromID(rv)
 }

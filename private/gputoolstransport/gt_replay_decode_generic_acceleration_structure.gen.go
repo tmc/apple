@@ -94,12 +94,20 @@ func NewGTReplayDecodeGenericAccelerationStructure() GTReplayDecodeGenericAccele
 
 func NewGTReplayDecodeGenericAccelerationStructureNoRequestID() GTReplayDecodeGenericAccelerationStructure {
 	instance := getGTReplayDecodeGenericAccelerationStructureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayDecodeGenericAccelerationStructure{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayDecodeGenericAccelerationStructureFromID(rv)
 }
 
 func NewGTReplayDecodeGenericAccelerationStructureWithCoder(coder objectivec.IObject) GTReplayDecodeGenericAccelerationStructure {
 	instance := getGTReplayDecodeGenericAccelerationStructureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayDecodeGenericAccelerationStructure{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayDecodeGenericAccelerationStructureFromID(rv)
 }

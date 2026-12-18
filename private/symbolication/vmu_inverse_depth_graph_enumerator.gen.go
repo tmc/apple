@@ -91,12 +91,20 @@ func NewVMUInverseDepthGraphEnumerator() VMUInverseDepthGraphEnumerator {
 
 func NewVMUInverseDepthGraphEnumeratorWithGraph(graph objectivec.IObject) VMUInverseDepthGraphEnumerator {
 	instance := getVMUInverseDepthGraphEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUInverseDepthGraphEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return VMUInverseDepthGraphEnumeratorFromID(rv)
 }
 
 func NewVMUInverseDepthGraphEnumeratorWithGraphDepthGraph(graph objectivec.IObject, graph2 objectivec.IObject) VMUInverseDepthGraphEnumerator {
 	instance := getVMUInverseDepthGraphEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:depthGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUInverseDepthGraphEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:depthGraph:"), graph, graph2)
 	return VMUInverseDepthGraphEnumeratorFromID(rv)
 }

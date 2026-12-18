@@ -95,6 +95,10 @@ func NewETOpaqueCopy() ETOpaqueCopy {
 
 func NewETOpaqueCopyWithAbstractBlobContainer(container unsafe.Pointer) ETOpaqueCopy {
 	instance := getETOpaqueCopyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAbstractBlobContainer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETOpaqueCopy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAbstractBlobContainer:"), container)
 	return ETOpaqueCopyFromID(rv)
 }

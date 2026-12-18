@@ -146,6 +146,10 @@ func NewETVariable() ETVariable {
 
 func NewETVariableWithModelDef(def objectivec.IObject) ETVariable {
 	instance := getETVariableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelDef:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETVariable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDef:"), def)
 	return ETVariableFromID(rv)
 }

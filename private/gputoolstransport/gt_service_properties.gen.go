@@ -128,12 +128,20 @@ func NewGTServiceProperties() GTServiceProperties {
 
 func NewGTServicePropertiesWithCoder(coder objectivec.IObject) GTServiceProperties {
 	instance := getGTServicePropertiesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTServiceProperties{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTServicePropertiesFromID(rv)
 }
 
 func NewGTServicePropertiesWithProtocol(protocol_ objectivec.IObject) GTServiceProperties {
 	instance := getGTServicePropertiesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProtocol:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTServiceProperties{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProtocol:"), protocol_)
 	return GTServicePropertiesFromID(rv)
 }

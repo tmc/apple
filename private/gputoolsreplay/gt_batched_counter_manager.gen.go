@@ -115,6 +115,10 @@ func NewGTBatchedCounterManager() GTBatchedCounterManager {
 
 func NewGTBatchedCounterManagerWithEncoderBatchPriorityList(list objectivec.IObject) GTBatchedCounterManager {
 	instance := getGTBatchedCounterManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEncoderBatchPriorityList:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTBatchedCounterManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEncoderBatchPriorityList:"), list)
 	return GTBatchedCounterManagerFromID(rv)
 }

@@ -135,12 +135,20 @@ func NewIOGPUMetalHeap() IOGPUMetalHeap {
 
 func NewIOGPUMetalHeapWithDeviceSizeOptionsArgsArgsSize(device objectivec.IObject, size uint64, options uint64, args *IOGPUNewResourceArgs, size2 uint32) IOGPUMetalHeap {
 	instance := getIOGPUMetalHeapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:size:options:args:argsSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalHeap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:size:options:args:argsSize:"), device, size, options, unsafe.Pointer(args), size2)
 	return IOGPUMetalHeapFromID(rv)
 }
 
 func NewIOGPUMetalHeapWithDeviceSizeOptionsArgsArgsSizeDesc(device objectivec.IObject, size uint64, options uint64, args *IOGPUNewResourceArgs, size2 uint32, desc objectivec.IObject) IOGPUMetalHeap {
 	instance := getIOGPUMetalHeapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:size:options:args:argsSize:desc:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalHeap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:size:options:args:argsSize:desc:"), device, size, options, unsafe.Pointer(args), size2, desc)
 	return IOGPUMetalHeapFromID(rv)
 }

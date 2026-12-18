@@ -226,6 +226,10 @@ func NewCaptureMTLIndirectCommandBuffer() CaptureMTLIndirectCommandBuffer {
 
 func NewCaptureMTLIndirectCommandBufferWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLIndirectCommandBuffer {
 	instance := getCaptureMTLIndirectCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIndirectCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLIndirectCommandBufferFromID(rv)
 }

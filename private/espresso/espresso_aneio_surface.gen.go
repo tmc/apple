@@ -142,6 +142,10 @@ func NewEspressoANEIOSurface() EspressoANEIOSurface {
 
 func NewEspressoANEIOSurfaceWithIOSurfacePropertiesAndPixelFormats(properties objectivec.IObject, formats objectivec.IObject) EspressoANEIOSurface {
 	instance := getEspressoANEIOSurfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOSurfaceProperties:andPixelFormats:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoANEIOSurface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOSurfaceProperties:andPixelFormats:"), properties, formats)
 	return EspressoANEIOSurfaceFromID(rv)
 }

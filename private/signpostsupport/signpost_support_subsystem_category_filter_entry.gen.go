@@ -98,6 +98,10 @@ func NewSignpostSupportSubsystemCategoryFilterEntry() SignpostSupportSubsystemCa
 
 func NewSignpostSupportSubsystemCategoryFilterEntryWithSubsystemCategory(subsystem objectivec.IObject, category objectivec.IObject) SignpostSupportSubsystemCategoryFilterEntry {
 	instance := getSignpostSupportSubsystemCategoryFilterEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSubsystem:category:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportSubsystemCategoryFilterEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:"), subsystem, category)
 	return SignpostSupportSubsystemCategoryFilterEntryFromID(rv)
 }

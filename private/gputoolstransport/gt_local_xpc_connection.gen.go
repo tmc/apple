@@ -142,12 +142,20 @@ func NewGTLocalXPCConnection() GTLocalXPCConnection {
 
 func NewGTLocalXPCConnectionWithTransactionScopedXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
 	instance := getGTLocalXPCConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTransactionScopedXPCConnection:messageQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTLocalXPCConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTransactionScopedXPCConnection:messageQueue:"), xPCConnection, queue)
 	return GTLocalXPCConnectionFromID(rv)
 }
 
 func NewGTLocalXPCConnectionWithXPCConnectionMessageQueue(xPCConnection objectivec.IObject, queue objectivec.IObject) GTLocalXPCConnection {
 	instance := getGTLocalXPCConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithXPCConnection:messageQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTLocalXPCConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCConnection:messageQueue:"), xPCConnection, queue)
 	return GTLocalXPCConnectionFromID(rv)
 }

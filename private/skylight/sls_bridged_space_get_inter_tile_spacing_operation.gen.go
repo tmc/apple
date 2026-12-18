@@ -98,12 +98,20 @@ func NewSLSBridgedSpaceGetInterTileSpacingOperation() SLSBridgedSpaceGetInterTil
 
 func NewSLSBridgedSpaceGetInterTileSpacingOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceGetInterTileSpacingOperation {
 	instance := getSLSBridgedSpaceGetInterTileSpacingOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceGetInterTileSpacingOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceGetInterTileSpacingOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceGetInterTileSpacingOperationWithSpaceID(id uint64) SLSBridgedSpaceGetInterTileSpacingOperation {
 	instance := getSLSBridgedSpaceGetInterTileSpacingOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceGetInterTileSpacingOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:"), id)
 	return SLSBridgedSpaceGetInterTileSpacingOperationFromID(rv)
 }

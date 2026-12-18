@@ -117,6 +117,10 @@ func NewSOSRSimpleLanguagePopUpButton() SOSRSimpleLanguagePopUpButton {
 
 func NewSOSRSimpleLanguagePopUpButtonWithCoder(coder objectivec.IObject) SOSRSimpleLanguagePopUpButton {
 	instance := getSOSRSimpleLanguagePopUpButtonClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSRSimpleLanguagePopUpButton{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SOSRSimpleLanguagePopUpButtonFromID(rv)
 }

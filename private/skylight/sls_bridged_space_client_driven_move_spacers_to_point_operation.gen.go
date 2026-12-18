@@ -107,12 +107,20 @@ func NewSLSBridgedSpaceClientDrivenMoveSpacersToPointOperation() SLSBridgedSpace
 
 func NewSLSBridgedSpaceClientDrivenMoveSpacersToPointOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceClientDrivenMoveSpacersToPointOperation {
 	instance := getSLSBridgedSpaceClientDrivenMoveSpacersToPointOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceClientDrivenMoveSpacersToPointOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceClientDrivenMoveSpacersToPointOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceClientDrivenMoveSpacersToPointOperationWithDrivingSpaceIDVerticalIndexHorizontalIndexPointOptions(id uint64, index uint64, index2 uint64, point corefoundation.CGPoint, options uint64) SLSBridgedSpaceClientDrivenMoveSpacersToPointOperation {
 	instance := getSLSBridgedSpaceClientDrivenMoveSpacersToPointOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDrivingSpaceID:verticalIndex:horizontalIndex:point:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceClientDrivenMoveSpacersToPointOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDrivingSpaceID:verticalIndex:horizontalIndex:point:options:"), id, index, index2, point, options)
 	return SLSBridgedSpaceClientDrivenMoveSpacersToPointOperationFromID(rv)
 }

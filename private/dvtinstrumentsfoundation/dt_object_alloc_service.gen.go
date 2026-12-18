@@ -120,6 +120,10 @@ func NewDTObjectAllocService() DTObjectAllocService {
 
 func NewDTObjectAllocServiceWithChannel(channel objectivec.IObject) DTObjectAllocService {
 	instance := getDTObjectAllocServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTObjectAllocService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTObjectAllocServiceFromID(rv)
 }

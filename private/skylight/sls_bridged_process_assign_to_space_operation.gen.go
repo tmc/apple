@@ -97,12 +97,20 @@ func NewSLSBridgedProcessAssignToSpaceOperation() SLSBridgedProcessAssignToSpace
 
 func NewSLSBridgedProcessAssignToSpaceOperationWithCoder(coder objectivec.IObject) SLSBridgedProcessAssignToSpaceOperation {
 	instance := getSLSBridgedProcessAssignToSpaceOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedProcessAssignToSpaceOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedProcessAssignToSpaceOperationFromID(rv)
 }
 
 func NewSLSBridgedProcessAssignToSpaceOperationWithProcessSpaceID(process int32, id uint64) SLSBridgedProcessAssignToSpaceOperation {
 	instance := getSLSBridgedProcessAssignToSpaceOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcess:spaceID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedProcessAssignToSpaceOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcess:spaceID:"), process, id)
 	return SLSBridgedProcessAssignToSpaceOperationFromID(rv)
 }

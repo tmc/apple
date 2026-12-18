@@ -103,18 +103,30 @@ func NewSignpostGPURenderInterval() SignpostGPURenderInterval {
 
 func NewSignpostGPURenderIntervalWithInterval(interval objectivec.IObject) SignpostGPURenderInterval {
 	instance := getSignpostGPURenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostGPURenderInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostGPURenderIntervalFromID(rv)
 }
 
 func NewSignpostGPURenderIntervalWithIntervalFrameSeed(interval objectivec.IObject, seed uint32) SignpostGPURenderInterval {
 	instance := getSignpostGPURenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:frameSeed:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostGPURenderInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:frameSeed:"), interval, seed)
 	return SignpostGPURenderIntervalFromID(rv)
 }
 
 func NewSignpostGPURenderIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostGPURenderInterval {
 	instance := getSignpostGPURenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostGPURenderInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostGPURenderIntervalFromID(rv)
 }

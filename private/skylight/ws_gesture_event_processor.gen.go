@@ -81,6 +81,10 @@ func NewWSGestureEventProcessor() WSGestureEventProcessor {
 
 func NewWSGestureEventProcessorWithSession(session *CGXSession) WSGestureEventProcessor {
 	instance := getWSGestureEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSGestureEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSGestureEventProcessorFromID(rv)
 }

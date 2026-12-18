@@ -97,6 +97,10 @@ func NewVMUAttributeGraphTypeIdentifier() VMUAttributeGraphTypeIdentifier {
 
 func NewVMUAttributeGraphTypeIdentifierWithObjectIdentifier(identifier objectivec.IObject) VMUAttributeGraphTypeIdentifier {
 	instance := getVMUAttributeGraphTypeIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObjectIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUAttributeGraphTypeIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectIdentifier:"), identifier)
 	return VMUAttributeGraphTypeIdentifierFromID(rv)
 }

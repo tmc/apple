@@ -126,30 +126,50 @@ func NewTTSRegex() TTSRegex {
 
 func NewTTSRegexWithCStringPattern(pattern string) TTSRegex {
 	instance := getTTSRegexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCStringPattern:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSRegex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCStringPattern:"), unsafe.Pointer(unsafe.StringData(pattern+"\x00")))
 	return TTSRegexFromID(rv)
 }
 
 func NewTTSRegexWithCStringPatternOptions(pattern string, options uint64) TTSRegex {
 	instance := getTTSRegexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCStringPattern:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSRegex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCStringPattern:options:"), unsafe.Pointer(unsafe.StringData(pattern+"\x00")), options)
 	return TTSRegexFromID(rv)
 }
 
 func NewTTSRegexWithPattern(pattern objectivec.IObject) TTSRegex {
 	instance := getTTSRegexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPattern:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSRegex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:"), pattern)
 	return TTSRegexFromID(rv)
 }
 
 func NewTTSRegexWithPatternOptions(pattern objectivec.IObject, options uint64) TTSRegex {
 	instance := getTTSRegexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPattern:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSRegex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:options:"), pattern, options)
 	return TTSRegexFromID(rv)
 }
 
 func NewTTSRegexWithPerlPattern(pattern objectivec.IObject) TTSRegex {
 	instance := getTTSRegexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPerlPattern:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSRegex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPerlPattern:"), pattern)
 	return TTSRegexFromID(rv)
 }

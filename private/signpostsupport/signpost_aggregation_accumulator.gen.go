@@ -104,6 +104,10 @@ func NewSignpostAggregationAccumulator() SignpostAggregationAccumulator {
 
 func NewSignpostAggregationAccumulatorWithIncludeRawIntervals(intervals bool) SignpostAggregationAccumulator {
 	instance := getSignpostAggregationAccumulatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIncludeRawIntervals:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAggregationAccumulator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIncludeRawIntervals:"), intervals)
 	return SignpostAggregationAccumulatorFromID(rv)
 }

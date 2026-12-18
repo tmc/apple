@@ -111,6 +111,10 @@ func NewVZScreenCoordinatePointingDevice() VZScreenCoordinatePointingDevice {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZScreenCoordinatePointingDeviceWithTypeVirtualMachinePointingDeviceIndex(type_ int64, machine objectivec.IObject, index uint64) VZScreenCoordinatePointingDevice {
 	instance := getVZScreenCoordinatePointingDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:virtualMachine:pointingDeviceIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZScreenCoordinatePointingDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:virtualMachine:pointingDeviceIndex:"), type_, machine, index)
 	return VZScreenCoordinatePointingDeviceFromID(rv)
 }

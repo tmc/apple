@@ -203,6 +203,10 @@ func NewSSGameSessionInterval() SSGameSessionInterval {
 
 func NewSSGameSessionIntervalWithIncludeTimelinesTimebaseRatio(timelines bool, ratio float64) SSGameSessionInterval {
 	instance := getSSGameSessionIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIncludeTimelines:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSGameSessionInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIncludeTimelines:timebaseRatio:"), timelines, ratio)
 	return SSGameSessionIntervalFromID(rv)
 }

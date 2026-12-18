@@ -146,6 +146,10 @@ func NewDIAttachedDeviceInfo() DIAttachedDeviceInfo {
 func NewDIAttachedDeviceInfoWithBSDNameError(bsdName string) (DIAttachedDeviceInfo, error) {
 	var errorPtr objc.ID
 	instance := getDIAttachedDeviceInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBSDName:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIAttachedDeviceInfo{}, &objc.UnrecognizedSelectorError{Selector: "initWithBSDName:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBSDName:error:"), objc.String(bsdName), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -160,6 +164,10 @@ func NewDIAttachedDeviceInfoWithBSDNameError(bsdName string) (DIAttachedDeviceIn
 func NewDIAttachedDeviceInfoWithDeviceError(device objectivec.IObject) (DIAttachedDeviceInfo, error) {
 	var errorPtr objc.ID
 	instance := getDIAttachedDeviceInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIAttachedDeviceInfo{}, &objc.UnrecognizedSelectorError{Selector: "initWithDevice:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:error:"), device, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

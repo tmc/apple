@@ -158,6 +158,10 @@ func NewVZUSBPassthroughDeviceConfiguration() VZUSBPassthroughDeviceConfiguratio
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZUSBPassthroughDeviceConfigurationWithDevice(device objectivec.IObject) VZUSBPassthroughDeviceConfiguration {
 	instance := getVZUSBPassthroughDeviceConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZUSBPassthroughDeviceConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return VZUSBPassthroughDeviceConfigurationFromID(rv)
 }

@@ -104,12 +104,20 @@ func NewSignpostStackFrame() SignpostStackFrame {
 
 func NewSignpostStackFrameWithArrayRepresentation(representation objectivec.IObject) SignpostStackFrame {
 	instance := getSignpostStackFrameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArrayRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostStackFrame{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArrayRepresentation:"), representation)
 	return SignpostStackFrameFromID(rv)
 }
 
 func NewSignpostStackFrameWithUUIDOffset(uuid objectivec.IObject, offset uint64) SignpostStackFrame {
 	instance := getSignpostStackFrameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithUUID:offset:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostStackFrame{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithUUID:offset:"), uuid, offset)
 	return SignpostStackFrameFromID(rv)
 }

@@ -122,6 +122,10 @@ func NewVMUAnalyzerSummaryField() VMUAnalyzerSummaryField {
 
 func NewVMUAnalyzerSummaryFieldWithKeyNumericalValueObjectValueFieldType(key objectivec.IObject, value uint64, value2 objectivec.IObject, type_ int32) VMUAnalyzerSummaryField {
 	instance := getVMUAnalyzerSummaryFieldClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUAnalyzerSummaryField{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKey:numericalValue:objectValue:fieldType:"), key, value, value2, type_)
 	return VMUAnalyzerSummaryFieldFromID(rv)
 }

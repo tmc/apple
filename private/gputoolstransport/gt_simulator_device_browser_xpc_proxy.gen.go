@@ -99,6 +99,10 @@ func NewGTSimulatorDeviceBrowserXPCProxy() GTSimulatorDeviceBrowserXPCProxy {
 
 func NewGTSimulatorDeviceBrowserXPCProxyWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTSimulatorDeviceBrowserXPCProxy {
 	instance := getGTSimulatorDeviceBrowserXPCProxyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:remoteProperties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTSimulatorDeviceBrowserXPCProxy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return GTSimulatorDeviceBrowserXPCProxyFromID(rv)
 }

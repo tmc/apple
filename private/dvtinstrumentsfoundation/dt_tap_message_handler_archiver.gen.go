@@ -107,12 +107,20 @@ func NewDTTapMessageHandlerArchiver() DTTapMessageHandlerArchiver {
 
 func NewDTTapMessageHandlerArchiverWithConfig(config objectivec.IObject) DTTapMessageHandlerArchiver {
 	instance := getDTTapMessageHandlerArchiverClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapMessageHandlerArchiver{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTTapMessageHandlerArchiverFromID(rv)
 }
 
 func NewDTTapMessageHandlerArchiverWithConfigArchiveURL(config objectivec.IObject, url foundation.NSURL) DTTapMessageHandlerArchiver {
 	instance := getDTTapMessageHandlerArchiverClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:archiveURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapMessageHandlerArchiver{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:archiveURL:"), config, url)
 	return DTTapMessageHandlerArchiverFromID(rv)
 }

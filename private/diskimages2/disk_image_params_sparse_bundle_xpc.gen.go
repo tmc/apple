@@ -85,18 +85,30 @@ func NewDiskImageParamsSparseBundleXPC() DiskImageParamsSparseBundleXPC {
 
 func NewDiskImageParamsSparseBundleXPCWithBackendXPC(xpc objectivec.IObject) DiskImageParamsSparseBundleXPC {
 	instance := getDiskImageParamsSparseBundleXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackendXPC:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsSparseBundleXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:"), xpc)
 	return DiskImageParamsSparseBundleXPCFromID(rv)
 }
 
 func NewDiskImageParamsSparseBundleXPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsSparseBundleXPC {
 	instance := getDiskImageParamsSparseBundleXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackendXPC:blockSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsSparseBundleXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:blockSize:"), xpc, size)
 	return DiskImageParamsSparseBundleXPCFromID(rv)
 }
 
 func NewDiskImageParamsSparseBundleXPCWithCoder(coder objectivec.IObject) DiskImageParamsSparseBundleXPC {
 	instance := getDiskImageParamsSparseBundleXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsSparseBundleXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DiskImageParamsSparseBundleXPCFromID(rv)
 }

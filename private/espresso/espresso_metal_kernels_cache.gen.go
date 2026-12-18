@@ -126,6 +126,10 @@ func NewEspressoMetalKernelsCache() EspressoMetalKernelsCache {
 
 func NewEspressoMetalKernelsCacheWithDevice(device objectivec.IObject) EspressoMetalKernelsCache {
 	instance := getEspressoMetalKernelsCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoMetalKernelsCache{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return EspressoMetalKernelsCacheFromID(rv)
 }

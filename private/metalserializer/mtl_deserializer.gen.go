@@ -415,18 +415,30 @@ func NewMTLDeserializer() MTLDeserializer {
 
 func NewMTLDeserializerWithDevice(device objectivec.IObject) MTLDeserializer {
 	instance := getMTLDeserializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLDeserializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MTLDeserializerFromID(rv)
 }
 
 func NewMTLDeserializerWithDeviceGenerateResourceRefs(device objectivec.IObject, refs bool) MTLDeserializer {
 	instance := getMTLDeserializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:generateResourceRefs:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLDeserializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:generateResourceRefs:"), device, refs)
 	return MTLDeserializerFromID(rv)
 }
 
 func NewMTLDeserializerWithDeviceGenerateResourceRefsObjectDelegateCreateQueues(device objectivec.IObject, refs bool, delegate objectivec.IObject, queues bool) MTLDeserializer {
 	instance := getMTLDeserializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:generateResourceRefs:objectDelegate:createQueues:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLDeserializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:generateResourceRefs:objectDelegate:createQueues:"), device, refs, delegate, queues)
 	return MTLDeserializerFromID(rv)
 }

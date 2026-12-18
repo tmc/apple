@@ -98,6 +98,10 @@ func NewDITemporaryPassphrase() DITemporaryPassphrase {
 
 func NewDITemporaryPassphraseWithPassphrase(passphrase string) DITemporaryPassphrase {
 	instance := getDITemporaryPassphraseClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPassphrase:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DITemporaryPassphrase{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPassphrase:"), unsafe.Pointer(unsafe.StringData(passphrase+"\x00")))
 	return DITemporaryPassphraseFromID(rv)
 }

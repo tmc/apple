@@ -122,24 +122,40 @@ func NewSignpostFrameLatencyInterval() SignpostFrameLatencyInterval {
 
 func NewSignpostFrameLatencyIntervalWithFrameLatencyIntervalIsLong(interval objectivec.IObject, long bool) SignpostFrameLatencyInterval {
 	instance := getSignpostFrameLatencyIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrameLatencyInterval:isLong:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLatencyInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLatencyInterval:isLong:"), interval, long)
 	return SignpostFrameLatencyIntervalFromID(rv)
 }
 
 func NewSignpostFrameLatencyIntervalWithInterval(interval objectivec.IObject) SignpostFrameLatencyInterval {
 	instance := getSignpostFrameLatencyIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLatencyInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostFrameLatencyIntervalFromID(rv)
 }
 
 func NewSignpostFrameLatencyIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostFrameLatencyInterval {
 	instance := getSignpostFrameLatencyIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLatencyInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostFrameLatencyIntervalFromID(rv)
 }
 
 func NewSignpostFrameLatencyIntervalWithStartMCTEndMCTTimebaseRatioSwapIDFrameSeedTotalFrameCountLateFrameCount(mct uint64, mct2 uint64, ratio float64, id uint32, seed uint32, count uint64, count2 uint64) SignpostFrameLatencyInterval {
 	instance := getSignpostFrameLatencyIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:swapID:frameSeed:totalFrameCount:lateFrameCount:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLatencyInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:swapID:frameSeed:totalFrameCount:lateFrameCount:"), mct, mct2, ratio, id, seed, count, count2)
 	return SignpostFrameLatencyIntervalFromID(rv)
 }

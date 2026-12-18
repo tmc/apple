@@ -105,6 +105,10 @@ func NewEspressoDataFrameMappedFile() EspressoDataFrameMappedFile {
 
 func NewEspressoDataFrameMappedFileWithPath(path objectivec.IObject) EspressoDataFrameMappedFile {
 	instance := getEspressoDataFrameMappedFileClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoDataFrameMappedFile{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPath:"), path)
 	return EspressoDataFrameMappedFileFromID(rv)
 }

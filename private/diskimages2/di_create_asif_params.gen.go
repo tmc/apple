@@ -82,6 +82,10 @@ func NewDICreateASIFParams() DICreateASIFParams {
 
 func NewDICreateASIFParamsWithCoder(coder objectivec.IObject) DICreateASIFParams {
 	instance := getDICreateASIFParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateASIFParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DICreateASIFParamsFromID(rv)
 }
@@ -89,6 +93,10 @@ func NewDICreateASIFParamsWithCoder(coder objectivec.IObject) DICreateASIFParams
 func NewDICreateASIFParamsWithURLError(url foundation.NSURL) (DICreateASIFParams, error) {
 	var errorPtr objc.ID
 	instance := getDICreateASIFParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateASIFParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -103,6 +111,10 @@ func NewDICreateASIFParamsWithURLError(url foundation.NSURL) (DICreateASIFParams
 func NewDICreateASIFParamsWithURLNumBlocksError(url foundation.NSURL, numBlocks uint64) (DICreateASIFParams, error) {
 	var errorPtr objc.ID
 	instance := getDICreateASIFParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:numBlocks:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateASIFParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:numBlocks:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:numBlocks:error:"), url, numBlocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

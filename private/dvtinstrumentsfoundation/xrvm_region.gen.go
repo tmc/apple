@@ -171,12 +171,20 @@ func NewXRVMRegion() XRVMRegion {
 
 func NewXRVMRegionWithAddressSizeRegionInfo(address uint64, size uint64, info *VmRegionSubmapInfo64) XRVMRegion {
 	instance := getXRVMRegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAddress:size:regionInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMRegion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAddress:size:regionInfo:"), address, size, unsafe.Pointer(info))
 	return XRVMRegionFromID(rv)
 }
 
 func NewXRVMRegionWithCoder(coder objectivec.IObject) XRVMRegion {
 	instance := getXRVMRegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMRegion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return XRVMRegionFromID(rv)
 }

@@ -80,6 +80,10 @@ func NewWSTouchBarEventProcessor() WSTouchBarEventProcessor {
 
 func NewWSTouchBarEventProcessorWithSession(session *CGXSession) WSTouchBarEventProcessor {
 	instance := getWSTouchBarEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSTouchBarEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSTouchBarEventProcessorFromID(rv)
 }

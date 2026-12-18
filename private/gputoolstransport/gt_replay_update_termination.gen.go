@@ -100,12 +100,20 @@ func NewGTReplayUpdateTermination() GTReplayUpdateTermination {
 
 func NewGTReplayUpdateTerminationNoRequestID() GTReplayUpdateTermination {
 	instance := getGTReplayUpdateTerminationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayUpdateTermination{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayUpdateTerminationFromID(rv)
 }
 
 func NewGTReplayUpdateTerminationWithCoder(coder objectivec.IObject) GTReplayUpdateTermination {
 	instance := getGTReplayUpdateTerminationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayUpdateTermination{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayUpdateTerminationFromID(rv)
 }

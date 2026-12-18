@@ -128,6 +128,10 @@ func NewPLThreadInfo() PLThreadInfo {
 
 func NewPLThreadInfoWithThreadInProcess(thread uint64, process int32) PLThreadInfo {
 	instance := getPLThreadInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithThread:inProcess:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLThreadInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithThread:inProcess:"), thread, process)
 	return PLThreadInfoFromID(rv)
 }

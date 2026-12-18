@@ -101,12 +101,20 @@ func NewSLSBridgedManagedDisplaysCopyRoleWindowsOperation() SLSBridgedManagedDis
 
 func NewSLSBridgedManagedDisplaysCopyRoleWindowsOperationWithCoder(coder objectivec.IObject) SLSBridgedManagedDisplaysCopyRoleWindowsOperation {
 	instance := getSLSBridgedManagedDisplaysCopyRoleWindowsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplaysCopyRoleWindowsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedManagedDisplaysCopyRoleWindowsOperationFromID(rv)
 }
 
 func NewSLSBridgedManagedDisplaysCopyRoleWindowsOperationWithDisplayIdentifiersRole(identifiers objectivec.IObject, role uint64) SLSBridgedManagedDisplaysCopyRoleWindowsOperation {
 	instance := getSLSBridgedManagedDisplaysCopyRoleWindowsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplayIdentifiers:role:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplaysCopyRoleWindowsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplayIdentifiers:role:"), identifiers, role)
 	return SLSBridgedManagedDisplaysCopyRoleWindowsOperationFromID(rv)
 }

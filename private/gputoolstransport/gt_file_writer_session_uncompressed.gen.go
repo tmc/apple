@@ -126,6 +126,10 @@ func NewGTFileWriterSessionUncompressed() GTFileWriterSessionUncompressed {
 func NewGTFileWriterSessionUncompressedWithFileEntriesRelativeToURLOptionsError(entries objectivec.IObject, url foundation.NSURL, options objectivec.IObject) (GTFileWriterSessionUncompressed, error) {
 	var errorPtr objc.ID
 	instance := getGTFileWriterSessionUncompressedClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFileEntries:relativeToURL:options:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTFileWriterSessionUncompressed{}, &objc.UnrecognizedSelectorError{Selector: "initWithFileEntries:relativeToURL:options:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileEntries:relativeToURL:options:error:"), entries, url, options, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

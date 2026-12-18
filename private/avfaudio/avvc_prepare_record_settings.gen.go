@@ -142,6 +142,10 @@ func NewAVVCPrepareRecordSettings() AVVCPrepareRecordSettings {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVVCPrepareRecordSettingsWithStreamIDSettingsBufferDuration(id uint64, settings objectivec.IObject, duration float64) AVVCPrepareRecordSettings {
 	instance := getAVVCPrepareRecordSettingsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamID:settings:bufferDuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCPrepareRecordSettings{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamID:settings:bufferDuration:"), id, settings, duration)
 	return AVVCPrepareRecordSettingsFromID(rv)
 }

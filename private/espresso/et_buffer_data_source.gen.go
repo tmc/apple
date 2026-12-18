@@ -127,6 +127,10 @@ func NewETBufferDataSource() ETBufferDataSource {
 func NewETBufferDataSourceWithBlobShapesNumberOfDataPointsBatchSizeError(shapes unsafe.Pointer, points uint64, size uint64) (ETBufferDataSource, error) {
 	var errorPtr objc.ID
 	instance := getETBufferDataSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBlobShapes:numberOfDataPoints:batchSize:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETBufferDataSource{}, &objc.UnrecognizedSelectorError{Selector: "initWithBlobShapes:numberOfDataPoints:batchSize:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBlobShapes:numberOfDataPoints:batchSize:error:"), shapes, points, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

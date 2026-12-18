@@ -121,6 +121,10 @@ func NewVZScreenCoordinatePointerEvent() VZScreenCoordinatePointerEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZScreenCoordinatePointerEventWithEventView(event objectivec.IObject, view objectivec.IObject) VZScreenCoordinatePointerEvent {
 	instance := getVZScreenCoordinatePointerEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:view:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZScreenCoordinatePointerEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:view:"), event, view)
 	return VZScreenCoordinatePointerEventFromID(rv)
 }
@@ -128,6 +132,10 @@ func NewVZScreenCoordinatePointerEventWithEventView(event objectivec.IObject, vi
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZScreenCoordinatePointerEventWithLocationPressedButtons(location corefoundation.CGPoint, buttons int64) VZScreenCoordinatePointerEvent {
 	instance := getVZScreenCoordinatePointerEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLocation:pressedButtons:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZScreenCoordinatePointerEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLocation:pressedButtons:"), location, buttons)
 	return VZScreenCoordinatePointerEventFromID(rv)
 }

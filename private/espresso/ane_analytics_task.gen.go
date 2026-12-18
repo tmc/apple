@@ -98,6 +98,10 @@ func NewANEAnalyticsTask() ANEAnalyticsTask {
 
 func NewANEAnalyticsTaskWithMetrics(metrics objectivec.IObject) ANEAnalyticsTask {
 	instance := getANEAnalyticsTaskClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMetrics:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEAnalyticsTask{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMetrics:"), metrics)
 	return ANEAnalyticsTaskFromID(rv)
 }

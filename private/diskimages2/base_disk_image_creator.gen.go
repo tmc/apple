@@ -212,6 +212,10 @@ func NewBaseDiskImageCreator() BaseDiskImageCreator {
 func NewBaseDiskImageCreatorWithURLDefaultFormatError(url foundation.NSURL, format int64) (BaseDiskImageCreator, error) {
 	var errorPtr objc.ID
 	instance := getBaseDiskImageCreatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:defaultFormat:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return BaseDiskImageCreator{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:defaultFormat:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

@@ -97,6 +97,10 @@ func NewVMUFieldValue() VMUFieldValue {
 
 func NewVMUFieldValueWithFieldValue(field objectivec.IObject, value uint64) VMUFieldValue {
 	instance := getVMUFieldValueClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithField:value:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUFieldValue{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithField:value:"), field, value)
 	return VMUFieldValueFromID(rv)
 }

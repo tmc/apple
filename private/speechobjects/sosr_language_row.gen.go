@@ -119,6 +119,10 @@ func NewSOSRLanguageRow() SOSRLanguageRow {
 
 func NewSOSRLanguageRowWithTitleSrLanguageItem(title objectivec.IObject, item objectivec.IObject) SOSRLanguageRow {
 	instance := getSOSRLanguageRowClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTitle:srLanguageItem:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSRLanguageRow{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTitle:srLanguageItem:"), title, item)
 	return SOSRLanguageRowFromID(rv)
 }

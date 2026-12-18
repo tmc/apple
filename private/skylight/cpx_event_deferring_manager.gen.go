@@ -98,6 +98,10 @@ func NewCPXEventDeferringManager() CPXEventDeferringManager {
 
 func NewCPXEventDeferringManagerWithDeliveryManagerProcessManagerConnectionManager(manager objectivec.IObject, manager2 objectivec.IObject, manager3 objectivec.IObject) CPXEventDeferringManager {
 	instance := getCPXEventDeferringManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeliveryManager:processManager:connectionManager:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXEventDeferringManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeliveryManager:processManager:connectionManager:"), manager, manager2, manager3)
 	return CPXEventDeferringManagerFromID(rv)
 }

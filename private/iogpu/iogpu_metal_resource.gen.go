@@ -203,30 +203,50 @@ func NewIOGPUMetalResource() IOGPUMetalResource {
 
 func NewIOGPUMetalResourceMemorylessDescriptor(memoryless objectivec.IObject, descriptor objectivec.IObject) IOGPUMetalResource {
 	instance := getIOGPUMetalResourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initMemoryless:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalResource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initMemoryless:descriptor:"), memoryless, descriptor)
 	return IOGPUMetalResourceFromID(rv)
 }
 
 func NewIOGPUMetalResourceStandinWithDevice(device objectivec.IObject) IOGPUMetalResource {
 	instance := getIOGPUMetalResourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initStandinWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalResource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initStandinWithDevice:"), device)
 	return IOGPUMetalResourceFromID(rv)
 }
 
 func NewIOGPUMetalResourceWithDeviceOptionsArgsArgsSize(device objectivec.IObject, options uint64, args *IOGPUNewResourceArgs, size uint32) IOGPUMetalResource {
 	instance := getIOGPUMetalResourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:options:args:argsSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalResource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:options:args:argsSize:"), device, options, unsafe.Pointer(args), size)
 	return IOGPUMetalResourceFromID(rv)
 }
 
 func NewIOGPUMetalResourceWithDeviceRemoteStorageResourceOptionsArgsArgsSize(device objectivec.IObject, resource objectivec.IObject, options uint64, args *IOGPUNewResourceArgs, size uint32) IOGPUMetalResource {
 	instance := getIOGPUMetalResourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:remoteStorageResource:options:args:argsSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalResource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:remoteStorageResource:options:args:argsSize:"), device, resource, options, unsafe.Pointer(args), size)
 	return IOGPUMetalResourceFromID(rv)
 }
 
 func NewIOGPUMetalResourceWithResource(resource objectivec.IObject) IOGPUMetalResource {
 	instance := getIOGPUMetalResourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithResource:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalResource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithResource:"), resource)
 	return IOGPUMetalResourceFromID(rv)
 }

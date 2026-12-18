@@ -101,6 +101,10 @@ func NewGTDisplayRequest() GTDisplayRequest {
 
 func NewGTDisplayRequestWithCoder(coder objectivec.IObject) GTDisplayRequest {
 	instance := getGTDisplayRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDisplayRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTDisplayRequestFromID(rv)
 }

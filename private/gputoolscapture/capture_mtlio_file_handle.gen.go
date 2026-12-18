@@ -129,6 +129,10 @@ func NewCaptureMTLIOFileHandle() CaptureMTLIOFileHandle {
 
 func NewCaptureMTLIOFileHandleWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLIOFileHandle {
 	instance := getCaptureMTLIOFileHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIOFileHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)
 	return CaptureMTLIOFileHandleFromID(rv)
 }

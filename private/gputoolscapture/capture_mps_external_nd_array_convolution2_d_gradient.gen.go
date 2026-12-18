@@ -95,6 +95,10 @@ func NewCaptureMPSExternalNDArrayConvolution2DGradient() CaptureMPSExternalNDArr
 
 func NewCaptureMPSExternalNDArrayConvolution2DGradientWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalNDArrayConvolution2DGradient {
 	instance := getCaptureMPSExternalNDArrayConvolution2DGradientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalNDArrayConvolution2DGradient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalNDArrayConvolution2DGradientFromID(rv)
 }

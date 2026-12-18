@@ -110,6 +110,10 @@ func NewETLossDefinition() ETLossDefinition {
 
 func NewETLossDefinitionWithModeInputNameTargetNameLossOutputName(mode uint64, name objectivec.IObject, name2 objectivec.IObject, name3 objectivec.IObject) ETLossDefinition {
 	instance := getETLossDefinitionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:inputName:targetName:lossOutputName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETLossDefinition{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:inputName:targetName:lossOutputName:"), mode, name, name2, name3)
 	return ETLossDefinitionFromID(rv)
 }

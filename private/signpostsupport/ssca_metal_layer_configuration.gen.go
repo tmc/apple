@@ -191,12 +191,20 @@ func NewSSCAMetalLayerConfiguration() SSCAMetalLayerConfiguration {
 
 func NewSSCAMetalLayerConfigurationWithInterval(interval objectivec.IObject) SSCAMetalLayerConfiguration {
 	instance := getSSCAMetalLayerConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SSCAMetalLayerConfigurationFromID(rv)
 }
 
 func NewSSCAMetalLayerConfigurationWithLayerNameHeightInPixelsWidthInPixelsMtlPixelFormatStartMachContinuousTimeStartDateEndMachContinuousTimeEndDateTimebaseRatio(name objectivec.IObject, pixels objectivec.IObject, pixels2 objectivec.IObject, format objectivec.IObject, time uint64, date objectivec.IObject, time2 uint64, date2 objectivec.IObject, ratio float64) SSCAMetalLayerConfiguration {
 	instance := getSSCAMetalLayerConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLayerName:heightInPixels:widthInPixels:mtlPixelFormat:startMachContinuousTime:startDate:endMachContinuousTime:endDate:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLayerName:heightInPixels:widthInPixels:mtlPixelFormat:startMachContinuousTime:startDate:endMachContinuousTime:endDate:timebaseRatio:"), name, pixels, pixels2, format, time, date, time2, date2, ratio)
 	return SSCAMetalLayerConfigurationFromID(rv)
 }

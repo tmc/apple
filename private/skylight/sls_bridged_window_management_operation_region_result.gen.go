@@ -94,12 +94,20 @@ func NewSLSBridgedWindowManagementOperationRegionResult() SLSBridgedWindowManage
 
 func NewSLSBridgedWindowManagementOperationRegionResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationRegionResult {
 	instance := getSLSBridgedWindowManagementOperationRegionResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationRegionResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationRegionResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationRegionResultWithRegion(region CGSRegionObjectRef) SLSBridgedWindowManagementOperationRegionResult {
 	instance := getSLSBridgedWindowManagementOperationRegionResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRegion:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationRegionResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegion:"), region)
 	return SLSBridgedWindowManagementOperationRegionResultFromID(rv)
 }

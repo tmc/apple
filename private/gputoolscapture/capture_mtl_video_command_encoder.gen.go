@@ -162,6 +162,10 @@ func NewCaptureMTLVideoCommandEncoder() CaptureMTLVideoCommandEncoder {
 
 func NewCaptureMTLVideoCommandEncoderWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLVideoCommandEncoder {
 	instance := getCaptureMTLVideoCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLVideoCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)
 	return CaptureMTLVideoCommandEncoderFromID(rv)
 }

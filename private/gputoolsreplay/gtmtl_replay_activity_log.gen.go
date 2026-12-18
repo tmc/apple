@@ -161,12 +161,20 @@ func NewGTMTLReplayActivityLog() GTMTLReplayActivityLog {
 
 func NewGTMTLReplayActivityLogWithLog(log objectivec.IObject) GTMTLReplayActivityLog {
 	instance := getGTMTLReplayActivityLogClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLog:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityLog{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLog:"), log)
 	return GTMTLReplayActivityLogFromID(rv)
 }
 
 func NewGTMTLReplayActivityLogWithValue(init_ bool) GTMTLReplayActivityLog {
 	instance := getGTMTLReplayActivityLogClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("init:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityLog{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), init_)
 	return GTMTLReplayActivityLogFromID(rv)
 }

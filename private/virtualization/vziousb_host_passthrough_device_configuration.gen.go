@@ -141,6 +141,10 @@ func NewVZIOUSBHostPassthroughDeviceConfiguration() VZIOUSBHostPassthroughDevice
 func NewVZIOUSBHostPassthroughDeviceConfigurationWithServiceError(service uint32) (VZIOUSBHostPassthroughDeviceConfiguration, error) {
 	var errorPtr objc.ID
 	instance := getVZIOUSBHostPassthroughDeviceConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithService:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZIOUSBHostPassthroughDeviceConfiguration{}, &objc.UnrecognizedSelectorError{Selector: "initWithService:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithService:error:"), service, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZIOUSBHostPassthroughDeviceConfiguration{}, foundation.NSErrorFrom(errorPtr)

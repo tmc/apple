@@ -206,6 +206,10 @@ func NewSSCAMetalLayerClientResourceUsageInterval() SSCAMetalLayerClientResource
 
 func NewSSCAMetalLayerClientResourceUsageIntervalWithStartSnapshotEndSnapshot(snapshot objectivec.IObject, snapshot2 objectivec.IObject) SSCAMetalLayerClientResourceUsageInterval {
 	instance := getSSCAMetalLayerClientResourceUsageIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartSnapshot:endSnapshot:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerClientResourceUsageInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartSnapshot:endSnapshot:"), snapshot, snapshot2)
 	return SSCAMetalLayerClientResourceUsageIntervalFromID(rv)
 }

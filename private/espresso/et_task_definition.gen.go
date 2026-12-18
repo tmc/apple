@@ -176,6 +176,10 @@ func NewETTaskDefinition() ETTaskDefinition {
 func NewETTaskDefinitionWithModelDefinitionLossDefinitionVariablesDefinitionOptimizerDefinitionForPlatformError(definition objectivec.IObject, definition2 objectivec.IObject, definition3 objectivec.IObject, definition4 objectivec.IObject, platform uint64) (ETTaskDefinition, error) {
 	var errorPtr objc.ID
 	instance := getETTaskDefinitionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelDefinition:lossDefinition:variablesDefinition:optimizerDefinition:forPlatform:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETTaskDefinition{}, &objc.UnrecognizedSelectorError{Selector: "initWithModelDefinition:lossDefinition:variablesDefinition:optimizerDefinition:forPlatform:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDefinition:lossDefinition:variablesDefinition:optimizerDefinition:forPlatform:error:"), definition, definition2, definition3, definition4, platform, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -190,6 +194,10 @@ func NewETTaskDefinitionWithModelDefinitionLossDefinitionVariablesDefinitionOpti
 func NewETTaskDefinitionWithTrainingModelDefinitionForPlatformError(definition objectivec.IObject, platform uint64) (ETTaskDefinition, error) {
 	var errorPtr objc.ID
 	instance := getETTaskDefinitionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTrainingModelDefinition:forPlatform:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETTaskDefinition{}, &objc.UnrecognizedSelectorError{Selector: "initWithTrainingModelDefinition:forPlatform:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTrainingModelDefinition:forPlatform:error:"), definition, platform, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

@@ -124,6 +124,10 @@ func NewIOGPUMetalMTLLateEvalEvent() IOGPUMetalMTLLateEvalEvent {
 
 func NewIOGPUMetalMTLLateEvalEventWithDevice(device objectivec.IObject) IOGPUMetalMTLLateEvalEvent {
 	instance := getIOGPUMetalMTLLateEvalEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalMTLLateEvalEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMetalMTLLateEvalEventFromID(rv)
 }

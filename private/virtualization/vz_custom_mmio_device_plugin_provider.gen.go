@@ -118,6 +118,10 @@ func NewVZCustomMMIODevicePluginProvider() VZCustomMMIODevicePluginProvider {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZCustomMMIODevicePluginProviderWithPluginNamePluginPersonality(name objectivec.IObject, personality objectivec.IObject) VZCustomMMIODevicePluginProvider {
 	instance := getVZCustomMMIODevicePluginProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPluginName:pluginPersonality:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZCustomMMIODevicePluginProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginPersonality:"), name, personality)
 	return VZCustomMMIODevicePluginProviderFromID(rv)
 }

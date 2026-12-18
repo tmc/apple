@@ -100,6 +100,10 @@ func NewGTTelemetryRequestToken() GTTelemetryRequestToken {
 
 func NewGTTelemetryRequestTokenWithServiceAndTokenId(service objectivec.IObject, id uint64) GTTelemetryRequestToken {
 	instance := getGTTelemetryRequestTokenClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithService:andTokenId:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTelemetryRequestToken{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithService:andTokenId:"), service, id)
 	return GTTelemetryRequestTokenFromID(rv)
 }

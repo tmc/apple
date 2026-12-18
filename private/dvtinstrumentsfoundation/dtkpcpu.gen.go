@@ -120,6 +120,10 @@ func NewDTKPCPU() DTKPCPU {
 
 func NewDTKPCPUWithNameDatabase(name objectivec.IObject, database KpepDbRef) DTKPCPU {
 	instance := getDTKPCPUClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:database:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPCPU{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:database:"), name, database)
 	return DTKPCPUFromID(rv)
 }

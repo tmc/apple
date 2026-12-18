@@ -138,6 +138,10 @@ func NewANECompilerAnalytics() ANECompilerAnalytics {
 
 func NewANECompilerAnalyticsWithBuffer(buffer objectivec.IObject) ANECompilerAnalytics {
 	instance := getANECompilerAnalyticsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANECompilerAnalytics{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:"), buffer)
 	return ANECompilerAnalyticsFromID(rv)
 }

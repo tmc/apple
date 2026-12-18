@@ -103,6 +103,10 @@ func NewDIClient2IODaemonXPCHandler() DIClient2IODaemonXPCHandler {
 
 func NewDIClient2IODaemonXPCHandlerWithEndpoint(endpoint objectivec.IObject) DIClient2IODaemonXPCHandler {
 	instance := getDIClient2IODaemonXPCHandlerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEndpoint:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIClient2IODaemonXPCHandler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEndpoint:"), endpoint)
 	return DIClient2IODaemonXPCHandlerFromID(rv)
 }

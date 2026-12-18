@@ -144,6 +144,10 @@ func NewDTKTraceTapLocalDelegate() DTKTraceTapLocalDelegate {
 
 func NewDTKTraceTapLocalDelegateWithConfig(config objectivec.IObject) DTKTraceTapLocalDelegate {
 	instance := getDTKTraceTapLocalDelegateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKTraceTapLocalDelegate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTKTraceTapLocalDelegateFromID(rv)
 }

@@ -154,6 +154,10 @@ func NewCLPCUserClient() CLPCUserClient {
 
 func NewCLPCUserClientWithValue(init_ *objc.ID) CLPCUserClient {
 	instance := getCLPCUserClientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("init:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CLPCUserClient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), unsafe.Pointer(init_))
 	return CLPCUserClientFromID(rv)
 }

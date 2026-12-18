@@ -120,6 +120,10 @@ func NewVZRotationEvent() VZRotationEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZRotationEventWithEvent(event objectivec.IObject) VZRotationEvent {
 	instance := getVZRotationEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZRotationEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:"), event)
 	return VZRotationEventFromID(rv)
 }
@@ -127,6 +131,10 @@ func NewVZRotationEventWithEvent(event objectivec.IObject) VZRotationEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZRotationEventWithRotationPhase(rotation float64, phase uint64) VZRotationEvent {
 	instance := getVZRotationEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRotation:phase:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZRotationEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRotation:phase:"), rotation, phase)
 	return VZRotationEventFromID(rv)
 }

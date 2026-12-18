@@ -134,6 +134,10 @@ func NewSSOnGlassCAMetalDrawableStats() SSOnGlassCAMetalDrawableStats {
 
 func NewSSOnGlassCAMetalDrawableStatsWithOnGlassDrawableIntervals(intervals objectivec.IObject) SSOnGlassCAMetalDrawableStats {
 	instance := getSSOnGlassCAMetalDrawableStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOnGlassDrawableIntervals:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSOnGlassCAMetalDrawableStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOnGlassDrawableIntervals:"), intervals)
 	return SSOnGlassCAMetalDrawableStatsFromID(rv)
 }

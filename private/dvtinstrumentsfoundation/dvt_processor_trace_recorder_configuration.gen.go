@@ -95,6 +95,10 @@ func NewDVTProcessorTraceRecorderConfiguration() DVTProcessorTraceRecorderConfig
 
 func NewDVTProcessorTraceRecorderConfigurationWithCoder(coder objectivec.IObject) DVTProcessorTraceRecorderConfiguration {
 	instance := getDVTProcessorTraceRecorderConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DVTProcessorTraceRecorderConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DVTProcessorTraceRecorderConfigurationFromID(rv)
 }

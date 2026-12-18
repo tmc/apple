@@ -80,12 +80,20 @@ func NewDTProcessorTraceTapMessage() DTProcessorTraceTapMessage {
 
 func NewDTProcessorTraceTapMessageAsKind(kind int32) DTProcessorTraceTapMessage {
 	instance := getDTProcessorTraceTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initAsKind:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTProcessorTraceTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initAsKind:"), kind)
 	return DTProcessorTraceTapMessageFromID(rv)
 }
 
 func NewDTProcessorTraceTapMessageWithCoder(coder objectivec.IObject) DTProcessorTraceTapMessage {
 	instance := getDTProcessorTraceTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTProcessorTraceTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTProcessorTraceTapMessageFromID(rv)
 }

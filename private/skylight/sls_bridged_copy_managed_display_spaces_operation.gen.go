@@ -91,6 +91,10 @@ func NewSLSBridgedCopyManagedDisplaySpacesOperation() SLSBridgedCopyManagedDispl
 
 func NewSLSBridgedCopyManagedDisplaySpacesOperationWithCoder(coder objectivec.IObject) SLSBridgedCopyManagedDisplaySpacesOperation {
 	instance := getSLSBridgedCopyManagedDisplaySpacesOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopyManagedDisplaySpacesOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedCopyManagedDisplaySpacesOperationFromID(rv)
 }

@@ -99,6 +99,10 @@ func NewVMUScanOverlay() VMUScanOverlay {
 
 func NewVMUScanOverlayWithScanner(scanner objectivec.IObject) VMUScanOverlay {
 	instance := getVMUScanOverlayClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithScanner:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUScanOverlay{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScanner:"), scanner)
 	return VMUScanOverlayFromID(rv)
 }

@@ -119,6 +119,10 @@ func NewGTMTLResourceUsageItem() GTMTLResourceUsageItem {
 
 func NewGTMTLResourceUsageItemWithCoder(coder objectivec.IObject) GTMTLResourceUsageItem {
 	instance := getGTMTLResourceUsageItemClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLResourceUsageItem{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTMTLResourceUsageItemFromID(rv)
 }

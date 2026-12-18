@@ -132,6 +132,10 @@ func NewDYGTCAMetalLayerInfo() DYGTCAMetalLayerInfo {
 
 func NewDYGTCAMetalLayerInfoWithCoder(coder objectivec.IObject) DYGTCAMetalLayerInfo {
 	instance := getDYGTCAMetalLayerInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DYGTCAMetalLayerInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DYGTCAMetalLayerInfoFromID(rv)
 }

@@ -149,18 +149,30 @@ func NewTTSVoiceAsset() TTSVoiceAsset {
 
 func NewTTSVoiceAssetWithCoder(coder objectivec.IObject) TTSVoiceAsset {
 	instance := getTTSVoiceAssetClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSVoiceAsset{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return TTSVoiceAssetFromID(rv)
 }
 
 func NewTTSVoiceAssetWithDictionaryRepresentation(representation objectivec.IObject) TTSVoiceAsset {
 	instance := getTTSVoiceAssetClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionaryRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSVoiceAsset{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionaryRepresentation:"), representation)
 	return TTSVoiceAssetFromID(rv)
 }
 
 func NewTTSVoiceAssetWithNameLanguagesGenderFootprintIsInstalledIsBuiltInMasteredVersionCompatibilityVersionNeural(name objectivec.IObject, languages objectivec.IObject, gender int64, footprint int64, installed bool, in bool, version objectivec.IObject, version2 objectivec.IObject, neural bool) TTSVoiceAsset {
 	instance := getTTSVoiceAssetClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:languages:gender:footprint:isInstalled:isBuiltIn:masteredVersion:compatibilityVersion:neural:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSVoiceAsset{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:languages:gender:footprint:isInstalled:isBuiltIn:masteredVersion:compatibilityVersion:neural:"), name, languages, gender, footprint, installed, in, version, version2, neural)
 	return TTSVoiceAssetFromID(rv)
 }

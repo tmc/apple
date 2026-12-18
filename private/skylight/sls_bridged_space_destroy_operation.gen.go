@@ -94,12 +94,20 @@ func NewSLSBridgedSpaceDestroyOperation() SLSBridgedSpaceDestroyOperation {
 
 func NewSLSBridgedSpaceDestroyOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceDestroyOperation {
 	instance := getSLSBridgedSpaceDestroyOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceDestroyOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceDestroyOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceDestroyOperationWithSpaceID(id uint64) SLSBridgedSpaceDestroyOperation {
 	instance := getSLSBridgedSpaceDestroyOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceDestroyOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:"), id)
 	return SLSBridgedSpaceDestroyOperationFromID(rv)
 }

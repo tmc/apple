@@ -97,6 +97,10 @@ func NewPLTimeReferenceSystem() PLTimeReferenceSystem {
 
 func NewPLTimeReferenceSystemWithTimeManagerEntryDefinitionKeyTimeReferenceType(manager objectivec.IObject, key objectivec.IObject, type_ int64) PLTimeReferenceSystem {
 	instance := getPLTimeReferenceSystemClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTimeManager:entryDefinitionKey:timeReferenceType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLTimeReferenceSystem{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTimeManager:entryDefinitionKey:timeReferenceType:"), manager, key, type_)
 	return PLTimeReferenceSystemFromID(rv)
 }

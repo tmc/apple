@@ -231,6 +231,10 @@ func NewCaptureMTLAccelerationStructureCommandEncoder() CaptureMTLAccelerationSt
 
 func NewCaptureMTLAccelerationStructureCommandEncoderWithBaseObjectCaptureCommandBufferCopyEventValue(object objectivec.IObject, buffer objectivec.IObject, value uint64) CaptureMTLAccelerationStructureCommandEncoder {
 	instance := getCaptureMTLAccelerationStructureCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:copyEventValue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLAccelerationStructureCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:copyEventValue:"), object, buffer, value)
 	return CaptureMTLAccelerationStructureCommandEncoderFromID(rv)
 }

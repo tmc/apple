@@ -128,6 +128,10 @@ func NewSLWindowMirroringContext() SLWindowMirroringContext {
 
 func NewSLWindowMirroringContextWithDisplay(display objectivec.IObject) SLWindowMirroringContext {
 	instance := getSLWindowMirroringContextClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplay:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLWindowMirroringContext{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplay:"), display)
 	return SLWindowMirroringContextFromID(rv)
 }

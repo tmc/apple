@@ -104,12 +104,20 @@ func NewSignpostAnimationTransactionLifetime() SignpostAnimationTransactionLifet
 
 func NewSignpostAnimationTransactionLifetimeWithInterval(interval objectivec.IObject) SignpostAnimationTransactionLifetime {
 	instance := getSignpostAnimationTransactionLifetimeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationTransactionLifetime{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostAnimationTransactionLifetimeFromID(rv)
 }
 
 func NewSignpostAnimationTransactionLifetimeWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostAnimationTransactionLifetime {
 	instance := getSignpostAnimationTransactionLifetimeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationTransactionLifetime{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostAnimationTransactionLifetimeFromID(rv)
 }

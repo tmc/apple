@@ -149,6 +149,10 @@ func NewXRVMState() XRVMState {
 
 func NewXRVMStateWithCoder(coder objectivec.IObject) XRVMState {
 	instance := getXRVMStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return XRVMStateFromID(rv)
 }

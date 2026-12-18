@@ -139,6 +139,10 @@ func NewNWBrowser() NWBrowser {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWBrowserWithDescriptorParameters(descriptor objectivec.IObject, parameters objectivec.IObject) NWBrowser {
 	instance := getNWBrowserClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescriptor:parameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWBrowser{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescriptor:parameters:"), descriptor, parameters)
 	return NWBrowserFromID(rv)
 }

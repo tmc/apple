@@ -101,6 +101,10 @@ func NewSLSScreenshotResult() SLSScreenshotResult {
 
 func NewSLSScreenshotResultWithStatusFrameSurfaceSDRFrameSurfaceHDR(status int32, sdr objectivec.IObject, hdr objectivec.IObject) SLSScreenshotResult {
 	instance := getSLSScreenshotResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStatus:frameSurfaceSDR:frameSurfaceHDR:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSScreenshotResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStatus:frameSurfaceSDR:frameSurfaceHDR:"), status, sdr, hdr)
 	return SLSScreenshotResultFromID(rv)
 }

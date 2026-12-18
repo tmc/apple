@@ -110,12 +110,20 @@ func NewGTDisplayResponse() GTDisplayResponse {
 
 func NewGTDisplayResponseWithCoder(coder objectivec.IObject) GTDisplayResponse {
 	instance := getGTDisplayResponseClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDisplayResponse{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTDisplayResponseFromID(rv)
 }
 
 func NewGTDisplayResponseWithID(id uint64) GTDisplayResponse {
 	instance := getGTDisplayResponseClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDisplayResponse{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithID:"), id)
 	return GTDisplayResponseFromID(rv)
 }

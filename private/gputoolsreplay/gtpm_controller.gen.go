@@ -116,6 +116,10 @@ func NewGTPMController() GTPMController {
 
 func NewGTPMControllerWithGPUFamily(gPUFamily objectivec.IObject) GTPMController {
 	instance := getGTPMControllerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGPUFamily:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTPMController{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGPUFamily:"), gPUFamily)
 	return GTPMControllerFromID(rv)
 }

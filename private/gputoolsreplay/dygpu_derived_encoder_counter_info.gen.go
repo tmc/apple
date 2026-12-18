@@ -120,6 +120,10 @@ func NewDYGPUDerivedEncoderCounterInfo() DYGPUDerivedEncoderCounterInfo {
 
 func NewDYGPUDerivedEncoderCounterInfoWithCoder(coder objectivec.IObject) DYGPUDerivedEncoderCounterInfo {
 	instance := getDYGPUDerivedEncoderCounterInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DYGPUDerivedEncoderCounterInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DYGPUDerivedEncoderCounterInfoFromID(rv)
 }

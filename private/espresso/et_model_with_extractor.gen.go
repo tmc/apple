@@ -80,6 +80,10 @@ func NewETModelWithExtractor() ETModelWithExtractor {
 
 func NewETModelWithExtractorWithNetwork(network objectivec.IObject) ETModelWithExtractor {
 	instance := getETModelWithExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetwork:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETModelWithExtractor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
 	return ETModelWithExtractorFromID(rv)
 }

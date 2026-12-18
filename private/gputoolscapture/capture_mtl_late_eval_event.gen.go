@@ -151,6 +151,10 @@ func NewCaptureMTLLateEvalEvent() CaptureMTLLateEvalEvent {
 
 func NewCaptureMTLLateEvalEventWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLLateEvalEvent {
 	instance := getCaptureMTLLateEvalEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLLateEvalEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLLateEvalEventFromID(rv)
 }

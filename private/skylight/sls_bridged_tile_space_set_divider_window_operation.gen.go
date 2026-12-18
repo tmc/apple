@@ -103,12 +103,20 @@ func NewSLSBridgedTileSpaceSetDividerWindowOperation() SLSBridgedTileSpaceSetDiv
 
 func NewSLSBridgedTileSpaceSetDividerWindowOperationWithCoder(coder objectivec.IObject) SLSBridgedTileSpaceSetDividerWindowOperation {
 	instance := getSLSBridgedTileSpaceSetDividerWindowOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedTileSpaceSetDividerWindowOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedTileSpaceSetDividerWindowOperationFromID(rv)
 }
 
 func NewSLSBridgedTileSpaceSetDividerWindowOperationWithSpaceIDDirectionWindowID(id uint64, direction uint64, id2 uint32) SLSBridgedTileSpaceSetDividerWindowOperation {
 	instance := getSLSBridgedTileSpaceSetDividerWindowOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:direction:windowID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedTileSpaceSetDividerWindowOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:direction:windowID:"), id, direction, id2)
 	return SLSBridgedTileSpaceSetDividerWindowOperationFromID(rv)
 }

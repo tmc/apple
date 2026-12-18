@@ -107,12 +107,20 @@ func NewDTTapMessage() DTTapMessage {
 
 func NewDTTapMessageAsKind(kind int32) DTTapMessage {
 	instance := getDTTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initAsKind:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initAsKind:"), kind)
 	return DTTapMessageFromID(rv)
 }
 
 func NewDTTapMessageWithCoder(coder objectivec.IObject) DTTapMessage {
 	instance := getDTTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTTapMessageFromID(rv)
 }

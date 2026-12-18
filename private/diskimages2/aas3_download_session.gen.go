@@ -171,6 +171,10 @@ func NewAAS3DownloadSession() AAS3DownloadSession {
 
 func NewAAS3DownloadSessionWithURLStreamBaseMaxAttemptsPauseIntervalMaxRequestsInFlight(url foundation.NSURL, base unsafe.Pointer, attempts uint32, interval float32, flight uint32) AAS3DownloadSession {
 	instance := getAAS3DownloadSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:streamBase:maxAttempts:pauseInterval:maxRequestsInFlight:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AAS3DownloadSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:streamBase:maxAttempts:pauseInterval:maxRequestsInFlight:"), url, base, attempts, interval, flight)
 	return AAS3DownloadSessionFromID(rv)
 }

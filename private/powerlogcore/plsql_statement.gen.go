@@ -118,6 +118,10 @@ func NewPLSQLStatement() PLSQLStatement {
 
 func NewPLSQLStatementWithSQLQueryForDatabaseWithDBSemResult(sQLQuery objectivec.IObject, database Sqlite3Ref, dBSem objectivec.IObject, result *int32) PLSQLStatement {
 	instance := getPLSQLStatementClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSQLQuery:forDatabase:withDBSem:result:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSQLStatement{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSQLQuery:forDatabase:withDBSem:result:"), sQLQuery, database, dBSem, result)
 	return PLSQLStatementFromID(rv)
 }

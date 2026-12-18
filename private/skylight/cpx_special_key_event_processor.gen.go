@@ -132,12 +132,20 @@ func NewCPXSpecialKeyEventProcessor() CPXSpecialKeyEventProcessor {
 
 func NewCPXSpecialKeyEventProcessorWithProcessManagerFocusManagerSymbolicHotKeyRegistryCallbackSchedulerNotificationCenter(manager objectivec.IObject, manager2 objectivec.IObject, registry objectivec.IObject, scheduler objectivec.IObject, center objectivec.IObject) CPXSpecialKeyEventProcessor {
 	instance := getCPXSpecialKeyEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcessManager:focusManager:symbolicHotKeyRegistry:callbackScheduler:notificationCenter:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXSpecialKeyEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcessManager:focusManager:symbolicHotKeyRegistry:callbackScheduler:notificationCenter:"), manager, manager2, registry, scheduler, center)
 	return CPXSpecialKeyEventProcessorFromID(rv)
 }
 
 func NewCPXSpecialKeyEventProcessorWithSession(session *CGXSession) CPXSpecialKeyEventProcessor {
 	instance := getCPXSpecialKeyEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXSpecialKeyEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return CPXSpecialKeyEventProcessorFromID(rv)
 }

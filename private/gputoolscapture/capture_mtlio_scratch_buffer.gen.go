@@ -126,6 +126,10 @@ func NewCaptureMTLIOScratchBuffer() CaptureMTLIOScratchBuffer {
 
 func NewCaptureMTLIOScratchBufferWithBaseObjectCaptureContextCaptureBuffer(object objectivec.IObject, context GTTraceContextRef, buffer objectivec.IObject) CaptureMTLIOScratchBuffer {
 	instance := getCaptureMTLIOScratchBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:captureBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIOScratchBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:captureBuffer:"), object, context, buffer)
 	return CaptureMTLIOScratchBufferFromID(rv)
 }

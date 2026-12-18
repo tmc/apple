@@ -143,12 +143,20 @@ func NewECTestOnlyEventAuthenticationMessage() ECTestOnlyEventAuthenticationMess
 
 func NewECTestOnlyEventAuthenticationMessageWithCoder(coder objectivec.IObject) ECTestOnlyEventAuthenticationMessage {
 	instance := getECTestOnlyEventAuthenticationMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ECTestOnlyEventAuthenticationMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ECTestOnlyEventAuthenticationMessageFromID(rv)
 }
 
 func NewECTestOnlyEventAuthenticationMessageWithValidity(validity bool) ECTestOnlyEventAuthenticationMessage {
 	instance := getECTestOnlyEventAuthenticationMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithValidity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ECTestOnlyEventAuthenticationMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithValidity:"), validity)
 	return ECTestOnlyEventAuthenticationMessageFromID(rv)
 }

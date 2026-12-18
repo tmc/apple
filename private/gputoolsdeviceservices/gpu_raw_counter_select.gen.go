@@ -98,6 +98,10 @@ func NewGPURawCounterSelect() GPURawCounterSelect {
 
 func NewGPURawCounterSelectWithNameOptions(name objectivec.IObject, options objectivec.IObject) GPURawCounterSelect {
 	instance := getGPURawCounterSelectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GPURawCounterSelect{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:options:"), name, options)
 	return GPURawCounterSelectFromID(rv)
 }

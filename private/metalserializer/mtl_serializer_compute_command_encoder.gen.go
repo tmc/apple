@@ -210,24 +210,40 @@ func NewMTLSerializerComputeCommandEncoder() MTLSerializerComputeCommandEncoder 
 
 func NewMTLSerializerComputeCommandEncoderWithCommandBuffer(buffer objectivec.IObject) MTLSerializerComputeCommandEncoder {
 	instance := getMTLSerializerComputeCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerComputeCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:"), buffer)
 	return MTLSerializerComputeCommandEncoderFromID(rv)
 }
 
 func NewMTLSerializerComputeCommandEncoderWithCommandBufferDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerComputeCommandEncoder {
 	instance := getMTLSerializerComputeCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:descriptor:serializer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerComputeCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:descriptor:serializer:"), buffer, descriptor, serializer)
 	return MTLSerializerComputeCommandEncoderFromID(rv)
 }
 
 func NewMTLSerializerComputeCommandEncoderWithCommandBufferDispatchType(buffer objectivec.IObject, type_ uint64) MTLSerializerComputeCommandEncoder {
 	instance := getMTLSerializerComputeCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:dispatchType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerComputeCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:dispatchType:"), buffer, type_)
 	return MTLSerializerComputeCommandEncoderFromID(rv)
 }
 
 func NewMTLSerializerComputeCommandEncoderWithCommandBufferSerializer(buffer objectivec.IObject, serializer objectivec.IObject) MTLSerializerComputeCommandEncoder {
 	instance := getMTLSerializerComputeCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:serializer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerComputeCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:serializer:"), buffer, serializer)
 	return MTLSerializerComputeCommandEncoderFromID(rv)
 }

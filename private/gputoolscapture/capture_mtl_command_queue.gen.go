@@ -307,6 +307,10 @@ func NewCaptureMTLCommandQueue() CaptureMTLCommandQueue {
 
 func NewCaptureMTLCommandQueueWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLCommandQueue {
 	instance := getCaptureMTLCommandQueueClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLCommandQueue{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLCommandQueueFromID(rv)
 }

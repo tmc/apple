@@ -144,6 +144,10 @@ func NewCaptureMTLIndirectComputeCommand() CaptureMTLIndirectComputeCommand {
 
 func NewCaptureMTLIndirectComputeCommandWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLIndirectComputeCommand {
 	instance := getCaptureMTLIndirectComputeCommandClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIndirectComputeCommand{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)
 	return CaptureMTLIndirectComputeCommandFromID(rv)
 }

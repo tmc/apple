@@ -169,18 +169,30 @@ func NewDiskImageParamsXPC() DiskImageParamsXPC {
 
 func NewDiskImageParamsXPCWithBackendXPC(xpc objectivec.IObject) DiskImageParamsXPC {
 	instance := getDiskImageParamsXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackendXPC:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:"), xpc)
 	return DiskImageParamsXPCFromID(rv)
 }
 
 func NewDiskImageParamsXPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsXPC {
 	instance := getDiskImageParamsXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackendXPC:blockSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:blockSize:"), xpc, size)
 	return DiskImageParamsXPCFromID(rv)
 }
 
 func NewDiskImageParamsXPCWithCoder(coder objectivec.IObject) DiskImageParamsXPC {
 	instance := getDiskImageParamsXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DiskImageParamsXPCFromID(rv)
 }

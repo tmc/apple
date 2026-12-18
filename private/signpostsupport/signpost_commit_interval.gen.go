@@ -107,18 +107,30 @@ func NewSignpostCommitInterval() SignpostCommitInterval {
 
 func NewSignpostCommitIntervalWithCommitInterval(interval objectivec.IObject) SignpostCommitInterval {
 	instance := getSignpostCommitIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommitInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostCommitInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommitInterval:"), interval)
 	return SignpostCommitIntervalFromID(rv)
 }
 
 func NewSignpostCommitIntervalWithInterval(interval objectivec.IObject) SignpostCommitInterval {
 	instance := getSignpostCommitIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostCommitInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostCommitIntervalFromID(rv)
 }
 
 func NewSignpostCommitIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostCommitInterval {
 	instance := getSignpostCommitIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostCommitInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostCommitIntervalFromID(rv)
 }

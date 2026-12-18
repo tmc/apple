@@ -116,6 +116,10 @@ func NewIOGPUMetalResourcePool() IOGPUMetalResourcePool {
 
 func NewIOGPUMetalResourcePoolWithDeviceResourceClassResourceArgsResourceArgsSizeOptions(device objectivec.IObject, class objc.Class, args *IOGPUNewResourceArgs, size uint32, options objectivec.IObject) IOGPUMetalResourcePool {
 	instance := getIOGPUMetalResourcePoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:resourceClass:resourceArgs:resourceArgsSize:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalResourcePool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceClass:resourceArgs:resourceArgsSize:options:"), device, class, unsafe.Pointer(args), size, options)
 	return IOGPUMetalResourcePoolFromID(rv)
 }

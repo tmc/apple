@@ -127,6 +127,10 @@ func NewDTGPUAPSCounterSource() DTGPUAPSCounterSource {
 
 func NewDTGPUAPSCounterSourceWithSourceSourceGroupSelectsSourceIndexProfile(source objectivec.IObject, group objectivec.IObject, selects objectivec.IObject, index uint32, profile uint64) DTGPUAPSCounterSource {
 	instance := getDTGPUAPSCounterSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSource:sourceGroup:selects:sourceIndex:profile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUAPSCounterSource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSource:sourceGroup:selects:sourceIndex:profile:"), source, group, selects, index, profile)
 	return DTGPUAPSCounterSourceFromID(rv)
 }

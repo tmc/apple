@@ -96,6 +96,10 @@ func NewDICreateUDSBParams() DICreateUDSBParams {
 
 func NewDICreateUDSBParamsWithCoder(coder objectivec.IObject) DICreateUDSBParams {
 	instance := getDICreateUDSBParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateUDSBParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DICreateUDSBParamsFromID(rv)
 }
@@ -103,6 +107,10 @@ func NewDICreateUDSBParamsWithCoder(coder objectivec.IObject) DICreateUDSBParams
 func NewDICreateUDSBParamsWithURLError(url foundation.NSURL) (DICreateUDSBParams, error) {
 	var errorPtr objc.ID
 	instance := getDICreateUDSBParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateUDSBParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -117,6 +125,10 @@ func NewDICreateUDSBParamsWithURLError(url foundation.NSURL) (DICreateUDSBParams
 func NewDICreateUDSBParamsWithURLNumBlocksError(url foundation.NSURL, blocks uint64) (DICreateUDSBParams, error) {
 	var errorPtr objc.ID
 	instance := getDICreateUDSBParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:numBlocks:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DICreateUDSBParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:numBlocks:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:numBlocks:error:"), url, blocks, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

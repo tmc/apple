@@ -155,12 +155,20 @@ func NewPLSubmissionRecord() PLSubmissionRecord {
 
 func NewPLSubmissionRecordWithCKFilePathTagUUIDTagConfigConfigUUIDConfigDateReceivedConfigDateApplied(path objectivec.IObject, uuid objectivec.IObject, config objectivec.IObject, uuid2 objectivec.IObject, received objectivec.IObject, applied objectivec.IObject) PLSubmissionRecord {
 	instance := getPLSubmissionRecordClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCKFilePath:tagUUID:tagConfig:configUUID:configDateReceived:configDateApplied:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionRecord{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCKFilePath:tagUUID:tagConfig:configUUID:configDateReceived:configDateApplied:"), path, uuid, config, uuid2, received, applied)
 	return PLSubmissionRecordFromID(rv)
 }
 
 func NewPLSubmissionRecordWithCoder(coder objectivec.IObject) PLSubmissionRecord {
 	instance := getPLSubmissionRecordClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionRecord{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return PLSubmissionRecordFromID(rv)
 }

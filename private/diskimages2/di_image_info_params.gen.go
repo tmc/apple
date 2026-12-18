@@ -121,6 +121,10 @@ func NewDIImageInfoParams() DIImageInfoParams {
 
 func NewDIImageInfoParamsWithCoder(coder objectivec.IObject) DIImageInfoParams {
 	instance := getDIImageInfoParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIImageInfoParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIImageInfoParamsFromID(rv)
 }
@@ -128,6 +132,10 @@ func NewDIImageInfoParamsWithCoder(coder objectivec.IObject) DIImageInfoParams {
 func NewDIImageInfoParamsWithExistingParamsError(params IDIImageInfoParams) (DIImageInfoParams, error) {
 	var errorPtr objc.ID
 	instance := getDIImageInfoParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithExistingParams:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIImageInfoParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithExistingParams:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -142,6 +150,10 @@ func NewDIImageInfoParamsWithExistingParamsError(params IDIImageInfoParams) (DII
 func NewDIImageInfoParamsWithURLError(url foundation.NSURL) (DIImageInfoParams, error) {
 	var errorPtr objc.ID
 	instance := getDIImageInfoParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIImageInfoParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

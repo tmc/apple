@@ -94,12 +94,20 @@ func NewRamXPC() RamXPC {
 
 func NewRamXPCWithCoder(coder objectivec.IObject) RamXPC {
 	instance := getRamXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return RamXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return RamXPCFromID(rv)
 }
 
 func NewRamXPCWithSize(size uint64) RamXPC {
 	instance := getRamXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return RamXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSize:"), size)
 	return RamXPCFromID(rv)
 }

@@ -127,12 +127,20 @@ func NewDTGPURawCounterGPURawCounter() DTGPURawCounterGPURawCounter {
 
 func NewDTGPURawCounterGPURawCounterWithName(name objectivec.IObject) DTGPURawCounterGPURawCounter {
 	instance := getDTGPURawCounterGPURawCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPURawCounterGPURawCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:"), name)
 	return DTGPURawCounterGPURawCounterFromID(rv)
 }
 
 func NewDTGPURawCounterGPURawCounterWithNameWidth(name objectivec.IObject, width uint32) DTGPURawCounterGPURawCounter {
 	instance := getDTGPURawCounterGPURawCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:width:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPURawCounterGPURawCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:width:"), name, width)
 	return DTGPURawCounterGPURawCounterFromID(rv)
 }

@@ -104,6 +104,10 @@ func NewSignpostAnimationsUnionInterval() SignpostAnimationsUnionInterval {
 
 func NewSignpostAnimationsUnionIntervalWithAnimation(animation objectivec.IObject) SignpostAnimationsUnionInterval {
 	instance := getSignpostAnimationsUnionIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAnimation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationsUnionInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAnimation:"), animation)
 	return SignpostAnimationsUnionIntervalFromID(rv)
 }

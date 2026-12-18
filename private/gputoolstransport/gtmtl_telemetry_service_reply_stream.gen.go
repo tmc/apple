@@ -95,6 +95,10 @@ func NewGTMTLTelemetryServiceReplyStream() GTMTLTelemetryServiceReplyStream {
 
 func NewGTMTLTelemetryServiceReplyStreamWithObserver(observer objectivec.IObject) GTMTLTelemetryServiceReplyStream {
 	instance := getGTMTLTelemetryServiceReplyStreamClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObserver:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLTelemetryServiceReplyStream{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObserver:"), observer)
 	return GTMTLTelemetryServiceReplyStreamFromID(rv)
 }

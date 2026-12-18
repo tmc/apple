@@ -80,12 +80,20 @@ func NewSecureMediaLayer() SecureMediaLayer {
 
 func NewSecureMediaLayerWithCoder(coder objectivec.IObject) SecureMediaLayer {
 	instance := getSecureMediaLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SecureMediaLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SecureMediaLayerFromID(rv)
 }
 
 func NewSecureMediaLayerWithLayer(layer objectivec.IObject) SecureMediaLayer {
 	instance := getSecureMediaLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLayer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SecureMediaLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return SecureMediaLayerFromID(rv)
 }

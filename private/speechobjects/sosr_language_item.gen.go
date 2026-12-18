@@ -94,18 +94,30 @@ func NewSOSRLanguageItem() SOSRLanguageItem {
 
 func NewSOSRLanguageItemWithDownloadableBundleIdentifierProperties(identifier objectivec.IObject, properties objectivec.IObject) SOSRLanguageItem {
 	instance := getSOSRLanguageItemClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDownloadableBundleIdentifier:properties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSRLanguageItem{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDownloadableBundleIdentifier:properties:"), identifier, properties)
 	return SOSRLanguageItemFromID(rv)
 }
 
 func NewSOSRLanguageItemWithLocaleIdentifier(identifier objectivec.IObject) SOSRLanguageItem {
 	instance := getSOSRLanguageItemClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLocaleIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSRLanguageItem{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLocaleIdentifier:"), identifier)
 	return SOSRLanguageItemFromID(rv)
 }
 
 func NewSOSRLanguageItemWithLocaleIdentifierUsingOffline(identifier objectivec.IObject, offline bool) SOSRLanguageItem {
 	instance := getSOSRLanguageItemClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLocaleIdentifier:usingOffline:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSRLanguageItem{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLocaleIdentifier:usingOffline:"), identifier, offline)
 	return SOSRLanguageItemFromID(rv)
 }

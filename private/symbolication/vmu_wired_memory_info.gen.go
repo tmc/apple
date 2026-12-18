@@ -113,6 +113,10 @@ func NewVMUWiredMemoryInfo() VMUWiredMemoryInfo {
 
 func NewVMUWiredMemoryInfoWithZoneNamesNameCountZoneInfoZoneInfoCountWiredInfoWiredInfoCount(names *MachZoneName, count uint32, info *MachZoneInfoData, count2 uint32, info2 *MachMemoryInfo, count3 uint32) VMUWiredMemoryInfo {
 	instance := getVMUWiredMemoryInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUWiredMemoryInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithZoneNames:nameCount:zoneInfo:zoneInfoCount:wiredInfo:wiredInfoCount:"), unsafe.Pointer(names), count, unsafe.Pointer(info), count2, unsafe.Pointer(info2), count3)
 	return VMUWiredMemoryInfoFromID(rv)
 }

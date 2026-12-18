@@ -268,18 +268,30 @@ func NewCaptureMTLBuffer() CaptureMTLBuffer {
 
 func NewCaptureMTLBufferWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLBuffer {
 	instance := getCaptureMTLBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureBuffer:"), object, buffer)
 	return CaptureMTLBufferFromID(rv)
 }
 
 func NewCaptureMTLBufferWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLBuffer {
 	instance := getCaptureMTLBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLBufferFromID(rv)
 }
 
 func NewCaptureMTLBufferWithBaseObjectCaptureHeap(object objectivec.IObject, heap objectivec.IObject) CaptureMTLBuffer {
 	instance := getCaptureMTLBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureHeap:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureHeap:"), object, heap)
 	return CaptureMTLBufferFromID(rv)
 }

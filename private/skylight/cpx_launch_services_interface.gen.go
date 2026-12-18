@@ -122,6 +122,10 @@ func NewCPXLaunchServicesInterface() CPXLaunchServicesInterface {
 
 func NewCPXLaunchServicesInterfaceWithSessionID(id int32) CPXLaunchServicesInterface {
 	instance := getCPXLaunchServicesInterfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSessionID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXLaunchServicesInterface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSessionID:"), id)
 	return CPXLaunchServicesInterfaceFromID(rv)
 }

@@ -110,6 +110,10 @@ func NewVZPCIPassthroughDeviceConfiguration() VZPCIPassthroughDeviceConfiguratio
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZPCIPassthroughDeviceConfigurationWithDomainBusDeviceFunction(domain uint32, bus byte, device byte, function byte) VZPCIPassthroughDeviceConfiguration {
 	instance := getVZPCIPassthroughDeviceConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDomain:bus:device:function:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZPCIPassthroughDeviceConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDomain:bus:device:function:"), domain, bus, device, function)
 	return VZPCIPassthroughDeviceConfigurationFromID(rv)
 }

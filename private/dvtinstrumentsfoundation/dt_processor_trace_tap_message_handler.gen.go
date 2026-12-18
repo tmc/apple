@@ -80,6 +80,10 @@ func NewDTProcessorTraceTapMessageHandler() DTProcessorTraceTapMessageHandler {
 
 func NewDTProcessorTraceTapMessageHandlerWithConfig(config objectivec.IObject) DTProcessorTraceTapMessageHandler {
 	instance := getDTProcessorTraceTapMessageHandlerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTProcessorTraceTapMessageHandler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTProcessorTraceTapMessageHandlerFromID(rv)
 }

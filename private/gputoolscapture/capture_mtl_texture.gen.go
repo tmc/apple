@@ -371,24 +371,40 @@ func NewCaptureMTLTexture() CaptureMTLTexture {
 
 func NewCaptureMTLTextureWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLTexture {
 	instance := getCaptureMTLTextureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTexture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureBuffer:"), object, buffer)
 	return CaptureMTLTextureFromID(rv)
 }
 
 func NewCaptureMTLTextureWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLTexture {
 	instance := getCaptureMTLTextureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTexture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLTextureFromID(rv)
 }
 
 func NewCaptureMTLTextureWithBaseObjectCaptureHeap(object objectivec.IObject, heap objectivec.IObject) CaptureMTLTexture {
 	instance := getCaptureMTLTextureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureHeap:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTexture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureHeap:"), object, heap)
 	return CaptureMTLTextureFromID(rv)
 }
 
 func NewCaptureMTLTextureWithBaseObjectCaptureTexture(object objectivec.IObject, texture objectivec.IObject) CaptureMTLTexture {
 	instance := getCaptureMTLTextureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureTexture:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTexture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureTexture:"), object, texture)
 	return CaptureMTLTextureFromID(rv)
 }

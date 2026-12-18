@@ -249,6 +249,10 @@ func NewSSCAMetalLayerClientSession() SSCAMetalLayerClientSession {
 
 func NewSSCAMetalLayerClientSessionWithPIDIncludeTimelinesTimebaseRatio(pid int32, timelines bool, ratio float64) SSCAMetalLayerClientSession {
 	instance := getSSCAMetalLayerClientSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:includeTimelines:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerClientSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:includeTimelines:timebaseRatio:"), pid, timelines, ratio)
 	return SSCAMetalLayerClientSessionFromID(rv)
 }

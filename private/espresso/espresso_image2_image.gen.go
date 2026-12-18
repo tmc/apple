@@ -185,6 +185,10 @@ func NewEspressoImage2Image() EspressoImage2Image {
 
 func NewEspressoImage2ImageWithQueue(queue objectivec.IObject) EspressoImage2Image {
 	instance := getEspressoImage2ImageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoImage2Image{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:"), queue)
 	return EspressoImage2ImageFromID(rv)
 }

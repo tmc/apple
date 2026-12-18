@@ -145,6 +145,10 @@ func NewCaptureMTL4ArgumentTable() CaptureMTL4ArgumentTable {
 
 func NewCaptureMTL4ArgumentTableWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4ArgumentTable {
 	instance := getCaptureMTL4ArgumentTableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4ArgumentTable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTL4ArgumentTableFromID(rv)
 }

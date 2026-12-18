@@ -240,12 +240,20 @@ func NewIOGPUMetalCommandBuffer() IOGPUMetalCommandBuffer {
 
 func NewIOGPUMetalCommandBufferWithQueueRetainedReferences(queue objectivec.IObject, references bool) IOGPUMetalCommandBuffer {
 	instance := getIOGPUMetalCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithQueue:retainedReferences:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:retainedReferences:"), queue, references)
 	return IOGPUMetalCommandBufferFromID(rv)
 }
 
 func NewIOGPUMetalCommandBufferWithQueueRetainedReferencesSynchronousDebugMode(queue objectivec.IObject, references bool, mode bool) IOGPUMetalCommandBuffer {
 	instance := getIOGPUMetalCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithQueue:retainedReferences:synchronousDebugMode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithQueue:retainedReferences:synchronousDebugMode:"), queue, references, mode)
 	return IOGPUMetalCommandBufferFromID(rv)
 }

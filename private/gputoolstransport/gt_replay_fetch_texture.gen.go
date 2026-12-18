@@ -136,12 +136,20 @@ func NewGTReplayFetchTexture() GTReplayFetchTexture {
 
 func NewGTReplayFetchTextureNoRequestID() GTReplayFetchTexture {
 	instance := getGTReplayFetchTextureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchTexture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayFetchTextureFromID(rv)
 }
 
 func NewGTReplayFetchTextureWithCoder(coder objectivec.IObject) GTReplayFetchTexture {
 	instance := getGTReplayFetchTextureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchTexture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayFetchTextureFromID(rv)
 }

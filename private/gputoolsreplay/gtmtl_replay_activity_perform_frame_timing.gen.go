@@ -91,12 +91,20 @@ func NewGTMTLReplayActivityPerformFrameTiming() GTMTLReplayActivityPerformFrameT
 
 func NewGTMTLReplayActivityPerformFrameTimingWithIndex(index int32) GTMTLReplayActivityPerformFrameTiming {
 	instance := getGTMTLReplayActivityPerformFrameTimingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityPerformFrameTiming{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIndex:"), index)
 	return GTMTLReplayActivityPerformFrameTimingFromID(rv)
 }
 
 func NewGTMTLReplayActivityPerformFrameTimingWithType(type_ objectivec.IObject) GTMTLReplayActivityPerformFrameTiming {
 	instance := getGTMTLReplayActivityPerformFrameTimingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityPerformFrameTiming{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityPerformFrameTimingFromID(rv)
 }

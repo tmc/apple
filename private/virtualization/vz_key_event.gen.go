@@ -120,6 +120,10 @@ func NewVZKeyEvent() VZKeyEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZKeyEventWithEvent(event objectivec.IObject) VZKeyEvent {
 	instance := getVZKeyEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZKeyEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:"), event)
 	return VZKeyEventFromID(rv)
 }
@@ -127,6 +131,10 @@ func NewVZKeyEventWithEvent(event objectivec.IObject) VZKeyEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZKeyEventWithTypeKeyCode(type_ int64, code uint16) VZKeyEvent {
 	instance := getVZKeyEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:keyCode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZKeyEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:keyCode:"), type_, code)
 	return VZKeyEventFromID(rv)
 }

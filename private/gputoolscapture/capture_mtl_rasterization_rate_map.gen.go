@@ -147,6 +147,10 @@ func NewCaptureMTLRasterizationRateMap() CaptureMTLRasterizationRateMap {
 
 func NewCaptureMTLRasterizationRateMapWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLRasterizationRateMap {
 	instance := getCaptureMTLRasterizationRateMapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLRasterizationRateMap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLRasterizationRateMapFromID(rv)
 }

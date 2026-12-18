@@ -114,6 +114,10 @@ func NewVMUSimpleDeserializer() VMUSimpleDeserializer {
 
 func NewVMUSimpleDeserializerWithData(data objectivec.IObject) VMUSimpleDeserializer {
 	instance := getVMUSimpleDeserializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSimpleDeserializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return VMUSimpleDeserializerFromID(rv)
 }

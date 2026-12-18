@@ -113,6 +113,10 @@ func NewSLDataTimelineProcessEntry() SLDataTimelineProcessEntry {
 
 func NewSLDataTimelineProcessEntryWithXPCObject(xPCObject objectivec.IObject) SLDataTimelineProcessEntry {
 	instance := getSLDataTimelineProcessEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithXPCObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLDataTimelineProcessEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCObject:"), xPCObject)
 	return SLDataTimelineProcessEntryFromID(rv)
 }

@@ -97,12 +97,20 @@ func NewSLSBridgedGetTileSpaceDividerDirectionsOperation() SLSBridgedGetTileSpac
 
 func NewSLSBridgedGetTileSpaceDividerDirectionsOperationWithCoder(coder objectivec.IObject) SLSBridgedGetTileSpaceDividerDirectionsOperation {
 	instance := getSLSBridgedGetTileSpaceDividerDirectionsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedGetTileSpaceDividerDirectionsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedGetTileSpaceDividerDirectionsOperationFromID(rv)
 }
 
 func NewSLSBridgedGetTileSpaceDividerDirectionsOperationWithSpaceID(id uint64) SLSBridgedGetTileSpaceDividerDirectionsOperation {
 	instance := getSLSBridgedGetTileSpaceDividerDirectionsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedGetTileSpaceDividerDirectionsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:"), id)
 	return SLSBridgedGetTileSpaceDividerDirectionsOperationFromID(rv)
 }

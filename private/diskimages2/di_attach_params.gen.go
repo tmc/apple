@@ -205,6 +205,10 @@ func NewDIAttachParams() DIAttachParams {
 
 func NewDIAttachParamsWithCoder(coder objectivec.IObject) DIAttachParams {
 	instance := getDIAttachParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIAttachParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIAttachParamsFromID(rv)
 }
@@ -212,6 +216,10 @@ func NewDIAttachParamsWithCoder(coder objectivec.IObject) DIAttachParams {
 func NewDIAttachParamsWithExistingParamsError(params IDIAttachParams) (DIAttachParams, error) {
 	var errorPtr objc.ID
 	instance := getDIAttachParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithExistingParams:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIAttachParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithExistingParams:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -226,6 +234,10 @@ func NewDIAttachParamsWithExistingParamsError(params IDIAttachParams) (DIAttachP
 func NewDIAttachParamsWithURLError(url foundation.NSURL) (DIAttachParams, error) {
 	var errorPtr objc.ID
 	instance := getDIAttachParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIAttachParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -240,6 +252,10 @@ func NewDIAttachParamsWithURLError(url foundation.NSURL) (DIAttachParams, error)
 func NewDIAttachParamsWithURLShadowURLsError(url foundation.NSURL, shadowURLs foundation.INSArray) (DIAttachParams, error) {
 	var errorPtr objc.ID
 	instance := getDIAttachParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:shadowURLs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIAttachParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:shadowURLs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:shadowURLs:error:"), url, shadowURLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

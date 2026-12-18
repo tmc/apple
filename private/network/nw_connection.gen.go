@@ -206,6 +206,10 @@ func NewNWConnection() NWConnection {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWConnectionWithConnectedSocket(socket int32) NWConnection {
 	instance := getNWConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnectedSocket:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnectedSocket:"), socket)
 	return NWConnectionFromID(rv)
 }
@@ -213,6 +217,10 @@ func NewNWConnectionWithConnectedSocket(socket int32) NWConnection {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWConnectionWithEndpointParameters(endpoint objectivec.IObject, parameters objectivec.IObject) NWConnection {
 	instance := getNWConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEndpoint:parameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEndpoint:parameters:"), endpoint, parameters)
 	return NWConnectionFromID(rv)
 }
@@ -220,6 +228,10 @@ func NewNWConnectionWithEndpointParameters(endpoint objectivec.IObject, paramete
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWConnectionWithInternalConnection(connection objectivec.IObject) NWConnection {
 	instance := getNWConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInternalConnection:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInternalConnection:"), connection)
 	return NWConnectionFromID(rv)
 }

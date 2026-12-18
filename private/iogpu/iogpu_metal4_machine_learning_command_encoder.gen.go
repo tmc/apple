@@ -95,6 +95,10 @@ func NewIOGPUMetal4MachineLearningCommandEncoder() IOGPUMetal4MachineLearningCom
 
 func NewIOGPUMetal4MachineLearningCommandEncoderWithCommandBufferAllocator(buffer objectivec.IObject, allocator objectivec.IObject) IOGPUMetal4MachineLearningCommandEncoder {
 	instance := getIOGPUMetal4MachineLearningCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:allocator:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetal4MachineLearningCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:allocator:"), buffer, allocator)
 	return IOGPUMetal4MachineLearningCommandEncoderFromID(rv)
 }

@@ -80,6 +80,10 @@ func NewSLDataTimelineSessionPlaceholderEntry() SLDataTimelineSessionPlaceholder
 
 func NewSLDataTimelineSessionPlaceholderEntryWithXPCObject(xPCObject objectivec.IObject) SLDataTimelineSessionPlaceholderEntry {
 	instance := getSLDataTimelineSessionPlaceholderEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithXPCObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLDataTimelineSessionPlaceholderEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCObject:"), xPCObject)
 	return SLDataTimelineSessionPlaceholderEntryFromID(rv)
 }

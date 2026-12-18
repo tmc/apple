@@ -147,12 +147,20 @@ func NewVMUBacktrace() VMUBacktrace {
 
 func NewVMUBacktraceWithCoder(coder objectivec.IObject) VMUBacktrace {
 	instance := getVMUBacktraceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUBacktrace{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VMUBacktraceFromID(rv)
 }
 
 func NewVMUBacktraceWithSamplingContextThread(context SamplingContextTRef, thread uint32) VMUBacktrace {
 	instance := getVMUBacktraceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSamplingContext:thread:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUBacktrace{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSamplingContext:thread:"), context, thread)
 	return VMUBacktraceFromID(rv)
 }

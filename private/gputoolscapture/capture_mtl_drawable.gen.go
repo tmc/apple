@@ -151,6 +151,10 @@ func NewCaptureMTLDrawable() CaptureMTLDrawable {
 
 func NewCaptureMTLDrawableWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLDrawable {
 	instance := getCaptureMTLDrawableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLDrawable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)
 	return CaptureMTLDrawableFromID(rv)
 }

@@ -122,18 +122,30 @@ func NewDTTapStatusMemo() DTTapStatusMemo {
 
 func NewDTTapStatusMemoWithStatusNotice(status uint32, notice objectivec.IObject) DTTapStatusMemo {
 	instance := getDTTapStatusMemoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStatus:notice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapStatusMemo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStatus:notice:"), status, notice)
 	return DTTapStatusMemoFromID(rv)
 }
 
 func NewDTTapStatusMemoWithStatusNoticeInfo(status uint32, notice objectivec.IObject, info objectivec.IObject) DTTapStatusMemo {
 	instance := getDTTapStatusMemoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStatus:notice:info:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapStatusMemo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStatus:notice:info:"), status, notice, info)
 	return DTTapStatusMemoFromID(rv)
 }
 
 func NewDTTapStatusMemoWithStatusNoticeInfoTimestamp(status uint32, notice objectivec.IObject, info objectivec.IObject, timestamp uint64) DTTapStatusMemo {
 	instance := getDTTapStatusMemoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStatus:notice:info:timestamp:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapStatusMemo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStatus:notice:info:timestamp:"), status, notice, info, timestamp)
 	return DTTapStatusMemoFromID(rv)
 }

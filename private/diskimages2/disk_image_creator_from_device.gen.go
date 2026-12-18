@@ -98,6 +98,10 @@ func NewDiskImageCreatorFromDevice() DiskImageCreatorFromDevice {
 func NewDiskImageCreatorFromDeviceWithURLDefaultFormatError(url foundation.NSURL, format int64) (DiskImageCreatorFromDevice, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageCreatorFromDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:defaultFormat:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageCreatorFromDevice{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:defaultFormat:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -112,6 +116,10 @@ func NewDiskImageCreatorFromDeviceWithURLDefaultFormatError(url foundation.NSURL
 func NewDiskImageCreatorFromDeviceWithURLError(url foundation.NSURL) (DiskImageCreatorFromDevice, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageCreatorFromDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageCreatorFromDevice{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

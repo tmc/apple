@@ -233,6 +233,10 @@ func NewSLSSpaceWindowManager() SLSSpaceWindowManager {
 
 func NewSLSSpaceWindowManagerWithConnectionIDDelegateCapabilities(id uint32, delegate objectivec.IObject, capabilities uint64) SLSSpaceWindowManager {
 	instance := getSLSSpaceWindowManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnectionID:delegate:capabilities:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSpaceWindowManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnectionID:delegate:capabilities:"), id, delegate, capabilities)
 	return SLSSpaceWindowManagerFromID(rv)
 }

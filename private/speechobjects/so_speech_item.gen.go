@@ -218,6 +218,10 @@ func NewSOSpeechItem() SOSpeechItem {
 
 func NewSOSpeechItemWithDownloadableBundleIdentifierProperties(identifier objectivec.IObject, properties objectivec.IObject) SOSpeechItem {
 	instance := getSOSpeechItemClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDownloadableBundleIdentifier:properties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSpeechItem{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDownloadableBundleIdentifier:properties:"), identifier, properties)
 	return SOSpeechItemFromID(rv)
 }

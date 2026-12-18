@@ -206,12 +206,20 @@ func NewDIEncryptionFrontend() DIEncryptionFrontend {
 
 func NewDIEncryptionFrontendWithCoder(coder objectivec.IObject) DIEncryptionFrontend {
 	instance := getDIEncryptionFrontendClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionFrontend{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIEncryptionFrontendFromID(rv)
 }
 
 func NewDIEncryptionFrontendWithParams(params objectivec.IObject) DIEncryptionFrontend {
 	instance := getDIEncryptionFrontendClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionFrontend{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return DIEncryptionFrontendFromID(rv)
 }

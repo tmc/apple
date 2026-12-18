@@ -132,18 +132,30 @@ func NewGTVMBufferReplayer() GTVMBufferReplayer {
 
 func NewGTVMBufferReplayerWithCapacity(capacity uint64) GTVMBufferReplayer {
 	instance := getGTVMBufferReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTVMBufferReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), capacity)
 	return GTVMBufferReplayerFromID(rv)
 }
 
 func NewGTVMBufferReplayerWithLength(length uint64) GTVMBufferReplayer {
 	instance := getGTVMBufferReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLength:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTVMBufferReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLength:"), length)
 	return GTVMBufferReplayerFromID(rv)
 }
 
 func NewGTVMBufferReplayerWithVMBuffer(vMBuffer *VMBuffer) GTVMBufferReplayer {
 	instance := getGTVMBufferReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTVMBufferReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMBuffer:"), unsafe.Pointer(vMBuffer))
 	return GTVMBufferReplayerFromID(rv)
 }

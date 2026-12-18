@@ -129,6 +129,10 @@ func NewAVVCAlertInformation() AVVCAlertInformation {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVVCAlertInformationWithAlertTypeModeEndTime(type_ int32, mode int64, time uint64) AVVCAlertInformation {
 	instance := getAVVCAlertInformationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAlertType:mode:endTime:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCAlertInformation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAlertType:mode:endTime:"), type_, mode, time)
 	return AVVCAlertInformationFromID(rv)
 }

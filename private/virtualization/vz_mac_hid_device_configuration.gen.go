@@ -141,6 +141,10 @@ func NewVZMacHIDDeviceConfiguration() VZMacHIDDeviceConfiguration {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMacHIDDeviceConfigurationWithVendorIDProductIDUsagePageUsage(id uint16, id2 uint16, page uint32, usage uint32) VZMacHIDDeviceConfiguration {
 	instance := getVZMacHIDDeviceConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVendorID:productID:usagePage:usage:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMacHIDDeviceConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVendorID:productID:usagePage:usage:"), id, id2, page, usage)
 	return VZMacHIDDeviceConfigurationFromID(rv)
 }

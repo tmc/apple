@@ -106,6 +106,10 @@ func NewGTUNIXDomainSocketTransportCapture() GTUNIXDomainSocketTransportCapture 
 
 func NewGTUNIXDomainSocketTransportCaptureWithMode(mode int32) GTUNIXDomainSocketTransportCapture {
 	instance := getGTUNIXDomainSocketTransportCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTUNIXDomainSocketTransportCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:"), mode)
 	return GTUNIXDomainSocketTransportCaptureFromID(rv)
 }

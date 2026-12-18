@@ -94,12 +94,20 @@ func NewGTCaptureUpdateConfiguration() GTCaptureUpdateConfiguration {
 
 func NewGTCaptureUpdateConfigurationWithCoder(coder objectivec.IObject) GTCaptureUpdateConfiguration {
 	instance := getGTCaptureUpdateConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureUpdateConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureUpdateConfigurationFromID(rv)
 }
 
 func NewGTCaptureUpdateConfigurationWithRequestID(id uint64) GTCaptureUpdateConfiguration {
 	instance := getGTCaptureUpdateConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureUpdateConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTCaptureUpdateConfigurationFromID(rv)
 }

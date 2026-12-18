@@ -95,12 +95,20 @@ func NewSLSBridgedWindowManagementOperationPropertyListArrayResult() SLSBridgedW
 
 func NewSLSBridgedWindowManagementOperationPropertyListArrayResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationPropertyListArrayResult {
 	instance := getSLSBridgedWindowManagementOperationPropertyListArrayResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationPropertyListArrayResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationPropertyListArrayResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationPropertyListArrayResultWithPropertyListArray(array objectivec.IObject) SLSBridgedWindowManagementOperationPropertyListArrayResult {
 	instance := getSLSBridgedWindowManagementOperationPropertyListArrayResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPropertyListArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationPropertyListArrayResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPropertyListArray:"), array)
 	return SLSBridgedWindowManagementOperationPropertyListArrayResultFromID(rv)
 }

@@ -131,6 +131,10 @@ func NewGTLaunchRequest() GTLaunchRequest {
 
 func NewGTLaunchRequestWithCoder(coder objectivec.IObject) GTLaunchRequest {
 	instance := getGTLaunchRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTLaunchRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTLaunchRequestFromID(rv)
 }

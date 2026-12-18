@@ -97,12 +97,20 @@ func NewGTMetalDrawable() GTMetalDrawable {
 
 func NewGTMetalDrawableWithObjectMapTextureStreamRef(map_ objectivec.IObject, ref uint64) GTMetalDrawable {
 	instance := getGTMetalDrawableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObjectMap:textureStreamRef:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMetalDrawable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectMap:textureStreamRef:"), map_, ref)
 	return GTMetalDrawableFromID(rv)
 }
 
 func NewGTMetalDrawableWithTexture(texture objectivec.IObject) GTMetalDrawable {
 	instance := getGTMetalDrawableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTexture:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMetalDrawable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTexture:"), texture)
 	return GTMetalDrawableFromID(rv)
 }

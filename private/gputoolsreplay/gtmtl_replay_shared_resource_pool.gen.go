@@ -120,6 +120,10 @@ func NewGTMTLReplaySharedResourcePool() GTMTLReplaySharedResourcePool {
 
 func NewGTMTLReplaySharedResourcePoolWithDeviceBufferCapacity(device objectivec.IObject, capacity uint64) GTMTLReplaySharedResourcePool {
 	instance := getGTMTLReplaySharedResourcePoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:bufferCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplaySharedResourcePool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:bufferCapacity:"), device, capacity)
 	return GTMTLReplaySharedResourcePoolFromID(rv)
 }

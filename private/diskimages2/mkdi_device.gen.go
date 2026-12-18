@@ -110,6 +110,10 @@ func NewMKDIDevice() MKDIDevice {
 func NewMKDIDeviceWithBSDNameNumBlocksBlockSizeError(bSDName objectivec.IObject, blocks uint64, size int32) (MKDIDevice, error) {
 	var errorPtr objc.ID
 	instance := getMKDIDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBSDName:numBlocks:blockSize:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MKDIDevice{}, &objc.UnrecognizedSelectorError{Selector: "initWithBSDName:numBlocks:blockSize:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBSDName:numBlocks:blockSize:error:"), bSDName, blocks, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

@@ -174,6 +174,10 @@ func NewDTStoreKitService() DTStoreKitService {
 
 func NewDTStoreKitServiceWithChannel(channel objectivec.IObject) DTStoreKitService {
 	instance := getDTStoreKitServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTStoreKitService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTStoreKitServiceFromID(rv)
 }

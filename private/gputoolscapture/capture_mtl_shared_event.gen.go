@@ -151,6 +151,10 @@ func NewCaptureMTLSharedEvent() CaptureMTLSharedEvent {
 
 func NewCaptureMTLSharedEventWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLSharedEvent {
 	instance := getCaptureMTLSharedEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLSharedEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLSharedEventFromID(rv)
 }

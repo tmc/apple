@@ -91,12 +91,20 @@ func NewGTMTLReplayActivityMessage() GTMTLReplayActivityMessage {
 
 func NewGTMTLReplayActivityMessageWithMessage(message objectivec.IObject) GTMTLReplayActivityMessage {
 	instance := getGTMTLReplayActivityMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMessage:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMessage:"), message)
 	return GTMTLReplayActivityMessageFromID(rv)
 }
 
 func NewGTMTLReplayActivityMessageWithType(type_ objectivec.IObject) GTMTLReplayActivityMessage {
 	instance := getGTMTLReplayActivityMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityMessageFromID(rv)
 }

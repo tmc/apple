@@ -91,12 +91,20 @@ func NewGTMTLReplayActivityRestoreCommandBuffer() GTMTLReplayActivityRestoreComm
 
 func NewGTMTLReplayActivityRestoreCommandBufferWithIndex(index uint32) GTMTLReplayActivityRestoreCommandBuffer {
 	instance := getGTMTLReplayActivityRestoreCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityRestoreCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIndex:"), index)
 	return GTMTLReplayActivityRestoreCommandBufferFromID(rv)
 }
 
 func NewGTMTLReplayActivityRestoreCommandBufferWithType(type_ objectivec.IObject) GTMTLReplayActivityRestoreCommandBuffer {
 	instance := getGTMTLReplayActivityRestoreCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityRestoreCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityRestoreCommandBufferFromID(rv)
 }

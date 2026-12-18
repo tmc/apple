@@ -131,6 +131,10 @@ func NewMLNetworkOptions() MLNetworkOptions {
 
 func NewMLNetworkOptionsWithOptions(options objectivec.IObject) MLNetworkOptions {
 	instance := getMLNetworkOptionsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOptions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNetworkOptions{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return MLNetworkOptionsFromID(rv)
 }

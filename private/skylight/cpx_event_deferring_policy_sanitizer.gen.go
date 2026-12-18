@@ -104,6 +104,10 @@ func NewCPXEventDeferringPolicySanitizer() CPXEventDeferringPolicySanitizer {
 
 func NewCPXEventDeferringPolicySanitizerWithFocusManagerDataSourceProcessManager(source objectivec.IObject, manager objectivec.IObject) CPXEventDeferringPolicySanitizer {
 	instance := getCPXEventDeferringPolicySanitizerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFocusManagerDataSource:processManager:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXEventDeferringPolicySanitizer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFocusManagerDataSource:processManager:"), source, manager)
 	return CPXEventDeferringPolicySanitizerFromID(rv)
 }

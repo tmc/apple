@@ -91,12 +91,20 @@ func NewGTMTLReplayActivityCollectCounters() GTMTLReplayActivityCollectCounters 
 
 func NewGTMTLReplayActivityCollectCountersWithCountersStatLocationsIndex(counters objectivec.IObject, locations uint64, index uint64) GTMTLReplayActivityCollectCounters {
 	instance := getGTMTLReplayActivityCollectCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCounters:statLocations:index:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityCollectCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCounters:statLocations:index:"), counters, locations, index)
 	return GTMTLReplayActivityCollectCountersFromID(rv)
 }
 
 func NewGTMTLReplayActivityCollectCountersWithType(type_ objectivec.IObject) GTMTLReplayActivityCollectCounters {
 	instance := getGTMTLReplayActivityCollectCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityCollectCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityCollectCountersFromID(rv)
 }

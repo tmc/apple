@@ -130,6 +130,10 @@ func NewDTFileTransferService() DTFileTransferService {
 
 func NewDTFileTransferServiceWithChannel(channel objectivec.IObject) DTFileTransferService {
 	instance := getDTFileTransferServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTFileTransferService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTFileTransferServiceFromID(rv)
 }

@@ -101,6 +101,10 @@ func NewIOGPUMetalParallelRenderCommandEncoder() IOGPUMetalParallelRenderCommand
 
 func NewIOGPUMetalParallelRenderCommandEncoderWithCommandBufferRenderPassDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) IOGPUMetalParallelRenderCommandEncoder {
 	instance := getIOGPUMetalParallelRenderCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalParallelRenderCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:"), buffer, descriptor)
 	return IOGPUMetalParallelRenderCommandEncoderFromID(rv)
 }

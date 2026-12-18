@@ -110,6 +110,10 @@ func NewSignpostMetrics() SignpostMetrics {
 
 func NewSignpostMetricsWithSnapshotDictData(dict objectivec.IObject, data objectivec.IObject) SignpostMetrics {
 	instance := getSignpostMetricsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSnapshotDict:data:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostMetrics{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSnapshotDict:data:"), dict, data)
 	return SignpostMetricsFromID(rv)
 }

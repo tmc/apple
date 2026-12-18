@@ -92,6 +92,10 @@ func NewVMUDirectDominees() VMUDirectDominees {
 
 func NewVMUDirectDomineesWithDominatorGraphRootNode(graph objectivec.IObject, node uint32) VMUDirectDominees {
 	instance := getVMUDirectDomineesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDominatorGraph:rootNode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDirectDominees{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDominatorGraph:rootNode:"), graph, node)
 	return VMUDirectDomineesFromID(rv)
 }

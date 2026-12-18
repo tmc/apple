@@ -109,6 +109,10 @@ func NewIOGPUMetalDeviceShmemPool() IOGPUMetalDeviceShmemPool {
 
 func NewIOGPUMetalDeviceShmemPoolWithDeviceResourceClassShmemSizeShmemTypeOptions(device objectivec.IObject, class objc.Class, size uint32, type_ int32, options objectivec.IObject) IOGPUMetalDeviceShmemPool {
 	instance := getIOGPUMetalDeviceShmemPoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:resourceClass:shmemSize:shmemType:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalDeviceShmemPool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:resourceClass:shmemSize:shmemType:options:"), device, class, size, type_, options)
 	return IOGPUMetalDeviceShmemPoolFromID(rv)
 }

@@ -133,6 +133,10 @@ func NewPLThreadStats() PLThreadStats {
 func NewPLThreadStatsWithTimeFilterWithPercentFilterWithProcessThreadMappingWithError(filter float64, filter2 uint64, mapping objectivec.IObject) (PLThreadStats, error) {
 	var errorPtr objc.ID
 	instance := getPLThreadStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTimeFilter:withPercentFilter:withProcessThreadMapping:withError:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLThreadStats{}, &objc.UnrecognizedSelectorError{Selector: "initWithTimeFilter:withPercentFilter:withProcessThreadMapping:withError:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTimeFilter:withPercentFilter:withProcessThreadMapping:withError:"), filter, filter2, mapping, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

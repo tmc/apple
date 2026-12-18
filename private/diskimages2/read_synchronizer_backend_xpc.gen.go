@@ -94,12 +94,20 @@ func NewReadSynchronizerBackendXPC() ReadSynchronizerBackendXPC {
 
 func NewReadSynchronizerBackendXPCWithBackend(backend objectivec.IObject) ReadSynchronizerBackendXPC {
 	instance := getReadSynchronizerBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackend:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ReadSynchronizerBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackend:"), backend)
 	return ReadSynchronizerBackendXPCFromID(rv)
 }
 
 func NewReadSynchronizerBackendXPCWithCoder(coder objectivec.IObject) ReadSynchronizerBackendXPC {
 	instance := getReadSynchronizerBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ReadSynchronizerBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ReadSynchronizerBackendXPCFromID(rv)
 }

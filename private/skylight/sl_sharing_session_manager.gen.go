@@ -148,6 +148,10 @@ func NewSLSharingSessionManager() SLSharingSessionManager {
 
 func NewSLSharingSessionManagerPrivate() SLSharingSessionManager {
 	instance := getSLSharingSessionManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initPrivate")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSharingSessionManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initPrivate"))
 	return SLSharingSessionManagerFromID(rv)
 }

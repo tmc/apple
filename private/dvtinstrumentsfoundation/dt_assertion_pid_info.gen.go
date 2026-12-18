@@ -110,6 +110,10 @@ func NewDTAssertionPidInfo() DTAssertionPidInfo {
 
 func NewDTAssertionPidInfoForPidWithRemoveBlocksOnBehalfOfClient(pid int32, blocks objectivec.IObject, client objectivec.IObject) DTAssertionPidInfo {
 	instance := getDTAssertionPidInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForPid:withRemoveBlocks:onBehalfOfClient:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTAssertionPidInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForPid:withRemoveBlocks:onBehalfOfClient:"), pid, blocks, client)
 	return DTAssertionPidInfoFromID(rv)
 }

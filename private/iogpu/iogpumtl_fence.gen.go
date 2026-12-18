@@ -91,6 +91,10 @@ func NewIOGPUMTLFence() IOGPUMTLFence {
 
 func NewIOGPUMTLFenceWithDevice(device *IOGPUDevice) IOGPUMTLFence {
 	instance := getIOGPUMTLFenceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMTLFence{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMTLFenceFromID(rv)
 }

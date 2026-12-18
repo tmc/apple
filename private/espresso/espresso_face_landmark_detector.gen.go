@@ -98,6 +98,10 @@ func NewEspressoFaceLandmarkDetector() EspressoFaceLandmarkDetector {
 
 func NewEspressoFaceLandmarkDetectorWithNetworkAtPathContextObjCPlatformComputePath(path objectivec.IObject, c objectivec.IObject, platform int32, path2 int32) EspressoFaceLandmarkDetector {
 	instance := getEspressoFaceLandmarkDetectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetworkAtPath:contextObjC:platform:computePath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoFaceLandmarkDetector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetworkAtPath:contextObjC:platform:computePath:"), path, c, platform, path2)
 	return EspressoFaceLandmarkDetectorFromID(rv)
 }

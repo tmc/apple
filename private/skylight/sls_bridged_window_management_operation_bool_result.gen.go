@@ -94,12 +94,20 @@ func NewSLSBridgedWindowManagementOperationBoolResult() SLSBridgedWindowManageme
 
 func NewSLSBridgedWindowManagementOperationBoolResultWithBoolValue(value bool) SLSBridgedWindowManagementOperationBoolResult {
 	instance := getSLSBridgedWindowManagementOperationBoolResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBoolValue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationBoolResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBoolValue:"), value)
 	return SLSBridgedWindowManagementOperationBoolResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationBoolResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationBoolResult {
 	instance := getSLSBridgedWindowManagementOperationBoolResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationBoolResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationBoolResultFromID(rv)
 }

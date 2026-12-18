@@ -107,6 +107,10 @@ func NewGTFileTransferOptions() GTFileTransferOptions {
 
 func NewGTFileTransferOptionsWithCoder(coder objectivec.IObject) GTFileTransferOptions {
 	instance := getGTFileTransferOptionsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTFileTransferOptions{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTFileTransferOptionsFromID(rv)
 }

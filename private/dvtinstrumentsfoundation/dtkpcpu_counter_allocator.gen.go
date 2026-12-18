@@ -170,6 +170,10 @@ func NewDTKPCPUCounterAllocator() DTKPCPUCounterAllocator {
 func NewDTKPCPUCounterAllocatorWithCPUError(cpu objectivec.IObject) (DTKPCPUCounterAllocator, error) {
 	var errorPtr objc.ID
 	instance := getDTKPCPUCounterAllocatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCPU:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPCPUCounterAllocator{}, &objc.UnrecognizedSelectorError{Selector: "initWithCPU:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCPU:error:"), cpu, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

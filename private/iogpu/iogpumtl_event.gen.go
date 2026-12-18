@@ -125,12 +125,20 @@ func NewIOGPUMTLEvent() IOGPUMTLEvent {
 
 func NewIOGPUMTLEventWithDeviceRef(ref *IOGPUDevice) IOGPUMTLEvent {
 	instance := getIOGPUMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeviceRef:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:"), ref)
 	return IOGPUMTLEventFromID(rv)
 }
 
 func NewIOGPUMTLEventWithDeviceRefOptions(ref *IOGPUDevice, options uint64) IOGPUMTLEvent {
 	instance := getIOGPUMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeviceRef:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:options:"), ref, options)
 	return IOGPUMTLEventFromID(rv)
 }

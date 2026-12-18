@@ -113,6 +113,10 @@ func NewGTTelemetryLayerObject() GTTelemetryLayerObject {
 
 func NewGTTelemetryLayerObjectWithCoder(coder objectivec.IObject) GTTelemetryLayerObject {
 	instance := getGTTelemetryLayerObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTelemetryLayerObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTTelemetryLayerObjectFromID(rv)
 }

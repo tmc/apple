@@ -129,6 +129,10 @@ func NewSparseTexturePageTable() SparseTexturePageTable {
 
 func NewSparseTexturePageTableWithBufferDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) SparseTexturePageTable {
 	instance := getSparseTexturePageTableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBuffer:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SparseTexturePageTable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:descriptor:"), buffer, descriptor)
 	return SparseTexturePageTableFromID(rv)
 }

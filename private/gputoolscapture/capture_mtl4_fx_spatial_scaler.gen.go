@@ -198,6 +198,10 @@ func NewCaptureMTL4FXSpatialScaler() CaptureMTL4FXSpatialScaler {
 
 func NewCaptureMTL4FXSpatialScalerWithBaseObjectCaptureDeviceCaptureCompiler(object objectivec.IObject, device objectivec.IObject, compiler objectivec.IObject) CaptureMTL4FXSpatialScaler {
 	instance := getCaptureMTL4FXSpatialScalerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4FXSpatialScaler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureCompiler:"), object, device, compiler)
 	return CaptureMTL4FXSpatialScalerFromID(rv)
 }

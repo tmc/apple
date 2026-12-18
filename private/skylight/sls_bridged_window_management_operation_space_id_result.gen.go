@@ -94,12 +94,20 @@ func NewSLSBridgedWindowManagementOperationSpaceIDResult() SLSBridgedWindowManag
 
 func NewSLSBridgedWindowManagementOperationSpaceIDResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationSpaceIDResult {
 	instance := getSLSBridgedWindowManagementOperationSpaceIDResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationSpaceIDResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationSpaceIDResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationSpaceIDResultWithSpaceID(id uint64) SLSBridgedWindowManagementOperationSpaceIDResult {
 	instance := getSLSBridgedWindowManagementOperationSpaceIDResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationSpaceIDResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:"), id)
 	return SLSBridgedWindowManagementOperationSpaceIDResultFromID(rv)
 }

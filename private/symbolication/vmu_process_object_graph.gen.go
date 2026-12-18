@@ -417,6 +417,10 @@ func NewVMUProcessObjectGraph() VMUProcessObjectGraph {
 func NewVMUProcessObjectGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (VMUProcessObjectGraph, error) {
 	var errorPtr objc.ID
 	instance := getVMUProcessObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessObjectGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithArchived:version:options:diskLogs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -430,24 +434,40 @@ func NewVMUProcessObjectGraphWithArchivedVersionOptionsDiskLogsError(archived ob
 
 func NewVMUProcessObjectGraphWithNodes(nodes uint32) VMUProcessObjectGraph {
 	instance := getVMUProcessObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNodes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessObjectGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodes:"), nodes)
 	return VMUProcessObjectGraphFromID(rv)
 }
 
 func NewVMUProcessObjectGraphWithNodesNoCopyNodeCount(copy_ *VMUBlockNode, count uint32) VMUProcessObjectGraph {
 	instance := getVMUProcessObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessObjectGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodesNoCopy:nodeCount:"), unsafe.Pointer(copy_), count)
 	return VMUProcessObjectGraphFromID(rv)
 }
 
 func NewVMUProcessObjectGraphWithPidNodesNodeCountZoneNamesClassInfoMapRegionsPthreadOffsetsUserMarkedAutoreleasePoolOffsets(pid int32, nodes *VMUBlockNode, count uint32, names objectivec.IObject, map_ objectivec.IObject, regions objectivec.IObject, offsets objectivec.IObject, marked unsafe.Pointer, offsets2 *VMUAutoreleasePoolPageLayout) VMUProcessObjectGraph {
 	instance := getVMUProcessObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPid:nodes:nodeCount:zoneNames:classInfoMap:regions:pthreadOffsets:userMarked:autoreleasePoolOffsets:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessObjectGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPid:nodes:nodeCount:zoneNames:classInfoMap:regions:pthreadOffsets:userMarked:autoreleasePoolOffsets:"), pid, unsafe.Pointer(nodes), count, names, map_, regions, offsets, marked, unsafe.Pointer(offsets2))
 	return VMUProcessObjectGraphFromID(rv)
 }
 
 func NewVMUProcessObjectGraphWithPlistRepresentation(representation objectivec.IObject) VMUProcessObjectGraph {
 	instance := getVMUProcessObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessObjectGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:"), representation)
 	return VMUProcessObjectGraphFromID(rv)
 }
@@ -455,6 +475,10 @@ func NewVMUProcessObjectGraphWithPlistRepresentation(representation objectivec.I
 func NewVMUProcessObjectGraphWithPlistRepresentationError(representation objectivec.IObject) (VMUProcessObjectGraph, error) {
 	var errorPtr objc.ID
 	instance := getVMUProcessObjectGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessObjectGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPlistRepresentation:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

@@ -166,6 +166,10 @@ func NewNWEndpoint() NWEndpoint {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWEndpointWithCoder(coder objectivec.IObject) NWEndpoint {
 	instance := getNWEndpointClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWEndpoint{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NWEndpointFromID(rv)
 }
@@ -173,6 +177,10 @@ func NewNWEndpointWithCoder(coder objectivec.IObject) NWEndpoint {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWEndpointWithEndpoint(endpoint objectivec.IObject) NWEndpoint {
 	instance := getNWEndpointClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEndpoint:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWEndpoint{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEndpoint:"), endpoint)
 	return NWEndpointFromID(rv)
 }

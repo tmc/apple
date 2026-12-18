@@ -120,6 +120,10 @@ func NewCPXKeyboardEventProcessingExtras() CPXKeyboardEventProcessingExtras {
 
 func NewCPXKeyboardEventProcessingExtrasWithWindowWindowHeightMainDisplayHeight(window uint32, height uint16, height2 uint16) CPXKeyboardEventProcessingExtras {
 	instance := getCPXKeyboardEventProcessingExtrasClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithWindow:windowHeight:mainDisplayHeight:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXKeyboardEventProcessingExtras{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWindow:windowHeight:mainDisplayHeight:"), window, height, height2)
 	return CPXKeyboardEventProcessingExtrasFromID(rv)
 }

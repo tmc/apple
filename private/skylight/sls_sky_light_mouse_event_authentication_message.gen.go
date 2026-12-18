@@ -92,24 +92,40 @@ func NewSLSSkyLightMouseEventAuthenticationMessage() SLSSkyLightMouseEventAuthen
 
 func NewSLSSkyLightMouseEventAuthenticationMessageWithBasisSignature(basis objectivec.IObject, signature objectivec.IObject) SLSSkyLightMouseEventAuthenticationMessage {
 	instance := getSLSSkyLightMouseEventAuthenticationMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBasis:signature:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSkyLightMouseEventAuthenticationMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBasis:signature:"), basis, signature)
 	return SLSSkyLightMouseEventAuthenticationMessageFromID(rv)
 }
 
 func NewSLSSkyLightMouseEventAuthenticationMessageWithCoder(coder objectivec.IObject) SLSSkyLightMouseEventAuthenticationMessage {
 	instance := getSLSSkyLightMouseEventAuthenticationMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSkyLightMouseEventAuthenticationMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSSkyLightMouseEventAuthenticationMessageFromID(rv)
 }
 
 func NewSLSSkyLightMouseEventAuthenticationMessageWithEventRecordPidVersion(record *SLSEventRecord, pid int32, version uint32) SLSSkyLightMouseEventAuthenticationMessage {
 	instance := getSLSSkyLightMouseEventAuthenticationMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEventRecord:pid:version:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSkyLightMouseEventAuthenticationMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEventRecord:pid:version:"), unsafe.Pointer(record), pid, version)
 	return SLSSkyLightMouseEventAuthenticationMessageFromID(rv)
 }
 
 func NewSLSSkyLightMouseEventAuthenticationMessageWithMessageInitData(data *MessageInitData) SLSSkyLightMouseEventAuthenticationMessage {
 	instance := getSLSSkyLightMouseEventAuthenticationMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMessageInitData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSkyLightMouseEventAuthenticationMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMessageInitData:"), unsafe.Pointer(data))
 	return SLSSkyLightMouseEventAuthenticationMessageFromID(rv)
 }

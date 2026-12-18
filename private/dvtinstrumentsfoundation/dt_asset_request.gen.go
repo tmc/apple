@@ -108,12 +108,20 @@ func NewDTAssetRequest() DTAssetRequest {
 
 func NewDTAssetRequestWithCoder(coder objectivec.IObject) DTAssetRequest {
 	instance := getDTAssetRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTAssetRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTAssetRequestFromID(rv)
 }
 
 func NewDTAssetRequestWithIdentifierPath(identifier objectivec.IObject, path objectivec.IObject) DTAssetRequest {
 	instance := getDTAssetRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIdentifier:path:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTAssetRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIdentifier:path:"), identifier, path)
 	return DTAssetRequestFromID(rv)
 }

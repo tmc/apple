@@ -91,12 +91,20 @@ func NewGTMTLReplayActivityLoadArchive() GTMTLReplayActivityLoadArchive {
 
 func NewGTMTLReplayActivityLoadArchiveWithPath(path objectivec.IObject) GTMTLReplayActivityLoadArchive {
 	instance := getGTMTLReplayActivityLoadArchiveClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityLoadArchive{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPath:"), path)
 	return GTMTLReplayActivityLoadArchiveFromID(rv)
 }
 
 func NewGTMTLReplayActivityLoadArchiveWithType(type_ objectivec.IObject) GTMTLReplayActivityLoadArchive {
 	instance := getGTMTLReplayActivityLoadArchiveClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityLoadArchive{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityLoadArchiveFromID(rv)
 }

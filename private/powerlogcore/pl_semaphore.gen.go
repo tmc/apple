@@ -144,6 +144,10 @@ func NewPLSemaphore() PLSemaphore {
 
 func NewPLSemaphoreWithKey(key objectivec.IObject) PLSemaphore {
 	instance := getPLSemaphoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKey:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSemaphore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKey:"), key)
 	return PLSemaphoreFromID(rv)
 }

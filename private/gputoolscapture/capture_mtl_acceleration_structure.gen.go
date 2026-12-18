@@ -247,18 +247,30 @@ func NewCaptureMTLAccelerationStructure() CaptureMTLAccelerationStructure {
 
 func NewCaptureMTLAccelerationStructureWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLAccelerationStructure {
 	instance := getCaptureMTLAccelerationStructureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLAccelerationStructure{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLAccelerationStructureFromID(rv)
 }
 
 func NewCaptureMTLAccelerationStructureWithBaseObjectCaptureDeviceCaptureBuffer(object objectivec.IObject, device objectivec.IObject, buffer objectivec.IObject) CaptureMTLAccelerationStructure {
 	instance := getCaptureMTLAccelerationStructureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLAccelerationStructure{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureBuffer:"), object, device, buffer)
 	return CaptureMTLAccelerationStructureFromID(rv)
 }
 
 func NewCaptureMTLAccelerationStructureWithBaseObjectCaptureHeap(object objectivec.IObject, heap objectivec.IObject) CaptureMTLAccelerationStructure {
 	instance := getCaptureMTLAccelerationStructureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureHeap:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLAccelerationStructure{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureHeap:"), object, heap)
 	return CaptureMTLAccelerationStructureFromID(rv)
 }

@@ -104,12 +104,20 @@ func NewSLSSigningKey() SLSSigningKey {
 
 func NewSLSSigningKeyWithCoder(coder objectivec.IObject) SLSSigningKey {
 	instance := getSLSSigningKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSigningKey{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSSigningKeyFromID(rv)
 }
 
 func NewSLSSigningKeyWithData(data objectivec.IObject) SLSSigningKey {
 	instance := getSLSSigningKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSigningKey{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return SLSSigningKeyFromID(rv)
 }

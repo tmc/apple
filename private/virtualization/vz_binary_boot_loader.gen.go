@@ -119,6 +119,10 @@ func NewVZBinaryBootLoader() VZBinaryBootLoader {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZBinaryBootLoaderWithSegmentsEntryPointAddress(segments objectivec.IObject, address uint64) VZBinaryBootLoader {
 	instance := getVZBinaryBootLoaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSegments:entryPointAddress:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZBinaryBootLoader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSegments:entryPointAddress:"), segments, address)
 	return VZBinaryBootLoaderFromID(rv)
 }

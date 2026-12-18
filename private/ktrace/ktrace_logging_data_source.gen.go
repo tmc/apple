@@ -123,6 +123,10 @@ func NewKtraceLoggingDataSource() KtraceLoggingDataSource {
 
 func NewKtraceLoggingDataSourceWithKtraceFile(file *KtraceFile) KtraceLoggingDataSource {
 	instance := getKtraceLoggingDataSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKtraceFile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return KtraceLoggingDataSource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKtraceFile:"), unsafe.Pointer(file))
 	return KtraceLoggingDataSourceFromID(rv)
 }

@@ -273,24 +273,40 @@ func NewSignpostFrameLifetimeInterval() SignpostFrameLifetimeInterval {
 
 func NewSignpostFrameLifetimeIntervalWithInterval(interval objectivec.IObject) SignpostFrameLifetimeInterval {
 	instance := getSignpostFrameLifetimeIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLifetimeInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostFrameLifetimeIntervalFromID(rv)
 }
 
 func NewSignpostFrameLifetimeIntervalWithIntervalContextArrayIsLongRenderIntervalGpuIntervalFrameSeedToSkippedRenderIntervals(interval objectivec.IObject, array objectivec.IObject, long bool, interval2 objectivec.IObject, interval3 objectivec.IObject, intervals objectivec.IObject) SignpostFrameLifetimeInterval {
 	instance := getSignpostFrameLifetimeIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:contextArray:isLong:renderInterval:gpuInterval:frameSeedToSkippedRenderIntervals:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLifetimeInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:contextArray:isLong:renderInterval:gpuInterval:frameSeedToSkippedRenderIntervals:"), interval, array, long, interval2, interval3, intervals)
 	return SignpostFrameLifetimeIntervalFromID(rv)
 }
 
 func NewSignpostFrameLifetimeIntervalWithIntervalSwapIDSurfaceIDFrameSeedDisplayIDSkipRequestedBufferCountRefreshIntervalPreviousPresentationMCTInProcessTargetMCTContextArrayIsLongRenderIntervalGpuInterval(interval objectivec.IObject, id uint32, id2 uint32, seed uint32, id3 uint32, requested bool, count byte, interval2 uint64, mct uint64, mct2 uint64, array objectivec.IObject, long bool, interval3 objectivec.IObject, interval4 objectivec.IObject) SignpostFrameLifetimeInterval {
 	instance := getSignpostFrameLifetimeIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:swapID:surfaceID:frameSeed:displayID:skipRequested:bufferCount:refreshInterval:previousPresentationMCT:inProcessTargetMCT:contextArray:isLong:renderInterval:gpuInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLifetimeInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:swapID:surfaceID:frameSeed:displayID:skipRequested:bufferCount:refreshInterval:previousPresentationMCT:inProcessTargetMCT:contextArray:isLong:renderInterval:gpuInterval:"), interval, id, id2, seed, id3, requested, count, interval2, mct, mct2, array, long, interval3, interval4)
 	return SignpostFrameLifetimeIntervalFromID(rv)
 }
 
 func NewSignpostFrameLifetimeIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostFrameLifetimeInterval {
 	instance := getSignpostFrameLifetimeIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameLifetimeInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostFrameLifetimeIntervalFromID(rv)
 }

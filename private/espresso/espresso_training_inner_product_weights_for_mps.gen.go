@@ -103,12 +103,20 @@ func NewEspressoTrainingInnerProductWeightsForMPS() EspressoTrainingInnerProduct
 
 func NewEspressoTrainingInnerProductWeightsForMPSWithParams(params InnerProductUniforms) EspressoTrainingInnerProductWeightsForMPS {
 	instance := getEspressoTrainingInnerProductWeightsForMPSClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoTrainingInnerProductWeightsForMPS{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return EspressoTrainingInnerProductWeightsForMPSFromID(rv)
 }
 
 func NewEspressoTrainingInnerProductWeightsForMPSWithParamsForMode(params InnerProductUniforms, mode bool) EspressoTrainingInnerProductWeightsForMPS {
 	instance := getEspressoTrainingInnerProductWeightsForMPSClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:forMode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoTrainingInnerProductWeightsForMPS{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:forMode:"), params, mode)
 	return EspressoTrainingInnerProductWeightsForMPSFromID(rv)
 }

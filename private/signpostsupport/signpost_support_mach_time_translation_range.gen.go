@@ -133,12 +133,20 @@ func NewSignpostSupportMachTimeTranslationRange() SignpostSupportMachTimeTransla
 
 func NewSignpostSupportMachTimeTranslationRangeWithArrayRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslationRange {
 	instance := getSignpostSupportMachTimeTranslationRangeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArrayRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportMachTimeTranslationRange{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArrayRepresentation:"), representation)
 	return SignpostSupportMachTimeTranslationRangeFromID(rv)
 }
 
 func NewSignpostSupportMachTimeTranslationRangeWithStartMachAbsoluteTimeStartContinuousTime(time uint64, time2 uint64) SignpostSupportMachTimeTranslationRange {
 	instance := getSignpostSupportMachTimeTranslationRangeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMachAbsoluteTime:startContinuousTime:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportMachTimeTranslationRange{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMachAbsoluteTime:startContinuousTime:"), time, time2)
 	return SignpostSupportMachTimeTranslationRangeFromID(rv)
 }

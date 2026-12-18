@@ -94,12 +94,20 @@ func NewGTReplayDecodeICB() GTReplayDecodeICB {
 
 func NewGTReplayDecodeICBNoRequestID() GTReplayDecodeICB {
 	instance := getGTReplayDecodeICBClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayDecodeICB{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayDecodeICBFromID(rv)
 }
 
 func NewGTReplayDecodeICBWithCoder(coder objectivec.IObject) GTReplayDecodeICB {
 	instance := getGTReplayDecodeICBClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayDecodeICB{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayDecodeICBFromID(rv)
 }

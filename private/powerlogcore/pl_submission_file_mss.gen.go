@@ -109,6 +109,10 @@ func NewPLSubmissionFileMSS() PLSubmissionFileMSS {
 
 func NewPLSubmissionFileMSSWithConfig(config objectivec.IObject) PLSubmissionFileMSS {
 	instance := getPLSubmissionFileMSSClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionFileMSS{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return PLSubmissionFileMSSFromID(rv)
 }

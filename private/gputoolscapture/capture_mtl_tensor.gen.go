@@ -256,18 +256,30 @@ func NewCaptureMTLTensor() CaptureMTLTensor {
 
 func NewCaptureMTLTensorWithBaseObjectCaptureBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLTensor {
 	instance := getCaptureMTLTensorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTensor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureBuffer:"), object, buffer)
 	return CaptureMTLTensorFromID(rv)
 }
 
 func NewCaptureMTLTensorWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLTensor {
 	instance := getCaptureMTLTensorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTensor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLTensorFromID(rv)
 }
 
 func NewCaptureMTLTensorWithBaseObjectCaptureTensor(object objectivec.IObject, tensor objectivec.IObject) CaptureMTLTensor {
 	instance := getCaptureMTLTensorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureTensor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTensor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureTensor:"), object, tensor)
 	return CaptureMTLTensorFromID(rv)
 }

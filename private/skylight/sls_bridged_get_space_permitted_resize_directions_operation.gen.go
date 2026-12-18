@@ -103,12 +103,20 @@ func NewSLSBridgedGetSpacePermittedResizeDirectionsOperation() SLSBridgedGetSpac
 
 func NewSLSBridgedGetSpacePermittedResizeDirectionsOperationWithCoder(coder objectivec.IObject) SLSBridgedGetSpacePermittedResizeDirectionsOperation {
 	instance := getSLSBridgedGetSpacePermittedResizeDirectionsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedGetSpacePermittedResizeDirectionsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedGetSpacePermittedResizeDirectionsOperationFromID(rv)
 }
 
 func NewSLSBridgedGetSpacePermittedResizeDirectionsOperationWithSpaceIDVerticalIndexHorizontalIndex(id uint64, index uint64, index2 uint64) SLSBridgedGetSpacePermittedResizeDirectionsOperation {
 	instance := getSLSBridgedGetSpacePermittedResizeDirectionsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:verticalIndex:horizontalIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedGetSpacePermittedResizeDirectionsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:verticalIndex:horizontalIndex:"), id, index, index2)
 	return SLSBridgedGetSpacePermittedResizeDirectionsOperationFromID(rv)
 }

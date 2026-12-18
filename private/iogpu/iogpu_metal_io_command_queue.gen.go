@@ -129,6 +129,10 @@ func NewIOGPUMetalIOCommandQueue() IOGPUMetalIOCommandQueue {
 
 func NewIOGPUMetalIOCommandQueueWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) IOGPUMetalIOCommandQueue {
 	instance := getIOGPUMetalIOCommandQueueClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalIOCommandQueue{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return IOGPUMetalIOCommandQueueFromID(rv)
 }

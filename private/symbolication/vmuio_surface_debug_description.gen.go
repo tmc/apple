@@ -122,6 +122,10 @@ func NewVMUIOSurfaceDebugDescription() VMUIOSurfaceDebugDescription {
 
 func NewVMUIOSurfaceDebugDescriptionWithVirtualAddressAllocationSizeSurfaceIDPixelFormatPixelFormatStringWidthHeightDirtySizeResidentSizeName(address uint64, size uint64, id uint32, format uint32, string_ objectivec.IObject, width uint64, height uint64, size2 uint64, size3 uint64, name objectivec.IObject) VMUIOSurfaceDebugDescription {
 	instance := getVMUIOSurfaceDebugDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVirtualAddress:allocationSize:surfaceID:pixelFormat:pixelFormatString:width:height:dirtySize:residentSize:name:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUIOSurfaceDebugDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVirtualAddress:allocationSize:surfaceID:pixelFormat:pixelFormatString:width:height:dirtySize:residentSize:name:"), address, size, id, format, string_, width, height, size2, size3, name)
 	return VMUIOSurfaceDebugDescriptionFromID(rv)
 }

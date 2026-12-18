@@ -98,18 +98,30 @@ func NewDTTapLocal() DTTapLocal {
 
 func NewDTTapLocalWithConfig(config objectivec.IObject) DTTapLocal {
 	instance := getDTTapLocalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapLocal{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTTapLocalFromID(rv)
 }
 
 func NewDTTapLocalWithConfigMemoHandler(config objectivec.IObject, handler objectivec.IObject) DTTapLocal {
 	instance := getDTTapLocalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:memoHandler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapLocal{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:memoHandler:"), config, handler)
 	return DTTapLocalFromID(rv)
 }
 
 func NewDTTapLocalWithConfigMemoHandlerDelegate(config objectivec.IObject, handler objectivec.IObject, delegate objectivec.IObject) DTTapLocal {
 	instance := getDTTapLocalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:memoHandler:delegate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapLocal{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:memoHandler:delegate:"), config, handler, delegate)
 	return DTTapLocalFromID(rv)
 }

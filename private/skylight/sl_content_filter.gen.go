@@ -164,42 +164,70 @@ func NewSLContentFilter() SLContentFilter {
 
 func NewSLContentFilterWithCoder(coder objectivec.IObject) SLContentFilter {
 	instance := getSLContentFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLContentFilterFromID(rv)
 }
 
 func NewSLContentFilterWithDesktopIndependentWindow(window uint32) SLContentFilter {
 	instance := getSLContentFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDesktopIndependentWindow:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDesktopIndependentWindow:"), window)
 	return SLContentFilterFromID(rv)
 }
 
 func NewSLContentFilterWithDisplay(display uint32) SLContentFilter {
 	instance := getSLContentFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplay:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplay:"), display)
 	return SLContentFilterFromID(rv)
 }
 
 func NewSLContentFilterWithDisplayApplication(display uint32, application objectivec.IObject) SLContentFilter {
 	instance := getSLContentFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplay:application:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplay:application:"), display, application)
 	return SLContentFilterFromID(rv)
 }
 
 func NewSLContentFilterWithDisplayShareAllIncludedWindowsIncludedApplicationsExcludedWindowsExcludedApplications(display uint32, all bool, windows objectivec.IObject, applications objectivec.IObject, windows2 objectivec.IObject, applications2 objectivec.IObject) SLContentFilter {
 	instance := getSLContentFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplay:shareAll:includedWindows:includedApplications:excludedWindows:excludedApplications:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplay:shareAll:includedWindows:includedApplications:excludedWindows:excludedApplications:"), display, all, windows, applications, windows2, applications2)
 	return SLContentFilterFromID(rv)
 }
 
 func NewSLContentFilterWithDisplayShareAllIncludedWindowsIncludedApplicationsIncludedPIDSExcludedWindowsExcludedApplicationsExcludedPIDS(display uint32, all bool, windows objectivec.IObject, applications objectivec.IObject, pids objectivec.IObject, windows2 objectivec.IObject, applications2 objectivec.IObject, pids2 objectivec.IObject) SLContentFilter {
 	instance := getSLContentFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplay:shareAll:includedWindows:includedApplications:includedPIDS:excludedWindows:excludedApplications:excludedPIDS:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplay:shareAll:includedWindows:includedApplications:includedPIDS:excludedWindows:excludedApplications:excludedPIDS:"), display, all, windows, applications, pids, windows2, applications2, pids2)
 	return SLContentFilterFromID(rv)
 }
 
 func NewSLContentFilterWithDisplayWindow(display uint32, window uint32) SLContentFilter {
 	instance := getSLContentFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplay:window:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplay:window:"), display, window)
 	return SLContentFilterFromID(rv)
 }

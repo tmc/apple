@@ -81,12 +81,20 @@ func NewIndicatorLayer() IndicatorLayer {
 
 func NewIndicatorLayerWithCoder(coder objectivec.IObject) IndicatorLayer {
 	instance := getIndicatorLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IndicatorLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return IndicatorLayerFromID(rv)
 }
 
 func NewIndicatorLayerWithLayer(layer objectivec.IObject) IndicatorLayer {
 	instance := getIndicatorLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLayer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IndicatorLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return IndicatorLayerFromID(rv)
 }

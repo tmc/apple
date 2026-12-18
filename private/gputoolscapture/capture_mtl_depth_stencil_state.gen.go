@@ -151,6 +151,10 @@ func NewCaptureMTLDepthStencilState() CaptureMTLDepthStencilState {
 
 func NewCaptureMTLDepthStencilStateWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLDepthStencilState {
 	instance := getCaptureMTLDepthStencilStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLDepthStencilState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLDepthStencilStateFromID(rv)
 }

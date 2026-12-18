@@ -354,6 +354,10 @@ func NewGTReplayMTLFXTemporalDenoisedScaler() GTReplayMTLFXTemporalDenoisedScale
 
 func NewGTReplayMTLFXTemporalDenoisedScalerWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) GTReplayMTLFXTemporalDenoisedScaler {
 	instance := getGTReplayMTLFXTemporalDenoisedScalerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayMTLFXTemporalDenoisedScaler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return GTReplayMTLFXTemporalDenoisedScalerFromID(rv)
 }

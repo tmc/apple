@@ -134,12 +134,20 @@ func NewGTCaptureArchiveHeapRestoreTextureSliceOverride() GTCaptureArchiveHeapRe
 
 func NewGTCaptureArchiveHeapRestoreTextureSliceOverrideWithCoder(coder objectivec.IObject) GTCaptureArchiveHeapRestoreTextureSliceOverride {
 	instance := getGTCaptureArchiveHeapRestoreTextureSliceOverrideClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureArchiveHeapRestoreTextureSliceOverride{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureArchiveHeapRestoreTextureSliceOverrideFromID(rv)
 }
 
 func NewGTCaptureArchiveHeapRestoreTextureSliceOverrideWithFilenameFileSizeWidthHeightBytesPerRowBytesPerImage(filename objectivec.IObject, size uint64, width uint64, height uint64, row uint64, image uint64) GTCaptureArchiveHeapRestoreTextureSliceOverride {
 	instance := getGTCaptureArchiveHeapRestoreTextureSliceOverrideClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFilename:fileSize:width:height:bytesPerRow:bytesPerImage:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureArchiveHeapRestoreTextureSliceOverride{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilename:fileSize:width:height:bytesPerRow:bytesPerImage:"), filename, size, width, height, row, image)
 	return GTCaptureArchiveHeapRestoreTextureSliceOverrideFromID(rv)
 }

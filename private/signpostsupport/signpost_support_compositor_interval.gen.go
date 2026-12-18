@@ -113,24 +113,40 @@ func NewSignpostSupportCompositorInterval() SignpostSupportCompositorInterval {
 
 func NewSignpostSupportCompositorIntervalWithDictionary(dictionary objectivec.IObject) SignpostSupportCompositorInterval {
 	instance := getSignpostSupportCompositorIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportCompositorInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return SignpostSupportCompositorIntervalFromID(rv)
 }
 
 func NewSignpostSupportCompositorIntervalWithInterval(interval objectivec.IObject) SignpostSupportCompositorInterval {
 	instance := getSignpostSupportCompositorIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportCompositorInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostSupportCompositorIntervalFromID(rv)
 }
 
 func NewSignpostSupportCompositorIntervalWithStartContinuousTimeEndContinuousTimeTimebaseRatioContributingPids(time uint64, time2 uint64, ratio float64, pids objectivec.IObject) SignpostSupportCompositorInterval {
 	instance := getSignpostSupportCompositorIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartContinuousTime:endContinuousTime:timebaseRatio:contributingPids:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportCompositorInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartContinuousTime:endContinuousTime:timebaseRatio:contributingPids:"), time, time2, ratio, pids)
 	return SignpostSupportCompositorIntervalFromID(rv)
 }
 
 func NewSignpostSupportCompositorIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostSupportCompositorInterval {
 	instance := getSignpostSupportCompositorIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportCompositorInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostSupportCompositorIntervalFromID(rv)
 }

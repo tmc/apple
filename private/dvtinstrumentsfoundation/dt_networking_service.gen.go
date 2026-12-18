@@ -117,6 +117,10 @@ func NewDTNetworkingService() DTNetworkingService {
 
 func NewDTNetworkingServiceWithChannel(channel objectivec.IObject) DTNetworkingService {
 	instance := getDTNetworkingServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTNetworkingService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTNetworkingServiceFromID(rv)
 }

@@ -169,12 +169,20 @@ func NewDTGPUDataSource() DTGPUDataSource {
 
 func NewDTGPUDataSourceWithImportAPSDataPathWorkQueue(path objectivec.IObject, queue objectivec.IObject) DTGPUDataSource {
 	instance := getDTGPUDataSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithImportAPSDataPath:workQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUDataSource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImportAPSDataPath:workQueue:"), path, queue)
 	return DTGPUDataSourceFromID(rv)
 }
 
 func NewDTGPUDataSourceWithMTLDeviceWorkQueue(mTLDevice objectivec.IObject, queue objectivec.IObject) DTGPUDataSource {
 	instance := getDTGPUDataSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMTLDevice:workQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUDataSource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMTLDevice:workQueue:"), mTLDevice, queue)
 	return DTGPUDataSourceFromID(rv)
 }

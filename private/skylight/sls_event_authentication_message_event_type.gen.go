@@ -117,18 +117,30 @@ func NewSLSEventAuthenticationMessageEventType() SLSEventAuthenticationMessageEv
 
 func NewSLSEventAuthenticationMessageEventTypeWithCoder(coder objectivec.IObject) SLSEventAuthenticationMessageEventType {
 	instance := getSLSEventAuthenticationMessageEventTypeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSEventAuthenticationMessageEventType{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSEventAuthenticationMessageEventTypeFromID(rv)
 }
 
 func NewSLSEventAuthenticationMessageEventTypeWithEventRecord(record *SLSEventRecord) SLSEventAuthenticationMessageEventType {
 	instance := getSLSEventAuthenticationMessageEventTypeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEventRecord:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSEventAuthenticationMessageEventType{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEventRecord:"), unsafe.Pointer(record))
 	return SLSEventAuthenticationMessageEventTypeFromID(rv)
 }
 
 func NewSLSEventAuthenticationMessageEventTypeWithHIDTypeCgTypeCgSubType(hIDType uint32, type_ uint32, type_2 uint64) SLSEventAuthenticationMessageEventType {
 	instance := getSLSEventAuthenticationMessageEventTypeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithHIDType:cgType:cgSubType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSEventAuthenticationMessageEventType{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithHIDType:cgType:cgSubType:"), hIDType, type_, type_2)
 	return SLSEventAuthenticationMessageEventTypeFromID(rv)
 }

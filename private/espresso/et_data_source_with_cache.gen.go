@@ -100,12 +100,20 @@ func NewETDataSourceWithCache() ETDataSourceWithCache {
 
 func NewETDataSourceWithCacheWithDataSource(source objectivec.IObject) ETDataSourceWithCache {
 	instance := getETDataSourceWithCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDataSource:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETDataSourceWithCache{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataSource:"), source)
 	return ETDataSourceWithCacheFromID(rv)
 }
 
 func NewETDataSourceWithCacheWithDataSourceDumpPath(source objectivec.IObject, path objectivec.IObject) ETDataSourceWithCache {
 	instance := getETDataSourceWithCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDataSource:dumpPath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETDataSourceWithCache{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataSource:dumpPath:"), source, path)
 	return ETDataSourceWithCacheFromID(rv)
 }

@@ -126,6 +126,10 @@ func NewCPXRemoteViewEventPendingConnection() CPXRemoteViewEventPendingConnectio
 
 func NewCPXRemoteViewEventPendingConnectionWithConnectionHandler(connection objectivec.IObject, handler objectivec.IObject) CPXRemoteViewEventPendingConnection {
 	instance := getCPXRemoteViewEventPendingConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:handler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXRemoteViewEventPendingConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:handler:"), connection, handler)
 	return CPXRemoteViewEventPendingConnectionFromID(rv)
 }

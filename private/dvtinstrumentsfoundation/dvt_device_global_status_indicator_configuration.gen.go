@@ -98,6 +98,10 @@ func NewDVTDeviceGlobalStatusIndicatorConfiguration() DVTDeviceGlobalStatusIndic
 
 func NewDVTDeviceGlobalStatusIndicatorConfigurationWithTitleInformationText(title objectivec.IObject, text objectivec.IObject) DVTDeviceGlobalStatusIndicatorConfiguration {
 	instance := getDVTDeviceGlobalStatusIndicatorConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTitle:informationText:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DVTDeviceGlobalStatusIndicatorConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTitle:informationText:"), title, text)
 	return DVTDeviceGlobalStatusIndicatorConfigurationFromID(rv)
 }

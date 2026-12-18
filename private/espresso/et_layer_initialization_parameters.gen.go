@@ -97,6 +97,10 @@ func NewETLayerInitializationParameters() ETLayerInitializationParameters {
 func NewETLayerInitializationParametersWithModeParametersError(mode uint64, parameters objectivec.IObject) (ETLayerInitializationParameters, error) {
 	var errorPtr objc.ID
 	instance := getETLayerInitializationParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:parameters:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETLayerInitializationParameters{}, &objc.UnrecognizedSelectorError{Selector: "initWithMode:parameters:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:parameters:error:"), mode, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

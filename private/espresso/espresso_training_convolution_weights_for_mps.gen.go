@@ -106,12 +106,20 @@ func NewEspressoTrainingConvolutionWeightsForMPS() EspressoTrainingConvolutionWe
 
 func NewEspressoTrainingConvolutionWeightsForMPSWithParams(params ConvolutionUniforms) EspressoTrainingConvolutionWeightsForMPS {
 	instance := getEspressoTrainingConvolutionWeightsForMPSClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoTrainingConvolutionWeightsForMPS{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return EspressoTrainingConvolutionWeightsForMPSFromID(rv)
 }
 
 func NewEspressoTrainingConvolutionWeightsForMPSWithParamsForMode(params ConvolutionUniforms, mode bool) EspressoTrainingConvolutionWeightsForMPS {
 	instance := getEspressoTrainingConvolutionWeightsForMPSClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:forMode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoTrainingConvolutionWeightsForMPS{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:forMode:"), params, mode)
 	return EspressoTrainingConvolutionWeightsForMPSFromID(rv)
 }

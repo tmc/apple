@@ -97,12 +97,20 @@ func NewSLSBridgedSpaceAddOwnerOperation() SLSBridgedSpaceAddOwnerOperation {
 
 func NewSLSBridgedSpaceAddOwnerOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceAddOwnerOperation {
 	instance := getSLSBridgedSpaceAddOwnerOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceAddOwnerOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceAddOwnerOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceAddOwnerOperationWithSpaceIDOwner(id uint64, owner int32) SLSBridgedSpaceAddOwnerOperation {
 	instance := getSLSBridgedSpaceAddOwnerOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:owner:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceAddOwnerOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:owner:"), id, owner)
 	return SLSBridgedSpaceAddOwnerOperationFromID(rv)
 }

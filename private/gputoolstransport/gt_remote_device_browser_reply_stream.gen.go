@@ -95,6 +95,10 @@ func NewGTRemoteDeviceBrowserReplyStream() GTRemoteDeviceBrowserReplyStream {
 
 func NewGTRemoteDeviceBrowserReplyStreamWithObserver(observer objectivec.IObject) GTRemoteDeviceBrowserReplyStream {
 	instance := getGTRemoteDeviceBrowserReplyStreamClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObserver:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTRemoteDeviceBrowserReplyStream{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObserver:"), observer)
 	return GTRemoteDeviceBrowserReplyStreamFromID(rv)
 }

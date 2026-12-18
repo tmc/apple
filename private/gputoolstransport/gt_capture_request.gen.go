@@ -101,12 +101,20 @@ func NewGTCaptureRequest() GTCaptureRequest {
 
 func NewGTCaptureRequestWithCoder(coder objectivec.IObject) GTCaptureRequest {
 	instance := getGTCaptureRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureRequestFromID(rv)
 }
 
 func NewGTCaptureRequestWithRequestID(id uint64) GTCaptureRequest {
 	instance := getGTCaptureRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTCaptureRequestFromID(rv)
 }

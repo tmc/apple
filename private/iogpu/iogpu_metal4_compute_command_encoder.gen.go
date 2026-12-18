@@ -95,6 +95,10 @@ func NewIOGPUMetal4ComputeCommandEncoder() IOGPUMetal4ComputeCommandEncoder {
 
 func NewIOGPUMetal4ComputeCommandEncoderWithCommandAllocator(allocator objectivec.IObject) IOGPUMetal4ComputeCommandEncoder {
 	instance := getIOGPUMetal4ComputeCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandAllocator:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetal4ComputeCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandAllocator:"), allocator)
 	return IOGPUMetal4ComputeCommandEncoderFromID(rv)
 }

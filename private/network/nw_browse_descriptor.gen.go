@@ -143,6 +143,10 @@ func NewNWBrowseDescriptor() NWBrowseDescriptor {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWBrowseDescriptorWithDescriptor(descriptor objectivec.IObject) NWBrowseDescriptor {
 	instance := getNWBrowseDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWBrowseDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescriptor:"), descriptor)
 	return NWBrowseDescriptorFromID(rv)
 }
@@ -150,6 +154,10 @@ func NewNWBrowseDescriptorWithDescriptor(descriptor objectivec.IObject) NWBrowse
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWBrowseDescriptorWithEncodedData(data objectivec.IObject) NWBrowseDescriptor {
 	instance := getNWBrowseDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEncodedData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWBrowseDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEncodedData:"), data)
 	return NWBrowseDescriptorFromID(rv)
 }

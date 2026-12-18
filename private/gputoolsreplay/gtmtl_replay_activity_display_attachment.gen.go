@@ -80,6 +80,10 @@ func NewGTMTLReplayActivityDisplayAttachment() GTMTLReplayActivityDisplayAttachm
 
 func NewGTMTLReplayActivityDisplayAttachmentWithType(type_ objectivec.IObject) GTMTLReplayActivityDisplayAttachment {
 	instance := getGTMTLReplayActivityDisplayAttachmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityDisplayAttachment{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityDisplayAttachmentFromID(rv)
 }

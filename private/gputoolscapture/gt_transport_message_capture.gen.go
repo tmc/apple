@@ -172,30 +172,50 @@ func NewGTTransportMessageCapture() GTTransportMessageCapture {
 
 func NewGTTransportMessageCaptureWithKindAttributesBoolPayload(kind int32, attributes objectivec.IObject, payload bool) GTTransportMessageCapture {
 	instance := getGTTransportMessageCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:boolPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:boolPayload:"), kind, attributes, payload)
 	return GTTransportMessageCaptureFromID(rv)
 }
 
 func NewGTTransportMessageCaptureWithKindAttributesObjectPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageCapture {
 	instance := getGTTransportMessageCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:objectPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:objectPayload:"), kind, attributes, payload)
 	return GTTransportMessageCaptureFromID(rv)
 }
 
 func NewGTTransportMessageCaptureWithKindAttributesPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageCapture {
 	instance := getGTTransportMessageCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:payload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:payload:"), kind, attributes, payload)
 	return GTTransportMessageCaptureFromID(rv)
 }
 
 func NewGTTransportMessageCaptureWithKindAttributesPlistPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageCapture {
 	instance := getGTTransportMessageCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:plistPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:plistPayload:"), kind, attributes, payload)
 	return GTTransportMessageCaptureFromID(rv)
 }
 
 func NewGTTransportMessageCaptureWithKindAttributesStringPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageCapture {
 	instance := getGTTransportMessageCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:stringPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:stringPayload:"), kind, attributes, payload)
 	return GTTransportMessageCaptureFromID(rv)
 }

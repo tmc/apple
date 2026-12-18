@@ -101,42 +101,70 @@ func NewPLMultiKeyEntry() PLMultiKeyEntry {
 
 func NewPLMultiKeyEntryEntryWithData(data objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initEntryWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initEntryWithData:"), data)
 	return PLMultiKeyEntryFromID(rv)
 }
 
 func NewPLMultiKeyEntryEntryWithRawData(data objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initEntryWithRawData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initEntryWithRawData:"), data)
 	return PLMultiKeyEntryFromID(rv)
 }
 
 func NewPLMultiKeyEntryWithEntryDate(date objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryDate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryDate:"), date)
 	return PLMultiKeyEntryFromID(rv)
 }
 
 func NewPLMultiKeyEntryWithEntryKey(key objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:"), key)
 	return PLMultiKeyEntryFromID(rv)
 }
 
 func NewPLMultiKeyEntryWithEntryKeyWithData(key objectivec.IObject, data objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withData:"), key, data)
 	return PLMultiKeyEntryFromID(rv)
 }
 
 func NewPLMultiKeyEntryWithEntryKeyWithDate(key objectivec.IObject, date objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withDate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withDate:"), key, date)
 	return PLMultiKeyEntryFromID(rv)
 }
 
 func NewPLMultiKeyEntryWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.IObject) PLMultiKeyEntry {
 	instance := getPLMultiKeyEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withRawData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLMultiKeyEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withRawData:"), key, data)
 	return PLMultiKeyEntryFromID(rv)
 }

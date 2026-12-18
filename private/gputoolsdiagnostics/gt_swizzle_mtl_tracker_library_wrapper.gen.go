@@ -97,6 +97,10 @@ func NewGTSwizzleMTLTrackerLibraryWrapper() GTSwizzleMTLTrackerLibraryWrapper {
 
 func NewGTSwizzleMTLTrackerLibraryWrapperWithLibrary(library Library) GTSwizzleMTLTrackerLibraryWrapper {
 	instance := getGTSwizzleMTLTrackerLibraryWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLibrary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTSwizzleMTLTrackerLibraryWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLibrary:"), library)
 	return GTSwizzleMTLTrackerLibraryWrapperFromID(rv)
 }

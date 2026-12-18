@@ -128,6 +128,10 @@ func NewSOVoicePopUpButton() SOVoicePopUpButton {
 
 func NewSOVoicePopUpButtonWithCoder(coder objectivec.IObject) SOVoicePopUpButton {
 	instance := getSOVoicePopUpButtonClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOVoicePopUpButton{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SOVoicePopUpButtonFromID(rv)
 }

@@ -119,6 +119,10 @@ func NewGTCallstackFrame() GTCallstackFrame {
 
 func NewGTCallstackFrameWithCoder(coder objectivec.IObject) GTCallstackFrame {
 	instance := getGTCallstackFrameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCallstackFrame{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCallstackFrameFromID(rv)
 }

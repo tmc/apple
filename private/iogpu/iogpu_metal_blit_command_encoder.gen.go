@@ -140,6 +140,10 @@ func NewIOGPUMetalBlitCommandEncoder() IOGPUMetalBlitCommandEncoder {
 
 func NewIOGPUMetalBlitCommandEncoderWithCommandBuffer(buffer objectivec.IObject) IOGPUMetalBlitCommandEncoder {
 	instance := getIOGPUMetalBlitCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalBlitCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:"), buffer)
 	return IOGPUMetalBlitCommandEncoderFromID(rv)
 }

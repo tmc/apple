@@ -204,6 +204,10 @@ func NewVMUTaskMemoryCache() VMUTaskMemoryCache {
 func NewVMUTaskMemoryCacheWithCorePathOriginalBinaryPathsError(path objectivec.IObject, paths objectivec.IObject) (VMUTaskMemoryCache, error) {
 	var errorPtr objc.ID
 	instance := getVMUTaskMemoryCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskMemoryCache{}, &objc.UnrecognizedSelectorError{Selector: "initWithCorePath:originalBinaryPaths:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCorePath:originalBinaryPaths:error:"), path, paths, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -217,6 +221,10 @@ func NewVMUTaskMemoryCacheWithCorePathOriginalBinaryPathsError(path objectivec.I
 
 func NewVMUTaskMemoryCacheWithTask(task uint32) VMUTaskMemoryCache {
 	instance := getVMUTaskMemoryCacheClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskMemoryCache{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUTaskMemoryCacheFromID(rv)
 }

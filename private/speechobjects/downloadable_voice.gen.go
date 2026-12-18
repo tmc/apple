@@ -128,12 +128,20 @@ func NewDownloadableVoice() DownloadableVoice {
 
 func NewDownloadableVoiceWithVoiceIDProperties(id objectivec.IObject, properties objectivec.IObject) DownloadableVoice {
 	instance := getDownloadableVoiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVoiceID:properties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DownloadableVoice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVoiceID:properties:"), id, properties)
 	return DownloadableVoiceFromID(rv)
 }
 
 func NewDownloadableVoiceWithVoiceIdentifier(voice objectivec.IObject, identifier objectivec.IObject) DownloadableVoice {
 	instance := getDownloadableVoiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVoice:identifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DownloadableVoice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVoice:identifier:"), voice, identifier)
 	return DownloadableVoiceFromID(rv)
 }

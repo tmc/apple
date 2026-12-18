@@ -649,12 +649,20 @@ func NewCaptureMTLRenderCommandEncoder() CaptureMTLRenderCommandEncoder {
 
 func NewCaptureMTLRenderCommandEncoderWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLRenderCommandEncoder {
 	instance := getCaptureMTLRenderCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLRenderCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)
 	return CaptureMTLRenderCommandEncoderFromID(rv)
 }
 
 func NewCaptureMTLRenderCommandEncoderWithBaseObjectCaptureParallelRenderCommandEncoder(object objectivec.IObject, encoder objectivec.IObject) CaptureMTLRenderCommandEncoder {
 	instance := getCaptureMTLRenderCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureParallelRenderCommandEncoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLRenderCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureParallelRenderCommandEncoder:"), object, encoder)
 	return CaptureMTLRenderCommandEncoderFromID(rv)
 }

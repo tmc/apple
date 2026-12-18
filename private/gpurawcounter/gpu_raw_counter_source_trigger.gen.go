@@ -101,6 +101,10 @@ func NewGPURawCounterSourceTrigger() GPURawCounterSourceTrigger {
 
 func NewGPURawCounterSourceTriggerWithNameDescriptionOptions(name objectivec.IObject, description objectivec.IObject, options objectivec.IObject) GPURawCounterSourceTrigger {
 	instance := getGPURawCounterSourceTriggerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:description:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GPURawCounterSourceTrigger{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:description:options:"), name, description, options)
 	return GPURawCounterSourceTriggerFromID(rv)
 }

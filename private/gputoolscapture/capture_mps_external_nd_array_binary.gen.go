@@ -92,6 +92,10 @@ func NewCaptureMPSExternalNDArrayBinary() CaptureMPSExternalNDArrayBinary {
 
 func NewCaptureMPSExternalNDArrayBinaryWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalNDArrayBinary {
 	instance := getCaptureMPSExternalNDArrayBinaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalNDArrayBinary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalNDArrayBinaryFromID(rv)
 }

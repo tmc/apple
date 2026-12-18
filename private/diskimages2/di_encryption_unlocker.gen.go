@@ -80,12 +80,20 @@ func NewDIEncryptionUnlocker() DIEncryptionUnlocker {
 
 func NewDIEncryptionUnlockerWithCoder(coder objectivec.IObject) DIEncryptionUnlocker {
 	instance := getDIEncryptionUnlockerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionUnlocker{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIEncryptionUnlockerFromID(rv)
 }
 
 func NewDIEncryptionUnlockerWithParams(params objectivec.IObject) DIEncryptionUnlocker {
 	instance := getDIEncryptionUnlockerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionUnlocker{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return DIEncryptionUnlockerFromID(rv)
 }

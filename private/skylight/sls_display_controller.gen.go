@@ -287,6 +287,10 @@ func NewSLSDisplayController() SLSDisplayController {
 
 func NewSLSDisplayControllerWithDisplayIdCapabilitiesClient(id int32, capabilities objectivec.IObject, client objectivec.IObject) SLSDisplayController {
 	instance := getSLSDisplayControllerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplayId:capabilities:client:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSDisplayController{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplayId:capabilities:client:"), id, capabilities, client)
 	return SLSDisplayControllerFromID(rv)
 }

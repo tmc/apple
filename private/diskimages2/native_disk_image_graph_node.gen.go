@@ -100,6 +100,10 @@ func NewNativeDiskImageGraphNode() NativeDiskImageGraphNode {
 func NewNativeDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec.IObject, dir objectivec.IObject) (NativeDiskImageGraphNode, error) {
 	var errorPtr objc.ID
 	instance := getNativeDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:workDir:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NativeDiskImageGraphNode{}, &objc.UnrecognizedSelectorError{Selector: "initWithDictionary:workDir:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:workDir:error:"), dictionary, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -113,12 +117,20 @@ func NewNativeDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec
 
 func NewNativeDiskImageGraphNodeWithTagUUIDParentNodeMetadataIsCache(tag objectivec.IObject, uid objectivec.IObject, node objectivec.IObject, metadata objectivec.IObject, cache bool) NativeDiskImageGraphNode {
 	instance := getNativeDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTag:UUID:parentNode:metadata:isCache:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NativeDiskImageGraphNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTag:UUID:parentNode:metadata:isCache:"), tag, uid, node, metadata, cache)
 	return NativeDiskImageGraphNodeFromID(rv)
 }
 
 func NewNativeDiskImageGraphNodeWithURLTagUUIDParentNodeMetadataIsCache(url foundation.NSURL, tag objectivec.IObject, uid objectivec.IObject, node objectivec.IObject, metadata objectivec.IObject, cache bool) NativeDiskImageGraphNode {
 	instance := getNativeDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:tag:UUID:parentNode:metadata:isCache:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NativeDiskImageGraphNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:tag:UUID:parentNode:metadata:isCache:"), url, tag, uid, node, metadata, cache)
 	return NativeDiskImageGraphNodeFromID(rv)
 }

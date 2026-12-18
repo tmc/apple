@@ -164,6 +164,10 @@ func NewETImageDescriptorExtractor() ETImageDescriptorExtractor {
 
 func NewETImageDescriptorExtractorWithNetwork(network objectivec.IObject) ETImageDescriptorExtractor {
 	instance := getETImageDescriptorExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetwork:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETImageDescriptorExtractor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
 	return ETImageDescriptorExtractorFromID(rv)
 }

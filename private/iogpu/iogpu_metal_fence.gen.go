@@ -105,6 +105,10 @@ func NewIOGPUMetalFence() IOGPUMetalFence {
 
 func NewIOGPUMetalFenceWithDevice(device objectivec.IObject) IOGPUMetalFence {
 	instance := getIOGPUMetalFenceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalFence{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMetalFenceFromID(rv)
 }

@@ -119,6 +119,10 @@ func NewDVTKTraceSessionConfiguration() DVTKTraceSessionConfiguration {
 
 func NewDVTKTraceSessionConfigurationWithCoder(coder objectivec.IObject) DVTKTraceSessionConfiguration {
 	instance := getDVTKTraceSessionConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DVTKTraceSessionConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DVTKTraceSessionConfigurationFromID(rv)
 }

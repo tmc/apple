@@ -265,18 +265,30 @@ func NewCaptureMTLIntersectionFunctionTable() CaptureMTLIntersectionFunctionTabl
 
 func NewCaptureMTLIntersectionFunctionTableWithBaseObjectCaptureComputePipelineStateDescriptor(object objectivec.IObject, state objectivec.IObject, descriptor objectivec.IObject) CaptureMTLIntersectionFunctionTable {
 	instance := getCaptureMTLIntersectionFunctionTableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIntersectionFunctionTable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:descriptor:"), object, state, descriptor)
 	return CaptureMTLIntersectionFunctionTableFromID(rv)
 }
 
 func NewCaptureMTLIntersectionFunctionTableWithBaseObjectCaptureDeviceDescriptor(object objectivec.IObject, device objectivec.IObject, descriptor objectivec.IObject) CaptureMTLIntersectionFunctionTable {
 	instance := getCaptureMTLIntersectionFunctionTableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIntersectionFunctionTable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:descriptor:"), object, device, descriptor)
 	return CaptureMTLIntersectionFunctionTableFromID(rv)
 }
 
 func NewCaptureMTLIntersectionFunctionTableWithBaseObjectCaptureRenderPipelineStateDescriptor(object objectivec.IObject, state objectivec.IObject, descriptor objectivec.IObject) CaptureMTLIntersectionFunctionTable {
 	instance := getCaptureMTLIntersectionFunctionTableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureRenderPipelineState:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIntersectionFunctionTable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureRenderPipelineState:descriptor:"), object, state, descriptor)
 	return CaptureMTLIntersectionFunctionTableFromID(rv)
 }

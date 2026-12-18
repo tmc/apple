@@ -163,6 +163,10 @@ func NewVZIOUSBHostPassthroughDevice() VZIOUSBHostPassthroughDevice {
 func NewVZIOUSBHostPassthroughDeviceWithConfigurationError(configuration objectivec.IObject) (VZIOUSBHostPassthroughDevice, error) {
 	var errorPtr objc.ID
 	instance := getVZIOUSBHostPassthroughDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZIOUSBHostPassthroughDevice{}, &objc.UnrecognizedSelectorError{Selector: "initWithConfiguration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZIOUSBHostPassthroughDevice{}, foundation.NSErrorFrom(errorPtr)

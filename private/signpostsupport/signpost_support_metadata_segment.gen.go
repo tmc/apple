@@ -131,12 +131,20 @@ func NewSignpostSupportMetadataSegment() SignpostSupportMetadataSegment {
 
 func NewSignpostSupportMetadataSegmentWithArgumentObjectScalarTypeTypeNamespaceTypeTokensStringPrefixPrivacy(object objectivec.IObject, type_ uint64, namespace objectivec.IObject, type_2 objectivec.IObject, tokens objectivec.IObject, prefix objectivec.IObject, privacy objectivec.IObject) SignpostSupportMetadataSegment {
 	instance := getSignpostSupportMetadataSegmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArgumentObject:scalarType:typeNamespace:type:tokens:stringPrefix:privacy:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportMetadataSegment{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArgumentObject:scalarType:typeNamespace:type:tokens:stringPrefix:privacy:"), object, type_, namespace, type_2, tokens, prefix, privacy)
 	return SignpostSupportMetadataSegmentFromID(rv)
 }
 
 func NewSignpostSupportMetadataSegmentWithDictionary(dictionary objectivec.IObject) SignpostSupportMetadataSegment {
 	instance := getSignpostSupportMetadataSegmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportMetadataSegment{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return SignpostSupportMetadataSegmentFromID(rv)
 }

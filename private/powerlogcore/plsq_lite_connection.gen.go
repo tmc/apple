@@ -430,24 +430,40 @@ func NewPLSQLiteConnection() PLSQLiteConnection {
 
 func NewPLSQLiteConnectionWithFilePath(path objectivec.IObject) PLSQLiteConnection {
 	instance := getPLSQLiteConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFilePath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSQLiteConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilePath:"), path)
 	return PLSQLiteConnectionFromID(rv)
 }
 
 func NewPLSQLiteConnectionWithFilePathWithCacheSize(path objectivec.IObject, size int64) PLSQLiteConnection {
 	instance := getPLSQLiteConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFilePath:withCacheSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSQLiteConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilePath:withCacheSize:"), path, size)
 	return PLSQLiteConnectionFromID(rv)
 }
 
 func NewPLSQLiteConnectionWithFilePathWithCacheSizeWithFlags(path objectivec.IObject, size int64, flags objectivec.IObject) PLSQLiteConnection {
 	instance := getPLSQLiteConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFilePath:withCacheSize:withFlags:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSQLiteConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilePath:withCacheSize:withFlags:"), path, size, flags)
 	return PLSQLiteConnectionFromID(rv)
 }
 
 func NewPLSQLiteConnectionWithFilePathWithFlags(path objectivec.IObject, flags objectivec.IObject) PLSQLiteConnection {
 	instance := getPLSQLiteConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFilePath:withFlags:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSQLiteConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilePath:withFlags:"), path, flags)
 	return PLSQLiteConnectionFromID(rv)
 }

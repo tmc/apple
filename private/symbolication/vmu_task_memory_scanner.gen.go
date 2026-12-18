@@ -489,6 +489,10 @@ func NewVMUTaskMemoryScanner() VMUTaskMemoryScanner {
 func NewVMUTaskMemoryScannerFullyWithTaskError(task uint32) (VMUTaskMemoryScanner, error) {
 	var errorPtr objc.ID
 	instance := getVMUTaskMemoryScannerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initFullyWithTask:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskMemoryScanner{}, &objc.UnrecognizedSelectorError{Selector: "initFullyWithTask:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFullyWithTask:error:"), task, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -502,24 +506,40 @@ func NewVMUTaskMemoryScannerFullyWithTaskError(task uint32) (VMUTaskMemoryScanne
 
 func NewVMUTaskMemoryScannerWithSelfTaskAndOptions(options uint64) VMUTaskMemoryScanner {
 	instance := getVMUTaskMemoryScannerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSelfTaskAndOptions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskMemoryScanner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSelfTaskAndOptions:"), options)
 	return VMUTaskMemoryScannerFromID(rv)
 }
 
 func NewVMUTaskMemoryScannerWithTask(task uint32) VMUTaskMemoryScanner {
 	instance := getVMUTaskMemoryScannerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskMemoryScanner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUTaskMemoryScannerFromID(rv)
 }
 
 func NewVMUTaskMemoryScannerWithTaskOptions(task uint32, options uint64) VMUTaskMemoryScanner {
 	instance := getVMUTaskMemoryScannerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskMemoryScanner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:options:"), task, options)
 	return VMUTaskMemoryScannerFromID(rv)
 }
 
 func NewVMUTaskMemoryScannerWithVMUTaskOptions(vMUTask objectivec.IObject, options uint64) VMUTaskMemoryScanner {
 	instance := getVMUTaskMemoryScannerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskMemoryScanner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:options:"), vMUTask, options)
 	return VMUTaskMemoryScannerFromID(rv)
 }

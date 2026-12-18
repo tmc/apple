@@ -156,6 +156,10 @@ func NewDYGPUTimelineInfo() DYGPUTimelineInfo {
 
 func NewDYGPUTimelineInfoWithCoder(coder objectivec.IObject) DYGPUTimelineInfo {
 	instance := getDYGPUTimelineInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DYGPUTimelineInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DYGPUTimelineInfoFromID(rv)
 }

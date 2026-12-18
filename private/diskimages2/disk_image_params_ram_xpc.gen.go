@@ -101,18 +101,30 @@ func NewDiskImageParamsRAMXPC() DiskImageParamsRAMXPC {
 
 func NewDiskImageParamsRAMXPCWithBackendXPC(xpc objectivec.IObject) DiskImageParamsRAMXPC {
 	instance := getDiskImageParamsRAMXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackendXPC:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsRAMXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:"), xpc)
 	return DiskImageParamsRAMXPCFromID(rv)
 }
 
 func NewDiskImageParamsRAMXPCWithBackendXPCBlockSize(xpc objectivec.IObject, size uint64) DiskImageParamsRAMXPC {
 	instance := getDiskImageParamsRAMXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBackendXPC:blockSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsRAMXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBackendXPC:blockSize:"), xpc, size)
 	return DiskImageParamsRAMXPCFromID(rv)
 }
 
 func NewDiskImageParamsRAMXPCWithCoder(coder objectivec.IObject) DiskImageParamsRAMXPC {
 	instance := getDiskImageParamsRAMXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsRAMXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DiskImageParamsRAMXPCFromID(rv)
 }
@@ -120,6 +132,10 @@ func NewDiskImageParamsRAMXPCWithCoder(coder objectivec.IObject) DiskImageParams
 func NewDiskImageParamsRAMXPCWithURLError(url foundation.NSURL) (DiskImageParamsRAMXPC, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageParamsRAMXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageParamsRAMXPC{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

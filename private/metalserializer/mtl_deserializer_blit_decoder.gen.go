@@ -165,6 +165,10 @@ func NewMTLDeserializerBlitDecoder() MTLDeserializerBlitDecoder {
 
 func NewMTLDeserializerBlitDecoderWithDeserializerCommandBuffer(deserializer objectivec.IObject, buffer objectivec.IObject) MTLDeserializerBlitDecoder {
 	instance := getMTLDeserializerBlitDecoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeserializer:commandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLDeserializerBlitDecoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeserializer:commandBuffer:"), deserializer, buffer)
 	return MTLDeserializerBlitDecoderFromID(rv)
 }

@@ -107,6 +107,10 @@ func NewGTBulkDataTransferOptions() GTBulkDataTransferOptions {
 
 func NewGTBulkDataTransferOptionsWithCoder(coder objectivec.IObject) GTBulkDataTransferOptions {
 	instance := getGTBulkDataTransferOptionsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTBulkDataTransferOptions{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTBulkDataTransferOptionsFromID(rv)
 }

@@ -106,18 +106,30 @@ func NewSignpostFrameOverrunInterval() SignpostFrameOverrunInterval {
 
 func NewSignpostFrameOverrunIntervalWithFrameLifetimeStartMCTEndMCTTimebaseRatioClass(lifetime objectivec.IObject, mct uint64, mct2 uint64, ratio float64, class uint64) SignpostFrameOverrunInterval {
 	instance := getSignpostFrameOverrunIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrameLifetime:startMCT:endMCT:timebaseRatio:class:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameOverrunInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLifetime:startMCT:endMCT:timebaseRatio:class:"), lifetime, mct, mct2, ratio, class)
 	return SignpostFrameOverrunIntervalFromID(rv)
 }
 
 func NewSignpostFrameOverrunIntervalWithInterval(interval objectivec.IObject) SignpostFrameOverrunInterval {
 	instance := getSignpostFrameOverrunIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameOverrunInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostFrameOverrunIntervalFromID(rv)
 }
 
 func NewSignpostFrameOverrunIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostFrameOverrunInterval {
 	instance := getSignpostFrameOverrunIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostFrameOverrunInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostFrameOverrunIntervalFromID(rv)
 }

@@ -124,6 +124,10 @@ func NewDTGPUAGXCounterSource() DTGPUAGXCounterSource {
 
 func NewDTGPUAGXCounterSourceWithSourceSourceGroupSelectsSourceIndex(source objectivec.IObject, group objectivec.IObject, selects objectivec.IObject, index uint32) DTGPUAGXCounterSource {
 	instance := getDTGPUAGXCounterSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSource:sourceGroup:selects:sourceIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUAGXCounterSource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSource:sourceGroup:selects:sourceIndex:"), source, group, selects, index)
 	return DTGPUAGXCounterSourceFromID(rv)
 }

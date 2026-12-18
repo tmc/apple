@@ -94,6 +94,10 @@ func NewGTReplayerTextureViewPoolTextureEntry() GTReplayerTextureViewPoolTexture
 
 func NewGTReplayerTextureViewPoolTextureEntryWithTextureDescriptor(texture objectivec.IObject, descriptor objectivec.IObject) GTReplayerTextureViewPoolTextureEntry {
 	instance := getGTReplayerTextureViewPoolTextureEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTexture:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayerTextureViewPoolTextureEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTexture:descriptor:"), texture, descriptor)
 	return GTReplayerTextureViewPoolTextureEntryFromID(rv)
 }

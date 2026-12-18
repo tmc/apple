@@ -97,12 +97,20 @@ func NewGTReplayResponseStream() GTReplayResponseStream {
 
 func NewGTReplayResponseStreamWithCoder(coder objectivec.IObject) GTReplayResponseStream {
 	instance := getGTReplayResponseStreamClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayResponseStream{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayResponseStreamFromID(rv)
 }
 
 func NewGTReplayResponseStreamWithState(state uint32) GTReplayResponseStream {
 	instance := getGTReplayResponseStreamClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithState:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayResponseStream{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithState:"), state)
 	return GTReplayResponseStreamFromID(rv)
 }

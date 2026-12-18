@@ -116,18 +116,30 @@ func NewDTTapStatusMessage() DTTapStatusMessage {
 
 func NewDTTapStatusMessageAsKind(kind int32) DTTapStatusMessage {
 	instance := getDTTapStatusMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initAsKind:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapStatusMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initAsKind:"), kind)
 	return DTTapStatusMessageFromID(rv)
 }
 
 func NewDTTapStatusMessageWithCoder(coder objectivec.IObject) DTTapStatusMessage {
 	instance := getDTTapStatusMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapStatusMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTTapStatusMessageFromID(rv)
 }
 
 func NewDTTapStatusMessageWithStatusTimestampNoticeInfo(status uint32, timestamp uint64, notice objectivec.IObject, info objectivec.IObject) DTTapStatusMessage {
 	instance := getDTTapStatusMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStatus:timestamp:notice:info:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapStatusMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStatus:timestamp:notice:info:"), status, timestamp, notice, info)
 	return DTTapStatusMessageFromID(rv)
 }

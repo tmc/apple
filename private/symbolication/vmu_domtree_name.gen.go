@@ -97,12 +97,20 @@ func NewVMUDomtreeName() VMUDomtreeName {
 
 func NewVMUDomtreeNameWithArray(array objectivec.IObject) VMUDomtreeName {
 	instance := getVMUDomtreeNameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDomtreeName{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArray:"), array)
 	return VMUDomtreeNameFromID(rv)
 }
 
 func NewVMUDomtreeNameWithDict(dict objectivec.IObject) VMUDomtreeName {
 	instance := getVMUDomtreeNameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDict:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDomtreeName{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDict:"), dict)
 	return VMUDomtreeNameFromID(rv)
 }

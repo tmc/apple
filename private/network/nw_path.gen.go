@@ -365,6 +365,10 @@ func NewNWPath() NWPath {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWPathWithPath(path objectivec.IObject) NWPath {
 	instance := getNWPathClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWPath{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPath:"), path)
 	return NWPathFromID(rv)
 }

@@ -995,6 +995,10 @@ func NewGTMTLReplayObjectMap() GTMTLReplayObjectMap {
 
 func NewGTMTLReplayObjectMapWithDevice(device objectivec.IObject) GTMTLReplayObjectMap {
 	instance := getGTMTLReplayObjectMapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayObjectMap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return GTMTLReplayObjectMapFromID(rv)
 }

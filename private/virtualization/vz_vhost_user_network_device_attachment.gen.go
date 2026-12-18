@@ -142,6 +142,10 @@ func NewVZVhostUserNetworkDeviceAttachment() VZVhostUserNetworkDeviceAttachment 
 func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceError(interface_ objectivec.IObject) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterface:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVhostUserNetworkDeviceAttachment{}, &objc.UnrecognizedSelectorError{Selector: "initWithInterface:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterface:error:"), interface_, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZVhostUserNetworkDeviceAttachment{}, foundation.NSErrorFrom(errorPtr)
@@ -156,6 +160,10 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceError(interface_ objectiv
 func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError(interface_ objectivec.IObject, unit int64, offload int64, offload2 int64, offload3 int64, offload4 int64) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterface:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVhostUserNetworkDeviceAttachment{}, &objc.UnrecognizedSelectorError{Selector: "initWithInterface:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterface:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZVhostUserNetworkDeviceAttachment{}, foundation.NSErrorFrom(errorPtr)
@@ -170,6 +178,10 @@ func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceMaximumTransmissionUnitHo
 func NewVZVhostUserNetworkDeviceAttachmentWithInterfaceXpcServiceMaximumTransmissionUnitHostChecksumOffloadGuestChecksumOffloadHostTcpSegmentationOffloadGuestTcpSegmentationOffloadError(interface_ objectivec.IObject, service int64, unit int64, offload int64, offload2 int64, offload3 int64, offload4 int64) (VZVhostUserNetworkDeviceAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZVhostUserNetworkDeviceAttachmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterface:xpcService:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVhostUserNetworkDeviceAttachment{}, &objc.UnrecognizedSelectorError{Selector: "initWithInterface:xpcService:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterface:xpcService:maximumTransmissionUnit:hostChecksumOffload:guestChecksumOffload:hostTcpSegmentationOffload:guestTcpSegmentationOffload:error:"), interface_, service, unit, offload, offload2, offload3, offload4, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZVhostUserNetworkDeviceAttachment{}, foundation.NSErrorFrom(errorPtr)

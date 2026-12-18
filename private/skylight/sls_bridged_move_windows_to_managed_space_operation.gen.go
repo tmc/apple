@@ -98,12 +98,20 @@ func NewSLSBridgedMoveWindowsToManagedSpaceOperation() SLSBridgedMoveWindowsToMa
 
 func NewSLSBridgedMoveWindowsToManagedSpaceOperationWithCoder(coder objectivec.IObject) SLSBridgedMoveWindowsToManagedSpaceOperation {
 	instance := getSLSBridgedMoveWindowsToManagedSpaceOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedMoveWindowsToManagedSpaceOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedMoveWindowsToManagedSpaceOperationFromID(rv)
 }
 
 func NewSLSBridgedMoveWindowsToManagedSpaceOperationWithWindowsSpaceID(windows objectivec.IObject, id uint64) SLSBridgedMoveWindowsToManagedSpaceOperation {
 	instance := getSLSBridgedMoveWindowsToManagedSpaceOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithWindows:spaceID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedMoveWindowsToManagedSpaceOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWindows:spaceID:"), windows, id)
 	return SLSBridgedMoveWindowsToManagedSpaceOperationFromID(rv)
 }

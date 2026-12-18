@@ -162,6 +162,10 @@ func NewVZFramebufferView() VZFramebufferView {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZFramebufferViewWithCoder(coder objectivec.IObject) VZFramebufferView {
 	instance := getVZFramebufferViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZFramebufferView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VZFramebufferViewFromID(rv)
 }
@@ -169,6 +173,10 @@ func NewVZFramebufferViewWithCoder(coder objectivec.IObject) VZFramebufferView {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZFramebufferViewWithFrame(frame corefoundation.CGRect) VZFramebufferView {
 	instance := getVZFramebufferViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrame:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZFramebufferView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frame)
 	return VZFramebufferViewFromID(rv)
 }

@@ -91,6 +91,10 @@ func NewDtGCDAsyncWritePacket() DtGCDAsyncWritePacket {
 
 func NewDtGCDAsyncWritePacketWithDataTimeoutTag(data objectivec.IObject, timeout float64, tag int64) DtGCDAsyncWritePacket {
 	instance := getDtGCDAsyncWritePacketClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:timeout:tag:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DtGCDAsyncWritePacket{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:timeout:tag:"), data, timeout, tag)
 	return DtGCDAsyncWritePacketFromID(rv)
 }

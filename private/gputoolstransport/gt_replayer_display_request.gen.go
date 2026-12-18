@@ -106,12 +106,20 @@ func NewGTReplayerDisplayRequest() GTReplayerDisplayRequest {
 
 func NewGTReplayerDisplayRequestNoRequestID() GTReplayerDisplayRequest {
 	instance := getGTReplayerDisplayRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayerDisplayRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayerDisplayRequestFromID(rv)
 }
 
 func NewGTReplayerDisplayRequestWithCoder(coder objectivec.IObject) GTReplayerDisplayRequest {
 	instance := getGTReplayerDisplayRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayerDisplayRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayerDisplayRequestFromID(rv)
 }

@@ -132,6 +132,10 @@ func NewSLSWMBridgedWindow() SLSWMBridgedWindow {
 
 func NewSLSWMBridgedWindowWithWindowID(id uint32) SLSWMBridgedWindow {
 	instance := getSLSWMBridgedWindowClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithWindowID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSWMBridgedWindow{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWindowID:"), id)
 	return SLSWMBridgedWindowFromID(rv)
 }

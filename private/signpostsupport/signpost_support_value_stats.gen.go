@@ -173,12 +173,20 @@ func NewSignpostSupportValueStats() SignpostSupportValueStats {
 
 func NewSignpostSupportValueStatsWithCapacityUnitsLabel(capacity uint64, label objectivec.IObject) SignpostSupportValueStats {
 	instance := getSignpostSupportValueStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCapacity:unitsLabel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportValueStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCapacity:unitsLabel:"), capacity, label)
 	return SignpostSupportValueStatsFromID(rv)
 }
 
 func NewSignpostSupportValueStatsWithValuesUnitsLabelSupportsDynamicPercentiles(values objectivec.IObject, label objectivec.IObject, percentiles bool) SignpostSupportValueStats {
 	instance := getSignpostSupportValueStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithValues:unitsLabel:supportsDynamicPercentiles:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportValueStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithValues:unitsLabel:supportsDynamicPercentiles:"), values, label, percentiles)
 	return SignpostSupportValueStatsFromID(rv)
 }

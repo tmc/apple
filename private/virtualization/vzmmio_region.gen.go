@@ -136,6 +136,10 @@ func NewVZMMIORegion() VZMMIORegion {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMMIORegionWithBaseAddressLength(address uint64, length uint64) VZMMIORegion {
 	instance := getVZMMIORegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseAddress:length:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMMIORegion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseAddress:length:"), address, length)
 	return VZMMIORegionFromID(rv)
 }
@@ -143,6 +147,10 @@ func NewVZMMIORegionWithBaseAddressLength(address uint64, length uint64) VZMMIOR
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMMIORegionWithBaseAddressLengthWriteSynchronously(address uint64, length uint64, synchronously bool) VZMMIORegion {
 	instance := getVZMMIORegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseAddress:length:writeSynchronously:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMMIORegion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseAddress:length:writeSynchronously:"), address, length, synchronously)
 	return VZMMIORegionFromID(rv)
 }

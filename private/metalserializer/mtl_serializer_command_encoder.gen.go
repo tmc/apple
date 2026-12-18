@@ -151,12 +151,20 @@ func NewMTLSerializerCommandEncoder() MTLSerializerCommandEncoder {
 
 func NewMTLSerializerCommandEncoderWithCommandBuffer(buffer objectivec.IObject) MTLSerializerCommandEncoder {
 	instance := getMTLSerializerCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:"), buffer)
 	return MTLSerializerCommandEncoderFromID(rv)
 }
 
 func NewMTLSerializerCommandEncoderWithCommandBufferSerializer(buffer objectivec.IObject, serializer objectivec.IObject) MTLSerializerCommandEncoder {
 	instance := getMTLSerializerCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:serializer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:serializer:"), buffer, serializer)
 	return MTLSerializerCommandEncoderFromID(rv)
 }

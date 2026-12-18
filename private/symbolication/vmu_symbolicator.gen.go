@@ -97,6 +97,10 @@ func NewVMUSymbolicator() VMUSymbolicator {
 
 func NewVMUSymbolicatorWithTask(task uint32) VMUSymbolicator {
 	instance := getVMUSymbolicatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSymbolicator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUSymbolicatorFromID(rv)
 }

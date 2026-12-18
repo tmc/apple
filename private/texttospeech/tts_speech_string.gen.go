@@ -167,18 +167,30 @@ func NewTTSSpeechString() TTSSpeechString {
 
 func NewTTSSpeechStringWithOriginalString(string_ objectivec.IObject) TTSSpeechString {
 	instance := getTTSSpeechStringClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOriginalString:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSSpeechString{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOriginalString:"), string_)
 	return TTSSpeechStringFromID(rv)
 }
 
 func NewTTSSpeechStringWithParentSpeechString(string_ objectivec.IObject) TTSSpeechString {
 	instance := getTTSSpeechStringClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParentSpeechString:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSSpeechString{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParentSpeechString:"), string_)
 	return TTSSpeechStringFromID(rv)
 }
 
 func NewTTSSpeechStringWithSSMLString(sSMLString objectivec.IObject) TTSSpeechString {
 	instance := getTTSSpeechStringClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSSMLString:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSSpeechString{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSSMLString:"), sSMLString)
 	return TTSSpeechStringFromID(rv)
 }

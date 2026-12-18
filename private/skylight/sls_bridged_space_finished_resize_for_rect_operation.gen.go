@@ -98,12 +98,20 @@ func NewSLSBridgedSpaceFinishedResizeForRectOperation() SLSBridgedSpaceFinishedR
 
 func NewSLSBridgedSpaceFinishedResizeForRectOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceFinishedResizeForRectOperation {
 	instance := getSLSBridgedSpaceFinishedResizeForRectOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceFinishedResizeForRectOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceFinishedResizeForRectOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceFinishedResizeForRectOperationWithSpaceIDRect(id uint64, rect corefoundation.CGRect) SLSBridgedSpaceFinishedResizeForRectOperation {
 	instance := getSLSBridgedSpaceFinishedResizeForRectOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:rect:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceFinishedResizeForRectOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:rect:"), id, rect)
 	return SLSBridgedSpaceFinishedResizeForRectOperationFromID(rv)
 }

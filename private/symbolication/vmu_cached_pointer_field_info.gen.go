@@ -91,6 +91,10 @@ func NewVMUCachedPointerFieldInfo() VMUCachedPointerFieldInfo {
 
 func NewVMUCachedPointerFieldInfoWithRootFieldLeafFieldLeafOffsetInRootField(field objectivec.IObject, field2 objectivec.IObject, field3 uint32) VMUCachedPointerFieldInfo {
 	instance := getVMUCachedPointerFieldInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRootField:leafField:leafOffsetInRootField:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUCachedPointerFieldInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRootField:leafField:leafOffsetInRootField:"), field, field2, field3)
 	return VMUCachedPointerFieldInfoFromID(rv)
 }

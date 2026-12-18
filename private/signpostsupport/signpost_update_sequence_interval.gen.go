@@ -119,18 +119,30 @@ func NewSignpostUpdateSequenceInterval() SignpostUpdateSequenceInterval {
 
 func NewSignpostUpdateSequenceIntervalWithInterval(interval objectivec.IObject) SignpostUpdateSequenceInterval {
 	instance := getSignpostUpdateSequenceIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostUpdateSequenceInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostUpdateSequenceIntervalFromID(rv)
 }
 
 func NewSignpostUpdateSequenceIntervalWithIntervalIsLong(interval objectivec.IObject, long bool) SignpostUpdateSequenceInterval {
 	instance := getSignpostUpdateSequenceIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:isLong:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostUpdateSequenceInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:isLong:"), interval, long)
 	return SignpostUpdateSequenceIntervalFromID(rv)
 }
 
 func NewSignpostUpdateSequenceIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostUpdateSequenceInterval {
 	instance := getSignpostUpdateSequenceIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostUpdateSequenceInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostUpdateSequenceIntervalFromID(rv)
 }

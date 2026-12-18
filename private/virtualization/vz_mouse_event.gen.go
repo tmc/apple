@@ -111,6 +111,10 @@ func NewVZMouseEvent() VZMouseEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMouseEventWithPressedButtonsDeltaXDeltaY(buttons int64, x float64, y float64) VZMouseEvent {
 	instance := getVZMouseEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPressedButtons:deltaX:deltaY:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMouseEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPressedButtons:deltaX:deltaY:"), buttons, x, y)
 	return VZMouseEventFromID(rv)
 }

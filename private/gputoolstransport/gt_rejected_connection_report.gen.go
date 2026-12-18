@@ -113,6 +113,10 @@ func NewGTRejectedConnectionReport() GTRejectedConnectionReport {
 
 func NewGTRejectedConnectionReportWithCoder(coder objectivec.IObject) GTRejectedConnectionReport {
 	instance := getGTRejectedConnectionReportClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTRejectedConnectionReport{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTRejectedConnectionReportFromID(rv)
 }

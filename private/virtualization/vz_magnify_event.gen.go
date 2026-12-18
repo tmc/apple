@@ -120,6 +120,10 @@ func NewVZMagnifyEvent() VZMagnifyEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMagnifyEventWithEvent(event objectivec.IObject) VZMagnifyEvent {
 	instance := getVZMagnifyEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMagnifyEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:"), event)
 	return VZMagnifyEventFromID(rv)
 }
@@ -127,6 +131,10 @@ func NewVZMagnifyEventWithEvent(event objectivec.IObject) VZMagnifyEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMagnifyEventWithMagnificationPhase(magnification float64, phase uint64) VZMagnifyEvent {
 	instance := getVZMagnifyEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMagnification:phase:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMagnifyEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMagnification:phase:"), magnification, phase)
 	return VZMagnifyEventFromID(rv)
 }

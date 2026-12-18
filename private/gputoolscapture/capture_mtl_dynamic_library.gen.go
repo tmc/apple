@@ -166,24 +166,40 @@ func NewCaptureMTLDynamicLibrary() CaptureMTLDynamicLibrary {
 
 func NewCaptureMTLDynamicLibraryWithBaseObjectCaptureCompiler(object objectivec.IObject, compiler objectivec.IObject) CaptureMTLDynamicLibrary {
 	instance := getCaptureMTLDynamicLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLDynamicLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCompiler:"), object, compiler)
 	return CaptureMTLDynamicLibraryFromID(rv)
 }
 
 func NewCaptureMTLDynamicLibraryWithBaseObjectCaptureCompilerCaptureLibrary(object objectivec.IObject, compiler objectivec.IObject, library objectivec.IObject) CaptureMTLDynamicLibrary {
 	instance := getCaptureMTLDynamicLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCompiler:captureLibrary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLDynamicLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCompiler:captureLibrary:"), object, compiler, library)
 	return CaptureMTLDynamicLibraryFromID(rv)
 }
 
 func NewCaptureMTLDynamicLibraryWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLDynamicLibrary {
 	instance := getCaptureMTLDynamicLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLDynamicLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLDynamicLibraryFromID(rv)
 }
 
 func NewCaptureMTLDynamicLibraryWithBaseObjectCaptureDeviceCaptureLibrary(object objectivec.IObject, device objectivec.IObject, library objectivec.IObject) CaptureMTLDynamicLibrary {
 	instance := getCaptureMTLDynamicLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureLibrary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLDynamicLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureLibrary:"), object, device, library)
 	return CaptureMTLDynamicLibraryFromID(rv)
 }

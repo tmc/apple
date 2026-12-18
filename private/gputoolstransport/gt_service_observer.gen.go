@@ -101,6 +101,10 @@ func NewGTServiceObserver() GTServiceObserver {
 
 func NewGTServiceObserverWithMessageNotifyConnection(message objectivec.IObject, connection objectivec.IObject) GTServiceObserver {
 	instance := getGTServiceObserverClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMessage:notifyConnection:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTServiceObserver{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMessage:notifyConnection:"), message, connection)
 	return GTServiceObserverFromID(rv)
 }

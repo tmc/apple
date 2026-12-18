@@ -138,6 +138,10 @@ func NewCPXFocusManagerDataSourceLaunchServices() CPXFocusManagerDataSourceLaunc
 
 func NewCPXFocusManagerDataSourceLaunchServicesWithLaunchServicesProviderProcessManager(provider objectivec.IObject, manager objectivec.IObject) CPXFocusManagerDataSourceLaunchServices {
 	instance := getCPXFocusManagerDataSourceLaunchServicesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLaunchServicesProvider:processManager:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXFocusManagerDataSourceLaunchServices{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLaunchServicesProvider:processManager:"), provider, manager)
 	return CPXFocusManagerDataSourceLaunchServicesFromID(rv)
 }

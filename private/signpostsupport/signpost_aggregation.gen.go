@@ -222,6 +222,10 @@ func NewSignpostAggregation() SignpostAggregation {
 
 func NewSignpostAggregationWithIntervalErrorsOut(interval objectivec.IObject, out *objc.ID) SignpostAggregation {
 	instance := getSignpostAggregationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:errorsOut:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAggregation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:errorsOut:"), interval, unsafe.Pointer(out))
 	return SignpostAggregationFromID(rv)
 }

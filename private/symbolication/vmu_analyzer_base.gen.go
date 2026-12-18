@@ -103,6 +103,10 @@ func NewVMUAnalyzerBase() VMUAnalyzerBase {
 
 func NewVMUAnalyzerBaseWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) VMUAnalyzerBase {
 	instance := getVMUAnalyzerBaseClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUAnalyzerBase{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return VMUAnalyzerBaseFromID(rv)
 }

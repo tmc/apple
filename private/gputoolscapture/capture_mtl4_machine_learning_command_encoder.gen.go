@@ -180,6 +180,10 @@ func NewCaptureMTL4MachineLearningCommandEncoder() CaptureMTL4MachineLearningCom
 
 func NewCaptureMTL4MachineLearningCommandEncoderWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTL4MachineLearningCommandEncoder {
 	instance := getCaptureMTL4MachineLearningCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4MachineLearningCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)
 	return CaptureMTL4MachineLearningCommandEncoderFromID(rv)
 }

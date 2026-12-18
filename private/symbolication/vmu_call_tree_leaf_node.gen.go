@@ -91,6 +91,10 @@ func NewVMUCallTreeLeafNode() VMUCallTreeLeafNode {
 
 func NewVMUCallTreeLeafNodeWithNameAddressCountNumBytes(name objectivec.IObject, address []uint64, count uint32, bytes uint64) VMUCallTreeLeafNode {
 	instance := getVMUCallTreeLeafNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:address:count:numBytes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUCallTreeLeafNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:address:count:numBytes:"), name, objc.CArray(address), count, bytes)
 	return VMUCallTreeLeafNodeFromID(rv)
 }

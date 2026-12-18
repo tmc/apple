@@ -129,6 +129,10 @@ func NewCaptureMTLFunctionPointerHandle() CaptureMTLFunctionPointerHandle {
 
 func NewCaptureMTLFunctionPointerHandleWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLFunctionPointerHandle {
 	instance := getCaptureMTLFunctionPointerHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFunctionPointerHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)
 	return CaptureMTLFunctionPointerHandleFromID(rv)
 }

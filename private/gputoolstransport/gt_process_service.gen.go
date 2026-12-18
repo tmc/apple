@@ -110,12 +110,20 @@ func NewGTProcessService() GTProcessService {
 
 func NewGTProcessServiceWithCoder(coder objectivec.IObject) GTProcessService {
 	instance := getGTProcessServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTProcessService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTProcessServiceFromID(rv)
 }
 
 func NewGTProcessServiceWithServiceProcessInfo(service objectivec.IObject, info objectivec.IObject) GTProcessService {
 	instance := getGTProcessServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithService:processInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTProcessService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithService:processInfo:"), service, info)
 	return GTProcessServiceFromID(rv)
 }

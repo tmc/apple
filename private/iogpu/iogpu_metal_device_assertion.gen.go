@@ -91,6 +91,10 @@ func NewIOGPUMetalDeviceAssertion() IOGPUMetalDeviceAssertion {
 
 func NewIOGPUMetalDeviceAssertionWithDeviceAssertionTypeOptions(device objectivec.IObject, type_ uint64, options uint64) IOGPUMetalDeviceAssertion {
 	instance := getIOGPUMetalDeviceAssertionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:assertionType:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalDeviceAssertion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:assertionType:options:"), device, type_, options)
 	return IOGPUMetalDeviceAssertionFromID(rv)
 }

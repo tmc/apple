@@ -80,6 +80,10 @@ func NewDTSysmonTapMessageHandler() DTSysmonTapMessageHandler {
 
 func NewDTSysmonTapMessageHandlerWithConfig(config objectivec.IObject) DTSysmonTapMessageHandler {
 	instance := getDTSysmonTapMessageHandlerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTSysmonTapMessageHandler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTSysmonTapMessageHandlerFromID(rv)
 }

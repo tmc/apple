@@ -129,6 +129,10 @@ func NewDVTFileStream() DVTFileStream {
 
 func NewDVTFileStreamWithURL(url foundation.NSURL) DVTFileStream {
 	instance := getDVTFileStreamClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DVTFileStream{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return DVTFileStreamFromID(rv)
 }

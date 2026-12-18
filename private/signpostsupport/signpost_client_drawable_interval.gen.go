@@ -110,18 +110,30 @@ func NewSignpostClientDrawableInterval() SignpostClientDrawableInterval {
 
 func NewSignpostClientDrawableIntervalWithClientDrawableInterval(interval objectivec.IObject) SignpostClientDrawableInterval {
 	instance := getSignpostClientDrawableIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClientDrawableInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostClientDrawableInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClientDrawableInterval:"), interval)
 	return SignpostClientDrawableIntervalFromID(rv)
 }
 
 func NewSignpostClientDrawableIntervalWithInterval(interval objectivec.IObject) SignpostClientDrawableInterval {
 	instance := getSignpostClientDrawableIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostClientDrawableInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostClientDrawableIntervalFromID(rv)
 }
 
 func NewSignpostClientDrawableIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostClientDrawableInterval {
 	instance := getSignpostClientDrawableIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostClientDrawableInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostClientDrawableIntervalFromID(rv)
 }

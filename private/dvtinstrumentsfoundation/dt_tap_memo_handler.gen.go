@@ -106,6 +106,10 @@ func NewDTTapMemoHandler() DTTapMemoHandler {
 
 func NewDTTapMemoHandlerWithConfigDelegate(config objectivec.IObject, delegate objectivec.IObject) DTTapMemoHandler {
 	instance := getDTTapMemoHandlerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:delegate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapMemoHandler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:delegate:"), config, delegate)
 	return DTTapMemoHandlerFromID(rv)
 }

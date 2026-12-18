@@ -109,6 +109,10 @@ func NewGTReplayRequestToken() GTReplayRequestToken {
 
 func NewGTReplayRequestTokenWithServiceAndTokenId(service objectivec.IObject, id uint64) GTReplayRequestToken {
 	instance := getGTReplayRequestTokenClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithService:andTokenId:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayRequestToken{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithService:andTokenId:"), service, id)
 	return GTReplayRequestTokenFromID(rv)
 }

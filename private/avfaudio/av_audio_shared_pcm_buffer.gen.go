@@ -119,6 +119,10 @@ func NewAVAudioSharedPCMBuffer() AVAudioSharedPCMBuffer {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioSharedPCMBufferWithFormatByteCapacity(format objectivec.IObject, capacity uint32) AVAudioSharedPCMBuffer {
 	instance := getAVAudioSharedPCMBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFormat:byteCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVAudioSharedPCMBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFormat:byteCapacity:"), format, capacity)
 	return AVAudioSharedPCMBufferFromID(rv)
 }
@@ -126,6 +130,10 @@ func NewAVAudioSharedPCMBufferWithFormatByteCapacity(format objectivec.IObject, 
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioSharedPCMBufferWithPCMFormatFrameCapacity(pCMFormat objectivec.IObject, capacity uint32) AVAudioSharedPCMBuffer {
 	instance := getAVAudioSharedPCMBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPCMFormat:frameCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVAudioSharedPCMBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPCMFormat:frameCapacity:"), pCMFormat, capacity)
 	return AVAudioSharedPCMBufferFromID(rv)
 }
@@ -133,6 +141,10 @@ func NewAVAudioSharedPCMBufferWithPCMFormatFrameCapacity(pCMFormat objectivec.IO
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVAudioSharedPCMBufferWithPCMFormatSharedBufferToken(pCMFormat objectivec.IObject, token objectivec.IObject) AVAudioSharedPCMBuffer {
 	instance := getAVAudioSharedPCMBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPCMFormat:sharedBufferToken:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVAudioSharedPCMBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPCMFormat:sharedBufferToken:"), pCMFormat, token)
 	return AVAudioSharedPCMBufferFromID(rv)
 }

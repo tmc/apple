@@ -215,18 +215,30 @@ func NewGTDeviceProperties() GTDeviceProperties {
 
 func NewGTDevicePropertiesForEmbeddedSystem() GTDeviceProperties {
 	instance := getGTDevicePropertiesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForEmbeddedSystem")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDeviceProperties{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForEmbeddedSystem"))
 	return GTDevicePropertiesFromID(rv)
 }
 
 func NewGTDevicePropertiesWithCoder(coder objectivec.IObject) GTDeviceProperties {
 	instance := getGTDevicePropertiesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDeviceProperties{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTDevicePropertiesFromID(rv)
 }
 
 func NewGTDevicePropertiesWithXPCObject(xPCObject objectivec.IObject) GTDeviceProperties {
 	instance := getGTDevicePropertiesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithXPCObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDeviceProperties{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCObject:"), xPCObject)
 	return GTDevicePropertiesFromID(rv)
 }

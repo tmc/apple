@@ -109,12 +109,20 @@ func NewSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation() SLSBri
 
 func NewSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationWithCoder(coder objectivec.IObject) SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation {
 	instance := getSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationFromID(rv)
 }
 
 func NewSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationWithOwnerSpaceOptionsOptionsSetTagsClearedTags(owner uint32, options uint32, options2 uint32, tags *[2]uint32, tags2 *[2]uint32) SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation {
 	instance := getSLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOwner:spaceOptions:options:setTags:clearedTags:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOwner:spaceOptions:options:setTags:clearedTags:"), owner, options, options2, tags, tags2)
 	return SLSBridgedCopyWindowsWithOptionsAndTagsAndSpaceOptionsOperationFromID(rv)
 }

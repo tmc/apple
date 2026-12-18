@@ -95,18 +95,30 @@ func NewSparseBundleBackendXPC() SparseBundleBackendXPC {
 
 func NewSparseBundleBackendXPCWithCoder(coder objectivec.IObject) SparseBundleBackendXPC {
 	instance := getSparseBundleBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SparseBundleBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SparseBundleBackendXPCFromID(rv)
 }
 
 func NewSparseBundleBackendXPCWithURLFileOpenFlags(url foundation.NSURL, flags int32) SparseBundleBackendXPC {
 	instance := getSparseBundleBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:fileOpenFlags:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SparseBundleBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:fileOpenFlags:"), url, flags)
 	return SparseBundleBackendXPCFromID(rv)
 }
 
 func NewSparseBundleBackendXPCWithURLFileOpenFlagsBandSize(url foundation.NSURL, flags int32, size uint64) SparseBundleBackendXPC {
 	instance := getSparseBundleBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:fileOpenFlags:bandSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SparseBundleBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:fileOpenFlags:bandSize:"), url, flags, size)
 	return SparseBundleBackendXPCFromID(rv)
 }

@@ -94,6 +94,10 @@ func NewSignpostSupportSubsystemCategoryAllowlist() SignpostSupportSubsystemCate
 
 func NewSignpostSupportSubsystemCategoryAllowlistWithEntries(entries objectivec.IObject) SignpostSupportSubsystemCategoryAllowlist {
 	instance := getSignpostSupportSubsystemCategoryAllowlistClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntries:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportSubsystemCategoryAllowlist{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntries:"), entries)
 	return SignpostSupportSubsystemCategoryAllowlistFromID(rv)
 }

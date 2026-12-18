@@ -115,6 +115,10 @@ func NewDTSysmonCPUUsageEntry() DTSysmonCPUUsageEntry {
 
 func NewDTSysmonCPUUsageEntryWithTotalUserSystemNice(total float64, user float64, system float64, nice float64) DTSysmonCPUUsageEntry {
 	instance := getDTSysmonCPUUsageEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTotal:user:system:nice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTSysmonCPUUsageEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTotal:user:system:nice:"), total, user, system, nice)
 	return DTSysmonCPUUsageEntryFromID(rv)
 }

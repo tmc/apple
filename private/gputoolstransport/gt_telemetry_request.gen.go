@@ -104,12 +104,20 @@ func NewGTTelemetryRequest() GTTelemetryRequest {
 
 func NewGTTelemetryRequestNoRequestID() GTTelemetryRequest {
 	instance := getGTTelemetryRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTelemetryRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTTelemetryRequestFromID(rv)
 }
 
 func NewGTTelemetryRequestWithCoder(coder objectivec.IObject) GTTelemetryRequest {
 	instance := getGTTelemetryRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTelemetryRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTTelemetryRequestFromID(rv)
 }

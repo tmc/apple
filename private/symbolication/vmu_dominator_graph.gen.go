@@ -178,18 +178,30 @@ func NewVMUDominatorGraph() VMUDominatorGraph {
 
 func NewVMUDominatorGraphWithDict(dict objectivec.IObject) VMUDominatorGraph {
 	instance := getVMUDominatorGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDict:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDominatorGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDict:"), dict)
 	return VMUDominatorGraphFromID(rv)
 }
 
 func NewVMUDominatorGraphWithGraph(graph objectivec.IObject) VMUDominatorGraph {
 	instance := getVMUDominatorGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDominatorGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return VMUDominatorGraphFromID(rv)
 }
 
 func NewVMUDominatorGraphWithGraphDebugTimer(graph objectivec.IObject, timer objectivec.IObject) VMUDominatorGraph {
 	instance := getVMUDominatorGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDominatorGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:debugTimer:"), graph, timer)
 	return VMUDominatorGraphFromID(rv)
 }

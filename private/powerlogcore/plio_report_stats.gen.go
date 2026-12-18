@@ -207,24 +207,40 @@ func NewPLIOReportStats() PLIOReportStats {
 
 func NewPLIOReportStatsWithDriverNameWithGroup(name objectivec.IObject, group objectivec.IObject) PLIOReportStats {
 	instance := getPLIOReportStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDriverName:withGroup:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLIOReportStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDriverName:withGroup:"), name, group)
 	return PLIOReportStatsFromID(rv)
 }
 
 func NewPLIOReportStatsWithGroupAndSubGroup(group objectivec.IObject, group2 objectivec.IObject) PLIOReportStats {
 	instance := getPLIOReportStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGroup:andSubGroup:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLIOReportStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGroup:andSubGroup:"), group, group2)
 	return PLIOReportStatsFromID(rv)
 }
 
 func NewPLIOReportStatsWithGroupAndSubGroupWithChannelIDs(group objectivec.IObject, group2 objectivec.IObject, iDs objectivec.IObject) PLIOReportStats {
 	instance := getPLIOReportStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGroup:andSubGroup:withChannelIDs:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLIOReportStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGroup:andSubGroup:withChannelIDs:"), group, group2, iDs)
 	return PLIOReportStatsFromID(rv)
 }
 
 func NewPLIOReportStatsWithGroupAndSubGroupWithChannelIDsManualChannelOnly(group objectivec.IObject, group2 objectivec.IObject, iDs objectivec.IObject, only bool) PLIOReportStats {
 	instance := getPLIOReportStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGroup:andSubGroup:withChannelIDs:manualChannelOnly:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLIOReportStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGroup:andSubGroup:withChannelIDs:manualChannelOnly:"), group, group2, iDs, only)
 	return PLIOReportStatsFromID(rv)
 }

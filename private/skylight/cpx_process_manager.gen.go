@@ -138,6 +138,10 @@ func NewCPXProcessManager() CPXProcessManager {
 
 func NewCPXProcessManagerWithSessionConnectionManager(session *CGXSession, manager objectivec.IObject) CPXProcessManager {
 	instance := getCPXProcessManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:connectionManager:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXProcessManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:connectionManager:"), unsafe.Pointer(session), manager)
 	return CPXProcessManagerFromID(rv)
 }

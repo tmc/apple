@@ -114,6 +114,10 @@ func NewGTReplayRequestBatch() GTReplayRequestBatch {
 
 func NewGTReplayRequestBatchNoRequestID() GTReplayRequestBatch {
 	instance := getGTReplayRequestBatchClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayRequestBatch{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayRequestBatchFromID(rv)
 }

@@ -123,6 +123,10 @@ func NewGPUDebugRetainedReportingData() GPUDebugRetainedReportingData {
 
 func NewGPUDebugRetainedReportingDataWithValue(init_ objectivec.IObject) GPUDebugRetainedReportingData {
 	instance := getGPUDebugRetainedReportingDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("init:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GPUDebugRetainedReportingData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), init_)
 	return GPUDebugRetainedReportingDataFromID(rv)
 }

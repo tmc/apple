@@ -161,6 +161,10 @@ func NewAVVCAudioBuffer() AVVCAudioBuffer {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVVCAudioBufferWithAudioQueueBufferChannelsTimeStamp(buffer *MyAudioQueueBuffer, channels int32, stamp uint64) AVVCAudioBuffer {
 	instance := getAVVCAudioBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAudioQueueBuffer:channels:timeStamp:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCAudioBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAudioQueueBuffer:channels:timeStamp:"), unsafe.Pointer(buffer), channels, stamp)
 	return AVVCAudioBufferFromID(rv)
 }

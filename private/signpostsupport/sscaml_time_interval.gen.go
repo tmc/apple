@@ -155,6 +155,10 @@ func NewSSCAMLTimeInterval() SSCAMLTimeInterval {
 
 func NewSSCAMLTimeIntervalWithStartMCTEndMCTStartDateEndDateTimebaseRatio(mct uint64, mct2 uint64, date objectivec.IObject, date2 objectivec.IObject, ratio float64) SSCAMLTimeInterval {
 	instance := getSSCAMLTimeIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:startDate:endDate:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMLTimeInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:startDate:endDate:timebaseRatio:"), mct, mct2, date, date2, ratio)
 	return SSCAMLTimeIntervalFromID(rv)
 }

@@ -100,6 +100,10 @@ func NewGTDisplayRequestToken() GTDisplayRequestToken {
 
 func NewGTDisplayRequestTokenWithID(id uint64) GTDisplayRequestToken {
 	instance := getGTDisplayRequestTokenClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDisplayRequestToken{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithID:"), id)
 	return GTDisplayRequestTokenFromID(rv)
 }

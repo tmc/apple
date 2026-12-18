@@ -106,6 +106,10 @@ func NewDVTStreamManager() DVTStreamManager {
 
 func NewDVTStreamManagerWithStream(stream objectivec.IObject) DVTStreamManager {
 	instance := getDVTStreamManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStream:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DVTStreamManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStream:"), stream)
 	return DVTStreamManagerFromID(rv)
 }

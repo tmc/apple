@@ -168,12 +168,20 @@ func NewGTSharedMemoryTransportCapture() GTSharedMemoryTransportCapture {
 
 func NewGTSharedMemoryTransportCaptureWithMode(mode int32) GTSharedMemoryTransportCapture {
 	instance := getGTSharedMemoryTransportCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTSharedMemoryTransportCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:"), mode)
 	return GTSharedMemoryTransportCaptureFromID(rv)
 }
 
 func NewGTSharedMemoryTransportCaptureWithModeInitialMessageSerial(mode int32, serial uint32) GTSharedMemoryTransportCapture {
 	instance := getGTSharedMemoryTransportCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:initialMessageSerial:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTSharedMemoryTransportCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:initialMessageSerial:"), mode, serial)
 	return GTSharedMemoryTransportCaptureFromID(rv)
 }

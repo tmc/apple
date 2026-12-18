@@ -116,12 +116,20 @@ func NewHTTPBackendXPC() HTTPBackendXPC {
 
 func NewHTTPBackendXPCWithCoder(coder objectivec.IObject) HTTPBackendXPC {
 	instance := getHTTPBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return HTTPBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return HTTPBackendXPCFromID(rv)
 }
 
 func NewHTTPBackendXPCWithURL(url foundation.NSURL) HTTPBackendXPC {
 	instance := getHTTPBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return HTTPBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return HTTPBackendXPCFromID(rv)
 }

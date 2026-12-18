@@ -122,12 +122,20 @@ func NewGTCaptureArchiveHeapRestoreTextureSliceOverrideKey() GTCaptureArchiveHea
 
 func NewGTCaptureArchiveHeapRestoreTextureSliceOverrideKeyWithCoder(coder objectivec.IObject) GTCaptureArchiveHeapRestoreTextureSliceOverrideKey {
 	instance := getGTCaptureArchiveHeapRestoreTextureSliceOverrideKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureArchiveHeapRestoreTextureSliceOverrideKey{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureArchiveHeapRestoreTextureSliceOverrideKeyFromID(rv)
 }
 
 func NewGTCaptureArchiveHeapRestoreTextureSliceOverrideKeyWithSliceMipLevelDepthPlanePlane(slice int64, level int64, plane int64, plane2 objectivec.IObject) GTCaptureArchiveHeapRestoreTextureSliceOverrideKey {
 	instance := getGTCaptureArchiveHeapRestoreTextureSliceOverrideKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSlice:mipLevel:depthPlane:plane:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureArchiveHeapRestoreTextureSliceOverrideKey{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSlice:mipLevel:depthPlane:plane:"), slice, level, plane, plane2)
 	return GTCaptureArchiveHeapRestoreTextureSliceOverrideKeyFromID(rv)
 }

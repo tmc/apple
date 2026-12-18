@@ -95,12 +95,20 @@ func NewSLSBridgedWindowManagementOperationPropertyListDictionaryResult() SLSBri
 
 func NewSLSBridgedWindowManagementOperationPropertyListDictionaryResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationPropertyListDictionaryResult {
 	instance := getSLSBridgedWindowManagementOperationPropertyListDictionaryResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationPropertyListDictionaryResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationPropertyListDictionaryResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationPropertyListDictionaryResultWithPropertyListDictionary(dictionary objectivec.IObject) SLSBridgedWindowManagementOperationPropertyListDictionaryResult {
 	instance := getSLSBridgedWindowManagementOperationPropertyListDictionaryResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPropertyListDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationPropertyListDictionaryResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPropertyListDictionary:"), dictionary)
 	return SLSBridgedWindowManagementOperationPropertyListDictionaryResultFromID(rv)
 }

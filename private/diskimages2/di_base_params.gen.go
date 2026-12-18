@@ -193,6 +193,10 @@ func NewDIBaseParams() DIBaseParams {
 
 func NewDIBaseParamsWithCoder(coder objectivec.IObject) DIBaseParams {
 	instance := getDIBaseParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBaseParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIBaseParamsFromID(rv)
 }
@@ -200,6 +204,10 @@ func NewDIBaseParamsWithCoder(coder objectivec.IObject) DIBaseParams {
 func NewDIBaseParamsWithURLError(url foundation.NSURL) (DIBaseParams, error) {
 	var errorPtr objc.ID
 	instance := getDIBaseParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBaseParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

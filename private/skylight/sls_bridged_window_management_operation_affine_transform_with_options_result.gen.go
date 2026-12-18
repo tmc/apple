@@ -98,12 +98,20 @@ func NewSLSBridgedWindowManagementOperationAffineTransformWithOptionsResult() SL
 
 func NewSLSBridgedWindowManagementOperationAffineTransformWithOptionsResultWithAffineTransformOptions(transform corefoundation.CGAffineTransform, options uint32) SLSBridgedWindowManagementOperationAffineTransformWithOptionsResult {
 	instance := getSLSBridgedWindowManagementOperationAffineTransformWithOptionsResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAffineTransform:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationAffineTransformWithOptionsResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAffineTransform:options:"), transform, options)
 	return SLSBridgedWindowManagementOperationAffineTransformWithOptionsResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationAffineTransformWithOptionsResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationAffineTransformWithOptionsResult {
 	instance := getSLSBridgedWindowManagementOperationAffineTransformWithOptionsResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationAffineTransformWithOptionsResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationAffineTransformWithOptionsResultFromID(rv)
 }

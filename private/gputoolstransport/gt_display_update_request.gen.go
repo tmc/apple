@@ -80,6 +80,10 @@ func NewGTDisplayUpdateRequest() GTDisplayUpdateRequest {
 
 func NewGTDisplayUpdateRequestWithCoder(coder objectivec.IObject) GTDisplayUpdateRequest {
 	instance := getGTDisplayUpdateRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDisplayUpdateRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTDisplayUpdateRequestFromID(rv)
 }

@@ -172,6 +172,10 @@ func NewDTKPKperfAggregator() DTKPKperfAggregator {
 
 func NewDTKPKperfAggregatorWithConfig(config objectivec.IObject) DTKPKperfAggregator {
 	instance := getDTKPKperfAggregatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPKperfAggregator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTKPKperfAggregatorFromID(rv)
 }

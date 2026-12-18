@@ -115,6 +115,10 @@ func NewProgramAddressTableCollector() ProgramAddressTableCollector {
 
 func NewProgramAddressTableCollectorForHarvestingBinaries() ProgramAddressTableCollector {
 	instance := getProgramAddressTableCollectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForHarvestingBinaries")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ProgramAddressTableCollector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForHarvestingBinaries"))
 	return ProgramAddressTableCollectorFromID(rv)
 }

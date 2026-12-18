@@ -107,6 +107,10 @@ func NewPLAccountingOperator() PLAccountingOperator {
 
 func NewPLAccountingOperatorForTest() PLAccountingOperator {
 	instance := getPLAccountingOperatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForTest")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLAccountingOperator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTest"))
 	return PLAccountingOperatorFromID(rv)
 }

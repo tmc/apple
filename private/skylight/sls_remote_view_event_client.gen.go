@@ -133,6 +133,10 @@ func NewSLSRemoteViewEventClient() SLSRemoteViewEventClient {
 
 func NewSLSRemoteViewEventClientWithConfig(config objectivec.IObject) SLSRemoteViewEventClient {
 	instance := getSLSRemoteViewEventClientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSRemoteViewEventClient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return SLSRemoteViewEventClientFromID(rv)
 }

@@ -152,12 +152,20 @@ func NewSignpostAnimationSubInterval() SignpostAnimationSubInterval {
 
 func NewSignpostAnimationSubIntervalWithInterval(interval objectivec.IObject) SignpostAnimationSubInterval {
 	instance := getSignpostAnimationSubIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationSubInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostAnimationSubIntervalFromID(rv)
 }
 
 func NewSignpostAnimationSubIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostAnimationSubInterval {
 	instance := getSignpostAnimationSubIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationSubInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostAnimationSubIntervalFromID(rv)
 }

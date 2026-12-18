@@ -117,6 +117,10 @@ func NewVZUSBOpticalDriveDeviceConfiguration() VZUSBOpticalDriveDeviceConfigurat
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZUSBOpticalDriveDeviceConfigurationWithAttachment(attachment objectivec.IObject) VZUSBOpticalDriveDeviceConfiguration {
 	instance := getVZUSBOpticalDriveDeviceConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAttachment:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZUSBOpticalDriveDeviceConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAttachment:"), attachment)
 	return VZUSBOpticalDriveDeviceConfigurationFromID(rv)
 }

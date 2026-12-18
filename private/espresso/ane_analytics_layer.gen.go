@@ -101,6 +101,10 @@ func NewANEAnalyticsLayer() ANEAnalyticsLayer {
 
 func NewANEAnalyticsLayerWithNameWeight(name objectivec.IObject, weight objectivec.IObject) ANEAnalyticsLayer {
 	instance := getANEAnalyticsLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:weight:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEAnalyticsLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:weight:"), name, weight)
 	return ANEAnalyticsLayerFromID(rv)
 }

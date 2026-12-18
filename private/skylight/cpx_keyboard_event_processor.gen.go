@@ -114,12 +114,20 @@ func NewCPXKeyboardEventProcessor() CPXKeyboardEventProcessor {
 
 func NewCPXKeyboardEventProcessorWithDeliveryManagerSpecialKeyEventProcessorProcessManagerDestinationGeneratorNotificationCenterKeyEventTracker(manager objectivec.IObject, processor objectivec.IObject, manager2 objectivec.IObject, generator objectivec.IObject, center objectivec.IObject, tracker objectivec.IObject) CPXKeyboardEventProcessor {
 	instance := getCPXKeyboardEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeliveryManager:specialKeyEventProcessor:processManager:destinationGenerator:notificationCenter:keyEventTracker:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXKeyboardEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeliveryManager:specialKeyEventProcessor:processManager:destinationGenerator:notificationCenter:keyEventTracker:"), manager, processor, manager2, generator, center, tracker)
 	return CPXKeyboardEventProcessorFromID(rv)
 }
 
 func NewCPXKeyboardEventProcessorWithSessionSpecialKeyEventProcessor(session *CGXSession, processor objectivec.IObject) CPXKeyboardEventProcessor {
 	instance := getCPXKeyboardEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:specialKeyEventProcessor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXKeyboardEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:specialKeyEventProcessor:"), unsafe.Pointer(session), processor)
 	return CPXKeyboardEventProcessorFromID(rv)
 }

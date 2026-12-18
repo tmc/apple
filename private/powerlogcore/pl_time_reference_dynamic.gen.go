@@ -159,6 +159,10 @@ func NewPLTimeReferenceDynamic() PLTimeReferenceDynamic {
 
 func NewPLTimeReferenceDynamicWithTimeManagerEntryDefinitionKeyTimeReferenceType(manager objectivec.IObject, key objectivec.IObject, type_ int64) PLTimeReferenceDynamic {
 	instance := getPLTimeReferenceDynamicClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTimeManager:entryDefinitionKey:timeReferenceType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLTimeReferenceDynamic{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTimeManager:entryDefinitionKey:timeReferenceType:"), manager, key, type_)
 	return PLTimeReferenceDynamicFromID(rv)
 }

@@ -80,6 +80,10 @@ func NewCaptureMPSExternalCNNNeuron() CaptureMPSExternalCNNNeuron {
 
 func NewCaptureMPSExternalCNNNeuronWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalCNNNeuron {
 	instance := getCaptureMPSExternalCNNNeuronClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalCNNNeuron{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalCNNNeuronFromID(rv)
 }

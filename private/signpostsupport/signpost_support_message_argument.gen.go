@@ -100,6 +100,10 @@ func NewSignpostSupportMessageArgument() SignpostSupportMessageArgument {
 
 func NewSignpostSupportMessageArgumentWithArgumentObjectPrivacy(object objectivec.IObject, privacy objectivec.IObject) SignpostSupportMessageArgument {
 	instance := getSignpostSupportMessageArgumentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArgumentObject:privacy:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportMessageArgument{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArgumentObject:privacy:"), object, privacy)
 	return SignpostSupportMessageArgumentFromID(rv)
 }

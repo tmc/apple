@@ -94,6 +94,10 @@ func NewSignpostSupportSubsystemCategoryBlocklist() SignpostSupportSubsystemCate
 
 func NewSignpostSupportSubsystemCategoryBlocklistWithEntries(entries objectivec.IObject) SignpostSupportSubsystemCategoryBlocklist {
 	instance := getSignpostSupportSubsystemCategoryBlocklistClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntries:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportSubsystemCategoryBlocklist{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntries:"), entries)
 	return SignpostSupportSubsystemCategoryBlocklistFromID(rv)
 }

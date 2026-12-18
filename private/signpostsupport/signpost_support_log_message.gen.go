@@ -178,18 +178,30 @@ func NewSignpostSupportLogMessage() SignpostSupportLogMessage {
 
 func NewSignpostSupportLogMessageWithDictionary(dictionary objectivec.IObject) SignpostSupportLogMessage {
 	instance := getSignpostSupportLogMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportLogMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return SignpostSupportLogMessageFromID(rv)
 }
 
 func NewSignpostSupportLogMessageWithSubsystemCategoryTimebaseRatio(subsystem objectivec.IObject, category objectivec.IObject, ratio float64) SignpostSupportLogMessage {
 	instance := getSignpostSupportLogMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportLogMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:"), subsystem, category, ratio)
 	return SignpostSupportLogMessageFromID(rv)
 }
 
 func NewSignpostSupportLogMessageWithSubsystemCategoryTimebaseRatioUnixDateUnixTimeZone(subsystem objectivec.IObject, category objectivec.IObject, ratio float64, date *kernel.Timeval, zone *kernel.Timezone) SignpostSupportLogMessage {
 	instance := getSignpostSupportLogMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportLogMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:unixDate:unixTimeZone:"), subsystem, category, ratio, unsafe.Pointer(date), unsafe.Pointer(zone))
 	return SignpostSupportLogMessageFromID(rv)
 }

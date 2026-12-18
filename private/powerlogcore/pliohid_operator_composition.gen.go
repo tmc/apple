@@ -130,6 +130,10 @@ func NewPLIOHIDOperatorComposition() PLIOHIDOperatorComposition {
 
 func NewPLIOHIDOperatorCompositionWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOHIDOperatorComposition {
 	instance := getPLIOHIDOperatorCompositionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOperator:forService:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLIOHIDOperatorComposition{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forService:"), operator, service)
 	return PLIOHIDOperatorCompositionFromID(rv)
 }

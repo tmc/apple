@@ -109,24 +109,40 @@ func NewSLWindowMirroringFilter() SLWindowMirroringFilter {
 
 func NewSLWindowMirroringFilterWithFilter(filter objectivec.IObject) SLWindowMirroringFilter {
 	instance := getSLWindowMirroringFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFilter:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLWindowMirroringFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFilter:"), filter)
 	return SLWindowMirroringFilterFromID(rv)
 }
 
 func NewSLWindowMirroringFilterWithIncludedApps(apps objectivec.IObject) SLWindowMirroringFilter {
 	instance := getSLWindowMirroringFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIncludedApps:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLWindowMirroringFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIncludedApps:"), apps)
 	return SLWindowMirroringFilterFromID(rv)
 }
 
 func NewSLWindowMirroringFilterWithIncludedWindows(windows objectivec.IObject) SLWindowMirroringFilter {
 	instance := getSLWindowMirroringFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIncludedWindows:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLWindowMirroringFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIncludedWindows:"), windows)
 	return SLWindowMirroringFilterFromID(rv)
 }
 
 func NewSLWindowMirroringFilterWithIncludedWindowsAndIncludedApps(windows objectivec.IObject, apps objectivec.IObject) SLWindowMirroringFilter {
 	instance := getSLWindowMirroringFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIncludedWindows:andIncludedApps:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLWindowMirroringFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIncludedWindows:andIncludedApps:"), windows, apps)
 	return SLWindowMirroringFilterFromID(rv)
 }

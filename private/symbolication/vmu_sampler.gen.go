@@ -236,36 +236,60 @@ func NewVMUSampler() VMUSampler {
 
 func NewVMUSamplerWithPID(pid int32) VMUSampler {
 	instance := getVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:"), pid)
 	return VMUSamplerFromID(rv)
 }
 
 func NewVMUSamplerWithPIDOptions(pid int32, options uint64) VMUSampler {
 	instance := getVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:options:"), pid, options)
 	return VMUSamplerFromID(rv)
 }
 
 func NewVMUSamplerWithPIDOrTaskOptions(pid int32, task uint32, options uint64) VMUSampler {
 	instance := getVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:orTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:orTask:options:"), pid, task, options)
 	return VMUSamplerFromID(rv)
 }
 
 func NewVMUSamplerWithPIDTaskProcessNameIs64BitOptions(pid int32, task uint32, name objectivec.IObject, bit bool, options uint64) VMUSampler {
 	instance := getVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPID:task:processName:is64Bit:options:"), pid, task, name, bit, options)
 	return VMUSamplerFromID(rv)
 }
 
 func NewVMUSamplerWithTask(task uint32) VMUSampler {
 	instance := getVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUSamplerFromID(rv)
 }
 
 func NewVMUSamplerWithTaskOptions(task uint32, options uint64) VMUSampler {
 	instance := getVMUSamplerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSampler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:options:"), task, options)
 	return VMUSamplerFromID(rv)
 }

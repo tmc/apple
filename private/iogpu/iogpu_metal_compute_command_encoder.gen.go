@@ -153,6 +153,10 @@ func NewIOGPUMetalComputeCommandEncoder() IOGPUMetalComputeCommandEncoder {
 
 func NewIOGPUMetalComputeCommandEncoderWithCommandBuffer(buffer objectivec.IObject) IOGPUMetalComputeCommandEncoder {
 	instance := getIOGPUMetalComputeCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalComputeCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:"), buffer)
 	return IOGPUMetalComputeCommandEncoderFromID(rv)
 }

@@ -179,6 +179,10 @@ func NewDiskImageGraphNode() DiskImageGraphNode {
 func NewDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec.IObject, dir objectivec.IObject) (DiskImageGraphNode, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:workDir:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraphNode{}, &objc.UnrecognizedSelectorError{Selector: "initWithDictionary:workDir:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:workDir:error:"), dictionary, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -192,6 +196,10 @@ func NewDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec.IObje
 
 func NewDiskImageGraphNodeWithTagUUIDParentNodeMetadataIsCache(tag objectivec.IObject, uid objectivec.IObject, node objectivec.IObject, metadata objectivec.IObject, cache bool) DiskImageGraphNode {
 	instance := getDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTag:UUID:parentNode:metadata:isCache:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraphNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTag:UUID:parentNode:metadata:isCache:"), tag, uid, node, metadata, cache)
 	return DiskImageGraphNodeFromID(rv)
 }

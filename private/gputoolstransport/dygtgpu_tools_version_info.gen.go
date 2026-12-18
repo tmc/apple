@@ -119,6 +119,10 @@ func NewDYGTGPUToolsVersionInfo() DYGTGPUToolsVersionInfo {
 
 func NewDYGTGPUToolsVersionInfoWithCoder(coder objectivec.IObject) DYGTGPUToolsVersionInfo {
 	instance := getDYGTGPUToolsVersionInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DYGTGPUToolsVersionInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DYGTGPUToolsVersionInfoFromID(rv)
 }

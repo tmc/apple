@@ -165,6 +165,10 @@ func NewCaptureMTLResourceStateCommandEncoder() CaptureMTLResourceStateCommandEn
 
 func NewCaptureMTLResourceStateCommandEncoderWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLResourceStateCommandEncoder {
 	instance := getCaptureMTLResourceStateCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLResourceStateCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)
 	return CaptureMTLResourceStateCommandEncoderFromID(rv)
 }

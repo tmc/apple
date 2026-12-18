@@ -126,6 +126,10 @@ func NewCaptureMTLResourceGroup() CaptureMTLResourceGroup {
 
 func NewCaptureMTLResourceGroupWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLResourceGroup {
 	instance := getCaptureMTLResourceGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLResourceGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLResourceGroupFromID(rv)
 }

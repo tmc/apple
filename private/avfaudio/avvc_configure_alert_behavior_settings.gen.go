@@ -135,6 +135,10 @@ func NewAVVCConfigureAlertBehaviorSettings() AVVCConfigureAlertBehaviorSettings 
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVVCConfigureAlertBehaviorSettingsWithStreamID(id uint64) AVVCConfigureAlertBehaviorSettings {
 	instance := getAVVCConfigureAlertBehaviorSettingsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCConfigureAlertBehaviorSettings{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamID:"), id)
 	return AVVCConfigureAlertBehaviorSettingsFromID(rv)
 }

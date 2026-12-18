@@ -143,6 +143,10 @@ func NewGTCaptureProgressStatistics() GTCaptureProgressStatistics {
 
 func NewGTCaptureProgressStatisticsWithCoder(coder objectivec.IObject) GTCaptureProgressStatistics {
 	instance := getGTCaptureProgressStatisticsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureProgressStatistics{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureProgressStatisticsFromID(rv)
 }

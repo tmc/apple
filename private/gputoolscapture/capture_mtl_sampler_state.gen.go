@@ -151,6 +151,10 @@ func NewCaptureMTLSamplerState() CaptureMTLSamplerState {
 
 func NewCaptureMTLSamplerStateWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLSamplerState {
 	instance := getCaptureMTLSamplerStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLSamplerState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLSamplerStateFromID(rv)
 }

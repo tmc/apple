@@ -110,12 +110,20 @@ func NewGTReplayRequest() GTReplayRequest {
 
 func NewGTReplayRequestNoRequestID() GTReplayRequest {
 	instance := getGTReplayRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayRequestFromID(rv)
 }
 
 func NewGTReplayRequestWithCoder(coder objectivec.IObject) GTReplayRequest {
 	instance := getGTReplayRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayRequestFromID(rv)
 }

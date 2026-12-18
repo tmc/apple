@@ -201,6 +201,10 @@ func NewSLDisplayPresetDevice() SLDisplayPresetDevice {
 
 func NewSLDisplayPresetDeviceWithService(service uint32) SLDisplayPresetDevice {
 	instance := getSLDisplayPresetDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithService:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLDisplayPresetDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithService:"), service)
 	return SLDisplayPresetDeviceFromID(rv)
 }

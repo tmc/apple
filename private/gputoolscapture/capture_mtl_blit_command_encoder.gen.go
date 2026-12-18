@@ -216,6 +216,10 @@ func NewCaptureMTLBlitCommandEncoder() CaptureMTLBlitCommandEncoder {
 
 func NewCaptureMTLBlitCommandEncoderWithBaseObjectCaptureCommandBuffer(object objectivec.IObject, buffer objectivec.IObject) CaptureMTLBlitCommandEncoder {
 	instance := getCaptureMTLBlitCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLBlitCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandBuffer:"), object, buffer)
 	return CaptureMTLBlitCommandEncoderFromID(rv)
 }

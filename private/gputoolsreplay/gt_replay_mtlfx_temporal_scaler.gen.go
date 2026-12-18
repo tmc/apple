@@ -271,6 +271,10 @@ func NewGTReplayMTLFXTemporalScaler() GTReplayMTLFXTemporalScaler {
 
 func NewGTReplayMTLFXTemporalScalerWithDeviceDescriptor(device objectivec.IObject, descriptor objectivec.IObject) GTReplayMTLFXTemporalScaler {
 	instance := getGTReplayMTLFXTemporalScalerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayMTLFXTemporalScaler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:descriptor:"), device, descriptor)
 	return GTReplayMTLFXTemporalScalerFromID(rv)
 }

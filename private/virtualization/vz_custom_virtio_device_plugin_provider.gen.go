@@ -118,6 +118,10 @@ func NewVZCustomVirtioDevicePluginProvider() VZCustomVirtioDevicePluginProvider 
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZCustomVirtioDevicePluginProviderWithPluginNamePluginPersonality(name objectivec.IObject, personality objectivec.IObject) VZCustomVirtioDevicePluginProvider {
 	instance := getVZCustomVirtioDevicePluginProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPluginName:pluginPersonality:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZCustomVirtioDevicePluginProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginPersonality:"), name, personality)
 	return VZCustomVirtioDevicePluginProviderFromID(rv)
 }

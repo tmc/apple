@@ -118,6 +118,10 @@ func NewVMUBacktraceRecursionInfo() VMUBacktraceRecursionInfo {
 
 func NewVMUBacktraceRecursionInfoWithDictionary(dictionary objectivec.IObject) VMUBacktraceRecursionInfo {
 	instance := getVMUBacktraceRecursionInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUBacktraceRecursionInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return VMUBacktraceRecursionInfoFromID(rv)
 }

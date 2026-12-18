@@ -100,6 +100,10 @@ func NewVMUSourceInfo() VMUSourceInfo {
 
 func NewVMUSourceInfoWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSourceInfo {
 	instance := getVMUSourceInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSymbolicator:address:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSourceInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:address:"), symbolicator, address)
 	return VMUSourceInfoFromID(rv)
 }

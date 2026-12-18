@@ -152,6 +152,10 @@ func NewSSCAMetalLayerClientResourceUsageSummary() SSCAMetalLayerClientResourceU
 
 func NewSSCAMetalLayerClientResourceUsageSummaryWithIntervals(intervals objectivec.IObject) SSCAMetalLayerClientResourceUsageSummary {
 	instance := getSSCAMetalLayerClientResourceUsageSummaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIntervals:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerClientResourceUsageSummary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIntervals:"), intervals)
 	return SSCAMetalLayerClientResourceUsageSummaryFromID(rv)
 }

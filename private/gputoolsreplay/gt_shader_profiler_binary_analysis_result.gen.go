@@ -204,6 +204,10 @@ func NewGTShaderProfilerBinaryAnalysisResult() GTShaderProfilerBinaryAnalysisRes
 
 func NewGTShaderProfilerBinaryAnalysisResultWithCoder(coder objectivec.IObject) GTShaderProfilerBinaryAnalysisResult {
 	instance := getGTShaderProfilerBinaryAnalysisResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTShaderProfilerBinaryAnalysisResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTShaderProfilerBinaryAnalysisResultFromID(rv)
 }

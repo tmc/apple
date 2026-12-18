@@ -106,12 +106,20 @@ func NewGTReplayFetchPostVertex() GTReplayFetchPostVertex {
 
 func NewGTReplayFetchPostVertexNoRequestID() GTReplayFetchPostVertex {
 	instance := getGTReplayFetchPostVertexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchPostVertex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayFetchPostVertexFromID(rv)
 }
 
 func NewGTReplayFetchPostVertexWithCoder(coder objectivec.IObject) GTReplayFetchPostVertex {
 	instance := getGTReplayFetchPostVertexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchPostVertex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayFetchPostVertexFromID(rv)
 }

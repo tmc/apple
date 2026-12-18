@@ -132,6 +132,10 @@ func NewCaptureMTLFence() CaptureMTLFence {
 
 func NewCaptureMTLFenceWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFence {
 	instance := getCaptureMTLFenceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFence{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLFenceFromID(rv)
 }

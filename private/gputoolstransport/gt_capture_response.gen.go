@@ -119,6 +119,10 @@ func NewGTCaptureResponse() GTCaptureResponse {
 
 func NewGTCaptureResponseWithCoder(coder objectivec.IObject) GTCaptureResponse {
 	instance := getGTCaptureResponseClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureResponse{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureResponseFromID(rv)
 }

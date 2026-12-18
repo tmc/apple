@@ -114,12 +114,20 @@ func NewGTMTLReplaySharedBufferRange() GTMTLReplaySharedBufferRange {
 
 func NewGTMTLReplaySharedBufferRangeWithBuffer(buffer objectivec.IObject) GTMTLReplaySharedBufferRange {
 	instance := getGTMTLReplaySharedBufferRangeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplaySharedBufferRange{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:"), buffer)
 	return GTMTLReplaySharedBufferRangeFromID(rv)
 }
 
 func NewGTMTLReplaySharedBufferRangeWithHeapRange(heap objectivec.IObject, range_ foundation.NSRange) GTMTLReplaySharedBufferRange {
 	instance := getGTMTLReplaySharedBufferRangeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithHeap:range:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplaySharedBufferRange{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithHeap:range:"), heap, range_)
 	return GTMTLReplaySharedBufferRangeFromID(rv)
 }

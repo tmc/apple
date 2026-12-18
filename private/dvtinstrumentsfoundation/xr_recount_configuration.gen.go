@@ -110,18 +110,30 @@ func NewXRRecountConfiguration() XRRecountConfiguration {
 
 func NewXRRecountConfigurationFromAttribute(attribute objectivec.IObject) XRRecountConfiguration {
 	instance := getXRRecountConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initFromAttribute:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRRecountConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromAttribute:"), attribute)
 	return XRRecountConfigurationFromID(rv)
 }
 
 func NewXRRecountConfigurationWithAnalysisModeCountingModeCountingLevelDescription(mode objectivec.IObject, mode2 objectivec.IObject, description objectivec.IObject) XRRecountConfiguration {
 	instance := getXRRecountConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAnalysisMode:countingMode:countingLevelDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRRecountConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAnalysisMode:countingMode:countingLevelDescription:"), mode, mode2, description)
 	return XRRecountConfigurationFromID(rv)
 }
 
 func NewXRRecountConfigurationWithCoder(coder objectivec.IObject) XRRecountConfiguration {
 	instance := getXRRecountConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRRecountConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return XRRecountConfigurationFromID(rv)
 }

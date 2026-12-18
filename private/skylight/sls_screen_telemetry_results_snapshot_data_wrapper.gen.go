@@ -122,6 +122,10 @@ func NewSLSScreenTelemetryResultsSnapshotDataWrapper() SLSScreenTelemetryResults
 
 func NewSLSScreenTelemetryResultsSnapshotDataWrapperWithXPCObject(xPCObject objectivec.IObject) SLSScreenTelemetryResultsSnapshotDataWrapper {
 	instance := getSLSScreenTelemetryResultsSnapshotDataWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithXPCObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSScreenTelemetryResultsSnapshotDataWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCObject:"), xPCObject)
 	return SLSScreenTelemetryResultsSnapshotDataWrapperFromID(rv)
 }

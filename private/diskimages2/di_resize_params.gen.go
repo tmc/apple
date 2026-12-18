@@ -106,6 +106,10 @@ func NewDIResizeParams() DIResizeParams {
 
 func NewDIResizeParamsWithCoder(coder objectivec.IObject) DIResizeParams {
 	instance := getDIResizeParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIResizeParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIResizeParamsFromID(rv)
 }
@@ -113,6 +117,10 @@ func NewDIResizeParamsWithCoder(coder objectivec.IObject) DIResizeParams {
 func NewDIResizeParamsWithExistingParamsSizeError(params IDIResizeParams, size uint64) (DIResizeParams, error) {
 	var errorPtr objc.ID
 	instance := getDIResizeParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithExistingParams:size:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIResizeParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithExistingParams:size:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithExistingParams:size:error:"), params, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -127,6 +135,10 @@ func NewDIResizeParamsWithExistingParamsSizeError(params IDIResizeParams, size u
 func NewDIResizeParamsWithURLError(url foundation.NSURL) (DIResizeParams, error) {
 	var errorPtr objc.ID
 	instance := getDIResizeParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIResizeParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -141,6 +153,10 @@ func NewDIResizeParamsWithURLError(url foundation.NSURL) (DIResizeParams, error)
 func NewDIResizeParamsWithURLSizeError(url foundation.NSURL, size uint64) (DIResizeParams, error) {
 	var errorPtr objc.ID
 	instance := getDIResizeParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:size:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIResizeParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:size:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:size:error:"), url, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

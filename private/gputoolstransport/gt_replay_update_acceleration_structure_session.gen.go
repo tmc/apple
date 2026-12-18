@@ -101,12 +101,20 @@ func NewGTReplayUpdateAccelerationStructureSession() GTReplayUpdateAccelerationS
 
 func NewGTReplayUpdateAccelerationStructureSessionNoRequestID() GTReplayUpdateAccelerationStructureSession {
 	instance := getGTReplayUpdateAccelerationStructureSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayUpdateAccelerationStructureSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayUpdateAccelerationStructureSessionFromID(rv)
 }
 
 func NewGTReplayUpdateAccelerationStructureSessionWithCoder(coder objectivec.IObject) GTReplayUpdateAccelerationStructureSession {
 	instance := getGTReplayUpdateAccelerationStructureSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayUpdateAccelerationStructureSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayUpdateAccelerationStructureSessionFromID(rv)
 }

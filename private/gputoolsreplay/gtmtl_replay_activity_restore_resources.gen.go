@@ -91,12 +91,20 @@ func NewGTMTLReplayActivityRestoreResources() GTMTLReplayActivityRestoreResource
 
 func NewGTMTLReplayActivityRestoreResourcesWithRequestsCount(requests []GTResourceRestoreRequest, count int32) GTMTLReplayActivityRestoreResources {
 	instance := getGTMTLReplayActivityRestoreResourcesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequests:count:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityRestoreResources{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequests:count:"), objc.CArray(requests), count)
 	return GTMTLReplayActivityRestoreResourcesFromID(rv)
 }
 
 func NewGTMTLReplayActivityRestoreResourcesWithType(type_ objectivec.IObject) GTMTLReplayActivityRestoreResources {
 	instance := getGTMTLReplayActivityRestoreResourcesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityRestoreResources{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityRestoreResourcesFromID(rv)
 }

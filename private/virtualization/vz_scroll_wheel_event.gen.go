@@ -132,6 +132,10 @@ func NewVZScrollWheelEvent() VZScrollWheelEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZScrollWheelEventWithEvent(event objectivec.IObject) VZScrollWheelEvent {
 	instance := getVZScrollWheelEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZScrollWheelEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:"), event)
 	return VZScrollWheelEventFromID(rv)
 }
@@ -139,6 +143,10 @@ func NewVZScrollWheelEventWithEvent(event objectivec.IObject) VZScrollWheelEvent
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZScrollWheelEventWithScrollingDeltaXScrollingDeltaYAcceleratedScrollingDeltaXAcceleratedScrollingDeltaYScrollPhaseMomentumPhase(x float64, y float64, x2 float64, y2 float64, phase uint64, phase2 uint64) VZScrollWheelEvent {
 	instance := getVZScrollWheelEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithScrollingDeltaX:scrollingDeltaY:acceleratedScrollingDeltaX:acceleratedScrollingDeltaY:scrollPhase:momentumPhase:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZScrollWheelEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScrollingDeltaX:scrollingDeltaY:acceleratedScrollingDeltaX:acceleratedScrollingDeltaY:scrollPhase:momentumPhase:"), x, y, x2, y2, phase, phase2)
 	return VZScrollWheelEventFromID(rv)
 }

@@ -129,6 +129,10 @@ func NewDTInstrumentServer() DTInstrumentServer {
 
 func NewDTInstrumentServerWithTransport(transport objectivec.IObject) DTInstrumentServer {
 	instance := getDTInstrumentServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTransport:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTInstrumentServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTransport:"), transport)
 	return DTInstrumentServerFromID(rv)
 }

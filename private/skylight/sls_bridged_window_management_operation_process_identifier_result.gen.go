@@ -94,12 +94,20 @@ func NewSLSBridgedWindowManagementOperationProcessIdentifierResult() SLSBridgedW
 
 func NewSLSBridgedWindowManagementOperationProcessIdentifierResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationProcessIdentifierResult {
 	instance := getSLSBridgedWindowManagementOperationProcessIdentifierResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationProcessIdentifierResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationProcessIdentifierResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationProcessIdentifierResultWithProcessIdentifier(identifier int32) SLSBridgedWindowManagementOperationProcessIdentifierResult {
 	instance := getSLSBridgedWindowManagementOperationProcessIdentifierResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcessIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationProcessIdentifierResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcessIdentifier:"), identifier)
 	return SLSBridgedWindowManagementOperationProcessIdentifierResultFromID(rv)
 }

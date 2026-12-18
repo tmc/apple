@@ -101,6 +101,10 @@ func NewGPURawCounter() GPURawCounter {
 
 func NewGPURawCounterWithNameDescriptionValueType(name objectivec.IObject, description objectivec.IObject, type_ uint64) GPURawCounter {
 	instance := getGPURawCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:description:valueType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GPURawCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:description:valueType:"), name, description, type_)
 	return GPURawCounterFromID(rv)
 }

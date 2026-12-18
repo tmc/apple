@@ -125,6 +125,10 @@ func NewWSEventDeliveryManager() WSEventDeliveryManager {
 
 func NewWSEventDeliveryManagerWithObserverService(service objectivec.IObject) WSEventDeliveryManager {
 	instance := getWSEventDeliveryManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObserverService:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSEventDeliveryManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObserverService:"), service)
 	return WSEventDeliveryManagerFromID(rv)
 }

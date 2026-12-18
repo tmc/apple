@@ -97,6 +97,10 @@ func NewVMUSymbol() VMUSymbol {
 
 func NewVMUSymbolWithSymbolicatorAddress(symbolicator CSTypeRef, address uint64) VMUSymbol {
 	instance := getVMUSymbolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSymbolicator:address:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSymbol{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:address:"), symbolicator, address)
 	return VMUSymbolFromID(rv)
 }

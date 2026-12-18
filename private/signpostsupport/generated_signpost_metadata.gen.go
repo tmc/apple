@@ -131,6 +131,10 @@ func NewGeneratedSignpostMetadata() GeneratedSignpostMetadata {
 
 func NewGeneratedSignpostMetadataWithName(name objectivec.IObject) GeneratedSignpostMetadata {
 	instance := getGeneratedSignpostMetadataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GeneratedSignpostMetadata{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:"), name)
 	return GeneratedSignpostMetadataFromID(rv)
 }

@@ -119,12 +119,20 @@ func NewDIShadowNode() DIShadowNode {
 
 func NewDIShadowNodeWithCoder(coder objectivec.IObject) DIShadowNode {
 	instance := getDIShadowNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIShadowNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIShadowNodeFromID(rv)
 }
 
 func NewDIShadowNodeWithURLIsCache(url foundation.NSURL, cache bool) DIShadowNode {
 	instance := getDIShadowNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:isCache:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIShadowNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:isCache:"), url, cache)
 	return DIShadowNodeFromID(rv)
 }

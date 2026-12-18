@@ -219,18 +219,30 @@ func NewCaptureMTLLibrary() CaptureMTLLibrary {
 
 func NewCaptureMTLLibraryWithBaseObjectCaptureCompiler(object objectivec.IObject, compiler objectivec.IObject) CaptureMTLLibrary {
 	instance := getCaptureMTLLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCompiler:"), object, compiler)
 	return CaptureMTLLibraryFromID(rv)
 }
 
 func NewCaptureMTLLibraryWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLLibrary {
 	instance := getCaptureMTLLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLLibraryFromID(rv)
 }
 
 func NewCaptureMTLLibraryWithBaseObjectCaptureDeviceCaptureFunctions(object objectivec.IObject, device objectivec.IObject, functions objectivec.IObject) CaptureMTLLibrary {
 	instance := getCaptureMTLLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureFunctions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureFunctions:"), object, device, functions)
 	return CaptureMTLLibraryFromID(rv)
 }

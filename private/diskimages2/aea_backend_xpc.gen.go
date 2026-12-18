@@ -91,6 +91,10 @@ func NewAEABackendXPC() AEABackendXPC {
 
 func NewAEABackendXPCWithCoder(coder objectivec.IObject) AEABackendXPC {
 	instance := getAEABackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AEABackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return AEABackendXPCFromID(rv)
 }

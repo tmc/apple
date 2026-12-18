@@ -100,6 +100,10 @@ func NewPLSubmissionFileCE() PLSubmissionFileCE {
 
 func NewPLSubmissionFileCEWithConfig(config objectivec.IObject) PLSubmissionFileCE {
 	instance := getPLSubmissionFileCEClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionFileCE{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return PLSubmissionFileCEFromID(rv)
 }

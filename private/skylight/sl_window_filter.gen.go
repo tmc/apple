@@ -158,6 +158,10 @@ func NewSLWindowFilter() SLWindowFilter {
 
 func NewSLWindowFilterFromDictionaryRepresentation(representation objectivec.IObject) SLWindowFilter {
 	instance := getSLWindowFilterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initFromDictionaryRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLWindowFilter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromDictionaryRepresentation:"), representation)
 	return SLWindowFilterFromID(rv)
 }

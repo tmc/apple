@@ -80,6 +80,10 @@ func NewGTMTLReplayActivityDebugFuncStop() GTMTLReplayActivityDebugFuncStop {
 
 func NewGTMTLReplayActivityDebugFuncStopWithType(type_ objectivec.IObject) GTMTLReplayActivityDebugFuncStop {
 	instance := getGTMTLReplayActivityDebugFuncStopClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivityDebugFuncStop{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityDebugFuncStopFromID(rv)
 }

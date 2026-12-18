@@ -201,12 +201,20 @@ func NewDTKTraceTapTriggerConfig() DTKTraceTapTriggerConfig {
 
 func NewDTKTraceTapTriggerConfigWithPlist(plist objectivec.IObject) DTKTraceTapTriggerConfig {
 	instance := getDTKTraceTapTriggerConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlist:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKTraceTapTriggerConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlist:"), plist)
 	return DTKTraceTapTriggerConfigFromID(rv)
 }
 
 func NewDTKTraceTapTriggerConfigWithUUIDString(uUIDString objectivec.IObject) DTKTraceTapTriggerConfig {
 	instance := getDTKTraceTapTriggerConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithUUIDString:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKTraceTapTriggerConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithUUIDString:"), uUIDString)
 	return DTKTraceTapTriggerConfigFromID(rv)
 }

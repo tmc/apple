@@ -247,42 +247,70 @@ func NewCaptureMTLComputePipelineState() CaptureMTLComputePipelineState {
 
 func NewCaptureMTLComputePipelineStateWithBaseObjectCaptureComputePipelineStateAdditionalBinaryFunctions(object objectivec.IObject, state objectivec.IObject, functions objectivec.IObject) CaptureMTLComputePipelineState {
 	instance := getCaptureMTLComputePipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:additionalBinaryFunctions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputePipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:additionalBinaryFunctions:"), object, state, functions)
 	return CaptureMTLComputePipelineStateFromID(rv)
 }
 
 func NewCaptureMTLComputePipelineStateWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLComputePipelineState {
 	instance := getCaptureMTLComputePipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputePipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLComputePipelineStateFromID(rv)
 }
 
 func NewCaptureMTLComputePipelineStateWithBaseObjectCapturePipelineLibrary(object objectivec.IObject, library objectivec.IObject) CaptureMTLComputePipelineState {
 	instance := getCaptureMTLComputePipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:capturePipelineLibrary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputePipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:capturePipelineLibrary:"), object, library)
 	return CaptureMTLComputePipelineStateFromID(rv)
 }
 
 func NewCaptureMTLComputePipelineStateWithBaseObjectDescriptorCaptureArchive(object objectivec.IObject, descriptor objectivec.IObject, archive objectivec.IObject) CaptureMTLComputePipelineState {
 	instance := getCaptureMTLComputePipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:descriptor:captureArchive:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputePipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:descriptor:captureArchive:"), object, descriptor, archive)
 	return CaptureMTLComputePipelineStateFromID(rv)
 }
 
 func NewCaptureMTLComputePipelineStateWithBaseObjectDescriptorCaptureCompiler(object objectivec.IObject, descriptor objectivec.IObject, compiler objectivec.IObject) CaptureMTLComputePipelineState {
 	instance := getCaptureMTLComputePipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:descriptor:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputePipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:descriptor:captureCompiler:"), object, descriptor, compiler)
 	return CaptureMTLComputePipelineStateFromID(rv)
 }
 
 func NewCaptureMTLComputePipelineStateWithBaseObjectDescriptorDynamicLinkingDescriptorCaptureArchive(object objectivec.IObject, descriptor objectivec.IObject, descriptor2 objectivec.IObject, archive objectivec.IObject) CaptureMTLComputePipelineState {
 	instance := getCaptureMTLComputePipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:descriptor:dynamicLinkingDescriptor:captureArchive:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputePipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:descriptor:dynamicLinkingDescriptor:captureArchive:"), object, descriptor, descriptor2, archive)
 	return CaptureMTLComputePipelineStateFromID(rv)
 }
 
 func NewCaptureMTLComputePipelineStateWithBaseObjectDescriptorDynamicLinkingDescriptorCaptureCompiler(object objectivec.IObject, descriptor objectivec.IObject, descriptor2 objectivec.IObject, compiler objectivec.IObject) CaptureMTLComputePipelineState {
 	instance := getCaptureMTLComputePipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:descriptor:dynamicLinkingDescriptor:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLComputePipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:descriptor:dynamicLinkingDescriptor:captureCompiler:"), object, descriptor, descriptor2, compiler)
 	return CaptureMTLComputePipelineStateFromID(rv)
 }

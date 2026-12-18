@@ -122,12 +122,20 @@ func NewVMUArchitecture() VMUArchitecture {
 
 func NewVMUArchitectureWithCoder(coder objectivec.IObject) VMUArchitecture {
 	instance := getVMUArchitectureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUArchitecture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VMUArchitectureFromID(rv)
 }
 
 func NewVMUArchitectureWithCpuTypeCpuSubtype(type_ int32, subtype int32) VMUArchitecture {
 	instance := getVMUArchitectureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCpuType:cpuSubtype:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUArchitecture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCpuType:cpuSubtype:"), type_, subtype)
 	return VMUArchitectureFromID(rv)
 }

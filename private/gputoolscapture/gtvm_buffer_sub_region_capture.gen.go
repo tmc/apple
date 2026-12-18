@@ -122,6 +122,10 @@ func NewGTVMBufferSubRegionCapture() GTVMBufferSubRegionCapture {
 
 func NewGTVMBufferSubRegionCaptureWithGTVMBufferRange(gTVMBuffer objectivec.IObject, range_ foundation.NSRange) GTVMBufferSubRegionCapture {
 	instance := getGTVMBufferSubRegionCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGTVMBuffer:range:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTVMBufferSubRegionCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGTVMBuffer:range:"), gTVMBuffer, range_)
 	return GTVMBufferSubRegionCaptureFromID(rv)
 }

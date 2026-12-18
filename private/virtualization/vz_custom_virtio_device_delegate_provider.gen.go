@@ -118,6 +118,10 @@ func NewVZCustomVirtioDeviceDelegateProvider() VZCustomVirtioDeviceDelegateProvi
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZCustomVirtioDeviceDelegateProviderWithDeviceQueueDelegate(queue objectivec.IObject, delegate objectivec.IObject) VZCustomVirtioDeviceDelegateProvider {
 	instance := getVZCustomVirtioDeviceDelegateProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeviceQueue:delegate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZCustomVirtioDeviceDelegateProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceQueue:delegate:"), queue, delegate)
 	return VZCustomVirtioDeviceDelegateProviderFromID(rv)
 }

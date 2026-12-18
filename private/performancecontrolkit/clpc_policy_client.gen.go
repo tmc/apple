@@ -96,6 +96,10 @@ func NewCLPCPolicyClient() CLPCPolicyClient {
 
 func NewCLPCPolicyClientWithValue(init_ *objc.ID) CLPCPolicyClient {
 	instance := getCLPCPolicyClientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("init:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CLPCPolicyClient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), unsafe.Pointer(init_))
 	return CLPCPolicyClientFromID(rv)
 }

@@ -174,6 +174,10 @@ func NewSSInflightCAMetalLayerIntervalStats() SSInflightCAMetalLayerIntervalStat
 
 func NewSSInflightCAMetalLayerIntervalStatsWithAggregationParentSessionTimebaseRatioErrorOut(aggregation objectivec.IObject, session objectivec.IObject, ratio float64, out *objc.ID) SSInflightCAMetalLayerIntervalStats {
 	instance := getSSInflightCAMetalLayerIntervalStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAggregation:parentSession:timebaseRatio:errorOut:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSInflightCAMetalLayerIntervalStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAggregation:parentSession:timebaseRatio:errorOut:"), aggregation, session, ratio, unsafe.Pointer(out))
 	return SSInflightCAMetalLayerIntervalStatsFromID(rv)
 }

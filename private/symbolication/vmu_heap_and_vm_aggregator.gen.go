@@ -111,6 +111,10 @@ func NewVMUHeapAndVMAggregator() VMUHeapAndVMAggregator {
 
 func NewVMUHeapAndVMAggregatorWithGraphOptions(graph objectivec.IObject, options objectivec.IObject) VMUHeapAndVMAggregator {
 	instance := getVMUHeapAndVMAggregatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUHeapAndVMAggregator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:options:"), graph, options)
 	return VMUHeapAndVMAggregatorFromID(rv)
 }

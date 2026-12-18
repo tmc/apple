@@ -145,18 +145,30 @@ func NewCaptureMTLFunctionHandle() CaptureMTLFunctionHandle {
 
 func NewCaptureMTLFunctionHandleWithBaseObjectCaptureComputePipelineStateCaptureFunction(object objectivec.IObject, state objectivec.IObject, function objectivec.IObject) CaptureMTLFunctionHandle {
 	instance := getCaptureMTLFunctionHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:captureFunction:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFunctionHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:captureFunction:"), object, state, function)
 	return CaptureMTLFunctionHandleFromID(rv)
 }
 
 func NewCaptureMTLFunctionHandleWithBaseObjectCaptureDeviceCaptureFunction(object objectivec.IObject, device objectivec.IObject, function objectivec.IObject) CaptureMTLFunctionHandle {
 	instance := getCaptureMTLFunctionHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureFunction:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFunctionHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:captureFunction:"), object, device, function)
 	return CaptureMTLFunctionHandleFromID(rv)
 }
 
 func NewCaptureMTLFunctionHandleWithBaseObjectCaptureRenderPipelineStateCaptureFunction(object objectivec.IObject, state objectivec.IObject, function objectivec.IObject) CaptureMTLFunctionHandle {
 	instance := getCaptureMTLFunctionHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureRenderPipelineState:captureFunction:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFunctionHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureRenderPipelineState:captureFunction:"), object, state, function)
 	return CaptureMTLFunctionHandleFromID(rv)
 }

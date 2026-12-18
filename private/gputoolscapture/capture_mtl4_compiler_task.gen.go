@@ -132,6 +132,10 @@ func NewCaptureMTL4CompilerTask() CaptureMTL4CompilerTask {
 
 func NewCaptureMTL4CompilerTaskWithBaseObjectCaptureContextCaptureCompiler(object objectivec.IObject, context GTTraceContextRef, compiler objectivec.IObject) CaptureMTL4CompilerTask {
 	instance := getCaptureMTL4CompilerTaskClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4CompilerTask{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:captureCompiler:"), object, context, compiler)
 	return CaptureMTL4CompilerTaskFromID(rv)
 }

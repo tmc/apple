@@ -272,42 +272,70 @@ func NewPLEntry() PLEntry {
 
 func NewPLEntryEntryWithData(data objectivec.IObject) PLEntry {
 	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initEntryWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initEntryWithData:"), data)
 	return PLEntryFromID(rv)
 }
 
 func NewPLEntryEntryWithRawData(data objectivec.IObject) PLEntry {
 	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initEntryWithRawData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initEntryWithRawData:"), data)
 	return PLEntryFromID(rv)
 }
 
 func NewPLEntryWithEntryDate(date objectivec.IObject) PLEntry {
 	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryDate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryDate:"), date)
 	return PLEntryFromID(rv)
 }
 
 func NewPLEntryWithEntryKey(key objectivec.IObject) PLEntry {
 	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:"), key)
 	return PLEntryFromID(rv)
 }
 
 func NewPLEntryWithEntryKeyWithData(key objectivec.IObject, data objectivec.IObject) PLEntry {
 	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withData:"), key, data)
 	return PLEntryFromID(rv)
 }
 
 func NewPLEntryWithEntryKeyWithDate(key objectivec.IObject, date objectivec.IObject) PLEntry {
 	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withDate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withDate:"), key, date)
 	return PLEntryFromID(rv)
 }
 
 func NewPLEntryWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.IObject) PLEntry {
 	instance := getPLEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withRawData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withRawData:"), key, data)
 	return PLEntryFromID(rv)
 }

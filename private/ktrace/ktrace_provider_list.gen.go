@@ -127,6 +127,10 @@ func NewKtraceProviderList() KtraceProviderList {
 
 func NewKtraceProviderListWithMachine(machine *KtraceMachine) KtraceProviderList {
 	instance := getKtraceProviderListClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMachine:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return KtraceProviderList{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMachine:"), unsafe.Pointer(machine))
 	return KtraceProviderListFromID(rv)
 }

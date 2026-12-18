@@ -174,6 +174,10 @@ func NewSOUtteranceResultsFile() SOUtteranceResultsFile {
 
 func NewSOUtteranceResultsFileWithContentsOfFile(file objectivec.IObject) SOUtteranceResultsFile {
 	instance := getSOUtteranceResultsFileClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContentsOfFile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOUtteranceResultsFile{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:"), file)
 	return SOUtteranceResultsFileFromID(rv)
 }

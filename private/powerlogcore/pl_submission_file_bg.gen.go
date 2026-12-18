@@ -94,6 +94,10 @@ func NewPLSubmissionFileBG() PLSubmissionFileBG {
 
 func NewPLSubmissionFileBGWithConfig(config objectivec.IObject) PLSubmissionFileBG {
 	instance := getPLSubmissionFileBGClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionFileBG{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return PLSubmissionFileBGFromID(rv)
 }

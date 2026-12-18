@@ -91,6 +91,10 @@ func NewDtGCDAsyncSpecialPacket() DtGCDAsyncSpecialPacket {
 
 func NewDtGCDAsyncSpecialPacketWithTLSSettings(tLSSettings objectivec.IObject) DtGCDAsyncSpecialPacket {
 	instance := getDtGCDAsyncSpecialPacketClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTLSSettings:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DtGCDAsyncSpecialPacket{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTLSSettings:"), tLSSettings)
 	return DtGCDAsyncSpecialPacketFromID(rv)
 }

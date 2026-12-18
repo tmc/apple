@@ -161,6 +161,10 @@ func NewVMUDuplicatesAnalyzer() VMUDuplicatesAnalyzer {
 
 func NewVMUDuplicatesAnalyzerWithGraphRegionIdentifierDebugTimer(graph objectivec.IObject, identifier objectivec.IObject, timer objectivec.IObject) VMUDuplicatesAnalyzer {
 	instance := getVMUDuplicatesAnalyzerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDuplicatesAnalyzer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:regionIdentifier:debugTimer:"), graph, identifier, timer)
 	return VMUDuplicatesAnalyzerFromID(rv)
 }

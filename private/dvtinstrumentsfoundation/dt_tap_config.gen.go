@@ -190,6 +190,10 @@ func NewDTTapConfig() DTTapConfig {
 
 func NewDTTapConfigWithPlist(plist objectivec.IObject) DTTapConfig {
 	instance := getDTTapConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlist:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlist:"), plist)
 	return DTTapConfigFromID(rv)
 }

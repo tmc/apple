@@ -176,12 +176,20 @@ func NewPLIOKitOperatorComposition() PLIOKitOperatorComposition {
 
 func NewPLIOKitOperatorCompositionWithOperatorForService(operator objectivec.IObject, service objectivec.IObject) PLIOKitOperatorComposition {
 	instance := getPLIOKitOperatorCompositionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOperator:forService:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLIOKitOperatorComposition{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forService:"), operator, service)
 	return PLIOKitOperatorCompositionFromID(rv)
 }
 
 func NewPLIOKitOperatorCompositionWithOperatorForServiceClass(operator objectivec.IObject, class objectivec.IObject) PLIOKitOperatorComposition {
 	instance := getPLIOKitOperatorCompositionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOperator:forServiceClass:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLIOKitOperatorComposition{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperator:forServiceClass:"), operator, class)
 	return PLIOKitOperatorCompositionFromID(rv)
 }

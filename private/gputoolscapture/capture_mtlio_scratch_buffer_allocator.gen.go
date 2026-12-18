@@ -126,6 +126,10 @@ func NewCaptureMTLIOScratchBufferAllocator() CaptureMTLIOScratchBufferAllocator 
 
 func NewCaptureMTLIOScratchBufferAllocatorWithBaseObjectCaptureContext(object objectivec.IObject, context GTTraceContextRef) CaptureMTLIOScratchBufferAllocator {
 	instance := getCaptureMTLIOScratchBufferAllocatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIOScratchBufferAllocator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:"), object, context)
 	return CaptureMTLIOScratchBufferAllocatorFromID(rv)
 }

@@ -91,6 +91,10 @@ func NewSLSBridgedGetSpaceManagementModeOperation() SLSBridgedGetSpaceManagement
 
 func NewSLSBridgedGetSpaceManagementModeOperationWithCoder(coder objectivec.IObject) SLSBridgedGetSpaceManagementModeOperation {
 	instance := getSLSBridgedGetSpaceManagementModeOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedGetSpaceManagementModeOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedGetSpaceManagementModeOperationFromID(rv)
 }

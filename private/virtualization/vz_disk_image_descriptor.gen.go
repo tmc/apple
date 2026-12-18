@@ -142,6 +142,10 @@ func NewVZDiskImageDescriptor() VZDiskImageDescriptor {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZDiskImageDescriptorWithURL(url foundation.NSURL) VZDiskImageDescriptor {
 	instance := getVZDiskImageDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZDiskImageDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return VZDiskImageDescriptorFromID(rv)
 }

@@ -128,6 +128,10 @@ func NewDTKPSession() DTKPSession {
 
 func NewDTKPSessionWithConfigAndAggregator(config objectivec.IObject, aggregator objectivec.IObject) DTKPSession {
 	instance := getDTKPSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:andAggregator:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:andAggregator:"), config, aggregator)
 	return DTKPSessionFromID(rv)
 }

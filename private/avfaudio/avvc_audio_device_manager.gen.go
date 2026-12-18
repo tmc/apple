@@ -127,6 +127,10 @@ func NewAVVCAudioDeviceManager() AVVCAudioDeviceManager {
 func NewAVVCAudioDeviceManagerWithActivationContextWithError(context objectivec.IObject) (AVVCAudioDeviceManager, error) {
 	var errorPtr objc.ID
 	instance := getAVVCAudioDeviceManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithActivationContext:withError:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCAudioDeviceManager{}, &objc.UnrecognizedSelectorError{Selector: "initWithActivationContext:withError:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithActivationContext:withError:"), context, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -142,6 +146,10 @@ func NewAVVCAudioDeviceManagerWithActivationContextWithError(context objectivec.
 func NewAVVCAudioDeviceManagerWithError() (AVVCAudioDeviceManager, error) {
 	var errorPtr objc.ID
 	instance := getAVVCAudioDeviceManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithError:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCAudioDeviceManager{}, &objc.UnrecognizedSelectorError{Selector: "initWithError:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

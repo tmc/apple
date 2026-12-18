@@ -130,6 +130,10 @@ func NewVZSEPCoprocessorConfiguration() VZSEPCoprocessorConfiguration {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZSEPCoprocessorConfigurationWithStorage(storage objectivec.IObject) VZSEPCoprocessorConfiguration {
 	instance := getVZSEPCoprocessorConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStorage:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSEPCoprocessorConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStorage:"), storage)
 	return VZSEPCoprocessorConfigurationFromID(rv)
 }
@@ -137,6 +141,10 @@ func NewVZSEPCoprocessorConfigurationWithStorage(storage objectivec.IObject) VZS
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZSEPCoprocessorConfigurationWithStorageURL(url foundation.NSURL) VZSEPCoprocessorConfiguration {
 	instance := getVZSEPCoprocessorConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStorageURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSEPCoprocessorConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStorageURL:"), url)
 	return VZSEPCoprocessorConfigurationFromID(rv)
 }

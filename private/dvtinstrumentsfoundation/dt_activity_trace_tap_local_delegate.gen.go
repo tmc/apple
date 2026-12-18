@@ -156,6 +156,10 @@ func NewDTActivityTraceTapLocalDelegate() DTActivityTraceTapLocalDelegate {
 
 func NewDTActivityTraceTapLocalDelegateWithConfig(config objectivec.IObject) DTActivityTraceTapLocalDelegate {
 	instance := getDTActivityTraceTapLocalDelegateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTActivityTraceTapLocalDelegate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTActivityTraceTapLocalDelegateFromID(rv)
 }

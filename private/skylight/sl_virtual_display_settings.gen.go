@@ -109,6 +109,10 @@ func NewSLVirtualDisplaySettings() SLVirtualDisplaySettings {
 func NewSLVirtualDisplaySettingsWithNativeModePreferredModeOptionalModesRotationsError(mode objectivec.IObject, mode2 objectivec.IObject, modes objectivec.IObject, rotations uint64) (SLVirtualDisplaySettings, error) {
 	var errorPtr objc.ID
 	instance := getSLVirtualDisplaySettingsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNativeMode:preferredMode:optionalModes:rotations:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLVirtualDisplaySettings{}, &objc.UnrecognizedSelectorError{Selector: "initWithNativeMode:preferredMode:optionalModes:rotations:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNativeMode:preferredMode:optionalModes:rotations:error:"), mode, mode2, modes, rotations, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

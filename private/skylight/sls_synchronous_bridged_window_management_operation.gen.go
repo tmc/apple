@@ -104,6 +104,10 @@ func NewSLSSynchronousBridgedWindowManagementOperation() SLSSynchronousBridgedWi
 
 func NewSLSSynchronousBridgedWindowManagementOperationWithCoder(coder objectivec.IObject) SLSSynchronousBridgedWindowManagementOperation {
 	instance := getSLSSynchronousBridgedWindowManagementOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSSynchronousBridgedWindowManagementOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSSynchronousBridgedWindowManagementOperationFromID(rv)
 }

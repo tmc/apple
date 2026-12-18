@@ -101,12 +101,20 @@ func NewSLSBridgedCopySpacesForWindowsOperation() SLSBridgedCopySpacesForWindows
 
 func NewSLSBridgedCopySpacesForWindowsOperationWithCoder(coder objectivec.IObject) SLSBridgedCopySpacesForWindowsOperation {
 	instance := getSLSBridgedCopySpacesForWindowsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopySpacesForWindowsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedCopySpacesForWindowsOperationFromID(rv)
 }
 
 func NewSLSBridgedCopySpacesForWindowsOperationWithOptionsWindows(options uint32, windows objectivec.IObject) SLSBridgedCopySpacesForWindowsOperation {
 	instance := getSLSBridgedCopySpacesForWindowsOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOptions:windows:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopySpacesForWindowsOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptions:windows:"), options, windows)
 	return SLSBridgedCopySpacesForWindowsOperationFromID(rv)
 }

@@ -297,12 +297,20 @@ func NewVMULeakDetector() VMULeakDetector {
 
 func NewVMULeakDetectorWithTaskGraphScannerStackLogReader(task uint32, graph objectivec.IObject, scanner objectivec.IObject, reader objectivec.IObject) VMULeakDetector {
 	instance := getVMULeakDetectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:graph:scanner:stackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMULeakDetector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:graph:scanner:stackLogReader:"), task, graph, scanner, reader)
 	return VMULeakDetectorFromID(rv)
 }
 
 func NewVMULeakDetectorWithVMUTaskGraphScannerStackLogReader(vMUTask objectivec.IObject, graph objectivec.IObject, scanner objectivec.IObject, reader objectivec.IObject) VMULeakDetector {
 	instance := getVMULeakDetectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:graph:scanner:stackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMULeakDetector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:graph:scanner:stackLogReader:"), vMUTask, graph, scanner, reader)
 	return VMULeakDetectorFromID(rv)
 }

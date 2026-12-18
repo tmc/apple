@@ -155,12 +155,20 @@ func NewDTTap() DTTap {
 
 func NewDTTapWithConfig(config objectivec.IObject) DTTap {
 	instance := getDTTapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTTapFromID(rv)
 }
 
 func NewDTTapWithConfigMemoHandler(config objectivec.IObject, handler objectivec.IObject) DTTap {
 	instance := getDTTapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:memoHandler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:memoHandler:"), config, handler)
 	return DTTapFromID(rv)
 }

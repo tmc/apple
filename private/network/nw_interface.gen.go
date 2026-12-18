@@ -214,6 +214,10 @@ func NewNWInterface() NWInterface {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWInterfaceWithCoder(coder objectivec.IObject) NWInterface {
 	instance := getNWInterfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWInterface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NWInterfaceFromID(rv)
 }
@@ -221,6 +225,10 @@ func NewNWInterfaceWithCoder(coder objectivec.IObject) NWInterface {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWInterfaceWithInterface(interface_ objectivec.IObject) NWInterface {
 	instance := getNWInterfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterface:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWInterface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterface:"), interface_)
 	return NWInterfaceFromID(rv)
 }
@@ -228,6 +236,10 @@ func NewNWInterfaceWithInterface(interface_ objectivec.IObject) NWInterface {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWInterfaceWithInterfaceIndex(index uint64) NWInterface {
 	instance := getNWInterfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterfaceIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWInterface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterfaceIndex:"), index)
 	return NWInterfaceFromID(rv)
 }
@@ -235,6 +247,10 @@ func NewNWInterfaceWithInterfaceIndex(index uint64) NWInterface {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWInterfaceWithInterfaceIndexInterfaceName(index uint64, name objectivec.IObject) NWInterface {
 	instance := getNWInterfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterfaceIndex:interfaceName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWInterface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterfaceIndex:interfaceName:"), index, name)
 	return NWInterfaceFromID(rv)
 }
@@ -242,6 +258,10 @@ func NewNWInterfaceWithInterfaceIndexInterfaceName(index uint64, name objectivec
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWInterfaceWithInterfaceName(name objectivec.IObject) NWInterface {
 	instance := getNWInterfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterfaceName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWInterface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterfaceName:"), name)
 	return NWInterfaceFromID(rv)
 }

@@ -142,6 +142,10 @@ func NewAVMusicTrackEventIterator() AVMusicTrackEventIterator {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVMusicTrackEventIteratorWithImpl(impl *MusicTrackEventIteratorImpl) AVMusicTrackEventIterator {
 	instance := getAVMusicTrackEventIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithImpl:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVMusicTrackEventIterator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImpl:"), unsafe.Pointer(impl))
 	return AVMusicTrackEventIteratorFromID(rv)
 }

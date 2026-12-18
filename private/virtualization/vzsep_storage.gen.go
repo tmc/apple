@@ -120,6 +120,10 @@ func NewVZSEPStorage() VZSEPStorage {
 func NewVZSEPStorageCreatingStorageAtURLError(url foundation.NSURL) (VZSEPStorage, error) {
 	var errorPtr objc.ID
 	instance := getVZSEPStorageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initCreatingStorageAtURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSEPStorage{}, &objc.UnrecognizedSelectorError{Selector: "initCreatingStorageAtURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initCreatingStorageAtURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZSEPStorage{}, foundation.NSErrorFrom(errorPtr)
@@ -133,6 +137,10 @@ func NewVZSEPStorageCreatingStorageAtURLError(url foundation.NSURL) (VZSEPStorag
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZSEPStorageWithURL(url foundation.NSURL) VZSEPStorage {
 	instance := getVZSEPStorageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSEPStorage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return VZSEPStorageFromID(rv)
 }

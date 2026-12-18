@@ -290,42 +290,70 @@ func NewSignpostAnimationInterval() SignpostAnimationInterval {
 
 func NewSignpostAnimationIntervalWithBeginEventEndEvent(event objectivec.IObject, event2 objectivec.IObject) SignpostAnimationInterval {
 	instance := getSignpostAnimationIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBeginEvent:endEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBeginEvent:endEvent:"), event, event2)
 	return SignpostAnimationIntervalFromID(rv)
 }
 
 func NewSignpostAnimationIntervalWithBeginEventEndEventAccumulatedState(event objectivec.IObject, event2 objectivec.IObject, state objectivec.IObject) SignpostAnimationInterval {
 	instance := getSignpostAnimationIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBeginEvent:endEvent:accumulatedState:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBeginEvent:endEvent:accumulatedState:"), event, event2, state)
 	return SignpostAnimationIntervalFromID(rv)
 }
 
 func NewSignpostAnimationIntervalWithDictionary(dictionary objectivec.IObject) SignpostAnimationInterval {
 	instance := getSignpostAnimationIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:"), dictionary)
 	return SignpostAnimationIntervalFromID(rv)
 }
 
 func NewSignpostAnimationIntervalWithFirstAnimatonIntervalSecondAnimationInterval(interval objectivec.IObject, interval2 objectivec.IObject) SignpostAnimationInterval {
 	instance := getSignpostAnimationIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFirstAnimatonInterval:secondAnimationInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFirstAnimatonInterval:secondAnimationInterval:"), interval, interval2)
 	return SignpostAnimationIntervalFromID(rv)
 }
 
 func NewSignpostAnimationIntervalWithFrameLifetimes(lifetimes objectivec.IObject) SignpostAnimationInterval {
 	instance := getSignpostAnimationIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrameLifetimes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameLifetimes:"), lifetimes)
 	return SignpostAnimationIntervalFromID(rv)
 }
 
 func NewSignpostAnimationIntervalWithSubsystemCategoryNameSignpostIdScopeTimebaseRatioAttributes(subsystem objectivec.IObject, category objectivec.IObject, name objectivec.IObject, id uint64, scope uint64, ratio float64, attributes objectivec.IObject) SignpostAnimationInterval {
 	instance := getSignpostAnimationIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSubsystem:category:name:signpostId:scope:timebaseRatio:attributes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:name:signpostId:scope:timebaseRatio:attributes:"), subsystem, category, name, id, scope, ratio, attributes)
 	return SignpostAnimationIntervalFromID(rv)
 }
 
 func NewSignpostAnimationIntervalWithSubsystemCategoryTimebaseRatio(subsystem objectivec.IObject, category objectivec.IObject, ratio float64) SignpostAnimationInterval {
 	instance := getSignpostAnimationIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSubsystem:category:timebaseRatio:"), subsystem, category, ratio)
 	return SignpostAnimationIntervalFromID(rv)
 }

@@ -115,6 +115,10 @@ func NewVZVirtioInputDeviceSpecificConfiguration() VZVirtioInputDeviceSpecificCo
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVirtioInputDeviceSpecificConfigurationWithConfigurations(configurations objectivec.IObject) VZVirtioInputDeviceSpecificConfiguration {
 	instance := getVZVirtioInputDeviceSpecificConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfigurations:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVirtioInputDeviceSpecificConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfigurations:"), configurations)
 	return VZVirtioInputDeviceSpecificConfigurationFromID(rv)
 }

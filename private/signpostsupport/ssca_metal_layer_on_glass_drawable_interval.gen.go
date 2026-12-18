@@ -170,6 +170,10 @@ func NewSSCAMetalLayerOnGlassDrawableInterval() SSCAMetalLayerOnGlassDrawableInt
 
 func NewSSCAMetalLayerOnGlassDrawableIntervalWithSignpostInterval(interval objectivec.IObject) SSCAMetalLayerOnGlassDrawableInterval {
 	instance := getSSCAMetalLayerOnGlassDrawableIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSignpostInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMetalLayerOnGlassDrawableInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSignpostInterval:"), interval)
 	return SSCAMetalLayerOnGlassDrawableIntervalFromID(rv)
 }

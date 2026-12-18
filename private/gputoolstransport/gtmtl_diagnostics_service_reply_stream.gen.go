@@ -98,6 +98,10 @@ func NewGTMTLDiagnosticsServiceReplyStream() GTMTLDiagnosticsServiceReplyStream 
 
 func NewGTMTLDiagnosticsServiceReplyStreamWithObserver(observer objectivec.IObject) GTMTLDiagnosticsServiceReplyStream {
 	instance := getGTMTLDiagnosticsServiceReplyStreamClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObserver:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLDiagnosticsServiceReplyStream{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObserver:"), observer)
 	return GTMTLDiagnosticsServiceReplyStreamFromID(rv)
 }

@@ -1321,6 +1321,10 @@ func NewCaptureMTLDevice() CaptureMTLDevice {
 
 func NewCaptureMTLDeviceWithBaseObjectCaptureContext(object objectivec.IObject, context *GTTraceContext) CaptureMTLDevice {
 	instance := getCaptureMTLDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureContext:"), object, unsafe.Pointer(context))
 	return CaptureMTLDeviceFromID(rv)
 }

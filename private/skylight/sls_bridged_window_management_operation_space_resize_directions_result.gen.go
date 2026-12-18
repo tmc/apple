@@ -94,12 +94,20 @@ func NewSLSBridgedWindowManagementOperationSpaceResizeDirectionsResult() SLSBrid
 
 func NewSLSBridgedWindowManagementOperationSpaceResizeDirectionsResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationSpaceResizeDirectionsResult {
 	instance := getSLSBridgedWindowManagementOperationSpaceResizeDirectionsResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationSpaceResizeDirectionsResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationSpaceResizeDirectionsResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationSpaceResizeDirectionsResultWithSpaceResizeDirections(directions uint64) SLSBridgedWindowManagementOperationSpaceResizeDirectionsResult {
 	instance := getSLSBridgedWindowManagementOperationSpaceResizeDirectionsResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceResizeDirections:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationSpaceResizeDirectionsResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceResizeDirections:"), directions)
 	return SLSBridgedWindowManagementOperationSpaceResizeDirectionsResultFromID(rv)
 }

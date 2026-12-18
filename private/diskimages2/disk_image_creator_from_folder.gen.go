@@ -114,6 +114,10 @@ func NewDiskImageCreatorFromFolder() DiskImageCreatorFromFolder {
 func NewDiskImageCreatorFromFolderWithURLDefaultFormatError(url foundation.NSURL, format int64) (DiskImageCreatorFromFolder, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageCreatorFromFolderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:defaultFormat:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageCreatorFromFolder{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:defaultFormat:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:defaultFormat:error:"), url, format, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -128,6 +132,10 @@ func NewDiskImageCreatorFromFolderWithURLDefaultFormatError(url foundation.NSURL
 func NewDiskImageCreatorFromFolderWithURLError(url foundation.NSURL) (DiskImageCreatorFromFolder, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageCreatorFromFolderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageCreatorFromFolder{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

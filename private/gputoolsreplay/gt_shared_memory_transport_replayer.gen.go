@@ -168,12 +168,20 @@ func NewGTSharedMemoryTransportReplayer() GTSharedMemoryTransportReplayer {
 
 func NewGTSharedMemoryTransportReplayerWithMode(mode int32) GTSharedMemoryTransportReplayer {
 	instance := getGTSharedMemoryTransportReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTSharedMemoryTransportReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:"), mode)
 	return GTSharedMemoryTransportReplayerFromID(rv)
 }
 
 func NewGTSharedMemoryTransportReplayerWithModeInitialMessageSerial(mode int32, serial uint32) GTSharedMemoryTransportReplayer {
 	instance := getGTSharedMemoryTransportReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:initialMessageSerial:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTSharedMemoryTransportReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:initialMessageSerial:"), mode, serial)
 	return GTSharedMemoryTransportReplayerFromID(rv)
 }

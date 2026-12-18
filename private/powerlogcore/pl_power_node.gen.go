@@ -149,6 +149,10 @@ func NewPLPowerNode() PLPowerNode {
 
 func NewPLPowerNodeWithNameWithFGEnergyWithBGEnergyWithFGTimeWithBGTimeWithBGAudioTimeWithBGLocationTimeWithRootNodeEnergyRows(name objectivec.IObject, fGEnergy float64, bGEnergy float64, fGTime float64, bGTime float64, time float64, time2 float64, rows objectivec.IObject) PLPowerNode {
 	instance := getPLPowerNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:withFGEnergy:withBGEnergy:withFGTime:withBGTime:withBGAudioTime:withBGLocationTime:withRootNodeEnergyRows:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLPowerNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:withFGEnergy:withBGEnergy:withFGTime:withBGTime:withBGAudioTime:withBGLocationTime:withRootNodeEnergyRows:"), name, fGEnergy, bGEnergy, fGTime, bGTime, time, time2, rows)
 	return PLPowerNodeFromID(rv)
 }

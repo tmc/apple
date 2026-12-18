@@ -122,6 +122,10 @@ func NewGTVMBufferSubRegionReplayer() GTVMBufferSubRegionReplayer {
 
 func NewGTVMBufferSubRegionReplayerWithGTVMBufferRange(gTVMBuffer objectivec.IObject, range_ foundation.NSRange) GTVMBufferSubRegionReplayer {
 	instance := getGTVMBufferSubRegionReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGTVMBuffer:range:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTVMBufferSubRegionReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGTVMBuffer:range:"), gTVMBuffer, range_)
 	return GTVMBufferSubRegionReplayerFromID(rv)
 }

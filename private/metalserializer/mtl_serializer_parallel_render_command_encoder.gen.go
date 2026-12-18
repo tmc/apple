@@ -117,12 +117,20 @@ func NewMTLSerializerParallelRenderCommandEncoder() MTLSerializerParallelRenderC
 
 func NewMTLSerializerParallelRenderCommandEncoderWithCommandBufferRenderPassDescriptor(buffer objectivec.IObject, descriptor objectivec.IObject) MTLSerializerParallelRenderCommandEncoder {
 	instance := getMTLSerializerParallelRenderCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerParallelRenderCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:"), buffer, descriptor)
 	return MTLSerializerParallelRenderCommandEncoderFromID(rv)
 }
 
 func NewMTLSerializerParallelRenderCommandEncoderWithCommandBufferRenderPassDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerParallelRenderCommandEncoder {
 	instance := getMTLSerializerParallelRenderCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:serializer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerParallelRenderCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:renderPassDescriptor:serializer:"), buffer, descriptor, serializer)
 	return MTLSerializerParallelRenderCommandEncoderFromID(rv)
 }

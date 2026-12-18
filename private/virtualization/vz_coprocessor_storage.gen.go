@@ -115,6 +115,10 @@ func NewVZCoprocessorStorage() VZCoprocessorStorage {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZCoprocessorStorageWithURL(url foundation.NSURL) VZCoprocessorStorage {
 	instance := getVZCoprocessorStorageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZCoprocessorStorage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:"), url)
 	return VZCoprocessorStorageFromID(rv)
 }

@@ -111,6 +111,10 @@ func NewVZMacBifrostDeviceConfiguration() VZMacBifrostDeviceConfiguration {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMacBifrostDeviceConfigurationWithAttachmentMMIOSize(attachment objectivec.IObject, mIOSize uint64) VZMacBifrostDeviceConfiguration {
 	instance := getVZMacBifrostDeviceConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAttachment:MMIOSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMacBifrostDeviceConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAttachment:MMIOSize:"), attachment, mIOSize)
 	return VZMacBifrostDeviceConfigurationFromID(rv)
 }

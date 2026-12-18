@@ -109,6 +109,10 @@ func NewDtGCDAsyncReadPacket() DtGCDAsyncReadPacket {
 
 func NewDtGCDAsyncReadPacketWithDataStartOffsetMaxLengthTimeoutReadLengthTerminatorTag(data objectivec.IObject, offset uint64, length uint64, timeout float64, length2 uint64, terminator objectivec.IObject, tag int64) DtGCDAsyncReadPacket {
 	instance := getDtGCDAsyncReadPacketClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:startOffset:maxLength:timeout:readLength:terminator:tag:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DtGCDAsyncReadPacket{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:startOffset:maxLength:timeout:readLength:terminator:tag:"), data, offset, length, timeout, length2, terminator, tag)
 	return DtGCDAsyncReadPacketFromID(rv)
 }

@@ -107,12 +107,20 @@ func NewDTSysmonTapMessage() DTSysmonTapMessage {
 
 func NewDTSysmonTapMessageAsKind(kind int32) DTSysmonTapMessage {
 	instance := getDTSysmonTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initAsKind:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTSysmonTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initAsKind:"), kind)
 	return DTSysmonTapMessageFromID(rv)
 }
 
 func NewDTSysmonTapMessageWithCoder(coder objectivec.IObject) DTSysmonTapMessage {
 	instance := getDTSysmonTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTSysmonTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTSysmonTapMessageFromID(rv)
 }

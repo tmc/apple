@@ -119,6 +119,10 @@ func NewVoiceTableRow() VoiceTableRow {
 
 func NewVoiceTableRowWithTitleVoiceObject(title objectivec.IObject, object objectivec.IObject) VoiceTableRow {
 	instance := getVoiceTableRowClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTitle:voiceObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VoiceTableRow{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTitle:voiceObject:"), title, object)
 	return VoiceTableRowFromID(rv)
 }

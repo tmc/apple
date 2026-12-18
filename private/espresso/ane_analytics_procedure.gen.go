@@ -104,6 +104,10 @@ func NewANEAnalyticsProcedure() ANEAnalyticsProcedure {
 
 func NewANEAnalyticsProcedureWithGroupsProcedureMetricsIndentifier(groups objectivec.IObject, metrics objectivec.IObject, indentifier objectivec.IObject) ANEAnalyticsProcedure {
 	instance := getANEAnalyticsProcedureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGroups:procedureMetrics:indentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEAnalyticsProcedure{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGroups:procedureMetrics:indentifier:"), groups, metrics, indentifier)
 	return ANEAnalyticsProcedureFromID(rv)
 }

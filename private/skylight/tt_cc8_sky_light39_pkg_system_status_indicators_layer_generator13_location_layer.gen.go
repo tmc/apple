@@ -80,12 +80,20 @@ func NewLocationLayer() LocationLayer {
 
 func NewLocationLayerWithCoder(coder objectivec.IObject) LocationLayer {
 	instance := getLocationLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return LocationLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return LocationLayerFromID(rv)
 }
 
 func NewLocationLayerWithLayer(layer objectivec.IObject) LocationLayer {
 	instance := getLocationLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLayer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return LocationLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return LocationLayerFromID(rv)
 }

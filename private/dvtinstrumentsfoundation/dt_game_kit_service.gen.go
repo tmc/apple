@@ -95,6 +95,10 @@ func NewDTGameKitService() DTGameKitService {
 
 func NewDTGameKitServiceWithChannel(channel objectivec.IObject) DTGameKitService {
 	instance := getDTGameKitServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGameKitService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTGameKitServiceFromID(rv)
 }

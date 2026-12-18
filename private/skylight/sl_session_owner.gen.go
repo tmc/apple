@@ -119,12 +119,20 @@ func NewSLSessionOwner() SLSessionOwner {
 
 func NewSLSessionOwnerWithPortAuditSessionIDCgSessionID(port uint32, id int32, id2 uint32) SLSessionOwner {
 	instance := getSLSessionOwnerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPort:auditSessionID:cgSessionID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSessionOwner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPort:auditSessionID:cgSessionID:"), port, id, id2)
 	return SLSessionOwnerFromID(rv)
 }
 
 func NewSLSessionOwnerWithXPCSerialization(xPCSerialization objectivec.IObject) SLSessionOwner {
 	instance := getSLSessionOwnerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithXPCSerialization:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSessionOwner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCSerialization:"), xPCSerialization)
 	return SLSessionOwnerFromID(rv)
 }

@@ -115,6 +115,10 @@ func NewVZMacSerialNumber() VZMacSerialNumber {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMacSerialNumberWithString(string_ objectivec.IObject) VZMacSerialNumber {
 	instance := getVZMacSerialNumberClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithString:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMacSerialNumber{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithString:"), string_)
 	return VZMacSerialNumberFromID(rv)
 }

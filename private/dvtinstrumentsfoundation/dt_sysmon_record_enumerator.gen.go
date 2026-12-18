@@ -108,6 +108,10 @@ func NewDTSysmonRecordEnumerator() DTSysmonRecordEnumerator {
 
 func NewDTSysmonRecordEnumeratorWithHeartbeatTime(time uint64) DTSysmonRecordEnumerator {
 	instance := getDTSysmonRecordEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithHeartbeatTime:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTSysmonRecordEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithHeartbeatTime:"), time)
 	return DTSysmonRecordEnumeratorFromID(rv)
 }

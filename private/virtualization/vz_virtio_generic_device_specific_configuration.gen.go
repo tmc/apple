@@ -115,6 +115,10 @@ func NewVZVirtioGenericDeviceSpecificConfiguration() VZVirtioGenericDeviceSpecif
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVirtioGenericDeviceSpecificConfigurationWithConfigurationData(data objectivec.IObject) VZVirtioGenericDeviceSpecificConfiguration {
 	instance := getVZVirtioGenericDeviceSpecificConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfigurationData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVirtioGenericDeviceSpecificConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfigurationData:"), data)
 	return VZVirtioGenericDeviceSpecificConfigurationFromID(rv)
 }

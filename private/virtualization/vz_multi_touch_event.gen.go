@@ -118,6 +118,10 @@ func NewVZMultiTouchEvent() VZMultiTouchEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMultiTouchEventWithEventView(event objectivec.IObject, view objectivec.IObject) VZMultiTouchEvent {
 	instance := getVZMultiTouchEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:view:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMultiTouchEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:view:"), event, view)
 	return VZMultiTouchEventFromID(rv)
 }
@@ -125,6 +129,10 @@ func NewVZMultiTouchEventWithEventView(event objectivec.IObject, view objectivec
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZMultiTouchEventWithTouches(touches objectivec.IObject) VZMultiTouchEvent {
 	instance := getVZMultiTouchEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTouches:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZMultiTouchEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTouches:"), touches)
 	return VZMultiTouchEventFromID(rv)
 }

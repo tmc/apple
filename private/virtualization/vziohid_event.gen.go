@@ -115,6 +115,10 @@ func NewVZIOHIDEvent() VZIOHIDEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZIOHIDEventWithIOHIDEvent(iOHIDEvent unsafe.Pointer) VZIOHIDEvent {
 	instance := getVZIOHIDEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOHIDEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZIOHIDEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOHIDEvent:"), iOHIDEvent)
 	return VZIOHIDEventFromID(rv)
 }

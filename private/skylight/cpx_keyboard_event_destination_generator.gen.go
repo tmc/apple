@@ -95,6 +95,10 @@ func NewCPXKeyboardEventDestinationGenerator() CPXKeyboardEventDestinationGenera
 
 func NewCPXKeyboardEventDestinationGeneratorWithDeliveryManagerFocusManagerSequenceTracker(manager objectivec.IObject, manager2 objectivec.IObject, tracker objectivec.IObject) CPXKeyboardEventDestinationGenerator {
 	instance := getCPXKeyboardEventDestinationGeneratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeliveryManager:focusManager:sequenceTracker:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXKeyboardEventDestinationGenerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeliveryManager:focusManager:sequenceTracker:"), manager, manager2, tracker)
 	return CPXKeyboardEventDestinationGeneratorFromID(rv)
 }

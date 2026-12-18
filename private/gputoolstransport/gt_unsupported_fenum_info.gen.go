@@ -113,12 +113,20 @@ func NewGTUnsupportedFenumInfo() GTUnsupportedFenumInfo {
 
 func NewGTUnsupportedFenumInfoWithCoder(coder objectivec.IObject) GTUnsupportedFenumInfo {
 	instance := getGTUnsupportedFenumInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTUnsupportedFenumInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTUnsupportedFenumInfoFromID(rv)
 }
 
 func NewGTUnsupportedFenumInfoWithFenumCategoryCustomMessageCustomRecoverySuggestion(fenum objectivec.IObject, category objectivec.IObject, message objectivec.IObject, suggestion objectivec.IObject) GTUnsupportedFenumInfo {
 	instance := getGTUnsupportedFenumInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFenum:category:customMessage:customRecoverySuggestion:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTUnsupportedFenumInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFenum:category:customMessage:customRecoverySuggestion:"), fenum, category, message, suggestion)
 	return GTUnsupportedFenumInfoFromID(rv)
 }

@@ -422,6 +422,10 @@ func NewVMUKernelCoreMemoryScanner() VMUKernelCoreMemoryScanner {
 
 func NewVMUKernelCoreMemoryScannerWithVMUTaskOptions(vMUTask objectivec.IObject, options uint64) VMUKernelCoreMemoryScanner {
 	instance := getVMUKernelCoreMemoryScannerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUKernelCoreMemoryScanner{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:options:"), vMUTask, options)
 	return VMUKernelCoreMemoryScannerFromID(rv)
 }

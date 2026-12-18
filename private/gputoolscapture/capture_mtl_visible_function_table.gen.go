@@ -259,12 +259,20 @@ func NewCaptureMTLVisibleFunctionTable() CaptureMTLVisibleFunctionTable {
 
 func NewCaptureMTLVisibleFunctionTableWithBaseObjectCaptureComputePipelineStateDescriptor(object objectivec.IObject, state objectivec.IObject, descriptor objectivec.IObject) CaptureMTLVisibleFunctionTable {
 	instance := getCaptureMTLVisibleFunctionTableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLVisibleFunctionTable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureComputePipelineState:descriptor:"), object, state, descriptor)
 	return CaptureMTLVisibleFunctionTableFromID(rv)
 }
 
 func NewCaptureMTLVisibleFunctionTableWithBaseObjectCaptureRenderPipelineStateDescriptor(object objectivec.IObject, state objectivec.IObject, descriptor objectivec.IObject) CaptureMTLVisibleFunctionTable {
 	instance := getCaptureMTLVisibleFunctionTableClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureRenderPipelineState:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLVisibleFunctionTable{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureRenderPipelineState:descriptor:"), object, state, descriptor)
 	return CaptureMTLVisibleFunctionTableFromID(rv)
 }

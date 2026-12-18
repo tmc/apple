@@ -131,6 +131,10 @@ func NewGTBulkDataServiceXPCProxy() GTBulkDataServiceXPCProxy {
 
 func NewGTBulkDataServiceXPCProxyWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTBulkDataServiceXPCProxy {
 	instance := getGTBulkDataServiceXPCProxyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:remoteProperties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTBulkDataServiceXPCProxy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return GTBulkDataServiceXPCProxyFromID(rv)
 }

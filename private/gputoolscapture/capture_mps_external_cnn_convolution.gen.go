@@ -116,6 +116,10 @@ func NewCaptureMPSExternalCNNConvolution() CaptureMPSExternalCNNConvolution {
 
 func NewCaptureMPSExternalCNNConvolutionWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalCNNConvolution {
 	instance := getCaptureMPSExternalCNNConvolutionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalCNNConvolution{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalCNNConvolutionFromID(rv)
 }

@@ -157,6 +157,10 @@ func NewGTMTLReplayServiceXPCProxy() GTMTLReplayServiceXPCProxy {
 
 func NewGTMTLReplayServiceXPCProxyWithConnectionServiceInfo(connection objectivec.IObject, info objectivec.IObject) GTMTLReplayServiceXPCProxy {
 	instance := getGTMTLReplayServiceXPCProxyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:serviceInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayServiceXPCProxy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:serviceInfo:"), connection, info)
 	return GTMTLReplayServiceXPCProxyFromID(rv)
 }

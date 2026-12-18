@@ -161,12 +161,20 @@ func NewSSCAMLDurationStats() SSCAMLDurationStats {
 
 func NewSSCAMLDurationStatsWithCountTotalMsMinMsMaxMsStddevMs(count uint64, ms float64, ms2 float64, ms3 float64, ms4 float64) SSCAMLDurationStats {
 	instance := getSSCAMLDurationStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCount:totalMs:minMs:maxMs:stddevMs:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMLDurationStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCount:totalMs:minMs:maxMs:stddevMs:"), count, ms, ms2, ms3, ms4)
 	return SSCAMLDurationStatsFromID(rv)
 }
 
 func NewSSCAMLDurationStatsWithMeasuredValue(value objectivec.IObject) SSCAMLDurationStats {
 	instance := getSSCAMLDurationStatsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMeasuredValue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSCAMLDurationStats{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMeasuredValue:"), value)
 	return SSCAMLDurationStatsFromID(rv)
 }

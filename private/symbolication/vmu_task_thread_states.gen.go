@@ -107,12 +107,20 @@ func NewVMUTaskThreadStates() VMUTaskThreadStates {
 
 func NewVMUTaskThreadStatesWithPidTask(pid int32, task uint32) VMUTaskThreadStates {
 	instance := getVMUTaskThreadStatesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPid:task:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskThreadStates{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPid:task:"), pid, task)
 	return VMUTaskThreadStatesFromID(rv)
 }
 
 func NewVMUTaskThreadStatesWithVMUTask(vMUTask objectivec.IObject) VMUTaskThreadStates {
 	instance := getVMUTaskThreadStatesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUTaskThreadStates{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:"), vMUTask)
 	return VMUTaskThreadStatesFromID(rv)
 }

@@ -116,6 +116,10 @@ func NewVZVirtualMachineConfigurationEncoder() VZVirtualMachineConfigurationEnco
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVirtualMachineConfigurationEncoderWithBaseURL(url foundation.NSURL) VZVirtualMachineConfigurationEncoder {
 	instance := getVZVirtualMachineConfigurationEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVirtualMachineConfigurationEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseURL:"), url)
 	return VZVirtualMachineConfigurationEncoderFromID(rv)
 }

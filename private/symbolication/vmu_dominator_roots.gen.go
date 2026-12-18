@@ -92,6 +92,10 @@ func NewVMUDominatorRoots() VMUDominatorRoots {
 
 func NewVMUDominatorRootsWithDominatorGraph(graph objectivec.IObject) VMUDominatorRoots {
 	instance := getVMUDominatorRootsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDominatorGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDominatorRoots{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDominatorGraph:"), graph)
 	return VMUDominatorRootsFromID(rv)
 }

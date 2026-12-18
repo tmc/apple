@@ -162,6 +162,10 @@ func NewCaptureMTLPipelineLibrary() CaptureMTLPipelineLibrary {
 
 func NewCaptureMTLPipelineLibraryWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLPipelineLibrary {
 	instance := getCaptureMTLPipelineLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLPipelineLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLPipelineLibraryFromID(rv)
 }

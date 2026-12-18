@@ -117,6 +117,10 @@ func NewVZUnixSocketBifrostAttachment() VZUnixSocketBifrostAttachment {
 func NewVZUnixSocketBifrostAttachmentWithPathError(path objectivec.IObject) (VZUnixSocketBifrostAttachment, error) {
 	var errorPtr objc.ID
 	instance := getVZUnixSocketBifrostAttachmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPath:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZUnixSocketBifrostAttachment{}, &objc.UnrecognizedSelectorError{Selector: "initWithPath:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPath:error:"), path, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZUnixSocketBifrostAttachment{}, foundation.NSErrorFrom(errorPtr)

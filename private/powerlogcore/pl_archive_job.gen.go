@@ -158,6 +158,10 @@ func NewPLArchiveJob() PLArchiveJob {
 
 func NewPLArchiveJobWithManagerAndArchiveEntry(manager objectivec.IObject, entry objectivec.IObject) PLArchiveJob {
 	instance := getPLArchiveJobClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithManager:andArchiveEntry:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveJob{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithManager:andArchiveEntry:"), manager, entry)
 	return PLArchiveJobFromID(rv)
 }

@@ -104,6 +104,10 @@ func NewETImagePreprocessor() ETImagePreprocessor {
 
 func NewETImagePreprocessorWithImagePreprocessParams(params objectivec.IObject) ETImagePreprocessor {
 	instance := getETImagePreprocessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithImagePreprocessParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETImagePreprocessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImagePreprocessParams:"), params)
 	return ETImagePreprocessorFromID(rv)
 }

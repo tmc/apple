@@ -170,6 +170,10 @@ func NewVZUSBPassthroughDevice() VZUSBPassthroughDevice {
 func NewVZUSBPassthroughDeviceWithConfigurationError(configuration objectivec.IObject) (VZUSBPassthroughDevice, error) {
 	var errorPtr objc.ID
 	instance := getVZUSBPassthroughDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZUSBPassthroughDevice{}, &objc.UnrecognizedSelectorError{Selector: "initWithConfiguration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:error:"), configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZUSBPassthroughDevice{}, foundation.NSErrorFrom(errorPtr)

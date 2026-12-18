@@ -104,6 +104,10 @@ func NewMTLByteIterator() MTLByteIterator {
 
 func NewMTLByteIteratorWithBufferWithLength(buffer unsafe.Pointer, length uint64) MTLByteIterator {
 	instance := getMTLByteIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBuffer:withLength:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLByteIterator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:withLength:"), buffer, length)
 	return MTLByteIteratorFromID(rv)
 }

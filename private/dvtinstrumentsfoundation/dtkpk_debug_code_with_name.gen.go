@@ -101,12 +101,20 @@ func NewDTKPKDebugCodeWithName() DTKPKDebugCodeWithName {
 
 func NewDTKPKDebugCodeWithNameWithCoder(coder objectivec.IObject) DTKPKDebugCodeWithName {
 	instance := getDTKPKDebugCodeWithNameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPKDebugCodeWithName{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTKPKDebugCodeWithNameFromID(rv)
 }
 
 func NewDTKPKDebugCodeWithNameWithValueName(value uint32, name objectivec.IObject) DTKPKDebugCodeWithName {
 	instance := getDTKPKDebugCodeWithNameClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithValue:name:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPKDebugCodeWithName{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithValue:name:"), value, name)
 	return DTKPKDebugCodeWithNameFromID(rv)
 }

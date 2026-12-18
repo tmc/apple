@@ -98,6 +98,10 @@ func NewCaptureMPSExternalCNNBinary() CaptureMPSExternalCNNBinary {
 
 func NewCaptureMPSExternalCNNBinaryWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalCNNBinary {
 	instance := getCaptureMPSExternalCNNBinaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalCNNBinary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalCNNBinaryFromID(rv)
 }

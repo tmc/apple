@@ -193,6 +193,10 @@ func NewCaptureMTL4Compiler() CaptureMTL4Compiler {
 
 func NewCaptureMTL4CompilerWithBaseObjectCaptureDeviceDescriptor(object objectivec.IObject, device objectivec.IObject, descriptor objectivec.IObject) CaptureMTL4Compiler {
 	instance := getCaptureMTL4CompilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:descriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4Compiler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:descriptor:"), object, device, descriptor)
 	return CaptureMTL4CompilerFromID(rv)
 }

@@ -107,12 +107,20 @@ func NewGTReplayShaderDebugPostTessellationVertex() GTReplayShaderDebugPostTesse
 
 func NewGTReplayShaderDebugPostTessellationVertexNoRequestID() GTReplayShaderDebugPostTessellationVertex {
 	instance := getGTReplayShaderDebugPostTessellationVertexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayShaderDebugPostTessellationVertex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayShaderDebugPostTessellationVertexFromID(rv)
 }
 
 func NewGTReplayShaderDebugPostTessellationVertexWithCoder(coder objectivec.IObject) GTReplayShaderDebugPostTessellationVertex {
 	instance := getGTReplayShaderDebugPostTessellationVertexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayShaderDebugPostTessellationVertex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayShaderDebugPostTessellationVertexFromID(rv)
 }

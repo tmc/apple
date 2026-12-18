@@ -100,12 +100,20 @@ func NewGTReplayDecodeAB() GTReplayDecodeAB {
 
 func NewGTReplayDecodeABNoRequestID() GTReplayDecodeAB {
 	instance := getGTReplayDecodeABClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayDecodeAB{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayDecodeABFromID(rv)
 }
 
 func NewGTReplayDecodeABWithCoder(coder objectivec.IObject) GTReplayDecodeAB {
 	instance := getGTReplayDecodeABClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayDecodeAB{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayDecodeABFromID(rv)
 }

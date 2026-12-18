@@ -233,12 +233,20 @@ func NewCaptureMTLFunction() CaptureMTLFunction {
 
 func NewCaptureMTLFunctionWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLFunction {
 	instance := getCaptureMTLFunctionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFunction{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLFunctionFromID(rv)
 }
 
 func NewCaptureMTLFunctionWithBaseObjectCaptureLibrary(object objectivec.IObject, library objectivec.IObject) CaptureMTLFunction {
 	instance := getCaptureMTLFunctionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureLibrary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLFunction{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureLibrary:"), object, library)
 	return CaptureMTLFunctionFromID(rv)
 }

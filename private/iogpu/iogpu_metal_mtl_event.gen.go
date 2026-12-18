@@ -120,24 +120,40 @@ func NewIOGPUMetalMTLEvent() IOGPUMetalMTLEvent {
 
 func NewIOGPUMetalMTLEventWithDevice(device objectivec.IObject) IOGPUMetalMTLEvent {
 	instance := getIOGPUMetalMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMetalMTLEventFromID(rv)
 }
 
 func NewIOGPUMetalMTLEventWithDeviceOptions(device objectivec.IObject, options uint64) IOGPUMetalMTLEvent {
 	instance := getIOGPUMetalMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:options:"), device, options)
 	return IOGPUMetalMTLEventFromID(rv)
 }
 
 func NewIOGPUMetalMTLEventWithDeviceRef(ref *IOGPUDevice) IOGPUMetalMTLEvent {
 	instance := getIOGPUMetalMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeviceRef:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:"), ref)
 	return IOGPUMetalMTLEventFromID(rv)
 }
 
 func NewIOGPUMetalMTLEventWithDeviceRefOptions(ref *IOGPUDevice, options uint64) IOGPUMetalMTLEvent {
 	instance := getIOGPUMetalMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeviceRef:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRef:options:"), ref, options)
 	return IOGPUMetalMTLEventFromID(rv)
 }

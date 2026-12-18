@@ -162,30 +162,50 @@ func NewVMUVMRegionIdentifier() VMUVMRegionIdentifier {
 
 func NewVMUVMRegionIdentifierWithGraphOptions(graph objectivec.IObject, options uint64) VMUVMRegionIdentifier {
 	instance := getVMUVMRegionIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegionIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:options:"), graph, options)
 	return VMUVMRegionIdentifierFromID(rv)
 }
 
 func NewVMUVMRegionIdentifierWithTask(task uint32) VMUVMRegionIdentifier {
 	instance := getVMUVMRegionIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegionIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUVMRegionIdentifierFromID(rv)
 }
 
 func NewVMUVMRegionIdentifierWithTaskOptions(task uint32, options uint64) VMUVMRegionIdentifier {
 	instance := getVMUVMRegionIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegionIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:options:"), task, options)
 	return VMUVMRegionIdentifierFromID(rv)
 }
 
 func NewVMUVMRegionIdentifierWithTaskPidOptions(task uint32, pid int32, options uint64) VMUVMRegionIdentifier {
 	instance := getVMUVMRegionIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:pid:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegionIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:pid:options:"), task, pid, options)
 	return VMUVMRegionIdentifierFromID(rv)
 }
 
 func NewVMUVMRegionIdentifierWithVMUTaskOptions(vMUTask objectivec.IObject, options uint64) VMUVMRegionIdentifier {
 	instance := getVMUVMRegionIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegionIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:options:"), vMUTask, options)
 	return VMUVMRegionIdentifierFromID(rv)
 }

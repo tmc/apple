@@ -100,6 +100,10 @@ func NewPluginDiskImageGraphNode() PluginDiskImageGraphNode {
 func NewPluginDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec.IObject, dir objectivec.IObject) (PluginDiskImageGraphNode, error) {
 	var errorPtr objc.ID
 	instance := getPluginDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionary:workDir:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PluginDiskImageGraphNode{}, &objc.UnrecognizedSelectorError{Selector: "initWithDictionary:workDir:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionary:workDir:error:"), dictionary, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -113,12 +117,20 @@ func NewPluginDiskImageGraphNodeWithDictionaryWorkDirError(dictionary objectivec
 
 func NewPluginDiskImageGraphNodeWithPluginNamePluginParamsTagUUIDParentNodeMetadataIsCache(name objectivec.IObject, params objectivec.IObject, tag objectivec.IObject, uid objectivec.IObject, node objectivec.IObject, metadata objectivec.IObject, cache bool) PluginDiskImageGraphNode {
 	instance := getPluginDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPluginName:pluginParams:tag:UUID:parentNode:metadata:isCache:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PluginDiskImageGraphNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginParams:tag:UUID:parentNode:metadata:isCache:"), name, params, tag, uid, node, metadata, cache)
 	return PluginDiskImageGraphNodeFromID(rv)
 }
 
 func NewPluginDiskImageGraphNodeWithTagUUIDParentNodeMetadataIsCache(tag objectivec.IObject, uid objectivec.IObject, node objectivec.IObject, metadata objectivec.IObject, cache bool) PluginDiskImageGraphNode {
 	instance := getPluginDiskImageGraphNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTag:UUID:parentNode:metadata:isCache:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PluginDiskImageGraphNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTag:UUID:parentNode:metadata:isCache:"), tag, uid, node, metadata, cache)
 	return PluginDiskImageGraphNodeFromID(rv)
 }

@@ -80,6 +80,10 @@ func NewCaptureMPSExternalCNNSoftMax() CaptureMPSExternalCNNSoftMax {
 
 func NewCaptureMPSExternalCNNSoftMaxWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalCNNSoftMax {
 	instance := getCaptureMPSExternalCNNSoftMaxClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalCNNSoftMax{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalCNNSoftMaxFromID(rv)
 }

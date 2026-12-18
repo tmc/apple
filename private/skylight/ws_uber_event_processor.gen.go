@@ -111,6 +111,10 @@ func NewWSUberEventProcessor() WSUberEventProcessor {
 
 func NewWSUberEventProcessorWithSession(session *CGXSession) WSUberEventProcessor {
 	instance := getWSUberEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSUberEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSUberEventProcessorFromID(rv)
 }

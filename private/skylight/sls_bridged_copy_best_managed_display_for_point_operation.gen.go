@@ -98,12 +98,20 @@ func NewSLSBridgedCopyBestManagedDisplayForPointOperation() SLSBridgedCopyBestMa
 
 func NewSLSBridgedCopyBestManagedDisplayForPointOperationWithCoder(coder objectivec.IObject) SLSBridgedCopyBestManagedDisplayForPointOperation {
 	instance := getSLSBridgedCopyBestManagedDisplayForPointOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopyBestManagedDisplayForPointOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedCopyBestManagedDisplayForPointOperationFromID(rv)
 }
 
 func NewSLSBridgedCopyBestManagedDisplayForPointOperationWithPoint(point corefoundation.CGPoint) SLSBridgedCopyBestManagedDisplayForPointOperation {
 	instance := getSLSBridgedCopyBestManagedDisplayForPointOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPoint:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopyBestManagedDisplayForPointOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPoint:"), point)
 	return SLSBridgedCopyBestManagedDisplayForPointOperationFromID(rv)
 }

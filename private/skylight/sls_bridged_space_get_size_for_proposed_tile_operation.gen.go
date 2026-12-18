@@ -102,12 +102,20 @@ func NewSLSBridgedSpaceGetSizeForProposedTileOperation() SLSBridgedSpaceGetSizeF
 
 func NewSLSBridgedSpaceGetSizeForProposedTileOperationWithCoder(coder objectivec.IObject) SLSBridgedSpaceGetSizeForProposedTileOperation {
 	instance := getSLSBridgedSpaceGetSizeForProposedTileOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceGetSizeForProposedTileOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedSpaceGetSizeForProposedTileOperationFromID(rv)
 }
 
 func NewSLSBridgedSpaceGetSizeForProposedTileOperationWithSpaceIDValues(id uint64, values objectivec.IObject) SLSBridgedSpaceGetSizeForProposedTileOperation {
 	instance := getSLSBridgedSpaceGetSizeForProposedTileOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpaceID:values:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedSpaceGetSizeForProposedTileOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpaceID:values:"), id, values)
 	return SLSBridgedSpaceGetSizeForProposedTileOperationFromID(rv)
 }

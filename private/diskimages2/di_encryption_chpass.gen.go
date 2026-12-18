@@ -103,12 +103,20 @@ func NewDIEncryptionChpass() DIEncryptionChpass {
 
 func NewDIEncryptionChpassWithCoder(coder objectivec.IObject) DIEncryptionChpass {
 	instance := getDIEncryptionChpassClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionChpass{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIEncryptionChpassFromID(rv)
 }
 
 func NewDIEncryptionChpassWithParams(params objectivec.IObject) DIEncryptionChpass {
 	instance := getDIEncryptionChpassClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionChpass{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return DIEncryptionChpassFromID(rv)
 }

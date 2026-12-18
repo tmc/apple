@@ -98,12 +98,20 @@ func NewSLSBridgedRemoveWindowsFromSpacesOperation() SLSBridgedRemoveWindowsFrom
 
 func NewSLSBridgedRemoveWindowsFromSpacesOperationWithCoder(coder objectivec.IObject) SLSBridgedRemoveWindowsFromSpacesOperation {
 	instance := getSLSBridgedRemoveWindowsFromSpacesOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedRemoveWindowsFromSpacesOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedRemoveWindowsFromSpacesOperationFromID(rv)
 }
 
 func NewSLSBridgedRemoveWindowsFromSpacesOperationWithWindowsSpaces(windows objectivec.IObject, spaces objectivec.IObject) SLSBridgedRemoveWindowsFromSpacesOperation {
 	instance := getSLSBridgedRemoveWindowsFromSpacesOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithWindows:spaces:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedRemoveWindowsFromSpacesOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWindows:spaces:"), windows, spaces)
 	return SLSBridgedRemoveWindowsFromSpacesOperationFromID(rv)
 }

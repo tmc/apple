@@ -91,6 +91,10 @@ func NewSignpostSupportSubsystemCategoryWhitelist() SignpostSupportSubsystemCate
 
 func NewSignpostSupportSubsystemCategoryWhitelistWithEntries(entries objectivec.IObject) SignpostSupportSubsystemCategoryWhitelist {
 	instance := getSignpostSupportSubsystemCategoryWhitelistClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntries:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportSubsystemCategoryWhitelist{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntries:"), entries)
 	return SignpostSupportSubsystemCategoryWhitelistFromID(rv)
 }

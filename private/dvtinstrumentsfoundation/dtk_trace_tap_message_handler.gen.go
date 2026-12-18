@@ -80,6 +80,10 @@ func NewDTKTraceTapMessageHandler() DTKTraceTapMessageHandler {
 
 func NewDTKTraceTapMessageHandlerWithConfig(config objectivec.IObject) DTKTraceTapMessageHandler {
 	instance := getDTKTraceTapMessageHandlerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKTraceTapMessageHandler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTKTraceTapMessageHandlerFromID(rv)
 }

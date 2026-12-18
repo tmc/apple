@@ -111,6 +111,10 @@ func NewDTGPUAGXCounterSourceGroup() DTGPUAGXCounterSourceGroup {
 
 func NewDTGPUAGXCounterSourceGroupWithSourceGroupSelectsApsSelectsProfile(group objectivec.IObject, selects objectivec.IObject, selects2 objectivec.IObject, profile uint64) DTGPUAGXCounterSourceGroup {
 	instance := getDTGPUAGXCounterSourceGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSourceGroup:selects:apsSelects:profile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUAGXCounterSourceGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSourceGroup:selects:apsSelects:profile:"), group, selects, selects2, profile)
 	return DTGPUAGXCounterSourceGroupFromID(rv)
 }

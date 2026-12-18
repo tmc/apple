@@ -206,6 +206,10 @@ func NewSOVoiceObject() SOVoiceObject {
 
 func NewSOVoiceObjectWithVoiceIdentifier(voice objectivec.IObject, identifier objectivec.IObject) SOVoiceObject {
 	instance := getSOVoiceObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVoice:identifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOVoiceObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVoice:identifier:"), voice, identifier)
 	return SOVoiceObjectFromID(rv)
 }

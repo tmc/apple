@@ -97,6 +97,10 @@ func NewETDataSourceWithExtractor() ETDataSourceWithExtractor {
 
 func NewETDataSourceWithExtractorWithDataSourceExtractor(source objectivec.IObject, extractor objectivec.IObject) ETDataSourceWithExtractor {
 	instance := getETDataSourceWithExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDataSource:extractor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETDataSourceWithExtractor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataSource:extractor:"), source, extractor)
 	return ETDataSourceWithExtractorFromID(rv)
 }

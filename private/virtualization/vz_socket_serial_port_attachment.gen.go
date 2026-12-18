@@ -125,6 +125,10 @@ func NewVZSocketSerialPortAttachment() VZSocketSerialPortAttachment {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZSocketSerialPortAttachmentWithModeAddress(mode int64, address *Sockaddr) VZSocketSerialPortAttachment {
 	instance := getVZSocketSerialPortAttachmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:address:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSocketSerialPortAttachment{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:address:"), mode, unsafe.Pointer(address))
 	return VZSocketSerialPortAttachmentFromID(rv)
 }
@@ -132,6 +136,10 @@ func NewVZSocketSerialPortAttachmentWithModeAddress(mode int64, address *Sockadd
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZSocketSerialPortAttachmentWithModeUnixSocketAddress(mode int64, address *SockaddrUn) VZSocketSerialPortAttachment {
 	instance := getVZSocketSerialPortAttachmentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMode:unixSocketAddress:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSocketSerialPortAttachment{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMode:unixSocketAddress:"), mode, unsafe.Pointer(address))
 	return VZSocketSerialPortAttachmentFromID(rv)
 }

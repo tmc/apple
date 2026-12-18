@@ -260,6 +260,10 @@ func NewVMUDirectedGraph() VMUDirectedGraph {
 func NewVMUDirectedGraphWithArchivedVersionOptionsDiskLogsError(archived objectivec.IObject, version int64, options uint64, logs objectivec.IObject) (VMUDirectedGraph, error) {
 	var errorPtr objc.ID
 	instance := getVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDirectedGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithArchived:version:options:diskLogs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchived:version:options:diskLogs:error:"), archived, version, options, logs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -273,12 +277,20 @@ func NewVMUDirectedGraphWithArchivedVersionOptionsDiskLogsError(archived objecti
 
 func NewVMUDirectedGraphWithNodes(nodes uint32) VMUDirectedGraph {
 	instance := getVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNodes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDirectedGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNodes:"), nodes)
 	return VMUDirectedGraphFromID(rv)
 }
 
 func NewVMUDirectedGraphWithPlistRepresentation(representation objectivec.IObject) VMUDirectedGraph {
 	instance := getVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDirectedGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:"), representation)
 	return VMUDirectedGraphFromID(rv)
 }
@@ -286,6 +298,10 @@ func NewVMUDirectedGraphWithPlistRepresentation(representation objectivec.IObjec
 func NewVMUDirectedGraphWithPlistRepresentationError(representation objectivec.IObject) (VMUDirectedGraph, error) {
 	var errorPtr objc.ID
 	instance := getVMUDirectedGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlistRepresentation:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDirectedGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPlistRepresentation:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlistRepresentation:error:"), representation, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

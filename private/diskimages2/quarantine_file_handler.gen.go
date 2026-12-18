@@ -116,6 +116,10 @@ func NewQuarantineFileHandler() QuarantineFileHandler {
 func NewQuarantineFileHandlerWithFDError(fd int32) (QuarantineFileHandler, error) {
 	var errorPtr objc.ID
 	instance := getQuarantineFileHandlerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFD:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return QuarantineFileHandler{}, &objc.UnrecognizedSelectorError{Selector: "initWithFD:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFD:error:"), fd, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -130,6 +134,10 @@ func NewQuarantineFileHandlerWithFDError(fd int32) (QuarantineFileHandler, error
 func NewQuarantineFileHandlerWithFlagError(flag uint32) (QuarantineFileHandler, error) {
 	var errorPtr objc.ID
 	instance := getQuarantineFileHandlerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFlag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return QuarantineFileHandler{}, &objc.UnrecognizedSelectorError{Selector: "initWithFlag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFlag:error:"), flag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

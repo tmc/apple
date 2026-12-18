@@ -186,6 +186,10 @@ func NewVZVNCServer() VZVNCServer {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVNCServerWithBonjourServiceName(name objectivec.IObject) VZVNCServer {
 	instance := getVZVNCServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBonjourServiceName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVNCServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBonjourServiceName:"), name)
 	return VZVNCServerFromID(rv)
 }
@@ -193,6 +197,10 @@ func NewVZVNCServerWithBonjourServiceName(name objectivec.IObject) VZVNCServer {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVNCServerWithBonjourServiceNameQueue(name objectivec.IObject, queue objectivec.IObject) VZVNCServer {
 	instance := getVZVNCServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBonjourServiceName:queue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVNCServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBonjourServiceName:queue:"), name, queue)
 	return VZVNCServerFromID(rv)
 }
@@ -200,6 +208,10 @@ func NewVZVNCServerWithBonjourServiceNameQueue(name objectivec.IObject, queue ob
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVNCServerWithBonjourServiceNameQueueSecurityConfiguration(name objectivec.IObject, queue objectivec.IObject, configuration objectivec.IObject) VZVNCServer {
 	instance := getVZVNCServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBonjourServiceName:queue:securityConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVNCServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBonjourServiceName:queue:securityConfiguration:"), name, queue, configuration)
 	return VZVNCServerFromID(rv)
 }
@@ -207,6 +219,10 @@ func NewVZVNCServerWithBonjourServiceNameQueueSecurityConfiguration(name objecti
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVNCServerWithPort(port uint16) VZVNCServer {
 	instance := getVZVNCServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPort:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVNCServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPort:"), port)
 	return VZVNCServerFromID(rv)
 }
@@ -214,6 +230,10 @@ func NewVZVNCServerWithPort(port uint16) VZVNCServer {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVNCServerWithPortQueue(port uint16, queue objectivec.IObject) VZVNCServer {
 	instance := getVZVNCServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPort:queue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVNCServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPort:queue:"), port, queue)
 	return VZVNCServerFromID(rv)
 }
@@ -221,6 +241,10 @@ func NewVZVNCServerWithPortQueue(port uint16, queue objectivec.IObject) VZVNCSer
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVNCServerWithPortQueueSecurityConfiguration(port uint16, queue objectivec.IObject, configuration objectivec.IObject) VZVNCServer {
 	instance := getVZVNCServerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPort:queue:securityConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVNCServer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPort:queue:securityConfiguration:"), port, queue, configuration)
 	return VZVNCServerFromID(rv)
 }

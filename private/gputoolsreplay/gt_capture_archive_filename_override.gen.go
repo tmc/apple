@@ -113,6 +113,10 @@ func NewGTCaptureArchiveFilenameOverride() GTCaptureArchiveFilenameOverride {
 
 func NewGTCaptureArchiveFilenameOverrideWithCoder(coder objectivec.IObject) GTCaptureArchiveFilenameOverride {
 	instance := getGTCaptureArchiveFilenameOverrideClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureArchiveFilenameOverride{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureArchiveFilenameOverrideFromID(rv)
 }

@@ -107,6 +107,10 @@ func NewSignpostRenderAccumulatedState() SignpostRenderAccumulatedState {
 
 func NewSignpostRenderAccumulatedStateWithFrameSeed(seed uint32) SignpostRenderAccumulatedState {
 	instance := getSignpostRenderAccumulatedStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrameSeed:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostRenderAccumulatedState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrameSeed:"), seed)
 	return SignpostRenderAccumulatedStateFromID(rv)
 }

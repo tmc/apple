@@ -121,6 +121,10 @@ func NewPLStorageOperator() PLStorageOperator {
 
 func NewPLStorageOperatorForTest() PLStorageOperator {
 	instance := getPLStorageOperatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForTest")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLStorageOperator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTest"))
 	return PLStorageOperatorFromID(rv)
 }

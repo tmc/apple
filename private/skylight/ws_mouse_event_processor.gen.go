@@ -80,6 +80,10 @@ func NewWSMouseEventProcessor() WSMouseEventProcessor {
 
 func NewWSMouseEventProcessorWithSession(session *CGXSession) WSMouseEventProcessor {
 	instance := getWSMouseEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSMouseEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSMouseEventProcessorFromID(rv)
 }

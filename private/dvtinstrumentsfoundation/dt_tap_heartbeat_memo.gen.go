@@ -96,6 +96,10 @@ func NewDTTapHeartbeatMemo() DTTapHeartbeatMemo {
 
 func NewDTTapHeartbeatMemoWithTimestamp(timestamp uint64) DTTapHeartbeatMemo {
 	instance := getDTTapHeartbeatMemoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTimestamp:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapHeartbeatMemo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTimestamp:"), timestamp)
 	return DTTapHeartbeatMemoFromID(rv)
 }

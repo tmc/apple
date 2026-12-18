@@ -94,12 +94,20 @@ func NewSignpostHIDLatencyInterval() SignpostHIDLatencyInterval {
 
 func NewSignpostHIDLatencyIntervalWithInterval(interval objectivec.IObject) SignpostHIDLatencyInterval {
 	instance := getSignpostHIDLatencyIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostHIDLatencyInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostHIDLatencyIntervalFromID(rv)
 }
 
 func NewSignpostHIDLatencyIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostHIDLatencyInterval {
 	instance := getSignpostHIDLatencyIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostHIDLatencyInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostHIDLatencyIntervalFromID(rv)
 }

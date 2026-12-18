@@ -374,6 +374,10 @@ func NewAVVoiceController() AVVoiceController {
 func NewAVVoiceControllerVoiceControllerForClientWithError(client int64) (AVVoiceController, error) {
 	var errorPtr objc.ID
 	instance := getAVVoiceControllerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initVoiceControllerForClient:withError:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVoiceController{}, &objc.UnrecognizedSelectorError{Selector: "initVoiceControllerForClient:withError:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initVoiceControllerForClient:withError:"), client, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -389,6 +393,10 @@ func NewAVVoiceControllerVoiceControllerForClientWithError(client int64) (AVVoic
 func NewAVVoiceControllerWithError() (AVVoiceController, error) {
 	var errorPtr objc.ID
 	instance := getAVVoiceControllerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithError:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVoiceController{}, &objc.UnrecognizedSelectorError{Selector: "initWithError:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

@@ -80,6 +80,10 @@ func NewWSSidecar2EventProcessor() WSSidecar2EventProcessor {
 
 func NewWSSidecar2EventProcessorWithSession(session *CGXSession) WSSidecar2EventProcessor {
 	instance := getWSSidecar2EventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSSidecar2EventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSSidecar2EventProcessorFromID(rv)
 }

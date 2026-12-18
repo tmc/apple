@@ -110,6 +110,10 @@ func NewDVTSecureSocketProxyBufferPool() DVTSecureSocketProxyBufferPool {
 
 func NewDVTSecureSocketProxyBufferPoolWithCountBufferSize(count int32, size uint64) DVTSecureSocketProxyBufferPool {
 	instance := getDVTSecureSocketProxyBufferPoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCount:bufferSize:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DVTSecureSocketProxyBufferPool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCount:bufferSize:"), count, size)
 	return DVTSecureSocketProxyBufferPoolFromID(rv)
 }

@@ -434,18 +434,30 @@ func NewPLSubmissionConfig() PLSubmissionConfig {
 
 func NewPLSubmissionConfigWithPayload(payload objectivec.IObject) PLSubmissionConfig {
 	instance := getPLSubmissionConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPayload:"), payload)
 	return PLSubmissionConfigFromID(rv)
 }
 
 func NewPLSubmissionConfigWithReasonType(type_ int16) PLSubmissionConfig {
 	instance := getPLSubmissionConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithReasonType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithReasonType:"), type_)
 	return PLSubmissionConfigFromID(rv)
 }
 
 func NewPLSubmissionConfigWithReasonTypeDRConfig(type_ int16, rConfig objectivec.IObject) PLSubmissionConfig {
 	instance := getPLSubmissionConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithReasonType:DRConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLSubmissionConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithReasonType:DRConfig:"), type_, rConfig)
 	return PLSubmissionConfigFromID(rv)
 }

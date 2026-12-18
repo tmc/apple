@@ -128,6 +128,10 @@ func NewTTSVoiceResourceAsset() TTSVoiceResourceAsset {
 
 func NewTTSVoiceResourceAssetWithCoder(coder objectivec.IObject) TTSVoiceResourceAsset {
 	instance := getTTSVoiceResourceAssetClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSVoiceResourceAsset{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return TTSVoiceResourceAssetFromID(rv)
 }

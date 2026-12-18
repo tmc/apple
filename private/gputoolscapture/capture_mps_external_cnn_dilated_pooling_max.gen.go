@@ -80,6 +80,10 @@ func NewCaptureMPSExternalCNNDilatedPoolingMax() CaptureMPSExternalCNNDilatedPoo
 
 func NewCaptureMPSExternalCNNDilatedPoolingMaxWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalCNNDilatedPoolingMax {
 	instance := getCaptureMPSExternalCNNDilatedPoolingMaxClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalCNNDilatedPoolingMax{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalCNNDilatedPoolingMaxFromID(rv)
 }

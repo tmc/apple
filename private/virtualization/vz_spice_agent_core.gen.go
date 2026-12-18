@@ -147,6 +147,10 @@ func NewVZSpiceAgentCore() VZSpiceAgentCore {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZSpiceAgentCoreWithPasteboardQueueCapabilitiesInputOutput(pasteboard objectivec.IObject, queue dispatch.Queue, capabilities objectivec.IObject, input *FileDescriptor, output *FileDescriptor) VZSpiceAgentCore {
 	instance := getVZSpiceAgentCoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPasteboard:queue:capabilities:input:output:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSpiceAgentCore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPasteboard:queue:capabilities:input:output:"), pasteboard, uintptr(queue.Handle()), capabilities, unsafe.Pointer(input), unsafe.Pointer(output))
 	return VZSpiceAgentCoreFromID(rv)
 }

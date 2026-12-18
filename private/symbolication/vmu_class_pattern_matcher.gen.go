@@ -113,6 +113,10 @@ func NewVMUClassPatternMatcher() VMUClassPatternMatcher {
 func NewVMUClassPatternMatcherWithPatternForArgumentError(pattern objectivec.IObject, argument objectivec.IObject) (VMUClassPatternMatcher, error) {
 	var errorPtr objc.ID
 	instance := getVMUClassPatternMatcherClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPattern:forArgument:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUClassPatternMatcher{}, &objc.UnrecognizedSelectorError{Selector: "initWithPattern:forArgument:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:forArgument:error:"), pattern, argument, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

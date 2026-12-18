@@ -98,12 +98,20 @@ func NewSLSBridgedCopyBestManagedDisplayForRectOperation() SLSBridgedCopyBestMan
 
 func NewSLSBridgedCopyBestManagedDisplayForRectOperationWithCoder(coder objectivec.IObject) SLSBridgedCopyBestManagedDisplayForRectOperation {
 	instance := getSLSBridgedCopyBestManagedDisplayForRectOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopyBestManagedDisplayForRectOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedCopyBestManagedDisplayForRectOperationFromID(rv)
 }
 
 func NewSLSBridgedCopyBestManagedDisplayForRectOperationWithRect(rect corefoundation.CGRect) SLSBridgedCopyBestManagedDisplayForRectOperation {
 	instance := getSLSBridgedCopyBestManagedDisplayForRectOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRect:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedCopyBestManagedDisplayForRectOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRect:"), rect)
 	return SLSBridgedCopyBestManagedDisplayForRectOperationFromID(rv)
 }

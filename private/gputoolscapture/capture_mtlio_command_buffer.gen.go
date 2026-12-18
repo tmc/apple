@@ -199,6 +199,10 @@ func NewCaptureMTLIOCommandBuffer() CaptureMTLIOCommandBuffer {
 
 func NewCaptureMTLIOCommandBufferWithBaseObjectCaptureIOCommandQueue(object objectivec.IObject, queue objectivec.IObject) CaptureMTLIOCommandBuffer {
 	instance := getCaptureMTLIOCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureIOCommandQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIOCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureIOCommandQueue:"), object, queue)
 	return CaptureMTLIOCommandBufferFromID(rv)
 }

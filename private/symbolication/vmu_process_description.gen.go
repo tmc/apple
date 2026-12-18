@@ -238,18 +238,30 @@ func NewVMUProcessDescription() VMUProcessDescription {
 
 func NewVMUProcessDescriptionWithPidOrTask(pid int32, task uint32) VMUProcessDescription {
 	instance := getVMUProcessDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPid:orTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPid:orTask:"), pid, task)
 	return VMUProcessDescriptionFromID(rv)
 }
 
 func NewVMUProcessDescriptionWithTaskGetBinariesList(task uint32, list bool) VMUProcessDescription {
 	instance := getVMUProcessDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:getBinariesList:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:getBinariesList:"), task, list)
 	return VMUProcessDescriptionFromID(rv)
 }
 
 func NewVMUProcessDescriptionWithVMUTaskMemoryCacheGetBinariesList(cache objectivec.IObject, list bool) VMUProcessDescription {
 	instance := getVMUProcessDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTaskMemoryCache:getBinariesList:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcessDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTaskMemoryCache:getBinariesList:"), cache, list)
 	return VMUProcessDescriptionFromID(rv)
 }

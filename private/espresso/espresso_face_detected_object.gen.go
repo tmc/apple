@@ -129,6 +129,10 @@ func NewEspressoFaceDetectedObject() EspressoFaceDetectedObject {
 
 func NewEspressoFaceDetectedObjectWithOptionsXlocYlocSizeConfidence(xloc float32, yloc float32, size float32, confidence float32) EspressoFaceDetectedObject {
 	instance := getEspressoFaceDetectedObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOptionsXloc:yloc:size:confidence:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoFaceDetectedObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptionsXloc:yloc:size:confidence:"), xloc, yloc, size, confidence)
 	return EspressoFaceDetectedObjectFromID(rv)
 }

@@ -101,6 +101,10 @@ func NewCGXConnectionBox() CGXConnectionBox {
 
 func NewCGXConnectionBoxWithCGXConnection(cGXConnection *CGXConnection) CGXConnectionBox {
 	instance := getCGXConnectionBoxClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCGXConnection:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CGXConnectionBox{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCGXConnection:"), unsafe.Pointer(cGXConnection))
 	return CGXConnectionBoxFromID(rv)
 }

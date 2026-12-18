@@ -148,6 +148,10 @@ func NewCaptureMTLTextureViewPool() CaptureMTLTextureViewPool {
 
 func NewCaptureMTLTextureViewPoolWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLTextureViewPool {
 	instance := getCaptureMTLTextureViewPoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLTextureViewPool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLTextureViewPoolFromID(rv)
 }

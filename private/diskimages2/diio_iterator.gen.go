@@ -103,6 +103,10 @@ func NewDIIOIterator() DIIOIterator {
 func NewDIIOIteratorWithClassNameError(name objectivec.IObject) (DIIOIterator, error) {
 	var errorPtr objc.ID
 	instance := getDIIOIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClassName:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOIterator{}, &objc.UnrecognizedSelectorError{Selector: "initWithClassName:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -116,30 +120,50 @@ func NewDIIOIteratorWithClassNameError(name objectivec.IObject) (DIIOIterator, e
 
 func NewDIIOIteratorWithDIIOObject(dIIOObject objectivec.IObject) DIIOIterator {
 	instance := getDIIOIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDIIOObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOIterator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDIIOObject:"), dIIOObject)
 	return DIIOIteratorFromID(rv)
 }
 
 func NewDIIOIteratorWithIOIteratorRetain(iOIterator uint32, retain bool) DIIOIterator {
 	instance := getDIIOIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOIterator:retain:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOIterator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOIterator:retain:"), iOIterator, retain)
 	return DIIOIteratorFromID(rv)
 }
 
 func NewDIIOIteratorWithIOObject(iOObject uint32) DIIOIterator {
 	instance := getDIIOIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOIterator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOObject:"), iOObject)
 	return DIIOIteratorFromID(rv)
 }
 
 func NewDIIOIteratorWithIOObjectRetain(iOObject uint32, retain bool) DIIOIterator {
 	instance := getDIIOIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOObject:retain:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOIterator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOObject:retain:"), iOObject, retain)
 	return DIIOIteratorFromID(rv)
 }
 
 func NewDIIOIteratorWithIteratorNext(next objectivec.IObject) DIIOIterator {
 	instance := getDIIOIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIteratorNext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOIterator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIteratorNext:"), next)
 	return DIIOIteratorFromID(rv)
 }
@@ -147,6 +171,10 @@ func NewDIIOIteratorWithIteratorNext(next objectivec.IObject) DIIOIterator {
 func NewDIIOIteratorWithRegistryEntryIDError(id uint64) (DIIOIterator, error) {
 	var errorPtr objc.ID
 	instance := getDIIOIteratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRegistryEntryID:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOIterator{}, &objc.UnrecognizedSelectorError{Selector: "initWithRegistryEntryID:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

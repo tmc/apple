@@ -111,12 +111,20 @@ func NewSignpostSupportSerializabledObjectCollection() SignpostSupportSerializab
 
 func NewSignpostSupportSerializabledObjectCollectionWithDataErrorOut(data objectivec.IObject, out *objc.ID) SignpostSupportSerializabledObjectCollection {
 	instance := getSignpostSupportSerializabledObjectCollectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:errorOut:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportSerializabledObjectCollection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:errorOut:"), data, unsafe.Pointer(out))
 	return SignpostSupportSerializabledObjectCollectionFromID(rv)
 }
 
 func NewSignpostSupportSerializabledObjectCollectionWithSerializeableObjectArray(array objectivec.IObject) SignpostSupportSerializabledObjectCollection {
 	instance := getSignpostSupportSerializabledObjectCollectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSerializeableObjectArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportSerializabledObjectCollection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSerializeableObjectArray:"), array)
 	return SignpostSupportSerializabledObjectCollectionFromID(rv)
 }

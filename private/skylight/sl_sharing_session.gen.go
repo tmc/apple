@@ -140,18 +140,30 @@ func NewSLSharingSession() SLSharingSession {
 
 func NewSLSharingSessionFromUUID(uuid objectivec.IObject) SLSharingSession {
 	instance := getSLSharingSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initFromUUID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSharingSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromUUID:"), uuid)
 	return SLSharingSessionFromID(rv)
 }
 
 func NewSLSharingSessionWithTitleSuppressWindowSharingIndicatorSuppressMenuBarSharingIndicatorNotifications(title objectivec.IObject, indicator bool, notifications bool) SLSharingSession {
 	instance := getSLSharingSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTitle:suppressWindowSharingIndicator:suppressMenuBarSharingIndicatorNotifications:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSharingSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTitle:suppressWindowSharingIndicator:suppressMenuBarSharingIndicatorNotifications:"), title, indicator, notifications)
 	return SLSharingSessionFromID(rv)
 }
 
 func NewSLSharingSessionWithUUIDTitleType(uuid objectivec.IObject, title objectivec.IObject, type_ int32) SLSharingSession {
 	instance := getSLSharingSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithUUID:title:type:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSharingSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithUUID:title:type:"), uuid, title, type_)
 	return SLSharingSessionFromID(rv)
 }

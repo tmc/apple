@@ -97,6 +97,10 @@ func NewIOGPUMTLLateEvalEvent() IOGPUMTLLateEvalEvent {
 
 func NewIOGPUMTLLateEvalEventWithDevice(device *IOGPUDevice) IOGPUMTLLateEvalEvent {
 	instance := getIOGPUMTLLateEvalEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMTLLateEvalEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return IOGPUMTLLateEvalEventFromID(rv)
 }

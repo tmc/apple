@@ -173,6 +173,10 @@ func NewGTReplayConfiguration() GTReplayConfiguration {
 
 func NewGTReplayConfigurationWithCoder(coder objectivec.IObject) GTReplayConfiguration {
 	instance := getGTReplayConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayConfigurationFromID(rv)
 }

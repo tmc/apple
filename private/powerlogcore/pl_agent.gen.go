@@ -79,6 +79,10 @@ func NewPLAgent() PLAgent {
 
 func NewPLAgentForTest() PLAgent {
 	instance := getPLAgentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForTest")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLAgent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTest"))
 	return PLAgentFromID(rv)
 }

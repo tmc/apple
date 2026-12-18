@@ -136,6 +136,10 @@ func NewAVVCDuckOverride() AVVCDuckOverride {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewAVVCDuckOverrideWithDuckOthersDuckToLevelMixWithOthers(others objectivec.IObject, level objectivec.IObject, others2 objectivec.IObject) AVVCDuckOverride {
 	instance := getAVVCDuckOverrideClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDuckOthers:duckToLevel:mixWithOthers:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AVVCDuckOverride{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDuckOthers:duckToLevel:mixWithOthers:"), others, level, others2)
 	return AVVCDuckOverrideFromID(rv)
 }

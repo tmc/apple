@@ -80,12 +80,20 @@ func NewGTReplayQueryDeviceCapabilities() GTReplayQueryDeviceCapabilities {
 
 func NewGTReplayQueryDeviceCapabilitiesNoRequestID() GTReplayQueryDeviceCapabilities {
 	instance := getGTReplayQueryDeviceCapabilitiesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayQueryDeviceCapabilities{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayQueryDeviceCapabilitiesFromID(rv)
 }
 
 func NewGTReplayQueryDeviceCapabilitiesWithCoder(coder objectivec.IObject) GTReplayQueryDeviceCapabilities {
 	instance := getGTReplayQueryDeviceCapabilitiesClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayQueryDeviceCapabilities{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayQueryDeviceCapabilitiesFromID(rv)
 }

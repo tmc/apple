@@ -123,12 +123,20 @@ func NewSignpostContextInfo() SignpostContextInfo {
 
 func NewSignpostContextInfoWithContextInfoEvent(event objectivec.IObject) SignpostContextInfo {
 	instance := getSignpostContextInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContextInfoEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostContextInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContextInfoEvent:"), event)
 	return SignpostContextInfoFromID(rv)
 }
 
 func NewSignpostContextInfoWithContextInfoEventContributor(event objectivec.IObject, contributor unsafe.Pointer) SignpostContextInfo {
 	instance := getSignpostContextInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContextInfoEvent:contributor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostContextInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContextInfoEvent:contributor:"), event, contributor)
 	return SignpostContextInfoFromID(rv)
 }

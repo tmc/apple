@@ -104,6 +104,10 @@ func NewANEAnalyticsGroup() ANEAnalyticsGroup {
 
 func NewANEAnalyticsGroupWithIDLayersTasks(id objectivec.IObject, layers objectivec.IObject, tasks objectivec.IObject) ANEAnalyticsGroup {
 	instance := getANEAnalyticsGroupClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithID:layers:tasks:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEAnalyticsGroup{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithID:layers:tasks:"), id, layers, tasks)
 	return ANEAnalyticsGroupFromID(rv)
 }

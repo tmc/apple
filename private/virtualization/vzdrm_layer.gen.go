@@ -119,6 +119,10 @@ func NewVZDRMLayer() VZDRMLayer {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZDRMLayerForTestingContent(testing objectivec.IObject, content objectivec.IObject) VZDRMLayer {
 	instance := getVZDRMLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForTesting:content:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZDRMLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTesting:content:"), testing, content)
 	return VZDRMLayerFromID(rv)
 }
@@ -126,6 +130,10 @@ func NewVZDRMLayerForTestingContent(testing objectivec.IObject, content objectiv
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZDRMLayerWithParentLayer(layer objectivec.IObject) VZDRMLayer {
 	instance := getVZDRMLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParentLayer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZDRMLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParentLayer:"), layer)
 	return VZDRMLayerFromID(rv)
 }

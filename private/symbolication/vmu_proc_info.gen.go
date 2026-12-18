@@ -194,18 +194,30 @@ func NewVMUProcInfo() VMUProcInfo {
 
 func NewVMUProcInfoWithPid(pid int32) VMUProcInfo {
 	instance := getVMUProcInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPid:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPid:"), pid)
 	return VMUProcInfoFromID(rv)
 }
 
 func NewVMUProcInfoWithTask(task uint32) VMUProcInfo {
 	instance := getVMUProcInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return VMUProcInfoFromID(rv)
 }
 
 func NewVMUProcInfoWithVMUTask(vMUTask objectivec.IObject) VMUProcInfo {
 	instance := getVMUProcInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMUTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUProcInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMUTask:"), vMUTask)
 	return VMUProcInfoFromID(rv)
 }

@@ -101,6 +101,10 @@ func NewDTKTraceSessionCreator() DTKTraceSessionCreator {
 func NewDTKTraceSessionCreatorWithFDConfigurationError(fd int32, configuration objectivec.IObject) (DTKTraceSessionCreator, error) {
 	var errorPtr objc.ID
 	instance := getDTKTraceSessionCreatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFD:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKTraceSessionCreator{}, &objc.UnrecognizedSelectorError{Selector: "initWithFD:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFD:configuration:error:"), fd, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

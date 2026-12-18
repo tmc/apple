@@ -99,12 +99,20 @@ func NewPluginBackendXPC() PluginBackendXPC {
 
 func NewPluginBackendXPCWithCoder(coder objectivec.IObject) PluginBackendXPC {
 	instance := getPluginBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PluginBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return PluginBackendXPCFromID(rv)
 }
 
 func NewPluginBackendXPCWithURLOpenMode(url foundation.NSURL, mode int32) PluginBackendXPC {
 	instance := getPluginBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:openMode:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PluginBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:openMode:"), url, mode)
 	return PluginBackendXPCFromID(rv)
 }

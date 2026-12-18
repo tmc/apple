@@ -100,6 +100,10 @@ func NewDIChpassParams() DIChpassParams {
 
 func NewDIChpassParamsWithCoder(coder objectivec.IObject) DIChpassParams {
 	instance := getDIChpassParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIChpassParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIChpassParamsFromID(rv)
 }
@@ -107,6 +111,10 @@ func NewDIChpassParamsWithCoder(coder objectivec.IObject) DIChpassParams {
 func NewDIChpassParamsWithURLError(url foundation.NSURL) (DIChpassParams, error) {
 	var errorPtr objc.ID
 	instance := getDIChpassParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIChpassParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

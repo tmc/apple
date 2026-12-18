@@ -101,6 +101,10 @@ func NewDTTapServiceMessageSender() DTTapServiceMessageSender {
 
 func NewDTTapServiceMessageSenderWithChannel(channel objectivec.IObject) DTTapServiceMessageSender {
 	instance := getDTTapServiceMessageSenderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapServiceMessageSender{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTTapServiceMessageSenderFromID(rv)
 }

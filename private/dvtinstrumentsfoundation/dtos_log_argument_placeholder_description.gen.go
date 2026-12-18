@@ -104,6 +104,10 @@ func NewDTOSLogArgumentPlaceholderDescription() DTOSLogArgumentPlaceholderDescri
 
 func NewDTOSLogArgumentPlaceholderDescriptionWithPlaceholderToken(token objectivec.IObject) DTOSLogArgumentPlaceholderDescription {
 	instance := getDTOSLogArgumentPlaceholderDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlaceholderToken:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTOSLogArgumentPlaceholderDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlaceholderToken:"), token)
 	return DTOSLogArgumentPlaceholderDescriptionFromID(rv)
 }

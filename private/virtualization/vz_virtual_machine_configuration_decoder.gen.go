@@ -122,6 +122,10 @@ func NewVZVirtualMachineConfigurationDecoder() VZVirtualMachineConfigurationDeco
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZVirtualMachineConfigurationDecoderWithBaseURL(url foundation.NSURL) VZVirtualMachineConfigurationDecoder {
 	instance := getVZVirtualMachineConfigurationDecoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZVirtualMachineConfigurationDecoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseURL:"), url)
 	return VZVirtualMachineConfigurationDecoderFromID(rv)
 }

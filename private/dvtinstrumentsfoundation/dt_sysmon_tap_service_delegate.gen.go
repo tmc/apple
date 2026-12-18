@@ -103,6 +103,10 @@ func NewDTSysmonTapServiceDelegate() DTSysmonTapServiceDelegate {
 
 func NewDTSysmonTapServiceDelegateWithMessageSender(sender objectivec.IObject) DTSysmonTapServiceDelegate {
 	instance := getDTSysmonTapServiceDelegateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMessageSender:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTSysmonTapServiceDelegate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMessageSender:"), sender)
 	return DTSysmonTapServiceDelegateFromID(rv)
 }

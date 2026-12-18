@@ -134,6 +134,10 @@ func NewGTMTLReplaySharedBlitBuffer() GTMTLReplaySharedBlitBuffer {
 
 func NewGTMTLReplaySharedBlitBufferWithCommandQueueResourcePoolController(queue objectivec.IObject, pool objectivec.IObject, controller *GTMTLReplayController) GTMTLReplaySharedBlitBuffer {
 	instance := getGTMTLReplaySharedBlitBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandQueue:resourcePool:controller:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplaySharedBlitBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandQueue:resourcePool:controller:"), queue, pool, unsafe.Pointer(controller))
 	return GTMTLReplaySharedBlitBufferFromID(rv)
 }

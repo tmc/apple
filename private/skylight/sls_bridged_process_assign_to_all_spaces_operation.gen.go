@@ -94,12 +94,20 @@ func NewSLSBridgedProcessAssignToAllSpacesOperation() SLSBridgedProcessAssignToA
 
 func NewSLSBridgedProcessAssignToAllSpacesOperationWithCoder(coder objectivec.IObject) SLSBridgedProcessAssignToAllSpacesOperation {
 	instance := getSLSBridgedProcessAssignToAllSpacesOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedProcessAssignToAllSpacesOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedProcessAssignToAllSpacesOperationFromID(rv)
 }
 
 func NewSLSBridgedProcessAssignToAllSpacesOperationWithProcess(process int32) SLSBridgedProcessAssignToAllSpacesOperation {
 	instance := getSLSBridgedProcessAssignToAllSpacesOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcess:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedProcessAssignToAllSpacesOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcess:"), process)
 	return SLSBridgedProcessAssignToAllSpacesOperationFromID(rv)
 }

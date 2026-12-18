@@ -91,12 +91,20 @@ func NewVMUDominatesGraphEnumerator() VMUDominatesGraphEnumerator {
 
 func NewVMUDominatesGraphEnumeratorWithGraph(graph objectivec.IObject) VMUDominatesGraphEnumerator {
 	instance := getVMUDominatesGraphEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDominatesGraphEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return VMUDominatesGraphEnumeratorFromID(rv)
 }
 
 func NewVMUDominatesGraphEnumeratorWithGraphDominatorGraph(graph objectivec.IObject, graph2 objectivec.IObject) VMUDominatesGraphEnumerator {
 	instance := getVMUDominatesGraphEnumeratorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:dominatorGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDominatesGraphEnumerator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:dominatorGraph:"), graph, graph2)
 	return VMUDominatesGraphEnumeratorFromID(rv)
 }

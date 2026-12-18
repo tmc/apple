@@ -172,30 +172,50 @@ func NewGTTransportMessageReplayer() GTTransportMessageReplayer {
 
 func NewGTTransportMessageReplayerWithKindAttributesBoolPayload(kind int32, attributes objectivec.IObject, payload bool) GTTransportMessageReplayer {
 	instance := getGTTransportMessageReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:boolPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:boolPayload:"), kind, attributes, payload)
 	return GTTransportMessageReplayerFromID(rv)
 }
 
 func NewGTTransportMessageReplayerWithKindAttributesObjectPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageReplayer {
 	instance := getGTTransportMessageReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:objectPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:objectPayload:"), kind, attributes, payload)
 	return GTTransportMessageReplayerFromID(rv)
 }
 
 func NewGTTransportMessageReplayerWithKindAttributesPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageReplayer {
 	instance := getGTTransportMessageReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:payload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:payload:"), kind, attributes, payload)
 	return GTTransportMessageReplayerFromID(rv)
 }
 
 func NewGTTransportMessageReplayerWithKindAttributesPlistPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageReplayer {
 	instance := getGTTransportMessageReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:plistPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:plistPayload:"), kind, attributes, payload)
 	return GTTransportMessageReplayerFromID(rv)
 }
 
 func NewGTTransportMessageReplayerWithKindAttributesStringPayload(kind int32, attributes objectivec.IObject, payload objectivec.IObject) GTTransportMessageReplayer {
 	instance := getGTTransportMessageReplayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKind:attributes:stringPayload:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportMessageReplayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKind:attributes:stringPayload:"), kind, attributes, payload)
 	return GTTransportMessageReplayerFromID(rv)
 }

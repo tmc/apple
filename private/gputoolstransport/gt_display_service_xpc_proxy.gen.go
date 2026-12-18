@@ -101,6 +101,10 @@ func NewGTDisplayServiceXPCProxy() GTDisplayServiceXPCProxy {
 
 func NewGTDisplayServiceXPCProxyWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTDisplayServiceXPCProxy {
 	instance := getGTDisplayServiceXPCProxyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:remoteProperties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDisplayServiceXPCProxy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return GTDisplayServiceXPCProxyFromID(rv)
 }

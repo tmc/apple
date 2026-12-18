@@ -106,6 +106,10 @@ func NewSignpostImageQueueSampleEvent() SignpostImageQueueSampleEvent {
 
 func NewSignpostImageQueueSampleEventWithImageQueueSampleEvent(event objectivec.IObject) SignpostImageQueueSampleEvent {
 	instance := getSignpostImageQueueSampleEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithImageQueueSampleEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostImageQueueSampleEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithImageQueueSampleEvent:"), event)
 	return SignpostImageQueueSampleEventFromID(rv)
 }

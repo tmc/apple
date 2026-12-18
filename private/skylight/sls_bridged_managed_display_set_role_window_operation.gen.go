@@ -101,12 +101,20 @@ func NewSLSBridgedManagedDisplaySetRoleWindowOperation() SLSBridgedManagedDispla
 
 func NewSLSBridgedManagedDisplaySetRoleWindowOperationWithCoder(coder objectivec.IObject) SLSBridgedManagedDisplaySetRoleWindowOperation {
 	instance := getSLSBridgedManagedDisplaySetRoleWindowOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplaySetRoleWindowOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedManagedDisplaySetRoleWindowOperationFromID(rv)
 }
 
 func NewSLSBridgedManagedDisplaySetRoleWindowOperationWithDisplayIdentifierRoleWindowID(identifier objectivec.IObject, role uint64, id uint32) SLSBridgedManagedDisplaySetRoleWindowOperation {
 	instance := getSLSBridgedManagedDisplaySetRoleWindowOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplayIdentifier:role:windowID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplaySetRoleWindowOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplayIdentifier:role:windowID:"), identifier, role, id)
 	return SLSBridgedManagedDisplaySetRoleWindowOperationFromID(rv)
 }

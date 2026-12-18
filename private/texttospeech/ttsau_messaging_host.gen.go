@@ -114,6 +114,10 @@ func NewTTSAUMessagingHost() TTSAUMessagingHost {
 
 func NewTTSAUMessagingHostWithMessageChannel(channel objectivec.IObject) TTSAUMessagingHost {
 	instance := getTTSAUMessagingHostClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMessageChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSAUMessagingHost{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMessageChannel:"), channel)
 	return TTSAUMessagingHostFromID(rv)
 }

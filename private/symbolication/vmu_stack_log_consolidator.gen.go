@@ -107,12 +107,20 @@ func NewVMUStackLogConsolidator() VMUStackLogConsolidator {
 
 func NewVMUStackLogConsolidatorWithGraphStackLogReader(graph objectivec.IObject, reader objectivec.IObject) VMUStackLogConsolidator {
 	instance := getVMUStackLogConsolidatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:stackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUStackLogConsolidator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:stackLogReader:"), graph, reader)
 	return VMUStackLogConsolidatorFromID(rv)
 }
 
 func NewVMUStackLogConsolidatorWithScannerOrGraphStackLogReader(graph objectivec.IObject, reader objectivec.IObject) VMUStackLogConsolidator {
 	instance := getVMUStackLogConsolidatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithScannerOrGraph:stackLogReader:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUStackLogConsolidator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScannerOrGraph:stackLogReader:"), graph, reader)
 	return VMUStackLogConsolidatorFromID(rv)
 }

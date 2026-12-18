@@ -92,6 +92,10 @@ func NewDIImageHandle() DIImageHandle {
 
 func NewDIImageHandleWithDiskImageLockableResources(image unsafe.Pointer, resources unsafe.Pointer) DIImageHandle {
 	instance := getDIImageHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDiskImage:lockableResources:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIImageHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDiskImage:lockableResources:"), image, resources)
 	return DIImageHandleFromID(rv)
 }

@@ -135,6 +135,10 @@ func NewWSEventProcessor() WSEventProcessor {
 
 func NewWSEventProcessorWithSession(session *CGXSession) WSEventProcessor {
 	instance := getWSEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSEventProcessorFromID(rv)
 }

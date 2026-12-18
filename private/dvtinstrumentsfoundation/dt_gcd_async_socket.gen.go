@@ -503,18 +503,30 @@ func NewDtGCDAsyncSocket() DtGCDAsyncSocket {
 
 func NewDtGCDAsyncSocketWithDelegateDelegateQueue(delegate objectivec.IObject, queue objectivec.IObject) DtGCDAsyncSocket {
 	instance := getDtGCDAsyncSocketClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDelegate:delegateQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DtGCDAsyncSocket{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDelegate:delegateQueue:"), delegate, queue)
 	return DtGCDAsyncSocketFromID(rv)
 }
 
 func NewDtGCDAsyncSocketWithDelegateDelegateQueueSocketQueue(delegate objectivec.IObject, queue objectivec.IObject, queue2 objectivec.IObject) DtGCDAsyncSocket {
 	instance := getDtGCDAsyncSocketClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDelegate:delegateQueue:socketQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DtGCDAsyncSocket{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDelegate:delegateQueue:socketQueue:"), delegate, queue, queue2)
 	return DtGCDAsyncSocketFromID(rv)
 }
 
 func NewDtGCDAsyncSocketWithSocketQueue(queue objectivec.IObject) DtGCDAsyncSocket {
 	instance := getDtGCDAsyncSocketClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSocketQueue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DtGCDAsyncSocket{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSocketQueue:"), queue)
 	return DtGCDAsyncSocketFromID(rv)
 }

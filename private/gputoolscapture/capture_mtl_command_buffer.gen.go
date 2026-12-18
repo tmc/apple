@@ -424,6 +424,10 @@ func NewCaptureMTLCommandBuffer() CaptureMTLCommandBuffer {
 
 func NewCaptureMTLCommandBufferWithBaseObjectCaptureCommandQueueFuncRef(object objectivec.IObject, queue objectivec.IObject, ref GTTraceFuncRef) CaptureMTLCommandBuffer {
 	instance := getCaptureMTLCommandBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureCommandQueue:funcRef:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLCommandBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureCommandQueue:funcRef:"), object, queue, ref)
 	return CaptureMTLCommandBufferFromID(rv)
 }

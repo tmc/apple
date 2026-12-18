@@ -156,6 +156,10 @@ func NewAAS3DownloadRequest() AAS3DownloadRequest {
 
 func NewAAS3DownloadRequestWithSessionSizeAtOffsetDestinationBufferDestinationStreamCompletionSemaphore(session objectivec.IObject, size uint64, offset int64, buffer string, stream *AAAsyncByteStreamImpl, semaphore objectivec.IObject) AAS3DownloadRequest {
 	instance := getAAS3DownloadRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:size:atOffset:destinationBuffer:destinationStream:completionSemaphore:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return AAS3DownloadRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:size:atOffset:destinationBuffer:destinationStream:completionSemaphore:"), session, size, offset, unsafe.Pointer(unsafe.StringData(buffer+"\x00")), unsafe.Pointer(stream), semaphore)
 	return AAS3DownloadRequestFromID(rv)
 }

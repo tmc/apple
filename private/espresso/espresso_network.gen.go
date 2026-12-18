@@ -104,12 +104,20 @@ func NewEspressoNetwork() EspressoNetwork {
 
 func NewEspressoNetworkWithJSFileBinSerializerIdContextComputePath(jSFile string, id string, context objectivec.IObject, path int32) EspressoNetwork {
 	instance := getEspressoNetworkClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithJSFile:binSerializerId:context:computePath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoNetwork{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithJSFile:binSerializerId:context:computePath:"), unsafe.Pointer(unsafe.StringData(jSFile+"\x00")), unsafe.Pointer(unsafe.StringData(id+"\x00")), context, path)
 	return EspressoNetworkFromID(rv)
 }
 
 func NewEspressoNetworkWithJSFileContextComputePath(jSFile string, context objectivec.IObject, path int32) EspressoNetwork {
 	instance := getEspressoNetworkClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithJSFile:context:computePath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoNetwork{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithJSFile:context:computePath:"), unsafe.Pointer(unsafe.StringData(jSFile+"\x00")), context, path)
 	return EspressoNetworkFromID(rv)
 }

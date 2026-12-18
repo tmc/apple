@@ -101,6 +101,10 @@ func NewDTAssertionManager() DTAssertionManager {
 
 func NewDTAssertionManagerWithAssertionFactoriesAndDisableKeys(factories objectivec.IObject, keys objectivec.IObject) DTAssertionManager {
 	instance := getDTAssertionManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAssertionFactories:andDisableKeys:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTAssertionManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAssertionFactories:andDisableKeys:"), factories, keys)
 	return DTAssertionManagerFromID(rv)
 }

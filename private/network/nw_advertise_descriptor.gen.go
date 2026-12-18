@@ -142,6 +142,10 @@ func NewNWAdvertiseDescriptor() NWAdvertiseDescriptor {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWAdvertiseDescriptorWithDescriptor(descriptor objectivec.IObject) NWAdvertiseDescriptor {
 	instance := getNWAdvertiseDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescriptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWAdvertiseDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescriptor:"), descriptor)
 	return NWAdvertiseDescriptorFromID(rv)
 }
@@ -149,6 +153,10 @@ func NewNWAdvertiseDescriptorWithDescriptor(descriptor objectivec.IObject) NWAdv
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWAdvertiseDescriptorWithNameTypeDomain(name objectivec.IObject, type_ objectivec.IObject, domain objectivec.IObject) NWAdvertiseDescriptor {
 	instance := getNWAdvertiseDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:type:domain:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWAdvertiseDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:type:domain:"), name, type_, domain)
 	return NWAdvertiseDescriptorFromID(rv)
 }

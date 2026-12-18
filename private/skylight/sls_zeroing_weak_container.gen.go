@@ -103,6 +103,10 @@ func NewSLSZeroingWeakContainer() SLSZeroingWeakContainer {
 
 func NewSLSZeroingWeakContainerWithObject(object objectivec.IObject) SLSZeroingWeakContainer {
 	instance := getSLSZeroingWeakContainerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSZeroingWeakContainer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObject:"), object)
 	return SLSZeroingWeakContainerFromID(rv)
 }

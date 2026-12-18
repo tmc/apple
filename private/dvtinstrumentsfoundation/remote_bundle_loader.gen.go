@@ -98,6 +98,10 @@ func NewRemoteBundleLoader() RemoteBundleLoader {
 
 func NewRemoteBundleLoaderWithTask(task uint32) RemoteBundleLoader {
 	instance := getRemoteBundleLoaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return RemoteBundleLoader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:"), task)
 	return RemoteBundleLoaderFromID(rv)
 }

@@ -122,6 +122,10 @@ func NewDtGCDAsyncSocketPreBuffer() DtGCDAsyncSocketPreBuffer {
 
 func NewDtGCDAsyncSocketPreBufferWithCapacity(capacity uint64) DtGCDAsyncSocketPreBuffer {
 	instance := getDtGCDAsyncSocketPreBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DtGCDAsyncSocketPreBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), capacity)
 	return DtGCDAsyncSocketPreBufferFromID(rv)
 }

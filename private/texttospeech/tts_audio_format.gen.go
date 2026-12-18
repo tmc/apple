@@ -117,12 +117,20 @@ func NewTTSAudioFormat() TTSAudioFormat {
 
 func NewTTSAudioFormatWithStreamDescription(description coreaudiotypes.AudioStreamBasicDescription) TTSAudioFormat {
 	instance := getTTSAudioFormatClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSAudioFormat{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamDescription:"), description)
 	return TTSAudioFormatFromID(rv)
 }
 
 func NewTTSAudioFormatWithStreamDescriptionChannelLayoutTag(description coreaudiotypes.AudioStreamBasicDescription, tag uint32) TTSAudioFormat {
 	instance := getTTSAudioFormatClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStreamDescription:channelLayoutTag:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSAudioFormat{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStreamDescription:channelLayoutTag:"), description, tag)
 	return TTSAudioFormatFromID(rv)
 }

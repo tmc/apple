@@ -149,6 +149,10 @@ func NewSSDeviceBootSession() SSDeviceBootSession {
 
 func NewSSDeviceBootSessionWithIncludeTimelines(timelines bool) SSDeviceBootSession {
 	instance := getSSDeviceBootSessionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIncludeTimelines:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSDeviceBootSession{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIncludeTimelines:"), timelines)
 	return SSDeviceBootSessionFromID(rv)
 }

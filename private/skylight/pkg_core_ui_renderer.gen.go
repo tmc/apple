@@ -97,6 +97,10 @@ func NewPKGCoreUIRenderer() PKGCoreUIRenderer {
 
 func NewPKGCoreUIRendererWithRendererName(name objectivec.IObject) PKGCoreUIRenderer {
 	instance := getPKGCoreUIRendererClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRendererName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PKGCoreUIRenderer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRendererName:"), name)
 	return PKGCoreUIRendererFromID(rv)
 }

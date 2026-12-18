@@ -111,6 +111,10 @@ func NewVZSmartMagnifyEvent() VZSmartMagnifyEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZSmartMagnifyEventWithEvent(event objectivec.IObject) VZSmartMagnifyEvent {
 	instance := getVZSmartMagnifyEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZSmartMagnifyEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:"), event)
 	return VZSmartMagnifyEventFromID(rv)
 }

@@ -109,6 +109,10 @@ func NewGTTransportClient() GTTransportClient {
 
 func NewGTTransportClientWithConnection(connection objectivec.IObject) GTTransportClient {
 	instance := getGTTransportClientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTransportClient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:"), connection)
 	return GTTransportClientFromID(rv)
 }

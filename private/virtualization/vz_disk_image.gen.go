@@ -138,6 +138,10 @@ func NewVZDiskImage() VZDiskImage {
 func NewVZDiskImageWithDescriptorError(descriptor objectivec.IObject) (VZDiskImage, error) {
 	var errorPtr objc.ID
 	instance := getVZDiskImageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescriptor:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZDiskImage{}, &objc.UnrecognizedSelectorError{Selector: "initWithDescriptor:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZDiskImage{}, foundation.NSErrorFrom(errorPtr)
@@ -152,6 +156,10 @@ func NewVZDiskImageWithDescriptorError(descriptor objectivec.IObject) (VZDiskIma
 func NewVZDiskImageWithURLReadOnlyError(url foundation.NSURL, only bool) (VZDiskImage, error) {
 	var errorPtr objc.ID
 	instance := getVZDiskImageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:readOnly:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZDiskImage{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:readOnly:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:readOnly:error:"), url, only, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		return VZDiskImage{}, foundation.NSErrorFrom(errorPtr)

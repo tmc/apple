@@ -80,12 +80,20 @@ func NewGTReplayProfileBatchFilteredCounters() GTReplayProfileBatchFilteredCount
 
 func NewGTReplayProfileBatchFilteredCountersNoRequestID() GTReplayProfileBatchFilteredCounters {
 	instance := getGTReplayProfileBatchFilteredCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayProfileBatchFilteredCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayProfileBatchFilteredCountersFromID(rv)
 }
 
 func NewGTReplayProfileBatchFilteredCountersWithCoder(coder objectivec.IObject) GTReplayProfileBatchFilteredCounters {
 	instance := getGTReplayProfileBatchFilteredCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayProfileBatchFilteredCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayProfileBatchFilteredCountersFromID(rv)
 }

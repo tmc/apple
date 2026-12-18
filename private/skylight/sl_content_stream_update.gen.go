@@ -143,6 +143,10 @@ func NewSLContentStreamUpdate() SLContentStreamUpdate {
 
 func NewSLContentStreamUpdateWithStatusDisplayTimeFrameSurfaceUpdateRef(status int32, time uint64, surface objectivec.IObject, ref coregraphics.CGDisplayStreamUpdateRef) SLContentStreamUpdate {
 	instance := getSLContentStreamUpdateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStatus:displayTime:frameSurface:updateRef:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLContentStreamUpdate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStatus:displayTime:frameSurface:updateRef:"), status, time, surface, ref)
 	return SLContentStreamUpdateFromID(rv)
 }

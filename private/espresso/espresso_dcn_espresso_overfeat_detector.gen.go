@@ -132,12 +132,20 @@ func NewEspressoDCNEspressoOverfeatDetector() EspressoDCNEspressoOverfeatDetecto
 
 func NewEspressoDCNEspressoOverfeatDetectorWithNetwork(network objectivec.IObject) EspressoDCNEspressoOverfeatDetector {
 	instance := getEspressoDCNEspressoOverfeatDetectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetwork:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoDCNEspressoOverfeatDetector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
 	return EspressoDCNEspressoOverfeatDetectorFromID(rv)
 }
 
 func NewEspressoDCNEspressoOverfeatDetectorWithOptions(options objectivec.IObject) EspressoDCNEspressoOverfeatDetector {
 	instance := getEspressoDCNEspressoOverfeatDetectorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOptions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoDCNEspressoOverfeatDetector{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return EspressoDCNEspressoOverfeatDetectorFromID(rv)
 }

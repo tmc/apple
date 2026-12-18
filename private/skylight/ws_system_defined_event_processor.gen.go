@@ -80,6 +80,10 @@ func NewWSSystemDefinedEventProcessor() WSSystemDefinedEventProcessor {
 
 func NewWSSystemDefinedEventProcessorWithSession(session *CGXSession) WSSystemDefinedEventProcessor {
 	instance := getWSSystemDefinedEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSSystemDefinedEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSSystemDefinedEventProcessorFromID(rv)
 }

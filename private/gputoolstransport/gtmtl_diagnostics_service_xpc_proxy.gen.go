@@ -100,6 +100,10 @@ func NewGTMTLDiagnosticsServiceXPCProxy() GTMTLDiagnosticsServiceXPCProxy {
 
 func NewGTMTLDiagnosticsServiceXPCProxyWithConnectionRemoteProperties(connection objectivec.IObject, properties objectivec.IObject) GTMTLDiagnosticsServiceXPCProxy {
 	instance := getGTMTLDiagnosticsServiceXPCProxyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:remoteProperties:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLDiagnosticsServiceXPCProxy{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:remoteProperties:"), connection, properties)
 	return GTMTLDiagnosticsServiceXPCProxyFromID(rv)
 }

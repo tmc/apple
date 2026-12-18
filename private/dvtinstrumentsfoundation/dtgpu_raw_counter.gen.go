@@ -98,6 +98,10 @@ func NewDTGPURawCounter() DTGPURawCounter {
 
 func NewDTGPURawCounterWithName(name objectivec.IObject) DTGPURawCounter {
 	instance := getDTGPURawCounterClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPURawCounter{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:"), name)
 	return DTGPURawCounterFromID(rv)
 }

@@ -99,6 +99,10 @@ func NewDIStatsParams() DIStatsParams {
 
 func NewDIStatsParamsWithCoder(coder objectivec.IObject) DIStatsParams {
 	instance := getDIStatsParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIStatsParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIStatsParamsFromID(rv)
 }
@@ -106,6 +110,10 @@ func NewDIStatsParamsWithCoder(coder objectivec.IObject) DIStatsParams {
 func NewDIStatsParamsWithURLError(url foundation.NSURL) (DIStatsParams, error) {
 	var errorPtr objc.ID
 	instance := getDIStatsParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIStatsParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -120,6 +128,10 @@ func NewDIStatsParamsWithURLError(url foundation.NSURL) (DIStatsParams, error) {
 func NewDIStatsParamsWithURLInstanceIdError(url foundation.NSURL, id objectivec.IObject) (DIStatsParams, error) {
 	var errorPtr objc.ID
 	instance := getDIStatsParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:instanceId:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIStatsParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:instanceId:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:instanceId:error:"), url, id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

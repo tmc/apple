@@ -111,6 +111,10 @@ func NewVZQuickLookEvent() VZQuickLookEvent {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZQuickLookEventWithEvent(event objectivec.IObject) VZQuickLookEvent {
 	instance := getVZQuickLookEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEvent:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZQuickLookEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEvent:"), event)
 	return VZQuickLookEventFromID(rv)
 }

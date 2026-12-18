@@ -161,18 +161,30 @@ func NewMTLSerializerBlitCommandEncoder() MTLSerializerBlitCommandEncoder {
 
 func NewMTLSerializerBlitCommandEncoderWithCommandBuffer(buffer objectivec.IObject) MTLSerializerBlitCommandEncoder {
 	instance := getMTLSerializerBlitCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerBlitCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:"), buffer)
 	return MTLSerializerBlitCommandEncoderFromID(rv)
 }
 
 func NewMTLSerializerBlitCommandEncoderWithCommandBufferDescriptorSerializer(buffer objectivec.IObject, descriptor objectivec.IObject, serializer objectivec.IObject) MTLSerializerBlitCommandEncoder {
 	instance := getMTLSerializerBlitCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:descriptor:serializer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerBlitCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:descriptor:serializer:"), buffer, descriptor, serializer)
 	return MTLSerializerBlitCommandEncoderFromID(rv)
 }
 
 func NewMTLSerializerBlitCommandEncoderWithCommandBufferSerializer(buffer objectivec.IObject, serializer objectivec.IObject) MTLSerializerBlitCommandEncoder {
 	instance := getMTLSerializerBlitCommandEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCommandBuffer:serializer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializerBlitCommandEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCommandBuffer:serializer:"), buffer, serializer)
 	return MTLSerializerBlitCommandEncoderFromID(rv)
 }

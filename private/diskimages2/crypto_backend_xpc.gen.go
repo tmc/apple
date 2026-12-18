@@ -95,12 +95,20 @@ func NewCryptoBackendXPC() CryptoBackendXPC {
 
 func NewCryptoBackendXPCWithCoder(coder objectivec.IObject) CryptoBackendXPC {
 	instance := getCryptoBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CryptoBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return CryptoBackendXPCFromID(rv)
 }
 
 func NewCryptoBackendXPCWithFormatBaseBackendXPC(format unsafe.Pointer, xpc objectivec.IObject) CryptoBackendXPC {
 	instance := getCryptoBackendXPCClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFormat:baseBackendXPC:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CryptoBackendXPC{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFormat:baseBackendXPC:"), format, xpc)
 	return CryptoBackendXPCFromID(rv)
 }

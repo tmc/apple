@@ -81,6 +81,10 @@ func NewDTPosixSpawnProcessControlService() DTPosixSpawnProcessControlService {
 
 func NewDTPosixSpawnProcessControlServiceWithChannel(channel objectivec.IObject) DTPosixSpawnProcessControlService {
 	instance := getDTPosixSpawnProcessControlServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTPosixSpawnProcessControlService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTPosixSpawnProcessControlServiceFromID(rv)
 }

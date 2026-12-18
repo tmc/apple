@@ -596,6 +596,10 @@ func NewNWParameters() NWParameters {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWParametersWithCoder(coder objectivec.IObject) NWParameters {
 	instance := getNWParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWParameters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return NWParametersFromID(rv)
 }
@@ -603,6 +607,10 @@ func NewNWParametersWithCoder(coder objectivec.IObject) NWParameters {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNWParametersWithParameters(parameters objectivec.IObject) NWParameters {
 	instance := getNWParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NWParameters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return NWParametersFromID(rv)
 }

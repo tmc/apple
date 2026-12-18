@@ -189,6 +189,10 @@ func NewSSInFlightCAMetalDrawableInterval() SSInFlightCAMetalDrawableInterval {
 
 func NewSSInFlightCAMetalDrawableIntervalWithOnGlassSignpostIntervalNamedArgDict(interval objectivec.IObject, dict objectivec.IObject) SSInFlightCAMetalDrawableInterval {
 	instance := getSSInFlightCAMetalDrawableIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOnGlassSignpostInterval:namedArgDict:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SSInFlightCAMetalDrawableInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOnGlassSignpostInterval:namedArgDict:"), interval, dict)
 	return SSInFlightCAMetalDrawableIntervalFromID(rv)
 }

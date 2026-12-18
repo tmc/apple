@@ -140,12 +140,20 @@ func NewSignpostSupportMachTimeTranslator() SignpostSupportMachTimeTranslator {
 
 func NewSignpostSupportMachTimeTranslatorWithDataRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator {
 	instance := getSignpostSupportMachTimeTranslatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDataRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportMachTimeTranslator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataRepresentation:"), representation)
 	return SignpostSupportMachTimeTranslatorFromID(rv)
 }
 
 func NewSignpostSupportMachTimeTranslatorWithDictionaryRepresentation(representation objectivec.IObject) SignpostSupportMachTimeTranslator {
 	instance := getSignpostSupportMachTimeTranslatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionaryRepresentation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostSupportMachTimeTranslator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionaryRepresentation:"), representation)
 	return SignpostSupportMachTimeTranslatorFromID(rv)
 }

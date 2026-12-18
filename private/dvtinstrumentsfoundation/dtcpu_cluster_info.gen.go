@@ -131,18 +131,30 @@ func NewDTCPUClusterInfo() DTCPUClusterInfo {
 
 func NewDTCPUClusterInfoWithClusterIDFlags(id uint64, flags uint64) DTCPUClusterInfo {
 	instance := getDTCPUClusterInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClusterID:flags:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTCPUClusterInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClusterID:flags:"), id, flags)
 	return DTCPUClusterInfoFromID(rv)
 }
 
 func NewDTCPUClusterInfoWithClusterIDFlagsCoreKindCpuFamily(id uint64, flags uint64, kind uint64, family int32) DTCPUClusterInfo {
 	instance := getDTCPUClusterInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClusterID:flags:coreKind:cpuFamily:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTCPUClusterInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClusterID:flags:coreKind:cpuFamily:"), id, flags, kind, family)
 	return DTCPUClusterInfoFromID(rv)
 }
 
 func NewDTCPUClusterInfoWithCoder(coder objectivec.IObject) DTCPUClusterInfo {
 	instance := getDTCPUClusterInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTCPUClusterInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTCPUClusterInfoFromID(rv)
 }

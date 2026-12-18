@@ -101,6 +101,10 @@ func NewCPXKeyEventSequenceTracker() CPXKeyEventSequenceTracker {
 
 func NewCPXKeyEventSequenceTrackerWithProvider(provider objectivec.IObject) CPXKeyEventSequenceTracker {
 	instance := getCPXKeyEventSequenceTrackerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProvider:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXKeyEventSequenceTracker{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProvider:"), provider)
 	return CPXKeyEventSequenceTrackerFromID(rv)
 }

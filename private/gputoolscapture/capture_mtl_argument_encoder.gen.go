@@ -207,6 +207,10 @@ func NewCaptureMTLArgumentEncoder() CaptureMTLArgumentEncoder {
 
 func NewCaptureMTLArgumentEncoderWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLArgumentEncoder {
 	instance := getCaptureMTLArgumentEncoderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLArgumentEncoder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLArgumentEncoderFromID(rv)
 }

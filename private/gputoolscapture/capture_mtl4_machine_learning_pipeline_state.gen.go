@@ -139,6 +139,10 @@ func NewCaptureMTL4MachineLearningPipelineState() CaptureMTL4MachineLearningPipe
 
 func NewCaptureMTL4MachineLearningPipelineStateWithBaseObjectDescriptorCaptureCompiler(object objectivec.IObject, descriptor objectivec.IObject, compiler objectivec.IObject) CaptureMTL4MachineLearningPipelineState {
 	instance := getCaptureMTL4MachineLearningPipelineStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:descriptor:captureCompiler:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4MachineLearningPipelineState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:descriptor:captureCompiler:"), object, descriptor, compiler)
 	return CaptureMTL4MachineLearningPipelineStateFromID(rv)
 }

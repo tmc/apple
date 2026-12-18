@@ -142,12 +142,20 @@ func NewVMUSymbolStore() VMUSymbolStore {
 
 func NewVMUSymbolStoreWithCoder(coder objectivec.IObject) VMUSymbolStore {
 	instance := getVMUSymbolStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSymbolStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return VMUSymbolStoreFromID(rv)
 }
 
 func NewVMUSymbolStoreWithSymbolicatorDebugTimer(symbolicator CSTypeRef, timer objectivec.IObject) VMUSymbolStore {
 	instance := getVMUSymbolStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSymbolicator:debugTimer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUSymbolStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolicator:debugTimer:"), symbolicator, timer)
 	return VMUSymbolStoreFromID(rv)
 }

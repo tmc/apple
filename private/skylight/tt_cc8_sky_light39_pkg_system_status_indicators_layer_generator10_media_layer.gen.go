@@ -80,12 +80,20 @@ func NewMediaLayer() MediaLayer {
 
 func NewMediaLayerWithCoder(coder objectivec.IObject) MediaLayer {
 	instance := getMediaLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MediaLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MediaLayerFromID(rv)
 }
 
 func NewMediaLayerWithLayer(layer objectivec.IObject) MediaLayer {
 	instance := getMediaLayerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLayer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MediaLayer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLayer:"), layer)
 	return MediaLayerFromID(rv)
 }

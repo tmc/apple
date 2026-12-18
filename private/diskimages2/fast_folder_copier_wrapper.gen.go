@@ -112,6 +112,10 @@ func NewFastFolderCopierWrapper() FastFolderCopierWrapper {
 
 func NewFastFolderCopierWrapperWithSrcFolderParallelModeAuditToken(folder objectivec.IObject, mode bool, token unsafe.Pointer) FastFolderCopierWrapper {
 	instance := getFastFolderCopierWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSrcFolder:parallelMode:auditToken:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return FastFolderCopierWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSrcFolder:parallelMode:auditToken:"), folder, mode, token)
 	return FastFolderCopierWrapperFromID(rv)
 }

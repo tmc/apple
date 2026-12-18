@@ -94,6 +94,10 @@ func NewETModelDefLeNet() ETModelDefLeNet {
 
 func NewETModelDefLeNetWithNetwork(network objectivec.IObject) ETModelDefLeNet {
 	instance := getETModelDefLeNetClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetwork:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETModelDefLeNet{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetwork:"), network)
 	return ETModelDefLeNetFromID(rv)
 }

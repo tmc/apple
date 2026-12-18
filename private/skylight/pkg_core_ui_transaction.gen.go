@@ -104,6 +104,10 @@ func NewPKGCoreUITransaction() PKGCoreUITransaction {
 
 func NewPKGCoreUITransactionWithThemeUseAX(theme uint32, ax bool) PKGCoreUITransaction {
 	instance := getPKGCoreUITransactionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTheme:useAX:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PKGCoreUITransaction{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTheme:useAX:"), theme, ax)
 	return PKGCoreUITransactionFromID(rv)
 }

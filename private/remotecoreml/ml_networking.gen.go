@@ -143,12 +143,20 @@ func NewMLNetworking() MLNetworking {
 
 func NewMLNetworkingConnection(connection objectivec.IObject) MLNetworking {
 	instance := getMLNetworkingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initConnection:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNetworking{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initConnection:"), connection)
 	return MLNetworkingFromID(rv)
 }
 
 func NewMLNetworkingListener(listener objectivec.IObject) MLNetworking {
 	instance := getMLNetworkingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initListener:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNetworking{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initListener:"), listener)
 	return MLNetworkingFromID(rv)
 }

@@ -107,6 +107,10 @@ func NewGTReplayQueryRasterMapReply() GTReplayQueryRasterMapReply {
 
 func NewGTReplayQueryRasterMapReplyWithCoder(coder objectivec.IObject) GTReplayQueryRasterMapReply {
 	instance := getGTReplayQueryRasterMapReplyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayQueryRasterMapReply{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayQueryRasterMapReplyFromID(rv)
 }

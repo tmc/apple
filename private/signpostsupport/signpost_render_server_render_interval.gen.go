@@ -152,24 +152,40 @@ func NewSignpostRenderServerRenderInterval() SignpostRenderServerRenderInterval 
 
 func NewSignpostRenderServerRenderIntervalWithInterval(interval objectivec.IObject) SignpostRenderServerRenderInterval {
 	instance := getSignpostRenderServerRenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostRenderServerRenderInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:"), interval)
 	return SignpostRenderServerRenderIntervalFromID(rv)
 }
 
 func NewSignpostRenderServerRenderIntervalWithIntervalFrameSeedRenderSkipReasonRefreshIntervalDisplayIDPassCountCompileCountCacheMissCountFallbackDrawCount(interval objectivec.IObject, seed uint32, reason objectivec.IObject, interval2 uint64, id uint32, count uint16, count2 byte, count3 byte, count4 byte) SignpostRenderServerRenderInterval {
 	instance := getSignpostRenderServerRenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInterval:frameSeed:renderSkipReason:refreshInterval:displayID:passCount:compileCount:cacheMissCount:fallbackDrawCount:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostRenderServerRenderInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInterval:frameSeed:renderSkipReason:refreshInterval:displayID:passCount:compileCount:cacheMissCount:fallbackDrawCount:"), interval, seed, reason, interval2, id, count, count2, count3, count4)
 	return SignpostRenderServerRenderIntervalFromID(rv)
 }
 
 func NewSignpostRenderServerRenderIntervalWithRenderServerRenderInterval(interval objectivec.IObject) SignpostRenderServerRenderInterval {
 	instance := getSignpostRenderServerRenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRenderServerRenderInterval:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostRenderServerRenderInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRenderServerRenderInterval:"), interval)
 	return SignpostRenderServerRenderIntervalFromID(rv)
 }
 
 func NewSignpostRenderServerRenderIntervalWithStartMCTEndMCTTimebaseRatio(mct uint64, mct2 uint64, ratio float64) SignpostRenderServerRenderInterval {
 	instance := getSignpostRenderServerRenderIntervalClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostRenderServerRenderInterval{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartMCT:endMCT:timebaseRatio:"), mct, mct2, ratio)
 	return SignpostRenderServerRenderIntervalFromID(rv)
 }

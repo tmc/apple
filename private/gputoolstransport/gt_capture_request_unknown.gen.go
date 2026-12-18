@@ -80,12 +80,20 @@ func NewGTCaptureRequestUnknown() GTCaptureRequestUnknown {
 
 func NewGTCaptureRequestUnknownWithCoder(coder objectivec.IObject) GTCaptureRequestUnknown {
 	instance := getGTCaptureRequestUnknownClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureRequestUnknown{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureRequestUnknownFromID(rv)
 }
 
 func NewGTCaptureRequestUnknownWithRequestID(id uint64) GTCaptureRequestUnknown {
 	instance := getGTCaptureRequestUnknownClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureRequestUnknown{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTCaptureRequestUnknownFromID(rv)
 }

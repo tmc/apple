@@ -141,6 +141,10 @@ func NewCaptureMTL4BinaryFunction() CaptureMTL4BinaryFunction {
 
 func NewCaptureMTL4BinaryFunctionWithBaseObjectCaptureArchive(object objectivec.IObject, archive objectivec.IObject) CaptureMTL4BinaryFunction {
 	instance := getCaptureMTL4BinaryFunctionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureArchive:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4BinaryFunction{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureArchive:"), object, archive)
 	return CaptureMTL4BinaryFunctionFromID(rv)
 }

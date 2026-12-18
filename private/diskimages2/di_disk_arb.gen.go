@@ -155,6 +155,10 @@ func NewDIDiskArb() DIDiskArb {
 func NewDIDiskArbWithError() (DIDiskArb, error) {
 	var errorPtr objc.ID
 	instance := getDIDiskArbClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithError:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIDiskArb{}, &objc.UnrecognizedSelectorError{Selector: "initWithError:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

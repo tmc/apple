@@ -80,6 +80,10 @@ func NewCaptureMPSExternalNDArrayConvolution2D() CaptureMPSExternalNDArrayConvol
 
 func NewCaptureMPSExternalNDArrayConvolution2DWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMPSExternalNDArrayConvolution2D {
 	instance := getCaptureMPSExternalNDArrayConvolution2DClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMPSExternalNDArrayConvolution2D{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMPSExternalNDArrayConvolution2DFromID(rv)
 }

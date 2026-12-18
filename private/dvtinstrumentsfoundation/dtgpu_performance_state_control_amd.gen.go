@@ -122,6 +122,10 @@ func NewDTGPUPerformanceStateControlAMD() DTGPUPerformanceStateControlAMD {
 
 func NewDTGPUPerformanceStateControlAMDWithDevice(device objectivec.IObject) DTGPUPerformanceStateControlAMD {
 	instance := getDTGPUPerformanceStateControlAMDClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUPerformanceStateControlAMD{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return DTGPUPerformanceStateControlAMDFromID(rv)
 }

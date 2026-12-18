@@ -113,6 +113,10 @@ func NewGTDownloadGPUBuffer() GTDownloadGPUBuffer {
 
 func NewGTDownloadGPUBufferWithTracking(tracking *uint64) GTDownloadGPUBuffer {
 	instance := getGTDownloadGPUBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTracking:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTDownloadGPUBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTracking:"), unsafe.Pointer(tracking))
 	return GTDownloadGPUBufferFromID(rv)
 }

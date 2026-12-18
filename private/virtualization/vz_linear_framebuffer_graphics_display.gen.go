@@ -107,6 +107,10 @@ func NewVZLinearFramebufferGraphicsDisplay() VZLinearFramebufferGraphicsDisplay 
 // SPI: undocumented; may change or disappear between OS releases.
 func NewVZLinearFramebufferGraphicsDisplayWithVirtualMachineGraphicsDeviceIndexFramebufferIndexUuid(machine objectivec.IObject, index uint64, index2 uint64, uuid objectivec.IObject) VZLinearFramebufferGraphicsDisplay {
 	instance := getVZLinearFramebufferGraphicsDisplayClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVirtualMachine:graphicsDeviceIndex:framebufferIndex:uuid:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VZLinearFramebufferGraphicsDisplay{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVirtualMachine:graphicsDeviceIndex:framebufferIndex:uuid:"), machine, index, index2, uuid)
 	return VZLinearFramebufferGraphicsDisplayFromID(rv)
 }

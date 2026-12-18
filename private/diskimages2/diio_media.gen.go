@@ -100,6 +100,10 @@ func NewDIIOMedia() DIIOMedia {
 func NewDIIOMediaWithClassNameError(name objectivec.IObject) (DIIOMedia, error) {
 	var errorPtr objc.ID
 	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClassName:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}, &objc.UnrecognizedSelectorError{Selector: "initWithClassName:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -113,6 +117,10 @@ func NewDIIOMediaWithClassNameError(name objectivec.IObject) (DIIOMedia, error) 
 
 func NewDIIOMediaWithDIIOObject(dIIOObject objectivec.IObject) DIIOMedia {
 	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDIIOObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDIIOObject:"), dIIOObject)
 	return DIIOMediaFromID(rv)
 }
@@ -120,6 +128,10 @@ func NewDIIOMediaWithDIIOObject(dIIOObject objectivec.IObject) DIIOMedia {
 func NewDIIOMediaWithDevNameError(name objectivec.IObject) (DIIOMedia, error) {
 	var errorPtr objc.ID
 	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevName:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}, &objc.UnrecognizedSelectorError{Selector: "initWithDevName:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -133,18 +145,30 @@ func NewDIIOMediaWithDevNameError(name objectivec.IObject) (DIIOMedia, error) {
 
 func NewDIIOMediaWithIOObject(iOObject uint32) DIIOMedia {
 	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOObject:"), iOObject)
 	return DIIOMediaFromID(rv)
 }
 
 func NewDIIOMediaWithIOObjectRetain(iOObject uint32, retain bool) DIIOMedia {
 	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOObject:retain:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOObject:retain:"), iOObject, retain)
 	return DIIOMediaFromID(rv)
 }
 
 func NewDIIOMediaWithIteratorNext(next objectivec.IObject) DIIOMedia {
 	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIteratorNext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIteratorNext:"), next)
 	return DIIOMediaFromID(rv)
 }
@@ -152,6 +176,10 @@ func NewDIIOMediaWithIteratorNext(next objectivec.IObject) DIIOMedia {
 func NewDIIOMediaWithRegistryEntryIDError(id uint64) (DIIOMedia, error) {
 	var errorPtr objc.ID
 	instance := getDIIOMediaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRegistryEntryID:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIIOMedia{}, &objc.UnrecognizedSelectorError{Selector: "initWithRegistryEntryID:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

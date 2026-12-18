@@ -80,6 +80,10 @@ func NewPLDarkWakeState() PLDarkWakeState {
 
 func NewPLDarkWakeStateWithStateIdEntryKeyCurrValue(id uint64, key objectivec.IObject, value objectivec.IObject) PLDarkWakeState {
 	instance := getPLDarkWakeStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStateId:entryKey:currValue:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLDarkWakeState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStateId:entryKey:currValue:"), id, key, value)
 	return PLDarkWakeStateFromID(rv)
 }

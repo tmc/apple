@@ -182,6 +182,10 @@ func NewSignpostAnimationAccumulatedState() SignpostAnimationAccumulatedState {
 
 func NewSignpostAnimationAccumulatedStateWithAnimationBeginEventShouldTrackComposites(event objectivec.IObject, composites bool) SignpostAnimationAccumulatedState {
 	instance := getSignpostAnimationAccumulatedStateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAnimationBeginEvent:shouldTrackComposites:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAnimationAccumulatedState{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAnimationBeginEvent:shouldTrackComposites:"), event, composites)
 	return SignpostAnimationAccumulatedStateFromID(rv)
 }

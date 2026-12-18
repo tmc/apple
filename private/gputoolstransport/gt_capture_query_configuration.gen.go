@@ -80,12 +80,20 @@ func NewGTCaptureQueryConfiguration() GTCaptureQueryConfiguration {
 
 func NewGTCaptureQueryConfigurationWithCoder(coder objectivec.IObject) GTCaptureQueryConfiguration {
 	instance := getGTCaptureQueryConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureQueryConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTCaptureQueryConfigurationFromID(rv)
 }
 
 func NewGTCaptureQueryConfigurationWithRequestID(id uint64) GTCaptureQueryConfiguration {
 	instance := getGTCaptureQueryConfigurationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTCaptureQueryConfiguration{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTCaptureQueryConfigurationFromID(rv)
 }

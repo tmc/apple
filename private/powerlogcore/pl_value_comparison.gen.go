@@ -119,6 +119,10 @@ func NewPLValueComparison() PLValueComparison {
 
 func NewPLValueComparisonWithKeyWithValueWithComparisonOperation(key objectivec.IObject, value objectivec.IObject, operation int16) PLValueComparison {
 	instance := getPLValueComparisonClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKey:withValue:withComparisonOperation:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLValueComparison{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKey:withValue:withComparisonOperation:"), key, value, operation)
 	return PLValueComparisonFromID(rv)
 }

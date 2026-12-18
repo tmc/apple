@@ -162,6 +162,10 @@ func NewSignpostAggregationGroupMeasuredValue() SignpostAggregationGroupMeasured
 
 func NewSignpostAggregationGroupMeasuredValueWithGroupNameTypeUnit(name objectivec.IObject, type_ objectivec.IObject, unit objectivec.IObject) SignpostAggregationGroupMeasuredValue {
 	instance := getSignpostAggregationGroupMeasuredValueClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGroupName:type:unit:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SignpostAggregationGroupMeasuredValue{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGroupName:type:unit:"), name, type_, unit)
 	return SignpostAggregationGroupMeasuredValueFromID(rv)
 }

@@ -106,6 +106,10 @@ func NewDTActivityTraceTapServiceDelegate() DTActivityTraceTapServiceDelegate {
 
 func NewDTActivityTraceTapServiceDelegateWithMessageSender(sender objectivec.IObject) DTActivityTraceTapServiceDelegate {
 	instance := getDTActivityTraceTapServiceDelegateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMessageSender:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTActivityTraceTapServiceDelegate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMessageSender:"), sender)
 	return DTActivityTraceTapServiceDelegateFromID(rv)
 }

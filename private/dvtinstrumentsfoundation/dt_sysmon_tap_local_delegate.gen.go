@@ -153,6 +153,10 @@ func NewDTSysmonTapLocalDelegate() DTSysmonTapLocalDelegate {
 
 func NewDTSysmonTapLocalDelegateWithConfig(config objectivec.IObject) DTSysmonTapLocalDelegate {
 	instance := getDTSysmonTapLocalDelegateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfig:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTSysmonTapLocalDelegate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfig:"), config)
 	return DTSysmonTapLocalDelegateFromID(rv)
 }

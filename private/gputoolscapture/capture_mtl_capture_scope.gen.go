@@ -101,6 +101,10 @@ func NewCaptureMTLCaptureScope() CaptureMTLCaptureScope {
 
 func NewCaptureMTLCaptureScopeWithDeviceCommandQueueCaptureContext(device objectivec.IObject, queue objectivec.IObject, context GTTraceContextRef) CaptureMTLCaptureScope {
 	instance := getCaptureMTLCaptureScopeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:commandQueue:captureContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLCaptureScope{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:commandQueue:captureContext:"), device, queue, context)
 	return CaptureMTLCaptureScopeFromID(rv)
 }

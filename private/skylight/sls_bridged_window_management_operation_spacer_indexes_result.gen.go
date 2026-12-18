@@ -97,12 +97,20 @@ func NewSLSBridgedWindowManagementOperationSpacerIndexesResult() SLSBridgedWindo
 
 func NewSLSBridgedWindowManagementOperationSpacerIndexesResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationSpacerIndexesResult {
 	instance := getSLSBridgedWindowManagementOperationSpacerIndexesResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationSpacerIndexesResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationSpacerIndexesResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationSpacerIndexesResultWithVerticalIndexHorizontalIndex(index uint64, index2 uint64) SLSBridgedWindowManagementOperationSpacerIndexesResult {
 	instance := getSLSBridgedWindowManagementOperationSpacerIndexesResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVerticalIndex:horizontalIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationSpacerIndexesResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVerticalIndex:horizontalIndex:"), index, index2)
 	return SLSBridgedWindowManagementOperationSpacerIndexesResultFromID(rv)
 }

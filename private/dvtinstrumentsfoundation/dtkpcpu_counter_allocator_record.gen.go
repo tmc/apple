@@ -128,6 +128,10 @@ func NewDTKPCPUCounterAllocatorRecord() DTKPCPUCounterAllocatorRecord {
 
 func NewDTKPCPUCounterAllocatorRecordWithNameNameOrAliasCounterNameKpepEventIsPMIHwIdx(name objectivec.IObject, alias objectivec.IObject, name2 objectivec.IObject, event KpepEventRef, pmi bool, idx uint64) DTKPCPUCounterAllocatorRecord {
 	instance := getDTKPCPUCounterAllocatorRecordClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:nameOrAlias:counterName:kpepEvent:isPMI:hwIdx:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPCPUCounterAllocatorRecord{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:nameOrAlias:counterName:kpepEvent:isPMI:hwIdx:"), name, alias, name2, event, pmi, idx)
 	return DTKPCPUCounterAllocatorRecordFromID(rv)
 }

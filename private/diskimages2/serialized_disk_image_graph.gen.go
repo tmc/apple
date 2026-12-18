@@ -103,6 +103,10 @@ func NewSerializedDiskImageGraph() SerializedDiskImageGraph {
 func NewSerializedDiskImageGraphWithBaseImageURLNewPstackURLTagError(url foundation.NSURL, url2 foundation.NSURL, tag objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseImageURL:newPstackURL:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithBaseImageURL:newPstackURL:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:newPstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -117,6 +121,10 @@ func NewSerializedDiskImageGraphWithBaseImageURLNewPstackURLTagError(url foundat
 func NewSerializedDiskImageGraphWithBaseImageURLPstackURLTagError(url foundation.NSURL, url2 foundation.NSURL, tag objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseImageURL:pstackURL:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithBaseImageURL:pstackURL:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:pstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -131,6 +139,10 @@ func NewSerializedDiskImageGraphWithBaseImageURLPstackURLTagError(url foundation
 func NewSerializedDiskImageGraphWithBaseImageURLTagError(url foundation.NSURL, tag objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseImageURL:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithBaseImageURL:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -145,6 +157,10 @@ func NewSerializedDiskImageGraphWithBaseImageURLTagError(url foundation.NSURL, t
 func NewSerializedDiskImageGraphWithGraphDBError(db objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraphDB:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithGraphDB:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:error:"), db, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -159,6 +175,10 @@ func NewSerializedDiskImageGraphWithGraphDBError(db objectivec.IObject) (Seriali
 func NewSerializedDiskImageGraphWithGraphDBPstackURLError(db objectivec.IObject, url foundation.NSURL) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraphDB:pstackURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithGraphDB:pstackURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:pstackURL:error:"), db, url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -173,6 +193,10 @@ func NewSerializedDiskImageGraphWithGraphDBPstackURLError(db objectivec.IObject,
 func NewSerializedDiskImageGraphWithGraphDBWorkDirError(db objectivec.IObject, dir objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraphDB:workDir:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithGraphDB:workDir:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:workDir:error:"), db, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -187,6 +211,10 @@ func NewSerializedDiskImageGraphWithGraphDBWorkDirError(db objectivec.IObject, d
 func NewSerializedDiskImageGraphWithPluginNamePluginParamsPstackURLTagError(name objectivec.IObject, params objectivec.IObject, url foundation.NSURL, tag objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPluginName:pluginParams:pstackURL:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPluginName:pluginParams:pstackURL:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginParams:pstackURL:tag:error:"), name, params, url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -201,6 +229,10 @@ func NewSerializedDiskImageGraphWithPluginNamePluginParamsPstackURLTagError(name
 func NewSerializedDiskImageGraphWithPluginNamePluginParamsTagError(name objectivec.IObject, params objectivec.IObject, tag objectivec.IObject) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPluginName:pluginParams:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPluginName:pluginParams:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginParams:tag:error:"), name, params, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -215,6 +247,10 @@ func NewSerializedDiskImageGraphWithPluginNamePluginParamsTagError(name objectiv
 func NewSerializedDiskImageGraphWithPstackURLError(url foundation.NSURL) (SerializedDiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getSerializedDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPstackURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SerializedDiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPstackURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPstackURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

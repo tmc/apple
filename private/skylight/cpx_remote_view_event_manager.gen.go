@@ -110,6 +110,10 @@ func NewCPXRemoteViewEventManager() CPXRemoteViewEventManager {
 
 func NewCPXRemoteViewEventManagerWithDeliveryManager(manager objectivec.IObject) CPXRemoteViewEventManager {
 	instance := getCPXRemoteViewEventManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeliveryManager:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXRemoteViewEventManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeliveryManager:"), manager)
 	return CPXRemoteViewEventManagerFromID(rv)
 }

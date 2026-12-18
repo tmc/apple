@@ -237,6 +237,10 @@ func NewDTActivityTraceTapConfig() DTActivityTraceTapConfig {
 
 func NewDTActivityTraceTapConfigWithPlist(plist objectivec.IObject) DTActivityTraceTapConfig {
 	instance := getDTActivityTraceTapConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlist:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTActivityTraceTapConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlist:"), plist)
 	return DTActivityTraceTapConfigFromID(rv)
 }

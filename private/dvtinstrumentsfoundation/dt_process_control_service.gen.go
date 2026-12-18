@@ -160,6 +160,10 @@ func NewDTProcessControlService() DTProcessControlService {
 
 func NewDTProcessControlServiceWithChannel(channel objectivec.IObject) DTProcessControlService {
 	instance := getDTProcessControlServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTProcessControlService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTProcessControlServiceFromID(rv)
 }

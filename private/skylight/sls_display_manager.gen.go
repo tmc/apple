@@ -150,6 +150,10 @@ func NewSLSDisplayManager() SLSDisplayManager {
 
 func NewSLSDisplayManagerWith(with *objc.ID) SLSDisplayManager {
 	instance := getSLSDisplayManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWith:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSDisplayManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWith:"), unsafe.Pointer(with))
 	return SLSDisplayManagerFromID(rv)
 }

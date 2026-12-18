@@ -103,18 +103,30 @@ func NewEspressoContext() EspressoContext {
 
 func NewEspressoContextWithDeviceAndWisdomParams(device objectivec.IObject, params objectivec.IObject) EspressoContext {
 	instance := getEspressoContextClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:andWisdomParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoContext{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:andWisdomParams:"), device, params)
 	return EspressoContextFromID(rv)
 }
 
 func NewEspressoContextWithNetworkContext(context objectivec.IObject) EspressoContext {
 	instance := getEspressoContextClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetworkContext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoContext{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetworkContext:"), context)
 	return EspressoContextFromID(rv)
 }
 
 func NewEspressoContextWithPlatform(platform int32) EspressoContext {
 	instance := getEspressoContextClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPlatform:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return EspressoContext{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPlatform:"), platform)
 	return EspressoContextFromID(rv)
 }

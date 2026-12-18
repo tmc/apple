@@ -167,54 +167,90 @@ func NewPLArchiveEntry() PLArchiveEntry {
 
 func NewPLArchiveEntryEntryWithData(data objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initEntryWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initEntryWithData:"), data)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryEntryWithRawData(data objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initEntryWithRawData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initEntryWithRawData:"), data)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryWithEntryDate(date objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryDate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryDate:"), date)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryWithEntryKey(key objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:"), key)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryWithEntryKeyWithData(key objectivec.IObject, data objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withData:"), key, data)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryWithEntryKeyWithDate(key objectivec.IObject, date objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withDate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withDate:"), key, date)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryWithEntryKeyWithRawData(key objectivec.IObject, data objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithEntryKey:withRawData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithEntryKey:withRawData:"), key, data)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryWithMetadata(metadata objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMetadata:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMetadata:"), metadata)
 	return PLArchiveEntryFromID(rv)
 }
 
 func NewPLArchiveEntryWithStartDateEndDateAndUUID(date objectivec.IObject, date2 objectivec.IObject, uuid objectivec.IObject) PLArchiveEntry {
 	instance := getPLArchiveEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStartDate:endDate:andUUID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLArchiveEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStartDate:endDate:andUUID:"), date, date2, uuid)
 	return PLArchiveEntryFromID(rv)
 }

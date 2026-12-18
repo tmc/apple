@@ -143,12 +143,20 @@ func NewDTKTraceTapMessage() DTKTraceTapMessage {
 
 func NewDTKTraceTapMessageAsKind(kind int32) DTKTraceTapMessage {
 	instance := getDTKTraceTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initAsKind:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKTraceTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initAsKind:"), kind)
 	return DTKTraceTapMessageFromID(rv)
 }
 
 func NewDTKTraceTapMessageWithCoder(coder objectivec.IObject) DTKTraceTapMessage {
 	instance := getDTKTraceTapMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKTraceTapMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTKTraceTapMessageFromID(rv)
 }

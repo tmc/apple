@@ -135,6 +135,10 @@ func NewCaptureMTL4CommandAllocator() CaptureMTL4CommandAllocator {
 
 func NewCaptureMTL4CommandAllocatorWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTL4CommandAllocator {
 	instance := getCaptureMTL4CommandAllocatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTL4CommandAllocator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTL4CommandAllocatorFromID(rv)
 }

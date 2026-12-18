@@ -103,6 +103,10 @@ func NewDIBlockDevice() DIBlockDevice {
 func NewDIBlockDeviceWithClassNameError(name objectivec.IObject) (DIBlockDevice, error) {
 	var errorPtr objc.ID
 	instance := getDIBlockDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClassName:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBlockDevice{}, &objc.UnrecognizedSelectorError{Selector: "initWithClassName:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassName:error:"), name, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -116,24 +120,40 @@ func NewDIBlockDeviceWithClassNameError(name objectivec.IObject) (DIBlockDevice,
 
 func NewDIBlockDeviceWithDIIOObject(dIIOObject objectivec.IObject) DIBlockDevice {
 	instance := getDIBlockDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDIIOObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBlockDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDIIOObject:"), dIIOObject)
 	return DIBlockDeviceFromID(rv)
 }
 
 func NewDIBlockDeviceWithIOObject(iOObject uint32) DIBlockDevice {
 	instance := getDIBlockDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBlockDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOObject:"), iOObject)
 	return DIBlockDeviceFromID(rv)
 }
 
 func NewDIBlockDeviceWithIOObjectRetain(iOObject uint32, retain bool) DIBlockDevice {
 	instance := getDIBlockDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOObject:retain:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBlockDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOObject:retain:"), iOObject, retain)
 	return DIBlockDeviceFromID(rv)
 }
 
 func NewDIBlockDeviceWithIteratorNext(next objectivec.IObject) DIBlockDevice {
 	instance := getDIBlockDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIteratorNext:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBlockDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIteratorNext:"), next)
 	return DIBlockDeviceFromID(rv)
 }
@@ -141,6 +161,10 @@ func NewDIBlockDeviceWithIteratorNext(next objectivec.IObject) DIBlockDevice {
 func NewDIBlockDeviceWithRegistryEntryIDError(id uint64) (DIBlockDevice, error) {
 	var errorPtr objc.ID
 	instance := getDIBlockDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRegistryEntryID:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIBlockDevice{}, &objc.UnrecognizedSelectorError{Selector: "initWithRegistryEntryID:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegistryEntryID:error:"), id, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

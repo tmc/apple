@@ -131,6 +131,10 @@ func NewVMUMallocZoneAggregate() VMUMallocZoneAggregate {
 
 func NewVMUMallocZoneAggregateWithZoneNameOptions(name objectivec.IObject, options objectivec.IObject) VMUMallocZoneAggregate {
 	instance := getVMUMallocZoneAggregateClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithZoneName:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUMallocZoneAggregate{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithZoneName:options:"), name, options)
 	return VMUMallocZoneAggregateFromID(rv)
 }

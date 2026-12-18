@@ -160,6 +160,10 @@ func NewDTGPUCounterProfile() DTGPUCounterProfile {
 
 func NewDTGPUCounterProfileWithProfileDevice(profile uint64, device objectivec.IObject) DTGPUCounterProfile {
 	instance := getDTGPUCounterProfileClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProfile:device:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUCounterProfile{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProfile:device:"), profile, device)
 	return DTGPUCounterProfileFromID(rv)
 }

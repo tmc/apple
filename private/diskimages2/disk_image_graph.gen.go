@@ -203,6 +203,10 @@ func NewDiskImageGraph() DiskImageGraph {
 func NewDiskImageGraphWithBaseImageURLNewPstackURLTagError(url foundation.NSURL, url2 foundation.NSURL, tag objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseImageURL:newPstackURL:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithBaseImageURL:newPstackURL:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:newPstackURL:tag:error:"), url, url2, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -217,6 +221,10 @@ func NewDiskImageGraphWithBaseImageURLNewPstackURLTagError(url foundation.NSURL,
 func NewDiskImageGraphWithBaseImageURLTagError(url foundation.NSURL, tag objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseImageURL:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithBaseImageURL:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseImageURL:tag:error:"), url, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -231,6 +239,10 @@ func NewDiskImageGraphWithBaseImageURLTagError(url foundation.NSURL, tag objecti
 func NewDiskImageGraphWithGraphDBError(db objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraphDB:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithGraphDB:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:error:"), db, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -245,6 +257,10 @@ func NewDiskImageGraphWithGraphDBError(db objectivec.IObject) (DiskImageGraph, e
 func NewDiskImageGraphWithGraphDBWorkDirError(db objectivec.IObject, dir objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraphDB:workDir:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithGraphDB:workDir:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraphDB:workDir:error:"), db, dir, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -259,6 +275,10 @@ func NewDiskImageGraphWithGraphDBWorkDirError(db objectivec.IObject, dir objecti
 func NewDiskImageGraphWithPluginNamePluginParamsTagError(name objectivec.IObject, params objectivec.IObject, tag objectivec.IObject) (DiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPluginName:pluginParams:tag:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPluginName:pluginParams:tag:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:pluginParams:tag:error:"), name, params, tag, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -273,6 +293,10 @@ func NewDiskImageGraphWithPluginNamePluginParamsTagError(name objectivec.IObject
 func NewDiskImageGraphWithPstackURLError(url foundation.NSURL) (DiskImageGraph, error) {
 	var errorPtr objc.ID
 	instance := getDiskImageGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPstackURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DiskImageGraph{}, &objc.UnrecognizedSelectorError{Selector: "initWithPstackURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPstackURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

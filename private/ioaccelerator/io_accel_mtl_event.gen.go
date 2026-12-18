@@ -110,12 +110,20 @@ func NewIOAccelMTLEvent() IOAccelMTLEvent {
 
 func NewIOAccelMTLEventWithShared(shared *IOAccelShared) IOAccelMTLEvent {
 	instance := getIOAccelMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithShared:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOAccelMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShared:"), shared)
 	return IOAccelMTLEventFromID(rv)
 }
 
 func NewIOAccelMTLEventWithSharedOptions(shared *IOAccelShared, options uint64) IOAccelMTLEvent {
 	instance := getIOAccelMTLEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithShared:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOAccelMTLEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShared:options:"), shared, options)
 	return IOAccelMTLEventFromID(rv)
 }

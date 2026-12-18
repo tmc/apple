@@ -101,12 +101,20 @@ func NewDIURL() DIURL {
 
 func NewDIURLWithCoder(coder objectivec.IObject) DIURL {
 	instance := getDIURLClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIURL{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIURLFromID(rv)
 }
 
 func NewDIURLWithPluginNameParams(name objectivec.IObject, params objectivec.IObject) DIURL {
 	instance := getDIURLClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPluginName:params:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIURL{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPluginName:params:"), name, params)
 	return DIURLFromID(rv)
 }

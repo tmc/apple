@@ -156,6 +156,10 @@ func NewDTGraphicsService() DTGraphicsService {
 
 func NewDTGraphicsServiceWithChannel(channel objectivec.IObject) DTGraphicsService {
 	instance := getDTGraphicsServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGraphicsService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTGraphicsServiceFromID(rv)
 }

@@ -100,6 +100,10 @@ func NewETOptimizerDefinition() ETOptimizerDefinition {
 func NewETOptimizerDefinitionWithOptimizationAlgorithmParametersError(algorithm int64, parameters objectivec.IObject) (ETOptimizerDefinition, error) {
 	var errorPtr objc.ID
 	instance := getETOptimizerDefinitionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOptimizationAlgorithm:parameters:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ETOptimizerDefinition{}, &objc.UnrecognizedSelectorError{Selector: "initWithOptimizationAlgorithm:parameters:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptimizationAlgorithm:parameters:error:"), algorithm, parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

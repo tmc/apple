@@ -417,30 +417,50 @@ func NewMTLSerializer() MTLSerializer {
 
 func NewMTLSerializerWithDevice(device objectivec.IObject) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return MTLSerializerFromID(rv)
 }
 
 func NewMTLSerializerWithDeviceDeserializerGeneratesResourceRefs(device objectivec.IObject, refs bool) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:"), device, refs)
 	return MTLSerializerFromID(rv)
 }
 
 func NewMTLSerializerWithDeviceDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, refs bool, version uint32) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:deserializerVersion:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:deserializerGeneratesResourceRefs:deserializerVersion:"), device, refs, version)
 	return MTLSerializerFromID(rv)
 }
 
 func NewMTLSerializerWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefs(device objectivec.IObject, allocator objectivec.IObject, refs bool) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:objectRefAllocator:deserializerGeneratesResourceRefs:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:objectRefAllocator:deserializerGeneratesResourceRefs:"), device, allocator, refs)
 	return MTLSerializerFromID(rv)
 }
 
 func NewMTLSerializerWithDeviceObjectRefAllocatorDeserializerGeneratesResourceRefsDeserializerVersion(device objectivec.IObject, allocator objectivec.IObject, refs bool, version uint32) MTLSerializer {
 	instance := getMTLSerializerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:objectRefAllocator:deserializerGeneratesResourceRefs:deserializerVersion:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MTLSerializer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:objectRefAllocator:deserializerGeneratesResourceRefs:deserializerVersion:"), device, allocator, refs, version)
 	return MTLSerializerFromID(rv)
 }

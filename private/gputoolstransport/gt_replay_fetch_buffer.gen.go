@@ -100,12 +100,20 @@ func NewGTReplayFetchBuffer() GTReplayFetchBuffer {
 
 func NewGTReplayFetchBufferNoRequestID() GTReplayFetchBuffer {
 	instance := getGTReplayFetchBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayFetchBufferFromID(rv)
 }
 
 func NewGTReplayFetchBufferWithCoder(coder objectivec.IObject) GTReplayFetchBuffer {
 	instance := getGTReplayFetchBufferClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchBuffer{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayFetchBufferFromID(rv)
 }

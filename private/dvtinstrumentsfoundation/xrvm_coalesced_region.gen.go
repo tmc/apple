@@ -105,18 +105,30 @@ func NewXRVMCoalescedRegion() XRVMCoalescedRegion {
 
 func NewXRVMCoalescedRegionWithAddressSizeRegionInfo(address uint64, size uint64, info *VmRegionSubmapInfo64) XRVMCoalescedRegion {
 	instance := getXRVMCoalescedRegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAddress:size:regionInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMCoalescedRegion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAddress:size:regionInfo:"), address, size, unsafe.Pointer(info))
 	return XRVMCoalescedRegionFromID(rv)
 }
 
 func NewXRVMCoalescedRegionWithCoder(coder objectivec.IObject) XRVMCoalescedRegion {
 	instance := getXRVMCoalescedRegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMCoalescedRegion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return XRVMCoalescedRegionFromID(rv)
 }
 
 func NewXRVMCoalescedRegionWithRegionsGroupName(regions objectivec.IObject, name objectivec.IObject) XRVMCoalescedRegion {
 	instance := getXRVMCoalescedRegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRegions:groupName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return XRVMCoalescedRegion{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegions:groupName:"), regions, name)
 	return XRVMCoalescedRegionFromID(rv)
 }

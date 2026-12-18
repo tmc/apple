@@ -286,12 +286,20 @@ func NewIOGPUMetalDevice() IOGPUMetalDevice {
 
 func NewIOGPUMetalDeviceWithAcceleratorPort(port uint32) IOGPUMetalDevice {
 	instance := getIOGPUMetalDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAcceleratorPort:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAcceleratorPort:"), port)
 	return IOGPUMetalDeviceFromID(rv)
 }
 
 func NewIOGPUMetalDeviceWithAcceleratorPortOptions(port uint32, options uint64) IOGPUMetalDevice {
 	instance := getIOGPUMetalDeviceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAcceleratorPort:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalDevice{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAcceleratorPort:options:"), port, options)
 	return IOGPUMetalDeviceFromID(rv)
 }

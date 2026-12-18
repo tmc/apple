@@ -118,6 +118,10 @@ func NewGTMTLReplayActivity() GTMTLReplayActivity {
 
 func NewGTMTLReplayActivityWithType(type_ objectivec.IObject) GTMTLReplayActivity {
 	instance := getGTMTLReplayActivityClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayActivity{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:"), type_)
 	return GTMTLReplayActivityFromID(rv)
 }

@@ -104,6 +104,10 @@ func NewTTSAUSSEWrapper() TTSAUSSEWrapper {
 
 func NewTTSAUSSEWrapperWithAudioUnit(unit objectivec.IObject) TTSAUSSEWrapper {
 	instance := getTTSAUSSEWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAudioUnit:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return TTSAUSSEWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAudioUnit:"), unit)
 	return TTSAUSSEWrapperFromID(rv)
 }

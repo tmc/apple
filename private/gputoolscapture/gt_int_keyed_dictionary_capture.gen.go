@@ -137,18 +137,30 @@ func NewGTIntKeyedDictionaryCapture() GTIntKeyedDictionaryCapture {
 
 func NewGTIntKeyedDictionaryCaptureWithCapacity(capacity uint64) GTIntKeyedDictionaryCapture {
 	instance := getGTIntKeyedDictionaryCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCapacity:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTIntKeyedDictionaryCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCapacity:"), capacity)
 	return GTIntKeyedDictionaryCaptureFromID(rv)
 }
 
 func NewGTIntKeyedDictionaryCaptureWithCoder(coder objectivec.IObject) GTIntKeyedDictionaryCapture {
 	instance := getGTIntKeyedDictionaryCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTIntKeyedDictionaryCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTIntKeyedDictionaryCaptureFromID(rv)
 }
 
 func NewGTIntKeyedDictionaryCaptureWithIntKeyedDictionary(dictionary objectivec.IObject) GTIntKeyedDictionaryCapture {
 	instance := getGTIntKeyedDictionaryCaptureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIntKeyedDictionary:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTIntKeyedDictionaryCapture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIntKeyedDictionary:"), dictionary)
 	return GTIntKeyedDictionaryCaptureFromID(rv)
 }

@@ -113,6 +113,10 @@ func NewDTGPUPerformanceStateControlAGXUMD() DTGPUPerformanceStateControlAGXUMD 
 
 func NewDTGPUPerformanceStateControlAGXUMDWithDevice(device objectivec.IObject) DTGPUPerformanceStateControlAGXUMD {
 	instance := getDTGPUPerformanceStateControlAGXUMDClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUPerformanceStateControlAGXUMD{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:"), device)
 	return DTGPUPerformanceStateControlAGXUMDFromID(rv)
 }

@@ -107,6 +107,10 @@ func NewVMUDepthGraph() VMUDepthGraph {
 
 func NewVMUDepthGraphWithGraph(graph objectivec.IObject) VMUDepthGraph {
 	instance := getVMUDepthGraphClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUDepthGraph{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return VMUDepthGraphFromID(rv)
 }

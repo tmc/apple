@@ -118,6 +118,10 @@ func NewCLPCReportingClient() CLPCReportingClient {
 
 func NewCLPCReportingClientWithValue(init_ *objc.ID) CLPCReportingClient {
 	instance := getCLPCReportingClientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("init:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CLPCReportingClient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("init:"), unsafe.Pointer(init_))
 	return CLPCReportingClientFromID(rv)
 }

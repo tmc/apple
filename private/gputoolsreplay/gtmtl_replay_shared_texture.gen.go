@@ -91,6 +91,10 @@ func NewGTMTLReplaySharedTexture() GTMTLReplaySharedTexture {
 
 func NewGTMTLReplaySharedTextureWithAllocatedSizeResourcePool(size uint64, pool objectivec.IObject) GTMTLReplaySharedTexture {
 	instance := getGTMTLReplaySharedTextureClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAllocatedSize:resourcePool:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplaySharedTexture{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAllocatedSize:resourcePool:"), size, pool)
 	return GTMTLReplaySharedTextureFromID(rv)
 }

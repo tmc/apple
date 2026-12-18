@@ -103,6 +103,10 @@ func NewGTReplayerOperationBatch() GTReplayerOperationBatch {
 
 func NewGTReplayerOperationBatchWithRequestID(id uint64) GTReplayerOperationBatch {
 	instance := getGTReplayerOperationBatchClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRequestID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayerOperationBatch{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRequestID:"), id)
 	return GTReplayerOperationBatchFromID(rv)
 }

@@ -80,12 +80,20 @@ func NewGTReplayFetchIntoWireframe() GTReplayFetchIntoWireframe {
 
 func NewGTReplayFetchIntoWireframeNoRequestID() GTReplayFetchIntoWireframe {
 	instance := getGTReplayFetchIntoWireframeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchIntoWireframe{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayFetchIntoWireframeFromID(rv)
 }
 
 func NewGTReplayFetchIntoWireframeWithCoder(coder objectivec.IObject) GTReplayFetchIntoWireframe {
 	instance := getGTReplayFetchIntoWireframeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayFetchIntoWireframe{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayFetchIntoWireframeFromID(rv)
 }

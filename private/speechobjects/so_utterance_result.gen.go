@@ -155,6 +155,10 @@ func NewSOUtteranceResult() SOUtteranceResult {
 
 func NewSOUtteranceResultWithTypeStartTimeEndTimeTextTextVariantsCommandIdentifier(type_ objectivec.IObject, time float64, time2 float64, text objectivec.IObject, variants objectivec.IObject, identifier objectivec.IObject) SOUtteranceResult {
 	instance := getSOUtteranceResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:startTime:endTime:text:textVariants:commandIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOUtteranceResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:startTime:endTime:text:textVariants:commandIdentifier:"), type_, time, time2, text, variants, identifier)
 	return SOUtteranceResultFromID(rv)
 }

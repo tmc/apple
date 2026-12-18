@@ -225,6 +225,10 @@ func NewDIConvertParams() DIConvertParams {
 func NewDIConvertParamsForInplaceWithExistingParamsError(params objectivec.IObject) (DIConvertParams, error) {
 	var errorPtr objc.ID
 	instance := getDIConvertParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForInplaceWithExistingParams:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIConvertParams{}, &objc.UnrecognizedSelectorError{Selector: "initForInplaceWithExistingParams:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForInplaceWithExistingParams:error:"), params, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -239,6 +243,10 @@ func NewDIConvertParamsForInplaceWithExistingParamsError(params objectivec.IObje
 func NewDIConvertParamsForInplaceWithURLError(url foundation.NSURL) (DIConvertParams, error) {
 	var errorPtr objc.ID
 	instance := getDIConvertParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForInplaceWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIConvertParams{}, &objc.UnrecognizedSelectorError{Selector: "initForInplaceWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForInplaceWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -252,6 +260,10 @@ func NewDIConvertParamsForInplaceWithURLError(url foundation.NSURL) (DIConvertPa
 
 func NewDIConvertParamsWithCoder(coder objectivec.IObject) DIConvertParams {
 	instance := getDIConvertParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIConvertParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIConvertParamsFromID(rv)
 }
@@ -259,6 +271,10 @@ func NewDIConvertParamsWithCoder(coder objectivec.IObject) DIConvertParams {
 func NewDIConvertParamsWithInputURLOutputURLError(url foundation.NSURL, url2 foundation.NSURL) (DIConvertParams, error) {
 	var errorPtr objc.ID
 	instance := getDIConvertParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInputURL:outputURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIConvertParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithInputURL:outputURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInputURL:outputURL:error:"), url, url2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -273,6 +289,10 @@ func NewDIConvertParamsWithInputURLOutputURLError(url foundation.NSURL, url2 fou
 func NewDIConvertParamsWithInputURLOutputURLShadowURLsError(url foundation.NSURL, url2 foundation.NSURL, uRLs objectivec.IObject) (DIConvertParams, error) {
 	var errorPtr objc.ID
 	instance := getDIConvertParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInputURL:outputURL:shadowURLs:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIConvertParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithInputURL:outputURL:shadowURLs:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInputURL:outputURL:shadowURLs:error:"), url, url2, uRLs, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -287,6 +307,10 @@ func NewDIConvertParamsWithInputURLOutputURLShadowURLsError(url foundation.NSURL
 func NewDIConvertParamsWithURLError(url foundation.NSURL) (DIConvertParams, error) {
 	var errorPtr objc.ID
 	instance := getDIConvertParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithURL:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIConvertParams{}, &objc.UnrecognizedSelectorError{Selector: "initWithURL:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithURL:error:"), url, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

@@ -238,6 +238,10 @@ func NewVMUVMRegion() VMUVMRegion {
 func NewVMUVMRegionWithVMRegionDataEncodedVersionSimpleSerializerError(data *VMUVMRegionData, version int64, serializer objectivec.IObject) (VMUVMRegion, error) {
 	var errorPtr objc.ID
 	instance := getVMUVMRegionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUVMRegion{}, &objc.UnrecognizedSelectorError{Selector: "initWithVMRegionData:encodedVersion:simpleSerializer:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithVMRegionData:encodedVersion:simpleSerializer:error:"), unsafe.Pointer(data), version, serializer, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

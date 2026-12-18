@@ -123,12 +123,20 @@ func NewCPXHIDEventDeferringResolution() CPXHIDEventDeferringResolution {
 
 func NewCPXHIDEventDeferringResolutionWithProcess(process *CPSProcessRec) CPXHIDEventDeferringResolution {
 	instance := getCPXHIDEventDeferringResolutionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcess:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXHIDEventDeferringResolution{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcess:"), unsafe.Pointer(process))
 	return CPXHIDEventDeferringResolutionFromID(rv)
 }
 
 func NewCPXHIDEventDeferringResolutionWithProcessConnectionID(process *CPSProcessRec, id uint32) CPXHIDEventDeferringResolution {
 	instance := getCPXHIDEventDeferringResolutionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcess:connectionID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXHIDEventDeferringResolution{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcess:connectionID:"), unsafe.Pointer(process), id)
 	return CPXHIDEventDeferringResolutionFromID(rv)
 }

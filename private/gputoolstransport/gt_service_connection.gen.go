@@ -154,6 +154,10 @@ func NewGTServiceConnection() GTServiceConnection {
 
 func NewGTServiceConnectionWithConnectionDevicePort(connection objectivec.IObject, device objectivec.IObject, port uint64) GTServiceConnection {
 	instance := getGTServiceConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConnection:device:port:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTServiceConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConnection:device:port:"), connection, device, port)
 	return GTServiceConnectionFromID(rv)
 }

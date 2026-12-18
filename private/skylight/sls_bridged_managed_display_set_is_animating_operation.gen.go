@@ -98,12 +98,20 @@ func NewSLSBridgedManagedDisplaySetIsAnimatingOperation() SLSBridgedManagedDispl
 
 func NewSLSBridgedManagedDisplaySetIsAnimatingOperationWithCoder(coder objectivec.IObject) SLSBridgedManagedDisplaySetIsAnimatingOperation {
 	instance := getSLSBridgedManagedDisplaySetIsAnimatingOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplaySetIsAnimatingOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedManagedDisplaySetIsAnimatingOperationFromID(rv)
 }
 
 func NewSLSBridgedManagedDisplaySetIsAnimatingOperationWithDisplayIdentifierIsAnimating(identifier objectivec.IObject, animating bool) SLSBridgedManagedDisplaySetIsAnimatingOperation {
 	instance := getSLSBridgedManagedDisplaySetIsAnimatingOperationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplayIdentifier:isAnimating:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedManagedDisplaySetIsAnimatingOperation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplayIdentifier:isAnimating:"), identifier, animating)
 	return SLSBridgedManagedDisplaySetIsAnimatingOperationFromID(rv)
 }

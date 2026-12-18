@@ -111,24 +111,40 @@ func NewDTGPUCounterProfileGPURawCounters() DTGPUCounterProfileGPURawCounters {
 
 func NewDTGPUCounterProfileGPURawCountersWithDeviceProfile(device objectivec.IObject, profile uint64) DTGPUCounterProfileGPURawCounters {
 	instance := getDTGPUCounterProfileGPURawCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:profile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUCounterProfileGPURawCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:profile:"), device, profile)
 	return DTGPUCounterProfileGPURawCountersFromID(rv)
 }
 
 func NewDTGPUCounterProfileGPURawCountersWithDeviceSourceNameProfile(device objectivec.IObject, name objectivec.IObject, profile uint64) DTGPUCounterProfileGPURawCounters {
 	instance := getDTGPUCounterProfileGPURawCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:sourceName:profile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUCounterProfileGPURawCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:sourceName:profile:"), device, name, profile)
 	return DTGPUCounterProfileGPURawCountersFromID(rv)
 }
 
 func NewDTGPUCounterProfileGPURawCountersWithLimitersProfile(profile objectivec.IObject) DTGPUCounterProfileGPURawCounters {
 	instance := getDTGPUCounterProfileGPURawCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLimitersProfile:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUCounterProfileGPURawCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLimitersProfile:"), profile)
 	return DTGPUCounterProfileGPURawCountersFromID(rv)
 }
 
 func NewDTGPUCounterProfileGPURawCountersWithProfileDevice(profile uint64, device objectivec.IObject) DTGPUCounterProfileGPURawCounters {
 	instance := getDTGPUCounterProfileGPURawCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProfile:device:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTGPUCounterProfileGPURawCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProfile:device:"), profile, device)
 	return DTGPUCounterProfileGPURawCountersFromID(rv)
 }

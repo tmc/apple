@@ -112,6 +112,10 @@ func NewCaptureMTLCaptureManager() CaptureMTLCaptureManager {
 
 func NewCaptureMTLCaptureManagerWithCaptureContextAndIsToolsManager(context GTTraceContextRef, manager bool) CaptureMTLCaptureManager {
 	instance := getCaptureMTLCaptureManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCaptureContext:andIsToolsManager:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLCaptureManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCaptureContext:andIsToolsManager:"), context, manager)
 	return CaptureMTLCaptureManagerFromID(rv)
 }

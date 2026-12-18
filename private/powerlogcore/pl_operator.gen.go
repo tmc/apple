@@ -219,6 +219,10 @@ func NewPLOperator() PLOperator {
 
 func NewPLOperatorForTest() PLOperator {
 	instance := getPLOperatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForTest")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLOperator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTest"))
 	return PLOperatorFromID(rv)
 }

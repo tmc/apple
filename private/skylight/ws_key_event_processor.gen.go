@@ -80,6 +80,10 @@ func NewWSKeyEventProcessor() WSKeyEventProcessor {
 
 func NewWSKeyEventProcessorWithSession(session *CGXSession) WSKeyEventProcessor {
 	instance := getWSKeyEventProcessorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return WSKeyEventProcessor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), unsafe.Pointer(session))
 	return WSKeyEventProcessorFromID(rv)
 }

@@ -94,6 +94,10 @@ func NewGTReplayerTextureViewPoolBufferEntry() GTReplayerTextureViewPoolBufferEn
 
 func NewGTReplayerTextureViewPoolBufferEntryWithBufferDescriptorOffsetBytesPerRow(buffer objectivec.IObject, descriptor objectivec.IObject, offset uint64, row uint64) GTReplayerTextureViewPoolBufferEntry {
 	instance := getGTReplayerTextureViewPoolBufferEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBuffer:descriptor:offset:bytesPerRow:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayerTextureViewPoolBufferEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:descriptor:offset:bytesPerRow:"), buffer, descriptor, offset, row)
 	return GTReplayerTextureViewPoolBufferEntryFromID(rv)
 }

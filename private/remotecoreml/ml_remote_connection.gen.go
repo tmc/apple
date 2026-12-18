@@ -139,6 +139,10 @@ func NewMLRemoteConnection() MLRemoteConnection {
 
 func NewMLRemoteConnectionWithOptions(options objectivec.IObject) MLRemoteConnection {
 	instance := getMLRemoteConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOptions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLRemoteConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOptions:"), options)
 	return MLRemoteConnectionFromID(rv)
 }

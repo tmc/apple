@@ -97,6 +97,10 @@ func NewVMUAttributeGraphRegionIdentifier() VMUAttributeGraphRegionIdentifier {
 
 func NewVMUAttributeGraphRegionIdentifierWithTaskIdentifyOldRegions(task objectivec.IObject, regions bool) VMUAttributeGraphRegionIdentifier {
 	instance := getVMUAttributeGraphRegionIdentifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithTask:identifyOldRegions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUAttributeGraphRegionIdentifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithTask:identifyOldRegions:"), task, regions)
 	return VMUAttributeGraphRegionIdentifierFromID(rv)
 }

@@ -147,6 +147,10 @@ func NewCaptureMTLIOCommandQueue() CaptureMTLIOCommandQueue {
 
 func NewCaptureMTLIOCommandQueueWithBaseObjectCaptureDevice(object objectivec.IObject, device objectivec.IObject) CaptureMTLIOCommandQueue {
 	instance := getCaptureMTLIOCommandQueueClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBaseObject:captureDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CaptureMTLIOCommandQueue{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBaseObject:captureDevice:"), object, device)
 	return CaptureMTLIOCommandQueueFromID(rv)
 }

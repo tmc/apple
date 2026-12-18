@@ -140,6 +140,10 @@ func NewPLEntryKey() PLEntryKey {
 
 func NewPLEntryKeyWithOperatorNameWithEntryTypeWithEntryName(name objectivec.IObject, type_ objectivec.IObject, name2 objectivec.IObject) PLEntryKey {
 	instance := getPLEntryKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOperatorName:withEntryType:withEntryName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PLEntryKey{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOperatorName:withEntryType:withEntryName:"), name, type_, name2)
 	return PLEntryKeyFromID(rv)
 }

@@ -104,12 +104,20 @@ func NewDTActivityTraceTapMemo() DTActivityTraceTapMemo {
 
 func NewDTActivityTraceTapMemoWithData(data objectivec.IObject) DTActivityTraceTapMemo {
 	instance := getDTActivityTraceTapMemoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTActivityTraceTapMemo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return DTActivityTraceTapMemoFromID(rv)
 }
 
 func NewDTActivityTraceTapMemoWithMessage(message objectivec.IObject) DTActivityTraceTapMemo {
 	instance := getDTActivityTraceTapMemoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMessage:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTActivityTraceTapMemo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMessage:"), message)
 	return DTActivityTraceTapMemoFromID(rv)
 }

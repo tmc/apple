@@ -148,12 +148,20 @@ func NewSOSRLanguagePopUpButton() SOSRLanguagePopUpButton {
 
 func NewSOSRLanguagePopUpButtonWithCoder(coder objectivec.IObject) SOSRLanguagePopUpButton {
 	instance := getSOSRLanguagePopUpButtonClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSRLanguagePopUpButton{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SOSRLanguagePopUpButtonFromID(rv)
 }
 
 func NewSOSRLanguagePopUpButtonWithFrame(frame corefoundation.CGRect) SOSRLanguagePopUpButton {
 	instance := getSOSRLanguagePopUpButtonClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFrame:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SOSRLanguagePopUpButton{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFrame:"), frame)
 	return SOSRLanguagePopUpButtonFromID(rv)
 }

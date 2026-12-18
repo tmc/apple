@@ -80,12 +80,20 @@ func NewGTReplayQueryDerivedCounters() GTReplayQueryDerivedCounters {
 
 func NewGTReplayQueryDerivedCountersNoRequestID() GTReplayQueryDerivedCounters {
 	instance := getGTReplayQueryDerivedCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayQueryDerivedCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayQueryDerivedCountersFromID(rv)
 }
 
 func NewGTReplayQueryDerivedCountersWithCoder(coder objectivec.IObject) GTReplayQueryDerivedCounters {
 	instance := getGTReplayQueryDerivedCountersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayQueryDerivedCounters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayQueryDerivedCountersFromID(rv)
 }

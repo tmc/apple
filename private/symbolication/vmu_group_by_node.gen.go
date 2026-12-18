@@ -80,6 +80,10 @@ func NewVMUGroupByNode() VMUGroupByNode {
 
 func NewVMUGroupByNodeWithGraph(graph objectivec.IObject) VMUGroupByNode {
 	instance := getVMUGroupByNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithGraph:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return VMUGroupByNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithGraph:"), graph)
 	return VMUGroupByNodeFromID(rv)
 }

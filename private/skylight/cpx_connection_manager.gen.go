@@ -111,6 +111,10 @@ func NewCPXConnectionManager() CPXConnectionManager {
 
 func NewCPXConnectionManagerWithSession(session CGXSessionRef) CPXConnectionManager {
 	instance := getCPXConnectionManagerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSession:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return CPXConnectionManager{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSession:"), session)
 	return CPXConnectionManagerFromID(rv)
 }

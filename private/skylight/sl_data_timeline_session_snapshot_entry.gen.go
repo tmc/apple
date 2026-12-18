@@ -108,6 +108,10 @@ func NewSLDataTimelineSessionSnapshotEntry() SLDataTimelineSessionSnapshotEntry 
 
 func NewSLDataTimelineSessionSnapshotEntryWithXPCObject(xPCObject objectivec.IObject) SLDataTimelineSessionSnapshotEntry {
 	instance := getSLDataTimelineSessionSnapshotEntryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithXPCObject:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLDataTimelineSessionSnapshotEntry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithXPCObject:"), xPCObject)
 	return SLDataTimelineSessionSnapshotEntryFromID(rv)
 }

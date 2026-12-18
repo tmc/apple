@@ -266,30 +266,50 @@ func NewGTGPUAPSConfig() GTGPUAPSConfig {
 
 func NewGTGPUAPSConfigForCounters() GTGPUAPSConfig {
 	instance := getGTGPUAPSConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForCounters")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTGPUAPSConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForCounters"))
 	return GTGPUAPSConfigFromID(rv)
 }
 
 func NewGTGPUAPSConfigForProfiling() GTGPUAPSConfig {
 	instance := getGTGPUAPSConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForProfiling")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTGPUAPSConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForProfiling"))
 	return GTGPUAPSConfigFromID(rv)
 }
 
 func NewGTGPUAPSConfigForProfilingConfigurationDetermination() GTGPUAPSConfig {
 	instance := getGTGPUAPSConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForProfilingConfigurationDetermination")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTGPUAPSConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForProfilingConfigurationDetermination"))
 	return GTGPUAPSConfigFromID(rv)
 }
 
 func NewGTGPUAPSConfigForTimeline() GTGPUAPSConfig {
 	instance := getGTGPUAPSConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForTimeline")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTGPUAPSConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTimeline"))
 	return GTGPUAPSConfigFromID(rv)
 }
 
 func NewGTGPUAPSConfigForTimelineConfigurationDetermination() GTGPUAPSConfig {
 	instance := getGTGPUAPSConfigClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForTimelineConfigurationDetermination")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTGPUAPSConfig{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForTimelineConfigurationDetermination"))
 	return GTGPUAPSConfigFromID(rv)
 }

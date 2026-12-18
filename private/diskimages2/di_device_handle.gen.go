@@ -142,18 +142,30 @@ func NewDIDeviceHandle() DIDeviceHandle {
 
 func NewDIDeviceHandleWithCoder(coder objectivec.IObject) DIDeviceHandle {
 	instance := getDIDeviceHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIDeviceHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIDeviceHandleFromID(rv)
 }
 
 func NewDIDeviceHandleWithRegEntryID(regEntryID uint64) DIDeviceHandle {
 	instance := getDIDeviceHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRegEntryID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIDeviceHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegEntryID:"), regEntryID)
 	return DIDeviceHandleFromID(rv)
 }
 
 func NewDIDeviceHandleWithRegEntryIDXpcEndpoint(regEntryID uint64, xpcEndpoint foundation.NSXPCListenerEndpoint) DIDeviceHandle {
 	instance := getDIDeviceHandleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRegEntryID:xpcEndpoint:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIDeviceHandle{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRegEntryID:xpcEndpoint:"), regEntryID, xpcEndpoint)
 	return DIDeviceHandleFromID(rv)
 }

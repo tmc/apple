@@ -95,6 +95,10 @@ func NewGTMTLReplayErrorReplyStream() GTMTLReplayErrorReplyStream {
 
 func NewGTMTLReplayErrorReplyStreamWithObserver(observer objectivec.IObject) GTMTLReplayErrorReplyStream {
 	instance := getGTMTLReplayErrorReplyStreamClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObserver:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplayErrorReplyStream{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObserver:"), observer)
 	return GTMTLReplayErrorReplyStreamFromID(rv)
 }

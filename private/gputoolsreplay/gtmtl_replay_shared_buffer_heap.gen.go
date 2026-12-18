@@ -94,6 +94,10 @@ func NewGTMTLReplaySharedBufferHeap() GTMTLReplaySharedBufferHeap {
 
 func NewGTMTLReplaySharedBufferHeapWithBufferResourcePool(buffer objectivec.IObject, pool objectivec.IObject) GTMTLReplaySharedBufferHeap {
 	instance := getGTMTLReplaySharedBufferHeapClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBuffer:resourcePool:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTMTLReplaySharedBufferHeap{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBuffer:resourcePool:"), buffer, pool)
 	return GTMTLReplaySharedBufferHeapFromID(rv)
 }

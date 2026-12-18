@@ -95,12 +95,20 @@ func NewSLSBridgedWindowManagementOperationRectResult() SLSBridgedWindowManageme
 
 func NewSLSBridgedWindowManagementOperationRectResultWithCoder(coder objectivec.IObject) SLSBridgedWindowManagementOperationRectResult {
 	instance := getSLSBridgedWindowManagementOperationRectResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationRectResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return SLSBridgedWindowManagementOperationRectResultFromID(rv)
 }
 
 func NewSLSBridgedWindowManagementOperationRectResultWithRect(rect corefoundation.CGRect) SLSBridgedWindowManagementOperationRectResult {
 	instance := getSLSBridgedWindowManagementOperationRectResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRect:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSBridgedWindowManagementOperationRectResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRect:"), rect)
 	return SLSBridgedWindowManagementOperationRectResultFromID(rv)
 }

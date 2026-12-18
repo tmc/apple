@@ -102,6 +102,10 @@ func NewIOGPUMetalIOHandleRaw() IOGPUMetalIOHandleRaw {
 
 func NewIOGPUMetalIOHandleRawWithDevicePathErrorUncached(device objectivec.IObject, path string, error_ *objc.ID, uncached bool) IOGPUMetalIOHandleRaw {
 	instance := getIOGPUMetalIOHandleRawClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDevice:path:error:uncached:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return IOGPUMetalIOHandleRaw{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDevice:path:error:uncached:"), device, unsafe.Pointer(unsafe.StringData(path+"\x00")), unsafe.Pointer(error_), uncached)
 	return IOGPUMetalIOHandleRawFromID(rv)
 }

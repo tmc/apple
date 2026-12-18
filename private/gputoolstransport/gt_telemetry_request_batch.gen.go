@@ -108,6 +108,10 @@ func NewGTTelemetryRequestBatch() GTTelemetryRequestBatch {
 
 func NewGTTelemetryRequestBatchNoRequestID() GTTelemetryRequestBatch {
 	instance := getGTTelemetryRequestBatchClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTTelemetryRequestBatch{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTTelemetryRequestBatchFromID(rv)
 }

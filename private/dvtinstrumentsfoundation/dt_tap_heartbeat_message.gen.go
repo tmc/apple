@@ -94,12 +94,20 @@ func NewDTTapHeartbeatMessage() DTTapHeartbeatMessage {
 
 func NewDTTapHeartbeatMessageAsKind(kind int32) DTTapHeartbeatMessage {
 	instance := getDTTapHeartbeatMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initAsKind:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapHeartbeatMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initAsKind:"), kind)
 	return DTTapHeartbeatMessageFromID(rv)
 }
 
 func NewDTTapHeartbeatMessageWithCoder(coder objectivec.IObject) DTTapHeartbeatMessage {
 	instance := getDTTapHeartbeatMessageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTTapHeartbeatMessage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DTTapHeartbeatMessageFromID(rv)
 }

@@ -114,6 +114,10 @@ func NewDIStatFS() DIStatFS {
 
 func NewDIStatFSWithCoder(coder objectivec.IObject) DIStatFS {
 	instance := getDIStatFSClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIStatFS{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIStatFSFromID(rv)
 }
@@ -121,6 +125,10 @@ func NewDIStatFSWithCoder(coder objectivec.IObject) DIStatFS {
 func NewDIStatFSWithFileDescriptorError(descriptor int32) (DIStatFS, error) {
 	var errorPtr objc.ID
 	instance := getDIStatFSClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFileDescriptor:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIStatFS{}, &objc.UnrecognizedSelectorError{Selector: "initWithFileDescriptor:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFileDescriptor:error:"), descriptor, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

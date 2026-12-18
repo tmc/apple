@@ -200,6 +200,10 @@ func NewGPURawCounterSource() GPURawCounterSource {
 
 func NewGPURawCounterSourceWithSourceGroupName(group objectivec.IObject, name objectivec.IObject) GPURawCounterSource {
 	instance := getGPURawCounterSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSourceGroup:name:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GPURawCounterSource{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSourceGroup:name:"), group, name)
 	return GPURawCounterSourceFromID(rv)
 }

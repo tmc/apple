@@ -111,6 +111,10 @@ func NewDTLocationSimulationService() DTLocationSimulationService {
 
 func NewDTLocationSimulationServiceWithChannel(channel objectivec.IObject) DTLocationSimulationService {
 	instance := getDTLocationSimulationServiceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithChannel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTLocationSimulationService{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithChannel:"), channel)
 	return DTLocationSimulationServiceFromID(rv)
 }

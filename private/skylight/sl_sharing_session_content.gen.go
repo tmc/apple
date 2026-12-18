@@ -116,18 +116,30 @@ func NewSLSharingSessionContent() SLSharingSessionContent {
 
 func NewSLSharingSessionContentInternalDisplay(internal objectivec.IObject, display objectivec.IObject) SLSharingSessionContent {
 	instance := getSLSharingSessionContentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInternal:display:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSharingSessionContent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInternal:display:"), internal, display)
 	return SLSharingSessionContentFromID(rv)
 }
 
 func NewSLSharingSessionContentWithDisplayID(id objectivec.IObject) SLSharingSessionContent {
 	instance := getSLSharingSessionContentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDisplayID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSharingSessionContent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDisplayID:"), id)
 	return SLSharingSessionContentFromID(rv)
 }
 
 func NewSLSharingSessionContentWithWindowID(id objectivec.IObject) SLSharingSessionContent {
 	instance := getSLSharingSessionContentClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithWindowID:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return SLSharingSessionContent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithWindowID:"), id)
 	return SLSharingSessionContentFromID(rv)
 }

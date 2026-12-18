@@ -113,12 +113,20 @@ func NewGTReplayUpdateLibrary() GTReplayUpdateLibrary {
 
 func NewGTReplayUpdateLibraryNoRequestID() GTReplayUpdateLibrary {
 	instance := getGTReplayUpdateLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initNoRequestID")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayUpdateLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initNoRequestID"))
 	return GTReplayUpdateLibraryFromID(rv)
 }
 
 func NewGTReplayUpdateLibraryWithCoder(coder objectivec.IObject) GTReplayUpdateLibrary {
 	instance := getGTReplayUpdateLibraryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return GTReplayUpdateLibrary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return GTReplayUpdateLibraryFromID(rv)
 }

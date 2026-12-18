@@ -109,12 +109,20 @@ func NewDIEncryptionCreator() DIEncryptionCreator {
 
 func NewDIEncryptionCreatorWithCoder(coder objectivec.IObject) DIEncryptionCreator {
 	instance := getDIEncryptionCreatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionCreator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return DIEncryptionCreatorFromID(rv)
 }
 
 func NewDIEncryptionCreatorWithParams(params objectivec.IObject) DIEncryptionCreator {
 	instance := getDIEncryptionCreatorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParams:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DIEncryptionCreator{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParams:"), params)
 	return DIEncryptionCreatorFromID(rv)
 }

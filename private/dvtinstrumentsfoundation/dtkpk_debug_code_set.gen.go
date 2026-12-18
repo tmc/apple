@@ -132,12 +132,20 @@ func NewDTKPKDebugCodeSet() DTKPKDebugCodeSet {
 
 func NewDTKPKDebugCodeSetWithCodes(codes objectivec.IObject) DTKPKDebugCodeSet {
 	instance := getDTKPKDebugCodeSetClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCodes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPKDebugCodeSet{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCodes:"), codes)
 	return DTKPKDebugCodeSetFromID(rv)
 }
 
 func NewDTKPKDebugCodeSetWithLegacyCodes(codes objectivec.IObject) DTKPKDebugCodeSet {
 	instance := getDTKPKDebugCodeSetClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLegacyCodes:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return DTKPKDebugCodeSet{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLegacyCodes:"), codes)
 	return DTKPKDebugCodeSetFromID(rv)
 }
