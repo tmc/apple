@@ -183,6 +183,10 @@ func NewMLPipelineUpdateEngine() MLPipelineUpdateEngine {
 func NewMLPipelineUpdateEngineFromCompiledArchiveModelVersionInfoCompilerVersionInfoConfigurationError(archive unsafe.Pointer, info objectivec.IObject, info2 objectivec.IObject, configuration objectivec.IObject) (MLPipelineUpdateEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLPipelineUpdateEngineClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLPipelineUpdateEngine{}, &objc.UnrecognizedSelectorError{Selector: "initFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromCompiledArchive:modelVersionInfo:compilerVersionInfo:configuration:error:"), archive, info, info2, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

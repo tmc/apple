@@ -137,6 +137,10 @@ func NewMLModelAssetResourceFactoryInMemoryImpl() MLModelAssetResourceFactoryInM
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetResourceFactoryInMemoryImplWithArchiveData(data objectivec.IObject) MLModelAssetResourceFactoryInMemoryImpl {
 	instance := getMLModelAssetResourceFactoryInMemoryImplClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArchiveData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelAssetResourceFactoryInMemoryImpl{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArchiveData:"), data)
 	return MLModelAssetResourceFactoryInMemoryImplFromID(rv)
 }

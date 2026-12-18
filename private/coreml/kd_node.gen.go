@@ -176,6 +176,10 @@ func NewKDNode() KDNode {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewKDNodeWithCoder(coder objectivec.IObject) KDNode {
 	instance := getKDNodeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return KDNode{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return KDNodeFromID(rv)
 }

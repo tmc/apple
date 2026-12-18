@@ -106,6 +106,10 @@ func NewANEOutputSetEnqueue() ANEOutputSetEnqueue {
 
 func NewANEOutputSetEnqueueOutputSetWithProcedureIndexSetIndexSignalValueSignalNotRequiredIsOpenLoop(index uint32, index2 uint32, value uint64, required bool, loop bool) ANEOutputSetEnqueue {
 	instance := getANEOutputSetEnqueueClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initOutputSetWithProcedureIndex:setIndex:signalValue:signalNotRequired:isOpenLoop:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEOutputSetEnqueue{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initOutputSetWithProcedureIndex:setIndex:signalValue:signalNotRequired:isOpenLoop:"), index, index2, value, required, loop)
 	return ANEOutputSetEnqueueFromID(rv)
 }

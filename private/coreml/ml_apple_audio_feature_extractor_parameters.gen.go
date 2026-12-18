@@ -114,6 +114,10 @@ func NewMLAppleAudioFeatureExtractorParameters() MLAppleAudioFeatureExtractorPar
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleAudioFeatureExtractorParametersWithSoundPrintParameters(parameters objectivec.IObject) MLAppleAudioFeatureExtractorParameters {
 	instance := getMLAppleAudioFeatureExtractorParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSoundPrintParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleAudioFeatureExtractorParameters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSoundPrintParameters:"), parameters)
 	return MLAppleAudioFeatureExtractorParametersFromID(rv)
 }

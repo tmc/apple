@@ -121,6 +121,10 @@ func NewMLPredictionSyncPoint() MLPredictionSyncPoint {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLPredictionSyncPointWithSharedEventValue(event objectivec.IObject, value uint64) MLPredictionSyncPoint {
 	instance := getMLPredictionSyncPointClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSharedEvent:value:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLPredictionSyncPoint{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSharedEvent:value:"), event, value)
 	return MLPredictionSyncPointFromID(rv)
 }

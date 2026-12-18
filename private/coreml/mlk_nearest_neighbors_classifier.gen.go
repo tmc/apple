@@ -234,6 +234,10 @@ func NewMLKNearestNeighborsClassifier() MLKNearestNeighborsClassifier {
 func NewMLKNearestNeighborsClassifierDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLKNearestNeighborsClassifier, error) {
 	var errorPtr objc.ID
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -249,6 +253,10 @@ func NewMLKNearestNeighborsClassifierDescriptionOnlyWithSpecificationConfigurati
 func NewMLKNearestNeighborsClassifierInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLKNearestNeighborsClassifier, error) {
 	var errorPtr objc.ID
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -263,6 +271,10 @@ func NewMLKNearestNeighborsClassifierInterfaceAndMetadataWithCompiledArchiveErro
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLKNearestNeighborsClassifierWithCoder(coder objectivec.IObject) MLKNearestNeighborsClassifier {
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLKNearestNeighborsClassifierFromID(rv)
 }
@@ -270,6 +282,10 @@ func NewMLKNearestNeighborsClassifierWithCoder(coder objectivec.IObject) MLKNear
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLKNearestNeighborsClassifierWithConfiguration(configuration objectivec.IObject) MLKNearestNeighborsClassifier {
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLKNearestNeighborsClassifierFromID(rv)
 }
@@ -277,6 +293,10 @@ func NewMLKNearestNeighborsClassifierWithConfiguration(configuration objectivec.
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLKNearestNeighborsClassifierWithDescription(description objectivec.IObject) MLKNearestNeighborsClassifier {
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLKNearestNeighborsClassifierFromID(rv)
 }
@@ -284,6 +304,10 @@ func NewMLKNearestNeighborsClassifierWithDescription(description objectivec.IObj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLKNearestNeighborsClassifierWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLKNearestNeighborsClassifier {
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLKNearestNeighborsClassifierFromID(rv)
 }
@@ -292,6 +316,10 @@ func NewMLKNearestNeighborsClassifierWithDescriptionConfiguration(description ob
 func NewMLKNearestNeighborsClassifierWithDescriptionConfigurationParametersDataPointsLabelsError(description objectivec.IObject, configuration objectivec.IObject, parameters objectivec.IObject, points unsafe.Pointer, labels objectivec.IObject) (MLKNearestNeighborsClassifier, error) {
 	var errorPtr objc.ID
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:parameters:dataPoints:labels:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}, &objc.UnrecognizedSelectorError{Selector: "initWithDescription:configuration:parameters:dataPoints:labels:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:parameters:dataPoints:labels:error:"), description, configuration, parameters, points, labels, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -306,6 +334,10 @@ func NewMLKNearestNeighborsClassifierWithDescriptionConfigurationParametersDataP
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLKNearestNeighborsClassifierWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLKNearestNeighborsClassifier {
 	instance := getMLKNearestNeighborsClassifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLKNearestNeighborsClassifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLKNearestNeighborsClassifierFromID(rv)
 }

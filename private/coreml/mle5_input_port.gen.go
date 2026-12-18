@@ -159,6 +159,10 @@ func NewMLE5InputPort() MLE5InputPort {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5InputPortWithPortHandleNameFeatureDescription(handle E5rtIOPortRef, name objectivec.IObject, description objectivec.IObject) MLE5InputPort {
 	instance := getMLE5InputPortClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPortHandle:name:featureDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLE5InputPort{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPortHandle:name:featureDescription:"), handle, name, description)
 	return MLE5InputPortFromID(rv)
 }

@@ -146,6 +146,10 @@ func NewOnDiskArchiveReader() OnDiskArchiveReader {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewOnDiskArchiveReaderWithNetJsonShapeJsonModelPath(json objectivec.IObject, json2 objectivec.IObject, path objectivec.IObject) OnDiskArchiveReader {
 	instance := getOnDiskArchiveReaderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetJson:shapeJson:modelPath:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return OnDiskArchiveReader{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetJson:shapeJson:modelPath:"), json, json2, path)
 	return OnDiskArchiveReaderFromID(rv)
 }

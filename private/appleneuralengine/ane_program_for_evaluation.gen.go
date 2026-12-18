@@ -139,6 +139,10 @@ func NewANEProgramForEvaluation() ANEProgramForEvaluation {
 
 func NewANEProgramForEvaluationWithControllerIntermediateBufferHandleQueueDepth(controller objectivec.IObject, handle uint64, depth int8) ANEProgramForEvaluation {
 	instance := getANEProgramForEvaluationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithController:intermediateBufferHandle:queueDepth:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEProgramForEvaluation{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithController:intermediateBufferHandle:queueDepth:"), controller, handle, depth)
 	return ANEProgramForEvaluationFromID(rv)
 }

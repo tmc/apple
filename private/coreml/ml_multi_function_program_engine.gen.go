@@ -156,6 +156,10 @@ func NewMLMultiFunctionProgramEngine() MLMultiFunctionProgramEngine {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiFunctionProgramEngineWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLMultiFunctionProgramEngine {
 	instance := getMLMultiFunctionProgramEngineClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiFunctionProgramEngine{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLMultiFunctionProgramEngineFromID(rv)
 }
@@ -163,6 +167,10 @@ func NewMLMultiFunctionProgramEngineWithDescriptionConfiguration(description obj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiFunctionProgramEngineWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLMultiFunctionProgramEngine {
 	instance := getMLMultiFunctionProgramEngineClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiFunctionProgramEngine{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLMultiFunctionProgramEngineFromID(rv)
 }
@@ -171,6 +179,10 @@ func NewMLMultiFunctionProgramEngineWithNameInputDescriptionOutputDescriptionOrd
 func NewMLMultiFunctionProgramEngineWithProgramContainerConfigurationError(container objectivec.IObject, configuration objectivec.IObject) (MLMultiFunctionProgramEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLMultiFunctionProgramEngineClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProgramContainer:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiFunctionProgramEngine{}, &objc.UnrecognizedSelectorError{Selector: "initWithProgramContainer:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgramContainer:configuration:error:"), container, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

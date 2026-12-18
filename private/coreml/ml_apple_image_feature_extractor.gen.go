@@ -129,6 +129,10 @@ func NewMLAppleImageFeatureExtractor() MLAppleImageFeatureExtractor {
 func NewMLAppleImageFeatureExtractorDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLAppleImageFeatureExtractor, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleImageFeatureExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractor{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -144,6 +148,10 @@ func NewMLAppleImageFeatureExtractorDescriptionOnlyWithSpecificationConfiguratio
 func NewMLAppleImageFeatureExtractorInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLAppleImageFeatureExtractor, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleImageFeatureExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractor{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -158,6 +166,10 @@ func NewMLAppleImageFeatureExtractorInterfaceAndMetadataWithCompiledArchiveError
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleImageFeatureExtractorWithConfiguration(configuration objectivec.IObject) MLAppleImageFeatureExtractor {
 	instance := getMLAppleImageFeatureExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLAppleImageFeatureExtractorFromID(rv)
 }
@@ -165,6 +177,10 @@ func NewMLAppleImageFeatureExtractorWithConfiguration(configuration objectivec.I
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleImageFeatureExtractorWithDescription(description objectivec.IObject) MLAppleImageFeatureExtractor {
 	instance := getMLAppleImageFeatureExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLAppleImageFeatureExtractorFromID(rv)
 }
@@ -172,6 +188,10 @@ func NewMLAppleImageFeatureExtractorWithDescription(description objectivec.IObje
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleImageFeatureExtractorWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLAppleImageFeatureExtractor {
 	instance := getMLAppleImageFeatureExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLAppleImageFeatureExtractorFromID(rv)
 }
@@ -179,6 +199,10 @@ func NewMLAppleImageFeatureExtractorWithDescriptionConfiguration(description obj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleImageFeatureExtractorWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLAppleImageFeatureExtractor {
 	instance := getMLAppleImageFeatureExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLAppleImageFeatureExtractorFromID(rv)
 }
@@ -187,6 +211,10 @@ func NewMLAppleImageFeatureExtractorWithNameInputDescriptionOutputDescriptionOrd
 func NewMLAppleImageFeatureExtractorWithParametersModelDescriptionFeatureExtractorTypeConfigurationError(parameters objectivec.IObject, description objectivec.IObject, type_ int32, configuration objectivec.IObject) (MLAppleImageFeatureExtractor, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleImageFeatureExtractorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:modelDescription:featureExtractorType:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractor{}, &objc.UnrecognizedSelectorError{Selector: "initWithParameters:modelDescription:featureExtractorType:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:modelDescription:featureExtractorType:configuration:error:"), parameters, description, type_, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

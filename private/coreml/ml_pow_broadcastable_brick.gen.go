@@ -148,6 +148,10 @@ func NewMLPowBroadcastableBrick() MLPowBroadcastableBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLPowBroadcastableBrickWithParameters(parameters objectivec.IObject) MLPowBroadcastableBrick {
 	instance := getMLPowBroadcastableBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLPowBroadcastableBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLPowBroadcastableBrickFromID(rv)
 }

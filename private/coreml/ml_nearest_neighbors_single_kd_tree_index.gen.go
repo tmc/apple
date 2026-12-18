@@ -153,6 +153,10 @@ func NewMLNearestNeighborsSingleKdTreeIndex() MLNearestNeighborsSingleKdTreeInde
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNearestNeighborsSingleKdTreeIndexWithCoder(coder objectivec.IObject) MLNearestNeighborsSingleKdTreeIndex {
 	instance := getMLNearestNeighborsSingleKdTreeIndexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNearestNeighborsSingleKdTreeIndex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLNearestNeighborsSingleKdTreeIndexFromID(rv)
 }
@@ -161,6 +165,10 @@ func NewMLNearestNeighborsSingleKdTreeIndexWithCoder(coder objectivec.IObject) M
 func NewMLNearestNeighborsSingleKdTreeIndexWithDatasetNumberOfDimensionsLeafSizeError(dataset unsafe.Pointer, dimensions uint64, size uint64) (MLNearestNeighborsSingleKdTreeIndex, error) {
 	var errorPtr objc.ID
 	instance := getMLNearestNeighborsSingleKdTreeIndexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDataset:numberOfDimensions:leafSize:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNearestNeighborsSingleKdTreeIndex{}, &objc.UnrecognizedSelectorError{Selector: "initWithDataset:numberOfDimensions:leafSize:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDataset:numberOfDimensions:leafSize:error:"), dataset, dimensions, size, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

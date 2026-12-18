@@ -103,6 +103,10 @@ func NewANESharedWaitEvent() ANESharedWaitEvent {
 
 func NewANESharedWaitEventWithValueSharedEventEventType(value uint64, event objectivec.IObject, type_ uint64) ANESharedWaitEvent {
 	instance := getANESharedWaitEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithValue:sharedEvent:eventType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANESharedWaitEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithValue:sharedEvent:eventType:"), value, event, type_)
 	return ANESharedWaitEventFromID(rv)
 }

@@ -127,6 +127,10 @@ func NewMLArrayDictionaryFeatureProvider() MLArrayDictionaryFeatureProvider {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLArrayDictionaryFeatureProviderWithCoder(coder objectivec.IObject) MLArrayDictionaryFeatureProvider {
 	instance := getMLArrayDictionaryFeatureProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLArrayDictionaryFeatureProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLArrayDictionaryFeatureProviderFromID(rv)
 }
@@ -134,6 +138,10 @@ func NewMLArrayDictionaryFeatureProviderWithCoder(coder objectivec.IObject) MLAr
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLArrayDictionaryFeatureProviderWithDictionaryFeatureProviderArray(array objectivec.IObject) MLArrayDictionaryFeatureProvider {
 	instance := getMLArrayDictionaryFeatureProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDictionaryFeatureProviderArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLArrayDictionaryFeatureProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDictionaryFeatureProviderArray:"), array)
 	return MLArrayDictionaryFeatureProviderFromID(rv)
 }

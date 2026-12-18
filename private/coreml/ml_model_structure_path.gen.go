@@ -126,6 +126,10 @@ func NewMLModelStructurePath() MLModelStructurePath {
 func NewMLModelStructurePathWithMLProgramOperationPathComponentsScopedModelNamesError(components objectivec.IObject, names objectivec.IObject) (MLModelStructurePath, error) {
 	var errorPtr objc.ID
 	instance := getMLModelStructurePathClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMLProgramOperationPathComponents:scopedModelNames:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelStructurePath{}, &objc.UnrecognizedSelectorError{Selector: "initWithMLProgramOperationPathComponents:scopedModelNames:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMLProgramOperationPathComponents:scopedModelNames:error:"), components, names, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -140,6 +144,10 @@ func NewMLModelStructurePathWithMLProgramOperationPathComponentsScopedModelNames
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelStructurePathWithNeuralNetworkLayerNameScopedModelNames(name objectivec.IObject, names objectivec.IObject) MLModelStructurePath {
 	instance := getMLModelStructurePathClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNeuralNetworkLayerName:scopedModelNames:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelStructurePath{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNeuralNetworkLayerName:scopedModelNames:"), name, names)
 	return MLModelStructurePathFromID(rv)
 }

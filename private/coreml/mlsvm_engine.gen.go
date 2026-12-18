@@ -170,6 +170,10 @@ func NewMLSVMEngine() MLSVMEngine {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSVMEngineWithLibSVMFileClassLabels(sVMFile objectivec.IObject, labels objectivec.IObject) MLSVMEngine {
 	instance := getMLSVMEngineClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLibSVMFile:classLabels:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSVMEngine{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLibSVMFile:classLabels:"), sVMFile, labels)
 	return MLSVMEngineFromID(rv)
 }
@@ -177,6 +181,10 @@ func NewMLSVMEngineWithLibSVMFileClassLabels(sVMFile objectivec.IObject, labels 
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSVMEngineWithSVMModelFreeOnDeallocIsInputSizeLowerBoundOnlyInputSizeClassLabels(sVMModel *SvmModel, dealloc bool, only bool, size uint64, labels objectivec.IObject) MLSVMEngine {
 	instance := getMLSVMEngineClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSVMEngine{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSVMModel:freeOnDealloc:isInputSizeLowerBoundOnly:inputSize:classLabels:"), unsafe.Pointer(sVMModel), dealloc, only, size, labels)
 	return MLSVMEngineFromID(rv)
 }
@@ -185,6 +193,10 @@ func NewMLSVMEngineWithSVMModelFreeOnDeallocIsInputSizeLowerBoundOnlyInputSizeCl
 func NewMLSVMEngineWithSpecificationError(specification unsafe.Pointer) (MLSVMEngine, error) {
 	var errorPtr objc.ID
 	instance := getMLSVMEngineClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSpecification:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSVMEngine{}, &objc.UnrecognizedSelectorError{Selector: "initWithSpecification:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSpecification:error:"), specification, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

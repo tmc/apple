@@ -136,6 +136,10 @@ func NewMLGeluActivationBrick() MLGeluActivationBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLGeluActivationBrickWithParameters(parameters objectivec.IObject) MLGeluActivationBrick {
 	instance := getMLGeluActivationBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLGeluActivationBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLGeluActivationBrickFromID(rv)
 }

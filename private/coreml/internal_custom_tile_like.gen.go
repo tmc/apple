@@ -127,6 +127,10 @@ func NewInternalCustomTileLike() InternalCustomTileLike {
 func NewInternalCustomTileLikeWithParameterDictionaryError(dictionary objectivec.IObject) (InternalCustomTileLike, error) {
 	var errorPtr objc.ID
 	instance := getInternalCustomTileLikeClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameterDictionary:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return InternalCustomTileLike{}, &objc.UnrecognizedSelectorError{Selector: "initWithParameterDictionary:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameterDictionary:error:"), dictionary, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

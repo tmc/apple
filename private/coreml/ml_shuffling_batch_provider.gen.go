@@ -127,6 +127,10 @@ func NewMLShufflingBatchProvider() MLShufflingBatchProvider {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLShufflingBatchProviderWithBatchProviderSeed(provider objectivec.IObject, seed objectivec.IObject) MLShufflingBatchProvider {
 	instance := getMLShufflingBatchProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBatchProvider:seed:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLShufflingBatchProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBatchProvider:seed:"), provider, seed)
 	return MLShufflingBatchProviderFromID(rv)
 }

@@ -124,6 +124,10 @@ func NewMLMultiArrayView() MLMultiArrayView {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayViewExpandingDimensionsOfMultiArrayAxis(array objectivec.IObject, axis int64) MLMultiArrayView {
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initExpandingDimensionsOfMultiArray:axis:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initExpandingDimensionsOfMultiArray:axis:"), array, axis)
 	return MLMultiArrayViewFromID(rv)
 }
@@ -132,6 +136,10 @@ func NewMLMultiArrayViewExpandingDimensionsOfMultiArrayAxis(array objectivec.IOb
 func NewMLMultiArrayViewSlicingMultiArrayOriginShapeSqueezeError(array objectivec.IObject, origin objectivec.IObject, shape objectivec.IObject, squeeze bool) (MLMultiArrayView, error) {
 	var errorPtr objc.ID
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initSlicingMultiArray:origin:shape:squeeze:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}, &objc.UnrecognizedSelectorError{Selector: "initSlicingMultiArray:origin:shape:squeeze:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSlicingMultiArray:origin:shape:squeeze:error:"), array, origin, shape, squeeze, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -147,6 +155,10 @@ func NewMLMultiArrayViewSlicingMultiArrayOriginShapeSqueezeError(array objective
 func NewMLMultiArrayViewSqueezingMultiArrayDimensionsError(array objectivec.IObject, dimensions objectivec.IObject) (MLMultiArrayView, error) {
 	var errorPtr objc.ID
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initSqueezingMultiArray:dimensions:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}, &objc.UnrecognizedSelectorError{Selector: "initSqueezingMultiArray:dimensions:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initSqueezingMultiArray:dimensions:error:"), array, dimensions, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -161,6 +173,10 @@ func NewMLMultiArrayViewSqueezingMultiArrayDimensionsError(array objectivec.IObj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayViewWithArrayDataType(array objectivec.IObject, type_ int64) MLMultiArrayView {
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArray:dataType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArray:dataType:"), array, type_)
 	return MLMultiArrayViewFromID(rv)
 }
@@ -168,6 +184,10 @@ func NewMLMultiArrayViewWithArrayDataType(array objectivec.IObject, type_ int64)
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayViewWithPixelBufferShapeStrides(buffer corevideo.CVImageBufferRef, shape objectivec.IObject, strides objectivec.IObject) MLMultiArrayView {
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPixelBuffer:shape:strides:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPixelBuffer:shape:strides:"), buffer, shape, strides)
 	return MLMultiArrayViewFromID(rv)
 }
@@ -175,6 +195,10 @@ func NewMLMultiArrayViewWithPixelBufferShapeStrides(buffer corevideo.CVImageBuff
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayViewWithScalarsShapeDataType(scalars objectivec.IObject, shape objectivec.IObject, type_ int64) MLMultiArrayView {
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithScalars:shape:dataType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScalars:shape:dataType:"), scalars, shape, type_)
 	return MLMultiArrayViewFromID(rv)
 }
@@ -182,6 +206,10 @@ func NewMLMultiArrayViewWithScalarsShapeDataType(scalars objectivec.IObject, sha
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayViewWithShapeDataTypeStorageOrderBufferAlignment(shape objectivec.IObject, type_ int64, order int64, alignment uint64) MLMultiArrayView {
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithShape:dataType:storageOrder:bufferAlignment:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:storageOrder:bufferAlignment:"), shape, type_, order, alignment)
 	return MLMultiArrayViewFromID(rv)
 }
@@ -190,6 +218,10 @@ func NewMLMultiArrayViewWithShapeDataTypeStorageOrderBufferAlignment(shape objec
 func NewMLMultiArrayViewWithShapeDataTypeStorageOrderError(shape objectivec.IObject, type_ int64, order int64) (MLMultiArrayView, error) {
 	var errorPtr objc.ID
 	instance := getMLMultiArrayViewClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithShape:dataType:storageOrder:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayView{}, &objc.UnrecognizedSelectorError{Selector: "initWithShape:dataType:storageOrder:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:dataType:storageOrder:error:"), shape, type_, order, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

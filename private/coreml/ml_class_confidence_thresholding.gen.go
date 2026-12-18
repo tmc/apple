@@ -125,6 +125,10 @@ func NewMLClassConfidenceThresholding() MLClassConfidenceThresholding {
 func NewMLClassConfidenceThresholdingDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLClassConfidenceThresholding, error) {
 	var errorPtr objc.ID
 	instance := getMLClassConfidenceThresholdingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassConfidenceThresholding{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -140,6 +144,10 @@ func NewMLClassConfidenceThresholdingDescriptionOnlyWithSpecificationConfigurati
 func NewMLClassConfidenceThresholdingInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLClassConfidenceThresholding, error) {
 	var errorPtr objc.ID
 	instance := getMLClassConfidenceThresholdingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassConfidenceThresholding{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -154,6 +162,10 @@ func NewMLClassConfidenceThresholdingInterfaceAndMetadataWithCompiledArchiveErro
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLClassConfidenceThresholdingWithConfiguration(configuration objectivec.IObject) MLClassConfidenceThresholding {
 	instance := getMLClassConfidenceThresholdingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassConfidenceThresholding{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLClassConfidenceThresholdingFromID(rv)
 }
@@ -161,6 +173,10 @@ func NewMLClassConfidenceThresholdingWithConfiguration(configuration objectivec.
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLClassConfidenceThresholdingWithDescription(description objectivec.IObject) MLClassConfidenceThresholding {
 	instance := getMLClassConfidenceThresholdingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassConfidenceThresholding{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLClassConfidenceThresholdingFromID(rv)
 }
@@ -168,6 +184,10 @@ func NewMLClassConfidenceThresholdingWithDescription(description objectivec.IObj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLClassConfidenceThresholdingWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLClassConfidenceThresholding {
 	instance := getMLClassConfidenceThresholdingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassConfidenceThresholding{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLClassConfidenceThresholdingFromID(rv)
 }
@@ -176,6 +196,10 @@ func NewMLClassConfidenceThresholdingWithDescriptionConfiguration(description ob
 func NewMLClassConfidenceThresholdingWithDescriptionConfigurationPrecisionRecallCurvesError(description objectivec.IObject, configuration objectivec.IObject, curves objectivec.IObject) (MLClassConfidenceThresholding, error) {
 	var errorPtr objc.ID
 	instance := getMLClassConfidenceThresholdingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:precisionRecallCurves:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassConfidenceThresholding{}, &objc.UnrecognizedSelectorError{Selector: "initWithDescription:configuration:precisionRecallCurves:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:precisionRecallCurves:error:"), description, configuration, curves, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -190,6 +214,10 @@ func NewMLClassConfidenceThresholdingWithDescriptionConfigurationPrecisionRecall
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLClassConfidenceThresholdingWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLClassConfidenceThresholding {
 	instance := getMLClassConfidenceThresholdingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassConfidenceThresholding{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLClassConfidenceThresholdingFromID(rv)
 }

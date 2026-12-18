@@ -166,6 +166,10 @@ func NewMLSliceNDBrick() MLSliceNDBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSliceNDBrickWithParameters(parameters objectivec.IObject) MLSliceNDBrick {
 	instance := getMLSliceNDBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSliceNDBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLSliceNDBrickFromID(rv)
 }

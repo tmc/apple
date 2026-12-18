@@ -207,6 +207,10 @@ func NewANEInMemoryModel() ANEInMemoryModel {
 
 func NewANEInMemoryModelWithDesctiptor(desctiptor objectivec.IObject) ANEInMemoryModel {
 	instance := getANEInMemoryModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDesctiptor:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEInMemoryModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDesctiptor:"), desctiptor)
 	return ANEInMemoryModelFromID(rv)
 }

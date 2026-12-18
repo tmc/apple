@@ -115,6 +115,10 @@ func NewMLAppleSoundAnalysisPreprocessing() MLAppleSoundAnalysisPreprocessing {
 func NewMLAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLAppleSoundAnalysisPreprocessing, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleSoundAnalysisPreprocessingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleSoundAnalysisPreprocessing{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -130,6 +134,10 @@ func NewMLAppleSoundAnalysisPreprocessingDescriptionOnlyWithSpecificationConfigu
 func NewMLAppleSoundAnalysisPreprocessingInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLAppleSoundAnalysisPreprocessing, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleSoundAnalysisPreprocessingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleSoundAnalysisPreprocessing{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -144,6 +152,10 @@ func NewMLAppleSoundAnalysisPreprocessingInterfaceAndMetadataWithCompiledArchive
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleSoundAnalysisPreprocessingWithConfiguration(configuration objectivec.IObject) MLAppleSoundAnalysisPreprocessing {
 	instance := getMLAppleSoundAnalysisPreprocessingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleSoundAnalysisPreprocessing{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLAppleSoundAnalysisPreprocessingFromID(rv)
 }
@@ -151,6 +163,10 @@ func NewMLAppleSoundAnalysisPreprocessingWithConfiguration(configuration objecti
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleSoundAnalysisPreprocessingWithDescription(description objectivec.IObject) MLAppleSoundAnalysisPreprocessing {
 	instance := getMLAppleSoundAnalysisPreprocessingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleSoundAnalysisPreprocessing{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLAppleSoundAnalysisPreprocessingFromID(rv)
 }
@@ -158,6 +174,10 @@ func NewMLAppleSoundAnalysisPreprocessingWithDescription(description objectivec.
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleSoundAnalysisPreprocessingWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLAppleSoundAnalysisPreprocessing {
 	instance := getMLAppleSoundAnalysisPreprocessingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleSoundAnalysisPreprocessing{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLAppleSoundAnalysisPreprocessingFromID(rv)
 }
@@ -166,6 +186,10 @@ func NewMLAppleSoundAnalysisPreprocessingWithDescriptionConfiguration(descriptio
 func NewMLAppleSoundAnalysisPreprocessingWithDescriptionConfigurationError(description objectivec.IObject, configuration objectivec.IObject) (MLAppleSoundAnalysisPreprocessing, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleSoundAnalysisPreprocessingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleSoundAnalysisPreprocessing{}, &objc.UnrecognizedSelectorError{Selector: "initWithDescription:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:error:"), description, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -180,6 +204,10 @@ func NewMLAppleSoundAnalysisPreprocessingWithDescriptionConfigurationError(descr
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAppleSoundAnalysisPreprocessingWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLAppleSoundAnalysisPreprocessing {
 	instance := getMLAppleSoundAnalysisPreprocessingClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleSoundAnalysisPreprocessing{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLAppleSoundAnalysisPreprocessingFromID(rv)
 }

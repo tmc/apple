@@ -124,6 +124,10 @@ func NewMLBackgroundTask() MLBackgroundTask {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLBackgroundTaskWithCoder(coder objectivec.IObject) MLBackgroundTask {
 	instance := getMLBackgroundTaskClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLBackgroundTask{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLBackgroundTaskFromID(rv)
 }

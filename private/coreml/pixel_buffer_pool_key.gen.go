@@ -118,6 +118,10 @@ func NewPixelBufferPoolKey() PixelBufferPoolKey {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewPixelBufferPoolKeyWithSizePixelFormatType(size corefoundation.CGSize, type_ uint32) PixelBufferPoolKey {
 	instance := getPixelBufferPoolKeyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSize:pixelFormatType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return PixelBufferPoolKey{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSize:pixelFormatType:"), size, type_)
 	return PixelBufferPoolKeyFromID(rv)
 }

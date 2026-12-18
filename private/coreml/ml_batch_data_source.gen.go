@@ -141,6 +141,10 @@ func NewMLBatchDataSource() MLBatchDataSource {
 func NewMLBatchDataSourceWithMLBatchProviderForPredictionNeuralNetworkEngineError(provider objectivec.IObject, prediction bool, engine objectivec.IObject) (MLBatchDataSource, error) {
 	var errorPtr objc.ID
 	instance := getMLBatchDataSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMLBatchProvider:forPrediction:neuralNetworkEngine:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLBatchDataSource{}, &objc.UnrecognizedSelectorError{Selector: "initWithMLBatchProvider:forPrediction:neuralNetworkEngine:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMLBatchProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

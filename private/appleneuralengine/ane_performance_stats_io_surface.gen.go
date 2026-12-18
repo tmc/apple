@@ -97,6 +97,10 @@ func NewANEPerformanceStatsIOSurface() ANEPerformanceStatsIOSurface {
 
 func NewANEPerformanceStatsIOSurfaceWithIOSurfaceStatType(iOSurface objectivec.IObject, type_ int64) ANEPerformanceStatsIOSurface {
 	instance := getANEPerformanceStatsIOSurfaceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOSurface:statType:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEPerformanceStatsIOSurface{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOSurface:statType:"), iOSurface, type_)
 	return ANEPerformanceStatsIOSurfaceFromID(rv)
 }

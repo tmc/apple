@@ -119,6 +119,10 @@ func NewMLMultiArrayAsNSArrayWrapper() MLMultiArrayAsNSArrayWrapper {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayAsNSArrayWrapperWrappingMultiArray(array objectivec.IObject) MLMultiArrayAsNSArrayWrapper {
 	instance := getMLMultiArrayAsNSArrayWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWrappingMultiArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayAsNSArrayWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWrappingMultiArray:"), array)
 	return MLMultiArrayAsNSArrayWrapperFromID(rv)
 }

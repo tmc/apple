@@ -152,6 +152,10 @@ func NewMLCustomLayerWrapper() MLCustomLayerWrapper {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLCustomLayerWrapperWithParameters(parameters objectivec.IObject) MLCustomLayerWrapper {
 	instance := getMLCustomLayerWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomLayerWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLCustomLayerWrapperFromID(rv)
 }

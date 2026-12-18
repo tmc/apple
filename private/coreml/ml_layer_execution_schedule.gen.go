@@ -142,6 +142,10 @@ func NewMLLayerExecutionSchedule() MLLayerExecutionSchedule {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLayerExecutionScheduleWithComputeUnitsLayerNameLayerErrorLayerTypeNameSupportedComputeUnitsLayerIndex(units uint64, name objectivec.IObject, error_ int64, name2 objectivec.IObject, units2 uint64, index int64) MLLayerExecutionSchedule {
 	instance := getMLLayerExecutionScheduleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithComputeUnits:layerName:layerError:layerTypeName:supportedComputeUnits:layerIndex:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLayerExecutionSchedule{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithComputeUnits:layerName:layerError:layerTypeName:supportedComputeUnits:layerIndex:"), units, name, error_, name2, units2, index)
 	return MLLayerExecutionScheduleFromID(rv)
 }
@@ -149,6 +153,10 @@ func NewMLLayerExecutionScheduleWithComputeUnitsLayerNameLayerErrorLayerTypeName
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLayerExecutionScheduleWithComputeUnitsLayerNameLayerErrorLayerTypeNameSupportedComputeUnitsLayerIndexSupportMessagesComputeTimeRatio(units uint64, name objectivec.IObject, error_ int64, name2 objectivec.IObject, units2 uint64, index int64, messages objectivec.IObject, ratio float64) MLLayerExecutionSchedule {
 	instance := getMLLayerExecutionScheduleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithComputeUnits:layerName:layerError:layerTypeName:supportedComputeUnits:layerIndex:supportMessages:computeTimeRatio:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLayerExecutionSchedule{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithComputeUnits:layerName:layerError:layerTypeName:supportedComputeUnits:layerIndex:supportMessages:computeTimeRatio:"), units, name, error_, name2, units2, index, messages, ratio)
 	return MLLayerExecutionScheduleFromID(rv)
 }
@@ -156,6 +164,10 @@ func NewMLLayerExecutionScheduleWithComputeUnitsLayerNameLayerErrorLayerTypeName
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLayerExecutionScheduleWithLayerError(error_ int64) MLLayerExecutionSchedule {
 	instance := getMLLayerExecutionScheduleClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLayerError:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLayerExecutionSchedule{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLayerError:"), error_)
 	return MLLayerExecutionScheduleFromID(rv)
 }

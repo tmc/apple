@@ -120,6 +120,10 @@ func NewMLProbabilityDictionaryArrayStorage() MLProbabilityDictionaryArrayStorag
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionaryArrayStorageWithArray(array objectivec.IObject) MLProbabilityDictionaryArrayStorage {
 	instance := getMLProbabilityDictionaryArrayStorageClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProbabilityDictionaryArrayStorage{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithArray:"), array)
 	return MLProbabilityDictionaryArrayStorageFromID(rv)
 }

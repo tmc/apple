@@ -148,6 +148,10 @@ func NewMLMultiplyBroadcastableBrick() MLMultiplyBroadcastableBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiplyBroadcastableBrickWithParameters(parameters objectivec.IObject) MLMultiplyBroadcastableBrick {
 	instance := getMLMultiplyBroadcastableBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiplyBroadcastableBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLMultiplyBroadcastableBrickFromID(rv)
 }

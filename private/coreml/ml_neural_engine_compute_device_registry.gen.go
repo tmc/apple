@@ -131,6 +131,10 @@ func NewMLNeuralEngineComputeDeviceRegistry() MLNeuralEngineComputeDeviceRegistr
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralEngineComputeDeviceRegistryWithNeuralEngineDevice(device objectivec.IObject) MLNeuralEngineComputeDeviceRegistry {
 	instance := getMLNeuralEngineComputeDeviceRegistryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNeuralEngineDevice:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralEngineComputeDeviceRegistry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNeuralEngineDevice:"), device)
 	return MLNeuralEngineComputeDeviceRegistryFromID(rv)
 }

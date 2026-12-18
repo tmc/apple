@@ -104,12 +104,20 @@ func NewANEModelInstanceParameters() ANEModelInstanceParameters {
 
 func NewANEModelInstanceParametersWithCoder(coder objectivec.IObject) ANEModelInstanceParameters {
 	instance := getANEModelInstanceParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModelInstanceParameters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ANEModelInstanceParametersFromID(rv)
 }
 
 func NewANEModelInstanceParametersWithProcedureDataProcedureArray(data objectivec.IObject, array objectivec.IObject) ANEModelInstanceParameters {
 	instance := getANEModelInstanceParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcedureData:procedureArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModelInstanceParameters{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcedureData:procedureArray:"), data, array)
 	return ANEModelInstanceParametersFromID(rv)
 }

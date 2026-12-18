@@ -100,6 +100,10 @@ func NewMLSupervisedOnlineUpdateOptions() MLSupervisedOnlineUpdateOptions {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSupervisedOnlineUpdateOptionsWithCoder(coder objectivec.IObject) MLSupervisedOnlineUpdateOptions {
 	instance := getMLSupervisedOnlineUpdateOptionsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSupervisedOnlineUpdateOptions{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLSupervisedOnlineUpdateOptionsFromID(rv)
 }
@@ -107,6 +111,10 @@ func NewMLSupervisedOnlineUpdateOptionsWithCoder(coder objectivec.IObject) MLSup
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSupervisedOnlineUpdateOptionsWithUsesCPUOnly(cPUOnly bool) MLSupervisedOnlineUpdateOptions {
 	instance := getMLSupervisedOnlineUpdateOptionsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithUsesCPUOnly:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSupervisedOnlineUpdateOptions{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithUsesCPUOnly:"), cPUOnly)
 	return MLSupervisedOnlineUpdateOptionsFromID(rv)
 }

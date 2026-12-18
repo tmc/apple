@@ -137,6 +137,10 @@ func NewMLLocalOutlierFactor() MLLocalOutlierFactor {
 func NewMLLocalOutlierFactorDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLLocalOutlierFactor, error) {
 	var errorPtr objc.ID
 	instance := getMLLocalOutlierFactorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLocalOutlierFactor{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -152,6 +156,10 @@ func NewMLLocalOutlierFactorDescriptionOnlyWithSpecificationConfigurationError(s
 func NewMLLocalOutlierFactorInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLLocalOutlierFactor, error) {
 	var errorPtr objc.ID
 	instance := getMLLocalOutlierFactorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLocalOutlierFactor{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -166,6 +174,10 @@ func NewMLLocalOutlierFactorInterfaceAndMetadataWithCompiledArchiveError(archive
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLocalOutlierFactorWithConfiguration(configuration objectivec.IObject) MLLocalOutlierFactor {
 	instance := getMLLocalOutlierFactorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLocalOutlierFactor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLLocalOutlierFactorFromID(rv)
 }
@@ -173,6 +185,10 @@ func NewMLLocalOutlierFactorWithConfiguration(configuration objectivec.IObject) 
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLocalOutlierFactorWithDescription(description objectivec.IObject) MLLocalOutlierFactor {
 	instance := getMLLocalOutlierFactorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLocalOutlierFactor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLLocalOutlierFactorFromID(rv)
 }
@@ -180,6 +196,10 @@ func NewMLLocalOutlierFactorWithDescription(description objectivec.IObject) MLLo
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLocalOutlierFactorWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLLocalOutlierFactor {
 	instance := getMLLocalOutlierFactorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLocalOutlierFactor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLLocalOutlierFactorFromID(rv)
 }
@@ -188,6 +208,10 @@ func NewMLLocalOutlierFactorWithDescriptionConfiguration(description objectivec.
 func NewMLLocalOutlierFactorWithKNearestNeighborsModelAtURLConfigurationError(url foundation.NSURL, configuration objectivec.IObject) (MLLocalOutlierFactor, error) {
 	var errorPtr objc.ID
 	instance := getMLLocalOutlierFactorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithKNearestNeighborsModelAtURL:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLocalOutlierFactor{}, &objc.UnrecognizedSelectorError{Selector: "initWithKNearestNeighborsModelAtURL:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithKNearestNeighborsModelAtURL:configuration:error:"), url, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -202,6 +226,10 @@ func NewMLLocalOutlierFactorWithKNearestNeighborsModelAtURLConfigurationError(ur
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLocalOutlierFactorWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLLocalOutlierFactor {
 	instance := getMLLocalOutlierFactorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLocalOutlierFactor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLLocalOutlierFactorFromID(rv)
 }

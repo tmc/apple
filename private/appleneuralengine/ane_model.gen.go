@@ -234,18 +234,30 @@ func NewANEModel() ANEModel {
 
 func NewANEModelWithCoder(coder objectivec.IObject) ANEModel {
 	instance := getANEModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ANEModelFromID(rv)
 }
 
 func NewANEModelWithModelAtURLKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURL(url foundation.NSURL, key objectivec.IObject, source int64, uRLIdentifier objectivec.IObject, attributes objectivec.IObject, url2 bool) ANEModel {
 	instance := getANEModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelAtURL:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelAtURL:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:"), url, key, source, uRLIdentifier, attributes, url2)
 	return ANEModelFromID(rv)
 }
 
 func NewANEModelWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifierModelAttributesStandardizeURLString_idGenerateNewStringId(url foundation.NSURL, url2 foundation.NSURL, uid objectivec.IObject, key objectivec.IObject, source int64, uRLIdentifier objectivec.IObject, attributes objectivec.IObject, url3 bool, string_id uint64, id bool) ANEModel {
 	instance := getANEModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelAtURL:sourceURL:UUID:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:string_id:generateNewStringId:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelAtURL:sourceURL:UUID:key:identifierSource:cacheURLIdentifier:modelAttributes:standardizeURL:string_id:generateNewStringId:"), url, url2, uid, key, source, uRLIdentifier, attributes, url3, string_id, id)
 	return ANEModelFromID(rv)
 }
@@ -262,6 +274,10 @@ func NewANEModelWithModelAtURLSourceURLUUIDKeyIdentifierSourceCacheURLIdentifier
 
 func NewANEModelWithModelIdentifier(identifier objectivec.IObject) ANEModel {
 	instance := getANEModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelIdentifier:"), identifier)
 	return ANEModelFromID(rv)
 }

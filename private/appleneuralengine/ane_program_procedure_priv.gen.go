@@ -108,6 +108,10 @@ func NewANEProgramProcedurePriv() ANEProgramProcedurePriv {
 
 func NewANEProgramProcedurePrivWithSymbolName(name objectivec.IObject) ANEProgramProcedurePriv {
 	instance := getANEProgramProcedurePrivClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSymbolName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEProgramProcedurePriv{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSymbolName:"), name)
 	return ANEProgramProcedurePrivFromID(rv)
 }

@@ -107,12 +107,20 @@ func NewANEModelToken() ANEModelToken {
 
 func NewANEModelTokenWithAuditTokenModelIdentifierProcessIdentifier(token ANEAuditToken, identifier objectivec.IObject, identifier2 int32) ANEModelToken {
 	instance := getANEModelTokenClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithAuditToken:modelIdentifier:processIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModelToken{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithAuditToken:modelIdentifier:processIdentifier:"), token, identifier, identifier2)
 	return ANEModelTokenFromID(rv)
 }
 
 func NewANEModelTokenWithCsIdentityTeamIdentityModelIdentifierProcessIdentifier(identity objectivec.IObject, identity2 objectivec.IObject, identifier objectivec.IObject, identifier2 int32) ANEModelToken {
 	instance := getANEModelTokenClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCsIdentity:teamIdentity:modelIdentifier:processIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEModelToken{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCsIdentity:teamIdentity:modelIdentifier:processIdentifier:"), identity, identity2, identifier, identifier2)
 	return ANEModelTokenFromID(rv)
 }

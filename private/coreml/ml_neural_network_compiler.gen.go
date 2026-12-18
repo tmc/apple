@@ -104,6 +104,10 @@ func NewMLNeuralNetworkCompiler() MLNeuralNetworkCompiler {
 func NewMLNeuralNetworkCompilerDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLNeuralNetworkCompiler, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkCompilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkCompiler{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -119,6 +123,10 @@ func NewMLNeuralNetworkCompilerDescriptionOnlyWithSpecificationConfigurationErro
 func NewMLNeuralNetworkCompilerInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLNeuralNetworkCompiler, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkCompilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkCompiler{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -133,6 +141,10 @@ func NewMLNeuralNetworkCompilerInterfaceAndMetadataWithCompiledArchiveError(arch
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkCompilerWithConfiguration(configuration objectivec.IObject) MLNeuralNetworkCompiler {
 	instance := getMLNeuralNetworkCompilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkCompiler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLNeuralNetworkCompilerFromID(rv)
 }
@@ -140,6 +152,10 @@ func NewMLNeuralNetworkCompilerWithConfiguration(configuration objectivec.IObjec
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkCompilerWithDescription(description objectivec.IObject) MLNeuralNetworkCompiler {
 	instance := getMLNeuralNetworkCompilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkCompiler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLNeuralNetworkCompilerFromID(rv)
 }
@@ -147,6 +163,10 @@ func NewMLNeuralNetworkCompilerWithDescription(description objectivec.IObject) M
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkCompilerWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLNeuralNetworkCompiler {
 	instance := getMLNeuralNetworkCompilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkCompiler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLNeuralNetworkCompilerFromID(rv)
 }
@@ -154,6 +174,10 @@ func NewMLNeuralNetworkCompilerWithDescriptionConfiguration(description objectiv
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkCompilerWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLNeuralNetworkCompiler {
 	instance := getMLNeuralNetworkCompilerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkCompiler{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLNeuralNetworkCompilerFromID(rv)
 }

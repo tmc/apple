@@ -133,6 +133,10 @@ func NewMLVersionInfo() MLVersionInfo {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLVersionInfoWithMajorMinorPatchVariant(major int64, minor int64, patch int64, variant objectivec.IObject) MLVersionInfo {
 	instance := getMLVersionInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMajor:minor:patch:variant:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLVersionInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMajor:minor:patch:variant:"), major, minor, patch, variant)
 	return MLVersionInfoFromID(rv)
 }

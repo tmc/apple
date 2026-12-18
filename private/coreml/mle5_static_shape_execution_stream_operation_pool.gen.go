@@ -172,6 +172,10 @@ func NewMLE5StaticShapeExecutionStreamOperationPool() MLE5StaticShapeExecutionSt
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5StaticShapeExecutionStreamOperationPoolWithProgramLibraryFunctionNameModelDescriptionConfigurationModelSignpostIdCompilerVersionInfo(library objectivec.IObject, name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, id uint64, info objectivec.IObject) MLE5StaticShapeExecutionStreamOperationPool {
 	instance := getMLE5StaticShapeExecutionStreamOperationPoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProgramLibrary:functionName:modelDescription:configuration:modelSignpostId:compilerVersionInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLE5StaticShapeExecutionStreamOperationPool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgramLibrary:functionName:modelDescription:configuration:modelSignpostId:compilerVersionInfo:"), library, name, description, configuration, id, info)
 	return MLE5StaticShapeExecutionStreamOperationPoolFromID(rv)
 }

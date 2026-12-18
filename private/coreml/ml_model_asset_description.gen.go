@@ -156,6 +156,10 @@ func NewMLModelAssetDescription() MLModelAssetDescription {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetDescriptionFromModelDescriptionSpecification(specification MLModelDescriptionSpecificationRef) MLModelAssetDescription {
 	instance := getMLModelAssetDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initFromModelDescriptionSpecification:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelAssetDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromModelDescriptionSpecification:"), specification)
 	return MLModelAssetDescriptionFromID(rv)
 }
@@ -163,6 +167,10 @@ func NewMLModelAssetDescriptionFromModelDescriptionSpecification(specification M
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetDescriptionFromModelSpecification(specification MLModelSpecificationRef) MLModelAssetDescription {
 	instance := getMLModelAssetDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initFromModelSpecification:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelAssetDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initFromModelSpecification:"), specification)
 	return MLModelAssetDescriptionFromID(rv)
 }
@@ -171,6 +179,10 @@ func NewMLModelAssetDescriptionFromModelSpecification(specification MLModelSpeci
 func NewMLModelAssetDescriptionWithCompiledModelArchiveError(archive MLModelInputArchiverRef) (MLModelAssetDescription, error) {
 	var errorPtr objc.ID
 	instance := getMLModelAssetDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCompiledModelArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelAssetDescription{}, &objc.UnrecognizedSelectorError{Selector: "initWithCompiledModelArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCompiledModelArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -185,6 +197,10 @@ func NewMLModelAssetDescriptionWithCompiledModelArchiveError(archive MLModelInpu
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetDescriptionWithModelDescription(description objectivec.IObject) MLModelAssetDescription {
 	instance := getMLModelAssetDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelAssetDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDescription:"), description)
 	return MLModelAssetDescriptionFromID(rv)
 }
@@ -192,6 +208,10 @@ func NewMLModelAssetDescriptionWithModelDescription(description objectivec.IObje
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetDescriptionWithModelDescriptionsByFunctionNameFunctionNamesDefaultFunctionName(name objectivec.IObject, names objectivec.IObject, name2 objectivec.IObject) MLModelAssetDescription {
 	instance := getMLModelAssetDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelDescriptionsByFunctionName:functionNames:defaultFunctionName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelAssetDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDescriptionsByFunctionName:functionNames:defaultFunctionName:"), name, names, name2)
 	return MLModelAssetDescriptionFromID(rv)
 }
@@ -199,6 +219,10 @@ func NewMLModelAssetDescriptionWithModelDescriptionsByFunctionNameFunctionNamesD
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelAssetDescriptionWithRawModelDescription(description objectivec.IObject) MLModelAssetDescription {
 	instance := getMLModelAssetDescriptionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithRawModelDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelAssetDescription{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithRawModelDescription:"), description)
 	return MLModelAssetDescriptionFromID(rv)
 }

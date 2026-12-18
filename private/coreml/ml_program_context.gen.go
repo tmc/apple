@@ -149,6 +149,10 @@ func NewMLProgramContext() MLProgramContext {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramContextWithExecutionStateFunctionNameToStateMap(state objectivec.IObject, map_ objectivec.IObject) MLProgramContext {
 	instance := getMLProgramContextClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithExecutionState:functionNameToStateMap:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProgramContext{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithExecutionState:functionNameToStateMap:"), state, map_)
 	return MLProgramContextFromID(rv)
 }

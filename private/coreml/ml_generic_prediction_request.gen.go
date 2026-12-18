@@ -145,6 +145,10 @@ func NewMLGenericPredictionRequest() MLGenericPredictionRequest {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLGenericPredictionRequestForModelInputFeaturesOptions(model objectivec.IObject, features objectivec.IObject, options objectivec.IObject) MLGenericPredictionRequest {
 	instance := getMLGenericPredictionRequestClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initForModel:inputFeatures:options:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLGenericPredictionRequest{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initForModel:inputFeatures:options:"), model, features, options)
 	return MLGenericPredictionRequestFromID(rv)
 }

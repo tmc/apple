@@ -138,6 +138,10 @@ func NewMLDataSource() MLDataSource {
 func NewMLDataSourceWithMLFeatureProviderForPredictionNeuralNetworkEngineError(provider objectivec.IObject, prediction bool, engine objectivec.IObject) (MLDataSource, error) {
 	var errorPtr objc.ID
 	instance := getMLDataSourceClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMLFeatureProvider:forPrediction:neuralNetworkEngine:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLDataSource{}, &objc.UnrecognizedSelectorError{Selector: "initWithMLFeatureProvider:forPrediction:neuralNetworkEngine:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMLFeatureProvider:forPrediction:neuralNetworkEngine:error:"), provider, prediction, engine, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

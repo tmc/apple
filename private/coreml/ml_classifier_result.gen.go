@@ -135,6 +135,10 @@ func NewMLClassifierResult() MLClassifierResult {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLClassifierResultWithClassProbabilityAdditionalFeaturesClassLabelOfMaxProbability(probability objectivec.IObject, features objectivec.IObject, probability2 objectivec.IObject) MLClassifierResult {
 	instance := getMLClassifierResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithClassProbability:additionalFeatures:classLabelOfMaxProbability:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassifierResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithClassProbability:additionalFeatures:classLabelOfMaxProbability:"), probability, features, probability2)
 	return MLClassifierResultFromID(rv)
 }
@@ -142,6 +146,10 @@ func NewMLClassifierResultWithClassProbabilityAdditionalFeaturesClassLabelOfMaxP
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLClassifierResultWithIntClassProbabilityClassFeatureTypeAdditionalFeatures(probability objectivec.IObject, type_ int64, features objectivec.IObject) MLClassifierResult {
 	instance := getMLClassifierResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIntClassProbability:classFeatureType:additionalFeatures:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassifierResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIntClassProbability:classFeatureType:additionalFeatures:"), probability, type_, features)
 	return MLClassifierResultFromID(rv)
 }
@@ -149,6 +157,10 @@ func NewMLClassifierResultWithIntClassProbabilityClassFeatureTypeAdditionalFeatu
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLClassifierResultWithStringClassProbabilityClassFeatureTypeAdditionalFeatures(probability objectivec.IObject, type_ int64, features objectivec.IObject) MLClassifierResult {
 	instance := getMLClassifierResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithStringClassProbability:classFeatureType:additionalFeatures:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLClassifierResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithStringClassProbability:classFeatureType:additionalFeatures:"), probability, type_, features)
 	return MLClassifierResultFromID(rv)
 }

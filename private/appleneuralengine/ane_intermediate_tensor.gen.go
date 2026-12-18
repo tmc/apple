@@ -104,12 +104,20 @@ func NewANEIntermediateTensor() ANEIntermediateTensor {
 
 func NewANEIntermediateTensorWithCoder(coder objectivec.IObject) ANEIntermediateTensor {
 	instance := getANEIntermediateTensorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEIntermediateTensor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ANEIntermediateTensorFromID(rv)
 }
 
 func NewANEIntermediateTensorWithNameIndex(name objectivec.IObject, index uint64) ANEIntermediateTensor {
 	instance := getANEIntermediateTensorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:index:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEIntermediateTensor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:index:"), name, index)
 	return ANEIntermediateTensorFromID(rv)
 }

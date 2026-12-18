@@ -146,6 +146,10 @@ func NewMLGPUComputeDeviceRegistry() MLGPUComputeDeviceRegistry {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLGPUComputeDeviceRegistryWithMetalDeviceObserver(observer objectivec.IObject) MLGPUComputeDeviceRegistry {
 	instance := getMLGPUComputeDeviceRegistryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMetalDeviceObserver:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLGPUComputeDeviceRegistry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMetalDeviceObserver:"), observer)
 	return MLGPUComputeDeviceRegistryFromID(rv)
 }

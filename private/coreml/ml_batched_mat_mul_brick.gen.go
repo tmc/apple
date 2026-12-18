@@ -154,6 +154,10 @@ func NewMLBatchedMatMulBrick() MLBatchedMatMulBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLBatchedMatMulBrickWithParameters(parameters objectivec.IObject) MLBatchedMatMulBrick {
 	instance := getMLBatchedMatMulBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLBatchedMatMulBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLBatchedMatMulBrickFromID(rv)
 }

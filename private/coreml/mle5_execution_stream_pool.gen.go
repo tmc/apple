@@ -140,6 +140,10 @@ func NewMLE5ExecutionStreamPool() MLE5ExecutionStreamPool {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5ExecutionStreamPoolWithModelConfigurationModelSignpostId(configuration objectivec.IObject, id uint64) MLE5ExecutionStreamPool {
 	instance := getMLE5ExecutionStreamPoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelConfiguration:modelSignpostId:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLE5ExecutionStreamPool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelConfiguration:modelSignpostId:"), configuration, id)
 	return MLE5ExecutionStreamPoolFromID(rv)
 }

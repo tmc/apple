@@ -145,6 +145,10 @@ func NewMLFloorBrick() MLFloorBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLFloorBrickWithParameters(parameters objectivec.IObject) MLFloorBrick {
 	instance := getMLFloorBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLFloorBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLFloorBrickFromID(rv)
 }

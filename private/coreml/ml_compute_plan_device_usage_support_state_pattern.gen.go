@@ -121,6 +121,10 @@ func NewMLComputePlanDeviceUsageSupportStatePattern() MLComputePlanDeviceUsageSu
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLComputePlanDeviceUsageSupportStatePatternWithPatternSupportState(pattern objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportStatePattern {
 	instance := getMLComputePlanDeviceUsageSupportStatePatternClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPattern:supportState:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLComputePlanDeviceUsageSupportStatePattern{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPattern:supportState:"), pattern, state)
 	return MLComputePlanDeviceUsageSupportStatePatternFromID(rv)
 }

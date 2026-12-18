@@ -133,6 +133,10 @@ func NewMLModelMetadata() MLModelMetadata {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelMetadataWithName(name objectivec.IObject) MLModelMetadata {
 	instance := getMLModelMetadataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelMetadata{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:"), name)
 	return MLModelMetadataFromID(rv)
 }
@@ -140,6 +144,10 @@ func NewMLModelMetadataWithName(name objectivec.IObject) MLModelMetadata {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelMetadataWithNameShortDescriptionVersionStringAuthorLicenseCreatorDefined(name objectivec.IObject, description objectivec.IObject, string_ objectivec.IObject, author objectivec.IObject, license objectivec.IObject, defined objectivec.IObject) MLModelMetadata {
 	instance := getMLModelMetadataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:shortDescription:versionString:author:license:creatorDefined:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelMetadata{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:shortDescription:versionString:author:license:creatorDefined:"), name, description, string_, author, license, defined)
 	return MLModelMetadataFromID(rv)
 }

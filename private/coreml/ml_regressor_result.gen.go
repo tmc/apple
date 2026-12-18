@@ -122,6 +122,10 @@ func NewMLRegressorResult() MLRegressorResult {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLRegressorResultWithValueAdditionalFeatures(value objectivec.IObject, features objectivec.IObject) MLRegressorResult {
 	instance := getMLRegressorResultClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithValue:additionalFeatures:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLRegressorResult{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithValue:additionalFeatures:"), value, features)
 	return MLRegressorResultFromID(rv)
 }

@@ -172,6 +172,10 @@ func NewMLE5EnumeratedShapeExecutionStreamOperationPool() MLE5EnumeratedShapeExe
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLE5EnumeratedShapeExecutionStreamOperationPoolWithProgramLibraryFunctionNameModelDescriptionConfigurationModelSignpostIdCompilerVersionInfo(library objectivec.IObject, name objectivec.IObject, description objectivec.IObject, configuration objectivec.IObject, id uint64, info objectivec.IObject) MLE5EnumeratedShapeExecutionStreamOperationPool {
 	instance := getMLE5EnumeratedShapeExecutionStreamOperationPoolClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProgramLibrary:functionName:modelDescription:configuration:modelSignpostId:compilerVersionInfo:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLE5EnumeratedShapeExecutionStreamOperationPool{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgramLibrary:functionName:modelDescription:configuration:modelSignpostId:compilerVersionInfo:"), library, name, description, configuration, id, info)
 	return MLE5EnumeratedShapeExecutionStreamOperationPoolFromID(rv)
 }

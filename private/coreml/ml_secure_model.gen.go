@@ -125,6 +125,10 @@ func NewMLSecureModel() MLSecureModel {
 func NewMLSecureModelDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLSecureModel, error) {
 	var errorPtr objc.ID
 	instance := getMLSecureModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModel{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -140,6 +144,10 @@ func NewMLSecureModelDescriptionOnlyWithSpecificationConfigurationError(specific
 func NewMLSecureModelInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLSecureModel, error) {
 	var errorPtr objc.ID
 	instance := getMLSecureModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModel{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -154,6 +162,10 @@ func NewMLSecureModelInterfaceAndMetadataWithCompiledArchiveError(archive unsafe
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSecureModelWithCoder(coder objectivec.IObject) MLSecureModel {
 	instance := getMLSecureModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLSecureModelFromID(rv)
 }
@@ -161,6 +173,10 @@ func NewMLSecureModelWithCoder(coder objectivec.IObject) MLSecureModel {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSecureModelWithConfiguration(configuration objectivec.IObject) MLSecureModel {
 	instance := getMLSecureModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLSecureModelFromID(rv)
 }
@@ -168,6 +184,10 @@ func NewMLSecureModelWithConfiguration(configuration objectivec.IObject) MLSecur
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSecureModelWithDescription(description objectivec.IObject) MLSecureModel {
 	instance := getMLSecureModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLSecureModelFromID(rv)
 }
@@ -175,6 +195,10 @@ func NewMLSecureModelWithDescription(description objectivec.IObject) MLSecureMod
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSecureModelWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLSecureModel {
 	instance := getMLSecureModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLSecureModelFromID(rv)
 }
@@ -182,6 +206,10 @@ func NewMLSecureModelWithDescriptionConfiguration(description objectivec.IObject
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSecureModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLSecureModel {
 	instance := getMLSecureModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLSecureModelFromID(rv)
 }

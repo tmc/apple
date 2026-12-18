@@ -148,6 +148,10 @@ func NewMLSubtractBroadcastableBrick() MLSubtractBroadcastableBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSubtractBroadcastableBrickWithParameters(parameters objectivec.IObject) MLSubtractBroadcastableBrick {
 	instance := getMLSubtractBroadcastableBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSubtractBroadcastableBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLSubtractBroadcastableBrickFromID(rv)
 }

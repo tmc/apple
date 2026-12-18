@@ -115,6 +115,10 @@ func NewMLProgramTrainingDelta() MLProgramTrainingDelta {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProgramTrainingDeltaWithFlattenedModelUpdate(update objectivec.IObject) MLProgramTrainingDelta {
 	instance := getMLProgramTrainingDeltaClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFlattenedModelUpdate:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProgramTrainingDelta{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFlattenedModelUpdate:"), update)
 	return MLProgramTrainingDeltaFromID(rv)
 }

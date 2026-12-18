@@ -115,6 +115,10 @@ func NewANEProgramIOSurfacesMapper() ANEProgramIOSurfacesMapper {
 
 func NewANEProgramIOSurfacesMapperWithController(controller objectivec.IObject) ANEProgramIOSurfacesMapper {
 	instance := getANEProgramIOSurfacesMapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithController:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEProgramIOSurfacesMapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithController:"), controller)
 	return ANEProgramIOSurfacesMapperFromID(rv)
 }

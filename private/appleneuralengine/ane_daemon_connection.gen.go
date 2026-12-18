@@ -142,6 +142,10 @@ func NewANEDaemonConnection() ANEDaemonConnection {
 
 func NewANEDaemonConnectionWithMachServiceNameRestricted(name objectivec.IObject, restricted bool) ANEDaemonConnection {
 	instance := getANEDaemonConnectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithMachServiceName:restricted:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEDaemonConnection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithMachServiceName:restricted:"), name, restricted)
 	return ANEDaemonConnectionFromID(rv)
 }

@@ -119,12 +119,20 @@ func NewANEDeviceController() ANEDeviceController {
 
 func NewANEDeviceControllerWithANEPrivilegedVM(vm bool) ANEDeviceController {
 	instance := getANEDeviceControllerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithANEPrivilegedVM:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEDeviceController{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithANEPrivilegedVM:"), vm)
 	return ANEDeviceControllerFromID(rv)
 }
 
 func NewANEDeviceControllerWithProgramHandlePriviledged(handle uint64, priviledged bool) ANEDeviceController {
 	instance := getANEDeviceControllerClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProgramHandle:priviledged:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEDeviceController{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProgramHandle:priviledged:"), handle, priviledged)
 	return ANEDeviceControllerFromID(rv)
 }

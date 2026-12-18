@@ -104,6 +104,10 @@ func NewANESharedEvents() ANESharedEvents {
 
 func NewANESharedEventsWithSignalEventsWaitEvents(events objectivec.IObject, events2 objectivec.IObject) ANESharedEvents {
 	instance := getANESharedEventsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSignalEvents:waitEvents:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANESharedEvents{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSignalEvents:waitEvents:"), events, events2)
 	return ANESharedEventsFromID(rv)
 }

@@ -139,6 +139,10 @@ func NewMLNeuralNetworkBasicTensorDataStore() MLNeuralNetworkBasicTensorDataStor
 func NewMLNeuralNetworkBasicTensorDataStoreWithContentsOfFileError(file objectivec.IObject) (MLNeuralNetworkBasicTensorDataStore, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkBasicTensorDataStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithContentsOfFile:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkBasicTensorDataStore{}, &objc.UnrecognizedSelectorError{Selector: "initWithContentsOfFile:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithContentsOfFile:error:"), file, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -153,6 +157,10 @@ func NewMLNeuralNetworkBasicTensorDataStoreWithContentsOfFileError(file objectiv
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworkBasicTensorDataStoreWithData(data objectivec.IObject) MLNeuralNetworkBasicTensorDataStore {
 	instance := getMLNeuralNetworkBasicTensorDataStoreClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkBasicTensorDataStore{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithData:"), data)
 	return MLNeuralNetworkBasicTensorDataStoreFromID(rv)
 }

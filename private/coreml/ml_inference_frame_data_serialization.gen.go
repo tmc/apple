@@ -145,6 +145,10 @@ func NewMLInferenceFrameDataSerialization() MLInferenceFrameDataSerialization {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLInferenceFrameDataSerializationWithOutputDirectoryPrefix(directory objectivec.IObject, prefix objectivec.IObject) MLInferenceFrameDataSerialization {
 	instance := getMLInferenceFrameDataSerializationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOutputDirectory:prefix:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLInferenceFrameDataSerialization{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOutputDirectory:prefix:"), directory, prefix)
 	return MLInferenceFrameDataSerializationFromID(rv)
 }
@@ -152,6 +156,10 @@ func NewMLInferenceFrameDataSerializationWithOutputDirectoryPrefix(directory obj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLInferenceFrameDataSerializationWithOutputDirectoryPrefixShouldOverwriteModelIOFrameDataSegmentIOFrameData(directory objectivec.IObject, prefix objectivec.IObject, overwrite bool, data bool, data2 bool) MLInferenceFrameDataSerialization {
 	instance := getMLInferenceFrameDataSerializationClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOutputDirectory:prefix:shouldOverwrite:modelIOFrameData:segmentIOFrameData:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLInferenceFrameDataSerialization{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOutputDirectory:prefix:shouldOverwrite:modelIOFrameData:segmentIOFrameData:"), directory, prefix, overwrite, data, data2)
 	return MLInferenceFrameDataSerializationFromID(rv)
 }

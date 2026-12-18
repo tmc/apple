@@ -134,6 +134,10 @@ func NewMLLazyUnionFeatureProvider() MLLazyUnionFeatureProvider {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLLazyUnionFeatureProviderWithFeaturesFromAddedToFeaturesFrom(from objectivec.IObject, from2 objectivec.IObject) MLLazyUnionFeatureProvider {
 	instance := getMLLazyUnionFeatureProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFeaturesFrom:addedToFeaturesFrom:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLazyUnionFeatureProvider{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFeaturesFrom:addedToFeaturesFrom:"), from, from2)
 	return MLLazyUnionFeatureProviderFromID(rv)
 }

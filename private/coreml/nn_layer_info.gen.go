@@ -121,6 +121,10 @@ func NewNNLayerInfo() NNLayerInfo {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewNNLayerInfoWithTypeConcatenatedInputNamesBidirectional(type_ objectivec.IObject, names objectivec.IObject, bidirectional bool) NNLayerInfo {
 	instance := getNNLayerInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithType:concatenatedInputNames:bidirectional:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return NNLayerInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithType:concatenatedInputNames:bidirectional:"), type_, names, bidirectional)
 	return NNLayerInfoFromID(rv)
 }

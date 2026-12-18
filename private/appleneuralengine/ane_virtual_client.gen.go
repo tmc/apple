@@ -301,6 +301,10 @@ func NewANEVirtualClient() ANEVirtualClient {
 
 func NewANEVirtualClientWithSingletonAccess() ANEVirtualClient {
 	instance := getANEVirtualClientClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSingletonAccess")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEVirtualClient{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSingletonAccess"))
 	return ANEVirtualClientFromID(rv)
 }

@@ -130,6 +130,10 @@ func NewMLAllComputeDeviceRegistry() MLAllComputeDeviceRegistry {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAllComputeDeviceRegistryWithDeviceRegistries(registries objectivec.IObject) MLAllComputeDeviceRegistry {
 	instance := getMLAllComputeDeviceRegistryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDeviceRegistries:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAllComputeDeviceRegistry{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDeviceRegistries:"), registries)
 	return MLAllComputeDeviceRegistryFromID(rv)
 }

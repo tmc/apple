@@ -138,6 +138,10 @@ func NewMLWindowedBatchProvider() MLWindowedBatchProvider {
 func NewMLWindowedBatchProviderWithBatchStartIndexWindowLengthError(batch objectivec.IObject, index int64, length int64) (MLWindowedBatchProvider, error) {
 	var errorPtr objc.ID
 	instance := getMLWindowedBatchProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBatch:startIndex:windowLength:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWindowedBatchProvider{}, &objc.UnrecognizedSelectorError{Selector: "initWithBatch:startIndex:windowLength:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBatch:startIndex:windowLength:error:"), batch, index, length, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

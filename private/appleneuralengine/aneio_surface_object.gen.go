@@ -105,12 +105,20 @@ func NewANEIOSurfaceObject() ANEIOSurfaceObject {
 
 func NewANEIOSurfaceObjectWithCoder(coder objectivec.IObject) ANEIOSurfaceObject {
 	instance := getANEIOSurfaceObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEIOSurfaceObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ANEIOSurfaceObjectFromID(rv)
 }
 
 func NewANEIOSurfaceObjectWithIOSurfaceStartOffsetShouldRetain(iOSurface iosurface.IOSurfaceRef, offset objectivec.IObject, retain bool) ANEIOSurfaceObject {
 	instance := getANEIOSurfaceObjectClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIOSurface:startOffset:shouldRetain:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEIOSurfaceObject{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIOSurface:startOffset:shouldRetain:"), iOSurface, offset, retain)
 	return ANEIOSurfaceObjectFromID(rv)
 }

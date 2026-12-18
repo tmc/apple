@@ -122,6 +122,10 @@ func NewMLCustomModelWrapper() MLCustomModelWrapper {
 func NewMLCustomModelWrapperDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLCustomModelWrapper, error) {
 	var errorPtr objc.ID
 	instance := getMLCustomModelWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomModelWrapper{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -137,6 +141,10 @@ func NewMLCustomModelWrapperDescriptionOnlyWithSpecificationConfigurationError(s
 func NewMLCustomModelWrapperInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLCustomModelWrapper, error) {
 	var errorPtr objc.ID
 	instance := getMLCustomModelWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomModelWrapper{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -151,6 +159,10 @@ func NewMLCustomModelWrapperInterfaceAndMetadataWithCompiledArchiveError(archive
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLCustomModelWrapperWithConfiguration(configuration objectivec.IObject) MLCustomModelWrapper {
 	instance := getMLCustomModelWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomModelWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLCustomModelWrapperFromID(rv)
 }
@@ -158,6 +170,10 @@ func NewMLCustomModelWrapperWithConfiguration(configuration objectivec.IObject) 
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLCustomModelWrapperWithDescription(description objectivec.IObject) MLCustomModelWrapper {
 	instance := getMLCustomModelWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomModelWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLCustomModelWrapperFromID(rv)
 }
@@ -165,6 +181,10 @@ func NewMLCustomModelWrapperWithDescription(description objectivec.IObject) MLCu
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLCustomModelWrapperWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLCustomModelWrapper {
 	instance := getMLCustomModelWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomModelWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLCustomModelWrapperFromID(rv)
 }
@@ -172,6 +192,10 @@ func NewMLCustomModelWrapperWithDescriptionConfiguration(description objectivec.
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLCustomModelWrapperWithModelDescriptionCustomModelConfiguration(description objectivec.IObject, model objectivec.IObject, configuration objectivec.IObject) MLCustomModelWrapper {
 	instance := getMLCustomModelWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithModelDescription:customModel:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomModelWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithModelDescription:customModel:configuration:"), description, model, configuration)
 	return MLCustomModelWrapperFromID(rv)
 }
@@ -179,6 +203,10 @@ func NewMLCustomModelWrapperWithModelDescriptionCustomModelConfiguration(descrip
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLCustomModelWrapperWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLCustomModelWrapper {
 	instance := getMLCustomModelWrapperClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLCustomModelWrapper{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLCustomModelWrapperFromID(rv)
 }

@@ -135,6 +135,10 @@ func NewMLNearestNeighborsLinearIndex() MLNearestNeighborsLinearIndex {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNearestNeighborsLinearIndexWithCoder(coder objectivec.IObject) MLNearestNeighborsLinearIndex {
 	instance := getMLNearestNeighborsLinearIndexClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNearestNeighborsLinearIndex{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLNearestNeighborsLinearIndexFromID(rv)
 }

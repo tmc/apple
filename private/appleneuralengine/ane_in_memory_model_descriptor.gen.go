@@ -120,6 +120,10 @@ func NewANEInMemoryModelDescriptor() ANEInMemoryModelDescriptor {
 
 func NewANEInMemoryModelDescriptorWithNetworkTextWeightsOptionsPlistIsMILModel(text objectivec.IObject, weights objectivec.IObject, plist objectivec.IObject, mILModel bool) ANEInMemoryModelDescriptor {
 	instance := getANEInMemoryModelDescriptorClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithNetworkText:weights:optionsPlist:isMILModel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEInMemoryModelDescriptor{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithNetworkText:weights:optionsPlist:isMILModel:"), text, weights, plist, mILModel)
 	return ANEInMemoryModelDescriptorFromID(rv)
 }

@@ -130,6 +130,10 @@ func NewMLOutputBackingsVerifier() MLOutputBackingsVerifier {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLOutputBackingsVerifierWithOutputDescriptions(descriptions objectivec.IObject) MLOutputBackingsVerifier {
 	instance := getMLOutputBackingsVerifierClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithOutputDescriptions:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLOutputBackingsVerifier{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithOutputDescriptions:"), descriptions)
 	return MLOutputBackingsVerifierFromID(rv)
 }

@@ -159,6 +159,10 @@ func NewMLModelCollection() MLModelCollection {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLModelCollectionWithIdentifier(identifier objectivec.IObject) MLModelCollection {
 	instance := getMLModelCollectionClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithIdentifier:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLModelCollection{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithIdentifier:"), identifier)
 	return MLModelCollectionFromID(rv)
 }

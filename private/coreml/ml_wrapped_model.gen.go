@@ -131,6 +131,10 @@ func NewMLWrappedModel() MLWrappedModel {
 func NewMLWrappedModelDescriptionOnlyWithSpecificationConfigurationError(specification unsafe.Pointer, configuration objectivec.IObject) (MLWrappedModel, error) {
 	var errorPtr objc.ID
 	instance := getMLWrappedModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWrappedModel{}, &objc.UnrecognizedSelectorError{Selector: "initDescriptionOnlyWithSpecification:configuration:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initDescriptionOnlyWithSpecification:configuration:error:"), specification, configuration, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -146,6 +150,10 @@ func NewMLWrappedModelDescriptionOnlyWithSpecificationConfigurationError(specifi
 func NewMLWrappedModelInterfaceAndMetadataWithCompiledArchiveError(archive unsafe.Pointer) (MLWrappedModel, error) {
 	var errorPtr objc.ID
 	instance := getMLWrappedModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWrappedModel{}, &objc.UnrecognizedSelectorError{Selector: "initInterfaceAndMetadataWithCompiledArchive:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInterfaceAndMetadataWithCompiledArchive:error:"), archive, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -160,6 +168,10 @@ func NewMLWrappedModelInterfaceAndMetadataWithCompiledArchiveError(archive unsaf
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLWrappedModelWithConfiguration(configuration objectivec.IObject) MLWrappedModel {
 	instance := getMLWrappedModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithConfiguration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWrappedModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithConfiguration:"), configuration)
 	return MLWrappedModelFromID(rv)
 }
@@ -167,6 +179,10 @@ func NewMLWrappedModelWithConfiguration(configuration objectivec.IObject) MLWrap
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLWrappedModelWithDescription(description objectivec.IObject) MLWrappedModel {
 	instance := getMLWrappedModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWrappedModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:"), description)
 	return MLWrappedModelFromID(rv)
 }
@@ -174,6 +190,10 @@ func NewMLWrappedModelWithDescription(description objectivec.IObject) MLWrappedM
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLWrappedModelWithDescriptionConfiguration(description objectivec.IObject, configuration objectivec.IObject) MLWrappedModel {
 	instance := getMLWrappedModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithDescription:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWrappedModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithDescription:configuration:"), description, configuration)
 	return MLWrappedModelFromID(rv)
 }
@@ -181,6 +201,10 @@ func NewMLWrappedModelWithDescriptionConfiguration(description objectivec.IObjec
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLWrappedModelWithInnerModel(model objectivec.IObject) MLWrappedModel {
 	instance := getMLWrappedModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithInnerModel:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWrappedModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithInnerModel:"), model)
 	return MLWrappedModelFromID(rv)
 }
@@ -188,6 +212,10 @@ func NewMLWrappedModelWithInnerModel(model objectivec.IObject) MLWrappedModel {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLWrappedModelWithNameInputDescriptionOutputDescriptionOrderedInputFeatureNamesOrderedOutputFeatureNamesConfiguration(name objectivec.IObject, description objectivec.IObject, description2 objectivec.IObject, names objectivec.IObject, names2 objectivec.IObject, configuration objectivec.IObject) MLWrappedModel {
 	instance := getMLWrappedModelClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLWrappedModel{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithName:inputDescription:outputDescription:orderedInputFeatureNames:orderedOutputFeatureNames:configuration:"), name, description, description2, names, names2, configuration)
 	return MLWrappedModelFromID(rv)
 }

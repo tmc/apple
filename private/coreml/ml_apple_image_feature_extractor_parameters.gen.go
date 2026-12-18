@@ -120,6 +120,10 @@ func NewMLAppleImageFeatureExtractorParameters() MLAppleImageFeatureExtractorPar
 func NewMLAppleImageFeatureExtractorParametersWithObjectPrintParametersError(parameters objectivec.IObject) (MLAppleImageFeatureExtractorParameters, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleImageFeatureExtractorParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithObjectPrintParameters:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractorParameters{}, &objc.UnrecognizedSelectorError{Selector: "initWithObjectPrintParameters:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithObjectPrintParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
@@ -135,6 +139,10 @@ func NewMLAppleImageFeatureExtractorParametersWithObjectPrintParametersError(par
 func NewMLAppleImageFeatureExtractorParametersWithScenePrintParametersError(parameters objectivec.IObject) (MLAppleImageFeatureExtractorParameters, error) {
 	var errorPtr objc.ID
 	instance := getMLAppleImageFeatureExtractorParametersClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithScenePrintParameters:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAppleImageFeatureExtractorParameters{}, &objc.UnrecognizedSelectorError{Selector: "initWithScenePrintParameters:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithScenePrintParameters:error:"), parameters, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

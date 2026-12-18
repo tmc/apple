@@ -162,6 +162,10 @@ func NewMLNeuralNetworksCompileTimeParams() MLNeuralNetworksCompileTimeParams {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworksCompileTimeParamsWithCoder(coder objectivec.IObject) MLNeuralNetworksCompileTimeParams {
 	instance := getMLNeuralNetworksCompileTimeParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworksCompileTimeParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLNeuralNetworksCompileTimeParamsFromID(rv)
 }
@@ -169,6 +173,10 @@ func NewMLNeuralNetworksCompileTimeParamsWithCoder(coder objectivec.IObject) MLN
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLNeuralNetworksCompileTimeParamsWithLossTypeOptimizerTypeOptimizerParametersLossParametersTrainableLayerNamesUpdateParameters(type_ int64, type_2 int64, parameters objectivec.IObject, parameters2 objectivec.IObject, names objectivec.IObject, parameters3 objectivec.IObject) MLNeuralNetworksCompileTimeParams {
 	instance := getMLNeuralNetworksCompileTimeParamsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLossType:optimizerType:optimizerParameters:lossParameters:trainableLayerNames:updateParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworksCompileTimeParams{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLossType:optimizerType:optimizerParameters:lossParameters:trainableLayerNames:updateParameters:"), type_, type_2, parameters, parameters2, names, parameters3)
 	return MLNeuralNetworksCompileTimeParamsFromID(rv)
 }

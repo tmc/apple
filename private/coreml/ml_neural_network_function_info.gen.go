@@ -126,6 +126,10 @@ func NewMLNeuralNetworkFunctionInfo() MLNeuralNetworkFunctionInfo {
 func NewMLNeuralNetworkFunctionInfoWithCompiledModelArchiveCompilerVersionInfoError(archive unsafe.Pointer, info objectivec.IObject) (MLNeuralNetworkFunctionInfo, error) {
 	var errorPtr objc.ID
 	instance := getMLNeuralNetworkFunctionInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCompiledModelArchive:compilerVersionInfo:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLNeuralNetworkFunctionInfo{}, &objc.UnrecognizedSelectorError{Selector: "initWithCompiledModelArchive:compilerVersionInfo:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCompiledModelArchive:compilerVersionInfo:error:"), archive, info, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

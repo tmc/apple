@@ -121,6 +121,10 @@ func NewMLSecureModelDecryptCredential() MLSecureModelDecryptCredential {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLSecureModelDecryptCredentialWithCoder(coder objectivec.IObject) MLSecureModelDecryptCredential {
 	instance := getMLSecureModelDecryptCredentialClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLSecureModelDecryptCredential{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLSecureModelDecryptCredentialFromID(rv)
 }

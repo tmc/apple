@@ -122,12 +122,20 @@ func NewANESharedSignalEvent() ANESharedSignalEvent {
 
 func NewANESharedSignalEventWithCoder(coder objectivec.IObject) ANESharedSignalEvent {
 	instance := getANESharedSignalEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANESharedSignalEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ANESharedSignalEventFromID(rv)
 }
 
 func NewANESharedSignalEventWithValueSymbolIndexEventTypeSharedEventAgentMask(value uint64, index uint32, type_ int64, event objectivec.IObject, mask uint64) ANESharedSignalEvent {
 	instance := getANESharedSignalEventClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithValue:symbolIndex:eventType:sharedEvent:agentMask:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANESharedSignalEvent{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithValue:symbolIndex:eventType:sharedEvent:agentMask:"), value, index, type_, event, mask)
 	return ANESharedSignalEventFromID(rv)
 }

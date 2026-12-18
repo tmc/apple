@@ -105,12 +105,20 @@ func NewANEIOSurfaceOutputSets() ANEIOSurfaceOutputSets {
 
 func NewANEIOSurfaceOutputSetsWithCoder(coder objectivec.IObject) ANEIOSurfaceOutputSets {
 	instance := getANEIOSurfaceOutputSetsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEIOSurfaceOutputSets{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ANEIOSurfaceOutputSetsFromID(rv)
 }
 
 func NewANEIOSurfaceOutputSetsWithstatsSurRefOutputBuffer(ref iosurface.IOSurfaceRef, buffer objectivec.IObject) ANEIOSurfaceOutputSets {
 	instance := getANEIOSurfaceOutputSetsClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithstatsSurRef:outputBuffer:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEIOSurfaceOutputSets{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithstatsSurRef:outputBuffer:"), ref, buffer)
 	return ANEIOSurfaceOutputSetsFromID(rv)
 }

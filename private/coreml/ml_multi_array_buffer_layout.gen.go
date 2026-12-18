@@ -127,6 +127,10 @@ func NewMLMultiArrayBufferLayout() MLMultiArrayBufferLayout {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLMultiArrayBufferLayoutWithShapeStrides(shape objectivec.IObject, strides objectivec.IObject) MLMultiArrayBufferLayout {
 	instance := getMLMultiArrayBufferLayoutClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithShape:strides:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLMultiArrayBufferLayout{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithShape:strides:"), shape, strides)
 	return MLMultiArrayBufferLayoutFromID(rv)
 }

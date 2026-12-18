@@ -130,6 +130,10 @@ func NewMLPrecisionRecallCurve() MLPrecisionRecallCurve {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLPrecisionRecallCurveWithCoder(coder objectivec.IObject) MLPrecisionRecallCurve {
 	instance := getMLPrecisionRecallCurveClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLPrecisionRecallCurve{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return MLPrecisionRecallCurveFromID(rv)
 }
@@ -137,6 +141,10 @@ func NewMLPrecisionRecallCurveWithCoder(coder objectivec.IObject) MLPrecisionRec
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLPrecisionRecallCurveWithPrecisionValuesPrecisionConfidenceThresholdsRecallValuesRecallConfidenceThresholds(values objectivec.IObject, thresholds objectivec.IObject, values2 objectivec.IObject, thresholds2 objectivec.IObject) MLPrecisionRecallCurve {
 	instance := getMLPrecisionRecallCurveClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithPrecisionValues:precisionConfidenceThresholds:recallValues:recallConfidenceThresholds:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLPrecisionRecallCurve{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithPrecisionValues:precisionConfidenceThresholds:recallValues:recallConfidenceThresholds:"), values, thresholds, values2, thresholds2)
 	return MLPrecisionRecallCurveFromID(rv)
 }

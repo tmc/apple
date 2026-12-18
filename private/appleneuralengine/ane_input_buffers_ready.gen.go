@@ -107,6 +107,10 @@ func NewANEInputBuffersReady() ANEInputBuffersReady {
 
 func NewANEInputBuffersReadyInputsProcedureIndexInputBufferInfoIndexInputFreeValueExecutionDelay(index uint32, index2 objectivec.IObject, value objectivec.IObject, delay uint64) ANEInputBuffersReady {
 	instance := getANEInputBuffersReadyClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initInputsProcedureIndex:inputBufferInfoIndex:inputFreeValue:executionDelay:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEInputBuffersReady{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initInputsProcedureIndex:inputBufferInfoIndex:inputFreeValue:executionDelay:"), index, index2, value, delay)
 	return ANEInputBuffersReadyFromID(rv)
 }

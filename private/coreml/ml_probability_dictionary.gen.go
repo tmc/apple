@@ -140,6 +140,10 @@ func NewMLProbabilityDictionary() MLProbabilityDictionary {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionaryWithLabelIndexMapStorage(map_ objectivec.IObject, storage objectivec.IObject) MLProbabilityDictionary {
 	instance := getMLProbabilityDictionaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLabelIndexMap:storage:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProbabilityDictionary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLabelIndexMap:storage:"), map_, storage)
 	return MLProbabilityDictionaryFromID(rv)
 }
@@ -147,6 +151,10 @@ func NewMLProbabilityDictionaryWithLabelIndexMapStorage(map_ objectivec.IObject,
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionaryWithLabelsProbabilities(labels objectivec.IObject, probabilities []float64) MLProbabilityDictionary {
 	instance := getMLProbabilityDictionaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLabels:probabilities:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProbabilityDictionary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLabels:probabilities:"), labels, probabilities)
 	return MLProbabilityDictionaryFromID(rv)
 }
@@ -154,6 +162,10 @@ func NewMLProbabilityDictionaryWithLabelsProbabilities(labels objectivec.IObject
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionaryWithLabelsProbabilityArray(labels objectivec.IObject, array objectivec.IObject) MLProbabilityDictionary {
 	instance := getMLProbabilityDictionaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithLabels:probabilityArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProbabilityDictionary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithLabels:probabilityArray:"), labels, array)
 	return MLProbabilityDictionaryFromID(rv)
 }
@@ -161,6 +173,10 @@ func NewMLProbabilityDictionaryWithLabelsProbabilityArray(labels objectivec.IObj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionaryWithSharedKeySetProbabilities(set objectivec.IObject, probabilities []float64) MLProbabilityDictionary {
 	instance := getMLProbabilityDictionaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSharedKeySet:probabilities:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProbabilityDictionary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSharedKeySet:probabilities:"), set, probabilities)
 	return MLProbabilityDictionaryFromID(rv)
 }
@@ -168,6 +184,10 @@ func NewMLProbabilityDictionaryWithSharedKeySetProbabilities(set objectivec.IObj
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionaryWithSharedKeySetProbabilityArray(set objectivec.IObject, array objectivec.IObject) MLProbabilityDictionary {
 	instance := getMLProbabilityDictionaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSharedKeySet:probabilityArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProbabilityDictionary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSharedKeySet:probabilityArray:"), set, array)
 	return MLProbabilityDictionaryFromID(rv)
 }
@@ -175,6 +195,10 @@ func NewMLProbabilityDictionaryWithSharedKeySetProbabilityArray(set objectivec.I
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLProbabilityDictionaryWithSharedKeySetProbabilityMultiArray(set objectivec.IObject, array objectivec.IObject) MLProbabilityDictionary {
 	instance := getMLProbabilityDictionaryClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithSharedKeySet:probabilityMultiArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLProbabilityDictionary{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithSharedKeySet:probabilityMultiArray:"), set, array)
 	return MLProbabilityDictionaryFromID(rv)
 }

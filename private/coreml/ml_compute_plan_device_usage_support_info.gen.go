@@ -118,6 +118,10 @@ func NewMLComputePlanDeviceUsageSupportInfo() MLComputePlanDeviceUsageSupportInf
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLComputePlanDeviceUsageSupportInfoWithComputeDeviceSupportState(device objectivec.IObject, state int64) MLComputePlanDeviceUsageSupportInfo {
 	instance := getMLComputePlanDeviceUsageSupportInfoClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithComputeDevice:supportState:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLComputePlanDeviceUsageSupportInfo{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithComputeDevice:supportState:"), device, state)
 	return MLComputePlanDeviceUsageSupportInfoFromID(rv)
 }

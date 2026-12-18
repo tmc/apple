@@ -108,12 +108,20 @@ func NewANEProcedureData() ANEProcedureData {
 
 func NewANEProcedureDataWithCoder(coder objectivec.IObject) ANEProcedureData {
 	instance := getANEProcedureDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithCoder:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEProcedureData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithCoder:"), coder)
 	return ANEProcedureDataFromID(rv)
 }
 
 func NewANEProcedureDataWithProcedureWeightArray(procedure objectivec.IObject, array objectivec.IObject) ANEProcedureData {
 	instance := getANEProcedureDataClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithProcedure:weightArray:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return ANEProcedureData{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithProcedure:weightArray:"), procedure, array)
 	return ANEProcedureDataFromID(rv)
 }

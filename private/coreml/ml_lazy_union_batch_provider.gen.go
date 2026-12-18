@@ -132,6 +132,10 @@ func NewMLLazyUnionBatchProvider() MLLazyUnionBatchProvider {
 func NewMLLazyUnionBatchProviderWithFeaturesFromAddedToFeaturesFromError(from objectivec.IObject, from2 objectivec.IObject) (MLLazyUnionBatchProvider, error) {
 	var errorPtr objc.ID
 	instance := getMLLazyUnionBatchProviderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithFeaturesFrom:addedToFeaturesFrom:error:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLLazyUnionBatchProvider{}, &objc.UnrecognizedSelectorError{Selector: "initWithFeaturesFrom:addedToFeaturesFrom:error:"}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithFeaturesFrom:addedToFeaturesFrom:error:"), from, from2, unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
 		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))

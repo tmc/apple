@@ -118,6 +118,10 @@ func NewMLBatchedTensorsHolder() MLBatchedTensorsHolder {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLBatchedTensorsHolderWithBatchedTensorsNumberOfTensors(tensors objectivec.IObject, tensors2 uint64) MLBatchedTensorsHolder {
 	instance := getMLBatchedTensorsHolderClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithBatchedTensors:numberOfTensors:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLBatchedTensorsHolder{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithBatchedTensors:numberOfTensors:"), tensors, tensors2)
 	return MLBatchedTensorsHolderFromID(rv)
 }

@@ -148,6 +148,10 @@ func NewMLAddBroadcastableBrick() MLAddBroadcastableBrick {
 // SPI: undocumented; may change or disappear between OS releases.
 func NewMLAddBroadcastableBrickWithParameters(parameters objectivec.IObject) MLAddBroadcastableBrick {
 	instance := getMLAddBroadcastableBrickClass().Alloc()
+	if instance.ID != 0 && !objc.RespondsToSelector(instance.ID, objc.Sel("initWithParameters:")) {
+		objc.SendIfResponds[struct{}](instance.ID, objc.Sel("release"))
+		return MLAddBroadcastableBrick{}
+	}
 	rv := objc.SendIfResponds[objc.ID](instance.ID, objc.Sel("initWithParameters:"), parameters)
 	return MLAddBroadcastableBrickFromID(rv)
 }
