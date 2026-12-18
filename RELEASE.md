@@ -1,5 +1,63 @@
 # Release notes
 
+## v0.7.5
+
+### Cross-OS and macOS 15 Compatibility (`x/appletest`, `xpc`, `network`, `x/axuiautomation`)
+
+- **`x/appletest`:** Adds `MacOSVersion`, `RequireMacOS`, `HasGUISession`, and
+  `RequireGUI` helpers (plus a `!darwin` stub) for gating macOS-version- and
+  GUI-session-dependent tests cleanly across macOS 15+ and headless SSH runs.
+- **`xpc`:** Skips `xpc_release` on synthetic `PeerRequirement` handles in
+  tests and fixes `TestPoisonedSymbolCanary/(*Connection).SetPeerRequirement`
+  on macOS < 26 where `xpc_peer_requirement_create_team_identity` is absent.
+- **`network`:** Calls `NWBrowserSetQueue` before cancelling a freshly created
+  browser, avoiding a macOS 15 `SIGSEGV` in `nw_browser_cancel`.
+- **`x/axuiautomation`:** Guards live Accessibility tests with
+  `appletest.RequireGUI` so headless SSH suites skip cleanly instead of hanging.
+
+### Private Framework Absent-Initializer Safety (`private/*`)
+
+- **All 29 `private/*` packages (2,318 constructors):** Guards every `Alloc()`
+  + `objc.SendIfResponds` initializer across all 29 private frameworks so an
+  allocated instance is released when an initializer selector is absent on older
+  macOS releases (returning `*objc.UnrecognizedSelectorError` for error-returning
+  constructors rather than leaking the allocation).
+- **`private/appleneuralengine`, `private/coreml`:** Regenerated 198 wrapper
+  files with zero breaking API changes (`internal/signaturegate` clean), guarded
+  macOS 15 conformance/compat probes, and deprecated 4 legacy initializer wait
+  helpers.
+
+### Apple Neural Engine & Core ML (`x/ane`, `x/ane/mil`, `x/ane/linear`, `coreml`)
+
+- **`x/ane`:** Fixes `ShareSurface` staged candidate remap and balanced
+  ownership (with rollback and close-order tests), adds FP16/shape numerical
+  and lifecycle stress tests, fixes 3 leaks/races, and adds cross-chip lifecycle
+  shape coverage.
+- **`x/ane/mil`:** Fixes native scaled dot-product attention double-scaling in
+  `GenSDPA` (max error `0.0586` → `0.000127`), gates native `GenSDPA` on
+  macOS 26+, and adds cross-OS `GenSDPADecomposed` (with CPU reference oracle)
+  for macOS 15.
+- **`x/ane/linear`:** Honors `ctx.Done` while waiting on pending singleflight
+  compiles, generation-fences executor `Close` (covered by `synctest`), and
+  leaves performance counters opt-in on static kernels to avoid repeated
+  `Prepare` failures with identical weights on M4 Max.
+- **`coreml`:** Releases abandoned Objective-C results when synchronous
+  completion-handler wrappers are cancelled.
+
+### Virtualization, Core Data, and API Gate (`virtualization`, `x/vzkit/*`, `coredata`, `internal/signaturegate`)
+
+- **`virtualization`, `x/vzkit/vsock`, `x/vzkit/snapshot`:** Releases callback
+  blocks and abandoned results across 14 `virtualization` sites, balances
+  outbound `vsock` connection result ownership, and resumes VMs after completed
+  snapshot saves while surfacing save errors.
+- **`coredata`:** Balances block cleanup across all 11 `New*Block` sites.
+- **`internal/signaturegate`:** Adds a bidirectional `I*` interface
+  compatibility gate verifying zero accidental method additions or removals
+  across releases.
+- **Upgrade note (`x/xpctensor`):** As with `v0.7.3`–`v0.7.4`, upgrade
+  `x/xpctensor` client and server peers together rather than mixing `v0.7.2`
+  with the `v0.7.3+` grant protocol.
+
 ## v0.7.4
 
 ### Objective-C KVO-safe superclass dispatch (`objc`)
