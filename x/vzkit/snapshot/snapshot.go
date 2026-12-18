@@ -13,6 +13,7 @@ import (
 	"time"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	pvz "github.com/tmc/apple/private/virtualization"
 	vz "github.com/tmc/apple/virtualization"
 	"github.com/tmc/apple/x/vzkit/vm"
@@ -71,6 +72,7 @@ func SaveMachineStateWithOptions(ctx context.Context, machine vz.VZVirtualMachin
 	if rawOpts.ID == 0 {
 		return ErrSaveOptionsUnavailable
 	}
+	defer rawOpts.Release()
 	if opts.Compress {
 		rawOpts.SetCompress(true)
 	}
@@ -78,7 +80,7 @@ func SaveMachineStateWithOptions(ctx context.Context, machine vz.VZVirtualMachin
 		rawOpts.SetEncrypt(true)
 	}
 
-	errCh := make(chan error, 1)
+	done := newCompletion()
 	var callErr error
 	queue.Sync(func() {
 		pvm := pvz.VZVirtualMachine{VZVirtualMachine: machine}
@@ -87,22 +89,30 @@ func SaveMachineStateWithOptions(ctx context.Context, machine vz.VZVirtualMachin
 			return
 		}
 		callErr = pvm.SaveMachineStateToURLOptionsCompletionHandler(url, rawOpts, func(err error) {
-			errCh <- err
+			done.Deliver(&err)
 		})
 	})
 	if callErr != nil {
-		return fmt.Errorf("save machine state with options: %w", callErr)
+		callErr = fmt.Errorf("save machine state with options: %w", callErr)
 	}
+	result, err := done.Wait(ctx, callErr)
+	if err != nil {
+		return err
+	}
+	if *result != nil {
+		return fmt.Errorf("save machine state with options: %w", *result)
+	}
+	return nil
+}
 
-	select {
-	case err := <-errCh:
-		if err != nil {
-			return fmt.Errorf("save machine state with options: %w", err)
+// The generated block retains an NSError for the caller. Release it if the
+// caller has already stopped waiting when the callback arrives.
+func newCompletion() *objcresult.Result[error] {
+	return objcresult.New(func(err *error) {
+		if e, ok := (*err).(*foundation.NSError); ok {
+			e.Release()
 		}
-		return nil
-	case <-ctx.Done():
-		return ctx.Err()
-	}
+	})
 }
 
 // Meta is the on-disk metadata format for VM state snapshots.
@@ -140,8 +150,14 @@ func (m *Manager) ensureDir() error {
 	return os.MkdirAll(m.snapshotsDir(), 0755)
 }
 
-// Save saves the current VM state to a named snapshot.
+// Save saves the current VM state to a named snapshot. If Save pauses the VM,
+// it resumes it after the save completes, even on failure. A timeout leaves
+// the VM paused because the save may still be writing the snapshot.
 func (m *Manager) Save(machine vz.VZVirtualMachine, queue *vm.Queue, name string) error {
+	return m.save(machine, queue, name, time.Minute)
+}
+
+func (m *Manager) save(machine vz.VZVirtualMachine, queue *vm.Queue, name string, timeout time.Duration) error {
 	if err := m.ensureDir(); err != nil {
 		return fmt.Errorf("create snapshots directory: %w", err)
 	}
@@ -161,39 +177,27 @@ func (m *Manager) Save(machine vz.VZVirtualMachine, queue *vm.Queue, name string
 		return fmt.Errorf("VM must be running or paused to save snapshot (current state: %s)", state.String())
 	}
 
-	snapshotFile := m.snapshotPath(name)
-	saveURL := foundation.NewURLFileURLWithPath(snapshotFile)
-	saveURL.Retain()
-
-	errCh := make(chan error, 1)
+	saveURL := foundation.NewNSURLFileURLWithPath(m.snapshotPath(name))
+	defer saveURL.Release()
+	done := newCompletion()
 	queue.Sync(func() {
 		machine.SaveMachineStateToURLCompletionHandler(saveURL, func(err error) {
-			errCh <- err
+			done.Deliver(&err)
 		})
 	})
-	select {
-	case err := <-errCh:
-		if err != nil {
-			return fmt.Errorf("save snapshot: %w", err)
-		}
-	case <-time.After(60 * time.Second):
-		return fmt.Errorf("save snapshot timed out")
+	ctx, cancel := context.WithTimeout(context.Background(), timeout)
+	defer cancel()
+	result, err := done.Wait(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("save snapshot timed out: %w", err)
 	}
 
-	var size int64
-	if info, err := os.Stat(snapshotFile); err == nil {
-		size = info.Size()
+	var saveErr error
+	if *result != nil {
+		saveErr = fmt.Errorf("save snapshot: %w", *result)
+	} else {
+		saveErr = m.writeMetadata(name)
 	}
-	metadata := Meta{
-		Name:     name,
-		Created:  time.Now(),
-		Size:     size,
-		VMState:  "paused",
-		FilePath: snapshotFile,
-	}
-	metaBytes, _ := json.MarshalIndent(metadata, "", "  ")
-	os.WriteFile(m.metadataPath(name), metaBytes, 0644)
-
 	if !wasPaused {
 		resumeErrCh := make(chan error, 1)
 		queue.Sync(func() {
@@ -202,8 +206,31 @@ func (m *Manager) Save(machine vz.VZVirtualMachine, queue *vm.Queue, name string
 			})
 		})
 		if err := <-resumeErrCh; err != nil {
-			return fmt.Errorf("resume VM after snapshot: %w", err)
+			return errors.Join(saveErr, fmt.Errorf("resume VM after snapshot: %w", err))
 		}
+	}
+	return saveErr
+}
+
+func (m *Manager) writeMetadata(name string) error {
+	path := m.snapshotPath(name)
+	info, err := os.Stat(path)
+	if err != nil {
+		return fmt.Errorf("stat snapshot: %w", err)
+	}
+	meta := Meta{
+		Name:     name,
+		Created:  time.Now(),
+		Size:     info.Size(),
+		VMState:  "paused",
+		FilePath: path,
+	}
+	data, err := json.MarshalIndent(meta, "", "  ")
+	if err != nil {
+		return fmt.Errorf("encode snapshot metadata: %w", err)
+	}
+	if err := os.WriteFile(m.metadataPath(name), data, 0644); err != nil {
+		return fmt.Errorf("write snapshot metadata: %w", err)
 	}
 	return nil
 }
@@ -219,21 +246,22 @@ func (m *Manager) Restore(machine vz.VZVirtualMachine, queue *vm.Queue, name str
 		return fmt.Errorf("VM must be stopped to restore snapshot (current state: %s)", state.String())
 	}
 
-	restoreURL := foundation.NewURLFileURLWithPath(snapshotFile)
-	restoreURL.Retain()
-	errCh := make(chan error, 1)
+	restoreURL := foundation.NewNSURLFileURLWithPath(snapshotFile)
+	defer restoreURL.Release()
+	done := newCompletion()
 	queue.Sync(func() {
 		machine.RestoreMachineStateFromURLCompletionHandler(restoreURL, func(err error) {
-			errCh <- err
+			done.Deliver(&err)
 		})
 	})
-	select {
-	case err := <-errCh:
-		if err != nil {
-			return fmt.Errorf("restore snapshot: %w", err)
-		}
-	case <-time.After(60 * time.Second):
-		return fmt.Errorf("restore snapshot timed out")
+	ctx, cancel := context.WithTimeout(context.Background(), time.Minute)
+	defer cancel()
+	result, err := done.Wait(ctx, nil)
+	if err != nil {
+		return fmt.Errorf("restore snapshot timed out: %w", err)
+	}
+	if *result != nil {
+		return fmt.Errorf("restore snapshot: %w", *result)
 	}
 	return nil
 }

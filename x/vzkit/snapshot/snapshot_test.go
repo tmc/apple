@@ -19,7 +19,9 @@ func TestCanSaveWithOptionsZeroMachine(t *testing.T) {
 
 func TestSaveMachineStateWithOptionsValidation(t *testing.T) {
 	queue := vm.NewQueue("com.tmc.apple.vzkit.snapshot.test")
-	url := foundation.NewURLFileURLWithPath(t.TempDir() + "/state.vmstate")
+	defer queue.Queue().Release()
+	url := foundation.NewNSURLFileURLWithPath(t.TempDir() + "/state.vmstate")
+	defer url.Release()
 
 	tests := []struct {
 		name    string
