@@ -377,7 +377,8 @@ func (p NSPersistentStoreCoordinator) AddPersistentStoreWithTypeConfigurationURL
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/addPersistentStore(with:completionHandler:)
 func (p NSPersistentStoreCoordinator) AddPersistentStoreWithDescriptionCompletionHandler(storeDescription INSPersistentStoreDescription, block PersistentStoreDescriptionErrorHandler) {
-	_block1, _ := NewPersistentStoreDescriptionErrorBlock(block)
+	_block1, _cleanup1 := NewPersistentStoreDescriptionErrorBlock(block)
+	defer _cleanup1()
 	objc.Send[struct{}](p.ID, objc.Sel("addPersistentStoreWithDescription:completionHandler:"), storeDescription, _block1)
 }
 
@@ -634,7 +635,8 @@ func (p NSPersistentStoreCoordinator) FinishDeferredLightweightMigration() (bool
 //
 // See: https://developer.apple.com/documentation/CoreData/NSPersistentStoreCoordinator/perform(_:)-7jqb
 func (p NSPersistentStoreCoordinator) PerformBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](p.ID, objc.Sel("performBlock:"), _block0)
 }
 

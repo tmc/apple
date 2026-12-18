@@ -306,7 +306,8 @@ func (c NSCoreDataCoreSpotlightDelegate) AttributeSetForObject(object INSManaged
 //
 // See: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/deleteSpotlightIndex(completionHandler:)
 func (c NSCoreDataCoreSpotlightDelegate) DeleteSpotlightIndexWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](c.ID, objc.Sel("deleteSpotlightIndexWithCompletionHandler:"), _block0)
 }
 
@@ -355,7 +356,8 @@ func (c NSCoreDataCoreSpotlightDelegate) StopSpotlightIndexing() {
 //
 // [searchableIndex(_:reindexAllSearchableItemsWithAcknowledgementHandler:)]: https://developer.apple.com/documentation/CoreSpotlight/CSSearchableIndexDelegate/searchableIndex(_:reindexAllSearchableItemsWithAcknowledgementHandler:)
 func (c NSCoreDataCoreSpotlightDelegate) SearchableIndexReindexAllSearchableItemsWithAcknowledgementHandler(searchableIndex *corespotlight.CSSearchableIndex, acknowledgementHandler VoidHandler) {
-	_block1, _ := NewVoidBlock(acknowledgementHandler)
+	_block1, _cleanup1 := NewVoidBlock(acknowledgementHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexAllSearchableItemsWithAcknowledgementHandler:"), searchableIndex, _block1)
 }
 
@@ -374,7 +376,8 @@ func (c NSCoreDataCoreSpotlightDelegate) SearchableIndexReindexAllSearchableItem
 //
 // See: https://developer.apple.com/documentation/CoreData/NSCoreDataCoreSpotlightDelegate/searchableIndex(_:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:)
 func (c NSCoreDataCoreSpotlightDelegate) SearchableIndexReindexSearchableItemsWithIdentifiersAcknowledgementHandler(searchableIndex *corespotlight.CSSearchableIndex, identifiers []string, acknowledgementHandler VoidHandler) {
-	_block2, _ := NewVoidBlock(acknowledgementHandler)
+	_block2, _cleanup2 := NewVoidBlock(acknowledgementHandler)
+	defer _cleanup2()
 	objc.Send[struct{}](c.ID, objc.Sel("searchableIndex:reindexSearchableItemsWithIdentifiers:acknowledgementHandler:"), searchableIndex, identifiers, _block2)
 }
 

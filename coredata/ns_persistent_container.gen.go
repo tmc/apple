@@ -315,7 +315,8 @@ func (p NSPersistentContainer) InitWithNameManagedObjectModel(name string, model
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (p NSPersistentContainer) LoadPersistentStoresWithCompletionHandler(block PersistentStoreDescriptionErrorHandler) {
-	_block0, _ := NewPersistentStoreDescriptionErrorBlock(block)
+	_block0, _cleanup0 := NewPersistentStoreDescriptionErrorBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](p.ID, objc.Sel("loadPersistentStoresWithCompletionHandler:"), _block0)
 }
 
@@ -363,7 +364,8 @@ func (p NSPersistentContainer) NewBackgroundContext() INSManagedObjectContext {
 //
 // [NSManagedObjectContextConcurrencyType.privateQueueConcurrencyType]: https://developer.apple.com/documentation/CoreData/NSManagedObjectContextConcurrencyType/privateQueueConcurrencyType
 func (p NSPersistentContainer) PerformBackgroundTask(block ManagedObjectContextHandler) {
-	_block0, _ := NewManagedObjectContextBlock(block)
+	_block0, _cleanup0 := NewManagedObjectContextBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](p.ID, objc.Sel("performBackgroundTask:"), _block0)
 }
 

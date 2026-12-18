@@ -1016,7 +1016,8 @@ func (m NSManagedObjectContext) Rollback() {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSManagedObjectContext/perform(_:)
 func (m NSManagedObjectContext) PerformBlock(block VoidHandler) {
-	_block0, _ := NewVoidBlock(block)
+	_block0, _cleanup0 := NewVoidBlock(block)
+	defer _cleanup0()
 	objc.Send[struct{}](m.ID, objc.Sel("performBlock:"), _block0)
 }
 

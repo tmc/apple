@@ -132,7 +132,8 @@ func NewAsynchronousFetchRequest() NSAsynchronousFetchRequest {
 //
 // See: https://developer.apple.com/documentation/CoreData/NSAsynchronousFetchRequest/init(fetchRequest:completionBlock:)
 func (a NSAsynchronousFetchRequest) InitWithFetchRequestCompletionBlock(request INSFetchRequest, blk idNSFetchRequestResultAsynchronousFetchResultHandler) NSAsynchronousFetchRequest {
-	_block1, _ := NewidNSFetchRequestResultAsynchronousFetchResultBlock(blk)
+	_block1, _cleanup1 := NewidNSFetchRequestResultAsynchronousFetchResultBlock(blk)
+	defer _cleanup1()
 	rv := objc.Send[NSAsynchronousFetchRequest](a.ID, objc.Sel("initWithFetchRequest:completionBlock:"), request, _block1)
 	return rv
 }

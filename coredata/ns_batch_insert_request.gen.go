@@ -233,7 +233,8 @@ func NewBatchInsertRequestWithEntityObjects(entity INSEntityDescription, diction
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchInsertRequest/init(entity:managedObjectHandler:)
 func (b NSBatchInsertRequest) InitWithEntityManagedObjectHandler(entity INSEntityDescription, handler BoolManagedObjectHandler) NSBatchInsertRequest {
-	_block1, _ := NewBoolManagedObjectBlock(handler)
+	_block1, _cleanup1 := NewBoolManagedObjectBlock(handler)
+	defer _cleanup1()
 	rv := objc.Send[NSBatchInsertRequest](b.ID, objc.Sel("initWithEntity:managedObjectHandler:"), entity, _block1)
 	return rv
 }
@@ -256,7 +257,8 @@ func (b NSBatchInsertRequest) InitWithEntityManagedObjectHandler(entity INSEntit
 //
 // See: https://developer.apple.com/documentation/CoreData/NSBatchInsertRequest/init(entityName:managedObjectHandler:)
 func (b NSBatchInsertRequest) InitWithEntityNameManagedObjectHandler(entityName string, handler BoolManagedObjectHandler) NSBatchInsertRequest {
-	_block1, _ := NewBoolManagedObjectBlock(handler)
+	_block1, _cleanup1 := NewBoolManagedObjectBlock(handler)
+	defer _cleanup1()
 	rv := objc.Send[NSBatchInsertRequest](b.ID, objc.Sel("initWithEntityName:managedObjectHandler:"), objc.String(entityName), _block1)
 	return rv
 }
