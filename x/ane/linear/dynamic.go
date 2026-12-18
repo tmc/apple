@@ -146,7 +146,7 @@ func (e *DynamicExecutor) LinearOneHotIOIntoWithStats(ctx context.Context, dst [
 		return st, fmt.Errorf("output length=%d want=%d or %d", len(dst), batch*outDim, len(xs)*outDim)
 	}
 
-	ck, compiled, err := e.kernelFor(batch, inDim, outDim)
+	ck, compiled, err := e.kernelFor(ctx, batch, inDim, outDim)
 	if err != nil {
 		return st, err
 	}
@@ -176,7 +176,7 @@ func (e *DynamicExecutor) PrimeWeightsIO(batch, inDim, outDim int, wIO []float32
 	if len(wIO) != inDim*outDim {
 		return fmt.Errorf("io weight length=%d want=%d", len(wIO), inDim*outDim)
 	}
-	ck, _, err := e.kernelFor(batch, inDim, outDim)
+	ck, _, err := e.kernelFor(context.Background(), batch, inDim, outDim)
 	if err != nil {
 		return err
 	}
@@ -200,7 +200,7 @@ func (e *DynamicExecutor) UpdateWeightsIORows(batch, inDim, outDim int, wIO []fl
 	if len(wIO) != inDim*outDim {
 		return fmt.Errorf("io weight length=%d want=%d", len(wIO), inDim*outDim)
 	}
-	ck, _, err := e.kernelFor(batch, inDim, outDim)
+	ck, _, err := e.kernelFor(context.Background(), batch, inDim, outDim)
 	if err != nil {
 		return err
 	}
@@ -215,7 +215,7 @@ func (e *DynamicExecutor) UpdateWeightsIORows(batch, inDim, outDim int, wIO []fl
 
 func (e *DynamicExecutor) linearIOIntoWithStats(ctx context.Context, dst, x, w []float32, batch, inDim, outDim int, transpose bool) (CallStats, error) {
 	var st CallStats
-	ck, compiled, err := e.kernelFor(batch, inDim, outDim)
+	ck, compiled, err := e.kernelFor(ctx, batch, inDim, outDim)
 	if err != nil {
 		return st, err
 	}
@@ -248,14 +248,14 @@ func (e *DynamicExecutor) Prepare(batch, inDim, outDim int) error {
 	if err := checkDynamicShape(batch, inDim, outDim); err != nil {
 		return err
 	}
-	_, _, err := e.kernelFor(batch, inDim, outDim)
+	_, _, err := e.kernelFor(context.Background(), batch, inDim, outDim)
 	if err != nil {
 		return fmt.Errorf("prepare dynamic kernel: %w", err)
 	}
 	return nil
 }
 
-func (e *DynamicExecutor) kernelFor(batch, inDim, outDim int) (*dynamicCompiledKernel, bool, error) {
+func (e *DynamicExecutor) kernelFor(ctx context.Context, batch, inDim, outDim int) (*dynamicCompiledKernel, bool, error) {
 	key := dynamicKernelKey(batch, inDim, outDim)
 
 	e.mu.Lock()
@@ -266,7 +266,15 @@ func (e *DynamicExecutor) kernelFor(batch, inDim, outDim int) (*dynamicCompiledK
 	}
 	if p := e.pending[key]; p != nil {
 		e.mu.Unlock()
-		<-p.done
+		var ctxDone <-chan struct{}
+		if ctx != nil {
+			ctxDone = ctx.Done()
+		}
+		select {
+		case <-p.done:
+		case <-ctxDone:
+			return nil, false, ctx.Err()
+		}
 		if p.err != nil {
 			return nil, false, p.err
 		}

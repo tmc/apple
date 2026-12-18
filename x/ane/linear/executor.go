@@ -135,7 +135,7 @@ func (e *Executor) LinearIntoWithStats(ctx context.Context, dst, x, w []float32,
 
 func (e *Executor) linearIntoWithStats(ctx context.Context, dst, x, w []float32, batch, inDim, outDim int) (CallStats, error) {
 	var st CallStats
-	ck, compiled, err := e.kernelFor(w, batch, inDim, outDim)
+	ck, compiled, err := e.kernelFor(ctx, w, batch, inDim, outDim)
 	if err != nil {
 		return st, err
 	}
@@ -165,14 +165,14 @@ func (e *Executor) Prepare(w []float32, batch, inDim, outDim int) error {
 	if len(w) != outDim*inDim {
 		return fmt.Errorf("weight length=%d want=%d", len(w), outDim*inDim)
 	}
-	_, _, err := e.kernelFor(w, batch, inDim, outDim)
+	_, _, err := e.kernelFor(context.Background(), w, batch, inDim, outDim)
 	if err != nil {
 		return fmt.Errorf("prepare kernel: %w", err)
 	}
 	return nil
 }
 
-func (e *Executor) kernelFor(w []float32, batch, inDim, outDim int) (*compiledKernel, bool, error) {
+func (e *Executor) kernelFor(ctx context.Context, w []float32, batch, inDim, outDim int) (*compiledKernel, bool, error) {
 	key := kernelKey(w, batch, inDim, outDim)
 
 	e.mu.Lock()
@@ -183,7 +183,15 @@ func (e *Executor) kernelFor(w []float32, batch, inDim, outDim int) (*compiledKe
 	}
 	if p := e.pending[key]; p != nil {
 		e.mu.Unlock()
-		<-p.done
+		var ctxDone <-chan struct{}
+		if ctx != nil {
+			ctxDone = ctx.Done()
+		}
+		select {
+		case <-p.done:
+		case <-ctxDone:
+			return nil, false, ctx.Err()
+		}
 		if p.err != nil {
 			return nil, false, p.err
 		}
