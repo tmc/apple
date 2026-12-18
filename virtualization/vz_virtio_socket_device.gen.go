@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -185,7 +186,8 @@ func (v VZVirtioSocketDevice) RemoveSocketListenerForPort(port uint32) {
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtioSocketDevice/connect(toPort:)
 func (v VZVirtioSocketDevice) ConnectToPortCompletionHandler(port uint32, completionHandler VirtioSocketConnectionErrorHandler) {
-	_block1, _ := NewVirtioSocketConnectionErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewVirtioSocketConnectionErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](v.ID, objc.Sel("connectToPort:completionHandler:"), port, _block1)
 }
 
@@ -196,14 +198,24 @@ func (v VZVirtioSocketDevice) ConnectToPort(ctx context.Context, port uint32) (*
 		val *VZVirtioSocketConnection
 		err error
 	}
-	done := make(chan result, 1)
-	v.ConnectToPortCompletionHandler(port, func(val *VZVirtioSocketConnection, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	v.ConnectToPortCompletionHandler(port, func(val *VZVirtioSocketConnection, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

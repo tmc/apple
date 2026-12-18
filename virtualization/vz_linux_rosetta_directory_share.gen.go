@@ -8,6 +8,7 @@ import (
 	"unsafe"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 )
 
@@ -164,7 +165,6 @@ func NewVZLinuxRosettaDirectoryShareWithError() (VZLinuxRosettaDirectoryShare, e
 	instance := getVZLinuxRosettaDirectoryShareClass().Alloc()
 	rv := objc.Send[objc.ID](instance.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZLinuxRosettaDirectoryShare{}, foundation.NSErrorFrom(errorPtr)
 	}
 	if rv == 0 {
@@ -198,7 +198,6 @@ func (l VZLinuxRosettaDirectoryShare) InitWithError() (VZLinuxRosettaDirectorySh
 	var errorPtr objc.ID
 	rv := objc.Send[objc.ID](l.ID, objc.Sel("initWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return VZLinuxRosettaDirectoryShare{}, foundation.NSErrorFrom(errorPtr)
 	}
 	return VZLinuxRosettaDirectoryShareFromID(rv), nil
@@ -217,7 +216,8 @@ func (l VZLinuxRosettaDirectoryShare) InitWithError() (VZLinuxRosettaDirectorySh
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZLinuxRosettaDirectoryShare/installRosetta(completionHandler:)
 func (_VZLinuxRosettaDirectoryShareClass VZLinuxRosettaDirectoryShareClass) InstallRosettaWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_VZLinuxRosettaDirectoryShareClass.class), objc.Sel("installRosettaWithCompletionHandler:"), _block0)
 }
 
@@ -262,14 +262,19 @@ func (_VZLinuxRosettaDirectoryShareClass VZLinuxRosettaDirectoryShareClass) Avai
 // InstallRosetta is a synchronous wrapper around [VZLinuxRosettaDirectoryShare.InstallRosettaWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (lc VZLinuxRosettaDirectoryShareClass) InstallRosetta(ctx context.Context) error {
-	done := make(chan error, 1)
-	lc.InstallRosettaWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	lc.InstallRosettaWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

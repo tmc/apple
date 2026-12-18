@@ -6,6 +6,7 @@ import (
 	"context"
 	"sync"
 
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -160,7 +161,8 @@ func NewUSBController() VZUSBController {
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZUSBController/attach(device:completionHandler:)
 func (u VZUSBController) AttachDeviceCompletionHandler(device VZUSBDevice, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("attachDevice:completionHandler:"), device, _block1)
 }
 
@@ -186,7 +188,8 @@ func (u VZUSBController) AttachDeviceCompletionHandler(device VZUSBDevice, compl
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZUSBController/detach(device:completionHandler:)
 func (u VZUSBController) DetachDeviceCompletionHandler(device VZUSBDevice, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](u.ID, objc.Sel("detachDevice:completionHandler:"), device, _block1)
 }
 
@@ -209,29 +212,39 @@ func (u VZUSBController) UsbDevices() []objectivec.IObject {
 // AttachDevice is a synchronous wrapper around [VZUSBController.AttachDeviceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u VZUSBController) AttachDevice(ctx context.Context, device VZUSBDevice) error {
-	done := make(chan error, 1)
-	u.AttachDeviceCompletionHandler(device, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.AttachDeviceCompletionHandler(device, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // DetachDevice is a synchronous wrapper around [VZUSBController.DetachDeviceCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (u VZUSBController) DetachDevice(ctx context.Context, device VZUSBDevice) error {
-	done := make(chan error, 1)
-	u.DetachDeviceCompletionHandler(device, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	u.DetachDeviceCompletionHandler(device, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }

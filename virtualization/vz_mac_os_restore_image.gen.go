@@ -7,6 +7,7 @@ import (
 	"sync"
 
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -152,7 +153,8 @@ func NewMacOSRestoreImage() VZMacOSRestoreImage {
 //
 // [URLSession]: https://developer.apple.com/documentation/Foundation/URLSession
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchLatestSupportedWithCompletionHandler(completionHandler MacOSRestoreImageErrorHandler) {
-	_block0, _ := NewMacOSRestoreImageErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewMacOSRestoreImageErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("fetchLatestSupportedWithCompletionHandler:"), _block0)
 }
 
@@ -168,7 +170,8 @@ func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) FetchLatestSupportedWi
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZMacOSRestoreImage/image(from:)
 func (_VZMacOSRestoreImageClass VZMacOSRestoreImageClass) LoadFileURLCompletionHandler(fileURL foundation.NSURL, completionHandler MacOSRestoreImageErrorHandler) {
-	_block1, _ := NewMacOSRestoreImageErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewMacOSRestoreImageErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](objc.ID(_VZMacOSRestoreImageClass.class), objc.Sel("loadFileURL:completionHandler:"), fileURL, _block1)
 }
 
@@ -232,16 +235,26 @@ func (mc VZMacOSRestoreImageClass) FetchLatestSupported(ctx context.Context) (*V
 		val *VZMacOSRestoreImage
 		err error
 	}
-	done := make(chan result, 1)
-	mc.FetchLatestSupportedWithCompletionHandler(func(val *VZMacOSRestoreImage, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	mc.FetchLatestSupportedWithCompletionHandler(func(val *VZMacOSRestoreImage, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }
 
 // LoadFileURL is a synchronous wrapper around [VZMacOSRestoreImage.LoadFileURLCompletionHandler].
@@ -251,14 +264,24 @@ func (mc VZMacOSRestoreImageClass) LoadFileURL(ctx context.Context, fileURL foun
 		val *VZMacOSRestoreImage
 		err error
 	}
-	done := make(chan result, 1)
-	mc.LoadFileURLCompletionHandler(fileURL, func(val *VZMacOSRestoreImage, err error) {
-		done <- result{val, err}
+	done := objcresult.New(func(r *result) {
+		if r.val != nil {
+			if rel, ok := any(r.val).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
+		if r.err != nil {
+			if rel, ok := r.err.(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case r := <-done:
-		return r.val, r.err
-	case <-ctx.Done():
-		return nil, ctx.Err()
+	mc.LoadFileURLCompletionHandler(fileURL, func(val *VZMacOSRestoreImage, err error) {
+		done.Deliver(&result{val, err})
+	})
+	_res, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return nil, _err
 	}
+	return _res.val, _res.err
 }

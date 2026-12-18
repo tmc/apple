@@ -10,6 +10,7 @@ import (
 
 	"github.com/tmc/apple/dispatch"
 	"github.com/tmc/apple/foundation"
+	"github.com/tmc/apple/internal/objcresult"
 	"github.com/tmc/apple/objc"
 	"github.com/tmc/apple/objectivec"
 )
@@ -387,7 +388,8 @@ func (v VZVirtualMachine) InitWithConfigurationQueue(configuration IVZVirtualMac
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtualMachine/start()
 func (v VZVirtualMachine) StartWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("startWithCompletionHandler:"), _block0)
 }
 
@@ -406,7 +408,8 @@ func (v VZVirtualMachine) StartWithCompletionHandler(completionHandler ErrorHand
 //
 // [NSError]: https://developer.apple.com/documentation/Foundation/NSError
 func (v VZVirtualMachine) StartWithOptionsCompletionHandler(options IVZVirtualMachineStartOptions, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](v.ID, objc.Sel("startWithOptions:completionHandler:"), options, _block1)
 }
 
@@ -423,7 +426,8 @@ func (v VZVirtualMachine) StartWithOptionsCompletionHandler(options IVZVirtualMa
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtualMachine/stop(completionHandler:)
 func (v VZVirtualMachine) StopWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("stopWithCompletionHandler:"), _block0)
 }
 
@@ -436,7 +440,6 @@ func (v VZVirtualMachine) RequestStopWithError() (bool, error) {
 	var errorPtr objc.ID
 	rv := objc.Send[bool](v.ID, objc.Sel("requestStopWithError:"), unsafe.Pointer(&errorPtr))
 	if errorPtr != 0 {
-		objc.Send[objc.ID](errorPtr, objc.Sel("retain"))
 		return false, foundation.NSErrorFrom(errorPtr)
 	}
 	if !rv {
@@ -461,7 +464,8 @@ func (v VZVirtualMachine) RequestStopWithError() (bool, error) {
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtualMachine/pause()
 func (v VZVirtualMachine) PauseWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("pauseWithCompletionHandler:"), _block0)
 }
 
@@ -477,7 +481,8 @@ func (v VZVirtualMachine) PauseWithCompletionHandler(completionHandler ErrorHand
 //
 // See: https://developer.apple.com/documentation/Virtualization/VZVirtualMachine/resume()
 func (v VZVirtualMachine) ResumeWithCompletionHandler(completionHandler ErrorHandler) {
-	_block0, _ := NewErrorBlock(completionHandler)
+	_block0, _cleanup0 := NewErrorBlock(completionHandler)
+	defer _cleanup0()
 	objc.Send[struct{}](v.ID, objc.Sel("resumeWithCompletionHandler:"), _block0)
 }
 
@@ -508,7 +513,8 @@ func (v VZVirtualMachine) ResumeWithCompletionHandler(completionHandler ErrorHan
 //
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 func (v VZVirtualMachine) SaveMachineStateToURLCompletionHandler(saveFileURL foundation.NSURL, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](v.ID, objc.Sel("saveMachineStateToURL:completionHandler:"), saveFileURL, _block1)
 }
 
@@ -541,7 +547,8 @@ func (v VZVirtualMachine) SaveMachineStateToURLCompletionHandler(saveFileURL fou
 //
 // [NSURL]: https://developer.apple.com/documentation/Foundation/NSURL
 func (v VZVirtualMachine) RestoreMachineStateFromURLCompletionHandler(saveFileURL foundation.NSURL, completionHandler ErrorHandler) {
-	_block1, _ := NewErrorBlock(completionHandler)
+	_block1, _cleanup1 := NewErrorBlock(completionHandler)
+	defer _cleanup1()
 	objc.Send[struct{}](v.ID, objc.Sel("restoreMachineStateFromURL:completionHandler:"), saveFileURL, _block1)
 }
 
@@ -800,104 +807,139 @@ func (_VZVirtualMachineClass VZVirtualMachineClass) IsSupported() bool {
 // Start is a synchronous wrapper around [VZVirtualMachine.StartWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) Start(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.StartWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.StartWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // StartWithOptions is a synchronous wrapper around [VZVirtualMachine.StartWithOptionsCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) StartWithOptions(ctx context.Context, options IVZVirtualMachineStartOptions) error {
-	done := make(chan error, 1)
-	v.StartWithOptionsCompletionHandler(options, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.StartWithOptionsCompletionHandler(options, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // Stop is a synchronous wrapper around [VZVirtualMachine.StopWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) Stop(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.StopWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.StopWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // Pause is a synchronous wrapper around [VZVirtualMachine.PauseWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) Pause(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.PauseWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.PauseWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // Resume is a synchronous wrapper around [VZVirtualMachine.ResumeWithCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) Resume(ctx context.Context) error {
-	done := make(chan error, 1)
-	v.ResumeWithCompletionHandler(func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.ResumeWithCompletionHandler(func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // SaveMachineStateToURL is a synchronous wrapper around [VZVirtualMachine.SaveMachineStateToURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) SaveMachineStateToURL(ctx context.Context, saveFileURL foundation.NSURL) error {
-	done := make(chan error, 1)
-	v.SaveMachineStateToURLCompletionHandler(saveFileURL, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.SaveMachineStateToURLCompletionHandler(saveFileURL, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
 
 // RestoreMachineStateFromURL is a synchronous wrapper around [VZVirtualMachine.RestoreMachineStateFromURLCompletionHandler].
 // It blocks until the completion handler fires or the context is cancelled.
 func (v VZVirtualMachine) RestoreMachineStateFromURL(ctx context.Context, saveFileURL foundation.NSURL) error {
-	done := make(chan error, 1)
-	v.RestoreMachineStateFromURLCompletionHandler(saveFileURL, func(err error) {
-		done <- err
+	done := objcresult.New(func(errp *error) {
+		if *errp != nil {
+			if rel, ok := (*errp).(interface{ Release() }); ok {
+				rel.Release()
+			}
+		}
 	})
-	select {
-	case err := <-done:
-		return err
-	case <-ctx.Done():
-		return ctx.Err()
+	v.RestoreMachineStateFromURLCompletionHandler(saveFileURL, func(err error) {
+		done.Deliver(&err)
+	})
+	_errp, _err := done.Wait(ctx, nil)
+	if _err != nil {
+		return _err
 	}
+	return *_errp
 }
