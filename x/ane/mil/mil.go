@@ -278,33 +278,24 @@ func BuildWeightBlobV1(data []float32) ([]byte, error) {
 // native ios18 scaled_dot_product_attention op.
 // Inputs: Q, K, V of shape [1, nHeads, seqLen, headDim]. Scale is 1/sqrt(headDim).
 //
-// The scale is applied by multiplying it into the query rather than by
-// passing it to the operator. The ios18 scaled_dot_product_attention
-// takes query, key, value and an optional attention mask; a scale
-// argument is not part of its signature and the ANE compiler rejects the
-// whole program when one is supplied. Pre-scaling the query is
-// equivalent, since softmax(s*QK^T) = softmax((s*Q)K^T).
+// The native operator scales the dot product by 1/sqrt(headDim).
+// Scaling the query as well would apply that factor twice.
 //
 // Native scaled_dot_product_attention lowering on ANE requires macOS 26+;
 // the macOS 15 ANE compiler rejects it. Use [GenSDPADecomposed] for
 // cross-OS portability across macOS 15 and newer releases.
 func GenSDPA(headDim, nHeads, seqLen int) string {
-	scale := 1.0 / math.Sqrt(float64(headDim))
 	return fmt.Sprintf(`program(1.3)
 %s
 {
     func main<ios18>(tensor<fp16, [1, %d, %d, %d]> Q, tensor<fp16, [1, %d, %d, %d]> K, tensor<fp16, [1, %d, %d, %d]> V) {
-        fp16 c_scale = const()[name = string("c_scale"), val = fp16(%e)];
-        tensor<fp16, [1, %d, %d, %d]> Qs = mul(x = Q, y = c_scale)[name = string("qscale")];
-        tensor<fp16, [1, %d, %d, %d]> y = scaled_dot_product_attention(query = Qs, key = K, value = V)[name = string("sdpa")];
+        tensor<fp16, [1, %d, %d, %d]> y = scaled_dot_product_attention(query = Q, key = K, value = V)[name = string("sdpa")];
     } -> (y);
 }
 `, buildInfo,
 		nHeads, seqLen, headDim, // Q shape
 		nHeads, seqLen, headDim, // K shape
 		nHeads, seqLen, headDim, // V shape
-		scale,                   // scale value
-		nHeads, seqLen, headDim, // scaled query shape
 		nHeads, seqLen, headDim, // output shape
 	)
 }

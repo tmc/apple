@@ -193,7 +193,17 @@ func TestCompileGenerators(t *testing.T) {
 	}
 }
 
+func TestGenSDPAMatchesCPU(t *testing.T) {
+	appletest.RequireMacOS(t, 26, 0)
+	checkSDPA(t, mil.GenSDPA)
+}
+
 func TestGenSDPADecomposedMatchesCPU(t *testing.T) {
+	checkSDPA(t, mil.GenSDPADecomposed)
+}
+
+func checkSDPA(t *testing.T, generate func(int, int, int) string) {
+	t.Helper()
 	c := openOrSkip(t)
 	defer c.Close()
 
@@ -204,7 +214,7 @@ func TestGenSDPADecomposedMatchesCPU(t *testing.T) {
 	)
 	m, err := c.Compile(ane.CompileOptions{
 		ModelType: ane.ModelTypeMIL,
-		MILText:   []byte(mil.GenSDPADecomposed(headDim, nHeads, seqLen)),
+		MILText:   []byte(generate(headDim, nHeads, seqLen)),
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -253,12 +263,15 @@ func TestGenSDPADecomposedMatchesCPU(t *testing.T) {
 	var maxDiff float64
 	for i := range want {
 		d := math.Abs(float64(got[i] - want[i]))
+		if math.IsNaN(d) {
+			t.Fatalf("output[%d] = %g, want %g", i, got[i], want[i])
+		}
 		if d > maxDiff {
 			maxDiff = d
 		}
 	}
 	if maxDiff > 2e-2 {
-		t.Errorf("GenSDPADecomposed maxAbsDiff = %g, want <= 2e-2", maxDiff)
+		t.Errorf("SDPA maxAbsDiff = %g, want <= 2e-2", maxDiff)
 	}
 }
 

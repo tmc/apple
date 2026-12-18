@@ -196,8 +196,8 @@ func TestGenSDPANoScaleArg(t *testing.T) {
 	if strings.Contains(call, "scale") {
 		t.Errorf("scaled_dot_product_attention call has a scale argument: %s", call)
 	}
-	if !strings.Contains(text, "mul(x = Q, y = c_scale)") {
-		t.Error("scale is no longer folded into the query")
+	if !strings.Contains(call, "query = Q,") {
+		t.Error("native attention must receive the unscaled query")
 	}
 }
 
