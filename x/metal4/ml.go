@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"os/exec"
+	"path/filepath"
 	"slices"
 	"strings"
 	"time"
@@ -84,11 +85,35 @@ func BuildMLPackage(mlpackagePath, mtlpackagePath string) error {
 	if err != nil {
 		return err
 	}
-	cmd := exec.Command(tool, "-ml", mlpackagePath, "-o", mtlpackagePath)
+	var env []string
 	if devDir != "" {
-		cmd.Env = withDeveloperDir(os.Environ(), devDir)
+		env = withDeveloperDir(os.Environ(), devDir)
 	}
-	out, err := cmd.CombinedOutput()
+	build := func(path string) ([]byte, error) {
+		cmd := exec.Command(path, "-ml", mlpackagePath, "-o", mtlpackagePath)
+		cmd.Env = env
+		return cmd.CombinedOutput()
+	}
+	out, err := build(tool)
+	// A separately mounted Metal toolchain looks for coremlcompiler in
+	// a sibling XcodeDefault.xctoolchain that only exists inside Xcode.
+	if err != nil && strings.Contains(string(out), "could not find coremlcompiler at ") {
+		find := exec.Command("xcrun", "--find", "coremlcompiler")
+		find.Env = env
+		compiler, findErr := find.Output()
+		if findErr == nil {
+			dir, tempErr := os.MkdirTemp("", "metal-package-builder-*")
+			if tempErr != nil {
+				return tempErr
+			}
+			defer os.RemoveAll(dir)
+			local, stageErr := stageMetalBuilder(dir, tool, strings.TrimSpace(string(compiler)))
+			if stageErr != nil {
+				return fmt.Errorf("metal4: stage metal-package-builder: %w", stageErr)
+			}
+			out, err = build(local)
+		}
+	}
 	if err != nil {
 		msg := strings.TrimSpace(string(out))
 		if msg != "" {
@@ -97,6 +122,35 @@ func BuildMLPackage(mlpackagePath, mtlpackagePath string) error {
 		return fmt.Errorf("metal4: metal-package-builder: %w", err)
 	}
 	return nil
+}
+
+// stageMetalBuilder recreates the relative paths used by the builder in a
+// private directory. The executable resolves symlinks to itself, so copy
+// just that file and link the installed libraries and compiler.
+func stageMetalBuilder(dir, tool, compiler string) (string, error) {
+	const builder = "Metal.xctoolchain/usr/bin/metal-package-builder"
+	const coreml = "XcodeDefault.xctoolchain/usr/bin/coremlcompiler"
+	if !strings.HasSuffix(tool, "/"+builder) || !strings.HasSuffix(compiler, "/"+coreml) {
+		return "", fmt.Errorf("unexpected toolchain paths %q and %q", tool, compiler)
+	}
+	local := filepath.Join(dir, builder)
+	if err := os.MkdirAll(filepath.Dir(local), 0700); err != nil {
+		return "", err
+	}
+	metalRoot := strings.TrimSuffix(tool, builder)
+	for _, name := range []string{"Metal.xctoolchain/usr/lib", "Metal.xctoolchain/System"} {
+		if err := os.Symlink(filepath.Join(metalRoot, name), filepath.Join(dir, name)); err != nil {
+			return "", err
+		}
+	}
+	if err := os.Symlink(strings.TrimSuffix(compiler, "/usr/bin/coremlcompiler"), filepath.Join(dir, "XcodeDefault.xctoolchain")); err != nil {
+		return "", err
+	}
+	data, err := os.ReadFile(tool)
+	if err != nil {
+		return "", err
+	}
+	return local, os.WriteFile(local, data, 0700)
 }
 
 func findMetalPackageBuilder() (tool, devDir string, err error) {
