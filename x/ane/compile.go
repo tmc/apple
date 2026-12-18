@@ -132,20 +132,17 @@ func compileMIL(c *Client, opts CompileOptions) (*Model, error) {
 		}
 	}
 
-	// Re-set mask after load on both the wrapper and inner model.
-	if opts.PerfStatsMask != 0 {
-		model.SetPerfStatsMask(opts.PerfStatsMask)
-		if inner := model.Model(); inner != nil {
-			inner.SetPerfStatsMask(opts.PerfStatsMask)
-		}
-	}
-
-	// Parse model attributes to get the compiled tensor layouts.
+	// Do not mutate perfStatsMask after Load. On macOS 27 (M4), aned clears
+	// the mask during Load for unentitled processes; overwriting the inner
+	// ANEModel's perfStatsMask afterward corrupts Unload and causes subsequent
+	// loads of the same program to return programHandle=0 and fail IOSurface
+	// mapping. Record whatever driver-converted mask survived Load.
 	aneModel := model.Model()
 	if aneModel == nil {
 		model.UnloadWithQoSError(opts.QoS)
 		return nil, &ANEError{Op: "compile", Err: fmt.Errorf("in-memory model has no underlying ANEModel after compile")}
 	}
+	perfStatsMask := aneModel.PerfStatsMask()
 	inputLayouts, outputLayouts, err := parseModelLayouts(aneModel.ModelAttributes())
 	if err != nil {
 		model.UnloadWithQoSError(opts.QoS)
@@ -176,7 +173,7 @@ func compileMIL(c *Client, opts CompileOptions) (*Model, error) {
 		request:       request,
 		inputs:        inputs,
 		outputs:       outputs,
-		perfStatsMask: opts.PerfStatsMask,
+		perfStatsMask: perfStatsMask,
 		inputLayouts:  inputLayouts,
 		outputLayouts: outputLayouts,
 		mapped:        true,
@@ -265,10 +262,8 @@ func compilePackage(c *Client, opts CompileOptions) (*Model, error) {
 		}
 	}
 
-	// Re-set mask after load.
-	if opts.PerfStatsMask != 0 {
-		model.SetPerfStatsMask(opts.PerfStatsMask)
-	}
+	// Do not mutate perfStatsMask after Load; see compileMIL.
+	perfStatsMask := model.PerfStatsMask()
 
 	// Parse model attributes to get the compiled tensor layouts.
 	inputLayouts, outputLayouts, err := parseModelLayouts(model.ModelAttributes())
@@ -301,7 +296,7 @@ func compilePackage(c *Client, opts CompileOptions) (*Model, error) {
 		request:       request,
 		inputs:        inputs,
 		outputs:       outputs,
-		perfStatsMask: opts.PerfStatsMask,
+		perfStatsMask: perfStatsMask,
 		inputLayouts:  inputLayouts,
 		outputLayouts: outputLayouts,
 		mapped:        true,
@@ -773,19 +768,13 @@ func compileMILWithStats(c *Client, opts CompileOptions, cs *CompileStats) (*Mod
 	}
 	cs.LoadNS = time.Since(loadStart).Nanoseconds()
 
-	// Re-set mask after load on both wrapper and inner model.
-	if opts.PerfStatsMask != 0 {
-		model.SetPerfStatsMask(opts.PerfStatsMask)
-		if inner := model.Model(); inner != nil {
-			inner.SetPerfStatsMask(opts.PerfStatsMask)
-		}
-	}
-
+	// Do not mutate perfStatsMask after Load; see compileMIL.
 	aneModel := model.Model()
 	if aneModel == nil {
 		model.UnloadWithQoSError(opts.QoS)
 		return nil, &ANEError{Op: "compile", Err: fmt.Errorf("in-memory model has no underlying ANEModel after compile")}
 	}
+	perfStatsMask := aneModel.PerfStatsMask()
 	inputLayouts, outputLayouts, err := parseModelLayouts(aneModel.ModelAttributes())
 	if err != nil {
 		model.UnloadWithQoSError(opts.QoS)
@@ -814,7 +803,7 @@ func compileMILWithStats(c *Client, opts CompileOptions, cs *CompileStats) (*Mod
 		request:       request,
 		inputs:        inputs,
 		outputs:       outputs,
-		perfStatsMask: opts.PerfStatsMask,
+		perfStatsMask: perfStatsMask,
 		inputLayouts:  inputLayouts,
 		outputLayouts: outputLayouts,
 		mapped:        true,
@@ -890,10 +879,8 @@ func compilePackageWithStats(c *Client, opts CompileOptions, cs *CompileStats) (
 	}
 	cs.LoadNS = time.Since(loadStart).Nanoseconds()
 
-	// Re-set mask after load.
-	if opts.PerfStatsMask != 0 {
-		model.SetPerfStatsMask(opts.PerfStatsMask)
-	}
+	// Do not mutate perfStatsMask after Load; see compileMIL.
+	perfStatsMask := model.PerfStatsMask()
 
 	inputLayouts, outputLayouts, err := parseModelLayouts(model.ModelAttributes())
 	if err != nil {
@@ -923,7 +910,7 @@ func compilePackageWithStats(c *Client, opts CompileOptions, cs *CompileStats) (
 		request:       request,
 		inputs:        inputs,
 		outputs:       outputs,
-		perfStatsMask: opts.PerfStatsMask,
+		perfStatsMask: perfStatsMask,
 		inputLayouts:  inputLayouts,
 		outputLayouts: outputLayouts,
 		mapped:        true,

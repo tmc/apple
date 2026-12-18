@@ -60,30 +60,7 @@ func EvalWithStats(m *ane.Model) (EvalStats, error) {
 			stats.RawStatsData = d.GoBytes()
 		}
 	}()
-	func() {
-		defer func() { recover() }()
-		const scanCap = 256
-		for i := range scanCap {
-			obj := perfStats.StringForPerfCounter(int32(i))
-			if obj == nil || obj.GetID() == 0 {
-				break
-			}
-			name := descriptionString(obj.GetID())
-			if name == "" || name == perfCounterPlaceholder {
-				break
-			}
-			stats.PerfCounters = append(stats.PerfCounters, PerfCounter{Index: i, Name: name})
-		}
-		if len(stats.PerfCounters) == scanCap {
-			obj := perfStats.StringForPerfCounter(scanCap)
-			if obj != nil && obj.GetID() != 0 {
-				name := descriptionString(obj.GetID())
-				if name != "" && name != perfCounterPlaceholder {
-					stats.PerfCountersTruncated = true
-				}
-			}
-		}
-	}()
+	var counterValues map[int]uint64
 	func() {
 		defer func() { recover() }()
 		countersObj := perfStats.PerformanceCounters()
@@ -92,22 +69,56 @@ func EvalWithStats(m *ane.Model) (EvalStats, error) {
 		}
 		dict := foundation.NSDictionaryFromID(countersObj.GetID())
 		keys := dict.AllKeys()
+		if len(keys) == 0 {
+			return
+		}
+		counterValues = make(map[int]uint64, len(keys))
 		for _, key := range keys {
 			idx := int(foundation.NSNumberFromID(key.GetID()).IntValue())
 			val := foundation.NSNumberFromID(dict.ObjectForKey(key).GetID()).UnsignedLongLongValue()
-			found := false
-			for j := range stats.PerfCounters {
-				if stats.PerfCounters[j].Index == idx {
-					stats.PerfCounters[j].Value = val
-					found = true
-					break
-				}
-			}
-			if !found {
-				stats.PerfCounters = append(stats.PerfCounters, PerfCounter{Index: idx, Value: val})
-			}
+			counterValues[idx] = val
 		}
 	}()
+	// StringForPerfCounter returns the static firmware counter name table even
+	// when no hardware stats were collected. Only populate PerfCounters when the
+	// driver returned actual counter values or hardware stats so Available()
+	// distinguishes real telemetry from unavailable data.
+	hasHWData := stats.HWExecutionNS > 0 || len(stats.PerfCounterData) > 0 ||
+		len(stats.RawStatsData) > 0 || stats.PerfStatsEntries > 0 || len(counterValues) > 0
+	if hasHWData {
+		func() {
+			defer func() { recover() }()
+			const scanCap = 256
+			for i := range scanCap {
+				obj := perfStats.StringForPerfCounter(int32(i))
+				if obj == nil || obj.GetID() == 0 {
+					break
+				}
+				name := descriptionString(obj.GetID())
+				if name == "" || name == perfCounterPlaceholder {
+					break
+				}
+				stats.PerfCounters = append(stats.PerfCounters, PerfCounter{
+					Index: i,
+					Name:  name,
+					Value: counterValues[i],
+				})
+				delete(counterValues, i)
+			}
+			if len(stats.PerfCounters) == scanCap {
+				obj := perfStats.StringForPerfCounter(scanCap)
+				if obj != nil && obj.GetID() != 0 {
+					name := descriptionString(obj.GetID())
+					if name != "" && name != perfCounterPlaceholder {
+						stats.PerfCountersTruncated = true
+					}
+				}
+			}
+			for idx, val := range counterValues {
+				stats.PerfCounters = append(stats.PerfCounters, PerfCounter{Index: idx, Value: val})
+			}
+		}()
+	}
 
 	return stats, nil
 }
