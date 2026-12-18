@@ -27,13 +27,13 @@ import (
 //   - Adding a new method ONLY to the concrete struct (without modifying the I*
 //     interface) is non-breaking and allowed.
 //
-// interfaceBaselineRev is pinned to v0.7.4 (the published release after
-// 19345c47a moved 59 new private/appleneuralengine methods off IANE* interfaces
-// back onto the concrete ANE* types to restore v0.7.2 interface compatibility).
-// It differs from baselineRev (v0.7.3) because v0.7.3 briefly carried those 59
-// interface additions. Set APPLE_GATE_BASE to compare against another revision
-// (for example v0.7.2 or v0.7.3) for a one-off check.
-const interfaceBaselineRev = "1e6a9c8936494f5af133ac49643febca92f60f82"
+// interfaceBaselineRev is pinned to the v0.8.0 pre-release tree (970f4edfe)
+// after adjudicating the intentional v0.8.0 breaking changes (ANE interface
+// unfreeze, dropped ObjC initializer *Sync wrappers, live uint32 ANE
+// CreateIOSurfaceWithWidth*, 77-framework regen, and 3-package appleinputs
+// pilot). Set APPLE_GATE_BASE to compare against another revision (for example
+// v0.7.5) for a one-off check.
+const interfaceBaselineRev = "970f4edfe24e7568162ed1f6244075ce6206f4e7"
 
 // knownInterfaceFindings lists accepted interface compatibility findings
 // against interfaceBaselineRev, keyed by the exact finding string.

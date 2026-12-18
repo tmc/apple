@@ -95,11 +95,10 @@ import (
 //     manifest: regenerating a file shows the damage as a reviewable diff,
 //     where moving a hash is a one-line change that reveals nothing. Today the
 //     most consequential act is the least visible one.
-// Re-baselined from v0.6.17 to v0.7.3 after adjudicating all 167 delta findings
-// (122 ABI/arity fixes, 20 high-priority accelerate/coreimage fixes landed in 380f26477,
-// 20 intentional packed-struct/purego-float-block/xpc_object_t mappings, and 5
-// v0.7.x-frozen enum spellings kept for backwards compatibility).
-const baselineRev = "62aec0cf2c845d35a48953f6b76092127464e7d2"
+// Re-baselined from v0.7.3 to the v0.8.0 pre-release tree (970f4edfe) after
+// adjudicating the v0.8.0 breaking changes and 77-framework regeneration
+// (plus the 3-package appleinputs pilot).
+const baselineRev = "970f4edfe24e7568162ed1f6244075ce6206f4e7"
 
 // knownFindings are the degradations the tree carried when the baseline was
 // pinned, each recorded exactly as the gate reports it — never a pattern, so
