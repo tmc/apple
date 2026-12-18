@@ -57,9 +57,10 @@ type SurfaceRef = coregraphics.IOSurfaceRef
 
 // Kernel adapts github.com/tmc/apple/x/ane for the local model API.
 type Kernel struct {
-	rt     *xane.Client
-	k      *xane.Model
-	shared *sharedMILHandle
+	closeMu sync.Mutex
+	rt      *xane.Client
+	k       *xane.Model
+	shared  *sharedMILHandle
 
 	inputBytes   []int
 	outputBytes  []int
@@ -244,7 +245,7 @@ func (k *Kernel) Model() *xane.Model {
 	if k == nil {
 		return nil
 	}
-	if k.shared != nil {
+	if k.shared != nil && k.shared.program != nil {
 		return k.shared.program.owner
 	}
 	return k.k
@@ -643,6 +644,8 @@ func (k *Kernel) Close() {
 	if k == nil {
 		return
 	}
+	k.closeMu.Lock()
+	defer k.closeMu.Unlock()
 	runtime.SetFinalizer(k, nil)
 	if k.shared != nil {
 		k.shared.close()

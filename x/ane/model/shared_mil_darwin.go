@@ -3,6 +3,7 @@
 package model
 
 import (
+	"container/list"
 	"crypto/sha256"
 	"encoding/binary"
 	"fmt"
@@ -24,15 +25,41 @@ import (
 	xane "github.com/tmc/apple/x/ane"
 )
 
-var sharedMILCache struct {
-	mu sync.Mutex
-	m  map[string]*sharedMILProgram
-	p  map[string]*sharedMILPending
+const defaultSharedMILCacheMaxEntries = 64
+
+type sharedMILProgramCache struct {
+	mu            sync.Mutex
+	m             map[string]*sharedMILProgram
+	p             map[string]*sharedMILPending
+	lru           *list.List
+	maxEntries    int
+	maxEntriesSet bool
+}
+
+var sharedMILCache = sharedMILProgramCache{
+	maxEntries: defaultSharedMILCacheMaxEntries,
+}
+
+func newSharedMILProgramCache(maxEntries int) *sharedMILProgramCache {
+	c := &sharedMILProgramCache{
+		m:   make(map[string]*sharedMILProgram),
+		p:   make(map[string]*sharedMILPending),
+		lru: list.New(),
+	}
+	if maxEntries >= 0 {
+		c.maxEntries = maxEntries
+		c.maxEntriesSet = true
+	} else {
+		c.maxEntries = defaultSharedMILCacheMaxEntries
+	}
+	return c
 }
 
 type sharedMILPending struct {
-	done chan struct{}
-	err  error
+	done    chan struct{}
+	prog    *sharedMILProgram
+	err     error
+	waiters int
 }
 
 type sharedMILProgram struct {
@@ -45,16 +72,24 @@ type sharedMILProgram struct {
 	mapMu         sync.Mutex
 	mapMode       atomic.Uint32
 
-	owner *xane.Model
-	refs  int
+	owner     *xane.Model
+	closeFn   func()
+	closeOnce sync.Once
+
+	cache   *sharedMILProgramCache
+	lruElem *list.Element
+	inCache bool
+	refs    int
 }
 
 type sharedMILHandle struct {
+	closeOnce sync.Once
 	program   *sharedMILProgram
 	request   appleneuralengine.ANERequest
 	inputs    []coregraphics.IOSurfaceRef
 	outputs   []coregraphics.IOSurfaceRef
 	keepAlive []objectivec.IObject
+	unmapFn   func()
 }
 
 func (h *sharedMILHandle) inputSurface(i int) coregraphics.IOSurfaceRef {
@@ -71,92 +106,276 @@ func (h *sharedMILHandle) outputSurface(i int) coregraphics.IOSurfaceRef {
 	return h.outputs[i]
 }
 
-func compileSharedMILWithStats(opts CompileOptions) (*Kernel, CompileStats, error) {
-	key := sharedMILCacheKey(opts)
+func (c *sharedMILProgramCache) initLocked() {
+	if c.m == nil {
+		c.m = make(map[string]*sharedMILProgram)
+	}
+	if c.p == nil {
+		c.p = make(map[string]*sharedMILPending)
+	}
+	if c.lru == nil {
+		c.lru = list.New()
+	}
+}
 
-	sharedMILCache.mu.Lock()
-	if sharedMILCache.m == nil {
-		sharedMILCache.m = make(map[string]*sharedMILProgram)
+func (c *sharedMILProgramCache) maxEntriesLocked() int {
+	if c.maxEntriesSet {
+		return c.maxEntries
 	}
-	if prog := sharedMILCache.m[key]; prog != nil {
-		prog.refs++
-		sharedMILCache.mu.Unlock()
-		return prog.newCloneKernel()
+	if c.maxEntries > 0 {
+		return c.maxEntries
 	}
-	if p := sharedMILCache.p[key]; p != nil {
-		sharedMILCache.mu.Unlock()
+	return defaultSharedMILCacheMaxEntries
+}
+
+func (c *sharedMILProgramCache) touchLocked(prog *sharedMILProgram) {
+	if prog == nil || c.lru == nil {
+		return
+	}
+	if prog.lruElem != nil {
+		c.lru.MoveToFront(prog.lruElem)
+	} else {
+		prog.lruElem = c.lru.PushFront(prog)
+	}
+}
+
+func (c *sharedMILProgramCache) evictLocked() []*sharedMILProgram {
+	limit := c.maxEntriesLocked()
+	if limit < 0 {
+		limit = defaultSharedMILCacheMaxEntries
+	}
+	if len(c.m) <= limit || c.lru == nil {
+		return nil
+	}
+	var evicted []*sharedMILProgram
+	for e := c.lru.Back(); e != nil && len(c.m) > limit; {
+		prev := e.Prev()
+		prog := e.Value.(*sharedMILProgram)
+		if prog.refs == 0 && c.p[prog.key] == nil {
+			delete(c.m, prog.key)
+			c.lru.Remove(e)
+			prog.lruElem = nil
+			prog.inCache = false
+			evicted = append(evicted, prog)
+		}
+		e = prev
+	}
+	return evicted
+}
+
+func (c *sharedMILProgramCache) acquire(
+	key string,
+	compile func() (*sharedMILProgram, CompileStats, error),
+) (prog *sharedMILProgram, stats CompileStats, compiled bool, err error) {
+	c.mu.Lock()
+	c.initLocked()
+	if existing := c.m[key]; existing != nil {
+		existing.refs++
+		c.touchLocked(existing)
+		c.mu.Unlock()
+		return existing, CompileStats{}, false, nil
+	}
+	if p := c.p[key]; p != nil {
+		p.waiters++
+		c.mu.Unlock()
 		<-p.done
 		if p.err != nil {
-			return nil, CompileStats{}, p.err
+			return nil, CompileStats{}, false, p.err
 		}
-		sharedMILCache.mu.Lock()
-		prog := sharedMILCache.m[key]
-		if prog != nil {
-			prog.refs++
-		}
-		sharedMILCache.mu.Unlock()
-		if prog == nil {
-			return nil, CompileStats{}, fmt.Errorf("compile: shared model cache miss after wait")
-		}
-		return prog.newCloneKernel()
-	}
-	if sharedMILCache.p == nil {
-		sharedMILCache.p = make(map[string]*sharedMILPending)
+		return p.prog, CompileStats{}, false, nil
 	}
 	p := &sharedMILPending{done: make(chan struct{})}
-	sharedMILCache.p[key] = p
-	sharedMILCache.mu.Unlock()
+	c.p[key] = p
+	c.mu.Unlock()
 
-	rt, err := acquireCompileRuntime()
-	if err != nil {
-		sharedMILCache.mu.Lock()
-		delete(sharedMILCache.p, key)
-		p.err = err
+	finished := false
+	defer func() {
+		if finished {
+			return
+		}
+		c.mu.Lock()
+		if c.p[key] == p {
+			delete(c.p, key)
+			p.err = fmt.Errorf("compile: panic during shared model compilation")
+			close(p.done)
+		}
+		c.mu.Unlock()
+	}()
+
+	newProg, st, compileErr := compile()
+	if compileErr != nil {
+		c.mu.Lock()
+		finished = true
+		delete(c.p, key)
+		p.err = compileErr
 		close(p.done)
-		sharedMILCache.mu.Unlock()
-		return nil, CompileStats{}, err
-	}
-	xk, st, err := rt.CompileWithStats(xaneCompileOptions(opts))
-	if err != nil {
-		sharedMILCache.mu.Lock()
-		delete(sharedMILCache.p, key)
-		p.err = fmt.Errorf("compile: %w", err)
-		close(p.done)
-		sharedMILCache.mu.Unlock()
-		return nil, CompileStats{}, fmt.Errorf("compile: %w", err)
+		c.mu.Unlock()
+		return nil, CompileStats{}, false, compileErr
 	}
 
-	prog := &sharedMILProgram{
-		key:           key,
-		inMemModel:    appleneuralengine.ANEInMemoryModelFromID(objc.ID(xk.InMemModelObjcID())),
-		inputLayouts:  cloneLayoutsFromXANE(xk, true),
-		outputLayouts: cloneLayoutsFromXANE(xk, false),
-		qos:           opts.QoS,
-		owner:         xk,
-		refs:          1,
-	}
-
-	sharedMILCache.mu.Lock()
-	delete(sharedMILCache.p, key)
-	if existing := sharedMILCache.m[key]; existing != nil {
-		existing.refs++
+	c.mu.Lock()
+	finished = true
+	delete(c.p, key)
+	if existing := c.m[key]; existing != nil {
+		existing.refs += 1 + p.waiters
+		c.touchLocked(existing)
+		p.prog = existing
 		p.err = nil
 		close(p.done)
-		sharedMILCache.mu.Unlock()
-		_ = xk.Close()
-		return existing.newCloneKernel()
+		evicted := c.evictLocked()
+		c.mu.Unlock()
+		newProg.closeOwner()
+		for _, ep := range evicted {
+			ep.closeOwner()
+		}
+		return existing, CompileStats{}, false, nil
 	}
-	sharedMILCache.m[key] = prog
+	newProg.cache = c
+	newProg.key = key
+	newProg.refs = 1 + p.waiters
+	newProg.inCache = true
+	c.m[key] = newProg
+	newProg.lruElem = c.lru.PushFront(newProg)
+	p.prog = newProg
 	p.err = nil
 	close(p.done)
-	sharedMILCache.mu.Unlock()
+	evicted := c.evictLocked()
+	c.mu.Unlock()
+
+	for _, ep := range evicted {
+		ep.closeOwner()
+	}
+	return newProg, st, true, nil
+}
+
+func (c *sharedMILProgramCache) release(prog *sharedMILProgram) {
+	if prog == nil {
+		return
+	}
+	c.mu.Lock()
+	if prog.refs > 0 {
+		prog.refs--
+	}
+	var evicted []*sharedMILProgram
+	if prog.refs == 0 {
+		if !prog.inCache {
+			evicted = []*sharedMILProgram{prog}
+		} else {
+			evicted = c.evictLocked()
+		}
+	}
+	c.mu.Unlock()
+	for _, ep := range evicted {
+		ep.closeOwner()
+	}
+}
+
+func (c *sharedMILProgramCache) setMaxEntries(n int) func() {
+	c.mu.Lock()
+	prev, prevSet := c.maxEntries, c.maxEntriesSet
+	c.maxEntries = n
+	c.maxEntriesSet = true
+	evicted := c.evictLocked()
+	c.mu.Unlock()
+	for _, ep := range evicted {
+		ep.closeOwner()
+	}
+	return func() {
+		c.mu.Lock()
+		c.maxEntries = prev
+		c.maxEntriesSet = prevSet
+		evicted := c.evictLocked()
+		c.mu.Unlock()
+		for _, ep := range evicted {
+			ep.closeOwner()
+		}
+	}
+}
+
+func (c *sharedMILProgramCache) drainIdle() int {
+	c.mu.Lock()
+	var evicted []*sharedMILProgram
+	if c.lru != nil {
+		for e := c.lru.Back(); e != nil; {
+			prev := e.Prev()
+			prog := e.Value.(*sharedMILProgram)
+			if prog.refs == 0 && c.p[prog.key] == nil {
+				delete(c.m, prog.key)
+				c.lru.Remove(e)
+				prog.lruElem = nil
+				prog.inCache = false
+				evicted = append(evicted, prog)
+			}
+			e = prev
+		}
+	}
+	c.mu.Unlock()
+	for _, ep := range evicted {
+		ep.closeOwner()
+	}
+	return len(evicted)
+}
+
+func (c *sharedMILProgramCache) stats() (entries, active, idle, pending int) {
+	c.mu.Lock()
+	defer c.mu.Unlock()
+	entries = len(c.m)
+	pending = len(c.p)
+	for _, prog := range c.m {
+		if prog.refs > 0 {
+			active++
+		} else {
+			idle++
+		}
+	}
+	return entries, active, idle, pending
+}
+
+func setSharedMILCacheMaxEntries(n int) func() {
+	return sharedMILCache.setMaxEntries(n)
+}
+
+func drainIdleSharedMILCache() int {
+	return sharedMILCache.drainIdle()
+}
+
+func sharedMILCacheStats() (entries, active, idle, pending int) {
+	return sharedMILCache.stats()
+}
+
+func compileSharedMILWithStats(opts CompileOptions) (*Kernel, CompileStats, error) {
+	key := sharedMILCacheKey(opts)
+	var compileRT *xane.Client
+	prog, st, compiled, err := sharedMILCache.acquire(key, func() (*sharedMILProgram, CompileStats, error) {
+		rt, err := acquireCompileRuntime()
+		if err != nil {
+			return nil, CompileStats{}, err
+		}
+		xk, xst, err := rt.CompileWithStats(xaneCompileOptions(opts))
+		if err != nil {
+			return nil, CompileStats{}, fmt.Errorf("compile: %w", err)
+		}
+		compileRT = rt
+		return &sharedMILProgram{
+			key:           key,
+			inMemModel:    appleneuralengine.ANEInMemoryModelFromID(objc.ID(xk.InMemModelObjcID())),
+			inputLayouts:  cloneLayoutsFromXANE(xk, true),
+			outputLayouts: cloneLayoutsFromXANE(xk, false),
+			qos:           opts.QoS,
+			owner:         xk,
+		}, adaptCompileStats(xst), nil
+	})
+	if err != nil {
+		return nil, CompileStats{}, err
+	}
 	k, _, err := prog.newCloneKernel()
 	if err != nil {
 		return nil, CompileStats{}, err
 	}
-	k.rt = rt
-	runtime.SetFinalizer(k, (*Kernel).Close)
-	return k, adaptCompileStats(st), nil
+	if compiled {
+		k.rt = compileRT
+	}
+	return k, st, nil
 }
 
 func (p *sharedMILProgram) newCloneKernel() (*Kernel, CompileStats, error) {
@@ -187,6 +406,7 @@ func (p *sharedMILProgram) newCloneKernel() (*Kernel, CompileStats, error) {
 		k.Close()
 		return nil, CompileStats{}, err
 	}
+	runtime.SetFinalizer(k, (*Kernel).Close)
 	return k, CompileStats{}, nil
 }
 
@@ -249,30 +469,57 @@ func (h *sharedMILHandle) eval() error {
 }
 
 func (h *sharedMILHandle) close() {
-	if h == nil || h.program == nil {
+	if h == nil {
 		return
 	}
-	prog := h.program
-	prog.mapMu.Lock()
-	prog.inMemModel.UnmapIOSurfacesWithRequest(h.request)
-	prog.mapMu.Unlock()
-	releaseSurfaces(h.inputs)
-	releaseSurfaces(h.outputs)
-	releaseObjects(h.keepAlive)
-	h.program = nil
-	h.request = appleneuralengine.ANERequest{}
-	h.inputs = nil
-	h.outputs = nil
-	h.keepAlive = nil
-	prog.release()
+	h.closeOnce.Do(func() {
+		prog := h.program
+		if prog == nil {
+			return
+		}
+		if h.unmapFn != nil {
+			h.unmapFn()
+		} else {
+			prog.mapMu.Lock()
+			prog.inMemModel.UnmapIOSurfacesWithRequest(h.request)
+			prog.mapMu.Unlock()
+		}
+		releaseSurfaces(h.inputs)
+		releaseSurfaces(h.outputs)
+		releaseObjects(h.keepAlive)
+		h.program = nil
+		h.request = appleneuralengine.ANERequest{}
+		h.inputs = nil
+		h.outputs = nil
+		h.keepAlive = nil
+		prog.release()
+	})
+}
+
+func (p *sharedMILProgram) closeOwner() {
+	if p == nil {
+		return
+	}
+	p.closeOnce.Do(func() {
+		if p.closeFn != nil {
+			p.closeFn()
+			return
+		}
+		if p.owner != nil {
+			_ = p.owner.Close()
+		}
+	})
 }
 
 func (p *sharedMILProgram) release() {
-	sharedMILCache.mu.Lock()
-	defer sharedMILCache.mu.Unlock()
-	if p.refs > 0 {
-		p.refs--
+	if p == nil {
+		return
 	}
+	cache := p.cache
+	if cache == nil {
+		cache = &sharedMILCache
+	}
+	cache.release(p)
 }
 
 func sharedMILCacheKey(opts CompileOptions) string {
