@@ -4,10 +4,12 @@ package mil_test
 
 import (
 	"errors"
+	"math"
 	"testing"
 
 	"github.com/tmc/apple/x/ane"
 	"github.com/tmc/apple/x/ane/mil"
+	"github.com/tmc/apple/x/appletest"
 )
 
 func openOrSkip(t *testing.T) *ane.Client {
@@ -27,8 +29,9 @@ func TestCompileGenerators(t *testing.T) {
 	defer c.Close()
 
 	tests := []struct {
-		name string
-		opts ane.CompileOptions
+		name     string
+		minMacOS [2]int
+		opts     ane.CompileOptions
 	}{
 		{
 			name: "GenIdentity",
@@ -101,10 +104,18 @@ func TestCompileGenerators(t *testing.T) {
 			}(),
 		},
 		{
-			name: "GenSDPA",
+			name:     "GenSDPA",
+			minMacOS: [2]int{26, 0}, // native scaled_dot_product_attention lowering is unsupported on macOS 15 ANE compiler
 			opts: ane.CompileOptions{
 				ModelType: ane.ModelTypeMIL,
 				MILText:   []byte(mil.GenSDPA(64, 4, 32)),
+			},
+		},
+		{
+			name: "GenSDPADecomposed",
+			opts: ane.CompileOptions{
+				ModelType: ane.ModelTypeMIL,
+				MILText:   []byte(mil.GenSDPADecomposed(64, 4, 32)),
 			},
 		},
 		{
@@ -166,6 +177,9 @@ func TestCompileGenerators(t *testing.T) {
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
+			if tt.minMacOS[0] > 0 {
+				appletest.RequireMacOS(t, tt.minMacOS[0], tt.minMacOS[1])
+			}
 			m, err := c.Compile(tt.opts)
 			if err != nil {
 				t.Fatal(err)
@@ -177,6 +191,113 @@ func TestCompileGenerators(t *testing.T) {
 			}
 		})
 	}
+}
+
+func TestGenSDPADecomposedMatchesCPU(t *testing.T) {
+	c := openOrSkip(t)
+	defer c.Close()
+
+	const (
+		nHeads  = 2
+		seqLen  = 8
+		headDim = 16
+	)
+	m, err := c.Compile(ane.CompileOptions{
+		ModelType: ane.ModelTypeMIL,
+		MILText:   []byte(mil.GenSDPADecomposed(headDim, nHeads, seqLen)),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer m.Close()
+
+	total := nHeads * seqLen * headDim
+	q := make([]float32, total)
+	k := make([]float32, total)
+	v := make([]float32, total)
+	for i := range total {
+		q[i] = float32((i%11)-5) * 0.125
+		k[i] = float32(((i*3+1)%11)-5) * 0.125
+		v[i] = float32(((i*5+2)%13)-6) * 0.125
+	}
+
+	// Bind Q, K, V by compiled input name/symbol since LiveInputList order can
+	// differ from MIL parameter declaration order.
+	inputsByName := map[string][]float32{"Q": q, "K": k, "V": v}
+	if m.NumInputs() != 3 {
+		t.Fatalf("NumInputs = %d, want 3", m.NumInputs())
+	}
+	for i := range m.NumInputs() {
+		name := m.InputName(i)
+		if name == "" {
+			name = m.InputSymbol(i)
+		}
+		data, ok := inputsByName[name]
+		if !ok {
+			t.Fatalf("unexpected input[%d] name=%q symbol=%q", i, m.InputName(i), m.InputSymbol(i))
+		}
+		if err := m.WriteInputFP16Channels(i, 0, data); err != nil {
+			t.Fatalf("WriteInputFP16Channels(%d/%s): %v", i, name, err)
+		}
+	}
+
+	if err := m.Eval(); err != nil {
+		t.Fatalf("Eval: %v", err)
+	}
+	got := make([]float32, total)
+	if err := m.ReadOutputFP16Channels(0, 0, got); err != nil {
+		t.Fatalf("ReadOutputFP16Channels: %v", err)
+	}
+
+	want := sdpaCPU(q, k, v, nHeads, seqLen, headDim)
+	var maxDiff float64
+	for i := range want {
+		d := math.Abs(float64(got[i] - want[i]))
+		if d > maxDiff {
+			maxDiff = d
+		}
+	}
+	if maxDiff > 2e-2 {
+		t.Errorf("GenSDPADecomposed maxAbsDiff = %g, want <= 2e-2", maxDiff)
+	}
+}
+
+func sdpaCPU(q, k, v []float32, nHeads, seqLen, headDim int) []float32 {
+	out := make([]float32, nHeads*seqLen*headDim)
+	scale := 1.0 / math.Sqrt(float64(headDim))
+	scores := make([]float64, seqLen)
+	for h := range nHeads {
+		headOff := h * seqLen * headDim
+		for i := range seqLen {
+			maxScore := math.Inf(-1)
+			for j := range seqLen {
+				var dot float64
+				for d := range headDim {
+					dot += float64(q[headOff+i*headDim+d]) * float64(k[headOff+j*headDim+d])
+				}
+				scores[j] = dot * scale
+				if scores[j] > maxScore {
+					maxScore = scores[j]
+				}
+			}
+			var sumExp float64
+			for j := range seqLen {
+				scores[j] = math.Exp(scores[j] - maxScore)
+				sumExp += scores[j]
+			}
+			for j := range seqLen {
+				scores[j] /= sumExp
+			}
+			for d := range headDim {
+				var acc float64
+				for j := range seqLen {
+					acc += scores[j] * float64(v[headOff+j*headDim+d])
+				}
+				out[headOff+i*headDim+d] = float32(acc)
+			}
+		}
+	}
+	return out
 }
 
 func identityWeights(n int) []float32 {

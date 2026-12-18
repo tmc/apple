@@ -5,6 +5,7 @@ package ane
 import (
 	"fmt"
 
+	"github.com/tmc/apple/coregraphics"
 	"github.com/tmc/apple/foundation"
 	"github.com/tmc/apple/iosurface"
 	"github.com/tmc/apple/objectivec"
@@ -16,42 +17,118 @@ import (
 // Both models must have compatible tensor layouts at the given indices.
 //
 // Rebinding the surface is not enough on its own. A Model's ANERequest holds
-// ANEIOSurfaceObject wrappers built when the model was compiled, and Eval runs
-// that request, so a surface swapped into the Go slice afterwards is visible to
-// WriteInput and ReadOutput but not to the engine. This rebuilds dst's request
-// so that the next Eval reads the surface named here.
+// ANEIOSurfaceObject wrappers built when the model was compiled, and the ANE
+// driver maps those surfaces per request. This stages a candidate request with
+// the shared surface, retains its IOSurface and ObjC request ownership, maps
+// the candidate request before committing (rolling back only candidate
+// ownership on failure), and then unmaps and releases the displaced request
+// and input surface.
 func ShareSurface(src *Model, srcOutput int, dst *Model, dstInput int) error {
-	if srcOutput < 0 || srcOutput >= len(src.outputs) {
-		return fmt.Errorf("ane: src output index %d out of range [0,%d)", srcOutput, len(src.outputs))
-	}
-	if dstInput < 0 || dstInput >= len(dst.inputs) {
-		return fmt.Errorf("ane: dst input index %d out of range [0,%d)", dstInput, len(dst.inputs))
+	if src == nil || dst == nil {
+		return fmt.Errorf("ane: nil model")
 	}
 
-	previous := dst.inputs[dstInput]
-	dst.inputs[dstInput] = src.outputs[srcOutput]
-	request, err := buildRequest(dst.inputs, dst.outputs, dst.inputLayouts, dst.outputLayouts)
+	// Snapshot and retain the source output surface under src.mu before
+	// acquiring dst.mu so concurrent closes cannot free the surface and
+	// self-sharing (src == dst) cannot deadlock.
+	src.mu.Lock()
+	if src.closed {
+		src.mu.Unlock()
+		return fmt.Errorf("ane: source model closed")
+	}
+	if srcOutput < 0 || srcOutput >= len(src.outputs) || srcOutput >= len(src.outputLayouts) {
+		n := len(src.outputs)
+		src.mu.Unlock()
+		return fmt.Errorf("ane: src output index %d out of range [0,%d)", srcOutput, n)
+	}
+	sharedSurf := src.outputs[srcOutput]
+	srcLayout := src.outputLayouts[srcOutput]
+	if sharedSurf == 0 {
+		src.mu.Unlock()
+		return fmt.Errorf("ane: src output[%d] surface is nil", srcOutput)
+	}
+	cfRetain(uintptr(sharedSurf))
+	src.mu.Unlock()
+
+	dst.mu.Lock()
+	defer dst.mu.Unlock()
+
+	committed := false
+	var candidateReq appleneuralengine.ANERequest
+	candidateRetained := false
+	defer func() {
+		if !committed {
+			if candidateRetained && candidateReq.ID != 0 {
+				objectivec.ObjectFromID(candidateReq.ID).Release()
+			}
+			cfRelease(uintptr(sharedSurf))
+		}
+	}()
+
+	if dst.closed {
+		return fmt.Errorf("ane: destination model closed")
+	}
+	if dstInput < 0 || dstInput >= len(dst.inputs) || dstInput >= len(dst.inputLayouts) {
+		return fmt.Errorf("ane: dst input index %d out of range [0,%d)", dstInput, len(dst.inputs))
+	}
+	if err := validateSharedLayouts(srcLayout, dst.inputLayouts[dstInput]); err != nil {
+		return fmt.Errorf("ane: incompatible tensor layouts: %w", err)
+	}
+
+	// Drain autoreleased ObjC wrappers created while building and mapping the
+	// candidate request. Candidate ownership is retained before this pool drains.
+	defer drainPool(newPool())
+
+	candidateInputs := append([]coregraphics.IOSurfaceRef(nil), dst.inputs...)
+	candidateInputs[dstInput] = sharedSurf
+
+	req, err := buildRequest(candidateInputs, dst.outputs, dst.inputLayouts, dst.outputLayouts)
 	if err != nil {
-		dst.inputs[dstInput] = previous
 		return fmt.Errorf("ane: rebuild request after sharing surface: %w", err)
 	}
-	// Hand the retain over to the new request rather than adding one.
-	//
-	// While objsRetained is set the Model owns exactly one retain on its
-	// request, and Close releases exactly one — so retaining the new request
-	// without releasing the old leaks every request but the last, which is what
-	// an earlier version of this did. The order matters only in that the new
-	// request is retained before the old one is released.
+	candidateReq = req
+	if dst.objsRetained && candidateReq.ID != 0 {
+		objectivec.ObjectFromID(candidateReq.ID).Retain()
+		candidateRetained = true
+	}
+
+	// Map the candidate request before committing so a map failure leaves
+	// dst's existing request and input surface mapped and intact.
 	//
 	// Calling this while an evaluation is in flight is not supported, here or
 	// anywhere else in the type: Eval reads m.request without holding m.mu.
-	previousRequest := dst.request
-	dst.request = request
-	if dst.objsRetained {
-		objectivec.ObjectFromID(request.ID).Retain()
-		if previousRequest.ID != 0 {
-			objectivec.ObjectFromID(previousRequest.ID).Release()
+	if dst.mapped {
+		if err := dst.mapModelRequest(candidateReq); err != nil {
+			return fmt.Errorf("ane: remap request after sharing surface: %w", err)
 		}
+	}
+
+	previousSurface := dst.inputs[dstInput]
+	previousRequest := dst.request
+	dst.inputs = candidateInputs
+	dst.request = candidateReq
+	committed = true
+
+	if dst.mapped && previousRequest.ID != 0 {
+		dst.unmapModelRequest(previousRequest)
+	}
+	if dst.objsRetained && previousRequest.ID != 0 {
+		objectivec.ObjectFromID(previousRequest.ID).Release()
+	}
+	cfRelease(uintptr(previousSurface))
+	return nil
+}
+
+func validateSharedLayouts(src, dst TensorLayout) error {
+	if src.Channels != dst.Channels ||
+		src.Height != dst.Height ||
+		src.Width != dst.Width ||
+		src.ElemSize != dst.ElemSize ||
+		src.RowStride != dst.RowStride ||
+		src.PlaneStride != dst.PlaneStride {
+		return fmt.Errorf("src [%d,%d,%d] elem=%d row=%d plane=%d != dst [%d,%d,%d] elem=%d row=%d plane=%d",
+			src.Channels, src.Height, src.Width, src.ElemSize, src.RowStride, src.PlaneStride,
+			dst.Channels, dst.Height, dst.Width, dst.ElemSize, dst.RowStride, dst.PlaneStride)
 	}
 	return nil
 }

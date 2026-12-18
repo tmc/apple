@@ -22,9 +22,14 @@ type DynamicExecutor struct {
 	qos uint32
 
 	mu      sync.Mutex
+	gen     uint64
 	kernels map[string]*dynamicCompiledKernel
 	pending map[string]*pendingDynamicKernel
 	stats   Stats
+
+	// Test hooks for deterministic concurrency tests.
+	compileFn func(batch, inDim, outDim int, opts dynamicmatmul.Options) (*dynamicmatmul.Executor, error)
+	closeFn   func(*dynamicmatmul.Executor)
 }
 
 type pendingDynamicKernel struct {
@@ -34,8 +39,9 @@ type pendingDynamicKernel struct {
 }
 
 type dynamicCompiledKernel struct {
-	mu sync.Mutex
-	k  *dynamicmatmul.Executor
+	mu     sync.Mutex
+	closed bool
+	k      *dynamicmatmul.Executor
 
 	weightsIO []float32
 }
@@ -60,24 +66,44 @@ func (e *DynamicExecutor) Stats() Stats {
 	return e.stats
 }
 
-// Close releases all cached kernels.
+// Close releases all cached kernels and fences any in-flight compilations
+// started before Close so they cannot repopulate the cache.
 func (e *DynamicExecutor) Close() {
 	if e == nil {
 		return
 	}
 	e.mu.Lock()
+	e.gen++
 	ks := make([]*dynamicCompiledKernel, 0, len(e.kernels))
 	for _, k := range e.kernels {
 		ks = append(ks, k)
 	}
 	e.kernels = make(map[string]*dynamicCompiledKernel)
+	e.pending = make(map[string]*pendingDynamicKernel)
 	e.stats.Kernels = 0
 	e.mu.Unlock()
 
 	for _, ck := range ks {
-		if ck != nil && ck.k != nil {
-			ck.k.Close()
-		}
+		e.closeKernel(ck)
+	}
+}
+
+func (e *DynamicExecutor) closeKernel(ck *dynamicCompiledKernel) {
+	if ck == nil {
+		return
+	}
+	ck.mu.Lock()
+	defer ck.mu.Unlock()
+	if ck.closed {
+		return
+	}
+	ck.closed = true
+	if e.closeFn != nil {
+		e.closeFn(ck.k)
+		return
+	}
+	if ck.k != nil {
+		ck.k.Close()
 	}
 }
 
@@ -156,6 +182,10 @@ func (e *DynamicExecutor) LinearOneHotIOIntoWithStats(ctx context.Context, dst [
 	}
 
 	ck.mu.Lock()
+	if ck.closed {
+		ck.mu.Unlock()
+		return st, errExecutorClosed
+	}
 	hwNS, err := ck.k.EvalOneHotIOIntoHW(dst, xs)
 	ck.mu.Unlock()
 	if err != nil {
@@ -181,6 +211,10 @@ func (e *DynamicExecutor) PrimeWeightsIO(batch, inDim, outDim int, wIO []float32
 		return err
 	}
 	ck.mu.Lock()
+	if ck.closed {
+		ck.mu.Unlock()
+		return errExecutorClosed
+	}
 	err = ck.k.PrimeWeightsIO(wIO)
 	ck.mu.Unlock()
 	if err != nil {
@@ -205,6 +239,10 @@ func (e *DynamicExecutor) UpdateWeightsIORows(batch, inDim, outDim int, wIO []fl
 		return err
 	}
 	ck.mu.Lock()
+	if ck.closed {
+		ck.mu.Unlock()
+		return errExecutorClosed
+	}
 	err = ck.k.UpdateWeightsIORows(wIO, rows)
 	ck.mu.Unlock()
 	if err != nil {
@@ -225,6 +263,10 @@ func (e *DynamicExecutor) linearIOIntoWithStats(ctx context.Context, dst, x, w [
 	}
 
 	ck.mu.Lock()
+	if ck.closed {
+		ck.mu.Unlock()
+		return st, errExecutorClosed
+	}
 	weights := w
 	if transpose {
 		ck.ensureWeightScratch(inDim * outDim)
@@ -259,6 +301,7 @@ func (e *DynamicExecutor) kernelFor(ctx context.Context, batch, inDim, outDim in
 	key := dynamicKernelKey(batch, inDim, outDim)
 
 	e.mu.Lock()
+	gen := e.gen
 	if ck := e.kernels[key]; ck != nil {
 		e.stats.CacheHits++
 		e.mu.Unlock()
@@ -279,6 +322,10 @@ func (e *DynamicExecutor) kernelFor(ctx context.Context, batch, inDim, outDim in
 			return nil, false, p.err
 		}
 		e.mu.Lock()
+		if e.gen != gen {
+			e.mu.Unlock()
+			return nil, false, errExecutorClosed
+		}
 		e.stats.CacheHits++
 		e.mu.Unlock()
 		return p.ck, false, nil
@@ -288,13 +335,19 @@ func (e *DynamicExecutor) kernelFor(ctx context.Context, batch, inDim, outDim in
 	}
 	p := &pendingDynamicKernel{done: make(chan struct{})}
 	e.pending[key] = p
+	compile := e.compileFn
+	if compile == nil {
+		compile = dynamicmatmul.New
+	}
 	e.mu.Unlock()
 
-	k, err := dynamicmatmul.New(batch, inDim, outDim, dynamicmatmul.Options{QoS: e.qos})
+	k, err := compile(batch, inDim, outDim, dynamicmatmul.Options{QoS: e.qos})
 	if err != nil {
 		err = fmt.Errorf("compile dynamic kernel: %w", err)
 		e.mu.Lock()
-		delete(e.pending, key)
+		if e.gen == gen && e.pending[key] == p {
+			delete(e.pending, key)
+		}
 		p.err = err
 		close(p.done)
 		e.mu.Unlock()
@@ -303,13 +356,22 @@ func (e *DynamicExecutor) kernelFor(ctx context.Context, batch, inDim, outDim in
 	candidate := &dynamicCompiledKernel{k: k}
 
 	e.mu.Lock()
-	delete(e.pending, key)
+	if e.gen != gen {
+		p.err = errExecutorClosed
+		close(p.done)
+		e.mu.Unlock()
+		e.closeKernel(candidate)
+		return nil, false, errExecutorClosed
+	}
+	if e.pending[key] == p {
+		delete(e.pending, key)
+	}
 	if ck := e.kernels[key]; ck != nil {
 		e.stats.CacheHits++
 		p.ck = ck
 		close(p.done)
 		e.mu.Unlock()
-		k.Close()
+		e.closeKernel(candidate)
 		return ck, false, nil
 	}
 	e.kernels[key] = candidate

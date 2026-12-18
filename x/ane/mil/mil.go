@@ -274,7 +274,8 @@ func BuildWeightBlobV1(data []float32) ([]byte, error) {
 	return fp16Blob(fp16Bytes(data)), nil
 }
 
-// GenSDPA generates a MIL text for scaled dot-product attention.
+// GenSDPA generates a MIL text for scaled dot-product attention using the
+// native ios18 scaled_dot_product_attention op.
 // Inputs: Q, K, V of shape [1, nHeads, seqLen, headDim]. Scale is 1/sqrt(headDim).
 //
 // The scale is applied by multiplying it into the query rather than by
@@ -283,6 +284,10 @@ func BuildWeightBlobV1(data []float32) ([]byte, error) {
 // argument is not part of its signature and the ANE compiler rejects the
 // whole program when one is supplied. Pre-scaling the query is
 // equivalent, since softmax(s*QK^T) = softmax((s*Q)K^T).
+//
+// Native scaled_dot_product_attention lowering on ANE requires macOS 26+;
+// the macOS 15 ANE compiler rejects it. Use [GenSDPADecomposed] for
+// cross-OS portability across macOS 15 and newer releases.
 func GenSDPA(headDim, nHeads, seqLen int) string {
 	scale := 1.0 / math.Sqrt(float64(headDim))
 	return fmt.Sprintf(`program(1.3)
@@ -300,6 +305,41 @@ func GenSDPA(headDim, nHeads, seqLen int) string {
 		nHeads, seqLen, headDim, // V shape
 		scale,                   // scale value
 		nHeads, seqLen, headDim, // scaled query shape
+		nHeads, seqLen, headDim, // output shape
+	)
+}
+
+// GenSDPADecomposed generates a MIL text for scaled dot-product attention
+// decomposed into explicit matmul, scale, softmax, and matmul operations.
+// Inputs: Q, K, V of shape [1, nHeads, seqLen, headDim]. Scale is 1/sqrt(headDim).
+//
+// Unlike [GenSDPA], which relies on native scaled_dot_product_attention
+// lowering (unsupported by the ANE compiler on macOS 15), this decomposed
+// form compiles and runs across macOS 15 and newer releases.
+func GenSDPADecomposed(headDim, nHeads, seqLen int) string {
+	scale := 1.0 / math.Sqrt(float64(headDim))
+	return fmt.Sprintf(`program(1.3)
+%s
+{
+    func main<ios18>(tensor<fp16, [1, %d, %d, %d]> Q, tensor<fp16, [1, %d, %d, %d]> K, tensor<fp16, [1, %d, %d, %d]> V) {
+        bool tx = const()[name = string("tx"), val = bool(false)];
+        bool ty = const()[name = string("ty"), val = bool(true)];
+        fp16 c_scale = const()[name = string("c_scale"), val = fp16(%e)];
+        tensor<fp16, [1, %d, %d, %d]> scores = matmul(transpose_x = tx, transpose_y = ty, x = Q, y = K)[name = string("qk")];
+        tensor<fp16, [1, %d, %d, %d]> scaled = mul(x = scores, y = c_scale)[name = string("scale")];
+        int32 sax = const()[name = string("sax"), val = int32(-1)];
+        tensor<fp16, [1, %d, %d, %d]> attn = softmax(axis = sax, x = scaled)[name = string("softmax")];
+        tensor<fp16, [1, %d, %d, %d]> y = matmul(transpose_x = tx, transpose_y = tx, x = attn, y = V)[name = string("av")];
+    } -> (y);
+}
+`, buildInfo,
+		nHeads, seqLen, headDim, // Q shape
+		nHeads, seqLen, headDim, // K shape
+		nHeads, seqLen, headDim, // V shape
+		scale,                   // scale value
+		nHeads, seqLen, seqLen,  // scores shape
+		nHeads, seqLen, seqLen,  // scaled shape
+		nHeads, seqLen, seqLen,  // attn shape
 		nHeads, seqLen, headDim, // output shape
 	)
 }

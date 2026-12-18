@@ -160,15 +160,11 @@ func compileMIL(c *Client, opts CompileOptions) (*Model, error) {
 	}
 
 	// Map IOSurfaces.
-	ok, err = model.MapIOSurfacesWithRequestCacheInferenceError(request, true)
-	if err != nil || !ok {
-		ok, err = model.MapIOSurfacesWithRequestCacheInferenceError(request, false)
-		if err != nil || !ok {
-			releaseSurfaces(inputs)
-			releaseSurfaces(outputs)
-			model.UnloadWithQoSError(opts.QoS)
-			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
-		}
+	if err := mapMILRequest(model, request); err != nil {
+		releaseSurfaces(inputs)
+		releaseSurfaces(outputs)
+		model.UnloadWithQoSError(opts.QoS)
+		return nil, err
 	}
 
 	m := &Model{
@@ -289,15 +285,11 @@ func compilePackage(c *Client, opts CompileOptions) (*Model, error) {
 	}
 
 	// Map IOSurfaces.
-	ok, err = aneClient.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, true)
-	if err != nil || !ok {
-		ok, err = aneClient.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, false)
-		if err != nil || !ok {
-			releaseSurfaces(inputs)
-			releaseSurfaces(outputs)
-			aneClient.UnloadModelOptionsQosError(model, nil, opts.QoS)
-			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
-		}
+	if err := mapPackageRequest(aneClient, model, request); err != nil {
+		releaseSurfaces(inputs)
+		releaseSurfaces(outputs)
+		aneClient.UnloadModelOptionsQosError(model, nil, opts.QoS)
+		return nil, err
 	}
 
 	m := &Model{
@@ -806,15 +798,11 @@ func compileMILWithStats(c *Client, opts CompileOptions, cs *CompileStats) (*Mod
 		return nil, err
 	}
 
-	ok, err = model.MapIOSurfacesWithRequestCacheInferenceError(request, true)
-	if err != nil || !ok {
-		ok, err = model.MapIOSurfacesWithRequestCacheInferenceError(request, false)
-		if err != nil || !ok {
-			releaseSurfaces(inputs)
-			releaseSurfaces(outputs)
-			model.UnloadWithQoSError(opts.QoS)
-			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
-		}
+	if err := mapMILRequest(model, request); err != nil {
+		releaseSurfaces(inputs)
+		releaseSurfaces(outputs)
+		model.UnloadWithQoSError(opts.QoS)
+		return nil, err
 	}
 
 	m := &Model{
@@ -919,15 +907,11 @@ func compilePackageWithStats(c *Client, opts CompileOptions, cs *CompileStats) (
 		return nil, err
 	}
 
-	ok, err = aneClient.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, true)
-	if err != nil || !ok {
-		ok, err = aneClient.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, false)
-		if err != nil || !ok {
-			releaseSurfaces(inputs)
-			releaseSurfaces(outputs)
-			aneClient.UnloadModelOptionsQosError(model, nil, opts.QoS)
-			return nil, &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
-		}
+	if err := mapPackageRequest(aneClient, model, request); err != nil {
+		releaseSurfaces(inputs)
+		releaseSurfaces(outputs)
+		aneClient.UnloadModelOptionsQosError(model, nil, opts.QoS)
+		return nil, err
 	}
 
 	m := &Model{
@@ -947,6 +931,28 @@ func compilePackageWithStats(c *Client, opts CompileOptions, cs *CompileStats) (
 	m.retainObjects()
 	runtime.SetFinalizer(m, (*Model).Close)
 	return m, nil
+}
+
+func mapMILRequest(model appleneuralengine.ANEInMemoryModel, request appleneuralengine.ANERequest) error {
+	ok, err := model.MapIOSurfacesWithRequestCacheInferenceError(request, true)
+	if err != nil || !ok {
+		ok, err = model.MapIOSurfacesWithRequestCacheInferenceError(request, false)
+		if err != nil || !ok {
+			return &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
+		}
+	}
+	return nil
+}
+
+func mapPackageRequest(client appleneuralengine.ANEClient, model appleneuralengine.ANEModel, request appleneuralengine.ANERequest) error {
+	ok, err := client.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, true)
+	if err != nil || !ok {
+		ok, err = client.MapIOSurfacesWithModelRequestCacheInferenceError(model, request, false)
+		if err != nil || !ok {
+			return &ANEError{Op: "map", Err: fmt.Errorf("map IOSurfaces failed: %w", err)}
+		}
+	}
+	return nil
 }
 
 func packageClient(fallback appleneuralengine.ANEClient) appleneuralengine.ANEClient {

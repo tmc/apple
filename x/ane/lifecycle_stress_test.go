@@ -43,8 +43,7 @@ func TestLifecycleStressCompileEvalClose(t *testing.T) {
 			}
 		}
 
-		ch := 1 + (i % 7)
-		sp := 1 + (i % 13)
+		ch, sp := lifecycleIdentityShape(i, 13)
 		m, err := compileIdentity(t, c, ch, sp)
 		if err != nil {
 			t.Fatalf("cycle %d/%d compileIdentity(ch=%d, sp=%d): %v", i+1, cycles, ch, sp, err)
@@ -152,7 +151,8 @@ func TestLifecycleStressBoundedExhaustionAndRecovery(t *testing.T) {
 		var open []*Model
 		exhausted := false
 		for i := range 64 {
-			m, err := compileIdentity(t, c, 1+i%7, 1+wave*100+i)
+			ch, _ := lifecycleIdentityShape(i, 0)
+			m, err := compileIdentity(t, c, ch, 1+wave*100+i)
 			if err != nil {
 				exhausted = true
 				if added := newStagingDirs(t, beforeSet); len(added) > len(open) {

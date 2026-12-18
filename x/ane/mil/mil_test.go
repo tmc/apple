@@ -201,6 +201,24 @@ func TestGenSDPANoScaleArg(t *testing.T) {
 	}
 }
 
+func TestGenSDPADecomposed(t *testing.T) {
+	text := GenSDPADecomposed(64, 4, 32)
+	if strings.Contains(text, "scaled_dot_product_attention") {
+		t.Error("GenSDPADecomposed must not emit native scaled_dot_product_attention")
+	}
+	for _, want := range []string{
+		"tensor<fp16, [1, 4, 32, 64]> Q",
+		"matmul(transpose_x = tx, transpose_y = ty, x = Q, y = K)",
+		"mul(x = scores, y = c_scale)",
+		"softmax(axis = sax, x = scaled)",
+		"matmul(transpose_x = tx, transpose_y = tx, x = attn, y = V)",
+	} {
+		if !strings.Contains(text, want) {
+			t.Errorf("GenSDPADecomposed missing %q\n%s", want, text)
+		}
+	}
+}
+
 // TestGenStateOps checks the state ops against the coremltools op definitions:
 // read_state takes a single required "input" bound to a declared state var
 // (iOS18/states.py), and the coreml_update_state dialect op must appear in a

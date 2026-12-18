@@ -396,6 +396,36 @@ func (m *Model) evalPackage() error {
 	return m.evaluateRequestWithOptions(m.request, nil, true)
 }
 
+var mapRequestHook func(*Model, appleneuralengine.ANERequest) error
+
+func (m *Model) mapModelRequest(req appleneuralengine.ANERequest) error {
+	if mapRequestHook != nil {
+		return mapRequestHook(m, req)
+	}
+	switch m.modelType {
+	case ModelTypeMIL:
+		return mapMILRequest(m.inMemModel, req)
+	case ModelTypePackage:
+		return mapPackageRequest(m.aneClient, m.aneModel, req)
+	default:
+		return &ANEError{Op: "map", Err: fmt.Errorf("unknown model type %d", m.modelType)}
+	}
+}
+
+func (m *Model) unmapModelRequest(req appleneuralengine.ANERequest) {
+	if req.ID == 0 {
+		return
+	}
+	switch m.modelType {
+	case ModelTypeMIL:
+		m.inMemModel.UnmapIOSurfacesWithRequest(req)
+	case ModelTypePackage:
+		if !m.sharedEventUsed {
+			m.aneClient.UnmapIOSurfacesWithModelRequest(m.aneModel, req)
+		}
+	}
+}
+
 // Close releases the model's resources. It reports a failed unload, but
 // releases the surfaces, staging directory and ObjC objects either way.
 func (m *Model) Close() error {
@@ -412,18 +442,17 @@ func (m *Model) Close() error {
 	}
 	m.procedures = nil
 
+	if m.mapped {
+		m.unmapModelRequest(m.request)
+		m.mapped = false
+	}
+
 	var unloadErr error
 	switch m.modelType {
 	case ModelTypeMIL:
-		if m.mapped {
-			m.inMemModel.UnmapIOSurfacesWithRequest(m.request)
-		}
 		ok, err := m.inMemModel.UnloadWithQoSError(m.qos)
 		unloadErr = boolNSError("unload failed", ok, err)
 	case ModelTypePackage:
-		if m.mapped && !m.sharedEventUsed {
-			m.aneClient.UnmapIOSurfacesWithModelRequest(m.aneModel, m.request)
-		}
 		if m.sharedEventUsed {
 			// Package-model unload after a shared-event eval still crashes inside
 			// AppleNeuralEngine on this host. Skip unload but still release IOSurfaces below.

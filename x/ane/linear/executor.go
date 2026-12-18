@@ -5,6 +5,7 @@ import (
 	"crypto/sha256"
 	"encoding/binary"
 	"encoding/hex"
+	"errors"
 	"fmt"
 	"math"
 	"sync"
@@ -14,6 +15,8 @@ import (
 )
 
 const defaultQoS = uint32(21)
+
+var errExecutorClosed = errors.New("executor closed")
 
 // Options configures linear execution.
 type Options struct {
@@ -38,9 +41,14 @@ type Executor struct {
 	qos uint32
 
 	mu      sync.Mutex
+	gen     uint64
 	kernels map[string]*compiledKernel
 	pending map[string]*pendingKernel
 	stats   Stats
+
+	// Test hooks for deterministic concurrency tests.
+	compileFn func(w []float32, batch, inDim, outDim int, qos uint32) (*model.Kernel, error)
+	closeFn   func(*model.Kernel)
 }
 
 type pendingKernel struct {
@@ -50,8 +58,9 @@ type pendingKernel struct {
 }
 
 type compiledKernel struct {
-	mu sync.Mutex
-	k  *model.Kernel
+	mu     sync.Mutex
+	closed bool
+	k      *model.Kernel
 
 	inCF  []float32
 	outCF []float32
@@ -77,24 +86,44 @@ func (e *Executor) Stats() Stats {
 	return e.stats
 }
 
-// Close releases all cached kernels.
+// Close releases all cached kernels and fences any in-flight compilations
+// started before Close so they cannot repopulate the cache.
 func (e *Executor) Close() {
 	if e == nil {
 		return
 	}
 	e.mu.Lock()
+	e.gen++
 	ks := make([]*compiledKernel, 0, len(e.kernels))
 	for _, k := range e.kernels {
 		ks = append(ks, k)
 	}
 	e.kernels = make(map[string]*compiledKernel)
+	e.pending = make(map[string]*pendingKernel)
 	e.stats.Kernels = 0
 	e.mu.Unlock()
 
 	for _, ck := range ks {
-		if ck != nil && ck.k != nil {
-			ck.k.Close()
-		}
+		e.closeKernel(ck)
+	}
+}
+
+func (e *Executor) closeKernel(ck *compiledKernel) {
+	if ck == nil {
+		return
+	}
+	ck.mu.Lock()
+	defer ck.mu.Unlock()
+	if ck.closed {
+		return
+	}
+	ck.closed = true
+	if e.closeFn != nil {
+		e.closeFn(ck.k)
+		return
+	}
+	if ck.k != nil {
+		ck.k.Close()
 	}
 }
 
@@ -145,6 +174,10 @@ func (e *Executor) linearIntoWithStats(ctx context.Context, dst, x, w []float32,
 	}
 
 	ck.mu.Lock()
+	if ck.closed {
+		ck.mu.Unlock()
+		return st, errExecutorClosed
+	}
 	est, err := ck.evalInto(dst, x, batch, inDim, outDim)
 	ck.mu.Unlock()
 	if err != nil {
@@ -176,6 +209,7 @@ func (e *Executor) kernelFor(ctx context.Context, w []float32, batch, inDim, out
 	key := kernelKey(w, batch, inDim, outDim)
 
 	e.mu.Lock()
+	gen := e.gen
 	if ck := e.kernels[key]; ck != nil {
 		e.stats.CacheHits++
 		e.mu.Unlock()
@@ -196,6 +230,10 @@ func (e *Executor) kernelFor(ctx context.Context, w []float32, batch, inDim, out
 			return nil, false, p.err
 		}
 		e.mu.Lock()
+		if e.gen != gen {
+			e.mu.Unlock()
+			return nil, false, errExecutorClosed
+		}
 		e.stats.CacheHits++
 		e.mu.Unlock()
 		return p.ck, false, nil
@@ -205,12 +243,18 @@ func (e *Executor) kernelFor(ctx context.Context, w []float32, batch, inDim, out
 	}
 	p := &pendingKernel{done: make(chan struct{})}
 	e.pending[key] = p
+	compile := e.compileFn
+	if compile == nil {
+		compile = compileKernel
+	}
 	e.mu.Unlock()
 
-	k, err := compileKernel(w, batch, inDim, outDim, e.qos)
+	k, err := compile(w, batch, inDim, outDim, e.qos)
 	if err != nil {
 		e.mu.Lock()
-		delete(e.pending, key)
+		if e.gen == gen && e.pending[key] == p {
+			delete(e.pending, key)
+		}
 		p.err = err
 		close(p.done)
 		e.mu.Unlock()
@@ -219,13 +263,22 @@ func (e *Executor) kernelFor(ctx context.Context, w []float32, batch, inDim, out
 	candidate := &compiledKernel{k: k}
 
 	e.mu.Lock()
-	delete(e.pending, key)
+	if e.gen != gen {
+		p.err = errExecutorClosed
+		close(p.done)
+		e.mu.Unlock()
+		e.closeKernel(candidate)
+		return nil, false, errExecutorClosed
+	}
+	if e.pending[key] == p {
+		delete(e.pending, key)
+	}
 	if ck := e.kernels[key]; ck != nil {
 		e.stats.CacheHits++
 		p.ck = ck
 		close(p.done)
 		e.mu.Unlock()
-		k.Close()
+		e.closeKernel(candidate)
 		return ck, false, nil
 	}
 	e.kernels[key] = candidate
