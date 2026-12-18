@@ -27,8 +27,8 @@ import (
 //   - Adding a new method ONLY to the concrete struct (without modifying the I*
 //     interface) is non-breaking and allowed.
 //
-// interfaceBaselineRev is pinned to the v0.8.0 pre-release tree (970f4edfe)
-// after adjudicating the intentional v0.8.0 breaking changes (ANE interface
+// interfaceBaselineRev is pinned to the v0.7.6 pre-release tree (970f4edfe)
+// after adjudicating the intentional v0.7.6 breaking changes (ANE interface
 // unfreeze, dropped ObjC initializer *Sync wrappers, live uint32 ANE
 // CreateIOSurfaceWithWidth*, 77-framework regen, and 3-package appleinputs
 // pilot). Set APPLE_GATE_BASE to compare against another revision (for example

@@ -95,8 +95,8 @@ import (
 //     manifest: regenerating a file shows the damage as a reviewable diff,
 //     where moving a hash is a one-line change that reveals nothing. Today the
 //     most consequential act is the least visible one.
-// Re-baselined from v0.7.3 to the v0.8.0 pre-release tree (970f4edfe) after
-// adjudicating the v0.8.0 breaking changes and 77-framework regeneration
+// Re-baselined from v0.7.3 to the v0.7.6 pre-release tree (970f4edfe) after
+// adjudicating the v0.7.6 breaking changes and 77-framework regeneration
 // (plus the 3-package appleinputs pilot).
 const baselineRev = "970f4edfe24e7568162ed1f6244075ce6206f4e7"
 
