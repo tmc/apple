@@ -427,7 +427,11 @@ func TestCSymbolResolution(t *testing.T) {
 			return true
 		}
 		id, ok := call.Fun.(*ast.Ident)
-		if !ok || id.Name != "registerFunc" || len(call.Args) < 4 {
+		if !ok || len(call.Args) < 4 {
+			return true
+		}
+		// Direct FFI calls register a symbol address instead of a Go function.
+		if id.Name != "registerFunc" && id.Name != "registerSymbol" {
 			return true
 		}
 		if bl, ok := call.Args[3].(*ast.BasicLit); ok {
